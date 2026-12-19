@@ -65,6 +65,13 @@
 .site-logo-stage {
   position: relative;
   isolation: isolate;
+  padding: 1.55rem 3.4rem 2.15rem;
+}
+
+.site-logo-copy {
+  position: relative;
+  z-index: 1;
+  padding: 0.35rem 1.15rem 0.2rem;
 }
 
 .site-logo-nebula {
@@ -90,10 +97,10 @@
   pointer-events: none;
   position: absolute;
   left: 50%;
-  top: 42%;
+  top: 50%;
   z-index: 0;
-  width: min(92vw, 28rem);
-  height: 8.4rem;
+  width: min(96vw, 40rem);
+  height: 13.6rem;
   transform: translate(-50%, -50%);
   overflow: visible;
 }
@@ -169,6 +176,22 @@
   .site-logo-sub {
     font-size: 1.2rem;
     letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-logo-stage {
+    padding: 1.35rem 2.1rem 1.95rem;
+  }
+
+  .site-logo-copy {
+    padding: 0.3rem 0.7rem 0.15rem;
+  }
+
+  .site-logo-orbit,
+  .site-logo-starlight {
+    width: min(96vw, 24rem);
+    height: 12.1rem;
   }
 }
 

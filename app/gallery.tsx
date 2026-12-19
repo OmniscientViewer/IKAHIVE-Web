@@ -1961,15 +1961,15 @@ export function Gallery({
         ref={headerRef}
         className="sticky top-0 z-30 overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
-        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center overflow-visible px-4 pt-7 pb-6 sm:px-6 sm:pt-8 sm:pb-7">
+        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center overflow-visible px-4 pt-8 pb-9 sm:px-6 sm:pt-9 sm:pb-10">
           <button
             type="button"
             onClick={resetToList}
-            className="site-logo-stage flex w-[min(100%,32rem)] flex-col items-center overflow-visible"
+            className="site-logo-stage flex w-[min(100%,40rem)] flex-col items-center overflow-visible"
             aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
           >
             <span className="site-logo-nebula" aria-hidden="true" />
-            <svg className="site-logo-orbit" viewBox="0 0 360 120" aria-hidden="true">
+            <svg className="site-logo-orbit" viewBox="0 0 520 200" aria-hidden="true">
               <defs>
                 <linearGradient id="site-logo-orbit-silver" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#e2e8f0" stopOpacity="0.08" />
@@ -1979,14 +1979,14 @@ export function Gallery({
                 </linearGradient>
               </defs>
               <path
-                d="M42 86 C28 58, 46 22, 92 18 C58 34, 54 68, 86 92"
+                d="M46 118 C22 86, 28 38, 78 22"
                 fill="none"
                 stroke="url(#site-logo-orbit-silver)"
                 strokeWidth="1.15"
                 strokeLinecap="round"
               />
               <path
-                d="M78 98 C148 118, 236 112, 318 78"
+                d="M92 176 C188 194, 332 192, 428 168"
                 fill="none"
                 stroke="url(#site-logo-orbit-silver)"
                 strokeWidth="0.9"
@@ -1994,26 +1994,28 @@ export function Gallery({
                 opacity="0.55"
               />
             </svg>
-            <svg className="site-logo-starlight" viewBox="0 0 360 120" aria-hidden="true">
-              <g className="site-logo-star site-logo-star-a" transform="translate(58 28)">
+            <svg className="site-logo-starlight" viewBox="0 0 520 200" aria-hidden="true">
+              <g className="site-logo-star site-logo-star-a" transform="translate(28 18)">
                 <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
               </g>
-              <g className="site-logo-star site-logo-star-b" transform="translate(292 22) scale(0.78)">
+              <g className="site-logo-star site-logo-star-b" transform="translate(478 16) scale(0.78)">
                 <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
               </g>
-              <g className="site-logo-star site-logo-star-c" transform="translate(318 58) scale(0.62)">
+              <g className="site-logo-star site-logo-star-c" transform="translate(496 78) scale(0.62)">
                 <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
               </g>
-              <g className="site-logo-star site-logo-star-d" transform="translate(36 64) scale(0.7)">
+              <g className="site-logo-star site-logo-star-d" transform="translate(18 86) scale(0.7)">
                 <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
               </g>
-              <g className="site-logo-star site-logo-star-e" transform="translate(248 96) scale(0.52)">
+              <g className="site-logo-star site-logo-star-e" transform="translate(456 174) scale(0.52)">
                 <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
               </g>
             </svg>
-            <span className="site-logo-wordmark relative z-[1]">IKAHIVE</span>
-            <span className="site-logo-sub relative z-[1] mt-1.5 whitespace-nowrap">
-              IVE · KiiiKiii Archiving
+            <span className="site-logo-copy relative z-[1] flex flex-col items-center">
+              <span className="site-logo-wordmark">IKAHIVE</span>
+              <span className="site-logo-sub mt-1.5 whitespace-nowrap">
+                IVE · KiiiKiii Archiving
+              </span>
             </span>
           </button>
         </div>
