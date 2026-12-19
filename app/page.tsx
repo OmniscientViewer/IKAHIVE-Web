@@ -8,10 +8,12 @@ import { loadArchiveVideos } from "./youtube-sync";
 const SITE_TITLE = "IKHIVE - IVE,KiiiKiii Archiving Site";
 
 function localIsoDate(date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 }
 
 function videoIdFromParams(value: string | string[] | undefined): string | null {

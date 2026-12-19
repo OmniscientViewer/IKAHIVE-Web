@@ -703,6 +703,13 @@ function kstIsoDate(nowMs: number): string {
   }).format(new Date(nowMs));
 }
 
+function kstDayRange(nowMs: number): { today: string; start: number; end: number } {
+  const today = kstIsoDate(nowMs);
+  const start = Date.parse(`${today}T00:00:00+09:00`);
+  const end = Date.parse(`${today}T23:59:59.999+09:00`);
+  return { today, start, end };
+}
+
 function noticePublishedAt(notice: NoticePost, nowMs: number): string | null {
   if (notice.published_at) return notice.published_at;
   const text = notice.published_text?.trim().toLowerCase() ?? "";
@@ -724,9 +731,15 @@ function noticePublishedAt(notice: NoticePost, nowMs: number): string | null {
   return notice.date ? `${notice.date}T00:00:00+09:00` : null;
 }
 
-function withinKstToday(publishedAt: string | null, date: string | null, today: string): boolean {
+function withinKstToday(
+  publishedAt: string | null,
+  date: string | null,
+  today: string,
+  start: number,
+  end: number,
+): boolean {
   const stamp = parseTime(publishedAt);
-  if (stamp != null) return kstIsoDate(stamp) === today;
+  if (stamp != null) return stamp >= start && stamp <= end;
   return date === today;
 }
 
@@ -745,17 +758,18 @@ function collectTodayFeed(
 ): FeedItem[] {
   const seen = new Set<string>();
   const items: FeedItem[] = [];
-  const kstToday = kstIsoDate(nowMs) || today;
+  const { today: kstToday, start, end } = kstDayRange(nowMs);
+  const day = kstToday || today;
   for (const notice of notices) {
     const publishedAt = noticePublishedAt(notice, nowMs);
-    if (!withinKstToday(publishedAt, notice.date, kstToday) || seen.has(notice.post_id)) continue;
+    if (!withinKstToday(publishedAt, notice.date, day, start, end) || seen.has(notice.post_id)) continue;
     seen.add(notice.post_id);
     items.push({ kind: "notice", notice, publishedAt });
   }
   const push = (video: Video, tab: SectionTab, label: string) => {
     const publishedAt =
       feedTimes[video.video_id] ?? video.published_at ?? (video.date ? `${video.date}T00:00:00+09:00` : null);
-    if (!withinKstToday(publishedAt, video.date, kstToday) || seen.has(video.video_id)) return;
+    if (!withinKstToday(publishedAt, video.date, day, start, end) || seen.has(video.video_id)) return;
     seen.add(video.video_id);
     items.push({ kind: "video", video, tab, label, publishedAt });
   };
@@ -1120,9 +1134,23 @@ export function Gallery({
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const feedStripRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    setNowMs(Date.now());
-    const timer = window.setInterval(() => setNowMs(Date.now()), 60_000);
-    return () => window.clearInterval(timer);
+    let midnightTimer = 0;
+    const refreshNow = () => setNowMs(Date.now());
+    const armMidnightReset = () => {
+      const now = Date.now();
+      const nextMidnight = kstDayRange(now).start + 86_400_000;
+      midnightTimer = window.setTimeout(() => {
+        refreshNow();
+        armMidnightReset();
+      }, Math.max(250, nextMidnight - now + 80));
+    };
+    refreshNow();
+    const timer = window.setInterval(refreshNow, 60_000);
+    armMidnightReset();
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(midnightTimer);
+    };
   }, []);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
