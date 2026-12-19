@@ -1959,21 +1959,61 @@ export function Gallery({
       <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
+        className="sticky top-0 z-30 overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
-        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-6 pb-5 sm:px-6 sm:pt-[1.9rem] sm:pb-[1.7rem]">
+        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center overflow-visible px-4 pt-7 pb-6 sm:px-6 sm:pt-8 sm:pb-7">
           <button
             type="button"
             onClick={resetToList}
-            className="flex w-[min(100%,28rem)] flex-col items-center"
-            aria-label="IKAHIVE - IVE · KiiiKiii Archiving Site"
+            className="site-logo-stage flex w-[min(100%,32rem)] flex-col items-center overflow-visible"
+            aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
           >
-            <span className="relative flex flex-col items-center">
-              <span className="site-logo-aurora" aria-hidden="true" />
-              <span className="site-logo-wordmark relative z-[1]">IKAHIVE</span>
-            </span>
-            <span className="site-logo-sub mt-2 whitespace-nowrap">
-              IVE · KiiiKiii ARCHIVING SITE
+            <span className="site-logo-nebula" aria-hidden="true" />
+            <svg className="site-logo-orbit" viewBox="0 0 360 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="site-logo-orbit-silver" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#e2e8f0" stopOpacity="0.08" />
+                  <stop offset="28%" stopColor="#f8fafc" stopOpacity="0.72" />
+                  <stop offset="72%" stopColor="#e2e8f0" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.06" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M42 86 C28 58, 46 22, 92 18 C58 34, 54 68, 86 92"
+                fill="none"
+                stroke="url(#site-logo-orbit-silver)"
+                strokeWidth="1.15"
+                strokeLinecap="round"
+              />
+              <path
+                d="M78 98 C148 118, 236 112, 318 78"
+                fill="none"
+                stroke="url(#site-logo-orbit-silver)"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+                opacity="0.55"
+              />
+            </svg>
+            <svg className="site-logo-starlight" viewBox="0 0 360 120" aria-hidden="true">
+              <g className="site-logo-star site-logo-star-a" transform="translate(58 28)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+              <g className="site-logo-star site-logo-star-b" transform="translate(292 22) scale(0.78)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+              <g className="site-logo-star site-logo-star-c" transform="translate(318 58) scale(0.62)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+              <g className="site-logo-star site-logo-star-d" transform="translate(36 64) scale(0.7)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+              <g className="site-logo-star site-logo-star-e" transform="translate(248 96) scale(0.52)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+            </svg>
+            <span className="site-logo-wordmark relative z-[1]">IKAHIVE</span>
+            <span className="site-logo-sub relative z-[1] mt-1.5 whitespace-nowrap">
+              IVE · KiiiKiii Archiving
             </span>
           </button>
         </div>

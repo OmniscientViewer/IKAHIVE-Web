@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { Dancing_Script } from "next/font/google";
 import "./globals.css";
 
+const titleScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-title-script",
+});
+
 export const metadata: Metadata = {
-  title: "IKAHIVE - IVE · KiiiKiii Archiving Site",
-  description: "IVE · KiiiKiii Archiving Site",
+  title: "IKAHIVE - IVE · KiiiKiii Archiving",
+  description: "IVE · KiiiKiii Archiving",
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
@@ -19,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="dark" suppressHydrationWarning>
+    <html lang="ko" className={`dark ${titleScript.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link

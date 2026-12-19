@@ -62,44 +62,113 @@
   transition: background 500ms ease;
 }
 
-.site-logo-aurora {
+.site-logo-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-logo-nebula {
   pointer-events: none;
   position: absolute;
-  inset: -70% -38%;
+  left: 50%;
+  top: 46%;
   z-index: 0;
+  width: min(96vw, 44rem);
+  height: 15.5rem;
+  transform: translate(-50%, -50%);
   background:
-    radial-gradient(ellipse 58% 70% at 28% 50%, rgb(125 211 252 / 0.4), transparent 68%),
-    radial-gradient(ellipse 58% 70% at 72% 50%, rgb(216 180 254 / 0.38), transparent 68%),
-    radial-gradient(ellipse 70% 80% at 50% 50%, color-mix(in srgb, var(--theme-glow) 20%, transparent), transparent 72%);
-  filter: blur(10px);
-  transition: background 500ms ease;
+    radial-gradient(ellipse 48% 62% at 27% 48%, rgb(125 211 252 / 0.3), transparent 74%),
+    radial-gradient(ellipse 48% 62% at 74% 50%, rgb(216 180 254 / 0.28), transparent 74%),
+    radial-gradient(ellipse 58% 70% at 50% 52%, rgb(186 230 253 / 0.1), transparent 76%);
+  filter: blur(26px);
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 18%, transparent 78%);
+}
+
+.site-logo-orbit,
+.site-logo-starlight {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 0;
+  width: min(92vw, 28rem);
+  height: 8.4rem;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.site-logo-star path {
+  fill: #f8fafc;
+}
+
+.site-logo-star-a {
+  animation: starlight-twinkle 3.6s ease-in-out infinite;
+}
+
+.site-logo-star-b {
+  animation: starlight-twinkle 4.4s ease-in-out 0.6s infinite;
+}
+
+.site-logo-star-c {
+  animation: starlight-twinkle 3.2s ease-in-out 1.1s infinite;
+}
+
+.site-logo-star-d {
+  animation: starlight-twinkle 4.8s ease-in-out 0.3s infinite;
+}
+
+.site-logo-star-e {
+  animation: starlight-twinkle 3.9s ease-in-out 1.7s infinite;
+}
+
+@keyframes starlight-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo-star-a,
+  .site-logo-star-b,
+  .site-logo-star-c,
+  .site-logo-star-d,
+  .site-logo-star-e {
+    animation: none;
+    opacity: 0.7;
+  }
 }
 
 .site-logo-wordmark {
   display: block;
-  padding-left: 0.22em;
-  background: linear-gradient(180deg, #ffffff 0%, #e8eef8 34%, #b8c2d4 68%, #f5f7fb 100%);
+  background: linear-gradient(90deg, #bae6fd 0%, #f5d0fe 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-size: clamp(2.15rem, 6.4vw, 3.55rem);
-  font-weight: 650;
-  letter-spacing: 0.22em;
-  line-height: 1.05;
-  filter: drop-shadow(0 0 18px rgb(226 232 240 / 0.22));
+  font-family: var(--font-title-script), "Segoe Script", "Snell Roundhand", cursive;
+  font-size: clamp(2.55rem, 7.4vw, 4.05rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  filter: drop-shadow(0 0 16px rgb(186 230 253 / 0.22));
 }
 
 .site-logo-sub {
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  color: #f8fafc;
+  font-family: var(--font-title-script), "Segoe Script", "Snell Roundhand", cursive;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 @media (min-width: 640px) {
   .site-logo-sub {
-    font-size: 14px;
-    letter-spacing: 0.2em;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
   }
 }
 
