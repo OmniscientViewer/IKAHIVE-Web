@@ -1903,21 +1903,15 @@ export function Gallery({
           <button
             type="button"
             onClick={resetToList}
-            className="flex w-[min(100%,24rem)] flex-col items-center"
-            aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
+            className="flex w-[min(100%,28rem)] flex-col items-center"
+            aria-label="IKAHIVE - IVE · KiiiKiii Archiving Site"
           >
-            <span className="relative block w-[min(100%,10.25rem)] sm:w-[18.5rem]">
+            <span className="relative flex flex-col items-center">
               <span className="site-logo-aurora" aria-hidden="true" />
-              <span className="site-logo-frame relative block aspect-[810/230] w-full overflow-hidden">
-                <img
-                  src="/logo-clear.png"
-                  alt=""
-                  className="site-logo-img pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
-                />
-              </span>
+              <span className="site-logo-wordmark relative z-[1]">IKAHIVE</span>
             </span>
-            <span className="mt-2 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[var(--text)] sm:text-[16px] sm:tracking-[0.2em]">
-              IVE,KiiiKiii Archiving Site
+            <span className="site-logo-sub mt-2 whitespace-nowrap">
+              IVE · KiiiKiii ARCHIVING SITE
             </span>
           </button>
         </div>

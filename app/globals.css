@@ -75,14 +75,32 @@
   transition: background 500ms ease;
 }
 
-.site-logo-frame {
-  z-index: 1;
-  background: transparent;
+.site-logo-wordmark {
+  display: block;
+  padding-left: 0.22em;
+  background: linear-gradient(180deg, #ffffff 0%, #e8eef8 34%, #b8c2d4 68%, #f5f7fb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.15rem, 6.4vw, 3.55rem);
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  line-height: 1.05;
+  filter: drop-shadow(0 0 18px rgb(226 232 240 / 0.22));
 }
 
-.site-logo-img {
-  z-index: 1;
-  mix-blend-mode: normal;
+.site-logo-sub {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+@media (min-width: 640px) {
+  .site-logo-sub {
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
 }
 
 .surface-card,

@@ -4,7 +4,7 @@ import { Gallery, type ContentVideo, type SectionTab, type Video } from "./galle
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
 
-const SITE_TITLE = "IKHIVE - IVE,KiiiKiii Archiving Site";
+const SITE_TITLE = "IKAHIVE - IVE · KiiiKiii Archiving Site";
 
 function localIsoDate(date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -78,9 +78,9 @@ export async function generateMetadata({
   const isContent = Boolean(video && "category" in video && video.category);
   const description = video
     ? isContent
-      ? `${video.group ?? "그룹"} · ${(video as ContentVideo).category} · IVE,KiiiKiii Archiving Site`
-      : `${video.member ?? `${video.group ?? "그룹"} 라이브`} · IVE,KiiiKiii Archiving Site`
-    : "IVE,KiiiKiii Archiving Site";
+      ? `${video.group ?? "그룹"} · ${(video as ContentVideo).category} · IVE · KiiiKiii Archiving Site`
+      : `${video.member ?? `${video.group ?? "그룹"} 라이브`} · IVE · KiiiKiii Archiving Site`
+    : "IVE · KiiiKiii Archiving Site";
   const image = video?.thumbnail_url ?? videos[0]?.thumbnail_url ?? contents[0]?.thumbnail_url ?? undefined;
 
   return {

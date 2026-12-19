@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "IKHIVE - IVE,KiiiKiii Archiving Site",
-  description: "IVE,KiiiKiii Archiving Site",
+  title: "IKAHIVE - IVE · KiiiKiii Archiving Site",
+  description: "IVE · KiiiKiii Archiving Site",
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
