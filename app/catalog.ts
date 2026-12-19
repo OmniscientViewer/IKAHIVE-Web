@@ -22,6 +22,8 @@ export type CatalogItem = {
   duration?: number | null;
   thumbnail_url?: string | null;
   group_live?: boolean;
+  description?: string | null;
+  shorts?: boolean;
   post_id?: string;
   text?: string;
   published_text?: string | null;
@@ -32,10 +34,8 @@ function readStoredVideos(): Video[] {
   return JSON.parse(readFileSync(filePath, "utf8")) as Video[];
 }
 
-function isShort(video: { duration: number | null; title: string }): boolean {
-  if (/#shorts?\b/i.test(video.title)) return true;
-  if (video.duration != null) return video.duration <= 60;
-  return false;
+function isShort(video: { shorts?: boolean }): boolean {
+  return video.shorts === true;
 }
 
 function membersOf(value: string | null | undefined): string[] {
@@ -53,17 +53,21 @@ function fromVideo(video: Video, type: CatalogItem["type"], category: string | n
     group: video.group,
     members: membersOf(video.member),
     category,
-    published_at: video.date,
+    published_at: video.published_at ?? video.date,
     thumbnail: video.thumbnail_url,
     title: video.title,
-    content: "",
-    url: `https://www.youtube.com/watch?v=${video.video_id}`,
+    content: video.description ?? "",
+    url: isShort(video)
+      ? `https://www.youtube.com/shorts/${video.video_id}`
+      : `https://www.youtube.com/watch?v=${video.video_id}`,
     video_id: video.video_id,
     date: video.date,
     member: video.member,
     duration: video.duration,
     thumbnail_url: video.thumbnail_url,
     group_live: video.group_live,
+    description: video.description ?? null,
+    shorts: isShort(video),
   };
 }
 
@@ -127,6 +131,10 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       duration: item.duration ?? null,
       thumbnail_url: item.thumbnail_url ?? item.thumbnail,
       category: item.category ?? "Etc",
+      published_at: item.published_at,
+      description: item.description ?? item.content ?? null,
+      shorts: item.shorts ?? item.type === "shorts",
+      url: item.url,
     }));
 }
 
@@ -142,6 +150,10 @@ export function catalogLives(items: CatalogItem[], type: "youtube_live" | "berri
       duration: item.duration ?? null,
       thumbnail_url: item.thumbnail_url ?? item.thumbnail,
       group_live: item.group_live,
+      published_at: item.published_at,
+      description: item.description ?? item.content ?? null,
+      shorts: item.shorts ?? false,
+      url: item.url,
     }));
 }
 

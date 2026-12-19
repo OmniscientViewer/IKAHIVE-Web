@@ -20,7 +20,8 @@ from pathlib import Path
 import yt_dlp
 
 from member_detect import extract_members, format_members, merge_members
-from unified import rebuild_catalog
+from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
+from unified import maxres_thumbnail, rebuild_catalog
 
 OUTPUT_PATH = Path(__file__).with_name("contents.json")
 DESCRIPTION_CACHE = Path(__file__).with_name(".description_cache.json")
@@ -123,11 +124,11 @@ def best_thumbnail(entry: dict) -> str | None:
         if area >= best_area:
             best_area = area
             best_url = url
-    if best_url:
-        return best_url.split("?")[0]
     video_id = entry.get("id")
     if video_id:
-        return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+        return maxres_thumbnail(str(video_id))
+    if best_url:
+        return best_url.split("?")[0]
     return None
 
 
@@ -281,6 +282,9 @@ def main() -> None:
         print(f"listed {group} / {category}: {kept}")
 
     apply_descriptions(records)
+    shorts_ids = refresh_shorts_ids()
+    for record in records:
+        apply_shorts_flag(record, shorts_ids)
 
     if len(records) > 0:
         OUTPUT_PATH.write_text(

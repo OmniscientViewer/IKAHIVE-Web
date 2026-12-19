@@ -15,7 +15,7 @@ from pathlib import Path
 import yt_dlp
 
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
-from unified import rebuild_catalog
+from unified import maxres_thumbnail, rebuild_catalog
 
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
@@ -124,11 +124,11 @@ def best_thumbnail(entry: dict) -> str | None:
         if area >= best_area:
             best_area = area
             best_url = url
-    if best_url:
-        return best_url
     video_id = entry.get("id")
     if video_id:
-        return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+        return maxres_thumbnail(str(video_id))
+    if best_url:
+        return best_url
     return None
 
 

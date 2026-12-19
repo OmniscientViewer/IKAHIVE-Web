@@ -36,12 +36,12 @@ def member_list(value: object) -> list[str]:
     return names
 
 
+def maxres_thumbnail(video_id: str) -> str:
+    return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
+
+
 def is_short(record: dict) -> bool:
-    title = str(record.get("title") or "")
-    duration = record.get("duration")
-    if "#short" in title.lower():
-        return True
-    return isinstance(duration, (int, float)) and duration <= 60
+    return record.get("shorts") is True
 
 
 def published_at(record: dict) -> str | None:
@@ -58,16 +58,23 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "members": member_list(record.get("member")),
         "category": category,
         "published_at": published_at(record),
-        "thumbnail": record.get("thumbnail_url") or record.get("thumbnail"),
+        "thumbnail": record.get("thumbnail_url") or record.get("thumbnail") or (maxres_thumbnail(video_id) if video_id else None),
         "title": record.get("title") or "",
-        "content": record.get("content") or "",
-        "url": record.get("url") or (f"https://www.youtube.com/watch?v={video_id}" if video_id else ""),
+        "content": record.get("description") or record.get("content") or "",
+        "url": record.get("url")
+        or (
+            f"https://www.youtube.com/shorts/{video_id}"
+            if video_id and is_short(record)
+            else (f"https://www.youtube.com/watch?v={video_id}" if video_id else "")
+        ),
         "video_id": video_id,
         "date": record.get("date"),
         "member": record.get("member"),
         "duration": record.get("duration"),
-        "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail"),
+        "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail") or (maxres_thumbnail(video_id) if video_id else None),
         "group_live": record.get("group_live"),
+        "description": record.get("description") or record.get("content") or "",
+        "shorts": is_short(record),
     }
 
 

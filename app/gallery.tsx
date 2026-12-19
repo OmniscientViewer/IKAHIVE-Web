@@ -11,6 +11,10 @@ export type Video = {
   duration: number | null;
   thumbnail_url: string | null;
   group_live?: boolean;
+  published_at?: string | null;
+  description?: string | null;
+  shorts?: boolean;
+  url?: string | null;
 };
 
 export type ContentVideo = Video & {
@@ -42,12 +46,7 @@ type ProgressMap = Record<string, { time: number; duration: number }>;
 
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
-const DURATION_FILTERS = [
-  { id: "all", label: "전체 길이" },
-  { id: "short", label: "쇼츠(~1분)" },
-  { id: "normal", label: "일반(1~25분)" },
-  { id: "full", label: "풀버전(25분+)" },
-] as const;
+const PAGE_SIZE = 24;
 const FAVORITES_KEY = "archive-favorites";
 const PROGRESS_KEY = "archive-progress";
 const COMMENTS_KEY = "archive-comments";
@@ -62,7 +61,6 @@ type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
 type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
-type DurationFilter = (typeof DURATION_FILTERS)[number]["id"];
 type FeedKind = "notice" | "live" | "shorts" | "content";
 type FeedFilter = "all" | FeedKind;
 type FeedItem =
@@ -254,8 +252,19 @@ function formatDate(date: string | null, noDate = "날짜 없음"): string {
   return `${year}.${month}.${day}`;
 }
 
-function hqThumbnail(videoId: string): string {
-  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+const THUMB_QUALITIES = ["maxresdefault", "sddefault", "hqdefault"] as const;
+
+function youtubeThumbnail(videoId: string, quality: (typeof THUMB_QUALITIES)[number]): string {
+  return `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
+}
+
+function youtubeIdFromThumb(url: string): string | null {
+  const match = url.match(/\/vi\/([^/]+)\//);
+  return match?.[1] ?? null;
+}
+
+function isYoutubeThumb(url: string): boolean {
+  return /(?:i\d?\.ytimg\.com|img\.youtube\.com)\//.test(url);
 }
 
 function ThumbnailImage({
@@ -267,24 +276,53 @@ function ThumbnailImage({
   className: string;
   loading?: "lazy" | "eager";
 }) {
-  const fallback = hqThumbnail(video.video_id);
+  const [quality, setQuality] = useState<(typeof THUMB_QUALITIES)[number]>("maxresdefault");
+  useEffect(() => {
+    setQuality("maxresdefault");
+  }, [video.video_id]);
+  const fallbackOnError = () => {
+    setQuality((current) => (current === "maxresdefault" ? "sddefault" : "hqdefault"));
+  };
   return (
     <img
-      src={video.thumbnail_url || fallback}
+      src={youtubeThumbnail(video.video_id, quality)}
       alt=""
       loading={loading}
       className={className}
-      onError={(event) => {
-        const image = event.currentTarget;
-        if (image.src !== fallback) image.src = fallback;
+      onError={fallbackOnError}
+      onLoad={(event) => {
+        if (event.currentTarget.naturalWidth <= 120 && quality !== "hqdefault") {
+          setQuality("hqdefault");
+        }
       }}
     />
   );
 }
 
 function NoticeThumb({ notice, className }: { notice: NoticePost; className?: string }) {
-  if (notice.thumbnail_url) {
-    return <img src={notice.thumbnail_url} alt="" className={className ?? "h-full w-full object-cover"} />;
+  const source = notice.thumbnail_url;
+  const videoId = source ? youtubeIdFromThumb(source) : null;
+  const [src, setSrc] = useState(source);
+  useEffect(() => {
+    setSrc(source);
+  }, [source]);
+  if (src) {
+    const youtube = isYoutubeThumb(src) || Boolean(videoId);
+    return (
+      <img
+        src={src}
+        alt=""
+        className={className ?? "h-full w-full object-cover"}
+        onError={() => {
+          if (videoId) setSrc(youtubeThumbnail(videoId, "hqdefault"));
+        }}
+        onLoad={(event) => {
+          if (youtube && event.currentTarget.naturalWidth <= 120 && videoId && !src.includes("/hqdefault.jpg")) {
+            setSrc(youtubeThumbnail(videoId, "hqdefault"));
+          }
+        }}
+      />
+    );
   }
   const [first, second] = noticePreviewLines(notice.text || notice.title);
   return (
@@ -308,12 +346,11 @@ function FeedThumb({ item }: { item: FeedItem }) {
         <ThumbnailImage video={item.video} className="h-full w-full object-cover" />
       )}
       <span className="feed-badge-slot">
-        <TypeCapsule kind={kind} label={feedBadgeLabel(item)} />
+        <TypeCapsule kind={kind} iconOnly />
       </span>
       {group ? (
-        <span className={`feed-team feed-team-${group === "IVE" ? "ive" : "kiki"}`}>
+        <span className={`feed-team feed-team-${group === "IVE" ? "ive" : "kiki"}`} aria-label={group}>
           <span className="feed-team-dot" aria-hidden="true" />
-          {group}
         </span>
       ) : null}
     </span>
@@ -391,7 +428,10 @@ function LiveMark() {
 function PlayCapsuleMark() {
   return (
     <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
-      <path fill="currentColor" d="M5.2 3.4v9.2L13 8 5.2 3.4Z" />
+      <path
+        fill="currentColor"
+        d="M2.2 3.2h11.6c.5 0 .9.4.9.9v7.8c0 .5-.4.9-.9.9H2.2c-.5 0-.9-.4-.9-.9V4.1c0-.5.4-.9.9-.9Zm1.1 1.3v1.2h1.3V4.5H3.3Zm8.1 0v1.2h1.3V4.5h-1.3ZM3.3 10.3v1.2h1.3v-1.2H3.3Zm8.1 0v1.2h1.3v-1.2h-1.3ZM6.4 5.5v5L10.6 8 6.4 5.5Z"
+      />
     </svg>
   );
 }
@@ -399,17 +439,19 @@ function PlayCapsuleMark() {
 function TypeCapsule({
   kind,
   label,
+  iconOnly = false,
 }: {
   kind: FeedKind;
-  label: string;
+  label?: string;
+  iconOnly?: boolean;
 }) {
   return (
-    <span className={`type-capsule type-capsule-${kind}`}>
+    <span className={`type-capsule type-capsule-${kind}${iconOnly ? " is-icon" : ""}`} aria-label={label ?? kind}>
       {kind === "notice" ? <MegaphoneMark /> : null}
       {kind === "live" ? <LiveMark /> : null}
       {kind === "shorts" ? <ShortsMark /> : null}
       {kind === "content" ? <PlayCapsuleMark /> : null}
-      {label}
+      {iconOnly ? null : label}
     </span>
   );
 }
@@ -527,15 +569,6 @@ function matchesTitle(video: Video, query: string): boolean {
   return toChoseong(title).includes(query.replaceAll(" ", ""));
 }
 
-function matchesDuration(video: Video, filter: DurationFilter): boolean {
-  if (filter === "all") return true;
-  const duration = video.duration;
-  if (duration == null) return false;
-  if (filter === "short") return duration <= 60;
-  if (filter === "normal") return duration > 60 && duration <= 25 * 60;
-  return duration > 25 * 60;
-}
-
 function formatCount(value: number): string {
   return value.toLocaleString("ko-KR");
 }
@@ -626,9 +659,7 @@ function formatRelativeTime(publishedAt: string | null, nowMs: number): string {
 }
 
 function isShortVideo(video: Video): boolean {
-  if (/#shorts?\b/i.test(video.title)) return true;
-  if (video.duration != null) return video.duration <= 60;
-  return false;
+  return video.shorts === true;
 }
 
 function isOfficialSection(section: SectionTab): boolean {
@@ -654,14 +685,6 @@ function feedKind(item: FeedItem): FeedKind {
   if (item.tab === "youtube" || item.tab === "berriz") return "live";
   if (isShortVideo(item.video)) return "shorts";
   return "content";
-}
-
-function feedBadgeLabel(item: FeedItem): string {
-  const kind = feedKind(item);
-  if (kind === "notice") return "Notice";
-  if (kind === "live") return item.kind === "video" ? item.label : "Youtube live";
-  if (kind === "shorts") return "Shorts";
-  return "Contents";
 }
 
 function feedGroup(item: FeedItem): "IVE" | "KiiiKiii" | null {
@@ -835,12 +858,11 @@ export function Gallery({
   const [contentMembers, setContentMembers] = useState<string[]>([]);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState("all");
-  const [durationFilter, setDurationFilter] = useState<DurationFilter>("all");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
-  const [durationOpen, setDurationOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [recentOnly, setRecentOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -867,7 +889,7 @@ export function Gallery({
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
-  const durationMenuRef = useRef<HTMLDivElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
   const youtubeRef = useRef<YoutubePlayer | null>(null);
@@ -1002,10 +1024,6 @@ export function Gallery({
           setYearOpen(false);
           return;
         }
-        if (durationOpen) {
-          setDurationOpen(false);
-          return;
-        }
         if (searchOpen) {
           setSearchOpen(false);
           setQuery("");
@@ -1042,15 +1060,12 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, durationOpen, searchOpen, playing]);
+  }, [yearOpen, searchOpen, playing]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
       if (!yearMenuRef.current?.contains(event.target as Node)) {
         setYearOpen(false);
-      }
-      if (!durationMenuRef.current?.contains(event.target as Node)) {
-        setDurationOpen(false);
       }
     }
     window.addEventListener("pointerdown", onPointerDown);
@@ -1224,7 +1239,6 @@ export function Gallery({
         if (contentGroup !== "all" && video.group !== contentGroup) return false;
         if (contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
-        if (!matchesDuration(video, durationFilter)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
         return matchesTitle(video, needle);
       });
@@ -1239,7 +1253,6 @@ export function Gallery({
       if (group !== "all" && video.group !== group) return false;
       if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
-      if (!matchesDuration(video, durationFilter)) return false;
       if (!matchesSelectedMembers(video, members)) return false;
       return matchesQuery(video, needle);
     });
@@ -1264,7 +1277,6 @@ export function Gallery({
     contentBucket,
     contentCategoryFilter,
     year,
-    durationFilter,
     query,
     sort,
     favoritesOnly,
@@ -1272,6 +1284,40 @@ export function Gallery({
     recentOnly,
     recentIds,
   ]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [
+    section,
+    group,
+    members,
+    groupOnly,
+    contentGroup,
+    contentMembers,
+    contentGroupOnly,
+    contentBucket,
+    contentCategoryFilter,
+    year,
+    query,
+    sort,
+    favoritesOnly,
+    recentOnly,
+  ]);
+
+  useEffect(() => {
+    const node = loadMoreRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((current) => current + PAGE_SIZE);
+        }
+      },
+      { rootMargin: "480px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket]);
 
   const sortedComments = useMemo(() => {
     const list = [...comments];
@@ -1325,12 +1371,10 @@ export function Gallery({
     setContentBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
-    setDurationFilter("all");
     setQuery("");
     setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
-    setDurationOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     closePlayer();
@@ -1343,9 +1387,7 @@ export function Gallery({
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYear("all");
-    setDurationFilter("all");
     setYearOpen(false);
-    setDurationOpen(false);
     setContentBucket("all");
     setContentCategoryFilter(null);
     closePlayer();
@@ -1534,7 +1576,6 @@ export function Gallery({
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
-    setDurationOpen(false);
     if (item.kind === "notice") {
       destroyPlayer();
       setPlaying(null);
@@ -1618,7 +1659,6 @@ export function Gallery({
   }
 
   const yearLabel = year === "all" ? "전체 연도" : year;
-  const durationLabel = DURATION_FILTERS.find((item) => item.id === durationFilter)?.label ?? "전체 길이";
   const focusMode = playing !== null || viewingNotice !== null;
   const filterParts = (
     isOfficialSection(section)
@@ -1629,7 +1669,6 @@ export function Gallery({
           bucketLabel(contentBucket),
           contentCategoryFilter,
           year !== "all" ? year : null,
-          durationFilter !== "all" ? durationLabel : null,
           favoritesOnly ? "찜" : null,
           query.trim() ? query.trim() : null,
         ]
@@ -1638,7 +1677,6 @@ export function Gallery({
             groupOnly ? `${groupOnly} 단체` : null,
             members.length > 0 ? members.join(" + ") : null,
             year !== "all" ? year : null,
-            durationFilter !== "all" ? durationLabel : null,
             favoritesOnly ? "찜" : null,
             query.trim() ? query.trim() : null,
           ]
@@ -1655,13 +1693,11 @@ export function Gallery({
     setContentBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
-    setDurationFilter("all");
     setQuery("");
     setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
-    setDurationOpen(false);
   }
 
   function closeSearch() {
@@ -1794,9 +1830,6 @@ export function Gallery({
                                         </span>
                                       ))}
                                 </span>
-                                <span className="mt-1.5">
-                                  <TypeCapsule kind={kind} label={feedBadgeLabel(item)} />
-                                </span>
                               </span>
                             </div>
                           );
@@ -1832,104 +1865,107 @@ export function Gallery({
                 onMember={isOfficialSection(section) ? selectContentMember : selectMember}
               />
               <div
-                className="mt-3 flex flex-wrap items-center gap-1.5"
+                className="archive-toolbar mt-3 flex flex-wrap items-center gap-2"
                 role="toolbar"
-                aria-label="카테고리, 길이, 정렬, 연도, 검색"
+                aria-label="카테고리, 정렬, 연도, 검색"
               >
-                {section === "contents"
-                  ? CONTENT_BUCKETS.map((bucket) => (
-                      <Chip
-                        key={bucket.id}
-                        size="sm"
-                        active={contentBucket === bucket.id}
-                        onClick={() => selectContentBucket(bucket.id)}
-                      >
-                        {bucket.label}
-                      </Chip>
-                    ))
-                  : null}
-                <div ref={durationMenuRef} className="relative">
-                  <Chip
-                    size="sm"
-                    active={durationFilter !== "all"}
-                    onClick={() => setDurationOpen((open) => !open)}
-                    ariaExpanded={durationOpen}
-                  >
-                    {durationLabel} ▾
-                  </Chip>
-                  {durationOpen ? (
-                    <div
-                      className="surface-card absolute top-[calc(100%+0.4rem)] left-0 z-40 min-w-[9.5rem] overflow-hidden rounded-xl border py-1"
-                      role="menu"
-                      aria-label="길이 선택"
-                    >
-                      {DURATION_FILTERS.map((item) => (
-                        <YearOption
-                          key={item.id}
-                          active={durationFilter === item.id}
-                          onClick={() => {
-                            setDurationFilter(item.id);
-                            setDurationOpen(false);
-                          }}
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                  {section === "contents"
+                    ? CONTENT_BUCKETS.map((bucket) => (
+                        <button
+                          key={bucket.id}
+                          type="button"
+                          aria-pressed={contentBucket === bucket.id}
+                          onClick={() => selectContentBucket(bucket.id)}
+                          className={`toolbar-text ${contentBucket === bucket.id ? "is-active" : ""}`}
                         >
-                          {item.label}
-                        </YearOption>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-                <Chip size="sm" active={sort === "newest"} onClick={() => setSort("newest")}>
-                  최신순
-                </Chip>
-                <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")}>
-                  날짜순
-                </Chip>
-                <div ref={yearMenuRef} className="relative">
-                  <Chip
-                    size="sm"
-                    active={year !== "all"}
-                    onClick={() => setYearOpen((open) => !open)}
-                    ariaExpanded={yearOpen}
-                  >
-                    {yearLabel} ▾
-                  </Chip>
-                  {yearOpen ? (
-                    <div
-                      className="surface-card absolute top-[calc(100%+0.4rem)] left-0 z-40 min-w-[8.5rem] overflow-hidden rounded-xl border py-1"
-                      role="menu"
-                      aria-label="연도 선택"
+                          {bucket.label}
+                        </button>
+                      ))
+                    : null}
+                  <div className="sort-toggle" role="group" aria-label="정렬">
+                    <button
+                      type="button"
+                      aria-pressed={sort === "newest"}
+                      onClick={() => setSort("newest")}
+                      className={sort === "newest" ? "is-active" : ""}
                     >
-                      <YearOption
-                        active={year === "all"}
-                        onClick={() => {
-                          setYear("all");
-                          setYearOpen(false);
-                        }}
+                      최신순
+                    </button>
+                    <span aria-hidden="true">|</span>
+                    <button
+                      type="button"
+                      aria-pressed={sort === "oldest"}
+                      onClick={() => setSort("oldest")}
+                      className={sort === "oldest" ? "is-active" : ""}
+                    >
+                      날짜순
+                    </button>
+                  </div>
+                  <div ref={yearMenuRef} className="relative">
+                    <button
+                      type="button"
+                      aria-expanded={yearOpen}
+                      onClick={() => setYearOpen((open) => !open)}
+                      className={`toolbar-text ${year !== "all" ? "is-active" : ""}`}
+                    >
+                      {yearLabel} ▾
+                    </button>
+                    {yearOpen ? (
+                      <div
+                        className="surface-card absolute top-[calc(100%+0.4rem)] left-0 z-40 min-w-[8.5rem] overflow-hidden rounded-xl border py-1"
+                        role="menu"
+                        aria-label="연도 선택"
                       >
-                        전체 연도
-                      </YearOption>
-                      {yearOptions.map((item) => (
                         <YearOption
-                          key={item}
-                          active={year === item}
+                          active={year === "all"}
                           onClick={() => {
-                            setYear(item);
+                            setYear("all");
                             setYearOpen(false);
                           }}
                         >
-                          {item}
+                          전체 연도
                         </YearOption>
-                      ))}
-                    </div>
+                        {yearOptions.map((item) => (
+                          <YearOption
+                            key={item}
+                            active={year === item}
+                            onClick={() => {
+                              setYear(item);
+                              setYearOpen(false);
+                            }}
+                          >
+                            {item}
+                          </YearOption>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                  {filterActive ? (
+                    <button type="button" onClick={resetFilters} className="toolbar-text">
+                      ↺ 초기화
+                    </button>
                   ) : null}
                 </div>
-                <Chip size="sm" active={favoritesOnly} onClick={selectFavorites} ariaLabel="찜 모아보기">
-                  <StarMark />
-                </Chip>
-                <Chip size="sm" active={recentOnly} onClick={selectRecent} ariaLabel="최근 시청 기록">
-                  <ClockMark />
-                </Chip>
-                <div className="ml-auto flex items-center gap-2">
+                <div className="ml-auto flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-label="찜 모아보기"
+                    aria-pressed={favoritesOnly}
+                    onClick={selectFavorites}
+                    className={`icon-tool ${favoritesOnly ? "is-active" : ""}`}
+                  >
+                    <StarMark />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="최근 시청 기록"
+                    aria-pressed={recentOnly}
+                    onClick={selectRecent}
+                    className={`icon-tool ${recentOnly ? "is-active" : ""}`}
+                  >
+                    <ClockMark />
+                  </button>
                   <ExpandableSearch
                     id={section === "contents" ? "content-title-search" : "live-title-search"}
                     label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
@@ -2245,12 +2281,15 @@ export function Gallery({
 
         {section === "contents" && contentBucket === "notice" ? (
           visibleNotices.length === 0 ? (
-            <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
-              조건에 맞는 공지가 없습니다.
-            </p>
+            <EmptyArchive
+              favoritesOnly={favoritesOnly}
+              recentOnly={recentOnly}
+              onShowAll={resetFilters}
+              fallback="조건에 맞는 공지가 없습니다."
+            />
           ) : (
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {visibleNotices.map((notice) => (
+              {visibleNotices.slice(0, visibleCount).map((notice) => (
                 <li key={notice.post_id}>
                   <button
                     type="button"
@@ -2278,12 +2317,15 @@ export function Gallery({
             </ul>
           )
         ) : filtered.length === 0 ? (
-          <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
-            조건에 맞는 영상이 없습니다.
-          </p>
+          <EmptyArchive
+            favoritesOnly={favoritesOnly}
+            recentOnly={recentOnly}
+            onShowAll={resetFilters}
+            fallback="조건에 맞는 영상이 없습니다."
+          />
         ) : (
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {filtered.map((video) => {
+            {filtered.slice(0, visibleCount).map((video) => {
               const duration = formatDuration(video.duration);
               const saved = progress[video.video_id];
               const ratio =
@@ -2385,6 +2427,9 @@ export function Gallery({
             })}
           </ul>
         )}
+        {(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length) > visibleCount ? (
+          <div ref={loadMoreRef} className="h-10" aria-hidden="true" />
+        ) : null}
       </main>
 
       <footer className="relative z-10 mt-8 border-t border-slate-200/70 dark:border-white/10">
@@ -2729,6 +2774,38 @@ function SearchMark({ className = "h-4 w-4" }: { className?: string }) {
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4 4" strokeLinecap="round" />
     </svg>
+  );
+}
+
+function EmptyArchive({
+  favoritesOnly,
+  recentOnly,
+  onShowAll,
+  fallback,
+}: {
+  favoritesOnly: boolean;
+  recentOnly: boolean;
+  onShowAll: () => void;
+  fallback: string;
+}) {
+  const message = favoritesOnly
+    ? "찜한 영상이 없습니다."
+    : recentOnly
+      ? "최근 시청한 영상이 없습니다."
+      : fallback;
+  return (
+    <div className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center">
+      <p className="text-sm text-[var(--text-secondary)]">{message}</p>
+      {favoritesOnly || recentOnly ? (
+        <button
+          type="button"
+          onClick={onShowAll}
+          className="mt-4 text-[13px] font-medium text-zinc-200 underline-offset-2 hover:underline"
+        >
+          전체 아카이브 보기
+        </button>
+      ) : null}
+    </div>
   );
 }
 

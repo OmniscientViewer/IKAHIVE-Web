@@ -25,7 +25,8 @@ from pathlib import Path
 
 from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
-from unified import rebuild_catalog
+from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
+from unified import maxres_thumbnail, rebuild_catalog
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -181,9 +182,7 @@ def fetch_feed(channel: dict) -> tuple[dict, list[dict]]:
 
 
 def clean_thumbnail(url: str | None, video_id: str) -> str:
-    if url:
-        return url.split("?", 1)[0]
-    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+    return maxres_thumbnail(video_id)
 
 
 def iso_date(value: str | None) -> str | None:
@@ -460,12 +459,15 @@ def main() -> None:
         return
 
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
+    shorts_ids = refresh_shorts_ids()
     for entry in fresh:
         player = fetch_player(entry["video_id"])
         built = build_record(entry, player)
         if not built:
             continue
         destination, record = built
+        if destination == "contents":
+            apply_shorts_flag(record, shorts_ids)
         grouped[destination].append(record)
         print(f"add {destination}: {record['video_id']} {record['title']}")
 

@@ -217,7 +217,7 @@ function parseRssEntries(xml: string): Video[] {
       video_id: videoId,
       duration: null,
       thumbnail_url:
-        attrValue(entry, "media:thumbnail", "url") ?? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
     });
   }
 

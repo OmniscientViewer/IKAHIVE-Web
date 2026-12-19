@@ -116,7 +116,7 @@ def attachment_thumbnail(attachment: object) -> str | None:
             return found
         video_id = video.get("videoId")
         if isinstance(video_id, str) and video_id:
-            return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+            return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
     return None
 
 
