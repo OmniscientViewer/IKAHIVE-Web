@@ -51,7 +51,7 @@ const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
   { id: "mv", label: "MV" },
   { id: "stage", label: "Stage" },
-  { id: "original", label: "Original Contents" },
+  { id: "original", label: "Original contents" },
   { id: "album", label: "Album" },
   { id: "other", label: "Etc" },
 ];
@@ -535,7 +535,6 @@ export function Gallery({
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const contentSearchRef = useRef<HTMLInputElement>(null);
-  const categorySlideRef = useRef<HTMLDivElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
@@ -978,7 +977,7 @@ export function Gallery({
     setRecentOnly(false);
     setContentGroup(next);
     setContentMembers([]);
-    setContentGroupOnly(null);
+    setContentGroupOnly(next === "all" ? null : next);
     setContentCategoryFilter(null);
     closePlayer();
   }
@@ -988,15 +987,6 @@ export function Gallery({
     setRecentOnly(false);
     setContentGroupOnly(null);
     setContentMembers((current) => toggleMemberName(current, name));
-    closePlayer();
-  }
-
-  function selectContentGroupOnly(next: Exclude<GroupFilter, "all">) {
-    setFavoritesOnly(false);
-    setRecentOnly(false);
-    setContentMembers([]);
-    setContentGroup(next);
-    setContentGroupOnly((current) => (current === next ? null : next));
     closePlayer();
   }
 
@@ -1038,7 +1028,7 @@ export function Gallery({
     setRecentOnly(false);
     setGroup(next);
     setMembers([]);
-    setGroupOnly(null);
+    setGroupOnly(next === "all" ? null : next);
     closePlayer();
   }
 
@@ -1047,15 +1037,6 @@ export function Gallery({
     setRecentOnly(false);
     setGroupOnly(null);
     setMembers((current) => toggleMemberName(current, name));
-    closePlayer();
-  }
-
-  function selectGroupOnly(next: Exclude<GroupFilter, "all">) {
-    setFavoritesOnly(false);
-    setRecentOnly(false);
-    setMembers([]);
-    setGroup(next);
-    setGroupOnly((current) => (current === next ? null : next));
     closePlayer();
   }
 
@@ -1087,12 +1068,7 @@ export function Gallery({
       return;
     }
     if (name === "IVE" || name === "KiiiKiii") {
-      setFavoritesOnly(false);
-      setRecentOnly(false);
-      setGroup(name);
-      setMembers([]);
-      setGroupOnly(null);
-      closePlayer();
+      selectGroup(name);
     }
   }
 
@@ -1246,7 +1222,7 @@ export function Gallery({
         ref={headerRef}
         className="sticky top-0 z-30 border-b border-white/10 bg-black shadow-[var(--shadow-card)]"
       >
-        <div className="relative mx-auto flex min-h-[6.25rem] w-full max-w-5xl items-center justify-end gap-1 px-6 py-3 sm:min-h-[7rem] lg:px-10">
+        <div className="relative mx-auto flex min-h-[7.25rem] w-full max-w-5xl items-center justify-end gap-1 px-6 py-3 sm:min-h-[8rem] lg:px-10">
           {searchOpen ? (
             <form
               className="mr-auto flex w-[min(20rem,calc(100%-8.5rem))] items-center sm:absolute sm:left-1/2 sm:mr-0 sm:w-[22rem] sm:-translate-x-1/2"
@@ -1276,15 +1252,18 @@ export function Gallery({
             <button
               type="button"
               onClick={resetToList}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+              className="absolute left-1/2 top-1/2 flex w-[min(calc(100vw-11rem),24rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center"
               aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
             >
-              <span className="relative block h-[4.75rem] w-[min(calc(100vw-13.75rem),20rem)] overflow-hidden bg-black sm:h-[6rem] sm:w-[26rem]">
+              <span className="relative block aspect-[810/230] w-[min(100%,10.25rem)] overflow-hidden bg-black sm:w-[18.5rem]">
                 <img
                   src="/logo.png"
-                  alt="IKHIVE - IVE,KiiiKiii Archiving Site"
-                  className="pointer-events-none absolute left-[47%] top-[36%] h-[198%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
+                  alt=""
+                  className="pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
                 />
+              </span>
+              <span className="mt-1.5 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#E4EAF2] sm:text-[16px] sm:tracking-[0.2em]">
+                IVE,KiiiKiii Archiving Site
               </span>
             </button>
           )}
@@ -1351,12 +1330,6 @@ export function Gallery({
                     >
                       전체
                     </Chip>
-                    <Chip active={contentGroup === "IVE"} onClick={() => selectContentGroup("IVE")} tone="rose">
-                      IVE
-                    </Chip>
-                    <Chip active={contentGroup === "KiiiKiii"} onClick={() => selectContentGroup("KiiiKiii")} tone="sky">
-                      KiiiKiii
-                    </Chip>
                   </div>
                   <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
                     <Chip active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
@@ -1382,16 +1355,15 @@ export function Gallery({
                   </div>
                 </div>
                 <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
-                  <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
-                    <MemberFilterBar
-                      group={contentGroup}
-                      selected={contentMembers}
-                      groupOnly={contentGroupOnly}
-                      playing={playing}
-                      onGroupOnly={selectContentGroupOnly}
-                      onMember={selectContentMember}
-                    />
-                  </div>
+                  <GroupMemberPanel
+                    group={contentGroup}
+                    selected={contentMembers}
+                    playing={playing}
+                    iveTag="GROUP · 06"
+                    kikiTag="GROUP · 05"
+                    onGroup={selectContentGroup}
+                    onMember={selectContentMember}
+                  />
                 </div>
                 <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
                   {CONTENT_BUCKETS.map((bucket) => (
@@ -1416,10 +1388,7 @@ export function Gallery({
                 {contentBucket !== "all" ? (
                   <div className="mx-auto mt-3 w-full max-w-5xl px-6 lg:px-10">
                     <div className="rounded-2xl border border-white/15 bg-white/[0.04] px-3 py-3 backdrop-blur-md">
-                      <div
-                        ref={categorySlideRef}
-                        className="category-slide flex items-center gap-2 overflow-x-auto pb-1"
-                      >
+                      <div className="flex flex-wrap items-center gap-2">
                         {contentCategories.map((name) => (
                           <Chip
                             key={name}
@@ -1506,34 +1475,15 @@ export function Gallery({
             </div>
 
             <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
-              <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
-                <div className="mb-3.5 grid grid-cols-2 gap-4 border-b border-white/10 pb-3.5">
-                  <GroupTile
-                    title="IVE"
-                    tone="ive"
-                    tag="GROUP LIVE · 06"
-                    active={group === "IVE"}
-                    lit={videoHasSignature(playing, "IVE")}
-                    onClick={() => selectGroup("IVE")}
-                  />
-                  <GroupTile
-                    title="KiiiKiii"
-                    tone="kiki"
-                    tag="GROUP LIVE · 05"
-                    active={group === "KiiiKiii"}
-                    lit={videoHasSignature(playing, "KiiiKiii")}
-                    onClick={() => selectGroup("KiiiKiii")}
-                  />
-                </div>
-                <MemberFilterBar
-                  group={group}
-                  selected={members}
-                  groupOnly={groupOnly}
-                  playing={playing}
-                  onGroupOnly={selectGroupOnly}
-                  onMember={selectMember}
-                />
-              </div>
+              <GroupMemberPanel
+                group={group}
+                selected={members}
+                playing={playing}
+                iveTag="GROUP LIVE · 06"
+                kikiTag="GROUP LIVE · 05"
+                onGroup={selectGroup}
+                onMember={selectMember}
+              />
             </div>
               </>
             )}
@@ -1976,68 +1926,72 @@ function MemberPill({
   );
 }
 
-function MemberFilterBar({
+function GroupMemberPanel({
   group,
   selected,
-  groupOnly,
   playing,
-  onGroupOnly,
+  iveTag,
+  kikiTag,
+  onGroup,
   onMember,
 }: {
   group: GroupFilter;
   selected: string[];
-  groupOnly: GroupOnlyFilter;
   playing: Video | null;
-  onGroupOnly: (group: Exclude<GroupFilter, "all">) => void;
+  iveTag: string;
+  kikiTag: string;
+  onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
 }) {
-  const showIve = group === "all" || group === "IVE";
-  const showKiki = group === "all" || group === "KiiiKiii";
   return (
-    <div className="flex items-center justify-between gap-2 overflow-x-auto">
-      {showIve ? (
-        <>
-          <MemberPill
-            name="단체"
-            ariaLabel="IVE 단체"
-            color={signatureColor("IVE")}
-            active={groupOnly === "IVE"}
-            lit={Boolean(playing && videoHasSignature(playing, "IVE") && isGroupLive(playing))}
-            onClick={() => onGroupOnly("IVE")}
-          />
-          {IVE_MEMBERS.map((name) => (
-            <MemberPill
-              key={name}
-              name={name}
-              active={selected.includes(name)}
-              lit={videoHasSignature(playing, name)}
-              onClick={() => onMember(name)}
-            />
-          ))}
-        </>
-      ) : null}
-      {showIve && showKiki ? <span className="h-6 w-px shrink-0 bg-white/10" aria-hidden="true" /> : null}
-      {showKiki ? (
-        <>
-          <MemberPill
-            name="단체"
-            ariaLabel="KiiiKiii 단체"
-            color={signatureColor("KiiiKiii")}
-            active={groupOnly === "KiiiKiii"}
-            lit={Boolean(playing && videoHasSignature(playing, "KiiiKiii") && isGroupLive(playing))}
-            onClick={() => onGroupOnly("KiiiKiii")}
-          />
-          {KIIIKIII_MEMBERS.map((name) => (
-            <MemberPill
-              key={name}
-              name={name}
-              active={selected.includes(name)}
-              lit={videoHasSignature(playing, name)}
-              onClick={() => onMember(name)}
-            />
-          ))}
-        </>
-      ) : null}
+    <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
+      <div className="mb-3.5 grid grid-cols-2 gap-4 border-b border-white/10 pb-3.5">
+        <GroupTile
+          title="IVE"
+          tone="ive"
+          tag={iveTag}
+          active={group === "IVE"}
+          lit={videoHasSignature(playing, "IVE")}
+          onClick={() => onGroup("IVE")}
+        />
+        <GroupTile
+          title="KiiiKiii"
+          tone="kiki"
+          tag={kikiTag}
+          active={group === "KiiiKiii"}
+          lit={videoHasSignature(playing, "KiiiKiii")}
+          onClick={() => onGroup("KiiiKiii")}
+        />
+      </div>
+      <MemberFilterBar group={group} selected={selected} playing={playing} onMember={onMember} />
+    </div>
+  );
+}
+
+function MemberFilterBar({
+  group,
+  selected,
+  playing,
+  onMember,
+}: {
+  group: GroupFilter;
+  selected: string[];
+  playing: Video | null;
+  onMember: (name: string) => void;
+}) {
+  const names =
+    group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [...IVE_MEMBERS, ...KIIIKIII_MEMBERS];
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {names.map((name) => (
+        <MemberPill
+          key={name}
+          name={name}
+          active={selected.includes(name)}
+          lit={videoHasSignature(playing, name)}
+          onClick={() => onMember(name)}
+        />
+      ))}
     </div>
   );
 }

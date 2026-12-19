@@ -193,21 +193,6 @@ input {
   -webkit-tap-highlight-color: transparent;
 }
 
-.category-slide {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(148 163 184 / 0.45) transparent;
-  -webkit-overflow-scrolling: touch;
-}
-
-.category-slide::-webkit-scrollbar {
-  height: 6px;
-}
-
-.category-slide::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
-  background: rgb(148 163 184 / 0.45);
-}
-
 .video-card {
   transition: box-shadow 220ms ease, transform 220ms ease;
 }
