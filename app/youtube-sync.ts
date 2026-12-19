@@ -63,10 +63,38 @@ function isUnavailableTitle(title: string | null): boolean {
   return UNAVAILABLE_TITLES.has((title ?? "").trim().toLowerCase());
 }
 
-function extractMembers(right: string): string[] {
+const UNIT_ALIASES: Array<[string, string[]]> = [
+  ["함냐즈", ["하음", "키야"]],
+  ["뽀틴즈", ["지유", "하음"]],
+  ["뽀뽀틴", ["지유", "하음", "이솔"]],
+  ["뽀틴", ["지유", "하음"]],
+  ["허수키", ["수이", "키야"]],
+  ["안녕즈", ["안유진", "장원영"]],
+];
+
+function extractMembers(text: string, group: string | null = null): string[] {
   const members: string[] = [];
-  for (const found of right.matchAll(MEMBER_PATTERN)) {
-    if (!members.includes(found[0])) members.push(found[0]);
+  const add = (name: string) => {
+    if (MEMBER_GROUP[name] && !members.includes(name)) members.push(name);
+  };
+  for (const [unit, names] of UNIT_ALIASES) {
+    if (text.includes(unit)) names.forEach(add);
+  }
+  if (text.includes("맏막즈")) {
+    if (group === "KiiiKiii") {
+      add("이솔");
+      add("키야");
+    } else if (group === "IVE") {
+      add("가을");
+      add("이서");
+    }
+  }
+  MEMBER_PATTERN.lastIndex = 0;
+  for (const found of text.matchAll(MEMBER_PATTERN)) {
+    const start = found.index ?? 0;
+    const previous = text[start - 1] ?? "";
+    if (start > 0 && /[가-힣]/.test(previous)) continue;
+    add(found[0]);
   }
   return members;
 }
@@ -80,7 +108,7 @@ function detectGroupOnly(right: string): "IVE" | "KiiiKiii" | null {
   return null;
 }
 
-function parseTitle(title: string): Pick<Video, "date" | "title" | "member" | "group"> | null {
+function parseTitle(title: string): Pick<Video, "date" | "title" | "member" | "group" | "group_live"> | null {
   const match = TITLE_PATTERN.exec(title.trim());
   if (!match) return null;
 
@@ -97,22 +125,24 @@ function parseTitle(title: string): Pick<Video, "date" | "title" | "member" | "g
     return null;
   }
 
-  const members = extractMembers(right);
+  const groupHint = detectGroupOnly(right);
+  const hostMembers = extractMembers(right, groupHint);
+  const members = [...hostMembers, ...extractMembers(rawTitle, groupHint)].filter(
+    (name, index, list) => list.indexOf(name) === index,
+  );
   const groups: string[] = [];
   for (const name of members) {
     const group = MEMBER_GROUP[name];
     if (group && !groups.includes(group)) groups.push(group);
   }
-  if (members.length === 0) {
-    const groupOnly = detectGroupOnly(right);
-    if (groupOnly) groups.push(groupOnly);
-  }
+  if (groupHint && !groups.includes(groupHint)) groups.push(groupHint);
 
   return {
     date: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
     title: rawTitle.trim(),
     member: members.length > 0 ? members.join(", ") : null,
     group: groups.length > 0 ? groups.join(", ") : null,
+    group_live: Boolean(groupHint) && hostMembers.length === 0,
   };
 }
 
@@ -173,11 +203,17 @@ function parseRssEntries(xml: string): Video[] {
     seen.add(videoId);
 
     const parsed = rawTitle ? parseTitle(rawTitle) : null;
+    const description = tagValue(entry, "media:description") ?? "";
+    const members = [
+      ...(parsed?.member ? parsed.member.split(",").map((name) => name.trim()) : []),
+      ...extractMembers(description, parsed?.group ?? null),
+    ].filter((name, index, list) => name && list.indexOf(name) === index);
     videos.push({
       date: parsed?.date ?? publishedDate(tagValue(entry, "published")),
       title: parsed?.title ?? rawTitle ?? videoId,
-      member: parsed?.member ?? null,
+      member: members.length > 0 ? members.join(", ") : null,
       group: parsed?.group ?? null,
+      group_live: parsed?.group_live ?? false,
       video_id: videoId,
       duration: null,
       thumbnail_url:

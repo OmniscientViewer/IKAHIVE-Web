@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "전지적시청자의시점",
-  description: "IVE, KiiiKiii Berriz Live Archive",
+  description: "IVE,KiiiKiii Archiving Site",
 };
 
 const themeScript = `(function(){try{document.documentElement.classList.add("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.add("dark")}})();`;

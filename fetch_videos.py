@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yt_dlp
 
+from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
+
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
 CHANNEL_VIDEOS_URL = f"https://www.youtube.com/{CHANNEL_HANDLE}/videos"
@@ -21,22 +23,6 @@ CHANNEL_STREAMS_URL = f"https://www.youtube.com/{CHANNEL_HANDLE}/streams"
 OUTPUT_PATH = Path(__file__).with_name("videos.json")
 UNAVAILABLE_TITLES = {"[private video]", "[deleted video]", "[unavailable video]"}
 
-MEMBER_GROUP = {
-    "안유진": "IVE",
-    "가을": "IVE",
-    "레이": "IVE",
-    "장원영": "IVE",
-    "리즈": "IVE",
-    "이서": "IVE",
-    "지유": "KiiiKiii",
-    "이솔": "KiiiKiii",
-    "수이": "KiiiKiii",
-    "하음": "KiiiKiii",
-    "키야": "KiiiKiii",
-}
-
-# Longer names first so a future short alias cannot steal a longer match.
-_MEMBER_PATTERN = re.compile("|".join(sorted(MEMBER_GROUP, key=len, reverse=True)))
 _TITLE_PATTERN = re.compile(r"^(\d{6})\s*(.*?)\s*\|\|\s*(.+)$")
 _GROUP_ALIASES = (
     ("kiiikiii", "KiiiKiii"),
@@ -92,32 +78,27 @@ def parse_title(title: str) -> dict | None:
     except ValueError:
         return None
 
-    members = extract_members(right)
+    group_hint = detect_group_only(right)
+    members = merge_members(extract_members(right, group_hint), extract_members(raw_title, group_hint))
     groups: list[str] = []
     for name in members:
         group = MEMBER_GROUP[name]
         if group not in groups:
             groups.append(group)
 
-    if not members:
-        group_only = detect_group_only(right)
-        if group_only:
-            groups.append(group_only)
+    if not members and group_hint:
+        groups.append(group_hint)
+    elif group_hint and group_hint not in groups:
+        groups.append(group_hint)
 
+    host_members = extract_members(right, group_hint)
     return {
         "date": date,
         "title": raw_title.strip(),
-        "member": ", ".join(members) if members else None,
+        "member": format_members(members),
         "group": ", ".join(groups) if groups else None,
+        "group_live": bool(group_hint) and not host_members,
     }
-
-
-def extract_members(right: str) -> list[str]:
-    members: list[str] = []
-    for found in _MEMBER_PATTERN.findall(right):
-        if found not in members:
-            members.append(found)
-    return members
 
 
 def detect_group_only(right: str) -> str | None:
@@ -239,14 +220,27 @@ def build_record(info: dict) -> dict:
     parsed = parse_title(raw_title)
     if parsed is None:
         print(f"parse failed: {raw_title}", file=sys.stderr)
-        parsed = {"date": None, "title": raw_title, "member": None, "group": None}
+        parsed = {"date": None, "title": raw_title, "member": None, "group": None, "group_live": False}
+
+    description = info.get("description") or ""
+    members = merge_members(
+        [name.strip() for name in (parsed["member"] or "").split(",") if name.strip()],
+        extract_members(parsed["title"], parsed["group"]),
+        extract_members(description, parsed["group"]),
+    )
+    groups = [part.strip() for part in (parsed["group"] or "").split(",") if part.strip()]
+    for name in members:
+        group = MEMBER_GROUP[name]
+        if group not in groups:
+            groups.append(group)
 
     duration = info.get("duration")
     return {
         "date": parsed["date"],
         "title": parsed["title"],
-        "member": parsed["member"],
-        "group": parsed["group"],
+        "member": format_members(members),
+        "group": ", ".join(groups) if groups else None,
+        "group_live": bool(parsed.get("group_live")),
         "video_id": info.get("id"),
         "duration": int(duration) if isinstance(duration, (int, float)) else None,
         "thumbnail_url": best_thumbnail(info),

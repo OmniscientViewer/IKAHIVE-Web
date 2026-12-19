@@ -10,7 +10,30 @@ export type Video = {
   video_id: string;
   duration: number | null;
   thumbnail_url: string | null;
+  group_live?: boolean;
 };
+
+export type ContentVideo = Video & {
+  category: string;
+};
+
+export type SnsPost = {
+  id: string;
+  group: string;
+  platform: "Instagram" | "X" | "Berriz" | string;
+  media_type: "photo" | "video" | string;
+  title: string;
+  caption: string;
+  date: string | null;
+  member: string | null;
+  thumbnail_url: string | null;
+  media_url: string | null;
+  embed_url: string | null;
+  video_id: string | null;
+  post_url: string;
+};
+
+export type SectionTab = "contents" | "youtube" | "berriz" | "sns";
 
 type CommentItem = {
   id: string;
@@ -22,8 +45,8 @@ type CommentItem = {
 
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
-const IVE_MEMBERS = ["안유진", "가을", "레이", "장원영", "리즈", "이서"] as const;
-const KIIIKIII_MEMBERS = ["이솔", "수이", "지유", "하음", "키야"] as const;
+const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
+const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
 const YEAR_TABS = ["2026", "2025"] as const;
 const FAVORITES_KEY = "archive-favorites";
 const PROGRESS_KEY = "archive-progress";
@@ -37,6 +60,75 @@ type GroupFilter = "all" | "IVE" | "KiiiKiii";
 type SortOrder = "newest" | "oldest";
 type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
+type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other";
+type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
+type SnsPlatform = "all" | "Instagram" | "X" | "Berriz";
+type SnsMedia = "all" | "photo" | "video";
+
+const SNS_PLATFORMS: Array<{ id: SnsPlatform; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "Instagram", label: "Instagram" },
+  { id: "X", label: "X" },
+  { id: "Berriz", label: "Berriz" },
+];
+
+const SNS_MEDIA: Array<{ id: SnsMedia; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "photo", label: "Photo" },
+  { id: "video", label: "Video" },
+];
+
+const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "mv", label: "MV" },
+  { id: "stage", label: "Stage" },
+  { id: "original", label: "Original Contents" },
+  { id: "album", label: "Album" },
+  { id: "other", label: "Etc" },
+];
+
+const ALBUM_KEYWORDS = [
+  "album",
+  "revive",
+  "secret",
+  "empathy",
+  "switch",
+  "i've mine",
+  "ive mine",
+  "i've ive",
+  "ive ive",
+  "after like",
+  "love dive",
+  "eleven",
+  "delulu",
+  "uncut gem",
+  "dancing alone",
+];
+
+const STAGE_PLAYLISTS = ["ive stage", "kk'stage", "dance archive", "choreography"];
+const MV_PLAYLISTS = ["mv", "music video"];
+
+const ORIGINAL_KEYWORDS = [
+  "ive on",
+  "ive off",
+  "ive log",
+  "1,2,3 ive",
+  "inside ive",
+  "dive into ive",
+  "ive's week",
+  "ive-minute",
+  "앜아이브",
+  "키키팡팡",
+  "poiiint",
+  "kiiipoii",
+  "kiiiword",
+  "티키타카",
+  "kiiick it",
+  "behind the scenes",
+  "whykiiikiii",
+  "kiiideo",
+  "festiiival",
+];
 
 type YoutubePlayer = {
   loadVideoById: (videoId: string) => void;
@@ -74,7 +166,7 @@ declare global {
   }
 }
 
-function memberNames(video: Video): string[] {
+function memberNames(video: { member: string | null }): string[] {
   if (!video.member) return [];
   return video.member
     .split(/[,/&·、|]+/)
@@ -82,8 +174,34 @@ function memberNames(video: Video): string[] {
     .filter(Boolean);
 }
 
+function isSnsGroupPost(post: SnsPost): boolean {
+  const names = memberNames(post);
+  if (names.length === 0) return true;
+  const roster = post.group === "KiiiKiii" ? KIIIKIII_MEMBERS : post.group === "IVE" ? IVE_MEMBERS : null;
+  return Boolean(roster && roster.every((name) => names.includes(name)));
+}
+
+function snsMemberLabel(post: SnsPost): string {
+  const names = memberNames(post);
+  if (names.length > 0) return names.join(", ");
+  return post.group || "그룹";
+}
+
+function snsMediaSrc(post: SnsPost): string | null {
+  if (post.media_type === "photo") return post.thumbnail_url || post.media_url;
+  return post.media_url || post.thumbnail_url;
+}
+
+function isLocalVideo(url: string | null): boolean {
+  return Boolean(url && /\.(mp4|webm|ogg)(\?|$)/i.test(url));
+}
+
 function isGroupLive(video: Video): boolean {
-  return memberNames(video).length === 0;
+  if (typeof video.group_live === "boolean") return video.group_live;
+  const names = memberNames(video);
+  if (names.length === 0) return true;
+  const roster = video.group === "KiiiKiii" ? KIIIKIII_MEMBERS : video.group === "IVE" ? IVE_MEMBERS : null;
+  return Boolean(roster && roster.every((name) => names.includes(name)));
 }
 
 function groupTone(group: string | null): Tone {
@@ -110,12 +228,22 @@ function signatureColor(name: string): string {
   return SIGNATURE_COLORS[name] ?? "#A1A1AA";
 }
 
-function protagonistName(video: Video, preferredMember: string | null = null): string {
+function protagonistName(video: Video, preferredMember: string | string[] | null = null): string {
   return playlistSubject(video, preferredMember);
 }
 
-function protagonistColor(video: Video, preferredMember: string | null = null): string {
+function protagonistColor(video: Video, preferredMember: string | string[] | null = null): string {
   return signatureColor(protagonistName(video, preferredMember));
+}
+
+function toggleMemberName(list: string[], name: string): string[] {
+  return list.includes(name) ? list.filter((item) => item !== name) : [...list, name];
+}
+
+function matchesSelectedMembers(video: { member: string | null }, selected: string[]): boolean {
+  if (selected.length === 0) return true;
+  const names = memberNames(video);
+  return selected.every((name) => names.includes(name));
 }
 
 function videoHasSignature(video: Video | null, name: string): boolean {
@@ -186,15 +314,85 @@ function toChoseong(value: string): string {
     .join("");
 }
 
+function contentCategory(video: Video): string | null {
+  return "category" in video && typeof (video as ContentVideo).category === "string"
+    ? (video as ContentVideo).category
+    : null;
+}
+
+function uniqueByVideoId<T extends Video>(list: T[]): T[] {
+  const seen = new Set<string>();
+  const unique: T[] = [];
+  for (const item of list) {
+    if (seen.has(item.video_id)) continue;
+    seen.add(item.video_id);
+    unique.push(item);
+  }
+  return unique;
+}
+
+function isStageTitle(title: string): boolean {
+  return /직캠|fancam|face\s?cam|페이스캠|full\s?cam|풀캠|dance practice|choreography|안무|음악중심|인기가요|뮤직뱅크|music bank|music core|mcountdown|엠카|stagemix|교차편집|encore|앵콜|performance|무대|\bstage\b|live performance/i.test(
+    title,
+  );
+}
+
+function isMvTitle(title: string): boolean {
+  if (/\bmv\b|music video/i.test(title)) return true;
+  if (!/teaser|trailer|티저/i.test(title)) return false;
+  if (/dance practice|choreography|안무|직캠|fancam|face\s?cam|greetings|dvd|blu-?ray|concert|tour|kcon/i.test(title)) {
+    return false;
+  }
+  return /['‘’「『].+['‘’」』]/.test(title);
+}
+
+function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
+  const title = video.title ?? "";
+  const playlist = video.category.trim().toLowerCase();
+  const behind = /behind|비하인드/i.test(title);
+
+  if (!behind && isStageTitle(title) && !/\bmv\b|music video/i.test(title)) return "stage";
+  if (!behind && isMvTitle(title)) return "mv";
+  if (MV_PLAYLISTS.includes(playlist) || playlist === "looks can kill" && isMvTitle(title)) return "mv";
+  if (STAGE_PLAYLISTS.some((name) => playlist.includes(name))) return "stage";
+  if (playlist === "looks can kill") {
+    if (isStageTitle(title)) return "stage";
+    if (isMvTitle(title)) return "mv";
+    return "original";
+  }
+  if (ALBUM_KEYWORDS.some((keyword) => playlist.includes(keyword)) || /\bep\b/.test(playlist)) return "album";
+  if (ORIGINAL_KEYWORDS.some((keyword) => playlist.includes(keyword)) || playlist.includes("special clip")) {
+    return "original";
+  }
+  return "other";
+}
+
+function bucketLabel(bucket: ContentBucket): string | null {
+  if (bucket === "all") return null;
+  return CONTENT_BUCKETS.find((item) => item.id === bucket)?.label ?? null;
+}
+
+function categoriesFor(contents: ContentVideo[], group: GroupFilter, bucket: ContentBucket): string[] {
+  const names: string[] = [];
+  for (const item of contents) {
+    if (group !== "all" && item.group !== group) continue;
+    if (bucket !== "all" && classifyContent(item) !== bucket) continue;
+    if (!names.includes(item.category)) names.push(item.category);
+  }
+  return names;
+}
+
 function searchHaystack(video: Video): string {
   const date = video.date ?? "";
   const dotted = date ? formatDate(date) : "";
   const compact = date.replaceAll("-", "");
   const yymmdd = compact.slice(2);
+  const category = contentCategory(video);
   return [
     video.title,
     video.group ?? "",
     video.member ?? "",
+    category ?? "",
     date,
     dotted,
     compact,
@@ -210,6 +408,13 @@ function matchesQuery(video: Video, query: string): boolean {
   const haystack = searchHaystack(video);
   if (haystack.includes(query)) return true;
   return toChoseong(haystack).includes(query.replaceAll(" ", ""));
+}
+
+function matchesTitle(video: Video, query: string): boolean {
+  if (!query) return true;
+  const title = video.title.toLowerCase();
+  if (title.includes(query)) return true;
+  return toChoseong(title).includes(query.replaceAll(" ", ""));
 }
 
 function isRecent(date: string | null, today: string): boolean {
@@ -231,18 +436,27 @@ function sortVideos(list: Video[], sort: SortOrder): Video[] {
   });
 }
 
-function playlistSubject(video: Video, preferredMember: string | null): string {
+function playlistSubject(video: Video, preferredMember: string | string[] | null): string {
+  const category = contentCategory(video);
+  if (category) return category;
   if (isGroupLive(video)) return video.group ?? "그룹";
   const names = memberNames(video);
-  if (preferredMember && names.includes(preferredMember)) return preferredMember;
+  const preferred = Array.isArray(preferredMember) ? preferredMember[0] : preferredMember;
+  if (preferred && names.includes(preferred)) return preferred;
   return names[0] ?? video.group ?? "그룹";
 }
 
-function buildPlaylist(video: Video, videos: Video[], sort: SortOrder, preferredMember: string | null): Video[] {
+function buildPlaylist(video: Video, videos: Video[], sort: SortOrder, preferredMember: string | string[] | null): Video[] {
   return buildPlaylistForTab(playlistSubject(video, preferredMember), videos, sort);
 }
 
 function buildPlaylistForTab(tab: string, videos: Video[], sort: SortOrder): Video[] {
+  if (videos.some((item) => contentCategory(item))) {
+    return sortVideos(
+      uniqueByVideoId(videos.filter((item) => contentCategory(item) === tab)),
+      sort,
+    );
+  }
   if (tab === "IVE" || tab === "KiiiKiii") {
     return sortVideos(
       videos.filter((item) => item.group === tab && isGroupLive(item)),
@@ -256,15 +470,19 @@ function buildPlaylistForTab(tab: string, videos: Video[], sort: SortOrder): Vid
 }
 
 function playlistTabsFor(video: Video): string[] {
+  const category = contentCategory(video);
+  if (category) return [category];
   if (video.group === "IVE") return ["IVE", ...IVE_MEMBERS];
   if (video.group === "KiiiKiii") return ["KiiiKiii", ...KIIIKIII_MEMBERS];
   return [];
 }
 
-function syncVideoParam(videoId: string | null) {
+function syncVideoParam(videoId: string | null, tab: SectionTab) {
   const url = new URL(window.location.href);
   if (videoId) url.searchParams.set("v", videoId);
   else url.searchParams.delete("v");
+  if (tab === "berriz") url.searchParams.delete("tab");
+  else url.searchParams.set("tab", tab);
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
@@ -307,17 +525,47 @@ function loadYoutubeApi(): Promise<YoutubeNamespace> {
 
 export function Gallery({
   videos,
+  contents,
+  youtubeLives,
+  snsPosts,
   initialVideoId,
+  initialTab,
   today,
   lastUpdated,
 }: {
   videos: Video[];
+  contents: ContentVideo[];
+  youtubeLives: Video[];
+  snsPosts: SnsPost[];
   initialVideoId: string | null;
+  initialTab: SectionTab;
   today: string;
   lastUpdated: string | null;
 }) {
+  const initialContent =
+    contents.find((video) => video.video_id === initialVideoId) ?? null;
+  const initialBerriz = videos.find((video) => video.video_id === initialVideoId) ?? null;
+  const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
+  const [section, setSection] = useState<SectionTab>(() => {
+    if (initialTab === "contents" || initialTab === "youtube" || initialTab === "sns") return initialTab;
+    if (initialContent && !initialBerriz && !initialYoutube) return "contents";
+    if (initialYoutube && !initialBerriz) return "youtube";
+    return "berriz";
+  });
   const [group, setGroup] = useState<GroupFilter>("all");
-  const [member, setMember] = useState<string | null>(null);
+  const [members, setMembers] = useState<string[]>([]);
+  const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(null);
+  const [contentGroup, setContentGroup] = useState<GroupFilter>("all");
+  const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
+  const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
+  const [contentMembers, setContentMembers] = useState<string[]>([]);
+  const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
+  const [snsGroup, setSnsGroup] = useState<GroupFilter>("all");
+  const [snsPlatform, setSnsPlatform] = useState<SnsPlatform>("all");
+  const [snsMedia, setSnsMedia] = useState<SnsMedia>("all");
+  const [snsMembers, setSnsMembers] = useState<string[]>([]);
+  const [snsGroupOnly, setSnsGroupOnly] = useState<GroupOnlyFilter>(null);
+  const [viewingSns, setViewingSns] = useState<SnsPost | null>(null);
   const [year, setYear] = useState("all");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -329,11 +577,14 @@ export function Gallery({
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [progress, setProgress] = useState<ProgressMap>({});
   const [playing, setPlaying] = useState<Video | null>(
-    () => videos.find((video) => video.video_id === initialVideoId) ?? null,
+    () => initialBerriz ?? initialYoutube ?? initialContent,
   );
   const [autoplayNext, setAutoplayNext] = useState(true);
   const [playlistTab, setPlaylistTab] = useState<string | null>(() => {
-    const initial = videos.find((video) => video.video_id === initialVideoId) ?? null;
+    const initial =
+      videos.find((video) => video.video_id === initialVideoId) ??
+      youtubeLives.find((video) => video.video_id === initialVideoId) ??
+      null;
     return initial ? playlistSubject(initial, null) : null;
   });
   const [toast, setToast] = useState(false);
@@ -344,6 +595,8 @@ export function Gallery({
   const [myCommentIds, setMyCommentIds] = useState<string[]>([]);
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const contentSearchRef = useRef<HTMLInputElement>(null);
+  const categorySlideRef = useRef<HTMLDivElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
@@ -359,18 +612,26 @@ export function Gallery({
   autoplayRef.current = autoplayNext;
   playingRef.current = playing;
 
+  const liveVideos = section === "youtube" ? youtubeLives : videos;
+  const catalog = section === "contents" ? contents : liveVideos;
+  const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
+  const contentCategories = useMemo(
+    () => categoriesFor(contents, contentGroup, contentBucket),
+    [contents, contentGroup, contentBucket],
+  );
+
   const watchPlaylist = useMemo(() => {
     if (!playing) return [];
-    return buildPlaylist(playing, videos, sort, member);
-  }, [playing, videos, sort, member]);
+    return buildPlaylist(playing, catalog, sort, members);
+  }, [playing, catalog, sort, members]);
   playlistRef.current = watchPlaylist;
 
   const playlist = useMemo(() => {
     if (!playing || !playlistTab) return [];
-    return buildPlaylistForTab(playlistTab, videos, sort);
-  }, [playing, playlistTab, videos, sort]);
+    return buildPlaylistForTab(playlistTab, catalog, sort);
+  }, [playing, playlistTab, catalog, sort]);
 
-  const watchLabel = playing ? playlistSubject(playing, member) : "";
+  const watchLabel = playing ? playlistSubject(playing, members) : "";
   const playlistTabs = playing ? playlistTabsFor(playing) : [];
   const playingTone = groupTone(playing?.group ?? null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
@@ -398,7 +659,7 @@ export function Gallery({
     const stored = readJson<Record<string, CommentItem[]>>(COMMENTS_KEY, {});
     setComments(stored[playing.video_id] ?? []);
     setCommentText("");
-    setPlaylistTab(playlistSubject(playing, member));
+    setPlaylistTab(playlistSubject(playing, members));
   }, [playing]);
 
   useEffect(() => {
@@ -406,8 +667,8 @@ export function Gallery({
   }, [searchOpen]);
 
   useEffect(() => {
-    syncVideoParam(playing?.video_id ?? null);
-  }, [playing]);
+    syncVideoParam(playing?.video_id ?? null, section);
+  }, [playing, section]);
 
   useEffect(() => {
     if (!playing) return;
@@ -430,6 +691,10 @@ export function Gallery({
         if (searchOpen) {
           setSearchOpen(false);
           setQuery("");
+          return;
+        }
+        if (viewingSns) {
+          setViewingSns(null);
           return;
         }
         if (playing) closePlayer();
@@ -463,7 +728,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, searchOpen, playing]);
+  }, [yearOpen, searchOpen, playing, viewingSns]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -628,20 +893,82 @@ export function Gallery({
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const list = videos.filter((video) => {
+    if (section === "contents") {
+      const source = contentCategoryFilter
+        ? contents.filter((video) => video.category === contentCategoryFilter)
+        : contentBucket === "all"
+          ? uniqueContents
+          : uniqueByVideoId(contents.filter((video) => classifyContent(video) === contentBucket));
+      const list = source.filter((video) => {
+        if (recentOnly && !recentIds.includes(video.video_id)) return false;
+        if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
+        if (contentGroup !== "all" && video.group !== contentGroup) return false;
+        if (contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
+        if (!matchesSelectedMembers(video, contentMembers)) return false;
+        return matchesTitle(video, needle);
+      });
+      if (recentOnly) {
+        return [...list].sort((a, b) => recentIds.indexOf(a.video_id) - recentIds.indexOf(b.video_id));
+      }
+      return sortVideos(list, sort);
+    }
+    const list = liveVideos.filter((video) => {
       if (recentOnly && !recentIds.includes(video.video_id)) return false;
       if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
       if (group !== "all" && video.group !== group) return false;
-      if (group !== "all" && member === null && !isGroupLive(video)) return false;
+      if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
-      if (member && !memberNames(video).includes(member)) return false;
+      if (!matchesSelectedMembers(video, members)) return false;
       return matchesQuery(video, needle);
     });
     if (recentOnly) {
       return [...list].sort((a, b) => recentIds.indexOf(a.video_id) - recentIds.indexOf(b.video_id));
     }
     return sortVideos(list, sort);
-  }, [videos, group, member, year, query, sort, favoritesOnly, favoriteSet, recentOnly, recentIds]);
+  }, [
+    section,
+    videos,
+    liveVideos,
+    contents,
+    uniqueContents,
+    group,
+    members,
+    groupOnly,
+    contentGroup,
+    contentMembers,
+    contentGroupOnly,
+    contentBucket,
+    contentCategoryFilter,
+    year,
+    query,
+    sort,
+    favoritesOnly,
+    favoriteSet,
+    recentOnly,
+    recentIds,
+  ]);
+
+  const filteredSns = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const list = snsPosts.filter((post) => {
+      if (snsGroup !== "all" && post.group !== snsGroup) return false;
+      if (snsPlatform !== "all" && post.platform !== snsPlatform) return false;
+      if (snsMedia !== "all" && post.media_type !== snsMedia) return false;
+      if (snsGroupOnly && (post.group !== snsGroupOnly || !isSnsGroupPost(post))) return false;
+      if (!matchesSelectedMembers(post, snsMembers)) return false;
+      if (!needle) return true;
+      const haystack = [post.title, post.caption, post.group, post.platform, post.member ?? "", post.date ?? ""]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(needle) || toChoseong(haystack).includes(needle.replaceAll(" ", ""));
+    });
+    return [...list].sort((a, b) => {
+      const left = a.date ?? "";
+      const right = b.date ?? "";
+      if (left === right) return 0;
+      return sort === "newest" ? (left < right ? 1 : -1) : left > right ? 1 : -1;
+    });
+  }, [snsPosts, snsGroup, snsPlatform, snsMedia, snsGroupOnly, snsMembers, query, sort]);
 
   const sortedComments = useMemo(() => {
     const list = [...comments];
@@ -686,7 +1013,19 @@ export function Gallery({
 
   function resetToList() {
     setGroup("all");
-    setMember(null);
+    setMembers([]);
+    setGroupOnly(null);
+    setContentGroup("all");
+    setContentMembers([]);
+    setContentGroupOnly(null);
+    setContentBucket("all");
+    setContentCategoryFilter(null);
+    setSnsGroup("all");
+    setSnsPlatform("all");
+    setSnsMedia("all");
+    setSnsMembers([]);
+    setSnsGroupOnly(null);
+    setViewingSns(null);
     setYear("all");
     setQuery("");
     setSearchOpen(false);
@@ -697,11 +1036,103 @@ export function Gallery({
     closePlayer();
   }
 
-  function selectAll() {
-    setGroup("all");
-    setMember(null);
+  function selectSection(next: SectionTab) {
+    setSection(next);
+    setQuery("");
+    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
+    setYearOpen(false);
+    setViewingSns(null);
+    closePlayer();
+  }
+
+  function selectSnsAll() {
+    setSnsGroup("all");
+    setSnsMembers([]);
+    setSnsGroupOnly(null);
+    setViewingSns(null);
+  }
+
+  function selectSnsGroup(next: GroupFilter) {
+    setSnsGroup(next);
+    setSnsMembers([]);
+    setSnsGroupOnly(null);
+    setViewingSns(null);
+  }
+
+  function selectSnsMember(name: string) {
+    setSnsGroupOnly(null);
+    setSnsMembers((current) => toggleMemberName(current, name));
+    setViewingSns(null);
+  }
+
+  function selectSnsGroupOnly(next: Exclude<GroupFilter, "all">) {
+    setSnsMembers([]);
+    setSnsGroup(next);
+    setSnsGroupOnly((current) => (current === next ? null : next));
+    setViewingSns(null);
+  }
+
+  function selectAll() {
+    setGroup("all");
+    setMembers([]);
+    setGroupOnly(null);
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    closePlayer();
+  }
+
+  function selectContentAll() {
+    setContentGroup("all");
+    setContentMembers([]);
+    setContentGroupOnly(null);
+    setContentBucket("all");
+    setContentCategoryFilter(null);
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    closePlayer();
+  }
+
+  function selectContentGroup(next: GroupFilter) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setContentGroup(next);
+    setContentMembers([]);
+    setContentGroupOnly(null);
+    setContentCategoryFilter(null);
+    closePlayer();
+  }
+
+  function selectContentMember(name: string) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setContentGroupOnly(null);
+    setContentMembers((current) => toggleMemberName(current, name));
+    closePlayer();
+  }
+
+  function selectContentGroupOnly(next: Exclude<GroupFilter, "all">) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setContentMembers([]);
+    setContentGroup(next);
+    setContentGroupOnly((current) => (current === next ? null : next));
+    closePlayer();
+  }
+
+  function selectContentBucket(next: ContentBucket) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setContentBucket(next);
+    setContentCategoryFilter(null);
+    closePlayer();
+  }
+
+  function selectContentCategory(name: string) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setContentCategoryFilter((current) => (current === name ? null : name));
     closePlayer();
   }
 
@@ -709,7 +1140,8 @@ export function Gallery({
     setFavoritesOnly(true);
     setRecentOnly(false);
     setGroup("all");
-    setMember(null);
+    setMembers([]);
+    setGroupOnly(null);
     closePlayer();
   }
 
@@ -717,7 +1149,8 @@ export function Gallery({
     setRecentOnly((value) => !value);
     setFavoritesOnly(false);
     setGroup("all");
-    setMember(null);
+    setMembers([]);
+    setGroupOnly(null);
     closePlayer();
   }
 
@@ -725,30 +1158,52 @@ export function Gallery({
     setFavoritesOnly(false);
     setRecentOnly(false);
     setGroup(next);
-    setMember(null);
+    setMembers([]);
+    setGroupOnly(null);
     closePlayer();
   }
 
-  function selectMember(name: string, nextGroup: Exclude<GroupFilter, "all">) {
-    if (member === name) {
-      setMember(null);
-      closePlayer();
-      return;
-    }
+  function selectMember(name: string) {
     setFavoritesOnly(false);
     setRecentOnly(false);
-    setGroup(nextGroup);
-    setMember(name);
+    setGroupOnly(null);
+    setMembers((current) => toggleMemberName(current, name));
+    closePlayer();
+  }
+
+  function selectGroupOnly(next: Exclude<GroupFilter, "all">) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setMembers([]);
+    setGroup(next);
+    setGroupOnly((current) => (current === next ? null : next));
     closePlayer();
   }
 
   function jumpToBadge(name: string) {
+    if (section === "contents") {
+      const nextGroup = memberGroup(name);
+      if (nextGroup) {
+        selectContentMember(name);
+        return;
+      }
+      if (name === "IVE" || name === "KiiiKiii") {
+        selectContentGroup(name);
+        return;
+      }
+      setFavoritesOnly(false);
+      setRecentOnly(false);
+      setContentCategoryFilter(name);
+      closePlayer();
+      return;
+    }
     const nextGroup = memberGroup(name);
     if (nextGroup) {
       setFavoritesOnly(false);
       setRecentOnly(false);
       setGroup(nextGroup);
-      setMember(name);
+      setGroupOnly(null);
+      setMembers([name]);
       closePlayer();
       return;
     }
@@ -756,7 +1211,8 @@ export function Gallery({
       setFavoritesOnly(false);
       setRecentOnly(false);
       setGroup(name);
-      setMember(null);
+      setMembers([]);
+      setGroupOnly(null);
       closePlayer();
     }
   }
@@ -791,7 +1247,10 @@ export function Gallery({
 
   async function sharePlaying() {
     if (!playing) return;
-    const url = `${window.location.origin}/?v=${playing.video_id}`;
+    const url =
+      section === "berriz"
+        ? `${window.location.origin}/?v=${playing.video_id}`
+        : `${window.location.origin}/?tab=${section}&v=${playing.video_id}`;
     try {
       await navigator.clipboard.writeText(url);
       setToast(true);
@@ -849,17 +1308,49 @@ export function Gallery({
 
   const yearLabel = year === "all" ? "전체 연도" : year;
   const focusMode = playing !== null;
-  const filterParts = [
-    group !== "all" ? group : null,
-    member,
-    year !== "all" ? year : null,
-    query.trim() ? query.trim() : null,
-  ].filter((part): part is string => Boolean(part));
+  const filterParts = (
+    section === "contents"
+      ? [
+          contentGroup !== "all" ? contentGroup : null,
+          contentGroupOnly ? `${contentGroupOnly} 단체` : null,
+          contentMembers.length > 0 ? contentMembers.join(" + ") : null,
+          bucketLabel(contentBucket),
+          contentCategoryFilter,
+          query.trim() ? query.trim() : null,
+        ]
+      : section === "sns"
+        ? [
+            snsGroup !== "all" ? snsGroup : null,
+            snsGroupOnly ? `${snsGroupOnly} 단체` : null,
+            snsMembers.length > 0 ? snsMembers.join(" + ") : null,
+            snsPlatform !== "all" ? snsPlatform : null,
+            snsMedia !== "all" ? (snsMedia === "photo" ? "Photo" : "Video") : null,
+            query.trim() ? query.trim() : null,
+          ]
+        : [
+            group !== "all" ? group : null,
+            groupOnly ? `${groupOnly} 단체` : null,
+            members.length > 0 ? members.join(" + ") : null,
+            year !== "all" ? year : null,
+            query.trim() ? query.trim() : null,
+          ]
+  ).filter((part): part is string => Boolean(part));
   const filterActive = filterParts.length > 0;
 
   function resetFilters() {
     setGroup("all");
-    setMember(null);
+    setMembers([]);
+    setGroupOnly(null);
+    setContentGroup("all");
+    setContentMembers([]);
+    setContentGroupOnly(null);
+    setContentBucket("all");
+    setContentCategoryFilter(null);
+    setSnsGroup("all");
+    setSnsPlatform("all");
+    setSnsMedia("all");
+    setSnsMembers([]);
+    setSnsGroupOnly(null);
     setYear("all");
     setQuery("");
     setSearchOpen(false);
@@ -931,7 +1422,7 @@ export function Gallery({
                 />
               </span>
               <span className="mt-1.5 block text-[11px] font-medium tracking-[0.18em] text-[var(--text-muted)] sm:text-[12px]">
-                IVE,KiiiKiii Berriz Live Archive · Total {videos.length}
+                IVE,KiiiKiii Archiving Site
               </span>
             </button>
           )}
@@ -963,13 +1454,214 @@ export function Gallery({
         {focusMode ? null : (
           <div className="border-t border-slate-200/70 py-3 dark:border-zinc-700/70">
             <div
+              className="mx-auto mb-3 flex w-full max-w-5xl items-center justify-center gap-2 px-6 lg:px-10"
+              role="tablist"
+              aria-label="상위 메뉴"
+            >
+              <Chip active={section === "contents"} onClick={() => selectSection("contents")} tone="sky">
+                Contents
+              </Chip>
+              <Chip active={section === "youtube"} onClick={() => selectSection("youtube")} tone="rose">
+                Youtube live
+              </Chip>
+              <Chip active={section === "berriz"} onClick={() => selectSection("berriz")} tone="rose">
+                Berriz live
+              </Chip>
+              <Chip active={section === "sns"} onClick={() => selectSection("sns")} tone="lavender">
+                Sns
+              </Chip>
+            </div>
+            {section === "sns" ? (
+              <>
+                <div
+                  className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 lg:px-10"
+                  role="toolbar"
+                  aria-label="Sns 그룹, 정렬"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Chip
+                      active={snsGroup === "all" && snsMembers.length === 0 && snsGroupOnly === null}
+                      onClick={selectSnsAll}
+                      tone="rose"
+                    >
+                      전체
+                    </Chip>
+                    <Chip active={snsGroup === "IVE"} onClick={() => selectSnsGroup("IVE")} tone="rose">
+                      IVE
+                    </Chip>
+                    <Chip active={snsGroup === "KiiiKiii"} onClick={() => selectSnsGroup("KiiiKiii")} tone="sky">
+                      KiiiKiii
+                    </Chip>
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
+                    <Chip active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
+                      최신순
+                    </Chip>
+                    <Chip active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
+                      오래된순
+                    </Chip>
+                  </div>
+                </div>
+                <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
+                  {SNS_PLATFORMS.map((platform) => (
+                    <Chip
+                      key={platform.id}
+                      active={snsPlatform === platform.id}
+                      onClick={() => {
+                        setSnsPlatform(platform.id);
+                        setViewingSns(null);
+                      }}
+                      tone={platform.id === "X" ? "sky" : platform.id === "Berriz" ? "emerald" : "rose"}
+                    >
+                      {platform.label}
+                    </Chip>
+                  ))}
+                </div>
+                <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
+                  {SNS_MEDIA.map((media) => (
+                    <Chip
+                      key={media.id}
+                      active={snsMedia === media.id}
+                      onClick={() => {
+                        setSnsMedia(media.id);
+                        setViewingSns(null);
+                      }}
+                      tone={media.id === "video" ? "sky" : "lavender"}
+                    >
+                      {media.label}
+                    </Chip>
+                  ))}
+                </div>
+                <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
+                  <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
+                    <MemberFilterBar
+                      group={snsGroup}
+                      selected={snsMembers}
+                      groupOnly={snsGroupOnly}
+                      playing={null}
+                      onGroupOnly={selectSnsGroupOnly}
+                      onMember={selectSnsMember}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : section === "contents" ? (
+              <>
+                <div
+                  className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 lg:px-10"
+                  role="toolbar"
+                  aria-label="컨텐츠 그룹, 정렬, 검색"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Chip
+                      active={
+                        contentGroup === "all" &&
+                        contentMembers.length === 0 &&
+                        contentGroupOnly === null &&
+                        !favoritesOnly &&
+                        !recentOnly
+                      }
+                      onClick={selectContentAll}
+                      tone="rose"
+                    >
+                      전체
+                    </Chip>
+                    <Chip active={contentGroup === "IVE"} onClick={() => selectContentGroup("IVE")} tone="rose">
+                      IVE
+                    </Chip>
+                    <Chip active={contentGroup === "KiiiKiii"} onClick={() => selectContentGroup("KiiiKiii")} tone="sky">
+                      KiiiKiii
+                    </Chip>
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
+                    <Chip active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
+                      최신순
+                    </Chip>
+                    <Chip active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
+                      오래된순
+                    </Chip>
+                    <label className="sr-only" htmlFor="content-title-search">
+                      컨텐츠 제목 검색
+                    </label>
+                    <input
+                      ref={contentSearchRef}
+                      id="content-title-search"
+                      value={query}
+                      onChange={(event) => setQuery(event.target.value)}
+                      placeholder="제목 검색"
+                      className="h-9 w-[min(100%,11rem)] rounded-full border border-white/10 bg-[var(--search-bg)] px-3 text-sm text-[var(--text)] outline-none transition focus:border-slate-400"
+                    />
+                    <p className="shrink-0 text-[13px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
+                      총 {filtered.length}개 영상
+                    </p>
+                  </div>
+                </div>
+                <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
+                  <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
+                    <MemberFilterBar
+                      group={contentGroup}
+                      selected={contentMembers}
+                      groupOnly={contentGroupOnly}
+                      playing={playing}
+                      onGroupOnly={selectContentGroupOnly}
+                      onMember={selectContentMember}
+                    />
+                  </div>
+                </div>
+                <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
+                  {CONTENT_BUCKETS.map((bucket) => (
+                    <Chip
+                      key={bucket.id}
+                      active={contentBucket === bucket.id}
+                      onClick={() => selectContentBucket(bucket.id)}
+                      tone={
+                        bucket.id === "album"
+                          ? "lavender"
+                          : bucket.id === "original"
+                            ? "sky"
+                            : bucket.id === "stage"
+                              ? "emerald"
+                              : "rose"
+                      }
+                    >
+                      {bucket.label}
+                    </Chip>
+                  ))}
+                </div>
+                {contentBucket !== "all" ? (
+                  <div className="mx-auto mt-3 w-full max-w-5xl px-6 lg:px-10">
+                    <div className="rounded-2xl border border-white/15 bg-white/[0.04] px-3 py-3 backdrop-blur-md">
+                      <div
+                        ref={categorySlideRef}
+                        className="category-slide flex items-center gap-2 overflow-x-auto pb-1"
+                      >
+                        {contentCategories.map((name) => (
+                          <Chip
+                            key={name}
+                            active={contentCategoryFilter === name}
+                            onClick={() => selectContentCategory(name)}
+                            tone={
+                              contents.find((item) => item.category === name)?.group === "KiiiKiii" ? "sky" : "rose"
+                            }
+                          >
+                            {name}
+                          </Chip>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              <>
+            <div
               className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-10"
               role="toolbar"
               aria-label="전체, 찜, 정렬, 연도"
             >
               <div className="flex items-center gap-2 justify-self-start">
                 <Chip
-                  active={group === "all" && member === null && !favoritesOnly && !recentOnly}
+                  active={group === "all" && members.length === 0 && groupOnly === null && !favoritesOnly && !recentOnly}
                   onClick={selectAll}
                   tone="rose"
                 >
@@ -1048,29 +1740,18 @@ export function Gallery({
                     onClick={() => selectGroup("KiiiKiii")}
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2 overflow-x-auto">
-                  {IVE_MEMBERS.map((name) => (
-                    <MemberPill
-                      key={name}
-                      name={name}
-                      active={member === name}
-                      lit={videoHasSignature(playing, name)}
-                      onClick={() => selectMember(name, "IVE")}
-                    />
-                  ))}
-                  <span className="h-6 w-px shrink-0 bg-white/10" aria-hidden="true" />
-                  {KIIIKIII_MEMBERS.map((name) => (
-                    <MemberPill
-                      key={name}
-                      name={name}
-                      active={member === name}
-                      lit={videoHasSignature(playing, name)}
-                      onClick={() => selectMember(name, "KiiiKiii")}
-                    />
-                  ))}
-                </div>
+                <MemberFilterBar
+                  group={group}
+                  selected={members}
+                  groupOnly={groupOnly}
+                  playing={playing}
+                  onGroupOnly={selectGroupOnly}
+                  onMember={selectMember}
+                />
               </div>
             </div>
+              </>
+            )}
           </div>
         )}
       </header>
@@ -1089,11 +1770,12 @@ export function Gallery({
                 <div className="space-y-3 px-5 py-4">
                     <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playing.title}</h2>
                     <div className="flex flex-wrap items-center gap-2">
-                      {(memberNames(playing).length > 0 ? memberNames(playing) : [playing.group ?? "그룹"]).map(
-                        (name) => (
-                          <SignatureBadge key={name} name={name} lit onClick={() => jumpToBadge(name)} />
-                        ),
-                      )}
+                      {(memberNames(playing).length > 0
+                        ? memberNames(playing)
+                        : [playing.group ?? "그룹"]
+                      ).map((name) => (
+                        <SignatureBadge key={name} name={name} lit onClick={() => jumpToBadge(name)} />
+                      ))}
                       <span className="text-[12px] text-[var(--text-muted)]">{formatDate(playing.date)}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -1258,9 +1940,13 @@ export function Gallery({
                               aria-pressed={active}
                               onClick={() => setPlaylistTab(tab)}
                               className={`sig-tab inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 ${
-                                active || tab === protagonistName(playing, member) ? "is-lit" : ""
+                                active || tab === protagonistName(playing, members) ? "is-lit" : ""
                               }`}
-                              style={{ ["--sig-color" as string]: signatureColor(tab) }}
+                              style={{
+                                ["--sig-color" as string]: contentCategory(playing)
+                                  ? signatureColor(playing.group ?? tab)
+                                  : signatureColor(tab),
+                              }}
                             >
                               <span className="sig-dot h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
                               {tab}
@@ -1295,7 +1981,7 @@ export function Gallery({
                                 <span className="absolute top-1/2 left-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white">
                                   <PlayMark small />
                                 </span>
-                                <WatchProgress ratio={ratio} color={protagonistColor(video, member)} />
+                                <WatchProgress ratio={ratio} color={protagonistColor(video, members)} />
                               </span>
                               <span className="min-w-0">
                                 <span className="line-clamp-2 text-[15px] leading-snug font-medium text-[var(--text)]">
@@ -1317,7 +2003,17 @@ export function Gallery({
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <p className="truncate text-[13px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-              {filterActive ? `${filterParts.join(" · ")} · 총 ${filtered.length}개` : `${filtered.length}개 영상`}
+              {section === "sns"
+                ? filterActive
+                  ? `${filterParts.join(" · ")} · 총 ${filteredSns.length}개`
+                  : `총 ${filteredSns.length}개`
+                : section === "contents"
+                  ? filterActive
+                    ? `${filterParts.join(" · ")} · 총 ${filtered.length}개 영상`
+                    : `총 ${filtered.length}개 영상`
+                  : filterActive
+                    ? `${filterParts.join(" · ")} · 총 ${filtered.length}개`
+                    : `${filtered.length}개 영상`}
             </p>
             {filterActive ? (
               <button
@@ -1340,7 +2036,66 @@ export function Gallery({
           ) : null}
         </div>
 
-        {filtered.length === 0 ? (
+        {section === "sns" ? (
+          filteredSns.length === 0 ? (
+            <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
+              조건에 맞는 게시물이 없습니다.
+            </p>
+          ) : (
+            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {filteredSns.map((post) => {
+                const names = memberNames(post);
+                return (
+                  <li key={post.id}>
+                    <article className="video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)]">
+                      <button type="button" onClick={() => setViewingSns(post)} className="block w-full text-left">
+                        <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
+                          {post.thumbnail_url ? (
+                            <img
+                              src={post.thumbnail_url}
+                              alt=""
+                              loading="lazy"
+                              className="video-thumb h-full w-full object-cover"
+                            />
+                          ) : post.embed_url ? (
+                            <iframe
+                              src={post.embed_url}
+                              title={post.title}
+                              className="pointer-events-none h-full w-full"
+                            />
+                          ) : (
+                            <div className="flex h-full items-center justify-center text-sm text-[var(--text-muted)]">
+                              {post.platform}
+                            </div>
+                          )}
+                          <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white backdrop-blur-md">
+                            {post.group} · {post.platform}
+                          </span>
+                          {isRecent(post.date, today) ? (
+                            <span className="absolute top-2.5 right-2.5 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-rose-500 shadow-sm">
+                              NEW
+                            </span>
+                          ) : null}
+                          {post.media_type === "video" ? (
+                            <span className="video-play pointer-events-none absolute top-1/2 left-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md">
+                              <PlayMark />
+                            </span>
+                          ) : null}
+                        </div>
+                        <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)] sm:text-base sm:leading-6">
+                          {post.title}
+                        </h2>
+                      </button>
+                      <p className="mt-1.5 px-1 pb-1 text-[12px] tracking-tight text-[var(--text-muted)]">
+                        # {names.length > 0 ? names.join(", ") : snsMemberLabel(post)} · {formatDate(post.date)}
+                      </p>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        ) : filtered.length === 0 ? (
           <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
             조건에 맞는 영상이 없습니다.
           </p>
@@ -1353,9 +2108,11 @@ export function Gallery({
                 saved && (saved.duration || video.duration)
                   ? Math.min(100, (saved.time / (saved.duration || video.duration || 1)) * 100)
                   : 0;
-              const badges = memberNames(video).length > 0 ? memberNames(video) : [video.group ?? "그룹"];
+              const category = contentCategory(video);
+              const badges =
+                memberNames(video).length > 0 ? memberNames(video) : [video.group ?? "그룹"];
               return (
-                <li key={video.video_id}>
+                <li key={`${video.video_id}-${category ?? "berriz"}`}>
                   <article className="video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)]">
                     <button type="button" onClick={() => playVideo(video)} className="block w-full text-left">
                       <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
@@ -1365,7 +2122,7 @@ export function Gallery({
                           className="video-thumb h-full w-full object-cover"
                         />
                         <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white backdrop-blur-md">
-                          Berriz Live
+                          {category ?? (section === "youtube" ? "Youtube live" : "Berriz live")}
                         </span>
                         {isRecent(video.date, today) ? (
                           <span className="absolute top-2.5 right-2.5 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-rose-500 shadow-sm">
@@ -1380,7 +2137,10 @@ export function Gallery({
                             {duration}
                           </span>
                         ) : null}
-                        <WatchProgress ratio={ratio} color={protagonistColor(video, member)} />
+                        <WatchProgress
+                          ratio={ratio}
+                          color={protagonistColor(video, section === "contents" ? contentMembers : members)}
+                        />
                       </div>
                       <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)] sm:text-base sm:leading-6">
                         {video.title}
@@ -1415,7 +2175,7 @@ export function Gallery({
             </p>
           ) : null}
           <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
-            © STARSHIP Entertainment. All rights reserved.
+            본 사이트는 비영리를 목적으로 운영하는 팬 페이지입니다. © STARSHIP Entertainment. All rights reserved.
           </p>
         </div>
       </footer>
@@ -1425,6 +2185,83 @@ export function Gallery({
           링크가 복사되었습니다
         </div>
       ) : null}
+
+      {viewingSns ? (
+        <SnsViewer post={viewingSns} onClose={() => setViewingSns(null)} />
+      ) : null}
+    </div>
+  );
+}
+
+function SnsViewer({ post, onClose }: { post: SnsPost; onClose: () => void }) {
+  const media = snsMediaSrc(post);
+  const names = memberNames(post);
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={post.title}
+      onClick={onClose}
+    >
+      <div
+        className="surface-card relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <span className="rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white">
+            {post.group} · {post.platform}
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="닫기"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
+          >
+            <CloseMark />
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-auto bg-black">
+          {post.media_type === "video" && post.video_id ? (
+            <div className="aspect-video">
+              <iframe
+                src={`https://www.youtube.com/embed/${post.video_id}?autoplay=1&rel=0`}
+                title={post.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
+          ) : post.media_type === "video" && isLocalVideo(media) ? (
+            <video src={media ?? undefined} controls autoPlay playsInline className="mx-auto max-h-[52vh] w-full bg-black" />
+          ) : post.media_type === "video" && post.embed_url ? (
+            <iframe src={post.embed_url} title={post.title} className="h-[52vh] w-full bg-black" />
+          ) : media ? (
+            <img src={media} alt={post.title} className="mx-auto max-h-[52vh] w-full object-contain" />
+          ) : post.embed_url ? (
+            <iframe src={post.embed_url} title={post.title} className="h-[52vh] w-full bg-black" />
+          ) : (
+            <p className="px-6 py-16 text-center text-sm text-zinc-400">미리보기를 불러올 수 없습니다.</p>
+          )}
+        </div>
+        <div className="shrink-0 space-y-3 px-5 py-4">
+          <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{post.title}</h2>
+          {post.caption && post.caption !== post.title ? (
+            <p className="whitespace-pre-wrap text-[13px] leading-5 text-[var(--text-secondary)]">{post.caption}</p>
+          ) : null}
+          <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
+            # {names.length > 0 ? names.join(", ") : snsMemberLabel(post)} · {formatDate(post.date)}
+          </p>
+          <a
+            href={post.post_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+          >
+            [원본 게시물에서 보기 ↗]
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1468,24 +2305,95 @@ function MemberPill({
   active,
   lit = false,
   onClick,
+  color,
+  ariaLabel,
 }: {
   name: string;
   active: boolean;
   lit?: boolean;
   onClick: () => void;
+  color?: string;
+  ariaLabel?: string;
 }) {
   return (
     <button
       type="button"
       aria-pressed={active}
+      aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
       className="member-pill inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[16px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300"
-      style={{ ["--member-color" as string]: signatureColor(name) }}
+      style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-2 w-2 rounded-full bg-zinc-500" aria-hidden="true" />
       {name}
     </button>
+  );
+}
+
+function MemberFilterBar({
+  group,
+  selected,
+  groupOnly,
+  playing,
+  onGroupOnly,
+  onMember,
+}: {
+  group: GroupFilter;
+  selected: string[];
+  groupOnly: GroupOnlyFilter;
+  playing: Video | null;
+  onGroupOnly: (group: Exclude<GroupFilter, "all">) => void;
+  onMember: (name: string) => void;
+}) {
+  const showIve = group === "all" || group === "IVE";
+  const showKiki = group === "all" || group === "KiiiKiii";
+  return (
+    <div className="flex items-center justify-between gap-2 overflow-x-auto">
+      {showIve ? (
+        <>
+          <MemberPill
+            name="단체"
+            ariaLabel="IVE 단체"
+            color={signatureColor("IVE")}
+            active={groupOnly === "IVE"}
+            lit={Boolean(playing && videoHasSignature(playing, "IVE") && isGroupLive(playing))}
+            onClick={() => onGroupOnly("IVE")}
+          />
+          {IVE_MEMBERS.map((name) => (
+            <MemberPill
+              key={name}
+              name={name}
+              active={selected.includes(name)}
+              lit={videoHasSignature(playing, name)}
+              onClick={() => onMember(name)}
+            />
+          ))}
+        </>
+      ) : null}
+      {showIve && showKiki ? <span className="h-6 w-px shrink-0 bg-white/10" aria-hidden="true" /> : null}
+      {showKiki ? (
+        <>
+          <MemberPill
+            name="단체"
+            ariaLabel="KiiiKiii 단체"
+            color={signatureColor("KiiiKiii")}
+            active={groupOnly === "KiiiKiii"}
+            lit={Boolean(playing && videoHasSignature(playing, "KiiiKiii") && isGroupLive(playing))}
+            onClick={() => onGroupOnly("KiiiKiii")}
+          />
+          {KIIIKIII_MEMBERS.map((name) => (
+            <MemberPill
+              key={name}
+              name={name}
+              active={selected.includes(name)}
+              lit={videoHasSignature(playing, name)}
+              onClick={() => onMember(name)}
+            />
+          ))}
+        </>
+      ) : null}
+    </div>
   );
 }
 
@@ -1504,10 +2412,10 @@ function SignatureBadge({
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
       className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[12px] font-medium text-zinc-400 transition-all duration-300"
-      style={{ ["--sig-color" as string]: signatureColor(name) }}
+      style={{ ["--sig-color" as string]: signatureColor(name) === "#A1A1AA" ? "#94A3B8" : signatureColor(name) }}
     >
       <span className="sig-dot h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
-      #{name}
+      # {name}
     </button>
   );
 }
