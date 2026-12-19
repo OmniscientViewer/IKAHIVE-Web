@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-20T01:58:51",
+  "files": {
+    "contents.json": {
+      "stats": {
+        "unique_ids": 4459,
+        "rows": 5317
+      },
+      "gaps": {
+        "date_missing": [],
+        "thumb_missing": [],
+        "title_missing": [],
+        "category_missing": []
+      },
+      "buckets": {
+        "Official": 242,
+        "Original contents": 1892,
+        "MV": 61,
+        "Variety": 151,
+        "Stage": 1972,
+        "Concert": 141
+      }
+    },
+    "youtube_lives.json": {
+      "stats": {
+        "unique_ids": 104,
+        "rows": 104
+      },
+      "gaps": {
+        "date_missing": [],
+        "thumb_missing": [],
+        "title_missing": [],
+        "category_missing": []
+      }
+    },
+    "videos.json": {
+      "stats": {
+        "unique_ids": 157,
+        "rows": 157
+      },
+      "gaps": {
+        "date_missing": [],
+        "thumb_missing": [],
+        "title_missing": [],
+        "category_missing": []
+      }
+    },
+    "notices.json": {
+      "stats": {
+        "unique_ids": 20,
+        "rows": 20
+      },
+      "gaps": {
+        "date_missing": [],
+        "thumb_missing": [],
+        "title_missing": [],
+        "category_missing": []
+      }
+    },
+    "posts.json": {
+      "present": false,
+      "rows": 0
+    },
+    "catalog.json": {
+      "catalog_count": 4740,
+      "catalog_unique_ids": 4740,
+      "duplicate_catalog_ids": 0,
+      "types": {
+        "shorts": 118,
+        "contents": 4341,
+        "youtube_live": 104,
+        "berriz_live": 157,
+        "notice": 20
+      },
+      "missing_type": [],
+      "empty_category": [],
+      "empty_bucket": [],
+      "contents_missing_from_catalog": [],
+      "lives_missing_from_catalog": [],
+      "berriz_missing_from_catalog": [],
+      "notices_missing_from_catalog": [],
+      "posts_json_present": false
+    }
+  }
+}
