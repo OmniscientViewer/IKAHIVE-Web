@@ -1922,35 +1922,36 @@ export function Gallery({
                                       <div className="today-feed-tags">
                                         {tags.map((tag) => (
                                           <span key={tag} className="today-feed-tag">
-                                            <span aria-hidden="true">#</span>
-                                            {tag}
+                                            #{tag}
                                           </span>
                                         ))}
                                       </div>
                                     ) : null}
                                   </div>
                                 ) : null}
-                                <div className="today-feed-meta">
-                                  <TypeCapsule kind={kind} label={feedSourceLabel(item)} />
-                                  <span className="today-feed-time">{formatRelativeTime(item.publishedAt, nowMs)}</span>
-                                </div>
-                                <div className="today-feed-people">
-                                  {people.mode === "members"
-                                    ? people.names.map((name) => (
-                                        <button
-                                          key={name}
-                                          type="button"
-                                          onClick={() => focusArchiveMember(name, item)}
-                                          className="today-feed-chip"
-                                        >
-                                          {name}
-                                        </button>
-                                      ))
-                                    : people.names.map((name) => (
-                                        <span key={name} className="today-feed-chip is-group">
-                                          {name}
-                                        </span>
-                                      ))}
+                                <div className="today-feed-foot">
+                                  <div className="today-feed-people">
+                                    {people.mode === "members"
+                                      ? people.names.map((name) => (
+                                          <button
+                                            key={name}
+                                            type="button"
+                                            onClick={() => focusArchiveMember(name, item)}
+                                            className="today-feed-chip"
+                                          >
+                                            {name}
+                                          </button>
+                                        ))
+                                      : people.names.map((name) => (
+                                          <span key={name} className="today-feed-chip is-group">
+                                            {name}
+                                          </span>
+                                        ))}
+                                  </div>
+                                  <div className="today-feed-meta">
+                                    <TypeCapsule kind={kind} label={feedSourceLabel(item)} />
+                                    <span className="today-feed-time">{formatRelativeTime(item.publishedAt, nowMs)}</span>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -2506,36 +2507,30 @@ export function Gallery({
                         {video.title}
                       </h2>
                     </button>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-1">
-                      <TypeCapsule
-                        kind={
-                          section === "youtube" || section === "berriz"
-                            ? "live"
+                    <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                      <span>
+                        {section === "youtube"
+                          ? "Youtube live"
+                          : section === "berriz"
+                            ? "Berriz live"
                             : isShortVideo(video)
-                              ? "shorts"
-                              : "content"
-                        }
-                        label={
-                          section === "youtube"
-                            ? "Youtube live"
-                            : section === "berriz"
-                              ? "Berriz live"
-                              : isShortVideo(video)
-                                ? "Shorts"
-                                : "Contents"
-                        }
-                      />
+                              ? "Shorts"
+                              : "Contents"}
+                      </span>
                       {badges.map((name) => (
-                        <SignatureBadge
-                          key={name}
-                          name={name}
-                          lit={playing?.video_id === video.video_id}
-                          onClick={() => jumpToBadge(name)}
-                        />
+                        <span key={name} className="inline-flex items-center gap-x-1.5">
+                          <span aria-hidden="true">·</span>
+                          <button
+                            type="button"
+                            onClick={() => jumpToBadge(name)}
+                            className="text-[var(--text-muted)] transition hover:text-[var(--text)]"
+                          >
+                            {name}
+                          </button>
+                        </span>
                       ))}
-                    </div>
-                    <p className="mt-0.5 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
-                      {video.group ?? "기타"} · {formatDate(video.date)}
+                      <span aria-hidden="true">·</span>
+                      <span>{formatDate(video.date)}</span>
                     </p>
                   </article>
                 </li>

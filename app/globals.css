@@ -263,6 +263,13 @@
   align-self: center;
 }
 
+@media (max-width: 767px) {
+  .today-feed-thumb-btn {
+    flex-basis: 34%;
+    max-width: 7.25rem;
+  }
+}
+
 .today-feed-body {
   display: flex;
   min-width: 0;
@@ -284,13 +291,12 @@
 .today-feed-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.28rem;
+  gap: 0.35rem;
 }
 
 .today-feed-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.12rem;
   max-width: 100%;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 9999px;
@@ -303,13 +309,21 @@
   white-space: nowrap;
 }
 
+.today-feed-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+  padding-top: 0.42rem;
+}
+
 .today-feed-meta {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.42rem 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  gap: 0.4rem;
+  margin-left: auto;
 }
 
 .today-feed-people {
@@ -318,10 +332,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.18rem;
-  padding-top: 0.42rem;
 }
 
 .today-feed-chip {
+  flex-shrink: 0;
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 9999px;
   background: rgb(255 255 255 / 0.04);
@@ -330,6 +344,7 @@
   font-size: 13px;
   font-weight: 550;
   line-height: 1.35;
+  white-space: nowrap;
 }
 
 .today-feed-chip:hover {

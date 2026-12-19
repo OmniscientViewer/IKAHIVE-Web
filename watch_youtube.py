@@ -25,13 +25,14 @@ from pathlib import Path
 
 from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
-from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
 VIDEOS_PATH = ROOT / "videos.json"
 YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
+SHORTS_IDS_PATH = ROOT / "shorts_ids.json"
+SHORTS_TITLE = re.compile(r"#shorts?\b", re.IGNORECASE)
 
 ATOM = "http://www.w3.org/2005/Atom"
 YT = "http://www.youtube.com/xml/schemas/2015"
@@ -235,15 +236,41 @@ def duration_seconds(details: dict) -> int | None:
 
 
 def is_official_live(player: dict | None, title: str) -> bool:
+    live_title = bool(re.search(r"(?<![A-Za-z])live(?!\s+performance)|라이브|listening party", title, re.IGNORECASE))
     if not player:
-        return False
+        return live_title
     details = player["details"]
     micro = player["micro"]
     if details.get("isLiveContent") or details.get("isLive") or micro.get("liveBroadcastDetails"):
         return True
-    if re.search(r"(?<![A-Za-z])live(?!\s+performance)|라이브|listening party", title, re.IGNORECASE):
+    if live_title:
         return bool((duration_seconds(details) or 0) >= 600)
     return False
+
+
+def load_shorts_ids() -> set[str]:
+    if not SHORTS_IDS_PATH.exists():
+        return set()
+    parsed = json.loads(SHORTS_IDS_PATH.read_text(encoding="utf-8"))
+    found: set[str] = set()
+    if isinstance(parsed, dict):
+        for value in parsed.values():
+            if isinstance(value, list):
+                found.update(item for item in value if isinstance(item, str) and item)
+    elif isinstance(parsed, list):
+        found.update(item for item in parsed if isinstance(item, str) and item)
+    return found
+
+
+def apply_shorts_flag(record: dict, shorts_ids: set[str]) -> None:
+    video_id = str(record.get("video_id") or "")
+    title = str(record.get("title") or "")
+    shorts = bool(video_id) and (video_id in shorts_ids or bool(SHORTS_TITLE.search(title)))
+    record["shorts"] = shorts
+    if video_id:
+        record["url"] = (
+            f"https://www.youtube.com/shorts/{video_id}" if shorts else f"https://www.youtube.com/watch?v={video_id}"
+        )
 
 
 def detect_group_only(right: str) -> str | None:
@@ -459,10 +486,9 @@ def main() -> None:
         return
 
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
-    shorts_ids = refresh_shorts_ids()
+    shorts_ids = load_shorts_ids()
     for entry in fresh:
-        player = fetch_player(entry["video_id"])
-        built = build_record(entry, player)
+        built = build_record(entry, None)
         if not built:
             continue
         destination, record = built
