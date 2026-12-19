@@ -93,6 +93,31 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
+.search-shell {
+  display: flex;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  transition:
+    width 280ms ease,
+    border-color 280ms ease,
+    background-color 280ms ease;
+}
+
+.search-shell.is-closed {
+  width: 34px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.search-shell.is-open {
+  width: min(12rem, 46vw);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: var(--search-bg);
+}
+
 .group-tile,
 .member-pill,
 .group-dot,

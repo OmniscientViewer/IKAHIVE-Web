@@ -507,6 +507,7 @@ export function Gallery({
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState("all");
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -532,6 +533,7 @@ export function Gallery({
   const [commentText, setCommentText] = useState("");
   const [myCommentIds, setMyCommentIds] = useState<string[]>([]);
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
@@ -546,6 +548,14 @@ export function Gallery({
 
   autoplayRef.current = autoplayNext;
   playingRef.current = playing;
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const frame = window.requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [searchOpen]);
 
   const liveVideos = section === "youtube" ? youtubeLives : videos;
   const catalog = section === "contents" ? contents : liveVideos;
@@ -619,6 +629,11 @@ export function Gallery({
           setYearOpen(false);
           return;
         }
+        if (searchOpen) {
+          setSearchOpen(false);
+          setQuery("");
+          return;
+        }
         if (playing) closePlayer();
         return;
       }
@@ -650,7 +665,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, playing]);
+  }, [yearOpen, searchOpen, playing]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -922,6 +937,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
+    setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
     setFavoritesOnly(false);
@@ -932,6 +948,7 @@ export function Gallery({
   function selectSection(next: SectionTab) {
     setSection(next);
     setQuery("");
+    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
@@ -1187,9 +1204,15 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
+    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
+  }
+
+  function closeSearch() {
+    setSearchOpen(false);
+    setQuery("");
   }
 
   function clearRecentHistory() {
@@ -1281,26 +1304,23 @@ export function Gallery({
                         최신순
                       </Chip>
                       <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                        오래된순
+                        날짜순
                       </Chip>
                     </div>
-                    <div className="flex min-w-0 items-center gap-2">
-                      <label className="sr-only" htmlFor="content-title-search">
-                        컨텐츠 제목 검색
-                      </label>
-                      <span className="relative">
-                        <SearchMark className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
-                        <input
-                          id="content-title-search"
-                          value={query}
-                          onChange={(event) => setQuery(event.target.value)}
-                          placeholder="검색"
-                          className="h-[34px] w-[7.25rem] rounded-full border border-white/10 bg-[var(--search-bg)] pr-3 pl-8 text-[13px] text-[var(--text)] outline-none transition focus:border-slate-400 sm:w-36"
-                        />
-                      </span>
+                    <div className="flex min-w-0 items-center justify-end gap-2">
                       <p className="shrink-0 text-[12px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
                         총 {filtered.length}개
                       </p>
+                      <ExpandableSearch
+                        id="content-title-search"
+                        label="컨텐츠 제목 검색"
+                        open={searchOpen}
+                        query={query}
+                        inputRef={searchInputRef}
+                        onOpen={() => setSearchOpen(true)}
+                        onClose={closeSearch}
+                        onQuery={setQuery}
+                      />
                     </div>
                   </div>
                   <div className="mt-3">
@@ -1381,7 +1401,7 @@ export function Gallery({
                         최신순
                       </Chip>
                       <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                        오래된순
+                        날짜순
                       </Chip>
                     </div>
                     <div className="flex items-center justify-end gap-1.5 justify-self-end">
@@ -1425,19 +1445,16 @@ export function Gallery({
                           </div>
                         ) : null}
                       </div>
-                      <label className="sr-only" htmlFor="live-title-search">
-                        라이브 제목 검색
-                      </label>
-                      <span className="relative">
-                        <SearchMark className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
-                        <input
-                          id="live-title-search"
-                          value={query}
-                          onChange={(event) => setQuery(event.target.value)}
-                          placeholder="검색"
-                          className="h-[34px] w-[7.25rem] rounded-full border border-white/10 bg-[var(--search-bg)] pr-3 pl-8 text-[13px] text-[var(--text)] outline-none transition focus:border-slate-400 sm:w-36"
-                        />
-                      </span>
+                      <ExpandableSearch
+                        id="live-title-search"
+                        label="라이브 제목 검색"
+                        open={searchOpen}
+                        query={query}
+                        inputRef={searchInputRef}
+                        onOpen={() => setSearchOpen(true)}
+                        onClose={closeSearch}
+                        onQuery={setQuery}
+                      />
                     </div>
                   </div>
                   <div className="mt-3">
@@ -1848,7 +1865,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-1.5 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:h-[34px] sm:px-2 sm:text-[13px]"
+      className="member-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-1 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:h-[34px] sm:px-1.5 sm:text-[13px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2147,6 +2164,64 @@ function SearchMark({ className = "h-4 w-4" }: { className?: string }) {
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4 4" strokeLinecap="round" />
     </svg>
+  );
+}
+
+function ExpandableSearch({
+  id,
+  label,
+  open,
+  query,
+  inputRef,
+  onOpen,
+  onClose,
+  onQuery,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  query: string;
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  onOpen: () => void;
+  onClose: () => void;
+  onQuery: (value: string) => void;
+}) {
+  return (
+    <div className={`search-shell ${open ? "is-open" : "is-closed"}`}>
+      {open ? (
+        <>
+          <label className="sr-only" htmlFor={id}>
+            {label}
+          </label>
+          <input
+            ref={inputRef}
+            id={id}
+            value={query}
+            autoFocus
+            onChange={(event) => onQuery(event.target.value)}
+            className="h-full min-w-0 flex-1 bg-transparent px-3 text-[13px] text-[var(--text)] outline-none"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="검색 닫기"
+            className="mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:bg-white/10 hover:text-white"
+          >
+            ×
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label="검색 열기"
+          aria-expanded={false}
+          className="flex h-[34px] w-[34px] items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
+        >
+          <SearchMark />
+        </button>
+      )}
+    </div>
   );
 }
 
