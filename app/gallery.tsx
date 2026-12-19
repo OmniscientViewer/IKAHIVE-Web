@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 export type Video = {
   date: string | null;
@@ -268,6 +268,23 @@ function isYoutubeThumb(url: string): boolean {
   return /(?:i\d?\.ytimg\.com|img\.youtube\.com)\//.test(url);
 }
 
+function hqThumbFromSrc(src: string, videoId: string | null): string {
+  if (src.includes("maxresdefault.jpg")) return src.replace("maxresdefault.jpg", "hqdefault.jpg");
+  if (src.includes("sddefault.jpg")) return src.replace("sddefault.jpg", "hqdefault.jpg");
+  if (videoId) return youtubeThumbnail(videoId, "hqdefault");
+  return src;
+}
+
+function swapDummyThumb(img: HTMLImageElement, videoId: string | null): string | null {
+  if (img.naturalWidth <= 0 || img.naturalWidth > 120) return null;
+  const current = img.currentSrc || img.src;
+  if (current.includes("/hqdefault.jpg")) return null;
+  const next = hqThumbFromSrc(current, videoId ?? youtubeIdFromThumb(current));
+  if (!next || next === current) return null;
+  img.src = next;
+  return next;
+}
+
 function ThumbnailImage({
   video,
   className,
@@ -277,23 +294,37 @@ function ThumbnailImage({
   className: string;
   loading?: "lazy" | "eager";
 }) {
-  const [quality, setQuality] = useState<(typeof THUMB_QUALITIES)[number]>("maxresdefault");
+  const [src, setSrc] = useState(() => video.thumbnail_url || youtubeThumbnail(video.video_id, "maxresdefault"));
+  const imgRef = useRef<HTMLImageElement>(null);
   useEffect(() => {
-    setQuality("maxresdefault");
-  }, [video.video_id]);
+    setSrc(video.thumbnail_url || youtubeThumbnail(video.video_id, "maxresdefault"));
+  }, [video.video_id, video.thumbnail_url]);
+  const applyDummySwap = (img: HTMLImageElement) => {
+    const next = swapDummyThumb(img, video.video_id);
+    if (next) setSrc(next);
+  };
+  useLayoutEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) applyDummySwap(img);
+  }, [src, video.video_id]);
   const fallbackOnError = () => {
-    setQuality((current) => (current === "maxresdefault" ? "sddefault" : "hqdefault"));
+    setSrc((current) =>
+      current.includes("maxresdefault.jpg")
+        ? current.replace("maxresdefault.jpg", "sddefault.jpg")
+        : hqThumbFromSrc(current, video.video_id),
+    );
   };
   return (
     <img
-      src={youtubeThumbnail(video.video_id, quality)}
+      ref={imgRef}
+      src={src}
       alt=""
       loading={loading}
       className={className}
       onError={fallbackOnError}
       onLoad={(event) => {
-        if (event.currentTarget.naturalWidth <= 120 && quality !== "hqdefault") {
-          setQuality("hqdefault");
+        if (event.currentTarget.naturalWidth <= 120) {
+          applyDummySwap(event.currentTarget);
         }
       }}
     />
@@ -304,13 +335,23 @@ function NoticeThumb({ notice, className }: { notice: NoticePost; className?: st
   const source = notice.thumbnail_url;
   const videoId = source ? youtubeIdFromThumb(source) : null;
   const [src, setSrc] = useState(source);
+  const imgRef = useRef<HTMLImageElement>(null);
   useEffect(() => {
     setSrc(source);
   }, [source]);
+  const applyDummySwap = (img: HTMLImageElement) => {
+    if (!videoId && !(src && isYoutubeThumb(src))) return;
+    const next = swapDummyThumb(img, videoId);
+    if (next) setSrc(next);
+  };
+  useLayoutEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) applyDummySwap(img);
+  }, [src, videoId]);
   if (src) {
-    const youtube = isYoutubeThumb(src) || Boolean(videoId);
     return (
       <img
+        ref={imgRef}
         src={src}
         alt=""
         className={className ?? "h-full w-full object-cover"}
@@ -318,8 +359,8 @@ function NoticeThumb({ notice, className }: { notice: NoticePost; className?: st
           if (videoId) setSrc(youtubeThumbnail(videoId, "hqdefault"));
         }}
         onLoad={(event) => {
-          if (youtube && event.currentTarget.naturalWidth <= 120 && videoId && !src.includes("/hqdefault.jpg")) {
-            setSrc(youtubeThumbnail(videoId, "hqdefault"));
+          if (event.currentTarget.naturalWidth <= 120) {
+            applyDummySwap(event.currentTarget);
           }
         }}
       />
