@@ -2014,9 +2014,10 @@ export function Gallery({
               <span
                 className="site-logo-wordmark"
                 style={{
-                  fontFamily: '"Kaushan Script", cursive',
-                  fontWeight: 400,
+                  fontFamily: '"Cinzel Decorative", serif',
+                  fontWeight: 700,
                   fontStyle: "normal",
+                  letterSpacing: "0.18em",
                 }}
               >
                 IKAHIVE
@@ -2024,9 +2025,10 @@ export function Gallery({
               <span
                 className="site-logo-sub mt-1.5 whitespace-nowrap"
                 style={{
-                  fontFamily: '"Playfair Display", serif',
-                  fontWeight: 600,
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
+                  fontWeight: 500,
                   fontStyle: "italic",
+                  letterSpacing: "0.14em",
                 }}
               >
                 IVE · KiiiKiii Archiving

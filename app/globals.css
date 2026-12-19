@@ -138,28 +138,30 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-family: "Kaushan Script", cursive !important;
-  font-size: clamp(2.55rem, 7.4vw, 4.05rem);
-  font-weight: 400 !important;
+  padding-left: 0.18em;
+  font-family: "Cinzel Decorative", serif !important;
+  font-size: clamp(2.15rem, 6.6vw, 3.45rem);
+  font-weight: 700 !important;
   font-style: normal !important;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.18em !important;
   line-height: 1.12;
   filter: drop-shadow(0 0 16px rgb(186 230 253 / 0.22));
 }
 
 .site-logo-sub {
   color: #f8fafc;
-  font-family: "Playfair Display", serif !important;
+  padding-left: 0.14em;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
   font-size: 1.05rem;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   font-style: italic !important;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em !important;
 }
 
 @media (min-width: 640px) {
   .site-logo-sub {
     font-size: 1.2rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em !important;
   }
 }
 
