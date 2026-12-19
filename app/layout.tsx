@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "IVE,KiiiKiii Archiving Site",
 };
 
-const themeScript = `(function(){try{document.documentElement.classList.add("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.add("dark")}})();`;
+const themeScript = `(function(){try{document.documentElement.classList.remove("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.remove("dark")}})();`;
 
 export default function RootLayout({
   children,
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="dark" suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link

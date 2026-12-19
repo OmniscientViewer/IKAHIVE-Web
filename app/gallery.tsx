@@ -175,22 +175,22 @@ function groupTone(group: string | null): Tone {
 }
 
 const SIGNATURE_COLORS: Record<string, string> = {
-  IVE: "#38BDF8",
-  KiiiKiii: "#F472B6",
-  가을: "#1D4ED8",
-  안유진: "#10B981",
-  장원영: "#EF4444",
-  레이: "#A78BFA",
-  리즈: "#F97316",
-  이서: "#3B82F6",
-  이솔: "#38BDF8",
-  지유: "#A855F7",
+  IVE: "#7DD3FC",
+  KiiiKiii: "#F9A8D4",
+  가을: "#93C5FD",
+  안유진: "#6EE7B7",
+  장원영: "#FCA5A5",
+  레이: "#C4B5FD",
+  리즈: "#FDBA74",
+  이서: "#93C5FD",
+  이솔: "#7DD3FC",
+  지유: "#D8B4FE",
   수이: "#CBD5E1",
-  하음: "#22C55E",
-  키야: "#F43F5E",
+  하음: "#86EFAC",
+  키야: "#FDA4AF",
 };
 
-const PLATINUM_GLOW = "#B7D4F0";
+const PLATINUM_GLOW = "#B7D4E8";
 
 function signatureColor(name: string): string {
   return SIGNATURE_COLORS[name] ?? "#A1A1AA";
@@ -401,7 +401,7 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
         <div className="flex flex-wrap items-center gap-2">
           <TypeCapsule kind="notice" label="Notice" />
           {notice.group === "IVE" || notice.group === "KiiiKiii" ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-zinc-200">
+            <span className="inline-flex items-center gap-1 rounded-full border border-gray-200/80 bg-white/90 px-2 py-0.5 text-[11px] text-[#111827]">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${notice.group === "IVE" ? "bg-sky-300" : "bg-pink-300"}`}
                 aria-hidden="true"
@@ -411,12 +411,12 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
           ) : null}
         </div>
         <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{noticeTitle(notice)}</h2>
-        <p className="whitespace-pre-wrap text-[13px] leading-6 text-zinc-300">{notice.text}</p>
+        <p className="whitespace-pre-wrap text-[13px] leading-6 text-[#374151]">{notice.text}</p>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={copyNoticeText}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
           >
             {copied ? "복사됨 ✓" : "본문 복사"}
           </button>
@@ -424,14 +424,14 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
             href={notice.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
           >
             유튜브 원문 보기 ↗
           </a>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[12px] text-[var(--text-muted)]">
           <span>{formatDate(notice.date)}</span>
-          <button type="button" onClick={onClose} className="text-zinc-400 hover:text-zinc-200">
+          <button type="button" onClick={onClose} className="text-[#374151] hover:text-[#111827]">
             목록으로
           </button>
         </div>
@@ -443,7 +443,7 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
 function DescriptionText({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
   return (
-    <p className="whitespace-pre-wrap text-[13px] leading-6 text-zinc-300">
+    <p className="whitespace-pre-wrap text-[13px] leading-6 text-[#374151]">
       {parts.map((part, index) =>
         /^https?:\/\//.test(part) ? (
           <a
@@ -451,7 +451,7 @@ function DescriptionText({ text }: { text: string }) {
             href={part}
             target="_blank"
             rel="noreferrer"
-            className="break-all text-zinc-100 underline-offset-2 hover:underline"
+            className="break-all text-[#111827] underline-offset-2 hover:underline"
           >
             {part}
           </a>
@@ -1777,7 +1777,7 @@ export function Gallery({
       <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-white/10 bg-black/30 shadow-[var(--shadow-card)] backdrop-blur-xl"
+        className="sticky top-0 z-30 border-b border-gray-200/80 bg-white/80 shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
         <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-6 pb-5 sm:px-6 sm:pt-[1.9rem] sm:pb-[1.7rem]">
           <button
@@ -1786,14 +1786,14 @@ export function Gallery({
             className="flex w-[min(100%,24rem)] flex-col items-center"
             aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
           >
-            <span className="relative block aspect-[810/230] w-[min(100%,10.25rem)] overflow-hidden bg-black sm:w-[18.5rem]">
+            <span className="site-logo-frame relative block aspect-[810/230] w-[min(100%,10.25rem)] overflow-hidden sm:w-[18.5rem]">
               <img
                 src="/logo.png"
                 alt=""
-                className="pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
+                className="site-logo-img pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
               />
             </span>
-            <span className="mt-2 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#E4EAF2] sm:text-[16px] sm:tracking-[0.2em]">
+            <span className="mt-2 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#111827] sm:text-[16px] sm:tracking-[0.2em]">
               IVE,KiiiKiii Archiving Site
             </span>
           </button>
@@ -1801,7 +1801,7 @@ export function Gallery({
       </header>
 
         {focusMode ? null : (
-          <div className="relative z-20 border-b border-white/10 bg-black/20 pb-4 backdrop-blur-xl">
+          <div className="relative z-20 border-b border-gray-200/80 bg-white/70 pb-4 backdrop-blur-xl">
             <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
               <div id="archive-explorer" className="flex justify-center pt-10 pb-6 sm:pt-12" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
@@ -1955,7 +1955,7 @@ export function Gallery({
                 </div>
               </div>
               {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
-                <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3">
+                <div className="mt-3 rounded-xl border border-gray-200/80 bg-white/85 px-3 py-3">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {contentCategories.map((name) => (
                       <Chip
@@ -2005,7 +2005,7 @@ export function Gallery({
                         className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition active:scale-95 ${
                           favoriteSet.has(playing.video_id)
                             ? "border-amber-200 bg-amber-50 text-amber-600"
-                            : "border-slate-200/70 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                            : "border-gray-200/80 bg-white/90 text-[#374151] hover:bg-white hover:text-[#111827]"
                         }`}
                       >
                         ★ 찜하기
@@ -2014,7 +2014,7 @@ export function Gallery({
                         type="button"
                         onClick={sharePlaying}
                         aria-label="공유"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
                       >
                         🔗 공유
                       </button>
@@ -2022,7 +2022,7 @@ export function Gallery({
                         href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
                       >
                         [유튜브에서 직접 보기 ↗]
                       </a>
@@ -2032,7 +2032,7 @@ export function Gallery({
                         type="button"
                         onClick={() => playAdjacentVideo(-1)}
                         disabled={!adjacentVideos.prev}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         ◀ 이전 영상
                       </button>
@@ -2040,22 +2040,22 @@ export function Gallery({
                         type="button"
                         onClick={() => playAdjacentVideo(1)}
                         disabled={!adjacentVideos.next}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         다음 영상 ▶
                       </button>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-white/[0.02]">
+                    <div className="rounded-xl border border-gray-200/80 bg-white/85">
                       <button
                         type="button"
                         onClick={() => setDescriptionOpen((open) => !open)}
                         aria-expanded={descriptionOpen}
-                        className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[13px] font-medium text-zinc-200"
+                        className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[13px] font-medium text-[#111827]"
                       >
                         <span>설명란 원문 보기 {descriptionOpen ? "▴" : "▾"}</span>
                       </button>
                       {descriptionOpen ? (
-                        <div className="border-t border-white/10 px-3 py-3">
+                        <div className="border-t border-gray-200/80 px-3 py-3">
                           {playing.description?.trim() ? (
                             <DescriptionText text={playing.description} />
                           ) : (
@@ -2064,7 +2064,7 @@ export function Gallery({
                         </div>
                       ) : null}
                     </div>
-                    <div className="border-t border-slate-200/70 pt-4 dark:border-zinc-700/70">
+                    <div className="border-t border-gray-200/80 pt-4">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-[14px] font-semibold tracking-tight">
                           댓글 {comments.length}
@@ -2083,8 +2083,8 @@ export function Gallery({
                               onClick={() => setCommentSort(value)}
                               className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
                                 commentSort === value
-                                  ? "bg-slate-900 text-white hover:bg-slate-900 hover:text-white"
-                                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                                  ? "bg-[#111827] text-white hover:bg-[#111827] hover:text-white"
+                                  : "text-[#374151] hover:bg-gray-100 hover:text-[#111827]"
                               }`}
                             >
                               {label}
@@ -2100,18 +2100,18 @@ export function Gallery({
                           value={nickname}
                           onChange={(event) => setNickname(event.target.value)}
                           placeholder="닉네임"
-                          className="h-10 w-full rounded-xl border border-slate-200/70 bg-[var(--search-bg)] px-3 text-sm outline-none focus:border-slate-400 dark:border-zinc-700/70"
+                          className="h-10 w-full rounded-xl border border-gray-200/80 bg-[var(--search-bg)] px-3 text-sm text-[#111827] outline-none focus:border-gray-400"
                         />
                         <div className="flex gap-2">
                           <input
                             value={commentText}
                             onChange={(event) => setCommentText(event.target.value)}
                             placeholder="댓글 내용"
-                            className="h-10 min-w-0 flex-1 rounded-xl border border-slate-200/70 bg-[var(--search-bg)] px-3 text-sm outline-none focus:border-slate-400 dark:border-zinc-700/70"
+                            className="h-10 min-w-0 flex-1 rounded-xl border border-gray-200/80 bg-[var(--search-bg)] px-3 text-sm text-[#111827] outline-none focus:border-gray-400"
                           />
                           <button
                             type="submit"
-                            className="h-10 shrink-0 rounded-xl bg-slate-900 px-4 text-[13px] font-medium text-white dark:bg-white dark:text-slate-900"
+                            className="h-10 shrink-0 rounded-xl bg-[#111827] px-4 text-[13px] font-medium text-white"
                           >
                             등록
                           </button>
@@ -2122,7 +2122,7 @@ export function Gallery({
                           const liked = likedCommentIds.includes(item.id);
                           const mine = myCommentIds.includes(item.id);
                           return (
-                            <li key={item.id} className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-zinc-800/70">
+                            <li key={item.id} className="rounded-xl bg-gray-50 px-3 py-2.5">
                               <div className="flex items-start justify-between gap-2">
                                 <p className="text-[12px] font-semibold text-[var(--text)]">{item.nickname}</p>
                                 {mine ? (
@@ -2143,7 +2143,7 @@ export function Gallery({
                                 className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] ${
                                   liked
                                     ? "bg-sky-50 font-semibold text-sky-600"
-                                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                                    : "text-[#374151] hover:bg-gray-100 hover:text-[#111827]"
                                 }`}
                               >
                                 👍 {item.likes}
@@ -2158,7 +2158,7 @@ export function Gallery({
 
               <aside className="relative min-h-[22rem] lg:min-h-0 lg:self-stretch">
                   <div className="surface-card flex h-full max-h-[36rem] flex-col overflow-hidden rounded-2xl border shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:max-h-none">
-                    <div className="border-b border-slate-200/70 px-3 py-2 dark:border-zinc-700/70">
+                    <div className="border-b border-gray-200/80 px-3 py-2">
                       <div className="flex items-center justify-between gap-2">
                         <h2 className="min-w-0 truncate text-[12px] font-semibold tracking-tight text-[var(--text)]">
                           재생목록 · ▶ {watchLabel}
@@ -2176,7 +2176,7 @@ export function Gallery({
                                 ? playingTone === "ive"
                                   ? "bg-rose-400"
                                   : "bg-sky-400"
-                                : "bg-slate-300 dark:bg-zinc-600"
+                                : "bg-gray-300"
                             }`}
                           >
                             <span
@@ -2196,7 +2196,7 @@ export function Gallery({
                               type="button"
                               aria-pressed={active}
                               onClick={() => setPlaylistTab(tab)}
-                              className={`sig-tab inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 ${
+                              className={`sig-tab inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200/80 bg-white/85 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-[#374151] transition-all duration-300 ${
                                 active || tab === protagonistName(playing, members) ? "is-lit" : ""
                               }`}
                               style={{
@@ -2228,9 +2228,9 @@ export function Gallery({
                               className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition ${
                                 active
                                   ? playingTone === "ive"
-                                    ? "bg-rose-50 dark:bg-rose-500/15"
-                                    : "bg-sky-50 dark:bg-sky-500/15"
-                                  : "hover:bg-slate-50 dark:hover:bg-zinc-800"
+                                    ? "bg-rose-50"
+                                    : "bg-sky-50"
+                                  : "hover:bg-gray-50"
                               }`}
                             >
                               <span className="relative aspect-video w-[136px] shrink-0 overflow-hidden rounded-lg bg-slate-100">
@@ -2270,7 +2270,7 @@ export function Gallery({
               <button
                 type="button"
                 onClick={recentOnly ? clearRecentHistory : clearFavoriteHistory}
-                className="shrink-0 text-[13px] font-medium text-slate-400 transition hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300"
+                className="shrink-0 text-[13px] font-medium text-[#374151] transition hover:text-[#111827]"
               >
                 기록 비우기
               </button>
@@ -2368,7 +2368,7 @@ export function Gallery({
                           />
                         </span>
                         {isRecent(video.date, today) ? (
-                          <span className="absolute top-2.5 right-2.5 rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[11px] font-semibold tracking-[0.12em] text-zinc-100">
+                          <span className="thumb-badge thumb-badge-new absolute top-2.5 right-2.5">
                             NEW
                           </span>
                         ) : null}
@@ -2376,7 +2376,7 @@ export function Gallery({
                           <PlayMark />
                         </span>
                         {duration ? (
-                          <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 py-0.5 text-xs tabular-nums text-white">
+                          <span className="thumb-badge thumb-badge-duration absolute right-2 bottom-2">
                             {duration}
                           </span>
                         ) : null}
@@ -2425,7 +2425,7 @@ export function Gallery({
         ) : null}
       </main>
 
-      <footer className="relative z-10 mt-8 border-t border-slate-200/70 dark:border-white/10">
+      <footer className="relative z-10 mt-8 border-t border-gray-200/80">
         <div className="mx-auto max-w-5xl px-4 py-8 text-center sm:px-6">
           {lastUpdated ? (
             <p className="mb-1 text-[11px] tracking-tight text-[var(--text-muted)]">
@@ -2479,7 +2479,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap text-zinc-400 sm:text-[15px]"
+      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap text-[#111827] sm:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2564,7 +2564,7 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-zinc-100 sm:h-[3.25rem] ${
+        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-[#111827] sm:h-[3.25rem] ${
           tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
         }`}
       >
@@ -2634,7 +2634,7 @@ function SignatureBadge({
       type="button"
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[13px] font-medium text-zinc-400 transition-all duration-300 sm:text-[14px]"
+      className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/85 px-2.5 py-0.5 text-[13px] font-medium text-[#374151] transition-all duration-300 sm:text-[14px]"
       style={{ ["--sig-color" as string]: signatureColor(name) === "#A1A1AA" ? "#94A3B8" : signatureColor(name) }}
     >
       <span className="sig-dot h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2644,23 +2644,23 @@ function SignatureBadge({
 }
 
 const CHIP_LIT = {
-  rose: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
-  gold: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
-  sky: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
-  emerald: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
-  moon: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
-  lavender: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
+  rose: "theme-glow-active border-transparent text-[#111827]",
+  gold: "theme-glow-active border-transparent text-[#111827]",
+  sky: "theme-glow-active border-transparent text-[#111827]",
+  emerald: "theme-glow-active border-transparent text-[#111827]",
+  moon: "theme-glow-active border-transparent text-[#111827]",
+  lavender: "theme-glow-active border-transparent text-[#111827]",
 } as const;
 
 const CHIP_IDLE = {
-  rose: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
-  gold: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
-  sky: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
+  rose: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
+  gold: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
+  sky: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
   emerald:
-    "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
-  moon: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
+    "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
+  moon: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
   lavender:
-    "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
+    "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
 } as const;
 
 function Chip({
@@ -2734,8 +2734,8 @@ function YearOption({
       onClick={onClick}
       className={`flex w-full items-center px-3 py-2 text-left text-[15px] transition ${
         active
-          ? "bg-slate-100 font-semibold text-slate-900 dark:bg-zinc-800 dark:text-zinc-50"
-          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+          ? "bg-gray-100 font-semibold text-[#111827]"
+          : "text-[#374151] hover:bg-gray-100 hover:text-[#111827]"
       }`}
     >
       {children}
@@ -2804,7 +2804,7 @@ function EmptyArchive({
         <button
           type="button"
           onClick={onShowAll}
-          className="mt-4 text-[13px] font-medium text-zinc-200 underline-offset-2 hover:underline"
+          className="mt-4 text-[13px] font-medium text-[#111827] underline-offset-2 hover:underline"
         >
           전체 아카이브 보기
         </button>
@@ -2851,7 +2851,7 @@ function ExpandableSearch({
             type="button"
             onClick={onClose}
             aria-label="검색 닫기"
-            className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:bg-white/10 hover:text-white"
+            className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#374151] transition hover:bg-gray-100 hover:text-[#111827]"
           >
             ×
           </button>
@@ -2862,7 +2862,7 @@ function ExpandableSearch({
           onClick={onOpen}
           aria-label="검색 열기"
           aria-expanded={false}
-          className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
+          className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-[#374151] transition hover:bg-gray-100 hover:text-[#111827]"
         >
           <SearchMark />
         </button>
