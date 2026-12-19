@@ -1925,7 +1925,7 @@ export function Gallery({
 
         {focusMode ? null : (
           <div className="relative z-20 border-b border-[var(--header-line)] bg-[var(--header)] pb-4 backdrop-blur-xl">
-            <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+            <div className={`mx-auto w-full px-4 sm:px-6 ${section === "shorts" ? "max-w-6xl" : "max-w-5xl"}`}>
               <div id="archive-explorer" className="flex justify-center pt-10 pb-6 sm:pt-12" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
@@ -1949,8 +1949,9 @@ export function Gallery({
                 onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
                 onMember={isOfficialSection(section) ? selectContentMember : selectMember}
               />
+              <div className="console-bar">
               {section === "contents" ? (
-                <div className="content-bucket-bar mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="컨텐츠 분류">
+                <div className="content-bucket-bar flex flex-wrap items-center gap-1.5" role="group" aria-label="컨텐츠 분류">
                   {CONTENT_BUCKETS.map((bucket, index) => (
                     <span key={bucket.id} className="inline-flex items-center gap-1.5">
                       {index === 1 ? (
@@ -1971,7 +1972,7 @@ export function Gallery({
                 </div>
               ) : null}
               {activeFilterChips.length > 0 ? (
-                <div className="active-filter-bar mt-3" role="region" aria-label="적용 중인 필터">
+                <div className="active-filter-bar" role="region" aria-label="적용 중인 필터">
                   <div className="active-filter-chips">
                     {activeFilterChips.map((chip) => (
                       <span key={chip.id} className="active-filter-chip">
@@ -1992,8 +1993,11 @@ export function Gallery({
                   </button>
                 </div>
               ) : null}
+              {section === "contents" || activeFilterChips.length > 0 ? (
+                <div className="console-rule" aria-hidden="true" />
+              ) : null}
               <div
-                className="archive-toolbar mt-3 flex flex-wrap items-center gap-2"
+                className="archive-toolbar flex flex-wrap items-center gap-2"
                 role="toolbar"
                 aria-label="정렬, 연도, 검색"
               >
@@ -2099,6 +2103,7 @@ export function Gallery({
                   </p>
                 </div>
               </div>
+              </div>
               {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
                 <div className="series-panel glass-panel mt-3 backdrop-blur-xl">
                   {contentBucket === "original" && originalSeriesGroups && contentGroup === "all" ? (
@@ -2176,7 +2181,7 @@ export function Gallery({
 
       <main
         className={`relative z-10 mx-auto w-full flex-1 px-4 py-6 sm:px-6 ${
-          playing ? "max-w-6xl" : "max-w-5xl"
+          playing || section === "shorts" ? "max-w-6xl" : "max-w-5xl"
         }`}
       >
         {viewingNotice ? (
@@ -2277,18 +2282,18 @@ export function Gallery({
                       setPlaying(null);
                       setViewingNotice(notice);
                     }}
-                    className="video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)]"
+                    className="video-card group block w-full text-left"
                   >
-                    <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
-                      <NoticeThumb notice={notice} className="h-full w-full object-cover" />
+                    <div className="video-thumb-frame relative aspect-video">
+                      <NoticeThumb notice={notice} className="video-thumb h-full w-full object-cover" />
                         <span className="absolute top-2.5 left-2.5">
                         <ThumbBadge kind="notice" />
                       </span>
                     </div>
-                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
                       {noticeTitle(notice)}
                     </h2>
-                    <p className="mt-0.5 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                    <p className="mt-0.5 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
                       {notice.group ?? "그룹"} · {formatDate(notice.date)}
                     </p>
                   </button>
@@ -2304,7 +2309,13 @@ export function Gallery({
             fallback="조건에 맞는 영상이 없습니다."
           />
         ) : (
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ul
+            className={
+              section === "shorts"
+                ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+                : "grid grid-cols-1 gap-6 md:grid-cols-2"
+            }
+          >
             {filtered.slice(0, visibleCount).map((video) => {
               const duration = formatDuration(video.duration);
               const saved = progress[video.video_id];
@@ -2319,12 +2330,16 @@ export function Gallery({
               return (
                 <li key={video.video_id}>
                   <article
-                    className={`video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)] ${
+                    className={`video-card group block w-full text-left ${
                       section === "youtube" || section === "berriz" ? "video-card-live" : ""
                     }`}
                   >
                     <button type="button" onClick={() => playVideo(video)} className="block w-full text-left">
-                      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
+                      <div
+                        className={`video-thumb-frame relative ${
+                          section === "shorts" ? "aspect-[9/16]" : "aspect-video"
+                        }`}
+                      >
                         <ThumbnailImage
                           video={video}
                           loading="lazy"
@@ -2352,16 +2367,16 @@ export function Gallery({
                         />
                       </div>
                       {tagOnly ? (
-                        <div className="mt-3.5 min-h-[3rem] px-1">
+                        <div className="mt-3.5 min-h-[3rem]">
                           <HashTags tags={parsed.tags} limit={4} />
                         </div>
                       ) : (
-                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
                           {parsed.title || video.title}
                         </h2>
                       )}
                     </button>
-                    <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                    <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
                       <span>
                         {section === "youtube"
                           ? "Youtube live"
@@ -2482,7 +2497,6 @@ function GroupMemberPanel({
         onGroup={onGroup}
         onMember={onMember}
       />
-      <div className="camp-rule" aria-hidden="true" />
       <GroupCard
         title="KiiiKiii"
         tone="kiki"
