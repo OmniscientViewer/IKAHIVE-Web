@@ -596,13 +596,23 @@ function bucketLabel(bucket: ContentBucket): string | null {
 }
 
 function categoriesFor(contents: ContentVideo[], group: GroupFilter, bucket: ContentBucket): string[] {
-  const names: string[] = [];
+  const ive: string[] = [];
+  const kiki: string[] = [];
+  const rest: string[] = [];
   for (const item of contents) {
     if (group !== "all" && item.group !== group) continue;
     if (bucket !== "all" && classifyContent(item) !== bucket) continue;
-    if (!names.includes(item.category)) names.push(item.category);
+    if (ive.includes(item.category) || kiki.includes(item.category) || rest.includes(item.category)) continue;
+    if (item.group === "IVE") ive.push(item.category);
+    else if (item.group === "KiiiKiii") kiki.push(item.category);
+    else rest.push(item.category);
   }
-  return names;
+  return [...ive, ...kiki, ...rest];
+}
+
+function seriesOwner(contents: ContentVideo[], category: string): "IVE" | "KiiiKiii" | null {
+  const owner = contents.find((item) => item.category === category)?.group;
+  return owner === "IVE" || owner === "KiiiKiii" ? owner : null;
 }
 
 function searchHaystack(video: Video): string {
@@ -963,6 +973,16 @@ export function Gallery({
     () => categoriesFor(contents, contentGroup, contentBucket),
     [contents, contentGroup, contentBucket],
   );
+  const originalSeriesGroups = useMemo(() => {
+    if (contentBucket !== "original") return null;
+    const ive: string[] = [];
+    const kiki: string[] = [];
+    for (const name of contentCategories) {
+      if (seriesOwner(contents, name) === "KiiiKiii") kiki.push(name);
+      else ive.push(name);
+    }
+    return { ive, kiki };
+  }, [contentBucket, contentCategories, contents]);
 
   const watchPlaylist = useMemo(() => {
     if (!playing) return [];
@@ -1956,18 +1976,49 @@ export function Gallery({
               </div>
               {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
                 <div className="mt-3 rounded-xl border border-gray-200/80 bg-white/85 px-3 py-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {contentCategories.map((name) => (
-                      <Chip
-                        key={name}
-                        size="sm"
-                        active={contentCategoryFilter === name}
-                        onClick={() => selectContentCategory(name)}
-                      >
-                        {name}
-                      </Chip>
-                    ))}
-                  </div>
+                  {contentBucket === "original" && originalSeriesGroups && contentGroup === "all" ? (
+                    <div className="flex flex-col gap-3">
+                      {(
+                        [
+                          ["IVE", originalSeriesGroups.ive],
+                          ["KiiiKiii", originalSeriesGroups.kiki],
+                        ] as const
+                      ).map(([label, names]) =>
+                        names.length > 0 ? (
+                          <div key={label}>
+                            <p className="mb-1.5 text-[12px] font-semibold tracking-[0.14em] text-[#374151]">
+                              {label}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {names.map((name) => (
+                                <Chip
+                                  key={name}
+                                  size="sm"
+                                  active={contentCategoryFilter === name}
+                                  onClick={() => selectContentCategory(name)}
+                                >
+                                  {name}
+                                </Chip>
+                              ))}
+                            </div>
+                          </div>
+                        ) : null,
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {contentCategories.map((name) => (
+                        <Chip
+                          key={name}
+                          size="sm"
+                          active={contentCategoryFilter === name}
+                          onClick={() => selectContentCategory(name)}
+                        >
+                          {name}
+                        </Chip>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ) : null}
             </div>
