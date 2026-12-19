@@ -1359,8 +1359,6 @@ export function Gallery({
                     group={contentGroup}
                     selected={contentMembers}
                     playing={playing}
-                    iveTag="GROUP · 06"
-                    kikiTag="GROUP · 05"
                     onGroup={selectContentGroup}
                     onMember={selectContentMember}
                   />
@@ -1479,8 +1477,6 @@ export function Gallery({
                 group={group}
                 selected={members}
                 playing={playing}
-                iveTag="GROUP LIVE · 06"
-                kikiTag="GROUP LIVE · 05"
                 onGroup={selectGroup}
                 onMember={selectMember}
               />
@@ -1864,14 +1860,12 @@ export function Gallery({
 function GroupTile({
   title,
   tone,
-  tag,
   active,
   lit = false,
   onClick,
 }: {
   title: string;
   tone: Tone;
-  tag: string;
   active: boolean;
   lit?: boolean;
   onClick: () => void;
@@ -1882,7 +1876,7 @@ function GroupTile({
       aria-pressed={active}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className={`group-tile flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-zinc-200 transition-all duration-300 ${
+      className={`group-tile flex items-center justify-start rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-zinc-200 transition-all duration-300 ${
         tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
       }`}
     >
@@ -1890,7 +1884,6 @@ function GroupTile({
         <span className="group-dot h-3 w-3 rounded-full bg-zinc-500" aria-hidden="true" />
         {title}
       </span>
-      <span className="font-mono text-xs tracking-widest text-zinc-500">{tag}</span>
     </button>
   );
 }
@@ -1930,16 +1923,12 @@ function GroupMemberPanel({
   group,
   selected,
   playing,
-  iveTag,
-  kikiTag,
   onGroup,
   onMember,
 }: {
   group: GroupFilter;
   selected: string[];
   playing: Video | null;
-  iveTag: string;
-  kikiTag: string;
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
 }) {
@@ -1949,7 +1938,6 @@ function GroupMemberPanel({
         <GroupTile
           title="IVE"
           tone="ive"
-          tag={iveTag}
           active={group === "IVE"}
           lit={videoHasSignature(playing, "IVE")}
           onClick={() => onGroup("IVE")}
@@ -1957,7 +1945,6 @@ function GroupMemberPanel({
         <GroupTile
           title="KiiiKiii"
           tone="kiki"
-          tag={kikiTag}
           active={group === "KiiiKiii"}
           lit={videoHasSignature(playing, "KiiiKiii")}
           onClick={() => onGroup("KiiiKiii")}
