@@ -1969,12 +1969,23 @@ export function Gallery({
                 <div className="active-filter-bar" role="region" aria-label="적용 중인 필터">
                   <div className="active-filter-chips">
                     {activeFilterChips.map((chip) => (
-                      <span key={chip.id} className="active-filter-chip">
-                        <span className="truncate">{chip.label}</span>
+                      <span
+                        key={chip.id}
+                        className={`active-filter-chip${chip.id === "favorites" ? " is-favorite" : ""}`}
+                        title={chip.id === "favorites" ? "찜하기" : undefined}
+                      >
+                        {chip.id === "favorites" ? (
+                          <span className="fav-star-chip" aria-hidden="true">
+                            <StarMark filled className="h-3.5 w-3.5" />
+                            <span className="fav-star-tip">찜하기</span>
+                          </span>
+                        ) : (
+                          <span className="truncate">{chip.label}</span>
+                        )}
                         <button
                           type="button"
                           className="active-filter-clear"
-                          aria-label={`${chip.label} 필터 해제`}
+                          aria-label={chip.id === "favorites" ? "찜하기 필터 해제" : `${chip.label} 필터 해제`}
                           onClick={chip.onClear}
                         >
                           ✕
@@ -2066,12 +2077,14 @@ export function Gallery({
                   </span>
                   <button
                     type="button"
-                    aria-label="찜 모아보기"
+                    aria-label="찜하기"
                     aria-pressed={favoritesOnly}
+                    title="찜하기"
                     onClick={selectFavorites}
-                    className={`icon-tool ${favoritesOnly ? "is-active" : ""}`}
+                    className={`icon-tool fav-star-btn ${favoritesOnly ? "is-active" : ""}`}
                   >
-                    <StarMark />
+                    <StarMark filled={favoritesOnly} />
+                    <span className="fav-star-tip">찜하기</span>
                   </button>
                   <button
                     type="button"
@@ -2207,14 +2220,16 @@ export function Gallery({
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
+                      aria-label="찜하기"
+                      aria-pressed={favoriteSet.has(playing.video_id)}
+                      title="찜하기"
                       onClick={() => toggleFavorite(playing.video_id)}
-                      className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition active:scale-95 ${
-                        favoriteSet.has(playing.video_id)
-                          ? "border-amber-300/40 bg-amber-400/15 text-amber-200"
-                          : "border-[var(--border)] bg-[var(--bg-chip)] text-[var(--text-muted)] hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)]"
+                      className={`fav-star-btn player-fav-btn ${
+                        favoriteSet.has(playing.video_id) ? "is-active" : ""
                       }`}
                     >
-                      ★ 찜하기
+                      <StarMark filled={favoriteSet.has(playing.video_id)} className="h-[18px] w-[18px]" />
+                      <span className="fav-star-tip">찜하기</span>
                     </button>
                     <a
                       href={`https://www.youtube.com/watch?v=${playing.video_id}`}
@@ -2721,9 +2736,23 @@ function WatchProgress({ ratio, color }: { ratio: number; color: string }) {
   );
 }
 
-function StarMark() {
+function StarMark({
+  filled = true,
+  className = "h-5 w-5",
+}: {
+  filled?: boolean;
+  className?: string;
+}) {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth={filled ? 0 : 1.7}
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M12 3.4 14.6 9l6.2.6-4.7 4.1 1.4 6.1L12 16.8 6.5 19.8l1.4-6.1L3.2 9.6 9.4 9 12 3.4Z" />
     </svg>
   );
