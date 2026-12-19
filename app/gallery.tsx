@@ -933,6 +933,37 @@ function parseMembersParam(value: string | null): string[] {
     .filter((name) => known.has(name));
 }
 
+const DEFAULT_TAB: SectionTab = "contents";
+
+function sectionStartsOfficial(
+  initialTab: SectionTab | null,
+  initialContent: ContentVideo | null,
+  initialBerriz: Video | null,
+  initialYoutube: Video | null,
+) {
+  if (initialTab === "contents" || initialTab === "shorts") return true;
+  if (initialTab === "youtube" || initialTab === "berriz") return false;
+  if (initialContent && !initialBerriz && !initialYoutube) return true;
+  if (initialYoutube || initialBerriz) return false;
+  return true;
+}
+
+type ListHistoryState = {
+  playerOpen?: boolean;
+  listScrollY?: number;
+  contentBucket?: ContentBucket;
+  shortsBucket?: ShortsBucket;
+  contentCategoryFilter?: string | null;
+  favoritesOnly?: boolean;
+  watchLaterOnly?: boolean;
+  recentOnly?: boolean;
+  sort?: SortOrder;
+};
+
+function homeUrl() {
+  return "/";
+}
+
 function syncArchiveUrl({
   videoId,
   tab,
@@ -951,7 +982,8 @@ function syncArchiveUrl({
   const url = new URL(window.location.href);
   if (videoId) url.searchParams.set("v", videoId);
   else url.searchParams.delete("v");
-  url.searchParams.set("tab", tab);
+  if (tab !== DEFAULT_TAB) url.searchParams.set("tab", tab);
+  else url.searchParams.delete("tab");
   if (group === "IVE" || group === "KiiiKiii") url.searchParams.set("group", group);
   else url.searchParams.delete("group");
   if (members.length > 0) url.searchParams.set("member", members.join(","));
@@ -960,7 +992,7 @@ function syncArchiveUrl({
   else url.searchParams.delete("year");
   if (query.trim()) url.searchParams.set("q", query.trim());
   else url.searchParams.delete("q");
-  const next = `${url.pathname}${url.search}${url.hash}`;
+  const next = url.searchParams.toString() ? `${url.pathname}${url.search}${url.hash}` : homeUrl();
   const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (next !== current) window.history.replaceState(window.history.state, "", next);
 }
@@ -969,17 +1001,22 @@ function playerHistoryOpen() {
   return Boolean(window.history.state && window.history.state.playerOpen);
 }
 
-function pushPlayerHistory(videoId: string) {
+function pushPlayerHistory(videoId: string, listState: ListHistoryState) {
   const url = new URL(window.location.href);
   url.searchParams.set("v", videoId);
-  window.history.pushState({ playerOpen: true }, "", `${url.pathname}${url.search}${url.hash}`);
+  window.history.pushState({ ...listState, playerOpen: true }, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
 function clearPlayerHistory() {
   if (!playerHistoryOpen()) return;
   const url = new URL(window.location.href);
   url.searchParams.delete("v");
-  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  const next = url.searchParams.toString() ? `${url.pathname}${url.search}${url.hash}` : homeUrl();
+  window.history.replaceState(null, "", next);
+}
+
+function resetHomeHistory() {
+  window.history.replaceState(null, "", homeUrl());
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -1038,7 +1075,7 @@ export function Gallery({
   youtubeLives: Video[];
   notices: NoticePost[];
   initialVideoId: string | null;
-  initialTab: SectionTab;
+  initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
   initialMembers: string[];
   initialYear: string;
@@ -1052,15 +1089,16 @@ export function Gallery({
   const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
   const [section, setSection] = useState<SectionTab>(() => {
     if (initialTab === "contents" || initialTab === "shorts" || initialTab === "youtube" || initialTab === "berriz") {
-      if (initialTab !== "berriz" || initialBerriz || !initialContent) return initialTab;
+      return initialTab;
     }
     if (initialContent && !initialBerriz && !initialYoutube) {
       return isShortVideo(initialContent) ? "shorts" : "contents";
     }
     if (initialYoutube && !initialBerriz) return "youtube";
-    return "berriz";
+    if (initialBerriz) return "berriz";
+    return "contents";
   });
-  const officialInitial = initialTab === "contents" || initialTab === "shorts";
+  const officialInitial = sectionStartsOfficial(initialTab, initialContent, initialBerriz, initialYoutube);
   const restoredMembers = initialMembers.filter((name) => memberGroup(name));
   const restoredGroup =
     initialGroup ??
@@ -1094,6 +1132,9 @@ export function Gallery({
   const [playing, setPlaying] = useState<Video | null>(
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
+  const listScrollRef = useRef(0);
+  const restoreScrollRef = useRef(false);
+  const listSnapshotRef = useRef<ListHistoryState>({});
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -1212,7 +1253,10 @@ export function Gallery({
       const tab: SectionTab =
         nextTab === "contents" || nextTab === "shorts" || nextTab === "youtube" || nextTab === "berriz"
           ? nextTab
-          : "berriz";
+          : DEFAULT_TAB;
+      if (!params.get("v")) {
+        restoreScrollRef.current = true;
+      }
       const nextMembers = parseMembersParam(params.get("member"));
       const nextGroupRaw = params.get("group");
       const nextGroup: GroupFilter =
@@ -1258,9 +1302,18 @@ export function Gallery({
   }, [videos, youtubeLives, contents]);
 
   useEffect(() => {
-    if (!playing) return;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [playing]);
+    if (playing) {
+      if (!isMobileViewport) window.scrollTo({ top: 0 });
+      return;
+    }
+    if (!restoreScrollRef.current) return;
+    restoreScrollRef.current = false;
+    const y = listScrollRef.current;
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: y });
+      window.requestAnimationFrame(() => window.scrollTo({ top: y }));
+    });
+  }, [playing, isMobileViewport]);
 
   useEffect(() => {
     function isTypingTarget(target: EventTarget | null) {
@@ -1679,6 +1732,7 @@ export function Gallery({
     destroyPlayer();
     setPlaying(null);
     setViewingNotice(null);
+    restoreScrollRef.current = true;
     if (historyMode === "back" && playerHistoryOpen()) {
       window.history.back();
       return;
@@ -1687,6 +1741,9 @@ export function Gallery({
   }
 
   function resetToList() {
+    restoreScrollRef.current = false;
+    listScrollRef.current = 0;
+    setSection(DEFAULT_TAB);
     setGroup("all");
     setMembers([]);
     setGroupOnly(null);
@@ -1694,6 +1751,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setShortsBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
@@ -1702,7 +1760,11 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
+    setVisibleCount(INITIAL_VISIBLE);
     closePlayer();
+    restoreScrollRef.current = false;
+    resetHomeHistory();
+    window.scrollTo({ top: 0 });
   }
 
   function selectSection(next: SectionTab) {
@@ -1888,14 +1950,32 @@ export function Gallery({
     });
   }
 
+  function currentListSnapshot(): ListHistoryState {
+    return {
+      listScrollY: window.scrollY,
+      contentBucket,
+      shortsBucket,
+      contentCategoryFilter,
+      favoritesOnly,
+      watchLaterOnly,
+      recentOnly,
+      sort,
+    };
+  }
+
   function playVideo(video: Video) {
     const opening = !playingRef.current;
     resumeRef.current = video.video_id;
     rememberRecent(video.video_id);
     setViewingNotice(null);
+    if (opening) {
+      const snapshot = currentListSnapshot();
+      listScrollRef.current = snapshot.listScrollY ?? 0;
+      listSnapshotRef.current = snapshot;
+      pushPlayerHistory(video.video_id, snapshot);
+    }
     setPlaying(video);
-    if (opening) pushPlayerHistory(video.video_id);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (opening && !isMobileViewport) window.scrollTo({ top: 0 });
   }
 
   function playAdjacent(step: number) {

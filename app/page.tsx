@@ -19,9 +19,9 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
   return typeof value === "string" && value ? value : null;
 }
 
-function tabFromParams(value: string | string[] | undefined): SectionTab {
+function tabFromParams(value: string | string[] | undefined): SectionTab | null {
   if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz") return value;
-  return "berriz";
+  return null;
 }
 
 function firstParam(value: string | string[] | undefined): string {

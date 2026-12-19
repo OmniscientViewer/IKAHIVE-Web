@@ -307,6 +307,10 @@ export function MobileView({
       else onWatchLater();
       return;
     }
+    if (next === "contents") {
+      onReset();
+      return;
+    }
     if (!favoritesOnly && !watchLaterOnly && section === next) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -690,8 +694,8 @@ export function MobileView({
         <div className="grid h-12 grid-cols-6">
           <TabButton active={!favoritesOnly && !watchLaterOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
           <TabButton active={!favoritesOnly && !watchLaterOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="YT Live" icon="live" onClick={() => handleTab("youtube")} />
-          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "berriz"} label="Berriz" icon="berriz" onClick={() => handleTab("berriz")} />
+          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
+          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
           <TabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
           <TabButton active={watchLaterOnly} label="나중에" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
         </div>
@@ -1212,12 +1216,14 @@ function FilterChip({
 function TabButton({
   active,
   label,
+  lines,
   icon,
   filled = false,
   onClick,
 }: {
   active: boolean;
   label: string;
+  lines?: [string, string];
   icon: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
   filled?: boolean;
   onClick: () => void;
@@ -1228,12 +1234,20 @@ function TabButton({
       onClick={onClick}
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
-      className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${
+      className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
         active ? (icon === "heart" ? "text-[#f4a8b8]" : icon === "bookmark" ? "text-[#c4b5fd]" : "text-white") : "text-slate-400"
       }`}
     >
       <TabIcon name={icon} filled={filled} />
-      {label}
+      {lines ? (
+        <span className="leading-tight text-center">
+          {lines[0]}
+          <br />
+          {lines[1]}
+        </span>
+      ) : (
+        label
+      )}
     </button>
   );
 }
