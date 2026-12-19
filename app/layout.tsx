@@ -1,14 +1,27 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "IKAHIVE - IVE · KiiiKiii Archiving",
   description: "IVE · KiiiKiii Archiving",
+  applicationName: "IKAHIVE",
+  appleWebApp: {
+    capable: true,
+    title: "IKAHIVE",
+    statusBarStyle: "black-translucent",
+  },
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
     apple: "/logo.png",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#11131F",
 };
 
 const themeScript = `(function(){try{document.documentElement.classList.add("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.add("dark")}})();`;
@@ -21,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="dark w-full max-w-full box-border overflow-x-hidden" suppressHydrationWarning>
       <head>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
@@ -38,7 +52,7 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen w-full max-w-full box-border overflow-x-hidden antialiased">{children}</body>
+      <body className="min-h-screen w-full max-w-full box-border overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased">{children}</body>
     </html>
   );
 }

@@ -165,19 +165,88 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .site-logo-stage {
-    padding: 1.35rem 2.1rem 1.95rem;
+    padding: 0.45rem 1.15rem 0.55rem;
   }
 
   .site-logo-copy {
-    padding: 0.3rem 0.7rem 0.15rem;
+    padding: 0.15rem 0.45rem 0.05rem;
   }
 
   .site-logo-orbit,
   .site-logo-starlight {
-    width: min(96vw, 24rem);
-    height: 12.1rem;
+    width: min(96vw, 22rem);
+    height: 6.6rem;
+  }
+
+  .site-logo-wordmark {
+    font-size: clamp(1.65rem, 8.2vw, 2.05rem);
+  }
+
+  .site-logo-sub {
+    font-size: 12px;
+  }
+
+  .archive-search {
+    height: 2.5rem;
+  }
+
+  .main-tab-row {
+    gap: 0.35rem;
+  }
+
+  .segment-tab {
+    height: 2.1rem;
+    padding: 0 0.78rem;
+    font-size: 13px;
+  }
+
+  .console-bar {
+    margin-top: 0.45rem;
+  }
+
+  .console-bar .content-bucket-bar,
+  .console-bar .active-filter-bar,
+  .console-bar .archive-toolbar {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .content-bucket-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .content-bucket-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .content-bucket-pill {
+    height: 32px;
+    padding: 0 0.7rem;
+    font-size: 13px;
+  }
+
+  .toolbar-text,
+  .sort-toggle button,
+  .icon-tool {
+    min-height: 36px;
+    white-space: nowrap;
+  }
+
+  .sort-toggle button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .content-bucket-bar {
+    flex-wrap: wrap;
+    overflow: visible;
   }
 }
 
@@ -937,7 +1006,7 @@
 .back-to-top {
   position: fixed;
   right: 1.15rem;
-  bottom: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
   z-index: 40;
   display: inline-flex;
   height: 2.75rem;
@@ -1050,6 +1119,7 @@ body {
 }
 
 body {
+  padding-bottom: env(safe-area-inset-bottom);
   font-family: Pretendard, "Pretendard Variable", "Noto Sans KR", sans-serif;
   letter-spacing: -0.01em;
 }

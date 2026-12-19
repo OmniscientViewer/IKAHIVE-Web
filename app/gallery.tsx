@@ -1933,16 +1933,16 @@ export function Gallery({
 
   return (
     <div
-      className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] text-[var(--text)]"
+      className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
+        className="sticky top-0 z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
-        <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-8 pb-9 sm:max-w-5xl sm:px-6 sm:pt-9 sm:pb-10">
+        <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10">
           <button
             type="button"
             onClick={resetToList}
@@ -2004,7 +2004,7 @@ export function Gallery({
                 IKAHIVE
               </span>
               <span
-                className="site-logo-sub mt-3.5 whitespace-nowrap"
+                className="site-logo-sub mt-1.5 whitespace-nowrap md:mt-3.5"
                 style={{
                   fontFamily: '"Plus Jakarta Sans", sans-serif',
                   fontWeight: 500,
@@ -2020,9 +2020,9 @@ export function Gallery({
       </header>
 
         {focusMode ? null : (
-          <div className="relative z-20 box-border w-full max-w-full overflow-x-hidden border-b border-[var(--header-line)] bg-[var(--header)] pb-4 backdrop-blur-xl">
+          <div className="relative z-20 box-border w-full max-w-full overflow-x-hidden border-b border-[var(--header-line)] bg-[var(--header)] pb-2 backdrop-blur-xl md:pb-4">
             <div className={`mx-auto box-border w-full max-w-full px-4 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
-              <div className="archive-search-wrap box-border w-full max-w-full pt-5 pb-1 sm:pt-6">
+              <div className="archive-search-wrap box-border w-full max-w-full pt-2 pb-0 md:pt-6 md:pb-1">
                 <ArchiveSearch
                   id={section === "contents" ? "content-title-search" : "live-title-search"}
                   label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
@@ -2031,7 +2031,7 @@ export function Gallery({
                   onQuery={setQuery}
                 />
               </div>
-              <div id="archive-explorer" className="flex justify-center pt-6 pb-6 sm:pt-8" role="tablist" aria-label="상위 메뉴">
+              <div id="archive-explorer" className="flex justify-center pt-2 pb-2 md:pt-8 md:pb-6" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
                     Contents
@@ -2056,7 +2056,7 @@ export function Gallery({
               />
               <div className="console-bar">
               {section === "contents" ? (
-                <div className="content-bucket-bar flex flex-wrap items-center gap-1.5" role="group" aria-label="컨텐츠 분류">
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="컨텐츠 분류">
                   {CONTENT_BUCKETS.map((bucket, index) => (
                     <span key={bucket.id} className="inline-flex items-center gap-1.5">
                       {index === 1 ? (
@@ -2123,7 +2123,7 @@ export function Gallery({
                       type="button"
                       aria-expanded={yearOpen}
                       onClick={() => setYearOpen((open) => !open)}
-                      className={`toolbar-text whitespace-nowrap shrink-0 text-xs sm:text-sm ${year !== "all" ? "is-active" : ""}`}
+                      className={`toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${year !== "all" ? "is-active" : ""}`}
                     >
                       {yearLabel} ▾
                     </button>
@@ -2158,7 +2158,7 @@ export function Gallery({
                     ) : null}
                   </div>
                   {filterActive ? (
-                    <button type="button" onClick={resetFilters} className="toolbar-text whitespace-nowrap shrink-0 text-xs sm:text-sm">
+                    <button type="button" onClick={resetFilters} className="toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0">
                       ↺ 초기화
                     </button>
                   ) : null}
@@ -2169,7 +2169,7 @@ export function Gallery({
                       type="button"
                       aria-pressed={sort === "newest"}
                       onClick={() => setSort("newest")}
-                      className={`whitespace-nowrap shrink-0 text-xs sm:text-sm ${sort === "newest" ? "is-active" : ""}`}
+                      className={`min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${sort === "newest" ? "is-active" : ""}`}
                     >
                       최신순
                     </button>
@@ -2178,7 +2178,7 @@ export function Gallery({
                       type="button"
                       aria-pressed={sort === "oldest"}
                       onClick={() => setSort("oldest")}
-                      className={`whitespace-nowrap shrink-0 text-xs sm:text-sm ${sort === "oldest" ? "is-active" : ""}`}
+                      className={`min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${sort === "oldest" ? "is-active" : ""}`}
                     >
                       날짜순
                     </button>
@@ -2192,7 +2192,7 @@ export function Gallery({
                     aria-pressed={favoritesOnly}
                     title="찜하기"
                     onClick={selectFavorites}
-                    className={`icon-tool fav-star-btn ${favoritesOnly ? "is-active" : ""}`}
+                    className={`icon-tool fav-star-btn min-h-[36px] min-w-[36px] whitespace-nowrap ${favoritesOnly ? "is-active" : ""}`}
                   >
                     <StarMark filled={favoritesOnly} />
                     <span className="fav-star-tip">찜하기</span>
@@ -2202,7 +2202,7 @@ export function Gallery({
                     aria-label="최근 시청 기록"
                     aria-pressed={recentOnly}
                     onClick={selectRecent}
-                    className={`icon-tool ${recentOnly ? "is-active" : ""}`}
+                    className={`icon-tool min-h-[36px] min-w-[36px] whitespace-nowrap ${recentOnly ? "is-active" : ""}`}
                   >
                     <ClockMark />
                   </button>
@@ -2288,7 +2288,7 @@ export function Gallery({
         )}
 
       <main
-        className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 py-6 sm:px-6 ${
+        className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 py-3 sm:px-6 md:py-6 ${
           playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
         }`}
       >
@@ -2522,7 +2522,7 @@ export function Gallery({
         ) : null}
       </main>
 
-      <footer className="relative z-10 mt-8 border-t border-[var(--border)]">
+      <footer className="relative z-10 mt-8 border-t border-[var(--border)] pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto box-border w-full max-w-full px-4 py-8 text-center sm:max-w-5xl sm:px-6">
           {lastUpdated ? (
             <p className="mb-1 text-[11px] tracking-tight text-[var(--text-muted)]">
@@ -2572,7 +2572,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-center text-[14px] font-medium whitespace-nowrap text-[var(--text)] sm:text-[15px]"
+      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-[var(--text)] md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2595,7 +2595,7 @@ function GroupMemberPanel({
   onMember: (name: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
       <GroupCard
         title="IVE"
         tone="ive"
@@ -2656,16 +2656,16 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className="group-tile flex h-12 w-full items-center justify-center px-3 text-center text-[var(--text)] sm:h-[3.25rem] sm:px-4"
+        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-[var(--text)] md:h-[3.25rem] md:px-4"
       >
-        <span className="flex items-center justify-center gap-2 text-center text-[19px] font-extrabold tracking-tight sm:text-[21px]">
+        <span className="flex items-center justify-center gap-2 text-center text-[16px] font-extrabold tracking-tight md:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
           {title}
         </span>
       </button>
       <div className="group-card-divider" />
-      <div className="flex flex-1 flex-col items-center justify-center gap-1.5 px-2 py-2.5 text-center sm:gap-2 sm:px-3 sm:py-3">
-        <div className="grid w-full grid-cols-3 justify-items-center gap-1.5">
+      <div className="flex flex-1 flex-col items-center justify-center gap-1 px-1.5 py-1.5 text-center md:gap-2 md:px-3 md:py-3">
+        <div className="grid w-full grid-cols-3 justify-items-center gap-1 md:gap-1.5">
           {topRow.map((name) => (
             <MemberPill
               key={name}
@@ -2677,7 +2677,7 @@ function GroupCard({
           ))}
         </div>
         {tone === "ive" ? (
-          <div className="grid w-full grid-cols-3 justify-items-center gap-1.5">
+          <div className="grid w-full grid-cols-3 justify-items-center gap-1 md:gap-1.5">
             {bottomRow.map((name) => (
               <MemberPill
                 key={name}
@@ -2935,7 +2935,7 @@ function ArchiveSearch({
         value={query}
         placeholder="제목, 멤버, 시리즈 검색..."
         onChange={(event) => onQuery(event.target.value)}
-        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[15px] text-[var(--text)] outline-none placeholder:text-[var(--text-muted)]"
+        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-base text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] md:text-[15px]"
       />
       {query ? (
         <button
