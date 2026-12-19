@@ -266,31 +266,34 @@
   color: #f8fafc;
 }
 
-.search-shell {
+.archive-search-wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.archive-search {
   display: flex;
-  height: 40px;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 2.75rem;
+  box-sizing: border-box;
   align-items: center;
   overflow: hidden;
   border-radius: 9999px;
-  transition:
-    width 280ms ease,
-    border-color 280ms ease,
-    background-color 280ms ease;
-}
-
-.search-shell.is-closed {
-  width: 40px;
-  border: 1px solid transparent;
-  background: transparent;
-}
-
-.search-shell.is-open {
-  width: min(16.5rem, 62vw);
   border: 1px solid var(--border);
   border-top-color: var(--edge-top);
   background: var(--search-bg);
+  padding: 0 0.45rem 0 0.85rem;
   backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-card);
+}
+
+.archive-search input[type="search"]::-webkit-search-decoration,
+.archive-search input[type="search"]::-webkit-search-cancel-button,
+.archive-search input[type="search"]::-webkit-search-results-button,
+.archive-search input[type="search"]::-webkit-search-results-decoration {
+  display: none;
 }
 
 .active-filter-bar {
@@ -388,6 +391,9 @@
   position: relative;
   z-index: 30;
   margin-top: 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow: visible;
   border: 1px solid var(--border);
   border-top-color: var(--edge-top);
@@ -524,6 +530,9 @@
 
 .archive-toolbar {
   min-height: 2.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .content-bucket-pill {
@@ -636,12 +645,13 @@
 .toolbar-text {
   border: 0;
   background: transparent;
-  padding: 0.15rem 0.2rem;
-  font-size: 15px;
+  padding: 0.12rem 0.15rem;
+  font-size: 0.75rem;
   font-weight: 550;
   letter-spacing: 0.01em;
   color: #e2e8f0;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .toolbar-text.is-active,
@@ -651,20 +661,24 @@
 
 .sort-toggle {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.22rem;
   color: #94a3b8;
-  font-size: 15px;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .sort-toggle button {
+  flex-shrink: 0;
   border: 1px solid transparent;
   border-radius: 9999px;
   background: transparent;
-  padding: 0.22rem 0.62rem;
+  padding: 0.18rem 0.42rem;
   color: #94a3b8;
-  font-size: 15px;
+  font-size: 0.75rem;
   font-weight: 550;
+  white-space: nowrap;
 }
 
 .sort-toggle button:hover {
@@ -893,8 +907,31 @@
 
 
 .toolbar-split {
+  flex-shrink: 0;
   color: #94a3b8;
-  font-size: 15px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .toolbar-text {
+    padding: 0.15rem 0.2rem;
+    font-size: 0.875rem;
+  }
+
+  .sort-toggle,
+  .sort-toggle button,
+  .toolbar-split {
+    font-size: 0.875rem;
+  }
+
+  .sort-toggle {
+    gap: 0.35rem;
+  }
+
+  .sort-toggle button {
+    padding: 0.22rem 0.62rem;
+  }
 }
 
 .back-to-top {
@@ -1004,6 +1041,10 @@
 
 html,
 body {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
 }

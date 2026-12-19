@@ -1114,7 +1114,6 @@ export function Gallery({
   );
   const [year, setYear] = useState(initialYear || "all");
   const [query, setQuery] = useState(initialQuery);
-  const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
@@ -1140,14 +1139,6 @@ export function Gallery({
   const resumedForRef = useRef<string | null>(null);
 
   playingRef.current = playing;
-
-  useEffect(() => {
-    if (!searchOpen) return;
-    const frame = window.requestAnimationFrame(() => {
-      searchInputRef.current?.focus();
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [searchOpen]);
 
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
   const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
@@ -1266,7 +1257,6 @@ export function Gallery({
       setYear(params.get("year") || "all");
       const nextQuery = params.get("q") ?? "";
       setQuery(nextQuery);
-      setSearchOpen(Boolean(nextQuery));
       const videoId = params.get("v");
       if (!videoId) {
         setPlaying(null);
@@ -1301,8 +1291,7 @@ export function Gallery({
           setYearOpen(false);
           return;
         }
-        if (searchOpen) {
-          setSearchOpen(false);
+        if (query && event.target === searchInputRef.current) {
           setQuery("");
           return;
         }
@@ -1337,7 +1326,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, searchOpen, playing]);
+  }, [yearOpen, query, playing]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -1638,7 +1627,6 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
-    setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
     setFavoritesOnly(false);
@@ -1649,7 +1637,6 @@ export function Gallery({
   function selectSection(next: SectionTab) {
     setSection(next);
     setQuery("");
-    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYear("all");
@@ -1853,15 +1840,9 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
-    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
-  }
-
-  function closeSearch() {
-    setSearchOpen(false);
-    setQuery("");
   }
 
   const officialFilters = isOfficialSection(section);
@@ -1952,16 +1933,16 @@ export function Gallery({
 
   return (
     <div
-      className="relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--bg)] text-[var(--text)]"
+      className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
+        className="sticky top-0 z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
-        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center overflow-visible px-4 pt-8 pb-9 sm:px-6 sm:pt-9 sm:pb-10">
+        <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-8 pb-9 sm:max-w-5xl sm:px-6 sm:pt-9 sm:pb-10">
           <button
             type="button"
             onClick={resetToList}
@@ -2039,9 +2020,18 @@ export function Gallery({
       </header>
 
         {focusMode ? null : (
-          <div className="relative z-20 border-b border-[var(--header-line)] bg-[var(--header)] pb-4 backdrop-blur-xl">
-            <div className={`mx-auto w-full px-4 sm:px-6 ${section === "shorts" ? "max-w-6xl" : "max-w-5xl"}`}>
-              <div id="archive-explorer" className="flex justify-center pt-10 pb-6 sm:pt-12" role="tablist" aria-label="상위 메뉴">
+          <div className="relative z-20 box-border w-full max-w-full overflow-x-hidden border-b border-[var(--header-line)] bg-[var(--header)] pb-4 backdrop-blur-xl">
+            <div className={`mx-auto box-border w-full max-w-full px-4 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
+              <div className="archive-search-wrap box-border w-full max-w-full pt-5 pb-1 sm:pt-6">
+                <ArchiveSearch
+                  id={section === "contents" ? "content-title-search" : "live-title-search"}
+                  label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
+                  query={query}
+                  inputRef={searchInputRef}
+                  onQuery={setQuery}
+                />
+              </div>
+              <div id="archive-explorer" className="flex justify-center pt-6 pb-6 sm:pt-8" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
                     Contents
@@ -2078,7 +2068,7 @@ export function Gallery({
                         type="button"
                         aria-pressed={contentBucket === bucket.id}
                         onClick={() => selectContentBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                       >
                         {bucket.label}
                       </button>
@@ -2123,17 +2113,17 @@ export function Gallery({
                 <div className="console-rule" aria-hidden="true" />
               ) : null}
               <div
-                className="archive-toolbar flex flex-wrap items-center gap-2"
+                className="archive-toolbar box-border flex w-full max-w-full flex-wrap items-center gap-2"
                 role="toolbar"
-                aria-label="정렬, 연도, 검색"
+                aria-label="정렬, 연도"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <div ref={yearMenuRef} className="relative">
+                  <div ref={yearMenuRef} className="relative shrink-0">
                     <button
                       type="button"
                       aria-expanded={yearOpen}
                       onClick={() => setYearOpen((open) => !open)}
-                      className={`toolbar-text ${year !== "all" ? "is-active" : ""}`}
+                      className={`toolbar-text whitespace-nowrap shrink-0 text-xs sm:text-sm ${year !== "all" ? "is-active" : ""}`}
                     >
                       {yearLabel} ▾
                     </button>
@@ -2168,18 +2158,18 @@ export function Gallery({
                     ) : null}
                   </div>
                   {filterActive ? (
-                    <button type="button" onClick={resetFilters} className="toolbar-text">
+                    <button type="button" onClick={resetFilters} className="toolbar-text whitespace-nowrap shrink-0 text-xs sm:text-sm">
                       ↺ 초기화
                     </button>
                   ) : null}
                 </div>
-                <div className="ml-auto flex items-center gap-1.5">
-                  <div className="sort-toggle" role="group" aria-label="정렬">
+                <div className="ml-auto flex shrink-0 items-center gap-1.5">
+                  <div className="sort-toggle shrink-0 whitespace-nowrap" role="group" aria-label="정렬">
                     <button
                       type="button"
                       aria-pressed={sort === "newest"}
                       onClick={() => setSort("newest")}
-                      className={sort === "newest" ? "is-active" : ""}
+                      className={`whitespace-nowrap shrink-0 text-xs sm:text-sm ${sort === "newest" ? "is-active" : ""}`}
                     >
                       최신순
                     </button>
@@ -2188,7 +2178,7 @@ export function Gallery({
                       type="button"
                       aria-pressed={sort === "oldest"}
                       onClick={() => setSort("oldest")}
-                      className={sort === "oldest" ? "is-active" : ""}
+                      className={`whitespace-nowrap shrink-0 text-xs sm:text-sm ${sort === "oldest" ? "is-active" : ""}`}
                     >
                       날짜순
                     </button>
@@ -2216,17 +2206,7 @@ export function Gallery({
                   >
                     <ClockMark />
                   </button>
-                  <ExpandableSearch
-                    id={section === "contents" ? "content-title-search" : "live-title-search"}
-                    label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
-                    open={searchOpen}
-                    query={query}
-                    inputRef={searchInputRef}
-                    onOpen={() => setSearchOpen(true)}
-                    onClose={closeSearch}
-                    onQuery={setQuery}
-                  />
-                  <p className="shrink-0 text-[15px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
+                  <p className="shrink-0 whitespace-nowrap text-xs font-medium tracking-tight text-[var(--text-muted)] sm:text-sm" aria-live="polite">
                     총 {formatCount(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
@@ -2308,8 +2288,8 @@ export function Gallery({
         )}
 
       <main
-        className={`relative z-10 mx-auto w-full flex-1 px-4 py-6 sm:px-6 ${
-          playing || section === "shorts" ? "max-w-6xl" : "max-w-5xl"
+        className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 py-6 sm:px-6 ${
+          playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
         }`}
       >
         {viewingNotice ? (
@@ -2543,7 +2523,7 @@ export function Gallery({
       </main>
 
       <footer className="relative z-10 mt-8 border-t border-[var(--border)]">
-        <div className="mx-auto max-w-5xl px-4 py-8 text-center sm:px-6">
+        <div className="mx-auto box-border w-full max-w-full px-4 py-8 text-center sm:max-w-5xl sm:px-6">
           {lastUpdated ? (
             <p className="mb-1 text-[11px] tracking-tight text-[var(--text-muted)]">
               Last Updated {formatDate(lastUpdated)}
@@ -2929,70 +2909,44 @@ function EmptyArchive({
   );
 }
 
-function ExpandableSearch({
+function ArchiveSearch({
   id,
   label,
-  open,
   query,
   inputRef,
-  onOpen,
-  onClose,
   onQuery,
 }: {
   id: string;
   label: string;
-  open: boolean;
   query: string;
   inputRef: React.RefObject<HTMLInputElement | null>;
-  onOpen: () => void;
-  onClose: () => void;
   onQuery: (value: string) => void;
 }) {
   return (
-    <div className={`search-shell ${open ? "is-open" : "is-closed"}`}>
-      {open ? (
-        <>
-          <label className="sr-only" htmlFor={id}>
-            {label}
-          </label>
-          <input
-            ref={inputRef}
-            id={id}
-            value={query}
-            autoFocus
-            onChange={(event) => onQuery(event.target.value)}
-            className="h-full min-w-0 flex-1 bg-transparent px-3 text-[15px] text-[var(--text)] outline-none"
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => onQuery("")}
-              aria-label="검색어 지우기"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-            >
-              ✕
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="검색 닫기"
-            className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-          >
-            ×
-          </button>
-        </>
-      ) : (
+    <div className="archive-search box-border flex w-full max-w-full items-center">
+      <label className="sr-only" htmlFor={id}>
+        {label}
+      </label>
+      <SearchMark className="ml-1 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+      <input
+        ref={inputRef}
+        id={id}
+        type="search"
+        value={query}
+        placeholder="제목, 멤버, 시리즈 검색..."
+        onChange={(event) => onQuery(event.target.value)}
+        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[15px] text-[var(--text)] outline-none placeholder:text-[var(--text-muted)]"
+      />
+      {query ? (
         <button
           type="button"
-          onClick={onOpen}
-          aria-label="검색 열기"
-          aria-expanded={false}
-          className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+          onClick={() => onQuery("")}
+          aria-label="검색어 지우기"
+          className="mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
         >
-          <SearchMark />
+          ✕
         </button>
-      )}
+      ) : null}
     </div>
   );
 }
