@@ -74,7 +74,8 @@ GROUP_ALIASES = (
 PLATFORM_TOKENS = re.compile(r"berriz|베리즈|live|라이브|youtube|유튜브", re.IGNORECASE)
 STAGE_TITLE = re.compile(
     r"직캠|fancam|face\s?cam|페이스캠|full\s?cam|풀캠|dance practice|choreography|안무|"
-    r"음악중심|인기가요|뮤직뱅크|music bank|music core|mcountdown|엠카|stagemix|"
+    r"음악중심|인기가요|뮤직뱅크|music bank|music core|mcountdown|엠카|뮤뱅|음중|인가|"
+    r"eye contact|아이컨택|얼빡직캠|백스테이지|backstage|stagemix|"
     r"교차편집|encore|앵콜|performance|무대|\bstage\b|live performance",
     re.IGNORECASE,
 )
@@ -83,29 +84,32 @@ TEASER_TITLE = re.compile(r"teaser|trailer|티저", re.IGNORECASE)
 QUOTED_TITLE = re.compile(r"['‘’「『].+['‘’」』]")
 
 IVE_CATEGORIES = (
-    "IVE SPECIAL CLIP",
-    "DIVE INTO IVE",
-    "DANCE ARCHIVE",
-    "Looks Can Kill",
-    "1,2,3 IVE",
-    "IVE'S WEEK",
-    "IVE-minute",
-    "Inside IVE",
-    "IVE REVIVE+",
-    "IVE SECRET",
-    "IVE EMPATHY",
-    "IVE SWITCH",
-    "I'VE MINE",
-    "I've IVE",
-    "After LIKE",
-    "LOVE DIVE",
-    "IVE STAGE",
-    "IVE OFF",
-    "IVE LOG",
-    "IVE ON",
-    "앜아이브",
-    "ELEVEN",
-    "MV",
+    ("IVE SPECIAL CLIP", ("IVE SPECIAL CLIP",)),
+    ("DIVE INTO IVE", ("DIVE INTO IVE",)),
+    ("DANCE ARCHIVE", ("DANCE ARCHIVE",)),
+    ("Looks Can Kill", ("Looks Can Kill",)),
+    ("1,2,3 IVE", ("1,2,3 IVE",)),
+    ("IVE'S WEEK", ("IVE'S WEEK",)),
+    ("IVE-minute", ("IVE-minute",)),
+    ("Inside IVE", ("Inside IVE",)),
+    ("IVE REVIVE+ - The 2nd Album", ("IVE REVIVE+ - The 2nd Album", "IVE REVIVE+")),
+    ("IVE SECRET - The 4th EP", ("IVE SECRET - The 4th EP", "IVE SECRET")),
+    ("IVE EMPATHY - The 3rd EP", ("IVE EMPATHY - The 3rd EP", "IVE EMPATHY")),
+    ("IVE SWITCH - The 2nd EP", ("IVE SWITCH - The 2nd EP", "IVE SWITCH")),
+    ("I'VE MINE - The 1st EP", ("I'VE MINE - The 1st EP", "I'VE MINE")),
+    ("I've IVE - The 1st Album", ("I've IVE - The 1st Album", "I've IVE")),
+    ("After LIKE - The 3rd Single Album", ("After LIKE - The 3rd Single Album",)),
+    ("After LIKE", ("After LIKE",)),
+    ("LOVE DIVE - The 2nd Single Album", ("LOVE DIVE - The 2nd Single Album",)),
+    ("LOVE DIVE", ("LOVE DIVE",)),
+    ("ELEVEN - The 1st Single Album", ("ELEVEN - The 1st Single Album",)),
+    ("ELEVEN", ("ELEVEN",)),
+    ("IVE STAGE", ("IVE STAGE",)),
+    ("IVE OFF", ("IVE OFF",)),
+    ("IVE LOG", ("IVE LOG",)),
+    ("IVE ON", ("IVE ON",)),
+    ("앜아이브", ("앜아이브",)),
+    ("MV", ("MV",)),
 )
 KIIIKIII_CATEGORIES = (
     "Behind The Scenes",
@@ -330,16 +334,22 @@ def is_mv_title(title: str) -> bool:
 
 
 def infer_category(group: str, title: str) -> str:
-    names = IVE_CATEGORIES if group == "IVE" else KIIIKIII_CATEGORIES
     lowered = title.lower()
-    for name in names:
-        if name.lower() in lowered:
-            return name
+    if group == "IVE":
+        for official, aliases in IVE_CATEGORIES:
+            if any(alias.lower() in lowered for alias in aliases):
+                return official
+    else:
+        for name in KIIIKIII_CATEGORIES:
+            if name.lower() in lowered:
+                return name
     if is_stage_title(title) and not MV_TITLE.search(title):
         return "IVE STAGE" if group == "IVE" else "KK'stage"
     if is_mv_title(title):
         return "MV" if group == "IVE" else "MUSIC VIDEO"
-    return "Official"
+    if re.search(r"#shorts?\b", title, re.IGNORECASE):
+        return "IVE'S WEEK" if group == "IVE" else "Kiiiword"
+    return "IVE SPECIAL CLIP" if group == "IVE" else "KK PRESENT"
 
 
 def member_fields(title: str, description: str, group: str | None) -> tuple[str | None, str | None, bool]:

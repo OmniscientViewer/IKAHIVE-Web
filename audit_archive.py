@@ -199,8 +199,11 @@ def repair_video_records(records: list[dict], stats: Counter, contents: bool = F
         repair_thumbnail(record, stats)
         repair_members(record, stats)
         if contents:
-            if missing_text(record.get("category")):
-                record["category"] = "Official"
+            if missing_text(record.get("category")) or record.get("category") in {"Etc", "Official"}:
+                from watch_youtube import infer_category
+
+                group = record.get("group") if record.get("group") in {"IVE", "KiiiKiii"} else "IVE"
+                record["category"] = infer_category(group, record.get("title") or "")
                 stats["category_filled"] += 1
             apply_bucket(record)
             if record.get("bucket") not in BUCKETS:

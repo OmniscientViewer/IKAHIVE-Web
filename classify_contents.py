@@ -63,8 +63,13 @@ MV_TITLE = re.compile(
     re.IGNORECASE,
 )
 PERFORMANCE_VIDEO = re.compile(r"performance video", re.IGNORECASE)
-TEASER_TITLE = re.compile(r"teaser|trailer|티저|preview|프리뷰", re.IGNORECASE)
-BEHIND_TITLE = re.compile(r"behind|비하인드|making film|메이킹", re.IGNORECASE)
+TEASER_TITLE = re.compile(r"teaser|trailer|티저|preview|프리뷰|예고", re.IGNORECASE)
+BEHIND_TITLE = re.compile(
+    r"behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|"
+    r"녹음실|recording film|recording behind|jacket behind|jacket shoot|"
+    r"\bjacket\b|자켓|mv shoot",
+    re.IGNORECASE,
+)
 DANCE_PRACTICE = re.compile(
     r"dance practice|dance\s*practice|안무\s*연습|안무연습|"
     r"연습\s*영상|연습영상|rehearsal|리허설",
@@ -79,10 +84,13 @@ ORIGINAL_SERIES_TITLE = re.compile(
     re.IGNORECASE,
 )
 STAGE_TITLE = re.compile(
-    r"엠카운트다운|m\s*countdown|mcountdown|뮤직뱅크|music bank|"
-    r"음악중심|music core|쇼음악중심|인기가요|inkigayo|"
-    r"더쇼|the show|쇼챔피언|show champion|"
-    r"직캠|입덕직캠|페이스캠|fancam|fan cam|face\s*cam|"
+    r"엠카운트다운|m\s*countdown|mcountdown|엠카|"
+    r"뮤직뱅크|music bank|뮤뱅|"
+    r"음악중심|music core|쇼음악중심|음중|"
+    r"인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|"
+    r"더쇼|the show|쇼챔피언|show champion|쇼챔|"
+    r"직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|"
+    r"eye contact|아이컨택|백스테이지|backstage|"
     r"열린\s*음악회|open concert|"
     r"comeback stage|컴백\s*무대",
     re.IGNORECASE,
@@ -99,15 +107,18 @@ ORIGINAL_TITLE = re.compile(
     r"1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|"
     r"(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|"
     r"IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|"
-    r"Behind|비하인드|"
+    r"Behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|"
+    r"녹음실|recording film|recording behind|jacket behind|jacket shoot|"
+    r"\bjacket\b|자켓|mv shoot|"
     r"키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO",
     re.IGNORECASE,
 )
 VARIETY_SHOW = re.compile(
     r"컬투쇼|가요광장|살롱드립|차쥐뿔|할명수|집대성|"
     r"리무진서비스|킬링보이스|잇츠라이브|it's live|its live|"
-    r"스튜디오 춤|studio choom|아이돌 인간극장|아는 형님|놀라운 토요일|"
-    r"런닝맨|지구오락실|워크맨",
+    r"스튜디오 춤|studio choom|인간극장|아는 형님|놀라운 토요일|"
+    r"런닝맨|지구오락실|워크맨|"
+    r"라디오|idol\s*radio|아이돌라디오",
     re.IGNORECASE,
 )
 VARIETY_GENERIC = re.compile(r"예능|라디오", re.IGNORECASE)
@@ -225,6 +236,26 @@ def classify_bucket(
         return "Original contents"
     if is_variety(title_text, description_text):
         return "Variety"
+    description_head = description_text[:240]
+    if VARIETY_SHOW.search(description_head) and not STAGE_TITLE.search(title_text):
+        return "Variety"
+    if (
+        STAGE_TITLE.search(description_head)
+        and not is_dance_practice(title_text)
+        and not TEASER_TITLE.search(title_text)
+        and not CONCERT_TITLE.search(title_text)
+    ):
+        return "Stage"
+    if (
+        CONCERT_TITLE.search(description_head)
+        and not is_dance_practice(title_text)
+        and not TEASER_TITLE.search(title_text)
+        and not STAGE_TITLE.search(title_text)
+        and not re.search(r"quiz|퀴즈", title_text, re.IGNORECASE)
+    ):
+        return "Concert"
+    if BEHIND_TITLE.search(description_head) and not TEASER_TITLE.search(title_text):
+        return "Original contents"
     return "Official"
 
 

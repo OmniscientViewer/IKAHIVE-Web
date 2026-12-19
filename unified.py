@@ -113,7 +113,8 @@ def build_catalog() -> list[dict]:
 
     for record in load_records(CONTENTS_PATH):
         item_type = "shorts" if is_short(record) else "contents"
-        add(video_item(record, item_type, record.get("category") or ("Shorts" if item_type == "shorts" else "Official")))
+        fallback = "IVE'S WEEK" if record.get("group") == "IVE" else "Kiiiword"
+        add(video_item(record, item_type, record.get("category") or fallback))
     for record in load_records(YOUTUBE_LIVES_PATH):
         add(video_item(record, "youtube_live", "Youtube live"))
     for record in load_records(VIDEOS_PATH):

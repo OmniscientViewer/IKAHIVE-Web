@@ -670,22 +670,23 @@ function uniqueByVideoId<T extends Video>(list: T[]): T[] {
   return unique;
 }
 
-const TEASER_TITLE = /teaser|trailer|티저|preview|프리뷰/i;
-const BEHIND_TITLE = /behind|비하인드|making film|메이킹/i;
+const TEASER_TITLE = /teaser|trailer|티저|preview|프리뷰|예고/i;
+const BEHIND_TITLE =
+  /behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|녹음실|recording film|recording behind|jacket behind|jacket shoot|\bjacket\b|자켓|mv shoot/i;
 const DANCE_PRACTICE =
   /dance practice|dance\s*practice|안무\s*연습|안무연습|연습\s*영상|연습영상|rehearsal|리허설/i;
 const MV_TITLE = /\bM\s*\/\s*V\b|\bMV\b|music video|뮤직비디오|(?<![가-힣A-Za-z])뮤비(?![가-힣A-Za-z])/i;
 const PERFORMANCE_VIDEO = /performance video/i;
 const STAGE_TITLE =
-  /엠카운트다운|m\s*countdown|mcountdown|뮤직뱅크|music bank|음악중심|music core|쇼음악중심|인기가요|inkigayo|더쇼|the show|쇼챔피언|show champion|직캠|입덕직캠|페이스캠|fancam|fan cam|face\s*cam|열린\s*음악회|open concert|comeback stage|컴백\s*무대/i;
+  /엠카운트다운|m\s*countdown|mcountdown|엠카|뮤직뱅크|music bank|뮤뱅|음악중심|music core|쇼음악중심|음중|인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|더쇼|the show|쇼챔피언|show champion|쇼챔|직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|eye contact|아이컨택|백스테이지|backstage|열린\s*음악회|open concert|comeback stage|컴백\s*무대/i;
 const CONCERT_TITLE =
   /콘서트|concert|팬콘|fan concert|팬\s*콘서트|롤라팔루자|lollapalooza|서머소닉|summer sonic|가요대전|가요대축제|가요대제전|MAMA|MMA|KGMA|골든디스크|golden disc|축제|festival|festiiival/i;
 const ORIGINAL_SERIES_TITLE =
   /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|Inside Scout|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
 const ORIGINAL_TITLE =
-  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|Behind|비하인드|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
+  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|Behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|녹음실|recording film|recording behind|jacket behind|jacket shoot|\bjacket\b|자켓|mv shoot|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
 const VARIETY_SHOW =
-  /컬투쇼|가요광장|살롱드립|차쥐뿔|할명수|집대성|리무진서비스|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|아이돌 인간극장|아는 형님|놀라운 토요일|런닝맨|지구오락실|워크맨/i;
+  /컬투쇼|가요광장|살롱드립|차쥐뿔|할명수|집대성|리무진서비스|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|인간극장|아는 형님|놀라운 토요일|런닝맨|지구오락실|워크맨|라디오|idol\s*radio|아이돌라디오/i;
 const VARIETY_GENERIC = /예능|라디오/i;
 
 function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
@@ -725,6 +726,13 @@ function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
   if (VARIETY_SHOW.test(title) || (VARIETY_GENERIC.test(title) && !STAGE_TITLE.test(title)) || VARIETY_SHOW.test(description.slice(0, 240))) {
     return "variety";
   }
+  const descriptionHead = description.slice(0, 240);
+  if (VARIETY_SHOW.test(descriptionHead) && !STAGE_TITLE.test(title)) return "variety";
+  if (STAGE_TITLE.test(descriptionHead) && !isDance && !isTeaser && !CONCERT_TITLE.test(title)) return "stage";
+  if (CONCERT_TITLE.test(descriptionHead) && !isDance && !isTeaser && !STAGE_TITLE.test(title) && !/quiz|퀴즈/i.test(title)) {
+    return "concert";
+  }
+  if (BEHIND_TITLE.test(descriptionHead) && !isTeaser) return "original";
   return "official";
 }
 

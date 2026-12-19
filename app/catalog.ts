@@ -132,7 +132,7 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       video_id: item.video_id ?? item.id,
       duration: item.duration ?? null,
       thumbnail_url: item.thumbnail_url ?? item.thumbnail,
-      category: item.category ?? "Official",
+      category: item.category ?? (item.group === "KiiiKiii" ? "Kiiiword" : "IVE'S WEEK"),
       bucket: item.bucket ?? null,
       published_at: item.published_at,
       description: item.description ?? item.content ?? null,
