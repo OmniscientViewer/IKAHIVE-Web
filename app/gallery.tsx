@@ -64,18 +64,6 @@ type Tone = "ive" | "kiki";
 type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
-type FeedFilter = "all" | FeedKind;
-type FeedItem =
-  | { kind: "video"; video: Video; tab: SectionTab; label: string; publishedAt: string | null }
-  | { kind: "notice"; notice: NoticePost; publishedAt: string | null };
-
-const FEED_FILTERS: Array<{ id: FeedFilter; label: string }> = [
-  { id: "all", label: "전체" },
-  { id: "notice", label: "Notice" },
-  { id: "live", label: "Live" },
-  { id: "shorts", label: "Shorts" },
-  { id: "content", label: "Contents" },
-];
 
 const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
@@ -187,23 +175,31 @@ function groupTone(group: string | null): Tone {
 }
 
 const SIGNATURE_COLORS: Record<string, string> = {
-  IVE: "#F43F5E",
-  KiiiKiii: "#38BDF8",
-  안유진: "#EC4899",
-  가을: "#3B82F6",
-  레이: "#22C55E",
+  IVE: "#38BDF8",
+  KiiiKiii: "#F472B6",
+  가을: "#1D4ED8",
+  안유진: "#10B981",
   장원영: "#EF4444",
-  리즈: "#06B6D4",
-  이서: "#EAB308",
-  이솔: "#3B82F6",
-  수이: "#CBD5E1",
+  레이: "#A78BFA",
+  리즈: "#F97316",
+  이서: "#3B82F6",
+  이솔: "#38BDF8",
   지유: "#A855F7",
+  수이: "#CBD5E1",
   하음: "#22C55E",
-  키야: "#EF4444",
+  키야: "#F43F5E",
 };
+
+const PLATINUM_GLOW = "#B7D4F0";
 
 function signatureColor(name: string): string {
   return SIGNATURE_COLORS[name] ?? "#A1A1AA";
+}
+
+function themeAccent(group: GroupFilter, members: string[]): string {
+  if (members.length > 0) return signatureColor(members[members.length - 1]);
+  if (group === "IVE" || group === "KiiiKiii") return signatureColor(group);
+  return PLATINUM_GLOW;
 }
 
 function protagonistName(video: Video, preferredMember: string | string[] | null = null): string {
@@ -374,28 +370,6 @@ function NoticeThumb({ notice, className }: { notice: NoticePost; className?: st
         <span>{first}</span>
         {second ? <span>{second}</span> : null}
       </span>
-    </span>
-  );
-}
-
-function FeedThumb({ item }: { item: FeedItem }) {
-  const kind = feedKind(item);
-  const group = feedGroup(item);
-  return (
-    <span className="feed-thumb">
-      {item.kind === "notice" ? (
-        <NoticeThumb notice={item.notice} />
-      ) : (
-        <ThumbnailImage video={item.video} className="h-full w-full object-cover" />
-      )}
-      <span className="feed-badge-slot">
-        <TypeCapsule kind={kind} iconOnly />
-      </span>
-      {group ? (
-        <span className={`feed-team feed-team-${group === "IVE" ? "ive" : "kiki"}`} aria-label={group}>
-          <span className="feed-team-dot" aria-hidden="true" />
-        </span>
-      ) : null}
     </span>
   );
 }
@@ -678,154 +652,12 @@ function yearsFrom(videos: Array<{ date: string | null }>): string[] {
   return [...years].sort((left, right) => right.localeCompare(left));
 }
 
-function parseTime(value: string | null | undefined): number | null {
-  if (!value) return null;
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed);
-  const normalized = hasZone
-    ? trimmed
-    : /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
-      ? `${trimmed}T00:00:00+09:00`
-      : /^\d{4}-\d{2}-\d{2}T/.test(trimmed)
-        ? `${trimmed}+09:00`
-        : trimmed;
-  const parsed = Date.parse(normalized);
-  return Number.isNaN(parsed) ? null : parsed;
-}
-
-function kstIsoDate(nowMs: number): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Seoul",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date(nowMs));
-}
-
-function kstDayRange(nowMs: number): { today: string; start: number; end: number } {
-  const today = kstIsoDate(nowMs);
-  const start = Date.parse(`${today}T00:00:00+09:00`);
-  const end = Date.parse(`${today}T23:59:59.999+09:00`);
-  return { today, start, end };
-}
-
-function noticePublishedAt(notice: NoticePost, nowMs: number): string | null {
-  if (notice.published_at) return notice.published_at;
-  const text = notice.published_text?.trim().toLowerCase() ?? "";
-  if (/just now|방금/.test(text)) return new Date(nowMs).toISOString();
-  const match = text.match(/(\d+)\s*(second|minute|hour|day|초|분|시간|일)/);
-  if (match) {
-    const count = Number(match[1]);
-    const unit = match[2];
-    const delta =
-      unit.startsWith("day") || unit === "일"
-        ? count * 86_400_000
-        : unit.startsWith("hour") || unit === "시간"
-          ? count * 3_600_000
-          : unit.startsWith("minute") || unit === "분"
-            ? count * 60_000
-            : count * 1_000;
-    return new Date(nowMs - delta).toISOString();
-  }
-  return notice.date ? `${notice.date}T00:00:00+09:00` : null;
-}
-
-function withinKstToday(
-  publishedAt: string | null,
-  date: string | null,
-  today: string,
-  start: number,
-  end: number,
-): boolean {
-  const stamp = parseTime(publishedAt);
-  if (stamp != null) return stamp >= start && stamp <= end;
-  return date === today;
-}
-
-function feedSortValue(item: FeedItem): number {
-  return parseTime(item.publishedAt) ?? 0;
-}
-
-function collectTodayFeed(
-  contents: ContentVideo[],
-  youtubeLives: Video[],
-  videos: Video[],
-  notices: NoticePost[],
-  feedTimes: Record<string, string>,
-  today: string,
-  nowMs: number,
-): FeedItem[] {
-  const seen = new Set<string>();
-  const items: FeedItem[] = [];
-  const { today: kstToday, start, end } = kstDayRange(nowMs);
-  const day = kstToday || today;
-  for (const notice of notices) {
-    const publishedAt = noticePublishedAt(notice, nowMs);
-    if (!withinKstToday(publishedAt, notice.date, day, start, end) || seen.has(notice.post_id)) continue;
-    seen.add(notice.post_id);
-    items.push({ kind: "notice", notice, publishedAt });
-  }
-  const push = (video: Video, tab: SectionTab, label: string) => {
-    const publishedAt =
-      feedTimes[video.video_id] ?? video.published_at ?? (video.date ? `${video.date}T00:00:00+09:00` : null);
-    if (!withinKstToday(publishedAt, video.date, day, start, end) || seen.has(video.video_id)) return;
-    seen.add(video.video_id);
-    items.push({ kind: "video", video, tab, label, publishedAt });
-  };
-  for (const video of uniqueByVideoId(contents)) {
-    push(video, isShortVideo(video) ? "shorts" : "contents", isShortVideo(video) ? "Shorts" : "Contents");
-  }
-  for (const video of youtubeLives) push(video, "youtube", "Youtube live");
-  for (const video of videos) push(video, "berriz", "Berriz live");
-  return items.sort((left, right) => feedSortValue(right) - feedSortValue(left));
-}
-
-function formatRelativeTime(publishedAt: string | null, nowMs: number): string {
-  const stamp = parseTime(publishedAt);
-  if (stamp == null) return "오늘";
-  const diff = Math.max(0, nowMs - stamp);
-  const minutes = Math.floor(diff / 60_000);
-  if (minutes < 1) return "방금 전";
-  if (minutes < 60) return `${minutes}분 전`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}시간 전`;
-  return "24시간 전";
-}
-
 function isShortVideo(video: Video): boolean {
   return video.shorts === true;
 }
 
 function isOfficialSection(section: SectionTab): boolean {
   return section === "contents" || section === "shorts";
-}
-
-function feedMembers(item: FeedItem): string[] {
-  if (item.kind === "notice") return [];
-  return memberNames(item.video);
-}
-
-function feedPeopleLabel(item: FeedItem): { mode: "members" | "group"; names: string[] } {
-  if (item.kind === "notice") {
-    return { mode: "group", names: [item.notice.group === "KiiiKiii" ? "KiiiKiii" : "IVE"] };
-  }
-  const names = memberNames(item.video);
-  if (names.length === 1 || names.length === 2) return { mode: "members", names };
-  return { mode: "group", names: [item.video.group === "KiiiKiii" ? "KiiiKiii" : item.video.group ?? "IVE"] };
-}
-
-function feedKind(item: FeedItem): FeedKind {
-  if (item.kind === "notice") return "notice";
-  if (item.tab === "youtube" || item.tab === "berriz") return "live";
-  if (isShortVideo(item.video)) return "shorts";
-  return "content";
-}
-
-function feedGroup(item: FeedItem): "IVE" | "KiiiKiii" | null {
-  const group = item.kind === "notice" ? item.notice.group : item.video.group;
-  if (group === "IVE" || group === "KiiiKiii") return group;
-  return null;
 }
 
 function noticePreviewLines(text: string): [string, string] {
@@ -839,31 +671,6 @@ function noticePreviewLines(text: string): [string, string] {
 function noticeTitle(notice: NoticePost): string {
   const [first] = noticePreviewLines(notice.text || notice.title);
   return first;
-}
-
-function feedHashtags(title: string): string[] {
-  const tags: string[] = [];
-  const seen = new Set<string>();
-  for (const match of title.matchAll(/#([^\s#]+)/g)) {
-    const tag = match[1];
-    if (!tag || seen.has(tag)) continue;
-    seen.add(tag);
-    tags.push(tag);
-  }
-  return tags;
-}
-
-function feedBodyTitle(title: string): string {
-  const cleaned = title
-    .replace(/#[^\s#]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return /[0-9A-Za-z가-힣]/.test(cleaned) ? cleaned : "";
-}
-
-function feedSourceLabel(item: FeedItem): string {
-  if (item.kind === "notice") return "Notice";
-  return item.label;
 }
 
 function isRecent(date: string | null, today: string): boolean {
@@ -1009,7 +816,6 @@ export function Gallery({
   contents,
   youtubeLives,
   notices,
-  feedTimes,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1017,14 +823,12 @@ export function Gallery({
   initialYear,
   initialQuery,
   today,
-  nowIso,
   lastUpdated,
 }: {
   videos: Video[];
   contents: ContentVideo[];
   youtubeLives: Video[];
   notices: NoticePost[];
-  feedTimes: Record<string, string>;
   initialVideoId: string | null;
   initialTab: SectionTab;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -1032,7 +836,6 @@ export function Gallery({
   initialYear: string;
   initialQuery: string;
   today: string;
-  nowIso: string;
   lastUpdated: string | null;
 }) {
   const initialContent =
@@ -1127,45 +930,14 @@ export function Gallery({
   const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
   const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" ? officialContents : videos;
   const catalog = isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
-  const [nowMs, setNowMs] = useState(() => Date.parse(nowIso) || Date.now());
-  const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
-  const [feedOpen, setFeedOpen] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
-  const feedStripRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    let midnightTimer = 0;
-    const refreshNow = () => setNowMs(Date.now());
-    const armMidnightReset = () => {
-      const now = Date.now();
-      const nextMidnight = kstDayRange(now).start + 86_400_000;
-      midnightTimer = window.setTimeout(() => {
-        refreshNow();
-        armMidnightReset();
-      }, Math.max(250, nextMidnight - now + 80));
-    };
-    refreshNow();
-    const timer = window.setInterval(refreshNow, 60_000);
-    armMidnightReset();
-    return () => {
-      window.clearInterval(timer);
-      window.clearTimeout(midnightTimer);
-    };
-  }, []);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const todayFeed = useMemo(
-    () => collectTodayFeed(contents, youtubeLives, videos, notices, feedTimes, today, nowMs),
-    [contents, youtubeLives, videos, notices, feedTimes, today, nowMs],
-  );
-  const visibleFeed = useMemo(
-    () => (feedFilter === "all" ? todayFeed : todayFeed.filter((item) => feedKind(item) === feedFilter)),
-    [feedFilter, todayFeed],
-  );
   const visibleNotices = useMemo(() => {
     if (section !== "contents" || contentBucket !== "notice") return [];
     const needle = query.trim().toLowerCase();
@@ -1706,37 +1478,6 @@ export function Gallery({
     closePlayer();
   }
 
-  function scrollFeed(direction: -1 | 1) {
-    const strip = feedStripRef.current;
-    if (!strip) return;
-    strip.scrollBy({ left: direction * strip.clientWidth, behavior: "smooth" });
-  }
-
-  function focusArchiveMember(name: string, item: FeedItem) {
-    closePlayer();
-    const nextSection = item.kind === "video" ? item.tab : "contents";
-    setSection(nextSection);
-    setContentBucket("all");
-    setContentCategoryFilter(null);
-    setQuery("");
-    setSearchOpen(false);
-    setFavoritesOnly(false);
-    setRecentOnly(false);
-    const nextGroup = memberGroup(name);
-    if (isOfficialSection(nextSection)) {
-      setContentGroupOnly(null);
-      if (nextGroup) setContentGroup(nextGroup);
-      setContentMembers([name]);
-    } else {
-      setGroupOnly(null);
-      if (nextGroup) setGroup(nextGroup);
-      setMembers([name]);
-    }
-    window.setTimeout(() => {
-      document.getElementById("archive-explorer")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 40);
-  }
-
   function selectContentGroup(next: GroupFilter) {
     setFavoritesOnly(false);
     setRecentOnly(false);
@@ -1898,25 +1639,6 @@ export function Gallery({
     if (next) playVideo(next);
   }
 
-  function playFeedItem(item: FeedItem) {
-    setQuery("");
-    setSearchOpen(false);
-    setFavoritesOnly(false);
-    setRecentOnly(false);
-    setYearOpen(false);
-    if (item.kind === "notice") {
-      destroyPlayer();
-      setPlaying(null);
-      setSection("contents");
-      setContentBucket("notice");
-      setViewingNotice(item.notice);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    if (section !== item.tab) setSection(item.tab);
-    playVideo(item.video);
-  }
-
   function toggleFavorite(videoId: string) {
     setFavorites((current) => {
       const next = current.includes(videoId) ? current.filter((id) => id !== videoId) : [...current, videoId];
@@ -1985,6 +1707,10 @@ export function Gallery({
 
   const yearLabel = year === "all" ? "전체 연도" : year;
   const focusMode = playing !== null || viewingNotice !== null;
+  const themeGlow = themeAccent(
+    isOfficialSection(section) ? contentGroup : group,
+    isOfficialSection(section) ? contentMembers : members,
+  );
   const filterParts = (
     isOfficialSection(section)
       ? [
@@ -2043,14 +1769,15 @@ export function Gallery({
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--bg)] text-[var(--text)]">
-      <div className="ambient-glow" aria-hidden="true">
-        <span className="ambient-glow-orb ambient-glow-rose" />
-        <span className="ambient-glow-orb ambient-glow-sky" />
-      </div>
+    <div
+      className="relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--bg)] text-[var(--text)]"
+      style={{ ["--theme-glow" as string]: themeGlow }}
+    >
+      <div className="film-grain" aria-hidden="true" />
+      <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-white/10 bg-black shadow-[var(--shadow-card)]"
+        className="sticky top-0 z-30 border-b border-white/10 bg-black/30 shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
         <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-6 pb-5 sm:px-6 sm:pt-[1.9rem] sm:pb-[1.7rem]">
           <button
@@ -2074,125 +1801,10 @@ export function Gallery({
       </header>
 
         {focusMode ? null : (
-          <div className="relative z-20 border-b border-white/10 bg-black pb-4">
+          <div className="relative z-20 border-b border-white/10 bg-black/20 pb-4 backdrop-blur-xl">
             <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-              {todayFeed.length > 0 ? (
-                <section className="pt-5" aria-label="Today's feed">
-                  <div className="mb-2 flex items-center justify-between gap-3">
-                    <p className="shrink-0 text-[16px] font-medium tracking-[0.16em] text-zinc-400">Today's feed</p>
-                    <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
-                      {FEED_FILTERS.map((filter, index) => (
-                        <span key={filter.id} className="flex items-center gap-1.5">
-                          {index > 0 ? <span className="text-[12px] text-zinc-500">·</span> : null}
-                          <button
-                            type="button"
-                            aria-pressed={feedFilter === filter.id}
-                            onClick={() => setFeedFilter(filter.id)}
-                            className={`feed-mini-chip ${feedFilter === filter.id ? "is-active" : ""}`}
-                          >
-                            {filter.label}
-                          </button>
-                        </span>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={() => setFeedOpen((open) => !open)}
-                        className="feed-mini-chip ml-1"
-                        aria-expanded={feedOpen}
-                      >
-                        {feedOpen ? "접기" : "펼치기"}
-                      </button>
-                      <button type="button" className="feed-nav-btn" aria-label="이전 피드" onClick={() => scrollFeed(-1)}>
-                        ‹
-                      </button>
-                      <button type="button" className="feed-nav-btn" aria-label="다음 피드" onClick={() => scrollFeed(1)}>
-                        ›
-                      </button>
-                    </div>
-                  </div>
-                  {feedOpen ? (
-                    visibleFeed.length > 0 ? (
-                      <div className="today-feed" ref={feedStripRef}>
-                        {visibleFeed.map((item) => {
-                          const key = item.kind === "notice" ? item.notice.post_id : `${item.tab}-${item.video.video_id}`;
-                          const rawTitle = item.kind === "notice" ? noticeTitle(item.notice) : item.video.title;
-                          const title = feedBodyTitle(rawTitle);
-                          const tags = feedHashtags(rawTitle);
-                          const kind = feedKind(item);
-                          const people = feedPeopleLabel(item);
-                          return (
-                            <div
-                              key={key}
-                              className={`today-feed-card today-feed-card-${kind} shrink-0`}
-                            >
-                              <button
-                                type="button"
-                                onClick={() => playFeedItem(item)}
-                                className="today-feed-thumb-btn"
-                                aria-label={rawTitle}
-                              >
-                                <FeedThumb item={item} />
-                              </button>
-                              <div className="today-feed-body">
-                                {title || tags.length > 0 ? (
-                                  <div className="today-feed-head">
-                                    {title ? (
-                                      <button
-                                        type="button"
-                                        onClick={() => playFeedItem(item)}
-                                        className="today-feed-title"
-                                      >
-                                        {title}
-                                      </button>
-                                    ) : null}
-                                    {tags.length > 0 ? (
-                                      <div className="today-feed-tags">
-                                        {tags.map((tag) => (
-                                          <span key={tag} className="today-feed-tag">
-                                            #{tag}
-                                          </span>
-                                        ))}
-                                      </div>
-                                    ) : null}
-                                  </div>
-                                ) : null}
-                                <div className="today-feed-foot">
-                                  <div className="today-feed-people">
-                                    {people.mode === "members"
-                                      ? people.names.map((name) => (
-                                          <button
-                                            key={name}
-                                            type="button"
-                                            onClick={() => focusArchiveMember(name, item)}
-                                            className="today-feed-chip"
-                                          >
-                                            {name}
-                                          </button>
-                                        ))
-                                      : people.names.map((name) => (
-                                          <span key={name} className="today-feed-chip is-group">
-                                            {name}
-                                          </span>
-                                        ))}
-                                  </div>
-                                  <div className="today-feed-meta">
-                                    <TypeCapsule kind={kind} label={feedSourceLabel(item)} />
-                                    <span className="today-feed-time">{formatRelativeTime(item.publishedAt, nowMs)}</span>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <p className="py-3 text-[12px] text-zinc-600">해당 항목이 없습니다</p>
-                    )
-                  ) : null}
-                </section>
-              ) : null}
-              <div id="archive-explorer" className="flex justify-center pt-6 pb-5" role="tablist" aria-label="상위 메뉴">
-                <div className="segmented-tabs inline-flex rounded-full p-1">
+              <div id="archive-explorer" className="flex justify-center pt-10 pb-6 sm:pt-12" role="tablist" aria-label="상위 메뉴">
+                <div className="main-tab-row">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
                     Contents
                   </SegmentTab>
@@ -2227,7 +1839,7 @@ export function Gallery({
                         type="button"
                         aria-pressed={contentBucket === bucket.id}
                         onClick={() => selectContentBucket(bucket.id)}
-                        className={`content-bucket-pill ${contentBucket === bucket.id ? "is-active" : ""}`}
+                        className={`content-bucket-pill glass-pill ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                       >
                         {bucket.label}
                       </button>
@@ -2867,7 +2479,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 text-[15px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300"
+      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap text-zinc-400 sm:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2952,10 +2564,13 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-zinc-100 transition-all duration-300 sm:h-[3.25rem] ${
+        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-zinc-100 sm:h-[3.25rem] ${
           tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
         }`}
       >
+        <span className="camp-index absolute left-3 top-1/2 -translate-y-1/2">
+          {tone === "ive" ? "01 / ARTIST" : "02 / ARTIST"}
+        </span>
         <span className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight sm:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
           {title}
@@ -3096,9 +2711,7 @@ function SegmentTab({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`segment-tab h-10 rounded-full px-4 text-[15px] font-semibold tracking-tight transition duration-200 sm:px-5 sm:text-[15px] ${
-        active ? "is-active" : ""
-      }`}
+      className={`segment-tab glass-pill ${active ? "is-active theme-glow-active" : ""}`}
     >
       {children}
     </button>

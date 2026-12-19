@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
-import { loadFeedTimes } from "./feed-times";
 import { Gallery, type ContentVideo, type SectionTab, type Video } from "./gallery";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
@@ -119,7 +118,6 @@ export default async function HomePage({
   const contents = catalogContents(catalog);
   const youtubeLives = catalogLives(catalog, "youtube_live");
   const notices = catalogNotices(catalog);
-  const feedTimes = await loadFeedTimes();
   const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);
   const initialTab = tabFromParams(params.tab);
@@ -133,7 +131,6 @@ export default async function HomePage({
         contents={contents}
         youtubeLives={youtubeLives}
         notices={notices}
-        feedTimes={feedTimes}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         initialGroup={groupFromParams(params.group)}
@@ -141,7 +138,6 @@ export default async function HomePage({
         initialYear={firstParam(params.year)}
         initialQuery={firstParam(params.q)}
         today={localIsoDate()}
-        nowIso={new Date().toISOString()}
         lastUpdated={lastUpdated}
       />
     </>
