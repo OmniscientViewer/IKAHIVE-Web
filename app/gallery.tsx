@@ -1705,7 +1705,7 @@ export function Gallery({
     );
   }
 
-  const yearLabel = year === "all" ? "전체 연도" : year;
+  const yearLabel = year === "all" ? "연도" : year;
   const focusMode = playing !== null || viewingNotice !== null;
   const themeGlow = themeAccent(
     isOfficialSection(section) ? contentGroup : group,
@@ -1915,7 +1915,7 @@ export function Gallery({
                       onClick={() => setSort("oldest")}
                       className={sort === "oldest" ? "is-active" : ""}
                     >
-                      오래된순
+                      날짜순
                     </button>
                   </div>
                   <span className="toolbar-split" aria-hidden="true">
