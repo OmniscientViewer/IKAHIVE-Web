@@ -983,10 +983,16 @@ export function Gallery({
   }
 
   function selectContentMember(name: string) {
+    const nextGroup = memberGroup(name);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setContentGroupOnly(null);
-    setContentMembers((current) => toggleMemberName(current, name));
+    if (nextGroup) setContentGroup(nextGroup);
+    setContentMembers((current) => {
+      const currentGroup = current[0] ? memberGroup(current[0]) : null;
+      if (nextGroup && currentGroup && currentGroup !== nextGroup) return [name];
+      return toggleMemberName(current, name);
+    });
     closePlayer();
   }
 
@@ -1033,10 +1039,16 @@ export function Gallery({
   }
 
   function selectMember(name: string) {
+    const nextGroup = memberGroup(name);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setGroupOnly(null);
-    setMembers((current) => toggleMemberName(current, name));
+    if (nextGroup) setGroup(nextGroup);
+    setMembers((current) => {
+      const currentGroup = current[0] ? memberGroup(current[0]) : null;
+      if (nextGroup && currentGroup && currentGroup !== nextGroup) return [name];
+      return toggleMemberName(current, name);
+    });
     closePlayer();
   }
 
@@ -1876,12 +1888,12 @@ function GroupTile({
       aria-pressed={active}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className={`group-tile flex items-center justify-start rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-zinc-200 transition-all duration-300 ${
+      className={`group-tile flex h-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.045] px-3 text-zinc-200 transition-all duration-300 sm:h-11 ${
         tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
       }`}
     >
-      <span className="flex items-center gap-2 text-[22px] font-extrabold">
-        <span className="group-dot h-3 w-3 rounded-full bg-zinc-500" aria-hidden="true" />
+      <span className="flex items-center gap-2 text-[18px] font-extrabold tracking-tight sm:text-[20px]">
+        <span className="group-dot h-2.5 w-2.5 rounded-full bg-zinc-500" aria-hidden="true" />
         {title}
       </span>
     </button>
@@ -1910,7 +1922,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[16px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300"
+      className="member-pill inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[14px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:px-3 sm:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-2 w-2 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -1933,8 +1945,8 @@ function GroupMemberPanel({
   onMember: (name: string) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
-      <div className="mb-3.5 grid grid-cols-2 gap-4 border-b border-white/10 pb-3.5">
+    <div className="rounded-2xl border border-white/12 bg-white/[0.035] p-3 backdrop-blur-md">
+      <div className="mb-2.5 grid grid-cols-2 gap-2.5">
         <GroupTile
           title="IVE"
           tone="ive"
@@ -1966,19 +1978,64 @@ function MemberFilterBar({
   playing: Video | null;
   onMember: (name: string) => void;
 }) {
-  const names =
-    group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [...IVE_MEMBERS, ...KIIIKIII_MEMBERS];
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      {names.map((name) => (
-        <MemberPill
-          key={name}
-          name={name}
-          active={selected.includes(name)}
-          lit={videoHasSignature(playing, name)}
-          onClick={() => onMember(name)}
-        />
-      ))}
+    <div className="grid grid-cols-2 gap-2.5">
+      <MemberColumn
+        tone="ive"
+        names={IVE_MEMBERS}
+        active={group === "IVE"}
+        dimmed={group === "KiiiKiii"}
+        selected={selected}
+        playing={playing}
+        onMember={onMember}
+      />
+      <MemberColumn
+        tone="kiki"
+        names={KIIIKIII_MEMBERS}
+        active={group === "KiiiKiii"}
+        dimmed={group === "IVE"}
+        selected={selected}
+        playing={playing}
+        onMember={onMember}
+      />
+    </div>
+  );
+}
+
+function MemberColumn({
+  tone,
+  names,
+  active,
+  dimmed,
+  selected,
+  playing,
+  onMember,
+}: {
+  tone: Tone;
+  names: readonly string[];
+  active: boolean;
+  dimmed: boolean;
+  selected: string[];
+  playing: Video | null;
+  onMember: (name: string) => void;
+}) {
+  return (
+    <div
+      className={`member-column rounded-xl border px-2 py-2 transition-all duration-300 ${
+        tone === "ive" ? "member-column-ive" : "member-column-kiki"
+      } ${active ? "is-active" : ""} ${dimmed ? "is-dimmed" : ""}`}
+    >
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        {names.map((name) => (
+          <MemberPill
+            key={name}
+            name={name}
+            active={selected.includes(name)}
+            lit={videoHasSignature(playing, name)}
+            onClick={() => onMember(name)}
+          />
+        ))}
+      </div>
     </div>
   );
 }
