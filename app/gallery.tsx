@@ -28,7 +28,7 @@ export type NoticePost = {
   published_text?: string | null;
 };
 
-export type SectionTab = "contents" | "youtube" | "berriz";
+export type SectionTab = "contents" | "shorts" | "youtube" | "berriz";
 
 type CommentItem = {
   id: string;
@@ -60,7 +60,7 @@ type GroupFilter = "all" | "IVE" | "KiiiKiii";
 type SortOrder = "newest" | "oldest";
 type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
-type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other";
+type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type DurationFilter = (typeof DURATION_FILTERS)[number]["id"];
 type FeedKind = "notice" | "live" | "shorts" | "content";
@@ -84,6 +84,7 @@ const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "original", label: "Original contents" },
   { id: "album", label: "Album" },
   { id: "other", label: "Etc" },
+  { id: "notice", label: "Notice" },
 ];
 
 const ALBUM_KEYWORDS = [
@@ -306,11 +307,8 @@ function FeedThumb({ item }: { item: FeedItem }) {
       ) : (
         <ThumbnailImage video={item.video} className="h-full w-full object-cover" />
       )}
-      <span className={`feed-badge feed-badge-${kind}`}>
-        {kind === "notice" ? <MegaphoneMark /> : null}
-        {kind === "live" ? <span className="feed-live-dot" aria-hidden="true" /> : null}
-        {kind === "shorts" ? <ShortsMark /> : null}
-        {feedBadgeLabel(item)}
+      <span className="feed-badge-slot">
+        <TypeCapsule kind={kind} label={feedBadgeLabel(item)} />
       </span>
       {group ? (
         <span className={`feed-team feed-team-${group === "IVE" ? "ive" : "kiki"}`}>
@@ -330,10 +328,7 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
       </div>
       <div className="space-y-3 px-5 py-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/70 bg-black/50 px-2 py-0.5 text-[11px] text-amber-200">
-            <MegaphoneMark />
-            Notice
-          </span>
+          <TypeCapsule kind="notice" label="Notice" />
           {notice.group === "IVE" || notice.group === "KiiiKiii" ? (
             <span className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-zinc-200">
               <span
@@ -374,9 +369,48 @@ function MegaphoneMark() {
 function ShortsMark() {
   return (
     <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
-      <rect x="4.2" y="1.6" width="7.6" height="12.8" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <path fill="currentColor" d="M7 5.6v4.8l3.4-2.4L7 5.6Z" />
+      <path fill="currentColor" d="M8.7 1.4 3.8 8.6h3.1L6.6 14.6l5.6-8.1H9.1L8.7 1.4Z" />
     </svg>
+  );
+}
+
+function LiveMark() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
+      <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        d="M4.4 4.4a5.1 5.1 0 0 0 0 7.2M11.6 4.4a5.1 5.1 0 0 1 0 7.2M2.6 2.6a7.6 7.6 0 0 0 0 10.8M13.4 2.6a7.6 7.6 0 0 1 0 10.8"
+      />
+    </svg>
+  );
+}
+
+function PlayCapsuleMark() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
+      <path fill="currentColor" d="M5.2 3.4v9.2L13 8 5.2 3.4Z" />
+    </svg>
+  );
+}
+
+function TypeCapsule({
+  kind,
+  label,
+}: {
+  kind: FeedKind;
+  label: string;
+}) {
+  return (
+    <span className={`type-capsule type-capsule-${kind}`}>
+      {kind === "notice" ? <MegaphoneMark /> : null}
+      {kind === "live" ? <LiveMark /> : null}
+      {kind === "shorts" ? <ShortsMark /> : null}
+      {kind === "content" ? <PlayCapsuleMark /> : null}
+      {label}
+    </span>
   );
 }
 
@@ -571,7 +605,9 @@ function collectTodayFeed(
     seen.add(video.video_id);
     items.push({ kind: "video", video, tab, label, publishedAt });
   };
-  for (const video of uniqueByVideoId(contents)) push(video, "contents", "Contents");
+  for (const video of uniqueByVideoId(contents)) {
+    push(video, isShortVideo(video) ? "shorts" : "contents", isShortVideo(video) ? "Shorts" : "Contents");
+  }
   for (const video of youtubeLives) push(video, "youtube", "Youtube live");
   for (const video of videos) push(video, "berriz", "Berriz live");
   return items.sort((left, right) => feedSortValue(right) - feedSortValue(left));
@@ -590,8 +626,27 @@ function formatRelativeTime(publishedAt: string | null, nowMs: number): string {
 }
 
 function isShortVideo(video: Video): boolean {
+  if (/#shorts?\b/i.test(video.title)) return true;
   if (video.duration != null) return video.duration <= 60;
-  return /#shorts?\b/i.test(video.title);
+  return false;
+}
+
+function isOfficialSection(section: SectionTab): boolean {
+  return section === "contents" || section === "shorts";
+}
+
+function feedMembers(item: FeedItem): string[] {
+  if (item.kind === "notice") return [];
+  return memberNames(item.video);
+}
+
+function feedPeopleLabel(item: FeedItem): { mode: "members" | "group"; names: string[] } {
+  if (item.kind === "notice") {
+    return { mode: "group", names: [item.notice.group === "KiiiKiii" ? "KiiiKiii" : "IVE"] };
+  }
+  const names = memberNames(item.video);
+  if (names.length === 1 || names.length === 2) return { mode: "members", names };
+  return { mode: "group", names: [item.video.group === "KiiiKiii" ? "KiiiKiii" : item.video.group ?? "IVE"] };
 }
 
 function feedKind(item: FeedItem): FeedKind {
@@ -606,10 +661,7 @@ function feedBadgeLabel(item: FeedItem): string {
   if (kind === "notice") return "Notice";
   if (kind === "live") return item.kind === "video" ? item.label : "Youtube live";
   if (kind === "shorts") return "Shorts";
-  if (item.kind === "video" && "category" in item.video) {
-    return bucketLabel(classifyContent(item.video as ContentVideo)) ?? "Etc";
-  }
-  return "Etc";
+  return "Contents";
 }
 
 function feedGroup(item: FeedItem): "IVE" | "KiiiKiii" | null {
@@ -765,8 +817,12 @@ export function Gallery({
   const initialBerriz = videos.find((video) => video.video_id === initialVideoId) ?? null;
   const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
   const [section, setSection] = useState<SectionTab>(() => {
-    if (initialTab === "contents" || initialTab === "youtube") return initialTab;
-    if (initialContent && !initialBerriz && !initialYoutube) return "contents";
+    if (initialTab === "contents" || initialTab === "shorts" || initialTab === "youtube" || initialTab === "berriz") {
+      if (initialTab !== "berriz" || initialBerriz || !initialContent) return initialTab;
+    }
+    if (initialContent && !initialBerriz && !initialYoutube) {
+      return isShortVideo(initialContent) ? "shorts" : "contents";
+    }
     if (initialYoutube && !initialBerriz) return "youtube";
     return "berriz";
   });
@@ -834,12 +890,15 @@ export function Gallery({
     return () => window.cancelAnimationFrame(frame);
   }, [searchOpen]);
 
-  const liveVideos = section === "youtube" ? youtubeLives : videos;
-  const catalog = section === "contents" ? contents : liveVideos;
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
+  const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
+  const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
+  const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" ? officialContents : videos;
+  const catalog = isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [nowMs, setNowMs] = useState(() => Date.parse(nowIso) || Date.now());
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [feedOpen, setFeedOpen] = useState(true);
+  const feedStripRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     setNowMs(Date.now());
     const timer = window.setInterval(() => setNowMs(Date.now()), 60_000);
@@ -853,9 +912,26 @@ export function Gallery({
     () => (feedFilter === "all" ? todayFeed : todayFeed.filter((item) => feedKind(item) === feedFilter)),
     [feedFilter, todayFeed],
   );
+  const visibleNotices = useMemo(() => {
+    if (section !== "contents" || contentBucket !== "notice") return [];
+    const needle = query.trim().toLowerCase();
+    return notices.filter((notice) => {
+      if (contentGroup !== "all" && notice.group !== contentGroup) return false;
+      if (year !== "all" && !notice.date?.startsWith(year)) return false;
+      if (!needle) return true;
+      return `${notice.title} ${notice.text}`.toLowerCase().includes(needle);
+    });
+  }, [section, contentBucket, notices, contentGroup, year, query]);
   const yearOptions = useMemo(
-    () => yearsFrom(section === "contents" ? uniqueContents : liveVideos),
-    [section, uniqueContents, liveVideos],
+    () =>
+      yearsFrom(
+        section === "contents" && contentBucket === "notice"
+          ? notices
+          : isOfficialSection(section)
+            ? catalog
+            : liveVideos,
+      ),
+    [section, contentBucket, notices, catalog, liveVideos],
   );
   const contentCategories = useMemo(
     () => categoriesFor(contents, contentGroup, contentBucket),
@@ -1134,12 +1210,14 @@ export function Gallery({
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (section === "contents") {
+    if (isOfficialSection(section)) {
+      if (section === "contents" && contentBucket === "notice") return [];
+      const room = section === "shorts" ? officialShorts : officialContents;
       const source = contentCategoryFilter
-        ? contents.filter((video) => video.category === contentCategoryFilter)
-        : contentBucket === "all"
-          ? uniqueContents
-          : uniqueByVideoId(contents.filter((video) => classifyContent(video) === contentBucket));
+        ? room.filter((video) => video.category === contentCategoryFilter)
+        : contentBucket === "all" || section === "shorts"
+          ? room
+          : room.filter((video) => classifyContent(video) === contentBucket);
       const list = source.filter((video) => {
         if (recentOnly && !recentIds.includes(video.video_id)) return false;
         if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
@@ -1175,6 +1253,8 @@ export function Gallery({
     liveVideos,
     contents,
     uniqueContents,
+    officialContents,
+    officialShorts,
     group,
     members,
     groupOnly,
@@ -1266,7 +1346,40 @@ export function Gallery({
     setDurationFilter("all");
     setYearOpen(false);
     setDurationOpen(false);
+    setContentBucket("all");
+    setContentCategoryFilter(null);
     closePlayer();
+  }
+
+  function scrollFeed(direction: -1 | 1) {
+    const strip = feedStripRef.current;
+    if (!strip) return;
+    strip.scrollBy({ left: direction * strip.clientWidth, behavior: "smooth" });
+  }
+
+  function focusArchiveMember(name: string, item: FeedItem) {
+    closePlayer();
+    const nextSection = item.kind === "video" ? item.tab : "contents";
+    setSection(nextSection);
+    setContentBucket("all");
+    setContentCategoryFilter(null);
+    setQuery("");
+    setSearchOpen(false);
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    const nextGroup = memberGroup(name);
+    if (isOfficialSection(nextSection)) {
+      setContentGroupOnly(null);
+      if (nextGroup) setContentGroup(nextGroup);
+      setContentMembers([name]);
+    } else {
+      setGroupOnly(null);
+      if (nextGroup) setGroup(nextGroup);
+      setMembers([name]);
+    }
+    window.setTimeout(() => {
+      document.getElementById("archive-explorer")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 40);
   }
 
   function selectContentGroup(next: GroupFilter) {
@@ -1368,7 +1481,7 @@ export function Gallery({
   }
 
   function jumpToBadge(name: string) {
-    if (section === "contents") {
+    if (isOfficialSection(section)) {
       const nextGroup = memberGroup(name);
       if (nextGroup) {
         selectContentMember(name);
@@ -1425,6 +1538,8 @@ export function Gallery({
     if (item.kind === "notice") {
       destroyPlayer();
       setPlaying(null);
+      setSection("contents");
+      setContentBucket("notice");
       setViewingNotice(item.notice);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -1506,7 +1621,7 @@ export function Gallery({
   const durationLabel = DURATION_FILTERS.find((item) => item.id === durationFilter)?.label ?? "전체 길이";
   const focusMode = playing !== null || viewingNotice !== null;
   const filterParts = (
-    section === "contents"
+    isOfficialSection(section)
       ? [
           contentGroup !== "all" ? contentGroup : null,
           contentGroupOnly ? `${contentGroupOnly} 단체` : null,
@@ -1626,30 +1741,64 @@ export function Gallery({
                       >
                         {feedOpen ? "접기" : "펼치기"}
                       </button>
+                      <button type="button" className="feed-nav-btn" aria-label="이전 피드" onClick={() => scrollFeed(-1)}>
+                        ‹
+                      </button>
+                      <button type="button" className="feed-nav-btn" aria-label="다음 피드" onClick={() => scrollFeed(1)}>
+                        ›
+                      </button>
                     </div>
                   </div>
                   {feedOpen ? (
                     visibleFeed.length > 0 ? (
-                      <div className="today-feed">
+                      <div className="today-feed" ref={feedStripRef}>
                         {visibleFeed.map((item) => {
                           const key = item.kind === "notice" ? item.notice.post_id : `${item.tab}-${item.video.video_id}`;
                           const title = item.kind === "notice" ? noticeTitle(item.notice) : item.video.title;
                           const kind = feedKind(item);
+                          const people = feedPeopleLabel(item);
                           return (
-                            <button
+                            <div
                               key={key}
-                              type="button"
-                              onClick={() => playFeedItem(item)}
                               className={`today-feed-card today-feed-card-${kind} shrink-0 transition hover:border-white/20`}
                             >
-                              <FeedThumb item={item} />
+                              <button type="button" onClick={() => playFeedItem(item)} className="shrink-0">
+                                <FeedThumb item={item} />
+                              </button>
                               <span className="min-w-0">
                                 <span className="block text-[10px] tracking-[0.08em] text-zinc-500">
                                   {formatRelativeTime(item.publishedAt, nowMs)}
                                 </span>
-                                <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-zinc-200">{title}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => playFeedItem(item)}
+                                  className="mt-0.5 line-clamp-2 text-left text-[12px] leading-snug text-zinc-200"
+                                >
+                                  {title}
+                                </button>
+                                <span className="mt-1 flex flex-col items-start gap-0.5">
+                                  {people.mode === "members"
+                                    ? people.names.map((name) => (
+                                        <button
+                                          key={name}
+                                          type="button"
+                                          onClick={() => focusArchiveMember(name, item)}
+                                          className="text-[11px] text-zinc-400 hover:text-zinc-100"
+                                        >
+                                          {name}
+                                        </button>
+                                      ))
+                                    : people.names.map((name) => (
+                                        <span key={name} className="text-[11px] text-zinc-500">
+                                          {name}
+                                        </span>
+                                      ))}
+                                </span>
+                                <span className="mt-1.5">
+                                  <TypeCapsule kind={kind} label={feedBadgeLabel(item)} />
+                                </span>
                               </span>
-                            </button>
+                            </div>
                           );
                         })}
                       </div>
@@ -1659,10 +1808,13 @@ export function Gallery({
                   ) : null}
                 </section>
               ) : null}
-              <div className="flex justify-center pt-6 pb-5" role="tablist" aria-label="상위 메뉴">
+              <div id="archive-explorer" className="flex justify-center pt-6 pb-5" role="tablist" aria-label="상위 메뉴">
                 <div className="segmented-tabs inline-flex rounded-full p-1">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
                     Contents
+                  </SegmentTab>
+                  <SegmentTab active={section === "shorts"} onClick={() => selectSection("shorts")}>
+                    Shorts
                   </SegmentTab>
                   <SegmentTab active={section === "youtube"} onClick={() => selectSection("youtube")}>
                     Youtube live
@@ -1673,11 +1825,11 @@ export function Gallery({
                 </div>
               </div>
               <GroupMemberPanel
-                group={section === "contents" ? contentGroup : group}
-                selected={section === "contents" ? contentMembers : members}
+                group={isOfficialSection(section) ? contentGroup : group}
+                selected={isOfficialSection(section) ? contentMembers : members}
                 playing={playing}
-                onGroup={section === "contents" ? selectContentGroup : selectGroup}
-                onMember={section === "contents" ? selectContentMember : selectMember}
+                onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
+                onMember={isOfficialSection(section) ? selectContentMember : selectMember}
               />
               <div
                 className="mt-3 flex flex-wrap items-center gap-1.5"
@@ -1789,11 +1941,11 @@ export function Gallery({
                     onQuery={setQuery}
                   />
                   <p className="shrink-0 text-[12px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-                    총 {formatCount(filtered.length)}개
+                    총 {formatCount(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
-              {section === "contents" && contentBucket !== "all" ? (
+              {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
                 <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {contentCategories.map((name) => (
@@ -2062,10 +2214,10 @@ export function Gallery({
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <p className="truncate text-[13px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-              {section === "contents"
+              {isOfficialSection(section)
                 ? filterActive
-                  ? `${filterParts.join(" · ")} · 총 ${filtered.length}개 영상`
-                  : `총 ${filtered.length}개 영상`
+                  ? `${filterParts.join(" · ")} · 총 ${section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length}개 영상`
+                  : `총 ${section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length}개 영상`
                 : filterActive
                   ? `${filterParts.join(" · ")} · 총 ${filtered.length}개`
                   : `${filtered.length}개 영상`}
@@ -2091,7 +2243,41 @@ export function Gallery({
           ) : null}
         </div>
 
-        {filtered.length === 0 ? (
+        {section === "contents" && contentBucket === "notice" ? (
+          visibleNotices.length === 0 ? (
+            <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
+              조건에 맞는 공지가 없습니다.
+            </p>
+          ) : (
+            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {visibleNotices.map((notice) => (
+                <li key={notice.post_id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlaying(null);
+                      setViewingNotice(notice);
+                    }}
+                    className="video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)]"
+                  >
+                    <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
+                      <NoticeThumb notice={notice} className="h-full w-full object-cover" />
+                      <span className="absolute top-2.5 left-2.5">
+                        <TypeCapsule kind="notice" label="Notice" />
+                      </span>
+                    </div>
+                    <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)]">
+                      {noticeTitle(notice)}
+                    </h2>
+                    <p className="mt-0.5 px-1 pb-1 text-[12px] tracking-tight text-[var(--text-muted)]">
+                      {notice.group ?? "그룹"} · {formatDate(notice.date)}
+                    </p>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )
+        ) : filtered.length === 0 ? (
           <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
             조건에 맞는 영상이 없습니다.
           </p>
@@ -2104,12 +2290,15 @@ export function Gallery({
                 saved && (saved.duration || video.duration)
                   ? Math.min(100, (saved.time / (saved.duration || video.duration || 1)) * 100)
                   : 0;
-              const category = contentCategory(video);
               const badges =
                 memberNames(video).length > 0 ? memberNames(video) : [video.group ?? "그룹"];
               return (
-                <li key={`${video.video_id}-${category ?? "berriz"}`}>
-                  <article className="video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)]">
+                <li key={video.video_id}>
+                  <article
+                    className={`video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)] ${
+                      section === "youtube" || section === "berriz" ? "video-card-live" : ""
+                    }`}
+                  >
                     <button type="button" onClick={() => playVideo(video)} className="block w-full text-left">
                       <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
                         <ThumbnailImage
@@ -2117,8 +2306,25 @@ export function Gallery({
                           loading="lazy"
                           className="video-thumb h-full w-full object-cover"
                         />
-                        <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white backdrop-blur-md">
-                          {category ?? (section === "youtube" ? "Youtube live" : "Berriz live")}
+                        <span className="absolute top-2.5 left-2.5">
+                          <TypeCapsule
+                            kind={
+                              section === "youtube" || section === "berriz"
+                                ? "live"
+                                : isShortVideo(video)
+                                  ? "shorts"
+                                  : "content"
+                            }
+                            label={
+                              section === "youtube"
+                                ? "Youtube live"
+                                : section === "berriz"
+                                  ? "Berriz live"
+                                  : isShortVideo(video)
+                                    ? "Shorts"
+                                    : "Contents"
+                            }
+                          />
                         </span>
                         {isRecent(video.date, today) ? (
                           <span className="absolute top-2.5 right-2.5 rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-zinc-100">
@@ -2135,7 +2341,7 @@ export function Gallery({
                         ) : null}
                         <WatchProgress
                           ratio={ratio}
-                          color={protagonistColor(video, section === "contents" ? contentMembers : members)}
+                          color={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
                         />
                       </div>
                       <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)] sm:text-base sm:leading-6">
@@ -2143,6 +2349,24 @@ export function Gallery({
                       </h2>
                     </button>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-1">
+                      <TypeCapsule
+                        kind={
+                          section === "youtube" || section === "berriz"
+                            ? "live"
+                            : isShortVideo(video)
+                              ? "shorts"
+                              : "content"
+                        }
+                        label={
+                          section === "youtube"
+                            ? "Youtube live"
+                            : section === "berriz"
+                              ? "Berriz live"
+                              : isShortVideo(video)
+                                ? "Shorts"
+                                : "Contents"
+                        }
+                      />
                       {badges.map((name) => (
                         <SignatureBadge
                           key={name}

@@ -14,6 +14,8 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from unified import rebuild_catalog
+
 ROOT = Path(__file__).resolve().parent
 NOTICES_PATH = ROOT / "notices.json"
 BROWSE_URL = "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false"
@@ -235,6 +237,7 @@ def sync_notices() -> int:
 def main() -> None:
     try:
         sync_notices()
+        rebuild_catalog()
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
         print(f"notices failed: {error}", file=sys.stderr)
         raise SystemExit(1)

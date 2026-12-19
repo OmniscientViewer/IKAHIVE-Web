@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { loadArchiveContents } from "./contents";
+import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { loadFeedTimes } from "./feed-times";
 import { Gallery, type ContentVideo, type SectionTab, type Video } from "./gallery";
-import { loadArchiveNotices } from "./notices";
 import { SyncRefresh } from "./sync-refresh";
-import { loadArchiveVideos, loadYoutubeLives } from "./youtube-sync";
+import { loadArchiveVideos } from "./youtube-sync";
 
 const SITE_TITLE = "IKHIVE - IVE,KiiiKiii Archiving Site";
 
@@ -20,7 +19,7 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
 }
 
 function tabFromParams(value: string | string[] | undefined): SectionTab {
-  if (value === "contents" || value === "youtube") return value;
+  if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz") return value;
   return "berriz";
 }
 
@@ -52,9 +51,10 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ v?: string | string[]; tab?: string | string[] }>;
 }): Promise<Metadata> {
+  const catalog = loadCatalog();
   const videos = await loadArchiveVideos();
-  const contents = loadArchiveContents();
-  const youtubeLives = loadYoutubeLives();
+  const contents = catalogContents(catalog);
+  const youtubeLives = catalogLives(catalog, "youtube_live");
   const params = await searchParams;
   const videoId = videoIdFromParams(params.v);
   const video = findPlayable(videoId, videos, contents, youtubeLives);
@@ -89,10 +89,11 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ v?: string | string[]; tab?: string | string[] }>;
 }) {
+  const catalog = loadCatalog();
   const videos = await loadArchiveVideos();
-  const contents = loadArchiveContents();
-  const youtubeLives = loadYoutubeLives();
-  const notices = loadArchiveNotices();
+  const contents = catalogContents(catalog);
+  const youtubeLives = catalogLives(catalog, "youtube_live");
+  const notices = catalogNotices(catalog);
   const feedTimes = await loadFeedTimes();
   const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);

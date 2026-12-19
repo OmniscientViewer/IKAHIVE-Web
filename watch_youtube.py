@@ -25,6 +25,7 @@ from pathlib import Path
 
 from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
+from unified import rebuild_catalog
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -431,6 +432,7 @@ def main() -> None:
     if failures == len(CHANNELS):
         try:
             sync_notices()
+            rebuild_catalog()
         except Exception as error:
             print(f"notices failed: {error}", file=sys.stderr)
         raise SystemExit(1)
@@ -452,6 +454,7 @@ def main() -> None:
     if not fresh:
         try:
             sync_notices()
+            rebuild_catalog()
         except Exception as error:
             print(f"notices failed: {error}", file=sys.stderr)
         return
@@ -475,6 +478,7 @@ def main() -> None:
         sync_notices()
     except Exception as error:
         print(f"notices failed: {error}", file=sys.stderr)
+    rebuild_catalog()
 
 
 if __name__ == "__main__":

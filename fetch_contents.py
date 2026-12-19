@@ -20,6 +20,7 @@ from pathlib import Path
 import yt_dlp
 
 from member_detect import extract_members, format_members, merge_members
+from unified import rebuild_catalog
 
 OUTPUT_PATH = Path(__file__).with_name("contents.json")
 DESCRIPTION_CACHE = Path(__file__).with_name(".description_cache.json")
@@ -293,6 +294,7 @@ def main() -> None:
             groups[record["group"]] = groups.get(record["group"], 0) + 1
             label = f"{record['group']} / {record['category']}"
             categories[label] = categories.get(label, 0) + 1
+        rebuild_catalog()
         print(f"saved {len(records)} playlist items ({len(unique_ids)} unique videos) -> {OUTPUT_PATH}")
         for name, count in sorted(groups.items()):
             print(f"  {name}: {count}")

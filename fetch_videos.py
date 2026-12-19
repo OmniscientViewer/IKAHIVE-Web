@@ -15,6 +15,7 @@ from pathlib import Path
 import yt_dlp
 
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
+from unified import rebuild_catalog
 
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
@@ -265,6 +266,7 @@ def main() -> None:
             if not record["group"]:
                 missing += 1
             groups[record["group"] or "(none)"] = groups.get(record["group"] or "(none)", 0) + 1
+        rebuild_catalog()
         print(f"saved {len(records)} videos -> {OUTPUT_PATH}")
         for name, count in sorted(groups.items()):
             print(f"  {name}: {count}")

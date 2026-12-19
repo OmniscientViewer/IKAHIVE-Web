@@ -1,0 +1,126 @@
+"""Single source of truth helpers for the archive catalog.
+
+Existing contents.json, videos.json, youtube_lives.json, and notices.json stay
+in their current records. Collectors rebuild catalog.json from those files
+using one shared schema.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CATALOG_PATH = ROOT / "catalog.json"
+CONTENTS_PATH = ROOT / "contents.json"
+VIDEOS_PATH = ROOT / "videos.json"
+YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
+NOTICES_PATH = ROOT / "notices.json"
+
+
+def load_records(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    parsed = json.loads(path.read_text(encoding="utf-8"))
+    return parsed if isinstance(parsed, list) else []
+
+
+def member_list(value: object) -> list[str]:
+    if not isinstance(value, str) or not value.strip():
+        return []
+    names: list[str] = []
+    for part in value.replace("/", ",").replace("&", ",").split(","):
+        name = part.strip()
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def is_short(record: dict) -> bool:
+    title = str(record.get("title") or "")
+    duration = record.get("duration")
+    if "#short" in title.lower():
+        return True
+    return isinstance(duration, (int, float)) and duration <= 60
+
+
+def published_at(record: dict) -> str | None:
+    raw = record.get("published_at") or record.get("date")
+    return raw if isinstance(raw, str) and raw else None
+
+
+def video_item(record: dict, item_type: str, category: str | None) -> dict:
+    video_id = str(record.get("video_id") or record.get("id") or "")
+    return {
+        "id": video_id,
+        "type": item_type,
+        "group": record.get("group"),
+        "members": member_list(record.get("member")),
+        "category": category,
+        "published_at": published_at(record),
+        "thumbnail": record.get("thumbnail_url") or record.get("thumbnail"),
+        "title": record.get("title") or "",
+        "content": record.get("content") or "",
+        "url": record.get("url") or (f"https://www.youtube.com/watch?v={video_id}" if video_id else ""),
+        "video_id": video_id,
+        "date": record.get("date"),
+        "member": record.get("member"),
+        "duration": record.get("duration"),
+        "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail"),
+        "group_live": record.get("group_live"),
+    }
+
+
+def notice_item(record: dict) -> dict:
+    post_id = str(record.get("post_id") or record.get("id") or "")
+    return {
+        "id": post_id,
+        "type": "notice",
+        "group": record.get("group"),
+        "members": member_list(record.get("member")),
+        "category": "Notice",
+        "published_at": published_at(record),
+        "thumbnail": record.get("thumbnail_url") or record.get("thumbnail"),
+        "title": record.get("title") or "Notice",
+        "content": record.get("text") or record.get("content") or "",
+        "url": record.get("url") or (f"https://www.youtube.com/post/{post_id}" if post_id else ""),
+        "post_id": post_id,
+        "date": record.get("date"),
+        "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail"),
+        "text": record.get("text") or record.get("content") or "",
+        "published_text": record.get("published_text"),
+    }
+
+
+def build_catalog() -> list[dict]:
+    items: list[dict] = []
+    seen: set[str] = set()
+
+    def add(item: dict) -> None:
+        item_id = item.get("id")
+        if not isinstance(item_id, str) or not item_id or item_id in seen:
+            return
+        seen.add(item_id)
+        items.append(item)
+
+    for record in load_records(CONTENTS_PATH):
+        item_type = "shorts" if is_short(record) else "contents"
+        add(video_item(record, item_type, record.get("category") or ("Shorts" if item_type == "shorts" else "Etc")))
+    for record in load_records(YOUTUBE_LIVES_PATH):
+        add(video_item(record, "youtube_live", "Youtube live"))
+    for record in load_records(VIDEOS_PATH):
+        add(video_item(record, "berriz_live", "Berriz live"))
+    for record in load_records(NOTICES_PATH):
+        add(notice_item(record))
+    return items
+
+
+def rebuild_catalog() -> int:
+    items = build_catalog()
+    CATALOG_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"catalog {len(items)}")
+    return len(items)
+
+
+if __name__ == "__main__":
+    rebuild_catalog()
