@@ -1,0 +1,468 @@
+"""Watch YouTube RSS feeds and prepend only newly published videos.
+
+Channels:
+- @IVEstarship
+- @KiiiKiii_official, with @KiiiKiii_starship as the live official handle
+- @Omniscient_Viewpoint
+
+The RSS check itself stays under about a second. Detail, description,
+members, and category are fetched only after a new video_id appears.
+Existing archive records are left byte-for-byte in place.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
+from pathlib import Path
+
+from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
+
+ROOT = Path(__file__).resolve().parent
+CONTENTS_PATH = ROOT / "contents.json"
+VIDEOS_PATH = ROOT / "videos.json"
+YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
+
+ATOM = "http://www.w3.org/2005/Atom"
+YT = "http://www.youtube.com/xml/schemas/2015"
+MEDIA = "http://search.yahoo.com/mrss/"
+NS = {"atom": ATOM, "yt": YT, "media": MEDIA}
+
+# Resolved once so each run only downloads the three RSS documents.
+CHANNELS = (
+    {
+        "handle": "@IVEstarship",
+        "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+        "group": "IVE",
+        "kind": "official",
+    },
+    {
+        "handle": "@KiiiKiii_official",
+        "fallback_handle": "@KiiiKiii_starship",
+        "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+        "group": "KiiiKiii",
+        "kind": "official",
+    },
+    {
+        "handle": "@Omniscient_Viewpoint",
+        "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+        "group": None,
+        "kind": "berriz",
+    },
+)
+
+UNAVAILABLE_TITLES = {"[private video]", "[deleted video]", "[unavailable video]"}
+TITLE_PATTERN = re.compile(r"^(\d{6})\s*(.*?)\s*\|\|\s*(.+)$")
+GROUP_ALIASES = (
+    ("kiiikiii", "KiiiKiii"),
+    ("키키", "KiiiKiii"),
+    ("아이브", "IVE"),
+    ("ive", "IVE"),
+)
+PLATFORM_TOKENS = re.compile(r"berriz|베리즈|live|라이브|youtube|유튜브", re.IGNORECASE)
+STAGE_TITLE = re.compile(
+    r"직캠|fancam|face\s?cam|페이스캠|full\s?cam|풀캠|dance practice|choreography|안무|"
+    r"음악중심|인기가요|뮤직뱅크|music bank|music core|mcountdown|엠카|stagemix|"
+    r"교차편집|encore|앵콜|performance|무대|\bstage\b|live performance",
+    re.IGNORECASE,
+)
+MV_TITLE = re.compile(r"\bmv\b|music video", re.IGNORECASE)
+TEASER_TITLE = re.compile(r"teaser|trailer|티저", re.IGNORECASE)
+QUOTED_TITLE = re.compile(r"['‘’「『].+['‘’」』]")
+
+IVE_CATEGORIES = (
+    "IVE SPECIAL CLIP",
+    "DIVE INTO IVE",
+    "DANCE ARCHIVE",
+    "Looks Can Kill",
+    "1,2,3 IVE",
+    "IVE'S WEEK",
+    "IVE-minute",
+    "Inside IVE",
+    "IVE REVIVE+",
+    "IVE SECRET",
+    "IVE EMPATHY",
+    "IVE SWITCH",
+    "I'VE MINE",
+    "I've IVE",
+    "After LIKE",
+    "LOVE DIVE",
+    "IVE STAGE",
+    "IVE OFF",
+    "IVE LOG",
+    "IVE ON",
+    "앜아이브",
+    "ELEVEN",
+    "MV",
+)
+KIIIKIII_CATEGORIES = (
+    "Behind The Scenes",
+    "KiiiKiii FesTiiival",
+    "DANCING ALONE",
+    "MUSIC VIDEO",
+    "CHOREOGRAPHY",
+    "Delulu Pack",
+    "KK PRESENT",
+    "WhyKiiiKiii",
+    "KiiiPoiiint",
+    "Kiiick it",
+    "키키팡팡",
+    "티키타카",
+    "Kiiiword",
+    "KiiiPlay",
+    "KK'stage",
+    "KiiiDEO",
+    "UNCUT GEM",
+    "Kliiip",
+)
+
+
+def load_records(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    parsed = json.loads(path.read_text(encoding="utf-8"))
+    return parsed if isinstance(parsed, list) else []
+
+
+def known_ids(*lists: list[dict]) -> set[str]:
+    found: set[str] = set()
+    for records in lists:
+        for record in records:
+            video_id = record.get("video_id")
+            if isinstance(video_id, str) and video_id:
+                found.add(video_id)
+    return found
+
+
+def decode_rss(url: str) -> ET.Element:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=12) as response:
+        return ET.fromstring(response.read())
+
+
+def fetch_feed(channel: dict) -> tuple[dict, list[dict]]:
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel['channel_id']}"
+    root = decode_rss(url)
+    entries: list[dict] = []
+    for entry in root.findall("atom:entry", NS):
+        video_id = (entry.findtext("yt:videoId", default="", namespaces=NS) or "").strip()
+        title = (entry.findtext("atom:title", default="", namespaces=NS) or "").strip()
+        published = (entry.findtext("atom:published", default="", namespaces=NS) or "").strip()
+        group = entry.find("media:group", NS)
+        description = ""
+        thumbnail = None
+        if group is not None:
+            description = (group.findtext("media:description", default="", namespaces=NS) or "").strip()
+            thumbnail_node = group.find("media:thumbnail", NS)
+            if thumbnail_node is not None:
+                thumbnail = thumbnail_node.attrib.get("url")
+        if not video_id or title.lower() in UNAVAILABLE_TITLES:
+            continue
+        entries.append(
+            {
+                "video_id": video_id,
+                "title": title,
+                "published": published,
+                "description": description,
+                "thumbnail_url": clean_thumbnail(thumbnail, video_id),
+                "channel": channel,
+            }
+        )
+    return channel, entries
+
+
+def clean_thumbnail(url: str | None, video_id: str) -> str:
+    if url:
+        return url.split("?", 1)[0]
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
+
+def iso_date(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date().isoformat()
+    except ValueError:
+        return value[:10] if len(value) >= 10 else None
+
+
+def fetch_player(video_id: str) -> dict | None:
+    payload = json.dumps(
+        {
+            "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241219.01.00"}},
+            "videoId": video_id,
+        }
+    ).encode()
+    request = urllib.request.Request(
+        "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
+        data=payload,
+        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
+    )
+    last_error: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            details = data.get("videoDetails") or {}
+            if not details.get("videoId") and not details.get("title"):
+                status = (data.get("playabilityStatus") or {}).get("status")
+                print(f"skip unavailable: {video_id} ({status})", file=sys.stderr)
+                return None
+            micro = ((data.get("microformat") or {}).get("playerMicroformatRenderer") or {})
+            return {"details": details, "micro": micro}
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+            last_error = error
+            time.sleep(1.5 * (attempt + 1))
+    print(f"skip details: {video_id} ({last_error})", file=sys.stderr)
+    return None
+
+
+def duration_seconds(details: dict) -> int | None:
+    raw = details.get("lengthSeconds")
+    if isinstance(raw, str) and raw.isdigit():
+        return int(raw)
+    if isinstance(raw, (int, float)):
+        return int(raw)
+    return None
+
+
+def is_official_live(player: dict | None, title: str) -> bool:
+    if not player:
+        return False
+    details = player["details"]
+    micro = player["micro"]
+    if details.get("isLiveContent") or details.get("isLive") or micro.get("liveBroadcastDetails"):
+        return True
+    if re.search(r"(?<![A-Za-z])live(?!\s+performance)|라이브|listening party", title, re.IGNORECASE):
+        return bool((duration_seconds(details) or 0) >= 600)
+    return False
+
+
+def detect_group_only(right: str) -> str | None:
+    cleaned = PLATFORM_TOKENS.sub(" ", right)
+    cleaned = re.sub(r"[\s|/·,_\-]+", "", cleaned).strip().lower()
+    if not cleaned:
+        return None
+    for alias, group in GROUP_ALIASES:
+        if cleaned == alias or alias in cleaned:
+            return group
+    return None
+
+
+def parse_berriz_title(title: str) -> dict | None:
+    match = TITLE_PATTERN.match(title.strip())
+    if not match:
+        return None
+    raw_date, raw_title, right = match.groups()
+    try:
+        date = datetime.strptime(raw_date, "%y%m%d").date().isoformat()
+    except ValueError:
+        return None
+    group_hint = detect_group_only(right)
+    members = merge_members(extract_members(right, group_hint), extract_members(title, group_hint))
+    groups: list[str] = []
+    for name in members:
+        group = MEMBER_GROUP[name]
+        if group not in groups:
+            groups.append(group)
+    if not members and group_hint:
+        groups.append(group_hint)
+    elif group_hint and group_hint not in groups:
+        groups.append(group_hint)
+    host_members = extract_members(right, group_hint)
+    return {
+        "date": date,
+        "title": raw_title.strip(),
+        "members": members,
+        "group": ", ".join(groups) if groups else None,
+        "group_live": bool(group_hint) and not host_members,
+    }
+
+
+def is_stage_title(title: str) -> bool:
+    return bool(STAGE_TITLE.search(title))
+
+
+def is_mv_title(title: str) -> bool:
+    if MV_TITLE.search(title):
+        return True
+    if not TEASER_TITLE.search(title):
+        return False
+    if re.search(r"dance practice|choreography|안무|직캠|fancam|face\s?cam|greetings|dvd|blu-?ray|concert|tour|kcon", title, re.IGNORECASE):
+        return False
+    return bool(QUOTED_TITLE.search(title))
+
+
+def infer_category(group: str, title: str) -> str:
+    names = IVE_CATEGORIES if group == "IVE" else KIIIKIII_CATEGORIES
+    lowered = title.lower()
+    for name in names:
+        if name.lower() in lowered:
+            return name
+    if is_stage_title(title) and not MV_TITLE.search(title):
+        return "IVE STAGE" if group == "IVE" else "KK'stage"
+    if is_mv_title(title):
+        return "MV" if group == "IVE" else "MUSIC VIDEO"
+    return "Etc"
+
+
+def member_fields(title: str, description: str, group: str | None) -> tuple[str | None, str | None, bool]:
+    members = merge_members(extract_members(title, group), extract_members(description, group))
+    groups: list[str] = []
+    if group:
+        groups.append(group)
+    for name in members:
+        member_group = MEMBER_GROUP[name]
+        if member_group not in groups:
+            groups.append(member_group)
+    return format_members(members), (", ".join(groups) if groups else None), not members
+
+
+def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
+    channel = entry["channel"]
+    details = (player or {}).get("details") or {}
+    micro = (player or {}).get("micro") or {}
+    title = (details.get("title") or entry["title"] or "").strip()
+    if not title or title.lower() in UNAVAILABLE_TITLES:
+        return None
+    description = details.get("shortDescription")
+    if not isinstance(description, str) or not description.strip():
+        description = entry["description"]
+    published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or entry["published"])
+    duration = duration_seconds(details)
+    thumbnail = clean_thumbnail(
+        ((details.get("thumbnail") or {}).get("thumbnails") or [{}])[-1].get("url") or entry["thumbnail_url"],
+        entry["video_id"],
+    )
+
+    if channel["kind"] == "berriz":
+        parsed = parse_berriz_title(title)
+        if parsed:
+            members = merge_members(parsed["members"], extract_members(description, parsed["group"]))
+            record = {
+                "date": parsed["date"] or published,
+                "title": parsed["title"],
+                "member": format_members(members),
+                "group": parsed["group"],
+                "video_id": entry["video_id"],
+                "duration": duration,
+                "thumbnail_url": thumbnail,
+                "group_live": parsed["group_live"],
+            }
+        else:
+            member, group, group_live = member_fields(title, description, None)
+            record = {
+                "date": published,
+                "title": title,
+                "member": member,
+                "group": group,
+                "video_id": entry["video_id"],
+                "duration": duration,
+                "thumbnail_url": thumbnail,
+                "group_live": group_live,
+            }
+        return "videos", record
+
+    group = channel["group"]
+    member, resolved_group, group_live = member_fields(title, description, group)
+    if is_official_live(player, title):
+        broadcast = micro.get("liveBroadcastDetails") or {}
+        return "youtube_lives", {
+            "date": iso_date(broadcast.get("startTimestamp")) or published,
+            "title": title,
+            "member": member,
+            "group": resolved_group,
+            "video_id": entry["video_id"],
+            "duration": duration,
+            "thumbnail_url": thumbnail,
+            "group_live": group_live,
+        }
+
+    return "contents", {
+        "date": published,
+        "title": title,
+        "member": member,
+        "group": resolved_group,
+        "category": infer_category(group, title),
+        "video_id": entry["video_id"],
+        "duration": duration,
+        "thumbnail_url": thumbnail,
+    }
+
+
+def prepend_records(path: Path, records: list[dict]) -> None:
+    if not records:
+        return
+    chunk = json.dumps(records, ensure_ascii=False, indent=2).strip()
+    inner = chunk[1:-1].rstrip()
+    original = path.read_text(encoding="utf-8") if path.exists() else "[]\n"
+    start = original.find("[")
+    if start < 0:
+        raise SystemExit(f"unexpected archive file: {path.name}")
+    rest = original[start + 1 :]
+    if rest.lstrip().startswith("]"):
+        path.write_text(chunk + "\n", encoding="utf-8")
+        return
+    path.write_text(original[: start + 1] + inner + "," + rest, encoding="utf-8")
+
+
+def main() -> None:
+    started = time.perf_counter()
+    feeds: list[tuple[dict, list[dict]]] = []
+    failures = 0
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = [pool.submit(fetch_feed, channel) for channel in CHANNELS]
+        for future in as_completed(futures):
+            try:
+                feeds.append(future.result())
+            except (urllib.error.URLError, TimeoutError, ET.ParseError) as error:
+                failures += 1
+                print(f"rss failed: {error}", file=sys.stderr)
+    elapsed = time.perf_counter() - started
+    print(f"rss {elapsed:.3f}s")
+    if failures == len(CHANNELS):
+        raise SystemExit(1)
+
+    contents = load_records(CONTENTS_PATH)
+    videos = load_records(VIDEOS_PATH)
+    youtube_lives = load_records(YOUTUBE_LIVES_PATH)
+    seen = known_ids(contents, videos, youtube_lives)
+
+    fresh: list[dict] = []
+    for _channel, entries in feeds:
+        for entry in entries:
+            if entry["video_id"] in seen:
+                continue
+            seen.add(entry["video_id"])
+            fresh.append(entry)
+    fresh.sort(key=lambda item: item["published"], reverse=True)
+    print(f"new {len(fresh)}")
+    if not fresh:
+        return
+
+    grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
+    for entry in fresh:
+        player = fetch_player(entry["video_id"])
+        built = build_record(entry, player)
+        if not built:
+            continue
+        destination, record = built
+        grouped[destination].append(record)
+        print(f"add {destination}: {record['video_id']} {record['title']}")
+
+    prepend_records(CONTENTS_PATH, grouped["contents"])
+    prepend_records(VIDEOS_PATH, grouped["videos"])
+    prepend_records(YOUTUBE_LIVES_PATH, grouped["youtube_lives"])
+    added = sum(len(items) for items in grouped.values())
+    print(f"added {added}")
+
+
+if __name__ == "__main__":
+    main()
