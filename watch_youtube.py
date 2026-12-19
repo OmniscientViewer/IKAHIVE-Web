@@ -26,7 +26,7 @@ from pathlib import Path
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety
 from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
-from unified import maxres_thumbnail, rebuild_catalog
+from unified import hq_thumbnail, rebuild_catalog
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -150,6 +150,37 @@ def known_ids(*lists: list[dict]) -> set[str]:
     return found
 
 
+def normalize_title(title: str | None) -> str:
+    return re.sub(r"\s+", " ", (title or "").strip().lower())
+
+
+def title_fingerprint(record: dict, channel: str | None = None) -> tuple[str, str, str] | None:
+    title = normalize_title(record.get("title"))
+    date = iso_date(str(record.get("date") or record.get("published_at") or record.get("published") or ""))
+    channel_name = (
+        channel
+        or record.get("channel")
+        or record.get("channel_name")
+        or record.get("uploader")
+        or record.get("group")
+        or ""
+    )
+    channel_name = str(channel_name).strip().lower()
+    if not title or not date or not channel_name:
+        return None
+    return (channel_name, date, title)
+
+
+def known_fingerprints(*lists: list[dict]) -> set[tuple[str, str, str]]:
+    found: set[tuple[str, str, str]] = set()
+    for records in lists:
+        for record in records:
+            fingerprint = title_fingerprint(record)
+            if fingerprint:
+                found.add(fingerprint)
+    return found
+
+
 def decode_rss(url: str) -> ET.Element:
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=12) as response:
@@ -188,7 +219,7 @@ def fetch_feed(channel: dict) -> tuple[dict, list[dict]]:
 
 
 def clean_thumbnail(url: str | None, video_id: str) -> str:
-    return maxres_thumbnail(video_id)
+    return hq_thumbnail(video_id)
 
 
 def iso_date(value: str | None) -> str | None:
@@ -489,13 +520,37 @@ def main() -> None:
     videos = load_records(VIDEOS_PATH)
     youtube_lives = load_records(YOUTUBE_LIVES_PATH)
     seen = known_ids(contents, videos, youtube_lives)
+    seen_prints = known_fingerprints(contents, videos, youtube_lives)
 
     fresh: list[dict] = []
     for _channel, entries in feeds:
         for entry in entries:
             if entry["video_id"] in seen:
                 continue
+            fingerprint = title_fingerprint(
+                {
+                    "title": entry["title"],
+                    "date": iso_date(entry["published"]),
+                    "channel": entry["channel"]["handle"],
+                    "group": entry["channel"].get("group"),
+                },
+                entry["channel"]["handle"],
+            )
+            group_print = title_fingerprint(
+                {
+                    "title": entry["title"],
+                    "date": iso_date(entry["published"]),
+                    "group": entry["channel"].get("group"),
+                }
+            )
+            if (fingerprint and fingerprint in seen_prints) or (group_print and group_print in seen_prints):
+                print(f"skip duplicate title: {entry['video_id']} {entry['title']}")
+                continue
             seen.add(entry["video_id"])
+            if fingerprint:
+                seen_prints.add(fingerprint)
+            if group_print:
+                seen_prints.add(group_print)
             fresh.append(entry)
     fresh.sort(key=lambda item: item["published"], reverse=True)
     print(f"new {len(fresh)}")
@@ -510,12 +565,21 @@ def main() -> None:
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
     shorts_ids = load_shorts_ids()
     for entry in fresh:
-        built = build_record(entry, None)
+        player = fetch_player(entry["video_id"])
+        if player is None:
+            print(f"skip unplayable: {entry['video_id']} {entry['title']}", file=sys.stderr)
+            continue
+        built = build_record(entry, player)
         if not built:
             continue
         destination, record = built
+        record["thumbnail_url"] = hq_thumbnail(record["video_id"])
+        if not iso_date(str(record.get("date") or "")):
+            print(f"skip missing date: {record['video_id']}", file=sys.stderr)
+            continue
         if destination == "contents":
             apply_shorts_flag(record, shorts_ids)
+            apply_bucket(record)
         grouped[destination].append(record)
         print(f"add {destination}: {record['video_id']} {record['title']}")
 

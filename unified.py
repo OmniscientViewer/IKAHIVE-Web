@@ -40,6 +40,10 @@ def maxres_thumbnail(video_id: str) -> str:
     return f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
 
 
+def hq_thumbnail(video_id: str) -> str:
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
+
 def is_short(record: dict) -> bool:
     return record.get("shorts") is True
 
@@ -59,7 +63,7 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "category": category,
         "bucket": record.get("bucket"),
         "published_at": published_at(record),
-        "thumbnail": record.get("thumbnail_url") or record.get("thumbnail") or (maxres_thumbnail(video_id) if video_id else None),
+        "thumbnail": record.get("thumbnail_url") or record.get("thumbnail") or (hq_thumbnail(video_id) if video_id else None),
         "title": record.get("title") or "",
         "content": record.get("description") or record.get("content") or "",
         "url": record.get("url")
@@ -72,7 +76,7 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "date": record.get("date"),
         "member": record.get("member"),
         "duration": record.get("duration"),
-        "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail") or (maxres_thumbnail(video_id) if video_id else None),
+        "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail") or (hq_thumbnail(video_id) if video_id else None),
         "group_live": record.get("group_live"),
         "description": record.get("description") or record.get("content") or "",
         "shorts": is_short(record),

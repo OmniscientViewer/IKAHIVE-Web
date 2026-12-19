@@ -27,6 +27,9 @@ jobs:
       - name: Watch YouTube RSS, shorts, lives, and notices
         run: python watch_youtube.py
 
+      - name: Repair missing thumbnails
+        run: python scan_repair_thumbnails.py --repair
+
       - name: Commit and push if new videos were added
         run: |
           git config user.name "github-actions[bot]"

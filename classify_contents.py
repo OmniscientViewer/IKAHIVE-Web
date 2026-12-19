@@ -92,7 +92,14 @@ MUSIC_SHOW_TITLE = re.compile(
 FANCAM_TITLE = re.compile(
     r"직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|"
     r"eye contact|아이컨택|백스테이지|backstage|"
-    r"열린\s*음악회|open concert",
+    r"열린\s*음악회|open concert|"
+    r"the first take|THE FIRST TAKE",
+    re.IGNORECASE,
+)
+IMMORTAL_SONGS = re.compile(r"불후의\s*명곡|immortal songs", re.IGNORECASE)
+WAITING_ROOM = re.compile(r"대기실|waiting\s*room|토크|talk|인터뷰|interview", re.IGNORECASE)
+COVER_SHOW = re.compile(
+    r"리무진서비스|leemujin service|더 시즌즈|the seasons|비긴어게인|begin again",
     re.IGNORECASE,
 )
 BEHIND_TITLE = re.compile(
@@ -132,7 +139,11 @@ CONCERT_TITLE = re.compile(
     r"가요대전|가요대축제|가요대제전|가요대상|gayo daejeon|gayo daejejeon|"
     r"song festival|music festival|golden disc|inkigayo live|"
     r"MAMA|MMA|KGMA|골든디스크|golden disc|"
-    r"축제|festival|festiiival",
+    r"축제|festival|festiiival|"
+    r"show what i have|the prom queens|prom queens|"
+    r"\bkcon\b|asia artist awards|\baaa\b|aaa\s*20|"
+    r"world tour|월드투어|showcase|쇼케이스|"
+    r"red carpet|레드카펫|수상소감|acceptance speech",
     re.IGNORECASE,
 )
 ORIGINAL_TITLE = re.compile(
@@ -147,14 +158,14 @@ ORIGINAL_TITLE = re.compile(
 )
 VARIETY_SHOW = re.compile(
     r"컬투쇼|가요광장|살롱드립|salon drip|차쥐뿔|할명수|halmyungsoo|집대성|zip daesung|"
-    r"리무진서비스|leemujin service|킬링보이스|잇츠라이브|it's live|its live|"
+    r"킬링보이스|잇츠라이브|it's live|its live|"
     r"스튜디오 춤|studio choom|인간극장|idol human theater|아는 형님|아는형님|knowing bros|"
     r"놀라운 토요일|amazing\s*saturday|놀토|런닝맨|running man|지구오락실|earth arcade|"
     r"우주떡집|space rice cake|space rice|space tteok|woozoo tteok|워크맨|workdol|워크돌|"
     r"주간아이돌|weekly idol|주간아|weekly playlist|위플플|"
     r"놀면 뭐하니|hangout with yoo|놀뭐|전참시|전지적 참견|"
     r"사장님 귀는 당나귀|boss in the mirror|집 나가면 개호강|냉장고를 부탁해|최강야구|"
-    r"크레이지 리치 코리안|crazy rich koreans|더 시즌즈|the seasons|"
+    r"크레이지 리치 코리안|crazy rich koreans|"
     r"유퀴즈|youquiz|복면가왕|굿모닝\s*fm|정오의 희망곡|친한친구|"
     r"the first take|1thek|1thekillpo|원더킬포|be original|unfiltered cam|"
     r"stage break|스테이지브레이크|dance society|댄스 소사이어티|"
@@ -231,6 +242,8 @@ def is_cover(
         return False
     if is_behind(title_text) or is_dance_practice(title_text):
         return False
+    if COVER_SHOW.search(title_text) and not WAITING_ROOM.search(title_text):
+        return True
     title_is_cover = bool(COVER_TITLE.search(title_text))
     if title_is_cover:
         return True
@@ -277,6 +290,8 @@ def is_stage(title: str, series: str) -> bool:
         return False
     if VARIETY_SHOW.search(title) or INTERVIEW_TITLE.search(title):
         return False
+    if IMMORTAL_SONGS.search(title):
+        return not WAITING_ROOM.search(title)
     if CONCERT_TITLE.search(title) and not MUSIC_SHOW_TITLE.search(title):
         return False
     if MUSIC_SHOW_TITLE.search(title) or FANCAM_TITLE.search(title):
@@ -318,6 +333,8 @@ def is_original(title: str, series: str) -> bool:
 
 
 def is_variety(title: str, description: str) -> bool:
+    if IMMORTAL_SONGS.search(title) and WAITING_ROOM.search(title):
+        return True
     if VARIETY_SHOW.search(title) or INTERVIEW_TITLE.search(title):
         return True
     if VARIETY_GENERIC.search(title) and not STAGE_TITLE.search(title):
@@ -343,6 +360,8 @@ def classify_bucket(
         return "Cover"
     if is_mv(title_text, series_text):
         return "MV"
+    if IMMORTAL_SONGS.search(title_text):
+        return "Variety" if WAITING_ROOM.search(title_text) else "Stage"
     if (
         _series_key(series_text) in MV_SERIES
         and not is_behind(title_text)

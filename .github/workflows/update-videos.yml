@@ -26,14 +26,20 @@ jobs:
       - name: Fetch latest uploads
         run: python fetch_videos.py
 
-      - name: Commit and push if videos.json changed
+      - name: Collect official concert, festival, and variety videos
+        run: python collect_external.py --daily
+
+      - name: Repair missing thumbnails
+        run: python scan_repair_thumbnails.py --repair
+
+      - name: Commit and push if archive files changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json catalog.json
+          git add videos.json contents.json youtube_lives.json catalog.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0
           fi
-          git commit -m "Update videos.json with latest Berriz lives"
+          git commit -m "Update archive videos, external stages, and thumbnails"
           git push
