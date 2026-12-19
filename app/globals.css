@@ -149,26 +149,26 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-family: var(--font-title-script), "Segoe Script", "Snell Roundhand", cursive;
+  font-family: var(--font-title-script), "Satisfy", cursive;
   font-size: clamp(2.55rem, 7.4vw, 4.05rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.12;
   filter: drop-shadow(0 0 16px rgb(186 230 253 / 0.22));
 }
 
 .site-logo-sub {
   color: #f8fafc;
-  font-family: var(--font-title-script), "Segoe Script", "Snell Roundhand", cursive;
+  font-family: var(--font-title-script), "Satisfy", cursive;
   font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
 }
 
 @media (min-width: 640px) {
   .site-logo-sub {
     font-size: 1.2rem;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
   }
 }
 

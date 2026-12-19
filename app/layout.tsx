@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Dancing_Script } from "next/font/google";
+import { Satisfy } from "next/font/google";
 import "./globals.css";
 
-const titleScript = Dancing_Script({
+const titleScript = Satisfy({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
   display: "swap",
   variable: "--font-title-script",
 });
