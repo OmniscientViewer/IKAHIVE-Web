@@ -74,24 +74,6 @@
   padding: 0.35rem 1.15rem 0.2rem;
 }
 
-.site-logo-nebula {
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  z-index: 0;
-  width: min(96vw, 44rem);
-  height: 15.5rem;
-  transform: translate(-50%, -50%);
-  background:
-    radial-gradient(ellipse 48% 62% at 27% 48%, rgb(125 211 252 / 0.3), transparent 74%),
-    radial-gradient(ellipse 48% 62% at 74% 50%, rgb(216 180 254 / 0.28), transparent 74%),
-    radial-gradient(ellipse 58% 70% at 50% 52%, rgb(186 230 253 / 0.1), transparent 76%);
-  filter: blur(26px);
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 18%, transparent 78%);
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 18%, transparent 78%);
-}
-
 .site-logo-orbit,
 .site-logo-starlight {
   pointer-events: none;
@@ -156,19 +138,21 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-family: var(--font-title-script), "Satisfy", cursive;
+  font-family: "Kaushan Script", cursive !important;
   font-size: clamp(2.55rem, 7.4vw, 4.05rem);
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.06em;
   line-height: 1.12;
   filter: drop-shadow(0 0 16px rgb(186 230 253 / 0.22));
 }
 
 .site-logo-sub {
   color: #f8fafc;
-  font-family: var(--font-title-script), "Satisfy", cursive;
+  font-family: "Playfair Display", serif !important;
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 600 !important;
+  font-style: italic !important;
   letter-spacing: 0.08em;
 }
 

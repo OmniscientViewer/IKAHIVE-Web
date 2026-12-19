@@ -1968,7 +1968,6 @@ export function Gallery({
             className="site-logo-stage flex w-[min(100%,40rem)] flex-col items-center overflow-visible"
             aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
           >
-            <span className="site-logo-nebula" aria-hidden="true" />
             <svg className="site-logo-orbit" viewBox="0 0 520 200" aria-hidden="true">
               <defs>
                 <linearGradient id="site-logo-orbit-silver" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -2012,8 +2011,24 @@ export function Gallery({
               </g>
             </svg>
             <span className="site-logo-copy relative z-[1] flex flex-col items-center">
-              <span className="site-logo-wordmark">IKAHIVE</span>
-              <span className="site-logo-sub mt-1.5 whitespace-nowrap">
+              <span
+                className="site-logo-wordmark"
+                style={{
+                  fontFamily: '"Kaushan Script", cursive',
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                }}
+              >
+                IKAHIVE
+              </span>
+              <span
+                className="site-logo-sub mt-1.5 whitespace-nowrap"
+                style={{
+                  fontFamily: '"Playfair Display", serif',
+                  fontWeight: 600,
+                  fontStyle: "italic",
+                }}
+              >
                 IVE · KiiiKiii Archiving
               </span>
             </span>

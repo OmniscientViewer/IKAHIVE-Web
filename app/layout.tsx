@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
-import { Satisfy } from "next/font/google";
 import "./globals.css";
-
-const titleScript = Satisfy({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-title-script",
-});
 
 export const metadata: Metadata = {
   title: "IKAHIVE - IVE · KiiiKiii Archiving",
@@ -27,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`dark ${titleScript.variable}`} suppressHydrationWarning>
+    <html lang="ko" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
@@ -39,6 +31,10 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Playfair+Display:ital,wght@1,600;1,700&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
