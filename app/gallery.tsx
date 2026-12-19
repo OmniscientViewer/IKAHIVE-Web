@@ -2479,7 +2479,7 @@ function GroupMemberPanel({
   onMember: (name: string) => void;
 }) {
   return (
-    <div className="camp-board">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <GroupCard
         title="IVE"
         tone="ive"
@@ -2491,9 +2491,6 @@ function GroupMemberPanel({
         onGroup={onGroup}
         onMember={onMember}
       />
-      <div className="camp-split" aria-hidden="true">
-        <span className="camp-emblem">×</span>
-      </div>
       <GroupCard
         title="KiiiKiii"
         tone="kiki"
@@ -2534,7 +2531,7 @@ function GroupCard({
   const bottomRow = names.slice(3);
   return (
     <section
-      className={`group-card flex h-full flex-col overflow-hidden ${
+      className={`group-card flex h-full flex-col overflow-hidden rounded-2xl ${
         tone === "ive" ? "group-card-ive" : "group-card-kiki"
       } ${active ? "is-active" : ""}`}
     >
@@ -2543,30 +2540,15 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className={`group-tile flex h-12 w-full items-center px-3 text-[var(--text)] sm:h-[3.25rem] sm:px-4 ${
-          tone === "ive" ? "group-tile-ive justify-start" : "group-tile-kiki justify-end"
-        }`}
+        className="group-tile flex h-12 w-full items-center justify-start px-3 text-[var(--text)] sm:h-[3.25rem] sm:px-4"
       >
         <span className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight sm:text-[21px]">
-          {tone === "ive" ? (
-            <>
-              <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
-              {title}
-            </>
-          ) : (
-            <>
-              {title}
-              <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
-            </>
-          )}
+          <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
+          {title}
         </span>
       </button>
       <div className="group-card-divider" />
-      <div
-        className={`flex flex-1 flex-col justify-center gap-1.5 py-2.5 sm:gap-2 sm:py-3 ${
-          tone === "ive" ? "pr-5 pl-2 sm:pr-6 sm:pl-3" : "pr-2 pl-5 sm:pr-3 sm:pl-6"
-        }`}
-      >
+      <div className="flex flex-1 flex-col justify-center gap-1.5 px-2 py-2.5 sm:gap-2 sm:px-3 sm:py-3">
         <div className="grid grid-cols-3 gap-1.5">
           {topRow.map((name) => (
             <MemberPill
@@ -2591,7 +2573,7 @@ function GroupCard({
             ))}
           </div>
         ) : (
-          <div className="flex justify-end gap-1.5">
+          <div className="flex justify-center gap-1.5">
             {bottomRow.map((name) => (
               <div key={name} className="w-[calc((100%-0.75rem)/3)]">
                 <MemberPill
