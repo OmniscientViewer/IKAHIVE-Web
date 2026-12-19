@@ -17,23 +17,7 @@ export type ContentVideo = Video & {
   category: string;
 };
 
-export type SnsPost = {
-  id: string;
-  group: string;
-  platform: "Instagram" | "X" | "Berriz" | string;
-  media_type: "photo" | "video" | string;
-  title: string;
-  caption: string;
-  date: string | null;
-  member: string | null;
-  thumbnail_url: string | null;
-  media_url: string | null;
-  embed_url: string | null;
-  video_id: string | null;
-  post_url: string;
-};
-
-export type SectionTab = "contents" | "youtube" | "berriz" | "sns";
+export type SectionTab = "contents" | "youtube" | "berriz";
 
 type CommentItem = {
   id: string;
@@ -62,21 +46,6 @@ type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
 type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
-type SnsPlatform = "all" | "Instagram" | "X" | "Berriz";
-type SnsMedia = "all" | "photo" | "video";
-
-const SNS_PLATFORMS: Array<{ id: SnsPlatform; label: string }> = [
-  { id: "all", label: "전체" },
-  { id: "Instagram", label: "Instagram" },
-  { id: "X", label: "X" },
-  { id: "Berriz", label: "Berriz" },
-];
-
-const SNS_MEDIA: Array<{ id: SnsMedia; label: string }> = [
-  { id: "all", label: "전체" },
-  { id: "photo", label: "Photo" },
-  { id: "video", label: "Video" },
-];
 
 const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
@@ -172,28 +141,6 @@ function memberNames(video: { member: string | null }): string[] {
     .split(/[,/&·、|]+/)
     .map((name) => name.trim())
     .filter(Boolean);
-}
-
-function isSnsGroupPost(post: SnsPost): boolean {
-  const names = memberNames(post);
-  if (names.length === 0) return true;
-  const roster = post.group === "KiiiKiii" ? KIIIKIII_MEMBERS : post.group === "IVE" ? IVE_MEMBERS : null;
-  return Boolean(roster && roster.every((name) => names.includes(name)));
-}
-
-function snsMemberLabel(post: SnsPost): string {
-  const names = memberNames(post);
-  if (names.length > 0) return names.join(", ");
-  return post.group || "그룹";
-}
-
-function snsMediaSrc(post: SnsPost): string | null {
-  if (post.media_type === "photo") return post.thumbnail_url || post.media_url;
-  return post.media_url || post.thumbnail_url;
-}
-
-function isLocalVideo(url: string | null): boolean {
-  return Boolean(url && /\.(mp4|webm|ogg)(\?|$)/i.test(url));
 }
 
 function isGroupLive(video: Video): boolean {
@@ -527,7 +474,6 @@ export function Gallery({
   videos,
   contents,
   youtubeLives,
-  snsPosts,
   initialVideoId,
   initialTab,
   today,
@@ -536,7 +482,6 @@ export function Gallery({
   videos: Video[];
   contents: ContentVideo[];
   youtubeLives: Video[];
-  snsPosts: SnsPost[];
   initialVideoId: string | null;
   initialTab: SectionTab;
   today: string;
@@ -547,7 +492,7 @@ export function Gallery({
   const initialBerriz = videos.find((video) => video.video_id === initialVideoId) ?? null;
   const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
   const [section, setSection] = useState<SectionTab>(() => {
-    if (initialTab === "contents" || initialTab === "youtube" || initialTab === "sns") return initialTab;
+    if (initialTab === "contents" || initialTab === "youtube") return initialTab;
     if (initialContent && !initialBerriz && !initialYoutube) return "contents";
     if (initialYoutube && !initialBerriz) return "youtube";
     return "berriz";
@@ -560,12 +505,6 @@ export function Gallery({
   const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
   const [contentMembers, setContentMembers] = useState<string[]>([]);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
-  const [snsGroup, setSnsGroup] = useState<GroupFilter>("all");
-  const [snsPlatform, setSnsPlatform] = useState<SnsPlatform>("all");
-  const [snsMedia, setSnsMedia] = useState<SnsMedia>("all");
-  const [snsMembers, setSnsMembers] = useState<string[]>([]);
-  const [snsGroupOnly, setSnsGroupOnly] = useState<GroupOnlyFilter>(null);
-  const [viewingSns, setViewingSns] = useState<SnsPost | null>(null);
   const [year, setYear] = useState("all");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -693,10 +632,6 @@ export function Gallery({
           setQuery("");
           return;
         }
-        if (viewingSns) {
-          setViewingSns(null);
-          return;
-        }
         if (playing) closePlayer();
         return;
       }
@@ -728,7 +663,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, searchOpen, playing, viewingSns]);
+  }, [yearOpen, searchOpen, playing]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -948,28 +883,6 @@ export function Gallery({
     recentIds,
   ]);
 
-  const filteredSns = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    const list = snsPosts.filter((post) => {
-      if (snsGroup !== "all" && post.group !== snsGroup) return false;
-      if (snsPlatform !== "all" && post.platform !== snsPlatform) return false;
-      if (snsMedia !== "all" && post.media_type !== snsMedia) return false;
-      if (snsGroupOnly && (post.group !== snsGroupOnly || !isSnsGroupPost(post))) return false;
-      if (!matchesSelectedMembers(post, snsMembers)) return false;
-      if (!needle) return true;
-      const haystack = [post.title, post.caption, post.group, post.platform, post.member ?? "", post.date ?? ""]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle) || toChoseong(haystack).includes(needle.replaceAll(" ", ""));
-    });
-    return [...list].sort((a, b) => {
-      const left = a.date ?? "";
-      const right = b.date ?? "";
-      if (left === right) return 0;
-      return sort === "newest" ? (left < right ? 1 : -1) : left > right ? 1 : -1;
-    });
-  }, [snsPosts, snsGroup, snsPlatform, snsMedia, snsGroupOnly, snsMembers, query, sort]);
-
   const sortedComments = useMemo(() => {
     const list = [...comments];
     list.sort((a, b) => {
@@ -1020,12 +933,6 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setContentCategoryFilter(null);
-    setSnsGroup("all");
-    setSnsPlatform("all");
-    setSnsMedia("all");
-    setSnsMembers([]);
-    setSnsGroupOnly(null);
-    setViewingSns(null);
     setYear("all");
     setQuery("");
     setSearchOpen(false);
@@ -1043,35 +950,7 @@ export function Gallery({
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
-    setViewingSns(null);
     closePlayer();
-  }
-
-  function selectSnsAll() {
-    setSnsGroup("all");
-    setSnsMembers([]);
-    setSnsGroupOnly(null);
-    setViewingSns(null);
-  }
-
-  function selectSnsGroup(next: GroupFilter) {
-    setSnsGroup(next);
-    setSnsMembers([]);
-    setSnsGroupOnly(null);
-    setViewingSns(null);
-  }
-
-  function selectSnsMember(name: string) {
-    setSnsGroupOnly(null);
-    setSnsMembers((current) => toggleMemberName(current, name));
-    setViewingSns(null);
-  }
-
-  function selectSnsGroupOnly(next: Exclude<GroupFilter, "all">) {
-    setSnsMembers([]);
-    setSnsGroup(next);
-    setSnsGroupOnly((current) => (current === next ? null : next));
-    setViewingSns(null);
   }
 
   function selectAll() {
@@ -1318,15 +1197,6 @@ export function Gallery({
           contentCategoryFilter,
           query.trim() ? query.trim() : null,
         ]
-      : section === "sns"
-        ? [
-            snsGroup !== "all" ? snsGroup : null,
-            snsGroupOnly ? `${snsGroupOnly} 단체` : null,
-            snsMembers.length > 0 ? snsMembers.join(" + ") : null,
-            snsPlatform !== "all" ? snsPlatform : null,
-            snsMedia !== "all" ? (snsMedia === "photo" ? "Photo" : "Video") : null,
-            query.trim() ? query.trim() : null,
-          ]
         : [
             group !== "all" ? group : null,
             groupOnly ? `${groupOnly} 단체` : null,
@@ -1346,11 +1216,6 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setContentCategoryFilter(null);
-    setSnsGroup("all");
-    setSnsPlatform("all");
-    setSnsMedia("all");
-    setSnsMembers([]);
-    setSnsGroupOnly(null);
     setYear("all");
     setQuery("");
     setSearchOpen(false);
@@ -1379,9 +1244,9 @@ export function Gallery({
       </div>
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-white/10 bg-[#07090E]/72 shadow-[var(--shadow-card)] backdrop-blur-md"
+        className="sticky top-0 z-30 border-b border-white/10 bg-black shadow-[var(--shadow-card)]"
       >
-        <div className="relative mx-auto flex min-h-[5rem] w-full max-w-5xl items-center justify-end gap-1 px-6 py-3 sm:min-h-[5.5rem] lg:px-10">
+        <div className="relative mx-auto flex min-h-[6.25rem] w-full max-w-5xl items-center justify-end gap-1 px-6 py-3 sm:min-h-[7rem] lg:px-10">
           {searchOpen ? (
             <form
               className="mr-auto flex w-[min(20rem,calc(100%-8.5rem))] items-center sm:absolute sm:left-1/2 sm:mr-0 sm:w-[22rem] sm:-translate-x-1/2"
@@ -1411,18 +1276,15 @@ export function Gallery({
             <button
               type="button"
               onClick={resetToList}
-              className="absolute left-1/2 top-1/2 w-[min(calc(100%-9rem),32rem)] -translate-x-1/2 -translate-y-1/2 text-center"
-              aria-label="전지적시청자의시점"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+              aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
             >
-              <span className="relative inline-block text-[1.35rem] font-extrabold tracking-[-0.04em] text-[#0F172A] sm:text-[1.85rem] sm:leading-none dark:text-white">
-                전지적시청자의시점
-                <span
-                  className="absolute -top-0.5 -right-2 h-1.5 w-1.5 rounded-full bg-red-500"
-                  aria-hidden="true"
+              <span className="relative block h-[4.75rem] w-[min(calc(100vw-13.75rem),20rem)] overflow-hidden bg-black sm:h-[6rem] sm:w-[26rem]">
+                <img
+                  src="/logo.png"
+                  alt="IKHIVE - IVE,KiiiKiii Archiving Site"
+                  className="pointer-events-none absolute left-[47%] top-[36%] h-[198%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
                 />
-              </span>
-              <span className="mt-1.5 block text-[11px] font-medium tracking-[0.18em] text-[var(--text-muted)] sm:text-[12px]">
-                IVE,KiiiKiii Archiving Site
               </span>
             </button>
           )}
@@ -1467,85 +1329,8 @@ export function Gallery({
               <Chip active={section === "berriz"} onClick={() => selectSection("berriz")} tone="rose">
                 Berriz live
               </Chip>
-              <Chip active={section === "sns"} onClick={() => selectSection("sns")} tone="lavender">
-                Sns
-              </Chip>
             </div>
-            {section === "sns" ? (
-              <>
-                <div
-                  className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 lg:px-10"
-                  role="toolbar"
-                  aria-label="Sns 그룹, 정렬"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Chip
-                      active={snsGroup === "all" && snsMembers.length === 0 && snsGroupOnly === null}
-                      onClick={selectSnsAll}
-                      tone="rose"
-                    >
-                      전체
-                    </Chip>
-                    <Chip active={snsGroup === "IVE"} onClick={() => selectSnsGroup("IVE")} tone="rose">
-                      IVE
-                    </Chip>
-                    <Chip active={snsGroup === "KiiiKiii"} onClick={() => selectSnsGroup("KiiiKiii")} tone="sky">
-                      KiiiKiii
-                    </Chip>
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
-                    <Chip active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
-                      최신순
-                    </Chip>
-                    <Chip active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                      오래된순
-                    </Chip>
-                  </div>
-                </div>
-                <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
-                  {SNS_PLATFORMS.map((platform) => (
-                    <Chip
-                      key={platform.id}
-                      active={snsPlatform === platform.id}
-                      onClick={() => {
-                        setSnsPlatform(platform.id);
-                        setViewingSns(null);
-                      }}
-                      tone={platform.id === "X" ? "sky" : platform.id === "Berriz" ? "emerald" : "rose"}
-                    >
-                      {platform.label}
-                    </Chip>
-                  ))}
-                </div>
-                <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
-                  {SNS_MEDIA.map((media) => (
-                    <Chip
-                      key={media.id}
-                      active={snsMedia === media.id}
-                      onClick={() => {
-                        setSnsMedia(media.id);
-                        setViewingSns(null);
-                      }}
-                      tone={media.id === "video" ? "sky" : "lavender"}
-                    >
-                      {media.label}
-                    </Chip>
-                  ))}
-                </div>
-                <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
-                  <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md">
-                    <MemberFilterBar
-                      group={snsGroup}
-                      selected={snsMembers}
-                      groupOnly={snsGroupOnly}
-                      playing={null}
-                      onGroupOnly={selectSnsGroupOnly}
-                      onMember={selectSnsMember}
-                    />
-                  </div>
-                </div>
-              </>
-            ) : section === "contents" ? (
+            {section === "contents" ? (
               <>
                 <div
                   className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 lg:px-10"
@@ -2003,17 +1788,13 @@ export function Gallery({
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <p className="truncate text-[13px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-              {section === "sns"
+              {section === "contents"
                 ? filterActive
-                  ? `${filterParts.join(" · ")} · 총 ${filteredSns.length}개`
-                  : `총 ${filteredSns.length}개`
-                : section === "contents"
-                  ? filterActive
-                    ? `${filterParts.join(" · ")} · 총 ${filtered.length}개 영상`
-                    : `총 ${filtered.length}개 영상`
-                  : filterActive
-                    ? `${filterParts.join(" · ")} · 총 ${filtered.length}개`
-                    : `${filtered.length}개 영상`}
+                  ? `${filterParts.join(" · ")} · 총 ${filtered.length}개 영상`
+                  : `총 ${filtered.length}개 영상`
+                : filterActive
+                  ? `${filterParts.join(" · ")} · 총 ${filtered.length}개`
+                  : `${filtered.length}개 영상`}
             </p>
             {filterActive ? (
               <button
@@ -2036,66 +1817,7 @@ export function Gallery({
           ) : null}
         </div>
 
-        {section === "sns" ? (
-          filteredSns.length === 0 ? (
-            <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
-              조건에 맞는 게시물이 없습니다.
-            </p>
-          ) : (
-            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {filteredSns.map((post) => {
-                const names = memberNames(post);
-                return (
-                  <li key={post.id}>
-                    <article className="video-card surface-card group block w-full rounded-2xl border p-2.5 text-left shadow-[var(--shadow-card)]">
-                      <button type="button" onClick={() => setViewingSns(post)} className="block w-full text-left">
-                        <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
-                          {post.thumbnail_url ? (
-                            <img
-                              src={post.thumbnail_url}
-                              alt=""
-                              loading="lazy"
-                              className="video-thumb h-full w-full object-cover"
-                            />
-                          ) : post.embed_url ? (
-                            <iframe
-                              src={post.embed_url}
-                              title={post.title}
-                              className="pointer-events-none h-full w-full"
-                            />
-                          ) : (
-                            <div className="flex h-full items-center justify-center text-sm text-[var(--text-muted)]">
-                              {post.platform}
-                            </div>
-                          )}
-                          <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white backdrop-blur-md">
-                            {post.group} · {post.platform}
-                          </span>
-                          {isRecent(post.date, today) ? (
-                            <span className="absolute top-2.5 right-2.5 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-rose-500 shadow-sm">
-                              NEW
-                            </span>
-                          ) : null}
-                          {post.media_type === "video" ? (
-                            <span className="video-play pointer-events-none absolute top-1/2 left-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md">
-                              <PlayMark />
-                            </span>
-                          ) : null}
-                        </div>
-                        <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)] sm:text-base sm:leading-6">
-                          {post.title}
-                        </h2>
-                      </button>
-                      <p className="mt-1.5 px-1 pb-1 text-[12px] tracking-tight text-[var(--text-muted)]">
-                        # {names.length > 0 ? names.join(", ") : snsMemberLabel(post)} · {formatDate(post.date)}
-                      </p>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
-          )
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <p className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center text-sm text-[var(--text-secondary)]">
             조건에 맞는 영상이 없습니다.
           </p>
@@ -2175,7 +1897,7 @@ export function Gallery({
             </p>
           ) : null}
           <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
-            본 사이트는 비영리를 목적으로 운영하는 팬 페이지입니다. © STARSHIP Entertainment. All rights reserved.
+            본 사이트는 비영리를 목적으로 운영하는 팬 페이지입니다. · © STARSHIP Entertainment. All rights reserved.
           </p>
         </div>
       </footer>
@@ -2185,83 +1907,6 @@ export function Gallery({
           링크가 복사되었습니다
         </div>
       ) : null}
-
-      {viewingSns ? (
-        <SnsViewer post={viewingSns} onClose={() => setViewingSns(null)} />
-      ) : null}
-    </div>
-  );
-}
-
-function SnsViewer({ post, onClose }: { post: SnsPost; onClose: () => void }) {
-  const media = snsMediaSrc(post);
-  const names = memberNames(post);
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label={post.title}
-      onClick={onClose}
-    >
-      <div
-        className="surface-card relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
-          <span className="rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white">
-            {post.group} · {post.platform}
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="닫기"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
-          >
-            <CloseMark />
-          </button>
-        </div>
-        <div className="min-h-0 flex-1 overflow-auto bg-black">
-          {post.media_type === "video" && post.video_id ? (
-            <div className="aspect-video">
-              <iframe
-                src={`https://www.youtube.com/embed/${post.video_id}?autoplay=1&rel=0`}
-                title={post.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
-              />
-            </div>
-          ) : post.media_type === "video" && isLocalVideo(media) ? (
-            <video src={media ?? undefined} controls autoPlay playsInline className="mx-auto max-h-[52vh] w-full bg-black" />
-          ) : post.media_type === "video" && post.embed_url ? (
-            <iframe src={post.embed_url} title={post.title} className="h-[52vh] w-full bg-black" />
-          ) : media ? (
-            <img src={media} alt={post.title} className="mx-auto max-h-[52vh] w-full object-contain" />
-          ) : post.embed_url ? (
-            <iframe src={post.embed_url} title={post.title} className="h-[52vh] w-full bg-black" />
-          ) : (
-            <p className="px-6 py-16 text-center text-sm text-zinc-400">미리보기를 불러올 수 없습니다.</p>
-          )}
-        </div>
-        <div className="shrink-0 space-y-3 px-5 py-4">
-          <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{post.title}</h2>
-          {post.caption && post.caption !== post.title ? (
-            <p className="whitespace-pre-wrap text-[13px] leading-5 text-[var(--text-secondary)]">{post.caption}</p>
-          ) : null}
-          <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
-            # {names.length > 0 ? names.join(", ") : snsMemberLabel(post)} · {formatDate(post.date)}
-          </p>
-          <a
-            href={post.post_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
-          >
-            [원본 게시물에서 보기 ↗]
-          </a>
-        </div>
-      </div>
     </div>
   );
 }

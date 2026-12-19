@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "전지적시청자의시점",
+  title: "IKHIVE - IVE,KiiiKiii Archiving Site",
   description: "IVE,KiiiKiii Archiving Site",
 };
 

@@ -231,6 +231,16 @@ async function fetchRssVideos(): Promise<Video[]> {
   return parseRssEntries(xml);
 }
 
+export function loadYoutubeLives(): Video[] {
+  const filePath = path.join(process.cwd(), "youtube_lives.json");
+  try {
+    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as Video[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function loadArchiveVideos(): Promise<Video[]> {
   const stored = readStoredVideos();
   const known = new Set(stored.map((video) => video.video_id));

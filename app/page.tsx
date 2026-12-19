@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { loadArchiveContents } from "./contents";
 import { Gallery, type ContentVideo, type SectionTab, type Video } from "./gallery";
-import { loadArchiveSns, loadYoutubeLives } from "./sns";
 import { SyncRefresh } from "./sync-refresh";
-import { loadArchiveVideos } from "./youtube-sync";
+import { loadArchiveVideos, loadYoutubeLives } from "./youtube-sync";
+
+const SITE_TITLE = "IKHIVE - IVE,KiiiKiii Archiving Site";
 
 function localIsoDate(date = new Date()): string {
   const year = date.getFullYear();
@@ -17,7 +18,7 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
 }
 
 function tabFromParams(value: string | string[] | undefined): SectionTab {
-  if (value === "contents" || value === "youtube" || value === "sns") return value;
+  if (value === "contents" || value === "youtube") return value;
   return "berriz";
 }
 
@@ -56,7 +57,6 @@ export async function generateMetadata({
   const videoId = videoIdFromParams(params.v);
   const video = findPlayable(videoId, videos, contents, youtubeLives);
   const isContent = Boolean(video && "category" in video && video.category);
-  const title = video ? video.title : "전지적시청자의시점";
   const description = video
     ? isContent
       ? `${video.group ?? "그룹"} · ${(video as ContentVideo).category} · IVE,KiiiKiii Archiving Site`
@@ -65,17 +65,17 @@ export async function generateMetadata({
   const image = video?.thumbnail_url ?? videos[0]?.thumbnail_url ?? contents[0]?.thumbnail_url ?? undefined;
 
   return {
-    title,
+    title: SITE_TITLE,
     description,
     openGraph: {
-      title,
+      title: SITE_TITLE,
       description,
       type: "video.other",
-      images: image ? [{ url: image, alt: title }] : undefined,
+      images: image ? [{ url: image, alt: SITE_TITLE }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: SITE_TITLE,
       description,
       images: image ? [image] : undefined,
     },
@@ -90,11 +90,10 @@ export default async function HomePage({
   const videos = await loadArchiveVideos();
   const contents = loadArchiveContents();
   const youtubeLives = loadYoutubeLives();
-  const snsPosts = loadArchiveSns();
   const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);
   const initialTab = tabFromParams(params.tab);
-  const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives, ...snsPosts]);
+  const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives]);
 
   return (
     <>
@@ -103,7 +102,6 @@ export default async function HomePage({
         videos={videos}
         contents={contents}
         youtubeLives={youtubeLives}
-        snsPosts={snsPosts}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         today={localIsoDate()}
