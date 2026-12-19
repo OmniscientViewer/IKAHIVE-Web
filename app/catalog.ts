@@ -25,6 +25,7 @@ export type CatalogItem = {
   group_live?: boolean;
   description?: string | null;
   shorts?: boolean;
+  shorts_bucket?: string | null;
   post_id?: string;
   text?: string;
   published_text?: string | null;
@@ -70,6 +71,7 @@ function fromVideo(video: Video, type: CatalogItem["type"], category: string | n
     group_live: video.group_live,
     description: video.description ?? null,
     shorts: isShort(video),
+    shorts_bucket: isShort(video) ? (video.shorts_bucket ?? null) : null,
   };
 }
 
@@ -137,6 +139,7 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       published_at: item.published_at,
       description: item.description ?? item.content ?? null,
       shorts: item.shorts ?? item.type === "shorts",
+      shorts_bucket: item.shorts_bucket ?? null,
       url: item.url,
     }));
 }

@@ -309,14 +309,9 @@ def load_shorts_ids() -> set[str]:
 
 
 def apply_shorts_flag(record: dict, shorts_ids: set[str]) -> None:
-    video_id = str(record.get("video_id") or "")
-    title = str(record.get("title") or "")
-    shorts = bool(video_id) and (video_id in shorts_ids or bool(SHORTS_TITLE.search(title)))
-    record["shorts"] = shorts
-    if video_id:
-        record["url"] = (
-            f"https://www.youtube.com/shorts/{video_id}" if shorts else f"https://www.youtube.com/watch?v={video_id}"
-        )
+    from shorts_tabs import apply_shorts_flag as apply_format_shorts_flag
+
+    apply_format_shorts_flag(record, shorts_ids)
 
 
 def detect_group_only(right: str) -> str | None:

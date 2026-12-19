@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import type {
-  ContentBucket,
-  ContentVideo,
-  GroupFilter,
-  NoticePost,
-  SectionTab,
-  SortOrder,
-  Video,
+import {
+  ThumbBadge,
+  thumbKindFor,
+  type ContentBucket,
+  type ContentVideo,
+  type ShortsBucket,
+  type GroupFilter,
+  type NoticePost,
+  type SectionTab,
+  type SortOrder,
+  type Video,
 } from "./gallery";
 import { SafeThumbnail } from "./SafeThumbnail";
 
@@ -49,6 +52,25 @@ const SIGNATURE_COLORS: Record<string, string> = {
   키야: "#FDA4AF",
 };
 
+const MOBILE_SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "official", label: "Official / Challenge" },
+  { id: "stage", label: "Stage" },
+  { id: "variety", label: "Variety" },
+  { id: "behind", label: "Behind / Teaser" },
+];
+const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
+  "Official / Challenge": "official",
+  Stage: "stage",
+  Variety: "variety",
+  "Behind / Teaser": "behind",
+};
+const SHORTS_BUCKET_COLORS: Record<Exclude<ShortsBucket, "all">, string> = {
+  official: "#7e22ce",
+  stage: "#1d4ed8",
+  variety: "#0f766e",
+  behind: "#047857",
+};
 const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
   mv: "#be185d",
   stage: "#1d4ed8",
@@ -76,6 +98,7 @@ export function MobileView({
   group,
   members,
   contentBucket,
+  shortsBucket,
   contentCategoryFilter,
   contentCategories,
   videos,
@@ -97,6 +120,7 @@ export function MobileView({
   onGroup,
   onMember,
   onBucket,
+  onShortsBucket,
   onCategory,
   onPlay,
   onClosePlayer,
@@ -118,6 +142,7 @@ export function MobileView({
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
+  shortsBucket: ShortsBucket;
   contentCategoryFilter: string | null;
   contentCategories: string[];
   videos: Video[];
@@ -139,6 +164,7 @@ export function MobileView({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onBucket: (bucket: ContentBucket) => void;
+  onShortsBucket: (bucket: ShortsBucket) => void;
   onCategory: (name: string) => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
@@ -173,6 +199,13 @@ export function MobileView({
   const activeFilters = [
     section === "contents" && contentBucket !== "all" && bucketLabel
       ? { key: "bucket", label: bucketLabel, clear: () => onBucket("all") }
+      : null,
+    section === "shorts" && shortsBucket !== "all"
+      ? {
+          key: "shorts-bucket",
+          label: MOBILE_SHORTS_BUCKETS.find((bucket) => bucket.id === shortsBucket)?.label ?? shortsBucket,
+          clear: () => onShortsBucket("all"),
+        }
       : null,
     contentCategoryFilter
       ? { key: "series", label: contentCategoryFilter, clear: () => onCategory(contentCategoryFilter) }
@@ -534,6 +567,21 @@ export function MobileView({
               </button>
             </div>
 
+            {section === "shorts" ? (
+              <FilterSection title="쇼츠 카테고리">
+                {MOBILE_SHORTS_BUCKETS.map((bucket) => (
+                  <FilterChip
+                    key={bucket.id}
+                    active={shortsBucket === bucket.id}
+                    color={bucket.id === "all" ? undefined : SHORTS_BUCKET_COLORS[bucket.id]}
+                    onClick={() => onShortsBucket(bucket.id)}
+                  >
+                    {bucket.label}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : null}
+
             {section === "contents" ? (
               <FilterSection title="8대 카테고리">
                 <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
@@ -733,6 +781,11 @@ function VideoRow({
       <button type="button" onClick={onPlay} className="flex min-w-0 flex-1 gap-3 text-left">
         <span className={`relative shrink-0 overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "h-28 w-16" : "h-16 w-28"}`}>
           <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
+          {section === "shorts" || isShortVideo(video) ? (
+            <span className="mobile-thumb-badge absolute top-1 left-1">
+              <ThumbBadge kind={thumbKindFor(video, section)} />
+            </span>
+          ) : null}
           {formatDuration(video.duration) ? (
             <span className="absolute right-1 bottom-1 rounded bg-black/70 px-1 text-[10px] text-white">
               {formatDuration(video.duration)}
@@ -784,6 +837,11 @@ function VideoCard({
       <button type="button" onClick={onPlay} className="block w-full text-left">
         <span className={`relative block overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "aspect-[9/16]" : "aspect-video"}`}>
           <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
+          {section === "shorts" || isShortVideo(video) ? (
+            <span className="mobile-thumb-badge absolute top-2 left-2">
+              <ThumbBadge kind={thumbKindFor(video, section)} />
+            </span>
+          ) : null}
         </span>
         <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5">{parsed.title || video.title}</span>
       </button>
@@ -864,7 +922,11 @@ function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
 function categoryKind(video: Video, section: SectionTab): { label: string; color: string } {
   if (section === "youtube") return { label: "YT Live", color: "#dc2626" };
   if (section === "berriz") return { label: "Berriz", color: "#be123c" };
-  if (section === "shorts" || isShortVideo(video)) return { label: "Shorts", color: "#7e22ce" };
+  if (section === "shorts" || isShortVideo(video)) {
+    const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
+    const label = MOBILE_SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
+    return { label, color: SHORTS_BUCKET_COLORS[bucket] ?? "#7e22ce" };
+  }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
     const bucket = classifyContent(video as ContentVideo);
     const label = MOBILE_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official";

@@ -930,6 +930,13 @@
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.32);
 }
 
+.mobile-thumb-badge .type-capsule.is-thumb {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+}
+
 .type-capsule-mv {
   background: #be185d;
 }
@@ -962,8 +969,21 @@
   background: #b45309;
 }
 
-.type-capsule-shorts.is-thumb {
+.type-capsule-shorts.is-thumb,
+.type-capsule-shorts-official.is-thumb {
   background: #7e22ce;
+}
+
+.type-capsule-shorts-stage.is-thumb {
+  background: #1d4ed8;
+}
+
+.type-capsule-shorts-variety.is-thumb {
+  background: #0f766e;
+}
+
+.type-capsule-shorts-behind.is-thumb {
+  background: #047857;
 }
 
 .type-capsule-youtube {

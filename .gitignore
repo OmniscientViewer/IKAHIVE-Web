@@ -3,6 +3,7 @@ node_modules
 out
 *.log
 .DS_Store
+.shorts_format_cache.json
 __pycache__/
 *.pyc
 .env

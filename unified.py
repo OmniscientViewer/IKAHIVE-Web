@@ -80,6 +80,7 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "group_live": record.get("group_live"),
         "description": record.get("description") or record.get("content") or "",
         "shorts": is_short(record),
+        "shorts_bucket": record.get("shorts_bucket") if is_short(record) else None,
     }
 
 

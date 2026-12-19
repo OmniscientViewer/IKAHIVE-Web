@@ -16,7 +16,25 @@ export type Video = {
   published_at?: string | null;
   description?: string | null;
   shorts?: boolean;
+  shorts_bucket?: string | null;
   url?: string | null;
+};
+
+export type ShortsBucket = "all" | "official" | "stage" | "variety" | "behind";
+
+export const SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "official", label: "Official / Challenge" },
+  { id: "stage", label: "Stage" },
+  { id: "variety", label: "Variety" },
+  { id: "behind", label: "Behind / Teaser" },
+];
+
+const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
+  "Official / Challenge": "official",
+  Stage: "stage",
+  Variety: "variety",
+  "Behind / Teaser": "behind",
 };
 
 export type ContentVideo = Video & {
@@ -431,6 +449,10 @@ type ThumbKind =
   | "official"
   | "notice"
   | "shorts"
+  | "shorts-official"
+  | "shorts-stage"
+  | "shorts-variety"
+  | "shorts-behind"
   | "youtube"
   | "berriz";
 
@@ -444,6 +466,10 @@ const THUMB_LABELS: Record<ThumbKind, string> = {
   official: "Official",
   notice: "Notice",
   shorts: "Shorts",
+  "shorts-official": "Official / Challenge",
+  "shorts-stage": "Stage",
+  "shorts-variety": "Variety",
+  "shorts-behind": "Behind / Teaser",
   youtube: "Youtube live",
   berriz: "Berriz live",
 };
@@ -459,7 +485,7 @@ function ThumbMark({ kind }: { kind: ThumbKind }) {
       </svg>
     );
   }
-  if (kind === "shorts") {
+  if (kind === "shorts" || kind.startsWith("shorts-")) {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
         <path fill="currentColor" d="M8.7 1.4 3.8 8.6h3.1L6.6 14.6l5.6-8.1H9.1L8.7 1.4Z" />
@@ -559,7 +585,7 @@ function ThumbMark({ kind }: { kind: ThumbKind }) {
   );
 }
 
-function ThumbBadge({ kind }: { kind: ThumbKind }) {
+export function ThumbBadge({ kind }: { kind: ThumbKind }) {
   const label = THUMB_LABELS[kind];
   return (
     <span className={`type-capsule is-thumb type-capsule-${kind}`} title={label} aria-label={label}>
@@ -568,10 +594,16 @@ function ThumbBadge({ kind }: { kind: ThumbKind }) {
   );
 }
 
-function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
+export function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
   if (section === "youtube") return "youtube";
   if (section === "berriz") return "berriz";
-  if (section === "shorts" || isShortVideo(video)) return "shorts";
+  if (section === "shorts" || isShortVideo(video)) {
+    const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : undefined;
+    if (bucket === "stage") return "shorts-stage";
+    if (bucket === "variety") return "shorts-variety";
+    if (bucket === "behind") return "shorts-behind";
+    return "shorts-official";
+  }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
     return classifyContent(video as ContentVideo);
   }
@@ -1018,6 +1050,7 @@ export function Gallery({
   );
   const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
+  const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
   const [contentMembers, setContentMembers] = useState<string[]>(officialInitial ? restoredMembers : []);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(
@@ -1429,9 +1462,13 @@ export function Gallery({
       const room = section === "shorts" ? officialShorts : officialContents;
       const source = contentCategoryFilter
         ? room.filter((video) => video.category === contentCategoryFilter)
-        : contentBucket === "all" || section === "shorts"
-          ? room
-          : room.filter((video) => classifyContent(video) === contentBucket);
+        : section === "shorts"
+          ? shortsBucket === "all"
+            ? room
+            : room.filter((video) => (video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official") === shortsBucket)
+          : contentBucket === "all"
+            ? room
+            : room.filter((video) => classifyContent(video) === contentBucket);
       const list = source.filter((video) => {
         if (recentOnly && !recentIds.includes(video.video_id)) return false;
         if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
@@ -1474,6 +1511,7 @@ export function Gallery({
     contentMembers,
     contentGroupOnly,
     contentBucket,
+    shortsBucket,
     contentCategoryFilter,
     year,
     query,
@@ -1591,6 +1629,7 @@ export function Gallery({
     setYear("all");
     setYearOpen(false);
     setContentBucket("all");
+    setShortsBucket("all");
     setContentCategoryFilter(null);
     closePlayer();
   }
@@ -1632,6 +1671,13 @@ export function Gallery({
     setRecentOnly(false);
     setContentBucket(next);
     setContentCategoryFilter(null);
+    closePlayer();
+  }
+
+  function selectShortsBucket(next: ShortsBucket) {
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setShortsBucket(next);
     closePlayer();
   }
 
@@ -1908,6 +1954,7 @@ export function Gallery({
         group={isOfficialSection(section) ? contentGroup : group}
         members={isOfficialSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
+        shortsBucket={shortsBucket}
         contentCategoryFilter={contentCategoryFilter}
         contentCategories={contentCategories}
         videos={filtered}
@@ -1929,6 +1976,7 @@ export function Gallery({
         onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
         onMember={isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
+        onShortsBucket={selectShortsBucket}
         onCategory={selectContentCategory}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
@@ -2092,6 +2140,21 @@ export function Gallery({
                         {bucket.label}
                       </button>
                     </span>
+                  ))}
+                </div>
+              ) : null}
+              {section === "shorts" ? (
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="쇼츠 분류">
+                  {SHORTS_BUCKETS.map((bucket) => (
+                    <button
+                      key={bucket.id}
+                      type="button"
+                      aria-pressed={shortsBucket === bucket.id}
+                      onClick={() => selectShortsBucket(bucket.id)}
+                      className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {bucket.label}
+                    </button>
                   ))}
                 </div>
               ) : null}

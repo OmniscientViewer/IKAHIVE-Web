@@ -1,13 +1,17 @@
-"""Classify Shorts from each official channel's YouTube /shorts tab.
+"""Classify Shorts by YouTube upload format, not duration or title.
 
-A video is a Short only when its ID appears on the channel Shorts tab.
-Duration, titles, and /videos tab membership are ignored.
+A video is a Short only when youtube.com/shorts/{id} stays on the Shorts
+endpoint and the official Shorts artwork is vertical.
 """
 
 from __future__ import annotations
 
 import json
+import re
+import struct
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import yt_dlp
@@ -122,9 +126,147 @@ def load_shorts_ids() -> set[str]:
     return set()
 
 
-def apply_shorts_flag(record: dict, shorts_ids: set[str]) -> bool:
+STAGE_SHORTS = re.compile(
+    r"엠카운트다운|m\s*countdown|mcountdown|뮤직뱅크|music\s*bank|"
+    r"음악중심|music\s*core|musiccore|쇼음악중심|인기가요|inkigayo|"
+    r"더쇼|the show|쇼챔피언|show champion|직캠|fancam|음악방송",
+    re.IGNORECASE,
+)
+VARIETY_SHORTS = re.compile(
+    r"지구오락실|earth arcade|지락실|차쥐뿔|차린건|살롱드립|salon drip|집대성|"
+    r"아는\s*형님|knowing\s*bros|놀라운 토요일|amazing\s*saturday|놀토|"
+    r"런닝맨|running man|컬투쇼|가요광장|라디오|radio|"
+    r"할명수|워크맨|주간아이돌|놀면 뭐하니",
+    re.IGNORECASE,
+)
+BEHIND_SHORTS = re.compile(
+    r"teaser|trailer|티저|preview|프리뷰|예고|behind|비하인드|making|"
+    r"highlight|하이라이트|concert|콘서트|festival|페스티벌|tour|투어|"
+    r"album|앨범|comeback|컴백|i-?ting|backstage|sound\s*check",
+    re.IGNORECASE,
+)
+MUSIC_CHANNEL = re.compile(
+    r"mnet|kbs world|kbs kpop|mbc|sbs|inkigayo|music bank|music core|"
+    r"show champion|the show|studio choom|it's live|its live|the first take|"
+    r"dingo|simply k-?pop|arirang|ive stage",
+    re.IGNORECASE,
+)
+VARIETY_CHANNEL = re.compile(
+    r"teo|살롱드립|집대성|지구오락실|채널십오야|tvn|jtbc|sbs entertainment|"
+    r"아는\s*형님|놀라운 토요일|런닝맨|컬투|mbc radio|sbs radio|kbs radio|"
+    r"할명수|워크맨|주간아이돌|놀면",
+    re.IGNORECASE,
+)
+OFFICIAL_CHANNEL = re.compile(
+    r"^(ive|kiiikiii|starship|ive's week|kiiiword|ive special clip|ive on|why kiiikiii|whykiiikiii)(\b|$)",
+    re.IGNORECASE,
+)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def jpeg_size(data: bytes) -> tuple[int, int] | None:
+    if len(data) < 4 or data[0:2] != b"\xff\xd8":
+        return None
+    index = 2
+    while index + 9 < len(data):
+        if data[index] != 0xFF:
+            index += 1
+            continue
+        marker = data[index + 1]
+        if marker in {0xC0, 0xC1, 0xC2}:
+            height, width = struct.unpack(">HH", data[index + 5 : index + 9])
+            return width, height
+        if marker in {0xD8, 0xD9}:
+            index += 2
+            continue
+        if index + 4 > len(data):
+            break
+        length = struct.unpack(">H", data[index + 2 : index + 4])[0]
+        index += 2 + length
+    return None
+
+
+def fetch_bytes(url: str) -> bytes | None:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=12) as response:
+            return response.read()
+    except (urllib.error.URLError, TimeoutError, urllib.error.HTTPError):
+        return None
+
+
+def shorts_endpoint_ok(video_id: str) -> bool:
+    opener = urllib.request.build_opener(NoRedirect)
+    request = urllib.request.Request(
+        f"https://www.youtube.com/shorts/{video_id}",
+        method="HEAD",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    try:
+        with opener.open(request, timeout=15) as response:
+            final = response.geturl()
+            return response.status == 200 and "/shorts/" in final
+    except urllib.error.HTTPError as error:
+        location = error.headers.get("Location") or ""
+        if error.code in {301, 302, 303, 307, 308} and "/watch" in location:
+            return False
+        return False
+    except (urllib.error.URLError, TimeoutError):
+        return False
+
+
+def vertical_shorts_art(video_id: str) -> bool:
+    for name in ("oardefault.jpg", "oar2.jpg", "frame0.jpg"):
+        data = fetch_bytes(f"https://i.ytimg.com/vi/{video_id}/{name}")
+        size = jpeg_size(data) if data else None
+        if size and size[1] > size[0]:
+            return True
+    return False
+
+
+def probe_shorts_format(video_id: str) -> dict:
+    endpoint = shorts_endpoint_ok(video_id)
+    vertical = vertical_shorts_art(video_id) if endpoint else False
+    return {
+        "video_id": video_id,
+        "endpoint": endpoint,
+        "vertical": vertical,
+        "shorts": bool(endpoint and vertical),
+    }
+
+
+def classify_shorts_bucket(record: dict) -> str:
+    title = str(record.get("title") or "")
+    description = str(record.get("description") or "")
+    channel = str(record.get("channel") or record.get("category") or "")
+    title_blob = f"{title}\n{channel}"
+    detail_blob = f"{title}\n{description}\n{channel}"
+    official = bool(OFFICIAL_CHANNEL.search(channel.strip()))
+    if VARIETY_CHANNEL.search(channel):
+        return "Variety"
+    radio = re.search(r"라디오|radio|굿모닝\s*fm|컬투|리무진", detail_blob, re.IGNORECASE)
+    challenge = re.search(r"challenge|챌린지", title, re.IGNORECASE)
+    if radio and not challenge:
+        return "Variety"
+    if MUSIC_CHANNEL.search(channel) or STAGE_SHORTS.search(title_blob):
+        if re.search(r"teaser|trailer|preview|behind|making|티저|예고|비하인드", title, re.IGNORECASE) and not STAGE_SHORTS.search(title):
+            return "Behind / Teaser"
+        return "Stage"
+    if not official and VARIETY_SHORTS.search(detail_blob):
+        return "Variety"
+    if BEHIND_SHORTS.search(title_blob):
+        return "Behind / Teaser"
+    return "Official / Challenge"
+
+
+def apply_shorts_flag(record: dict, shorts_ids: set[str] | None = None, format_probe: dict | None = None) -> bool:
     video_id = str(record.get("video_id") or "")
-    shorts = bool(video_id) and video_id in shorts_ids
+    probe = format_probe or (probe_shorts_format(video_id) if video_id else {"shorts": False})
+    shorts = bool(video_id) and bool(probe.get("shorts"))
     changed = record.get("shorts") is not shorts
     record["shorts"] = shorts
     next_url = (
@@ -135,16 +277,24 @@ def apply_shorts_flag(record: dict, shorts_ids: set[str]) -> bool:
     if record.get("url") != next_url:
         record["url"] = next_url
         changed = True
+    if shorts:
+        bucket = classify_shorts_bucket(record)
+        if record.get("shorts_bucket") != bucket:
+            record["shorts_bucket"] = bucket
+            changed = True
+    elif "shorts_bucket" in record:
+        record.pop("shorts_bucket", None)
+        changed = True
+    _ = shorts_ids
     return changed
 
 
 def reclassify_contents(shorts_ids: set[str] | None = None) -> tuple[int, int]:
-    ids = shorts_ids if shorts_ids is not None else load_shorts_ids()
     records = json.loads(CONTENTS_PATH.read_text(encoding="utf-8"))
     changed = 0
     shorts_count = 0
     for record in records:
-        if apply_shorts_flag(record, ids):
+        if apply_shorts_flag(record, shorts_ids):
             changed += 1
         if record.get("shorts") is True:
             shorts_count += 1

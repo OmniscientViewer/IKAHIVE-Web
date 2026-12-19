@@ -352,10 +352,7 @@ def apply_info(record: dict, info: dict, cache: dict[str, str]) -> None:
         if filled:
             record["member"] = filled
     shorts_ids = load_shorts_ids()
-    if shorts_ids:
-        apply_shorts_flag(record, shorts_ids)
-    elif not isinstance(record.get("shorts"), bool):
-        record["shorts"] = detect_shorts(info, record)
+    apply_shorts_flag(record, shorts_ids)
     upgrade_video_thumbnail(record)
 
 
@@ -374,7 +371,7 @@ def apply_cached_description(record: dict, cache: dict[str, str]) -> None:
         if filled:
             record["member"] = filled
     shorts_ids = load_shorts_ids()
-    if video_id and shorts_ids:
+    if video_id:
         apply_shorts_flag(record, shorts_ids)
 
 
