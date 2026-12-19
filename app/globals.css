@@ -1173,6 +1173,8 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body {
@@ -1190,8 +1192,11 @@ select {
 
 button,
 a,
-input {
+input,
+textarea,
+select {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .video-card {

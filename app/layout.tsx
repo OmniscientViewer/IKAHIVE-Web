@@ -52,7 +52,7 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen w-full max-w-full box-border overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased">{children}</body>
+      <body className="min-h-[100dvh] w-full max-w-full box-border overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased">{children}</body>
     </html>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   BookmarkMark,
   HeartMark,
+  SearchMark,
   ThumbBadge,
   thumbKindFor,
   type ContentBucket,
@@ -198,6 +199,7 @@ export function MobileView({
   const shortsScrollerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
+  const [miniPlayer, setMiniPlayer] = useState(false);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly;
@@ -232,11 +234,16 @@ export function MobileView({
       if (y < 24) setHeaderHidden(false);
       else if (y > lastScrollY.current + 8) setHeaderHidden(true);
       else if (y < lastScrollY.current - 8) setHeaderHidden(false);
+      if (stickyPlayer && y > 180) setMiniPlayer(true);
       lastScrollY.current = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [stickyPlayer]);
+
+  useEffect(() => {
+    if (!playing) setMiniPlayer(false);
+  }, [playing]);
 
   useEffect(() => {
     const node = headerRef.current;
@@ -309,79 +316,152 @@ export function MobileView({
 
   return (
     <div
-      className="mobile-shell relative min-h-screen bg-[#11131F] text-[#f8fafc]"
+      className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
 
       {stickyPlayer && playing ? (
-        <div className="fixed top-0 right-0 left-0 z-40 bg-black pt-[env(safe-area-inset-top)]">
-          <div className="relative aspect-video w-full bg-black">
+        <div
+          className={
+            miniPlayer
+              ? "fixed right-3 z-50 overflow-hidden rounded-2xl border border-white/15 bg-[rgb(17_19_31_/_0.82)] shadow-[0_12px_32px_rgb(0_0_0_/_0.45)] backdrop-blur-xl"
+              : "fixed top-0 right-0 left-0 z-40 bg-black pt-[env(safe-area-inset-top)]"
+          }
+          style={miniPlayer ? { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" } : undefined}
+        >
+          <div className={miniPlayer ? "relative h-[90px] w-[160px] bg-black" : "relative aspect-video w-full bg-black"}>
             <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
-            <button
-              type="button"
-              aria-label="플레이어 닫기"
-              onClick={onClosePlayer}
-              className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[15px] text-white"
-            >
-              ✕
-            </button>
-            <a
-              href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="유튜브에서 직접 보기"
-              className="absolute top-2 left-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[#ff4d4d]"
-            >
-              <YoutubeMark />
-            </a>
+            {miniPlayer ? null : (
+              <>
+                <button
+                  type="button"
+                  aria-label="플레이어 닫기"
+                  onClick={onClosePlayer}
+                  className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[15px] text-white"
+                >
+                  ✕
+                </button>
+                <a
+                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="유튜브에서 직접 보기"
+                  className="absolute top-2 left-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[#ff4d4d]"
+                >
+                  <YoutubeMark />
+                </a>
+                <button
+                  type="button"
+                  aria-label="미니 플레이어"
+                  title="미니 플레이어"
+                  onClick={() => setMiniPlayer(true)}
+                  className="absolute top-2 right-12 z-10 flex h-8 items-center justify-center rounded-full bg-black/55 px-2 text-[12px] text-white"
+                >
+                  ⌄
+                </button>
+              </>
+            )}
           </div>
-          <div className="flex items-center justify-between gap-2 bg-[#11131F] px-3 py-2">
-            <button
-              type="button"
-              onClick={onPrevVideo}
-              disabled={!canPlayPrev}
-              className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
-            >
-              ‹ 이전 영상
-            </button>
-            <button
-              type="button"
-              onClick={onNextVideo}
-              disabled={!canPlayNext}
-              className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
-            >
-              다음 영상 ›
-            </button>
-            <span className="ml-auto inline-flex items-center gap-1">
+          {miniPlayer ? (
+            <div className="flex w-[160px] items-center justify-between gap-0.5 px-1 py-1">
               <button
                 type="button"
-                aria-label="좋아요"
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
-                  favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-slate-300"
-                }`}
+                aria-label="크게 펼치기"
+                title="크게 펼치기"
+                onClick={() => {
+                  setMiniPlayer(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[12px] text-slate-100"
               >
-                <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+                ⌃
               </button>
               <button
                 type="button"
-                aria-label="나중에 볼 동영상"
-                title="나중에 볼 동영상"
-                onClick={() => onToggleWatchLater(playing.video_id)}
-                className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
-                  watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-slate-300"
-                }`}
+                aria-label="이전 영상"
+                disabled={!canPlayPrev}
+                onClick={onPrevVideo}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[13px] text-slate-100 disabled:opacity-35"
               >
-                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
+                ‹
               </button>
-            </span>
-          </div>
+              <button
+                type="button"
+                aria-label="다음 영상"
+                disabled={!canPlayNext}
+                onClick={onNextVideo}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[13px] text-slate-100 disabled:opacity-35"
+              >
+                ›
+              </button>
+              <a
+                href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube 앱 열기"
+                title="YouTube 앱 열기"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[#ff4d4d]"
+              >
+                <YoutubeMark />
+              </a>
+              <button
+                type="button"
+                aria-label="플레이어 닫기"
+                onClick={onClosePlayer}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-[12px] text-white"
+              >
+                ✕
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2 bg-[#11131F] px-3 py-2">
+              <button
+                type="button"
+                onClick={onPrevVideo}
+                disabled={!canPlayPrev}
+                className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
+              >
+                ‹ 이전 영상
+              </button>
+              <button
+                type="button"
+                onClick={onNextVideo}
+                disabled={!canPlayNext}
+                className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
+              >
+                다음 영상 ›
+              </button>
+              <span className="ml-auto inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label="좋아요"
+                  title="좋아요"
+                  onClick={() => onToggleFavorite(playing.video_id)}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
+                    favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-slate-300"
+                  }`}
+                >
+                  <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="나중에 볼 동영상"
+                  title="나중에 볼 동영상"
+                  onClick={() => onToggleWatchLater(playing.video_id)}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
+                    watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-slate-300"
+                  }`}
+                >
+                  <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
+                </button>
+              </span>
+            </div>
+          )}
         </div>
       ) : null}
 
-      {stickyPlayer ? (
+      {stickyPlayer && !miniPlayer ? (
         <div className="w-full pt-[env(safe-area-inset-top)]" aria-hidden="true">
           <div className="aspect-video w-full" />
           <div className="h-11" />
@@ -393,8 +473,8 @@ export function MobileView({
       <header
         ref={headerRef}
         className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[rgb(17_19_31_/_0.82)] pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-transform duration-300 ${
-          stickyPlayer ? "top-[calc(56.25vw+2.75rem+env(safe-area-inset-top))]" : "top-0"
-        } ${headerHidden && !stickyPlayer ? "-translate-y-full" : "translate-y-0"}`}
+          stickyPlayer && !miniPlayer ? "top-[calc(56.25vw+2.75rem+env(safe-area-inset-top))]" : "top-0"
+        } ${headerHidden && (!stickyPlayer || miniPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="flex h-12 items-center gap-2 px-3">
           <button
@@ -409,11 +489,12 @@ export function MobileView({
             제목, 멤버, 시리즈 검색
           </label>
           <div className="flex h-8 min-w-0 flex-1 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
+            <SearchMark className="mr-1.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
             <input
               id="mobile-archive-search"
               type="search"
               value={query}
-              placeholder="제목, 멤버, 시리즈 검색..."
+              placeholder=""
               onChange={(event) => onQuery(event.target.value)}
               className="h-full min-w-0 flex-1 bg-transparent text-base text-[#f8fafc] outline-none placeholder:text-slate-400"
             />
@@ -813,8 +894,8 @@ export function MobileView({
               {video.video_id === playing.video_id ? (
                 <iframe
                   title={video.title}
-                  src={`https://www.youtube.com/embed/${video.video_id}?autoplay=1&playsinline=1&rel=0`}
-                  allow="autoplay; encrypted-media; picture-in-picture"
+                  src={`https://www.youtube.com/embed/${video.video_id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                   allowFullScreen
                   className="h-full w-full"
                 />

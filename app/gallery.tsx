@@ -1402,11 +1402,21 @@ export function Gallery({
           autoplay: 1,
           rel: 0,
           playsinline: 1,
+          modestbranding: 1,
           enablejsapi: 1,
         },
         events: {
           onReady: (event) => {
             if (cancelled) return;
+            const frame = mount.querySelector("iframe");
+            if (frame) {
+              frame.setAttribute(
+                "allow",
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen",
+              );
+              frame.setAttribute("allowfullscreen", "true");
+              frame.setAttribute("playsinline", "1");
+            }
             event.target.playVideo();
             resumeIfNeeded(event.target);
           },
@@ -1452,6 +1462,45 @@ export function Gallery({
       }
     }, 500);
     return () => window.clearInterval(timer);
+  }, [playing]);
+
+  useEffect(() => {
+    if (!playing || typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    const artwork = playing.thumbnail_url || `https://i.ytimg.com/vi/${playing.video_id}/hqdefault.jpg`;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: playing.title,
+      artist: playing.group ?? "IVE · KiiiKiii",
+      album: "IKAHIVE",
+      artwork: [
+        { src: artwork, sizes: "480x360", type: "image/jpeg" },
+        { src: `https://i.ytimg.com/vi/${playing.video_id}/hqdefault.jpg`, sizes: "480x360", type: "image/jpeg" },
+      ],
+    });
+    const play = () => {
+      try {
+        youtubeRef.current?.playVideo();
+      } catch {
+        /* player not ready */
+      }
+    };
+    const pause = () => {
+      try {
+        youtubeRef.current?.pauseVideo();
+      } catch {
+        /* player not ready */
+      }
+    };
+    navigator.mediaSession.setActionHandler("play", play);
+    navigator.mediaSession.setActionHandler("pause", pause);
+    navigator.mediaSession.setActionHandler("previoustrack", () => playAdjacent(-1));
+    navigator.mediaSession.setActionHandler("nexttrack", () => playAdjacent(1));
+    return () => {
+      navigator.mediaSession.metadata = null;
+      navigator.mediaSession.setActionHandler("play", null);
+      navigator.mediaSession.setActionHandler("pause", null);
+      navigator.mediaSession.setActionHandler("previoustrack", null);
+      navigator.mediaSession.setActionHandler("nexttrack", null);
+    };
   }, [playing]);
 
   useEffect(() => {
@@ -2064,7 +2113,7 @@ export function Gallery({
   return (
     <div className="hidden md:block">
     <div
-      className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
+      className="relative box-border flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
@@ -3129,7 +3178,7 @@ function ClockMark() {
   );
 }
 
-function SearchMark({ className = "h-5 w-5" }: { className?: string }) {
+export function SearchMark({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" />
@@ -3198,7 +3247,7 @@ function ArchiveSearch({
         id={id}
         type="search"
         value={query}
-        placeholder="제목, 멤버, 시리즈 검색..."
+        placeholder=""
         onChange={(event) => onQuery(event.target.value)}
         className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-base text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] md:text-[15px]"
       />
