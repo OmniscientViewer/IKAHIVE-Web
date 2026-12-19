@@ -36,14 +36,6 @@ export type NoticePost = {
 
 export type SectionTab = "contents" | "shorts" | "youtube" | "berriz";
 
-type CommentItem = {
-  id: string;
-  nickname: string;
-  content: string;
-  createdAt: number;
-  likes: number;
-};
-
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
@@ -52,15 +44,11 @@ const PAGE_SIZE = 24;
 const INITIAL_VISIBLE = 40;
 const FAVORITES_KEY = "archive-favorites";
 const PROGRESS_KEY = "archive-progress";
-const COMMENTS_KEY = "archive-comments";
-const MY_COMMENTS_KEY = "archive-my-comments";
-const LIKED_COMMENTS_KEY = "archive-liked-comments";
 const RECENT_KEY = "archive-recent";
 const CHOSEONG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
 
 type GroupFilter = "all" | "IVE" | "KiiiKiii";
 type SortOrder = "newest" | "oldest";
-type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
 type ContentBucket = "all" | "mv" | "stage" | "concert" | "original" | "variety" | "official" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
@@ -162,10 +150,6 @@ function isGroupLive(video: Video): boolean {
   if (names.length === 0) return true;
   const roster = video.group === "KiiiKiii" ? KIIIKIII_MEMBERS : video.group === "IVE" ? IVE_MEMBERS : null;
   return Boolean(roster && roster.every((name) => names.includes(name)));
-}
-
-function groupTone(group: string | null): Tone {
-  return group === "IVE" ? "ive" : "kiki";
 }
 
 const SIGNATURE_COLORS: Record<string, string> = {
@@ -886,14 +870,6 @@ function buildPlaylistForTab(tab: string, videos: Video[], sort: SortOrder): Vid
   );
 }
 
-function playlistTabsFor(video: Video): string[] {
-  const category = contentCategory(video);
-  if (category) return [category];
-  if (video.group === "IVE") return ["IVE", ...IVE_MEMBERS];
-  if (video.group === "KiiiKiii") return ["KiiiKiii", ...KIIIKIII_MEMBERS];
-  return [];
-}
-
 function parseMembersParam(value: string | null): string[] {
   if (!value) return [];
   const known = new Set<string>([...IVE_MEMBERS, ...KIIIKIII_MEMBERS]);
@@ -1046,22 +1022,6 @@ export function Gallery({
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
-  const [autoplayNext, setAutoplayNext] = useState(true);
-  const [playlistReversed, setPlaylistReversed] = useState(false);
-  const [playlistTab, setPlaylistTab] = useState<string | null>(() => {
-    const initial =
-      videos.find((video) => video.video_id === initialVideoId) ??
-      youtubeLives.find((video) => video.video_id === initialVideoId) ??
-      null;
-    return initial ? playlistSubject(initial, null) : null;
-  });
-  const [toast, setToast] = useState(false);
-  const [comments, setComments] = useState<CommentItem[]>([]);
-  const [commentSort, setCommentSort] = useState<CommentSort>("newest");
-  const [nickname, setNickname] = useState("");
-  const [commentText, setCommentText] = useState("");
-  const [myCommentIds, setMyCommentIds] = useState<string[]>([]);
-  const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -1069,16 +1029,11 @@ export function Gallery({
   const playerHostRef = useRef<HTMLDivElement>(null);
   const youtubeRef = useRef<YoutubePlayer | null>(null);
   const embedSeedRef = useRef<string | null>(playing?.video_id ?? null);
-  const autoplayRef = useRef(autoplayNext);
   const playlistRef = useRef<Video[]>([]);
-  const playlistListRef = useRef<HTMLUListElement>(null);
-  const activePlaylistItemRef = useRef<HTMLLIElement>(null);
   const playingRef = useRef<Video | null>(playing);
-  const toastTimerRef = useRef<number | null>(null);
   const resumeRef = useRef<string | null>(null);
   const resumedForRef = useRef<string | null>(null);
 
-  autoplayRef.current = autoplayNext;
   playingRef.current = playing;
 
   useEffect(() => {
@@ -1139,20 +1094,10 @@ export function Gallery({
 
   const watchPlaylist = useMemo(() => {
     if (!playing) return [];
-    const list = buildPlaylist(playing, catalog, sort, members);
-    return playlistReversed ? [...list].reverse() : list;
-  }, [playing, catalog, sort, members, playlistReversed]);
+    return buildPlaylist(playing, catalog, sort, members);
+  }, [playing, catalog, sort, members]);
   playlistRef.current = watchPlaylist;
 
-  const playlist = useMemo(() => {
-    if (!playing || !playlistTab) return [];
-    const list = buildPlaylistForTab(playlistTab, catalog, sort);
-    return playlistReversed ? [...list].reverse() : list;
-  }, [playing, playlistTab, catalog, sort, playlistReversed]);
-
-  const watchLabel = playing ? playlistSubject(playing, members) : "";
-  const playlistTabs = playing ? playlistTabsFor(playing) : [];
-  const playingTone = groupTone(playing?.group ?? null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
   useEffect(() => {
@@ -1165,22 +1110,7 @@ export function Gallery({
       return next;
     });
     setProgress(readJson<ProgressMap>(PROGRESS_KEY, {}));
-    setMyCommentIds(readJson<string[]>(MY_COMMENTS_KEY, []));
-    setLikedCommentIds(readJson<string[]>(LIKED_COMMENTS_KEY, []));
   }, []);
-
-  useEffect(() => {
-    if (!playing) {
-      setComments([]);
-      setPlaylistTab(null);
-      setPlaylistReversed(false);
-      return;
-    }
-    const stored = readJson<Record<string, CommentItem[]>>(COMMENTS_KEY, {});
-    setComments(stored[playing.video_id] ?? []);
-    setCommentText("");
-    setPlaylistTab(playlistSubject(playing, members));
-  }, [playing]);
 
   useEffect(() => {
     const official = isOfficialSection(section);
@@ -1253,14 +1183,6 @@ export function Gallery({
   }, [playing]);
 
   useEffect(() => {
-    if (!playing) return;
-    const frame = window.requestAnimationFrame(() => {
-      activePlaylistItemRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [playing, playlist, playlistReversed, playlistTab]);
-
-  useEffect(() => {
     function isTypingTarget(target: EventTarget | null) {
       if (!(target instanceof HTMLElement)) return false;
       const tag = target.tagName;
@@ -1320,15 +1242,6 @@ export function Gallery({
     window.addEventListener("pointerdown", onPointerDown);
     return () => window.removeEventListener("pointerdown", onPointerDown);
   }, []);
-
-  useEffect(() => {
-    if (!toast) return;
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToast(false), 1800);
-    return () => {
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
-  }, [toast]);
 
   function destroyPlayer() {
     const player = youtubeRef.current;
@@ -1428,7 +1341,6 @@ export function Gallery({
             }
             if (event.data === YT.PlayerState.ENDED) {
               saveProgress(videoId, 0, 0, true);
-              if (!autoplayRef.current) return;
               const current = playingRef.current;
               const list = playlistRef.current;
               if (!current) return;
@@ -1584,16 +1496,6 @@ export function Gallery({
     };
   }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket]);
 
-  const sortedComments = useMemo(() => {
-    const list = [...comments];
-    list.sort((a, b) => {
-      if (commentSort === "likes") return b.likes - a.likes || b.createdAt - a.createdAt;
-      if (commentSort === "oldest") return a.createdAt - b.createdAt;
-      return b.createdAt - a.createdAt;
-    });
-    return list;
-  }, [comments, commentSort]);
-
   function saveProgress(videoId: string, time: number, duration: number, clear: boolean) {
     setProgress((current) => {
       const next = { ...current };
@@ -1602,13 +1504,6 @@ export function Gallery({
       writeJson(PROGRESS_KEY, next);
       return next;
     });
-  }
-
-  function persistComments(videoId: string, next: CommentItem[]) {
-    const stored = readJson<Record<string, CommentItem[]>>(COMMENTS_KEY, {});
-    stored[videoId] = next;
-    writeJson(COMMENTS_KEY, stored);
-    setComments(next);
   }
 
   function closePlayer() {
@@ -1804,85 +1699,12 @@ export function Gallery({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const adjacentVideos = useMemo(() => {
-    if (!playing) return { prev: null as Video | null, next: null as Video | null };
-    const index = filtered.findIndex((video) => video.video_id === playing.video_id);
-    if (index < 0) return { prev: null, next: null };
-    return {
-      prev: index > 0 ? filtered[index - 1] : null,
-      next: index < filtered.length - 1 ? filtered[index + 1] : null,
-    };
-  }, [playing, filtered]);
-
-  function playAdjacentVideo(direction: -1 | 1) {
-    const next = direction < 0 ? adjacentVideos.prev : adjacentVideos.next;
-    if (next) playVideo(next);
-  }
-
   function toggleFavorite(videoId: string) {
     setFavorites((current) => {
       const next = current.includes(videoId) ? current.filter((id) => id !== videoId) : [...current, videoId];
       writeJson(FAVORITES_KEY, next);
       return next;
     });
-  }
-
-  async function sharePlaying() {
-    if (!playing) return;
-    const url = window.location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      setToast(true);
-    } catch {
-      const field = document.createElement("textarea");
-      field.value = url;
-      document.body.appendChild(field);
-      field.select();
-      document.execCommand("copy");
-      field.remove();
-      setToast(true);
-    }
-  }
-
-  function submitComment(event: React.FormEvent) {
-    event.preventDefault();
-    if (!playing) return;
-    const content = commentText.trim();
-    if (!content) return;
-    const item: CommentItem = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      nickname: nickname.trim() || "익명",
-      content,
-      createdAt: Date.now(),
-      likes: 0,
-    };
-    persistComments(playing.video_id, [item, ...comments]);
-    const nextMine = [...myCommentIds, item.id];
-    setMyCommentIds(nextMine);
-    writeJson(MY_COMMENTS_KEY, nextMine);
-    setCommentText("");
-  }
-
-  function deleteComment(id: string) {
-    if (!playing || !myCommentIds.includes(id)) return;
-    persistComments(
-      playing.video_id,
-      comments.filter((item) => item.id !== id),
-    );
-  }
-
-  function toggleLike(id: string) {
-    if (!playing) return;
-    const liked = likedCommentIds.includes(id);
-    const nextLiked = liked ? likedCommentIds.filter((item) => item !== id) : [...likedCommentIds, id];
-    setLikedCommentIds(nextLiked);
-    writeJson(LIKED_COMMENTS_KEY, nextLiked);
-    persistComments(
-      playing.video_id,
-      comments.map((item) =>
-        item.id === id ? { ...item, likes: Math.max(0, item.likes + (liked ? -1 : 1)) } : item,
-      ),
-    );
   }
 
   const yearLabel = year === "all" ? "연도" : year;
@@ -2308,281 +2130,59 @@ export function Gallery({
           </div>
         )}
 
-      <main className="relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6">
+      <main
+        className={`relative z-10 mx-auto w-full flex-1 px-4 py-6 sm:px-6 ${
+          playing ? "max-w-6xl" : "max-w-5xl"
+        }`}
+      >
         {viewingNotice ? (
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
-          <div className="relative mb-6">
-            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,6.5fr)_minmax(0,3.5fr)]">
-              <section
-                className="surface-card overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
-                aria-label="재생 중인 영상"
-              >
-                <div className="aspect-video bg-black">
-                  <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+          <div className="relative mx-auto mb-6 w-full">
+            <section
+              className="surface-card overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
+              aria-label="재생 중인 영상"
+            >
+              <div className="aspect-video bg-black">
+                <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+              </div>
+              <div className="space-y-3 px-5 py-4">
+                <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playing.title}</h2>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    {(memberNames(playing).length > 0
+                      ? memberNames(playing)
+                      : [playing.group ?? "그룹"]
+                    ).map((name) => (
+                      <SignatureBadge key={name} name={name} lit onClick={() => jumpToBadge(name)} />
+                    ))}
+                    <span className="text-[12px] text-[var(--text-muted)]">{formatDate(playing.date)}</span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(playing.video_id)}
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition active:scale-95 ${
+                        favoriteSet.has(playing.video_id)
+                          ? "border-amber-300/40 bg-amber-400/15 text-amber-200"
+                          : "border-[var(--border)] bg-[var(--bg-chip)] text-[var(--text-muted)] hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      ★ 찜하기
+                    </button>
+                    <a
+                      href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="유튜브에서 직접 보기"
+                      className="youtube-logo-btn inline-flex h-9 w-9 items-center justify-center rounded-full"
+                    >
+                      <YoutubeLogoMark />
+                    </a>
+                  </div>
                 </div>
-                <div className="space-y-3 px-5 py-4">
-                    <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playing.title}</h2>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {(memberNames(playing).length > 0
-                        ? memberNames(playing)
-                        : [playing.group ?? "그룹"]
-                      ).map((name) => (
-                        <SignatureBadge key={name} name={name} lit onClick={() => jumpToBadge(name)} />
-                      ))}
-                      <span className="text-[12px] text-[var(--text-muted)]">{formatDate(playing.date)}</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => toggleFavorite(playing.video_id)}
-                        className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition active:scale-95 ${
-                          favoriteSet.has(playing.video_id)
-                            ? "border-amber-300/40 bg-amber-400/15 text-amber-200"
-                            : "border-[var(--border)] bg-[var(--bg-chip)] text-[var(--text-muted)] hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)]"
-                        }`}
-                      >
-                        ★ 찜하기
-                      </button>
-                      <button
-                        type="button"
-                        onClick={sharePlaying}
-                        aria-label="공유"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95"
-                      >
-                        🔗 공유
-                      </button>
-                      <a
-                        href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="유튜브에서 직접 보기"
-                        className="youtube-logo-btn inline-flex h-9 w-9 items-center justify-center rounded-full"
-                      >
-                        <YoutubeLogoMark />
-                      </a>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => playAdjacentVideo(-1)}
-                        disabled={!adjacentVideos.prev}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        ◀ 이전 영상
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => playAdjacentVideo(1)}
-                        disabled={!adjacentVideos.next}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        다음 영상 ▶
-                      </button>
-                    </div>
-                    <div className="border-t border-[var(--border)] pt-4">
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-[14px] font-semibold tracking-tight">
-                          댓글 {comments.length}
-                        </h3>
-                        <div className="flex items-center gap-1">
-                          {(
-                            [
-                              ["newest", "최신순"],
-                              ["oldest", "오래된순"],
-                              ["likes", "좋아요순"],
-                            ] as const
-                          ).map(([value, label]) => (
-                            <button
-                              key={value}
-                              type="button"
-                              onClick={() => setCommentSort(value)}
-                              className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                                commentSort === value
-                                  ? "bg-[color-mix(in_srgb,var(--theme-glow)_22%,#191c2b)] text-[var(--text)] hover:bg-[color-mix(in_srgb,var(--theme-glow)_22%,#191c2b)] hover:text-[var(--text)]"
-                                  : "text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-                              }`}
-                            >
-                              {label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                      <p className="mb-3 text-[12px] text-[var(--text-muted)]">
-                        로그인 없이 닉네임만 입력하면 바로 댓글을 남길 수 있어요 ✨
-                      </p>
-                      <form onSubmit={submitComment} className="mb-4 space-y-2">
-                        <input
-                          value={nickname}
-                          onChange={(event) => setNickname(event.target.value)}
-                          placeholder="닉네임"
-                          className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--search-bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[color-mix(in_srgb,var(--theme-glow)_55%,transparent)]"
-                        />
-                        <div className="flex gap-2">
-                          <input
-                            value={commentText}
-                            onChange={(event) => setCommentText(event.target.value)}
-                            placeholder="댓글 내용"
-                            className="h-10 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--search-bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[color-mix(in_srgb,var(--theme-glow)_55%,transparent)]"
-                          />
-                          <button
-                            type="submit"
-                            className="h-10 shrink-0 rounded-xl bg-[color-mix(in_srgb,var(--theme-glow)_28%,#191c2b)] px-4 text-[13px] font-medium text-[var(--text)]"
-                          >
-                            등록
-                          </button>
-                        </div>
-                      </form>
-                      <ul className="space-y-3">
-                        {sortedComments.map((item) => {
-                          const liked = likedCommentIds.includes(item.id);
-                          const mine = myCommentIds.includes(item.id);
-                          return (
-                            <li key={item.id} className="rounded-xl bg-[var(--bg-elevated)] px-3 py-2.5">
-                              <div className="flex items-start justify-between gap-2">
-                                <p className="text-[12px] font-semibold text-[var(--text)]">{item.nickname}</p>
-                                {mine ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => deleteComment(item.id)}
-                                    aria-label="댓글 삭제"
-                                    className="text-[11px] text-[var(--text-muted)] hover:text-rose-500"
-                                  >
-                                    삭제
-                                  </button>
-                                ) : null}
-                              </div>
-                              <p className="mt-1 text-[13px] leading-5 text-[var(--text-secondary)]">{item.content}</p>
-                              <button
-                                type="button"
-                                onClick={() => toggleLike(item.id)}
-                                className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] ${
-                                  liked
-                                    ? "bg-sky-400/15 font-semibold text-sky-200"
-                                    : "text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-                                }`}
-                              >
-                                👍 {item.likes}
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  </div>
-              </section>
-
-              <aside className="relative min-h-[22rem] lg:min-h-0 lg:self-stretch">
-                  <div className="surface-card flex h-full max-h-[36rem] flex-col overflow-hidden rounded-2xl border shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:max-h-none">
-                    <div className="border-b border-[var(--border)] px-3 py-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="min-w-0 truncate text-[12px] font-semibold tracking-tight text-[var(--text)]">
-                          재생목록 · ▶ {watchLabel}
-                        </h2>
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          <button
-                            type="button"
-                            aria-pressed={playlistReversed}
-                            aria-label="재생목록 역순"
-                            onClick={() => setPlaylistReversed((value) => !value)}
-                            className={`inline-flex h-6 items-center rounded-full border px-2 text-[10px] font-semibold tracking-tight transition-all duration-500 ${
-                              playlistReversed
-                                ? "border-[color-mix(in_srgb,var(--theme-glow)_45%,transparent)] bg-[color-mix(in_srgb,var(--theme-glow)_18%,#191c2b)] text-[var(--text)]"
-                                : "border-[var(--border)] bg-[var(--bg-chip)] text-[var(--text-muted)] hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)]"
-                            }`}
-                          >
-                            ⇅ 역순
-                          </button>
-                          <span className="text-[11px] text-[var(--text-secondary)]">자동재생</span>
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={autoplayNext}
-                            aria-label="자동재생"
-                            onClick={() => setAutoplayNext((value) => !value)}
-                            className={`relative h-5 w-9 rounded-full transition ${
-                              autoplayNext
-                                ? playingTone === "ive"
-                                  ? "bg-rose-400"
-                                  : "bg-sky-400"
-                                : "bg-slate-600"
-                            }`}
-                          >
-                            <span
-                              className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#f8fafc] shadow-sm transition ${
-                                autoplayNext ? "left-[1.125rem]" : "left-0.5"
-                              }`}
-                            />
-                          </button>
-                        </div>
-                      </div>
-                      <div className="mt-2 flex items-center gap-1 overflow-x-auto">
-                        {playlistTabs.map((tab) => {
-                          const active = playlistTab === tab;
-                          return (
-                            <button
-                              key={tab}
-                              type="button"
-                              aria-pressed={active}
-                              onClick={() => setPlaylistTab(tab)}
-                              className={`sig-tab inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-[var(--text-muted)] transition-all duration-500 ${
-                                active || tab === protagonistName(playing, members) ? "is-lit" : ""
-                              }`}
-                              style={{
-                                ["--sig-color" as string]: contentCategory(playing)
-                                  ? signatureColor(playing.group ?? tab)
-                                  : signatureColor(tab),
-                              }}
-                            >
-                              <span className="sig-dot h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
-                              {tab}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    <ul ref={playlistListRef} className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
-                      {playlist.map((video) => {
-                        const active = video.video_id === playing.video_id;
-                        const saved = progress[video.video_id];
-                        const ratio =
-                          saved && (saved.duration || video.duration)
-                            ? Math.min(100, (saved.time / (saved.duration || video.duration || 1)) * 100)
-                            : 0;
-                        return (
-                          <li key={video.video_id} ref={active ? activePlaylistItemRef : undefined}>
-                            <button
-                              type="button"
-                              onClick={() => playVideo(video)}
-                              className={`flex w-full items-center gap-2.5 rounded-xl border p-1.5 text-left transition ${
-                                active
-                                  ? playingTone === "ive"
-                                    ? "border-rose-300/50 bg-rose-400/15 shadow-[0_0_0_1px_rgb(251_113_133_/_0.16)]"
-                                    : "border-sky-300/50 bg-sky-400/15 shadow-[0_0_0_1px_rgb(125_211_252_/_0.16)]"
-                                  : "border-transparent hover:bg-[var(--bg-elevated)]"
-                              }`}
-                            >
-                              <span className="relative aspect-video w-[136px] shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
-                                <ThumbnailImage video={video} className="h-full w-full object-cover" />
-                                <span className="absolute top-1/2 left-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white">
-                                  <PlayMark small />
-                                </span>
-                                <WatchProgress ratio={ratio} color={protagonistColor(video, members)} />
-                              </span>
-                              <span className="min-w-0">
-                                <span className="line-clamp-2 text-[16px] leading-snug font-medium text-[var(--text)]">
-                                  {active ? "▶ " : ""}
-                                  {video.title}
-                                </span>
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-              </aside>
-            </div>
+              </div>
+            </section>
           </div>
         ) : null}
 
@@ -2754,12 +2354,6 @@ export function Gallery({
           </p>
         </div>
       </footer>
-
-      {toast ? (
-        <div className="toast-in fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-[13px] font-medium text-white shadow-lg">
-          링크가 복사되었습니다
-        </div>
-      ) : null}
 
       {showBackToTop ? (
         <button
