@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MobileView } from "./MobileView";
+import { SafeThumbnail } from "./SafeThumbnail";
 
 export type Video = {
   date: string | null;
@@ -274,38 +275,6 @@ export function splitTitleHashtags(raw: string): { title: string; tags: string[]
   return { title: text, tags: unique };
 }
 
-const THUMB_QUALITIES = ["maxresdefault", "sddefault", "hqdefault"] as const;
-
-function youtubeThumbnail(videoId: string, quality: (typeof THUMB_QUALITIES)[number]): string {
-  return `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
-}
-
-function youtubeIdFromThumb(url: string): string | null {
-  const match = url.match(/\/vi\/([^/]+)\//);
-  return match?.[1] ?? null;
-}
-
-function isYoutubeThumb(url: string): boolean {
-  return /(?:i\d?\.ytimg\.com|img\.youtube\.com)\//.test(url);
-}
-
-function hqThumbFromSrc(src: string, videoId: string | null): string {
-  if (src.includes("maxresdefault.jpg")) return src.replace("maxresdefault.jpg", "hqdefault.jpg");
-  if (src.includes("sddefault.jpg")) return src.replace("sddefault.jpg", "hqdefault.jpg");
-  if (videoId) return youtubeThumbnail(videoId, "hqdefault");
-  return src;
-}
-
-function swapDummyThumb(img: HTMLImageElement, videoId: string | null): string | null {
-  if (img.naturalWidth <= 0 || img.naturalWidth > 120) return null;
-  const current = img.currentSrc || img.src;
-  if (current.includes("/hqdefault.jpg")) return null;
-  const next = hqThumbFromSrc(current, videoId ?? youtubeIdFromThumb(current));
-  if (!next || next === current) return null;
-  img.src = next;
-  return next;
-}
-
 export function ThumbnailImage({
   video,
   className,
@@ -315,87 +284,11 @@ export function ThumbnailImage({
   className: string;
   loading?: "lazy" | "eager";
 }) {
-  const [src, setSrc] = useState(() => video.thumbnail_url || youtubeThumbnail(video.video_id, "maxresdefault"));
-  const imgRef = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    setSrc(video.thumbnail_url || youtubeThumbnail(video.video_id, "maxresdefault"));
-  }, [video.video_id, video.thumbnail_url]);
-  const applyDummySwap = (img: HTMLImageElement) => {
-    const next = swapDummyThumb(img, video.video_id);
-    if (next) setSrc(next);
-  };
-  useLayoutEffect(() => {
-    const img = imgRef.current;
-    if (img?.complete) applyDummySwap(img);
-  }, [src, video.video_id]);
-  const fallbackOnError = () => {
-    setSrc((current) =>
-      current.includes("maxresdefault.jpg")
-        ? current.replace("maxresdefault.jpg", "sddefault.jpg")
-        : hqThumbFromSrc(current, video.video_id),
-    );
-  };
-  return (
-    <img
-      ref={imgRef}
-      src={src}
-      alt=""
-      loading={loading}
-      className={className}
-      onError={fallbackOnError}
-      onLoad={(event) => {
-        if (event.currentTarget.naturalWidth <= 120) {
-          applyDummySwap(event.currentTarget);
-        }
-      }}
-    />
-  );
+  return <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} className={className} loading={loading} />;
 }
 
 function NoticeThumb({ notice, className }: { notice: NoticePost; className?: string }) {
-  const source = notice.thumbnail_url;
-  const videoId = source ? youtubeIdFromThumb(source) : null;
-  const [src, setSrc] = useState(source);
-  const imgRef = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    setSrc(source);
-  }, [source]);
-  const applyDummySwap = (img: HTMLImageElement) => {
-    if (!videoId && !(src && isYoutubeThumb(src))) return;
-    const next = swapDummyThumb(img, videoId);
-    if (next) setSrc(next);
-  };
-  useLayoutEffect(() => {
-    const img = imgRef.current;
-    if (img?.complete) applyDummySwap(img);
-  }, [src, videoId]);
-  if (src) {
-    return (
-      <img
-        ref={imgRef}
-        src={src}
-        alt=""
-        className={className ?? "h-full w-full object-cover"}
-        onError={() => {
-          if (videoId) setSrc(youtubeThumbnail(videoId, "hqdefault"));
-        }}
-        onLoad={(event) => {
-          if (event.currentTarget.naturalWidth <= 120) {
-            applyDummySwap(event.currentTarget);
-          }
-        }}
-      />
-    );
-  }
-  const [first, second] = noticePreviewLines(notice.text || notice.title);
-  return (
-    <span className={`notice-thumb ${className ?? ""}`.trim()}>
-      <span className="notice-thumb-copy">
-        <span>{first}</span>
-        {second ? <span>{second}</span> : null}
-      </span>
-    </span>
-  );
+  return <SafeThumbnail src={notice.thumbnail_url} className={className ?? "h-full w-full object-cover"} />;
 }
 
 function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => void }) {
@@ -1965,6 +1858,8 @@ export function Gallery({
         group={isOfficialSection(section) ? contentGroup : group}
         members={isOfficialSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
+        contentCategoryFilter={contentCategoryFilter}
+        contentCategories={contentCategories}
         videos={filtered}
         notices={visibleNotices}
         visibleCount={visibleCount}
@@ -1984,6 +1879,7 @@ export function Gallery({
         onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
         onMember={isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
+        onCategory={selectContentCategory}
         onPlay={playVideo}
         onClosePlayer={closePlayer}
         onToggleFavorite={toggleFavorite}

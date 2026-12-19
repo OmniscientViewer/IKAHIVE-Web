@@ -10,10 +10,10 @@ import type {
   SortOrder,
   Video,
 } from "./gallery";
+import { SafeThumbnail } from "./SafeThumbnail";
 
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
-const ALL_MEMBERS = [...IVE_MEMBERS, ...KIIIKIII_MEMBERS];
 const MOBILE_BUCKETS: Array<{ id: Exclude<ContentBucket, "all">; label: string }> = [
   { id: "mv", label: "MV" },
   { id: "stage", label: "Stage" },
@@ -76,6 +76,8 @@ export function MobileView({
   group,
   members,
   contentBucket,
+  contentCategoryFilter,
+  contentCategories,
   videos,
   notices,
   visibleCount,
@@ -95,6 +97,7 @@ export function MobileView({
   onGroup,
   onMember,
   onBucket,
+  onCategory,
   onPlay,
   onClosePlayer,
   onToggleFavorite,
@@ -111,6 +114,8 @@ export function MobileView({
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
+  contentCategoryFilter: string | null;
+  contentCategories: string[];
   videos: Video[];
   notices: NoticePost[];
   visibleCount: number;
@@ -130,6 +135,7 @@ export function MobileView({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onBucket: (bucket: ContentBucket) => void;
+  onCategory: (name: string) => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
   onToggleFavorite: (videoId: string) => void;
@@ -140,21 +146,33 @@ export function MobileView({
 }) {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
-  const [yearOpen, setYearOpen] = useState(false);
-  const [sortOpen, setSortOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [sheet, setSheet] = useState<SheetTarget>(null);
   const [copied, setCopied] = useState(false);
   const [shortsIndex, setShortsIndex] = useState(0);
   const lastScrollY = useRef(0);
   const shortsScrollerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const [headerHeight, setHeaderHeight] = useState(128);
+  const [headerHeight, setHeaderHeight] = useState(88);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly;
   const shortsOpen = Boolean(playing && (section === "shorts" || isShortVideo(playing)));
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
+  const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
+  const bucketLabel = MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
+  const activeFilters = [
+    section === "contents" && contentBucket !== "all" && bucketLabel
+      ? { key: "bucket", label: bucketLabel, clear: () => onBucket("all") }
+      : null,
+    contentCategoryFilter
+      ? { key: "series", label: contentCategoryFilter, clear: () => onCategory(contentCategoryFilter) }
+      : null,
+    year !== "all" ? { key: "year", label: year, clear: () => onYear("all") } : null,
+    sort === "oldest" ? { key: "sort", label: "날짜순", clear: () => onSort("newest") } : null,
+  ].filter((item): item is { key: string; label: string; clear: () => void } => Boolean(item));
+  const filterCount = activeFilters.length;
 
   useEffect(() => {
     const onScroll = () => {
@@ -274,7 +292,7 @@ export function MobileView({
           stickyPlayer ? "top-[calc(56.25vw+env(safe-area-inset-top))]" : "top-0"
         } ${headerHidden && !stickyPlayer ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="flex items-center gap-2 px-3 py-2">
+        <div className="flex h-12 items-center gap-2 px-3">
           <button
             type="button"
             onClick={onReset}
@@ -286,7 +304,7 @@ export function MobileView({
           <label className="sr-only" htmlFor="mobile-archive-search">
             제목, 멤버, 시리즈 검색
           </label>
-          <div className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
+          <div className="flex h-8 min-w-0 flex-1 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
             <input
               id="mobile-archive-search"
               type="search"
@@ -306,92 +324,22 @@ export function MobileView({
               </button>
             ) : null}
           </div>
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              aria-label={sort === "newest" ? "최신순" : "날짜순"}
-              aria-expanded={sortOpen}
-              onClick={() => {
-                setSortOpen((open) => !open);
-                setYearOpen(false);
-              }}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-200"
-            >
-              <SortMark />
-            </button>
-            {sortOpen ? (
-              <div className="absolute top-[calc(100%+0.35rem)] right-0 z-40 min-w-[7.5rem] overflow-hidden rounded-xl border border-white/10 bg-[#191c2b] py-1 shadow-xl">
-                <YearItem
-                  active={sort === "newest"}
-                  onClick={() => {
-                    onSort("newest");
-                    setSortOpen(false);
-                  }}
-                >
-                  최신순
-                </YearItem>
-                <YearItem
-                  active={sort === "oldest"}
-                  onClick={() => {
-                    onSort("oldest");
-                    setSortOpen(false);
-                  }}
-                >
-                  날짜순
-                </YearItem>
-              </div>
-            ) : null}
-          </div>
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              aria-label="연도 필터"
-              aria-expanded={yearOpen}
-              onClick={() => {
-                setYearOpen((open) => !open);
-                setSortOpen(false);
-              }}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-200"
-            >
-              <CalendarMark />
-            </button>
-            {yearOpen ? (
-              <div className="absolute top-[calc(100%+0.35rem)] right-0 z-40 min-w-[7.5rem] overflow-hidden rounded-xl border border-white/10 bg-[#191c2b] py-1 shadow-xl">
-                <YearItem
-                  active={year === "all"}
-                  onClick={() => {
-                    onYear("all");
-                    setYearOpen(false);
-                  }}
-                >
-                  전체 연도
-                </YearItem>
-                {yearOptions.map((item) => (
-                  <YearItem
-                    key={item}
-                    active={year === item}
-                    onClick={() => {
-                      onYear(item);
-                      setYearOpen(false);
-                    }}
-                  >
-                    {item}
-                  </YearItem>
-                ))}
-              </div>
-            ) : null}
-          </div>
           <button
             type="button"
-            aria-label={viewMode === "list" ? "카드형으로 보기" : "리스트형으로 보기"}
-            onClick={() => setViewMode((mode) => (mode === "list" ? "card" : "list"))}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-200"
+            aria-label="필터"
+            onClick={() => setFilterOpen(true)}
+            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100"
           >
-            {viewMode === "list" ? "⊞" : "☰"}
+            필터
+            {filterCount > 0 ? (
+              <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sky-300 px-1 text-[10px] font-bold text-[#11131F]">
+                {filterCount}
+              </span>
+            ) : null}
           </button>
         </div>
 
-        <div className="mobile-chip-row flex gap-1.5 overflow-x-auto px-3 pb-2">
+        <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto px-3">
           <FilterChip active={group === "all" && members.length === 0} onClick={() => onGroup("all")}>
             전체
           </FilterChip>
@@ -409,7 +357,7 @@ export function MobileView({
           >
             KiiiKiii
           </FilterChip>
-          {ALL_MEMBERS.map((name) => (
+          {groupMembers.map((name) => (
             <FilterChip
               key={name}
               active={members.includes(name)}
@@ -421,21 +369,26 @@ export function MobileView({
           ))}
         </div>
 
-        {section === "contents" ? (
-          <div className="mobile-chip-row flex gap-1.5 overflow-x-auto px-3 pb-2.5">
-            <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
-              전체
-            </FilterChip>
-            {MOBILE_BUCKETS.map((bucket) => (
-              <FilterChip
-                key={bucket.id}
-                active={contentBucket === bucket.id}
-                color={BUCKET_COLORS[bucket.id as Exclude<ContentBucket, "all">]}
-                onClick={() => onBucket(bucket.id)}
+        {activeFilters.length > 0 ? (
+          <div className="mobile-chip-row flex h-8 items-center gap-1.5 overflow-x-auto px-3 pb-1">
+            {activeFilters.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={item.clear}
+                className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/8 px-2 text-[11px] text-slate-100"
               >
-                {bucket.label}
-              </FilterChip>
+                {item.label} ✕
+              </button>
             ))}
+            <button
+              type="button"
+              aria-label="필터 초기화"
+              onClick={onReset}
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] text-slate-300"
+            >
+              ↺
+            </button>
           </div>
         ) : null}
       </header>
@@ -461,12 +414,8 @@ export function MobileView({
                 <li key={notice.post_id} className="border-b border-white/5">
                   <div className="flex items-start gap-3 py-3">
                     <button type="button" onClick={() => onOpenNotice(notice)} className="flex min-w-0 flex-1 gap-3 text-left">
-                      <span className="relative h-16 w-[112px] shrink-0 overflow-hidden rounded-xl bg-[#191c2b]">
-                        {notice.thumbnail_url ? (
-                          <img src={notice.thumbnail_url} alt="" className="h-full w-full object-cover" />
-                        ) : (
-                          <span className="flex h-full items-center px-2 text-[11px] text-slate-300">{noticeTitle(notice)}</span>
-                        )}
+                      <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-xl bg-[#191c2b]">
+                        <SafeThumbnail src={notice.thumbnail_url} className="h-full w-full object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="line-clamp-2 text-[14px] font-semibold leading-5">{noticeTitle(notice)}</span>
@@ -542,6 +491,90 @@ export function MobileView({
         </div>
       </nav>
 
+      {filterOpen ? (
+        <div className="fixed inset-0 z-50">
+          <button type="button" aria-label="필터 닫기" className="absolute inset-0 bg-black/45" onClick={() => setFilterOpen(false)} />
+          <div className="absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto rounded-t-2xl border border-white/10 bg-[rgb(25_28_43_/_0.96)] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-xl">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
+            <div className="mb-3 flex items-center justify-between">
+              <p className="text-[15px] font-semibold">필터</p>
+              <button type="button" onClick={() => setFilterOpen(false)} className="text-[13px] text-slate-300">
+                닫기
+              </button>
+            </div>
+
+            {section === "contents" ? (
+              <FilterSection title="8대 카테고리">
+                <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
+                  전체
+                </FilterChip>
+                {MOBILE_BUCKETS.map((bucket) => (
+                  <FilterChip
+                    key={bucket.id}
+                    active={contentBucket === bucket.id}
+                    color={BUCKET_COLORS[bucket.id]}
+                    onClick={() => onBucket(bucket.id)}
+                  >
+                    {bucket.label}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : null}
+
+            {section === "contents" && contentCategories.length > 0 ? (
+              <FilterSection title="자체 컨텐츠 시리즈">
+                {contentCategories.map((name) => (
+                  <FilterChip key={name} active={contentCategoryFilter === name} onClick={() => onCategory(name)}>
+                    {name}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : null}
+
+            <FilterSection title="연도">
+              <FilterChip active={year === "all"} onClick={() => onYear("all")}>
+                전체 연도
+              </FilterChip>
+              {yearOptions.map((item) => (
+                <FilterChip key={item} active={year === item} onClick={() => onYear(item)}>
+                  {item}
+                </FilterChip>
+              ))}
+            </FilterSection>
+
+            <FilterSection title="정렬">
+              <FilterChip active={sort === "newest"} onClick={() => onSort("newest")}>
+                최신순
+              </FilterChip>
+              <FilterChip active={sort === "oldest"} onClick={() => onSort("oldest")}>
+                날짜순
+              </FilterChip>
+            </FilterSection>
+
+            <FilterSection title="보기">
+              <FilterChip active={viewMode === "list"} onClick={() => setViewMode("list")}>
+                리스트 ☰
+              </FilterChip>
+              <FilterChip active={viewMode === "card"} onClick={() => setViewMode("card")}>
+                카드 ⊞
+              </FilterChip>
+            </FilterSection>
+
+            <button
+              type="button"
+              onClick={() => {
+                onReset();
+                setViewMode("list");
+                setFilterOpen(false);
+              }}
+              className="mt-2 flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold text-slate-100"
+            >
+              전체 초기화
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {sheet ? (
         <div className="fixed inset-0 z-50">
           <button type="button" aria-label="닫기" className="absolute inset-0 bg-black/45" onClick={() => setSheet(null)} />
@@ -609,7 +642,7 @@ export function MobileView({
                   className="h-full w-full"
                 />
               ) : (
-                <ThumbnailImage video={video} className="h-full w-full object-cover" />
+                <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} className="h-full w-full object-cover" />
               )}
               <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white drop-shadow">
                 {splitTitleHashtags(video.title).title || video.title}
@@ -649,8 +682,8 @@ function VideoRow({
   return (
     <div className="flex items-start gap-3 py-3">
       <button type="button" onClick={onPlay} className="flex min-w-0 flex-1 gap-3 text-left">
-        <span className={`relative shrink-0 overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "h-[112px] w-16" : "h-16 w-[112px]"}`}>
-          <ThumbnailImage video={video} loading="lazy" className="h-full w-full object-cover" />
+        <span className={`relative shrink-0 overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "h-28 w-16" : "h-16 w-28"}`}>
+          <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
           {formatDuration(video.duration) ? (
             <span className="absolute right-1 bottom-1 rounded bg-black/70 px-1 text-[10px] text-white">
               {formatDuration(video.duration)}
@@ -701,7 +734,7 @@ function VideoCard({
     <article>
       <button type="button" onClick={onPlay} className="block w-full text-left">
         <span className={`relative block overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "aspect-[9/16]" : "aspect-video"}`}>
-          <ThumbnailImage video={video} loading="lazy" className="h-full w-full object-cover" />
+          <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
         </span>
         <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5">{parsed.title || video.title}</span>
       </button>
@@ -779,25 +812,6 @@ function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
   return "official";
 }
 
-function ThumbnailImage({
-  video,
-  className,
-  loading,
-}: {
-  video: Video;
-  className: string;
-  loading?: "lazy" | "eager";
-}) {
-  return (
-    <img
-      src={video.thumbnail_url || `https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`}
-      alt=""
-      loading={loading}
-      className={className}
-    />
-  );
-}
-
 function categoryKind(video: Video, section: SectionTab): { label: string; color: string } {
   if (section === "youtube") return { label: "YT Live", color: "#dc2626" };
   if (section === "berriz") return { label: "Berriz", color: "#be123c" };
@@ -808,6 +822,15 @@ function categoryKind(video: Video, section: SectionTab): { label: string; color
     return { label, color: BUCKET_COLORS[bucket] };
   }
   return { label: "Official", color: BUCKET_COLORS.official };
+}
+
+function FilterSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mb-4">
+      <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">{title}</p>
+      <div className="flex flex-wrap gap-1.5">{children}</div>
+    </section>
+  );
 }
 
 function FilterChip({
@@ -907,26 +930,6 @@ function TabIcon({ name }: { name: "contents" | "shorts" | "live" | "berriz" | "
   );
 }
 
-function YearItem({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`block w-full px-3 py-2 text-left text-[13px] ${active ? "text-white" : "text-slate-300"}`}
-    >
-      {children}
-    </button>
-  );
-}
-
 function SheetAction({
   label,
   onClick,
@@ -967,20 +970,3 @@ function YoutubeMark() {
   );
 }
 
-function SortMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M8 6h12M8 12h8M8 18h5" />
-      <path d="M4 7.5 6 5l2 2.5M6 5v14" />
-    </svg>
-  );
-}
-
-function CalendarMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <rect x="4" y="5" width="16" height="15" rx="2" />
-      <path d="M8 3.5v3M16 3.5v3M4 10h16" />
-    </svg>
-  );
-}
