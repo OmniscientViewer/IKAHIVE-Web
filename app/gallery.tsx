@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { MobileView } from "./MobileView";
 
 export type Video = {
   date: string | null;
@@ -38,8 +39,8 @@ export type SectionTab = "contents" | "shorts" | "youtube" | "berriz";
 
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
-const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
-const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
+export const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
+export const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
 const PAGE_SIZE = 24;
 const INITIAL_VISIBLE = 40;
 const FAVORITES_KEY = "archive-favorites";
@@ -47,14 +48,14 @@ const PROGRESS_KEY = "archive-progress";
 const RECENT_KEY = "archive-recent";
 const CHOSEONG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
 
-type GroupFilter = "all" | "IVE" | "KiiiKiii";
-type SortOrder = "newest" | "oldest";
+export type GroupFilter = "all" | "IVE" | "KiiiKiii";
+export type SortOrder = "newest" | "oldest";
 type Tone = "ive" | "kiki";
-type ContentBucket = "all" | "mv" | "stage" | "cover" | "concert" | "original" | "variety" | "official" | "notice";
+export type ContentBucket = "all" | "mv" | "stage" | "cover" | "concert" | "original" | "variety" | "official" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
 
-const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
+export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
   { id: "mv", label: "MV" },
   { id: "stage", label: "Stage" },
@@ -138,7 +139,7 @@ declare global {
   }
 }
 
-function memberNames(video: { member: string | null }): string[] {
+export function memberNames(video: { member: string | null }): string[] {
   if (!video.member) return [];
   return video.member
     .split(/[,/&·、|]+/)
@@ -172,7 +173,7 @@ const SIGNATURE_COLORS: Record<string, string> = {
 
 const PLATINUM_GLOW = "#B7D4E8";
 
-function signatureColor(name: string): string {
+export function signatureColor(name: string): string {
   return SIGNATURE_COLORS[name] ?? "#A1A1AA";
 }
 
@@ -212,7 +213,7 @@ function memberGroup(name: string): Exclude<GroupFilter, "all"> | null {
   return null;
 }
 
-function formatDuration(seconds: number | null): string | null {
+export function formatDuration(seconds: number | null): string | null {
   if (seconds == null || Number.isNaN(seconds)) return null;
   const total = Math.max(0, Math.floor(seconds));
   const hours = Math.floor(total / 3600);
@@ -224,7 +225,7 @@ function formatDuration(seconds: number | null): string | null {
   return `${minutes}:${String(remain).padStart(2, "0")}`;
 }
 
-function formatDate(date: string | null, noDate = "날짜 없음"): string {
+export function formatDate(date: string | null, noDate = "날짜 없음"): string {
   if (!date) return noDate;
   const [year, month, day] = date.split("-");
   return `${year}.${month}.${day}`;
@@ -236,7 +237,7 @@ function isDisplayHashtag(token: string): boolean {
   return /[\p{L}\p{N}_]/u.test(body);
 }
 
-function splitTitleHashtags(raw: string): { title: string; tags: string[] } {
+export function splitTitleHashtags(raw: string): { title: string; tags: string[] } {
   const source = (raw ?? "").trim();
   if (!source) return { title: "", tags: [] };
 
@@ -305,7 +306,7 @@ function swapDummyThumb(img: HTMLImageElement, videoId: string | null): string |
   return next;
 }
 
-function ThumbnailImage({
+export function ThumbnailImage({
   video,
   className,
   loading,
@@ -744,7 +745,7 @@ const VARIETY_SHOW =
   /컬투쇼|가요광장|살롱드립|salon drip|차쥐뿔|할명수|halmyungsoo|집대성|zip daesung|리무진서비스|leemujin service|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|인간극장|idol human theater|아는 형님|아는형님|knowing bros|놀라운 토요일|amazing\s*saturday|놀토|런닝맨|running man|지구오락실|earth arcade|우주떡집|space rice cake|space rice|space tteok|woozoo tteok|워크맨|workdol|워크돌|주간아이돌|weekly idol|주간아|weekly playlist|위플플|놀면 뭐하니|hangout with yoo|놀뭐|전참시|전지적 참견|사장님 귀는 당나귀|boss in the mirror|집 나가면 개호강|냉장고를 부탁해|최강야구|크레이지 리치 코리안|crazy rich koreans|더 시즌즈|the seasons|유퀴즈|youquiz|복면가왕|굿모닝\s*fm|정오의 희망곡|친한친구|the first take|1thek|1thekillpo|원더킬포|be original|unfiltered cam|stage break|스테이지브레이크|dance society|댄스 소사이어티|citypop car live|시티팝 카 라이브|kollabo project|콜라보 프로젝트|아이돌등판|\biddp\b|출장십오야|game\s*caterers|gamecaterers|hangoutwithyoo|k-?909|jtbc\s*뉴스|뉴스룸|즐거움송|tvn joy|라디오|idol\s*radio|아이돌라디오|mbc radio/i;
 const VARIETY_GENERIC = /예능|라디오/i;
 
-function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
+export function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
   if (stored) return stored;
 
@@ -902,11 +903,11 @@ function yearsFrom(videos: Array<{ date: string | null }>): string[] {
   return [...years].sort((left, right) => right.localeCompare(left));
 }
 
-function isShortVideo(video: Video): boolean {
+export function isShortVideo(video: Video): boolean {
   return video.shorts === true;
 }
 
-function isOfficialSection(section: SectionTab): boolean {
+export function isOfficialSection(section: SectionTab): boolean {
   return section === "contents" || section === "shorts";
 }
 
@@ -918,7 +919,7 @@ function noticePreviewLines(text: string): [string, string] {
   return [lines[0] ?? "Notice", lines[1] ?? ""];
 }
 
-function noticeTitle(notice: NoticePost): string {
+export function noticeTitle(notice: NoticePost): string {
   const [first] = noticePreviewLines(notice.text || notice.title);
   return first;
 }
@@ -1126,6 +1127,7 @@ export function Gallery({
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -1139,6 +1141,14 @@ export function Gallery({
   const resumedForRef = useRef<string | null>(null);
 
   playingRef.current = playing;
+
+  useLayoutEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobileViewport(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
   const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
@@ -1396,6 +1406,18 @@ export function Gallery({
       }, 350);
     }
 
+    if (isMobileViewport && isShortVideo(playing)) {
+      const player = youtubeRef.current;
+      youtubeRef.current = null;
+      try {
+        player?.destroy();
+      } catch {
+        /* player already gone */
+      }
+      playerHostRef.current?.replaceChildren();
+      return;
+    }
+
     loadYoutubeApi().then((YT) => {
       if (cancelled || !playerHostRef.current) return;
       if (youtubeRef.current) {
@@ -1455,7 +1477,7 @@ export function Gallery({
     return () => {
       cancelled = true;
     };
-  }, [playing]);
+  }, [playing, isMobileViewport]);
 
   useEffect(() => {
     if (!playing) return;
@@ -1573,7 +1595,7 @@ export function Gallery({
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket]);
+  }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket, isMobileViewport]);
 
   useEffect(() => {
     const total = section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length;
@@ -1931,7 +1953,54 @@ export function Gallery({
     writeJson(FAVORITES_KEY, []);
   }
 
+  if (isMobileViewport) {
+    return (
+      <div className="md:hidden">
+      <MobileView
+        section={section}
+        query={query}
+        sort={sort}
+        year={year}
+        yearOptions={yearOptions}
+        group={isOfficialSection(section) ? contentGroup : group}
+        members={isOfficialSection(section) ? contentMembers : members}
+        contentBucket={contentBucket}
+        videos={filtered}
+        notices={visibleNotices}
+        visibleCount={visibleCount}
+        playing={playing}
+        viewingNotice={viewingNotice}
+        favorites={favorites}
+        favoritesOnly={favoritesOnly}
+        today={today}
+        lastUpdated={lastUpdated}
+        themeGlow={themeGlow}
+        playerHostRef={playerHostRef}
+        loadMoreRef={loadMoreRef}
+        onQuery={setQuery}
+        onSort={setSort}
+        onYear={setYear}
+        onSection={selectSection}
+        onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
+        onMember={isOfficialSection(section) ? selectContentMember : selectMember}
+        onBucket={selectContentBucket}
+        onPlay={playVideo}
+        onClosePlayer={closePlayer}
+        onToggleFavorite={toggleFavorite}
+        onFavorites={selectFavorites}
+        onOpenNotice={(notice) => {
+          setPlaying(null);
+          setViewingNotice(notice);
+        }}
+        onCloseNotice={() => setViewingNotice(null)}
+        onReset={resetToList}
+      />
+      </div>
+    );
+  }
+
   return (
+    <div className="hidden md:block">
     <div
       className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
@@ -2546,6 +2615,7 @@ export function Gallery({
           <span className="back-to-top-tip">맨 위로</span>
         </button>
       ) : null}
+    </div>
     </div>
   );
 }
