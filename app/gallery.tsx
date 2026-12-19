@@ -228,6 +228,49 @@ function formatDate(date: string | null, noDate = "날짜 없음"): string {
   return `${year}.${month}.${day}`;
 }
 
+function isDisplayHashtag(token: string): boolean {
+  const body = token.startsWith("#") ? token.slice(1) : token;
+  if (!body || /^\d+$/.test(body)) return false;
+  return /[\p{L}\p{N}_]/u.test(body);
+}
+
+function splitTitleHashtags(raw: string): { title: string; tags: string[] } {
+  const source = (raw ?? "").trim();
+  if (!source) return { title: "", tags: [] };
+
+  const tags: string[] = [];
+  let text = source;
+
+  while (true) {
+    const match = text.match(/^#([^\s#]+)(?:\s+|$)/);
+    if (!match || !isDisplayHashtag(match[1])) break;
+    tags.push(`#${match[1]}`);
+    text = text.slice(match[0].length).trim();
+  }
+
+  const trailing: string[] = [];
+  while (true) {
+    const match = text.match(/(?:^|[\s\p{P}\p{S}])#([^\s#]+)$/u);
+    if (!match || !isDisplayHashtag(match[1])) break;
+    trailing.push(`#${match[1]}`);
+    const hashAt = text.lastIndexOf(`#${match[1]}`);
+    text = text.slice(0, hashAt).trim();
+  }
+  tags.push(...trailing.reverse());
+
+  text = text
+    .replace(/\s+/g, " ")
+    .replace(/\s*[|｜]\s*$/g, "")
+    .replace(/\s*w\/\s*$/i, "")
+    .trim();
+
+  const unique: string[] = [];
+  for (const tag of tags) {
+    if (!unique.includes(tag)) unique.push(tag);
+  }
+  return { title: text, tags: unique };
+}
+
 const THUMB_QUALITIES = ["maxresdefault", "sddefault", "hqdefault"] as const;
 
 function youtubeThumbnail(videoId: string, quality: (typeof THUMB_QUALITIES)[number]): string {
@@ -1099,6 +1142,7 @@ export function Gallery({
   playlistRef.current = watchPlaylist;
 
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
+  const playingTitle = playing ? splitTitleHashtags(playing.title) : { title: "", tags: [] as string[] };
 
   useEffect(() => {
     setFavorites(readJson<string[]>(FAVORITES_KEY, []));
@@ -2147,7 +2191,10 @@ export function Gallery({
                 <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
               </div>
               <div className="space-y-3 px-5 py-4">
-                <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playing.title}</h2>
+                {playingTitle.title ? (
+                  <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playingTitle.title}</h2>
+                ) : null}
+                {playingTitle.tags.length > 0 ? <HashTags tags={playingTitle.tags} /> : null}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     {(memberNames(playing).length > 0
@@ -2267,6 +2314,8 @@ export function Gallery({
                   : 0;
               const badges =
                 memberNames(video).length > 0 ? memberNames(video) : [video.group ?? "그룹"];
+              const parsed = splitTitleHashtags(video.title);
+              const tagOnly = !parsed.title && parsed.tags.length > 0;
               return (
                 <li key={video.video_id}>
                   <article
@@ -2302,9 +2351,15 @@ export function Gallery({
                           color={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
                         />
                       </div>
-                      <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
-                        {video.title}
-                      </h2>
+                      {tagOnly ? (
+                        <div className="mt-3.5 min-h-[3rem] px-1">
+                          <HashTags tags={parsed.tags} limit={4} />
+                        </div>
+                      ) : (
+                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                          {parsed.title || video.title}
+                        </h2>
+                      )}
                     </button>
                     <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
                       <span>
@@ -2530,6 +2585,20 @@ function GroupCard({
         )}
       </div>
     </section>
+  );
+}
+
+function HashTags({ tags, limit }: { tags: string[]; limit?: number }) {
+  const shown = typeof limit === "number" ? tags.slice(0, limit) : tags;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {shown.map((tag) => (
+        <span key={tag} className="hash-chip">
+          <span aria-hidden="true">#</span>
+          {tag.replace(/^#/, "")}
+        </span>
+      ))}
+    </div>
   );
 }
 
