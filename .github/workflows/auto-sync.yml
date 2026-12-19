@@ -24,7 +24,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Watch YouTube RSS, shorts, lives, and notices
+      - name: Install yt-dlp
+        run: pip install yt-dlp
+
+      - name: Watch YouTube RSS, shorts, lives, notices, and appearance radar
         run: python watch_youtube.py
 
       - name: Repair missing thumbnails

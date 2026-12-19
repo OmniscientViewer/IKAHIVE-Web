@@ -34,6 +34,11 @@ NOTICES_PATH = ROOT / "notices.json"
 REPORT_PATH = ROOT / "collect_report.json"
 
 UNAVAILABLE_TITLES = {"[private video]", "[deleted video]", "[unavailable video]"}
+UNOFFICIAL_TITLE = re.compile(
+    r"비공식| unofficial|reaction|리액션|가사|lyrics|color coded|colour coded|"
+    r"fan\s*made|팬메이드|직캠\s*\(일반인\)|fancam\s*\(fan\)",
+    re.IGNORECASE,
+)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 IVE_WORD = re.compile(r"\bIVE\b")
 IVE_NAME = re.compile(r"아이브|アイヴ")
@@ -370,6 +375,8 @@ def official_channel(channel: str) -> bool:
         return True
     if re.search(r"(^|[^a-z0-9])m2([^a-z0-9]|$)", lowered):
         return True
+    if re.search(r"(^|[^a-z0-9])ena([^a-z0-9]|$)", lowered):
+        return True
     return any(token in lowered for token in OFFICIAL_CHANNEL_TOKENS if token != "m2")
 
 
@@ -388,6 +395,8 @@ def detect_group(title: str, description: str, channel: str) -> str | None:
 
 def passes_filter(title: str, description: str, channel: str) -> bool:
     blob = f"{title}\n{description}"
+    if UNOFFICIAL_TITLE.search(title):
+        return False
     if FALSE_IVE.search(title) and not (IVE_WORD.search(blob) or IVE_NAME.search(blob) or KIKI_NAME.search(blob)):
         if not mentions_ive(blob) and not mentions_kiki(blob):
             return False

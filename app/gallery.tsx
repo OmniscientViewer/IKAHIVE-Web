@@ -907,7 +907,24 @@ function syncArchiveUrl({
   else url.searchParams.delete("q");
   const next = `${url.pathname}${url.search}${url.hash}`;
   const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-  if (next !== current) window.history.replaceState(null, "", next);
+  if (next !== current) window.history.replaceState(window.history.state, "", next);
+}
+
+function playerHistoryOpen() {
+  return Boolean(window.history.state && window.history.state.playerOpen);
+}
+
+function pushPlayerHistory(videoId: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("v", videoId);
+  window.history.pushState({ playerOpen: true }, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
+function clearPlayerHistory() {
+  if (!playerHistoryOpen()) return;
+  const url = new URL(window.location.href);
+  url.searchParams.delete("v");
+  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -1029,6 +1046,7 @@ export function Gallery({
   const youtubeRef = useRef<YoutubePlayer | null>(null);
   const embedSeedRef = useRef<string | null>(playing?.video_id ?? null);
   const playlistRef = useRef<Video[]>([]);
+  const filteredRef = useRef<Video[]>([]);
   const playingRef = useRef<Video | null>(playing);
   const resumeRef = useRef<string | null>(null);
   const resumedForRef = useRef<string | null>(null);
@@ -1114,6 +1132,7 @@ export function Gallery({
 
   useEffect(() => {
     const official = isOfficialSection(section);
+    if (!playing && playerHistoryOpen()) return;
     syncArchiveUrl({
       videoId: playing?.video_id ?? null,
       tab: section,
@@ -1198,10 +1217,19 @@ export function Gallery({
           setQuery("");
           return;
         }
-        if (playing) closePlayer();
+        if (playing) closePlayer("back");
         return;
       }
       if (!playing || isTypingTarget(event.target)) return;
+      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !isMobileViewport) {
+        event.preventDefault();
+        const current = playingRef.current;
+        if (!current) return;
+        const index = filteredRef.current.findIndex((video) => video.video_id === current.video_id);
+        const next = index >= 0 ? filteredRef.current[index + (event.key === "ArrowLeft" ? -1 : 1)] : null;
+        if (next) playVideo(next);
+        return;
+      }
       const player = youtubeRef.current;
       if (!player) return;
       if (event.key === " " || event.code === "Space") {
@@ -1229,7 +1257,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, query, playing]);
+  }, [yearOpen, query, playing, isMobileViewport]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -1455,6 +1483,7 @@ export function Gallery({
     recentOnly,
     recentIds,
   ]);
+  filteredRef.current = filtered;
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE);
@@ -1516,7 +1545,7 @@ export function Gallery({
     });
   }
 
-  function closePlayer() {
+  function closePlayer(historyMode: "back" | "replace" = "replace") {
     const player = youtubeRef.current;
     const current = playingRef.current;
     if (player && current) {
@@ -1529,6 +1558,11 @@ export function Gallery({
     destroyPlayer();
     setPlaying(null);
     setViewingNotice(null);
+    if (historyMode === "back" && playerHistoryOpen()) {
+      window.history.back();
+      return;
+    }
+    clearPlayerHistory();
   }
 
   function resetToList() {
@@ -1700,12 +1734,28 @@ export function Gallery({
   }
 
   function playVideo(video: Video) {
+    const opening = !playingRef.current;
     resumeRef.current = video.video_id;
     rememberRecent(video.video_id);
     setViewingNotice(null);
     setPlaying(video);
+    if (opening) pushPlayerHistory(video.video_id);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  function playAdjacent(step: number) {
+    const current = playingRef.current;
+    if (!current) return;
+    const index = filtered.findIndex((video) => video.video_id === current.video_id);
+    if (index < 0) return;
+    const next = filtered[index + step];
+    if (!next) return;
+    playVideo(next);
+  }
+
+  const playingIndex = playing ? filtered.findIndex((video) => video.video_id === playing.video_id) : -1;
+  const canPlayPrev = playingIndex > 0;
+  const canPlayNext = playingIndex >= 0 && playingIndex < filtered.length - 1;
 
   function toggleFavorite(videoId: string) {
     setFavorites((current) => {
@@ -1881,7 +1931,11 @@ export function Gallery({
         onBucket={selectContentBucket}
         onCategory={selectContentCategory}
         onPlay={playVideo}
-        onClosePlayer={closePlayer}
+        onClosePlayer={() => closePlayer("back")}
+        onPrevVideo={() => playAdjacent(-1)}
+        onNextVideo={() => playAdjacent(1)}
+        canPlayPrev={canPlayPrev}
+        canPlayNext={canPlayNext}
         onToggleFavorite={toggleFavorite}
         onFavorites={selectFavorites}
         onOpenNotice={(notice) => {
@@ -2269,6 +2323,32 @@ export function Gallery({
                 <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
               </div>
               <div className="space-y-3 px-5 py-4">
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => playAdjacent(-1)}
+                    disabled={!canPlayPrev}
+                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium tracking-tight text-[var(--text)] transition enabled:hover:bg-[var(--bg-elevated)] disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    ‹ 이전 영상
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="플레이어 닫기"
+                    onClick={() => closePlayer("back")}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-[14px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+                  >
+                    ✕
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => playAdjacent(1)}
+                    disabled={!canPlayNext}
+                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium tracking-tight text-[var(--text)] transition enabled:hover:bg-[var(--bg-elevated)] disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    다음 영상 ›
+                  </button>
+                </div>
                 {playingTitle.title ? (
                   <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playingTitle.title}</h2>
                 ) : null}

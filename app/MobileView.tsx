@@ -100,6 +100,10 @@ export function MobileView({
   onCategory,
   onPlay,
   onClosePlayer,
+  onPrevVideo,
+  onNextVideo,
+  canPlayPrev,
+  canPlayNext,
   onToggleFavorite,
   onFavorites,
   onOpenNotice,
@@ -138,6 +142,10 @@ export function MobileView({
   onCategory: (name: string) => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
+  onPrevVideo: () => void;
+  onNextVideo: () => void;
+  canPlayPrev: boolean;
+  canPlayNext: boolean;
   onToggleFavorite: (videoId: string) => void;
   onFavorites: () => void;
   onOpenNotice: (notice: NoticePost) => void;
@@ -279,17 +287,40 @@ export function MobileView({
               <YoutubeMark />
             </a>
           </div>
+          <div className="flex items-center justify-between gap-2 bg-[#11131F] px-3 py-2">
+            <button
+              type="button"
+              onClick={onPrevVideo}
+              disabled={!canPlayPrev}
+              className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
+            >
+              ‹ 이전 영상
+            </button>
+            <button
+              type="button"
+              onClick={onNextVideo}
+              disabled={!canPlayNext}
+              className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
+            >
+              다음 영상 ›
+            </button>
+          </div>
         </div>
       ) : null}
 
-      {stickyPlayer ? <div className="aspect-video w-full pt-[env(safe-area-inset-top)]" aria-hidden="true" /> : null}
+      {stickyPlayer ? (
+        <div className="w-full pt-[env(safe-area-inset-top)]" aria-hidden="true">
+          <div className="aspect-video w-full" />
+          <div className="h-11" />
+        </div>
+      ) : null}
 
       <div style={{ height: headerHeight }} aria-hidden="true" />
 
       <header
         ref={headerRef}
         className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[rgb(17_19_31_/_0.82)] pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-transform duration-300 ${
-          stickyPlayer ? "top-[calc(56.25vw+env(safe-area-inset-top))]" : "top-0"
+          stickyPlayer ? "top-[calc(56.25vw+2.75rem+env(safe-area-inset-top))]" : "top-0"
         } ${headerHidden && !stickyPlayer ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="flex h-12 items-center gap-2 px-3">
@@ -627,6 +658,24 @@ export function MobileView({
           >
             ✕
           </button>
+          <div className="fixed right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-3 z-10 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={onPrevVideo}
+              disabled={!canPlayPrev}
+              className="rounded-full bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white disabled:opacity-35"
+            >
+              ‹ 이전 영상
+            </button>
+            <button
+              type="button"
+              onClick={onNextVideo}
+              disabled={!canPlayNext}
+              className="rounded-full bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white disabled:opacity-35"
+            >
+              다음 영상 ›
+            </button>
+          </div>
           {videos.map((video, index) => (
             <section
               key={video.video_id}

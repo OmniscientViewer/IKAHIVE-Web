@@ -83,7 +83,7 @@ INTERVIEW_TITLE = re.compile(
 MUSIC_SHOW_TITLE = re.compile(
     r"엠카운트다운|m\s*countdown|mcountdown|엠카|"
     r"뮤직뱅크|music\s*bank|뮤뱅|"
-    r"음악중심|music core|쇼음악중심|음중|"
+    r"음악중심|music core|musiccore|쇼음악중심|음중|"
     r"인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|"
     r"더쇼|the show|쇼챔피언|show champion|쇼챔|"
     r"comeback stage|컴백\s*무대",
@@ -124,7 +124,7 @@ ORIGINAL_SERIES_TITLE = re.compile(
 STAGE_TITLE = re.compile(
     r"엠카운트다운|m\s*countdown|mcountdown|엠카|"
     r"뮤직뱅크|music\s*bank|뮤뱅|"
-    r"음악중심|music core|쇼음악중심|음중|"
+    r"음악중심|music core|musiccore|쇼음악중심|음중|"
     r"인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|"
     r"더쇼|the show|쇼챔피언|show champion|쇼챔|"
     r"직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|"
