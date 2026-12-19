@@ -256,6 +256,7 @@ def apply_descriptions(records: list[dict]) -> None:
             extract_members(description, record["group"]),
         )
         record["member"] = format_members(members)
+        record["description"] = description
         apply_bucket(record)
 
 

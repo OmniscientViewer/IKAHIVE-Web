@@ -50,7 +50,7 @@ const CHOSEONG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ",
 type GroupFilter = "all" | "IVE" | "KiiiKiii";
 type SortOrder = "newest" | "oldest";
 type Tone = "ive" | "kiki";
-type ContentBucket = "all" | "mv" | "stage" | "concert" | "original" | "variety" | "official" | "notice";
+type ContentBucket = "all" | "mv" | "stage" | "cover" | "concert" | "original" | "variety" | "official" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
 
@@ -58,6 +58,7 @@ const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
   { id: "mv", label: "MV" },
   { id: "stage", label: "Stage" },
+  { id: "cover", label: "Cover" },
   { id: "concert", label: "Concert" },
   { id: "original", label: "Original contents" },
   { id: "variety", label: "Variety" },
@@ -66,6 +67,7 @@ const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
 ];
 
 const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice">> = {
+  Cover: "cover",
   MV: "mv",
   Stage: "stage",
   Concert: "concert",
@@ -528,6 +530,7 @@ function TypeCapsule({
 type ThumbKind =
   | "mv"
   | "stage"
+  | "cover"
   | "concert"
   | "original"
   | "variety"
@@ -540,6 +543,7 @@ type ThumbKind =
 const THUMB_LABELS: Record<ThumbKind, string> = {
   mv: "MV",
   stage: "Stage",
+  cover: "Cover",
   concert: "Concert",
   original: "Original contents",
   variety: "Variety",
@@ -597,6 +601,16 @@ function ThumbMark({ kind }: { kind: ThumbKind }) {
         <path
           fill="currentColor"
           d="M8 1.6c1.3 0 2.3 1 2.3 2.3v3.2c0 1.3-1 2.3-2.3 2.3S5.7 8.4 5.7 7.1V3.9C5.7 2.6 6.7 1.6 8 1.6Zm-3.6 5.4a3.6 3.6 0 0 0 7.2 0h1.2a4.8 4.8 0 0 1-4.2 4.7V13h2.1v1.2H5.3V13h2.1v-1.3A4.8 4.8 0 0 1 3.2 7h1.2Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "cover") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M8 1.5a5.2 5.2 0 0 0-5.2 5.2v2.1c0 .7.5 1.2 1.2 1.2h.7V7.1A3.3 3.3 0 0 1 8 3.8a3.3 3.3 0 0 1 3.3 3.3V10h.7c.7 0 1.2-.5 1.2-1.2V6.7A5.2 5.2 0 0 0 8 1.5ZM4.2 10.2h1.5v2.4H4.8c-.3 0-.6-.3-.6-.6v-1.8Zm6.1 0h1.5V12c0 .3-.3.6-.6.6h-.9v-2.4ZM7.2 11.4h1.6c.3 0 .5.2.5.5v1.3c0 .8-.6 1.4-1.3 1.4s-1.3-.6-1.3-1.4v-1.3c0-.3.2-.5.5-.5Z"
         />
       </svg>
     );
@@ -699,21 +713,35 @@ function uniqueByVideoId<T extends Video>(list: T[]): T[] {
 
 const TEASER_TITLE = /teaser|trailer|티저|preview|프리뷰|예고/i;
 const BEHIND_TITLE =
-  /behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|녹음실|recording film|recording behind|jacket behind|jacket shoot|\bjacket\b|자켓|mv shoot/i;
+  /behind|비하인드|making film|\[making\]|making behind|making of|photo making|메이킹|녹음실|recording film|recording behind|jacket behind|jacket shoot|\bjacket\b|자켓|mv shoot|reaction|리액션/i;
+const ALBUM_COVER = /album\s*cover|앨범\s*커버|앨범커버|jacket\s*(behind|shoot|cover)|자켓\s*(비하인드|촬영|커버)?/i;
+const MAGAZINE_COVER =
+  /cover\s*star|커버\s*걸|커버걸|cover\s*girls?|magazine\s*cover|매거진\s*커버|커버\s*스타|화보\s*커버|cover\s*shoot|covergirl|print\s*cover|커버\s*촬영|킬커버|kill\s*cover/i;
+const COVER_TITLE = /\bcovered\b|\bcovers?\b|\bcovering\b|(?<!킬)커버|dance\s*cover|vocal\s*cover|special\s*stage\s*cover/i;
+const COVER_DESCRIPTION =
+  /\bcovered\s+by\b|dance\s*cover|vocal\s*cover|special\s*stage\s*cover|커버곡|커버\s*무대|커버무대|커버\s*댄스|커버댄스/i;
 const DANCE_PRACTICE =
   /dance practice|dance\s*practice|안무\s*연습|안무연습|연습\s*영상|연습영상|rehearsal|리허설/i;
 const MV_TITLE = /\bM\s*\/\s*V\b|\bMV\b|music video|뮤직비디오|(?<![가-힣A-Za-z])뮤비(?![가-힣A-Za-z])/i;
 const PERFORMANCE_VIDEO = /performance video/i;
+const MV_PLAYLIST_EXCLUDE =
+  /teaser|trailer|티저|preview|프리뷰|예고|coming soon|concept film|spoiler|logo motion|promotion video|spin-off|theater|crumbs film|hero comics|post credit|track film|lyric video/i;
+const INTERVIEW_TITLE =
+  /music\s*bank.{0,40}interview|interview.{0,40}music\s*bank|comeback interview|debut interview|컴백\s*인터뷰|chart-topping interview|winner'?s ceremony|엠카운트다운.{0,20}인터뷰|인터뷰.{0,20}엠카운트다운/i;
+const MUSIC_SHOW_TITLE =
+  /엠카운트다운|m\s*countdown|mcountdown|엠카|뮤직뱅크|music\s*bank|뮤뱅|음악중심|music core|쇼음악중심|음중|인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|더쇼|the show|쇼챔피언|show champion|쇼챔|comeback stage|컴백\s*무대/i;
+const FANCAM_TITLE =
+  /직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|eye contact|아이컨택|백스테이지|backstage|열린\s*음악회|open concert/i;
 const STAGE_TITLE =
-  /엠카운트다운|m\s*countdown|mcountdown|엠카|뮤직뱅크|music bank|뮤뱅|음악중심|music core|쇼음악중심|음중|인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|더쇼|the show|쇼챔피언|show champion|쇼챔|직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|eye contact|아이컨택|백스테이지|backstage|열린\s*음악회|open concert|comeback stage|컴백\s*무대/i;
+  /엠카운트다운|m\s*countdown|mcountdown|엠카|뮤직뱅크|music\s*bank|뮤뱅|음악중심|music core|쇼음악중심|음중|인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|더쇼|the show|쇼챔피언|show champion|쇼챔|직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|eye contact|아이컨택|백스테이지|backstage|열린\s*음악회|open concert|comeback stage|컴백\s*무대/i;
 const CONCERT_TITLE =
-  /콘서트|concert|팬콘|fan concert|팬\s*콘서트|롤라팔루자|lollapalooza|서머소닉|summer sonic|가요대전|가요대축제|가요대제전|MAMA|MMA|KGMA|골든디스크|golden disc|축제|festival|festiiival/i;
+  /콘서트|concert|팬콘|fan concert|팬\s*콘서트|롤라팔루자|lollapalooza|서머소닉|summer sonic|가요대전|가요대축제|가요대제전|가요대상|gayo daejeon|gayo daejejeon|song festival|music festival|golden disc|inkigayo live|MAMA|MMA|KGMA|골든디스크|golden disc|축제|festival|festiiival/i;
 const ORIGINAL_SERIES_TITLE =
-  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|Inside Scout|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
+  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|Inside Scout|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|키키팡팡|KiiiPoiiint|Kiiiword|(?:^|\[)\s*티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
 const ORIGINAL_TITLE =
-  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|Behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|녹음실|recording film|recording behind|jacket behind|jacket shoot|\bjacket\b|자켓|mv shoot|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
+  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|Behind|비하인드|making film|\[making\]|making behind|making of|photo making|메이킹|녹음실|recording film|recording behind|jacket behind|jacket shoot|\bjacket\b|자켓|mv shoot|reaction|리액션|키키팡팡|KiiiPoiiint|Kiiiword|(?:^|\[)\s*티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
 const VARIETY_SHOW =
-  /컬투쇼|가요광장|살롱드립|차쥐뿔|할명수|집대성|리무진서비스|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|인간극장|아는 형님|놀라운 토요일|런닝맨|지구오락실|워크맨|라디오|idol\s*radio|아이돌라디오/i;
+  /컬투쇼|가요광장|살롱드립|salon drip|차쥐뿔|할명수|halmyungsoo|집대성|zip daesung|리무진서비스|leemujin service|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|인간극장|idol human theater|아는 형님|아는형님|knowing bros|놀라운 토요일|amazing\s*saturday|놀토|런닝맨|running man|지구오락실|earth arcade|우주떡집|space rice cake|space rice|space tteok|woozoo tteok|워크맨|workdol|워크돌|주간아이돌|weekly idol|주간아|weekly playlist|위플플|놀면 뭐하니|hangout with yoo|놀뭐|전참시|전지적 참견|사장님 귀는 당나귀|boss in the mirror|집 나가면 개호강|냉장고를 부탁해|최강야구|크레이지 리치 코리안|crazy rich koreans|더 시즌즈|the seasons|유퀴즈|youquiz|복면가왕|굿모닝\s*fm|정오의 희망곡|친한친구|the first take|1thek|1thekillpo|원더킬포|be original|unfiltered cam|stage break|스테이지브레이크|dance society|댄스 소사이어티|citypop car live|시티팝 카 라이브|kollabo project|콜라보 프로젝트|아이돌등판|\biddp\b|출장십오야|game\s*caterers|gamecaterers|hangoutwithyoo|k-?909|jtbc\s*뉴스|뉴스룸|즐거움송|tvn joy|라디오|idol\s*radio|아이돌라디오|mbc radio/i;
 const VARIETY_GENERIC = /예능|라디오/i;
 
 function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
@@ -727,31 +755,65 @@ function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
   const isTeaser = TEASER_TITLE.test(title);
   const isBehind = BEHIND_TITLE.test(title);
   const isDance = DANCE_PRACTICE.test(title);
+  const albumCover = ALBUM_COVER.test(title) || ALBUM_COVER.test(video.category);
+  const magazineCover = MAGAZINE_COVER.test(title) && !/covered|dance\s*cover|vocal\s*cover|special\s*stage\s*cover|롤모델\s*커버/i.test(title);
+  const titleCover = COVER_TITLE.test(title) && !albumCover && !magazineCover && !isBehind && !isDance;
+  const weeklyPlaylistClip = /weekly playlist|주간아.{0,8}캠/i.test(title);
+  const descriptionCover =
+    COVER_DESCRIPTION.test(description.slice(0, 160)) &&
+    !MAGAZINE_COVER.test(description.slice(0, 160)) &&
+    !ALBUM_COVER.test(description.slice(0, 160)) &&
+    ((!VARIETY_SHOW.test(title) && !/weekly idol|주간아이돌/i.test(title)) || weeklyPlaylistClip);
 
+  if (titleCover || (!COVER_TITLE.test(title) && descriptionCover && !isBehind && !isDance && !isTeaser && !albumCover && !magazineCover) || (weeklyPlaylistClip && /원곡/.test(`${title}\n${description.slice(0, 240)}`) && !isBehind && !isDance)) {
+    return "cover";
+  }
   if (
     !isTeaser &&
     !isBehind &&
     !/reaction|리액션|making|메이킹|sketch|concept film|coming soon|spoiler|acceptance|수상|찍어봄|watch the mv|뮤비 설명|watching the mv/i.test(title) &&
-    !VARIETY_SHOW.test(title) &&
-    (MV_TITLE.test(title) || (PERFORMANCE_VIDEO.test(title) && !STAGE_TITLE.test(title) && !CONCERT_TITLE.test(title)))
+    (MV_TITLE.test(title) ||
+      (PERFORMANCE_VIDEO.test(title) && !STAGE_TITLE.test(title) && !CONCERT_TITLE.test(title)) ||
+      (MV_SERIES.has(playlist) &&
+        !MV_PLAYLIST_EXCLUDE.test(title) &&
+        /music video|뮤직비디오|\bM\s*\/\s*V\b|\bMV\b/i.test(description)))
   ) {
     return "mv";
   }
   if (isBehind) return "original";
-  if (VARIETY_SHOW.test(title)) return "variety";
   if (isDance) return "official";
+  if (CONCERT_TITLE.test(title) && /performance|무대|직캠|fancam|winner|수상/i.test(title) && !isBehind) return "concert";
+  if (VARIETY_SHOW.test(title) || INTERVIEW_TITLE.test(title)) return "variety";
   if (ORIGINAL_SERIES_TITLE.test(title)) return "original";
-  if (!isDance && !isBehind && !isTeaser && !VARIETY_SHOW.test(title) && (STAGE_TITLE.test(title) || (STAGE_SERIES.has(playlist) && !CONCERT_TITLE.test(title) && !ORIGINAL_SERIES_TITLE.test(title)))) {
+  if (
+    !isBehind &&
+    !isDance &&
+    !isTeaser &&
+    !INTERVIEW_TITLE.test(title) &&
+    !VARIETY_SHOW.test(title) &&
+    !MUSIC_SHOW_TITLE.test(title) &&
+    !/quiz|퀴즈/i.test(title) &&
+    (!ORIGINAL_SERIES_TITLE.test(title) || /fan concert|팬콘|팬\s*콘서트|콘서트|concert/i.test(title)) &&
+    (CONCERT_TITLE.test(title) || CONCERT_TITLE.test(video.category) || CONCERT_SERIES.has(playlist))
+  ) {
+    return "concert";
+  }
+  if (
+    !isDance &&
+    !isBehind &&
+    !isTeaser &&
+    !VARIETY_SHOW.test(title) &&
+    !INTERVIEW_TITLE.test(title) &&
+    !(CONCERT_TITLE.test(title) && !MUSIC_SHOW_TITLE.test(title)) &&
+    (MUSIC_SHOW_TITLE.test(title) || FANCAM_TITLE.test(title) || (STAGE_SERIES.has(playlist) && !CONCERT_TITLE.test(title) && !ORIGINAL_SERIES_TITLE.test(title)))
+  ) {
     return "stage";
   }
-  if (!isBehind && !isDance && !isTeaser && !ORIGINAL_SERIES_TITLE.test(title) && !STAGE_TITLE.test(title) && !/quiz|퀴즈/i.test(title) && (CONCERT_TITLE.test(title) || CONCERT_TITLE.test(video.category) || CONCERT_SERIES.has(playlist))) {
-    return "concert";
+  if (VARIETY_SHOW.test(title) || INTERVIEW_TITLE.test(title) || (VARIETY_GENERIC.test(title) && !STAGE_TITLE.test(title)) || (VARIETY_SHOW.test(description.slice(0, 240)) && !STAGE_TITLE.test(title) && !CONCERT_TITLE.test(title))) {
+    return "variety";
   }
   if (ORIGINAL_TITLE.test(title) || ORIGINAL_TITLE.test(video.category) || ORIGINAL_SERIES.has(playlist)) {
     return "original";
-  }
-  if (VARIETY_SHOW.test(title) || (VARIETY_GENERIC.test(title) && !STAGE_TITLE.test(title)) || VARIETY_SHOW.test(description.slice(0, 240))) {
-    return "variety";
   }
   const descriptionHead = description.slice(0, 240);
   if (VARIETY_SHOW.test(descriptionHead) && !STAGE_TITLE.test(title)) return "variety";

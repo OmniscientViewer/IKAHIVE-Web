@@ -1,12 +1,13 @@
 """Strict Contents buckets for IVE / KiiiKiii official videos.
 
 Priority:
-1. MV
-2. Stage
-3. Concert
-4. Original contents
-5. Variety
-6. Official
+1. Cover
+2. MV
+3. Stage
+4. Concert
+5. Original contents
+6. Variety
+7. Official
 Notice posts stay outside this module.
 """
 
@@ -15,6 +16,7 @@ from __future__ import annotations
 import re
 
 BUCKETS = (
+    "Cover",
     "MV",
     "Stage",
     "Concert",
@@ -24,6 +26,7 @@ BUCKETS = (
 )
 
 BUCKET_IDS = {
+    "Cover": "cover",
     "MV": "mv",
     "Stage": "stage",
     "Concert": "concert",
@@ -64,10 +67,38 @@ MV_TITLE = re.compile(
 )
 PERFORMANCE_VIDEO = re.compile(r"performance video", re.IGNORECASE)
 TEASER_TITLE = re.compile(r"teaser|trailer|티저|preview|프리뷰|예고", re.IGNORECASE)
+MV_PLAYLIST_EXCLUDE = re.compile(
+    r"teaser|trailer|티저|preview|프리뷰|예고|coming soon|concept film|spoiler|"
+    r"logo motion|promotion video|spin-off|theater|crumbs film|hero comics|"
+    r"post credit|track film|lyric video",
+    re.IGNORECASE,
+)
+INTERVIEW_TITLE = re.compile(
+    r"music\s*bank.{0,40}interview|interview.{0,40}music\s*bank|"
+    r"comeback interview|debut interview|컴백\s*인터뷰|"
+    r"chart-topping interview|winner'?s ceremony|"
+    r"엠카운트다운.{0,20}인터뷰|인터뷰.{0,20}엠카운트다운",
+    re.IGNORECASE,
+)
+MUSIC_SHOW_TITLE = re.compile(
+    r"엠카운트다운|m\s*countdown|mcountdown|엠카|"
+    r"뮤직뱅크|music\s*bank|뮤뱅|"
+    r"음악중심|music core|쇼음악중심|음중|"
+    r"인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|"
+    r"더쇼|the show|쇼챔피언|show champion|쇼챔|"
+    r"comeback stage|컴백\s*무대",
+    re.IGNORECASE,
+)
+FANCAM_TITLE = re.compile(
+    r"직캠|입덕직캠|얼빡직캠|페이스캠|fancam|fan cam|face\s*cam|"
+    r"eye contact|아이컨택|백스테이지|backstage|"
+    r"열린\s*음악회|open concert",
+    re.IGNORECASE,
+)
 BEHIND_TITLE = re.compile(
-    r"behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|"
+    r"behind|비하인드|making film|\[making\]|making behind|making of|photo making|메이킹|"
     r"녹음실|recording film|recording behind|jacket behind|jacket shoot|"
-    r"\bjacket\b|자켓|mv shoot",
+    r"\bjacket\b|자켓|mv shoot|reaction|리액션",
     re.IGNORECASE,
 )
 DANCE_PRACTICE = re.compile(
@@ -80,12 +111,12 @@ ORIGINAL_SERIES_TITLE = re.compile(
     r"(?<![A-Za-z])IVE LOG(?![A-Za-z])|"
     r"알아이브|앜아이브|IVE-minute|Inside IVE|Inside Scout|DIVE INTO IVE|IVE'S WEEK|"
     r"IVE SPECIAL CLIP|"
-    r"키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO",
+    r"키키팡팡|KiiiPoiiint|Kiiiword|(?:^|\[)\s*티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO",
     re.IGNORECASE,
 )
 STAGE_TITLE = re.compile(
     r"엠카운트다운|m\s*countdown|mcountdown|엠카|"
-    r"뮤직뱅크|music bank|뮤뱅|"
+    r"뮤직뱅크|music\s*bank|뮤뱅|"
     r"음악중심|music core|쇼음악중심|음중|"
     r"인기가요|inkigayo|(?<![가-힣A-Za-z0-9])인가(?![가-힣A-Za-z0-9])|"
     r"더쇼|the show|쇼챔피언|show champion|쇼챔|"
@@ -98,7 +129,8 @@ STAGE_TITLE = re.compile(
 CONCERT_TITLE = re.compile(
     r"콘서트|concert|팬콘|fan concert|팬\s*콘서트|"
     r"롤라팔루자|lollapalooza|서머소닉|summer sonic|"
-    r"가요대전|가요대축제|가요대제전|"
+    r"가요대전|가요대축제|가요대제전|가요대상|gayo daejeon|gayo daejejeon|"
+    r"song festival|music festival|golden disc|inkigayo live|"
     r"MAMA|MMA|KGMA|골든디스크|golden disc|"
     r"축제|festival|festiiival",
     re.IGNORECASE,
@@ -107,21 +139,53 @@ ORIGINAL_TITLE = re.compile(
     r"1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|"
     r"(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|"
     r"IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|"
-    r"Behind|비하인드|making film|\[making\]|making behind|\bmaking\b|메이킹|"
+    r"Behind|비하인드|making film|\[making\]|making behind|making of|photo making|메이킹|"
     r"녹음실|recording film|recording behind|jacket behind|jacket shoot|"
-    r"\bjacket\b|자켓|mv shoot|"
-    r"키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO",
+    r"\bjacket\b|자켓|mv shoot|reaction|리액션|"
+    r"키키팡팡|KiiiPoiiint|Kiiiword|(?:^|\[)\s*티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO",
     re.IGNORECASE,
 )
 VARIETY_SHOW = re.compile(
-    r"컬투쇼|가요광장|살롱드립|차쥐뿔|할명수|집대성|"
-    r"리무진서비스|킬링보이스|잇츠라이브|it's live|its live|"
-    r"스튜디오 춤|studio choom|인간극장|아는 형님|놀라운 토요일|"
-    r"런닝맨|지구오락실|워크맨|"
-    r"라디오|idol\s*radio|아이돌라디오",
+    r"컬투쇼|가요광장|살롱드립|salon drip|차쥐뿔|할명수|halmyungsoo|집대성|zip daesung|"
+    r"리무진서비스|leemujin service|킬링보이스|잇츠라이브|it's live|its live|"
+    r"스튜디오 춤|studio choom|인간극장|idol human theater|아는 형님|아는형님|knowing bros|"
+    r"놀라운 토요일|amazing\s*saturday|놀토|런닝맨|running man|지구오락실|earth arcade|"
+    r"우주떡집|space rice cake|space rice|space tteok|woozoo tteok|워크맨|workdol|워크돌|"
+    r"주간아이돌|weekly idol|주간아|weekly playlist|위플플|"
+    r"놀면 뭐하니|hangout with yoo|놀뭐|전참시|전지적 참견|"
+    r"사장님 귀는 당나귀|boss in the mirror|집 나가면 개호강|냉장고를 부탁해|최강야구|"
+    r"크레이지 리치 코리안|crazy rich koreans|더 시즌즈|the seasons|"
+    r"유퀴즈|youquiz|복면가왕|굿모닝\s*fm|정오의 희망곡|친한친구|"
+    r"the first take|1thek|1thekillpo|원더킬포|be original|unfiltered cam|"
+    r"stage break|스테이지브레이크|dance society|댄스 소사이어티|"
+    r"citypop car live|시티팝 카 라이브|kollabo project|콜라보 프로젝트|"
+    r"아이돌등판|\biddp\b|출장십오야|game\s*caterers|gamecaterers|hangoutwithyoo|"
+    r"k-?909|jtbc\s*뉴스|뉴스룸|즐거움송|tvn joy|"
+    r"라디오|idol\s*radio|아이돌라디오|mbc radio",
     re.IGNORECASE,
 )
 VARIETY_GENERIC = re.compile(r"예능|라디오", re.IGNORECASE)
+ALBUM_COVER = re.compile(
+    r"album\s*cover|앨범\s*커버|앨범커버|jacket\s*(behind|shoot|cover)|"
+    r"자켓\s*(비하인드|촬영|커버)?",
+    re.IGNORECASE,
+)
+MAGAZINE_COVER = re.compile(
+    r"cover\s*star|커버\s*걸|커버걸|cover\s*girls?|magazine\s*cover|"
+    r"매거진\s*커버|커버\s*스타|화보\s*커버|cover\s*shoot|covergirl|"
+    r"print\s*cover|커버\s*촬영|킬커버|kill\s*cover",
+    re.IGNORECASE,
+)
+COVER_TITLE = re.compile(
+    r"\bcovered\b|\bcovers?\b|\bcovering\b|(?<!킬)커버|"
+    r"dance\s*cover|vocal\s*cover|special\s*stage\s*cover",
+    re.IGNORECASE,
+)
+COVER_DESCRIPTION = re.compile(
+    r"\bcovered\s+by\b|dance\s*cover|vocal\s*cover|special\s*stage\s*cover|"
+    r"커버곡|커버\s*무대|커버무대|커버\s*댄스|커버댄스",
+    re.IGNORECASE,
+)
 
 
 def _norm(value: str | None) -> str:
@@ -132,16 +196,61 @@ def _series_key(series: str | None) -> str:
     return _norm(series).lower()
 
 
-def _blob(title: str, description: str, series: str) -> str:
-    return f"{title}\n{description}\n{series}"
-
-
 def is_dance_practice(title: str) -> bool:
     return bool(DANCE_PRACTICE.search(title))
 
 
 def is_behind(title: str) -> bool:
     return bool(BEHIND_TITLE.search(title))
+
+
+def is_album_cover(text: str) -> bool:
+    return bool(ALBUM_COVER.search(text))
+
+
+def is_magazine_cover(text: str) -> bool:
+    return bool(MAGAZINE_COVER.search(text))
+
+
+def is_cover(
+    title: str,
+    description: str = "",
+    series: str = "",
+) -> bool:
+    title_text = _norm(title)
+    description_head = _norm(description)[:240]
+    series_text = _norm(series)
+    blob = f"{title_text}\n{series_text}"
+    if is_album_cover(blob) or is_album_cover(title_text):
+        return False
+    if is_magazine_cover(title_text) and not re.search(
+        r"covered|dance\s*cover|vocal\s*cover|special\s*stage\s*cover|롤모델\s*커버",
+        title_text,
+        re.IGNORECASE,
+    ):
+        return False
+    if is_behind(title_text) or is_dance_practice(title_text):
+        return False
+    title_is_cover = bool(COVER_TITLE.search(title_text))
+    if title_is_cover:
+        return True
+    if TEASER_TITLE.search(title_text):
+        return False
+    weekly_playlist_clip = bool(
+        re.search(r"weekly playlist|주간아.{0,8}캠", title_text, re.IGNORECASE)
+    )
+    if (
+        VARIETY_SHOW.search(title_text) or re.search(r"weekly idol|주간아이돌", title_text, re.IGNORECASE)
+    ) and not weekly_playlist_clip:
+        return False
+    description_lead = description_head[:160]
+    if COVER_DESCRIPTION.search(description_lead) and not is_magazine_cover(description_lead):
+        if is_album_cover(description_lead):
+            return False
+        return True
+    if weekly_playlist_clip and re.search(r"원곡", f"{title_text}\n{description_head}"):
+        return True
+    return False
 
 
 def is_mv(title: str, series: str) -> bool:
@@ -154,22 +263,23 @@ def is_mv(title: str, series: str) -> bool:
         re.IGNORECASE,
     ):
         return False
-    if VARIETY_SHOW.search(title):
-        return False
     if MV_TITLE.search(title):
         return True
+    if VARIETY_SHOW.search(title):
+        return False
     if PERFORMANCE_VIDEO.search(title) and not STAGE_TITLE.search(title) and not CONCERT_TITLE.search(title):
         return True
-    _ = series
     return False
 
 
 def is_stage(title: str, series: str) -> bool:
     if is_dance_practice(title) or is_behind(title) or TEASER_TITLE.search(title):
         return False
-    if VARIETY_SHOW.search(title):
+    if VARIETY_SHOW.search(title) or INTERVIEW_TITLE.search(title):
         return False
-    if STAGE_TITLE.search(title):
+    if CONCERT_TITLE.search(title) and not MUSIC_SHOW_TITLE.search(title):
+        return False
+    if MUSIC_SHOW_TITLE.search(title) or FANCAM_TITLE.search(title):
         return True
     if CONCERT_TITLE.search(title) or ORIGINAL_SERIES_TITLE.search(title) or VARIETY_SHOW.search(title):
         return False
@@ -179,16 +289,23 @@ def is_stage(title: str, series: str) -> bool:
 def is_concert(title: str, description: str, series: str) -> bool:
     if is_behind(title) or is_dance_practice(title) or TEASER_TITLE.search(title):
         return False
-    if ORIGINAL_SERIES_TITLE.search(title):
+    if INTERVIEW_TITLE.search(title) or VARIETY_SHOW.search(title):
         return False
-    if STAGE_TITLE.search(title):
+    if MUSIC_SHOW_TITLE.search(title):
         return False
     if re.search(r"quiz|퀴즈", title, re.IGNORECASE):
+        return False
+    if ORIGINAL_SERIES_TITLE.search(title) and not re.search(
+        r"fan concert|팬콘|팬\s*콘서트|콘서트|concert",
+        title,
+        re.IGNORECASE,
+    ):
         return False
     if CONCERT_TITLE.search(title) or CONCERT_TITLE.search(series):
         return True
     if _series_key(series) in CONCERT_SERIES:
         return True
+    _ = description
     return False
 
 
@@ -201,11 +318,14 @@ def is_original(title: str, series: str) -> bool:
 
 
 def is_variety(title: str, description: str) -> bool:
-    if VARIETY_SHOW.search(title):
+    if VARIETY_SHOW.search(title) or INTERVIEW_TITLE.search(title):
         return True
     if VARIETY_GENERIC.search(title) and not STAGE_TITLE.search(title):
         return True
-    return bool(VARIETY_SHOW.search(description[:240]))
+    description_head = description[:240]
+    if VARIETY_SHOW.search(description_head) and not STAGE_TITLE.search(title) and not CONCERT_TITLE.search(title):
+        return True
+    return False
 
 
 def classify_bucket(
@@ -213,29 +333,46 @@ def classify_bucket(
     description: str | None = None,
     series: str | None = None,
     group: str | None = None,
+    channel: str | None = None,
 ) -> str:
     title_text = _norm(title)
     description_text = _norm(description)
     series_text = _norm(series)
-    _ = group
+    channel_text = _norm(channel) or _norm(group)
+    if is_cover(title_text, description_text, series_text):
+        return "Cover"
     if is_mv(title_text, series_text):
+        return "MV"
+    if (
+        _series_key(series_text) in MV_SERIES
+        and not is_behind(title_text)
+        and not TEASER_TITLE.search(title_text)
+        and not MV_PLAYLIST_EXCLUDE.search(title_text)
+        and re.search(r"music video|뮤직비디오|\bM\s*/\s*V\b|\bMV\b", description_text, re.IGNORECASE)
+    ):
         return "MV"
     if is_behind(title_text):
         return "Original contents"
-    if VARIETY_SHOW.search(title_text):
-        return "Variety"
     if is_dance_practice(title_text):
         return "Official"
+    if (
+        CONCERT_TITLE.search(title_text)
+        and re.search(r"performance|무대|직캠|fancam|winner|수상", title_text, re.IGNORECASE)
+        and not is_behind(title_text)
+    ):
+        return "Concert"
+    if VARIETY_SHOW.search(title_text) or VARIETY_SHOW.search(channel_text) or INTERVIEW_TITLE.search(title_text):
+        return "Variety"
     if ORIGINAL_SERIES_TITLE.search(title_text):
         return "Original contents"
-    if is_stage(title_text, series_text):
-        return "Stage"
     if is_concert(title_text, description_text, series_text):
         return "Concert"
-    if is_original(title_text, series_text):
-        return "Original contents"
+    if is_stage(title_text, series_text):
+        return "Stage"
     if is_variety(title_text, description_text):
         return "Variety"
+    if is_original(title_text, series_text):
+        return "Original contents"
     description_head = description_text[:240]
     if VARIETY_SHOW.search(description_head) and not STAGE_TITLE.search(title_text):
         return "Variety"
@@ -265,6 +402,7 @@ def classify_record(record: dict) -> str:
         record.get("description") or record.get("content"),
         record.get("category"),
         record.get("group"),
+        record.get("channel") or record.get("channel_name") or record.get("uploader"),
     )
 
 

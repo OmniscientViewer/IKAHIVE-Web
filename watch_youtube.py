@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-from classify_contents import apply_bucket
+from classify_contents import apply_bucket, is_behind, is_cover, is_variety
 from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
@@ -324,6 +324,8 @@ def is_stage_title(title: str) -> bool:
 
 
 def is_mv_title(title: str) -> bool:
+    if is_behind(title) or is_cover(title):
+        return False
     if MV_TITLE.search(title):
         return True
     if not TEASER_TITLE.search(title):
@@ -343,6 +345,12 @@ def infer_category(group: str, title: str) -> str:
         for name in KIIIKIII_CATEGORIES:
             if name.lower() in lowered:
                 return name
+    if is_cover(title):
+        return "IVE SPECIAL CLIP" if group == "IVE" else "KK PRESENT"
+    if is_behind(title):
+        return "IVE SPECIAL CLIP" if group == "IVE" else "KK PRESENT"
+    if is_variety(title, ""):
+        return "IVE SPECIAL CLIP" if group == "IVE" else "KK PRESENT"
     if is_stage_title(title) and not MV_TITLE.search(title):
         return "IVE STAGE" if group == "IVE" else "KK'stage"
     if is_mv_title(title):
