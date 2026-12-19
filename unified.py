@@ -57,6 +57,7 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "group": record.get("group"),
         "members": member_list(record.get("member")),
         "category": category,
+        "bucket": record.get("bucket"),
         "published_at": published_at(record),
         "thumbnail": record.get("thumbnail_url") or record.get("thumbnail") or (maxres_thumbnail(video_id) if video_id else None),
         "title": record.get("title") or "",
@@ -112,7 +113,7 @@ def build_catalog() -> list[dict]:
 
     for record in load_records(CONTENTS_PATH):
         item_type = "shorts" if is_short(record) else "contents"
-        add(video_item(record, item_type, record.get("category") or ("Shorts" if item_type == "shorts" else "Etc")))
+        add(video_item(record, item_type, record.get("category") or ("Shorts" if item_type == "shorts" else "Official")))
     for record in load_records(YOUTUBE_LIVES_PATH):
         add(video_item(record, "youtube_live", "Youtube live"))
     for record in load_records(VIDEOS_PATH):

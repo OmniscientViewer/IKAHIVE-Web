@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
+from classify_contents import apply_bucket
 from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
@@ -338,7 +339,7 @@ def infer_category(group: str, title: str) -> str:
         return "IVE STAGE" if group == "IVE" else "KK'stage"
     if is_mv_title(title):
         return "MV" if group == "IVE" else "MUSIC VIDEO"
-    return "Etc"
+    return "Official"
 
 
 def member_fields(title: str, description: str, group: str | None) -> tuple[str | None, str | None, bool]:
@@ -413,7 +414,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
             "group_live": group_live,
         }
 
-    return "contents", {
+    record = {
         "date": published,
         "title": title,
         "member": member,
@@ -422,7 +423,10 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "video_id": entry["video_id"],
         "duration": duration,
         "thumbnail_url": thumbnail,
+        "description": description if isinstance(description, str) else "",
     }
+    apply_bucket(record)
+    return "contents", record
 
 
 def prepend_records(path: Path, records: list[dict]) -> None:

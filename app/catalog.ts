@@ -11,6 +11,7 @@ export type CatalogItem = {
   group: string | null;
   members: string[];
   category: string | null;
+  bucket?: string | null;
   published_at: string | null;
   thumbnail: string | null;
   title: string;
@@ -53,6 +54,7 @@ function fromVideo(video: Video, type: CatalogItem["type"], category: string | n
     group: video.group,
     members: membersOf(video.member),
     category,
+    bucket: "bucket" in video ? ((video as ContentVideo).bucket ?? null) : null,
     published_at: video.published_at ?? video.date,
     thumbnail: video.thumbnail_url,
     title: video.title,
@@ -130,7 +132,8 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       video_id: item.video_id ?? item.id,
       duration: item.duration ?? null,
       thumbnail_url: item.thumbnail_url ?? item.thumbnail,
-      category: item.category ?? "Etc",
+      category: item.category ?? "Official",
+      bucket: item.bucket ?? null,
       published_at: item.published_at,
       description: item.description ?? item.content ?? null,
       shorts: item.shorts ?? item.type === "shorts",

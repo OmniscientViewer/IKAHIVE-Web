@@ -19,6 +19,7 @@ export type Video = {
 
 export type ContentVideo = Video & {
   category: string;
+  bucket?: string | null;
 };
 
 export type NoticePost = {
@@ -61,7 +62,7 @@ type GroupFilter = "all" | "IVE" | "KiiiKiii";
 type SortOrder = "newest" | "oldest";
 type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
-type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other" | "notice";
+type ContentBucket = "all" | "mv" | "stage" | "concert" | "original" | "variety" | "official" | "notice";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
 
@@ -69,54 +70,47 @@ const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
   { id: "mv", label: "MV" },
   { id: "stage", label: "Stage" },
+  { id: "concert", label: "Concert" },
   { id: "original", label: "Original contents" },
-  { id: "album", label: "Album" },
-  { id: "other", label: "Etc" },
+  { id: "variety", label: "Variety" },
+  { id: "official", label: "Official" },
   { id: "notice", label: "Notice" },
 ];
 
-const ALBUM_KEYWORDS = [
-  "album",
-  "revive",
-  "secret",
-  "empathy",
-  "switch",
-  "i've mine",
-  "ive mine",
-  "i've ive",
-  "ive ive",
-  "after like",
-  "love dive",
-  "eleven",
-  "delulu",
-  "uncut gem",
-  "dancing alone",
-];
+const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice">> = {
+  MV: "mv",
+  Stage: "stage",
+  Concert: "concert",
+  "Original contents": "original",
+  Variety: "variety",
+  Official: "official",
+};
 
-const STAGE_PLAYLISTS = ["ive stage", "kk'stage", "dance archive", "choreography"];
-const MV_PLAYLISTS = ["mv", "music video"];
-
-const ORIGINAL_KEYWORDS = [
+const MV_SERIES = new Set(["mv", "music video"]);
+const STAGE_SERIES = new Set(["ive stage", "kk'stage"]);
+const CONCERT_SERIES = new Set(["kiiikiii festiiival"]);
+const ORIGINAL_SERIES = new Set([
+  "1,2,3 ive",
   "ive on",
   "ive off",
   "ive log",
-  "1,2,3 ive",
+  "앜아이브",
+  "알아이브",
+  "ive-minute",
   "inside ive",
   "dive into ive",
   "ive's week",
-  "ive-minute",
-  "앜아이브",
+  "ive special clip",
+  "looks can kill",
+  "behind the scenes",
   "키키팡팡",
-  "poiiint",
-  "kiiipoii",
+  "kiiipoiiint",
   "kiiiword",
   "티키타카",
   "kiiick it",
-  "behind the scenes",
   "whykiiikiii",
   "kiiideo",
-  "festiiival",
-];
+]);
 
 type YoutubePlayer = {
   loadVideoById: (videoId: string) => void;
@@ -504,18 +498,29 @@ function TypeCapsule({
   );
 }
 
-type ThumbKind = "mv" | "stage" | "original" | "album" | "notice" | "shorts" | "youtube" | "berriz" | "etc";
+type ThumbKind =
+  | "mv"
+  | "stage"
+  | "concert"
+  | "original"
+  | "variety"
+  | "official"
+  | "notice"
+  | "shorts"
+  | "youtube"
+  | "berriz";
 
 const THUMB_LABELS: Record<ThumbKind, string> = {
   mv: "MV",
   stage: "Stage",
+  concert: "Concert",
   original: "Original contents",
-  album: "Album",
+  variety: "Variety",
+  official: "Official",
   notice: "Notice",
   shorts: "Shorts",
   youtube: "Youtube live",
   berriz: "Berriz live",
-  etc: "Etc",
 };
 
 function ThumbMark({ kind }: { kind: ThumbKind }) {
@@ -579,19 +584,42 @@ function ThumbMark({ kind }: { kind: ThumbKind }) {
       </svg>
     );
   }
-  if (kind === "album") {
+  if (kind === "concert") {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
         <path
           fill="currentColor"
-          d="M8 1.6a6.4 6.4 0 1 1 0 12.8A6.4 6.4 0 0 1 8 1.6Zm0 4.3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2Zm0 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"
+          d="M5.1 2.1h5.8v1.3c1.3.3 2.3 1.4 2.3 2.8 0 1.8-1.6 3.1-3.5 3.3V11h1.7v1.3H4.6V11h1.7V9.5C4.4 9.3 2.8 8 2.8 6.2c0-1.4 1-2.5 2.3-2.8V2.1Zm1.3 1.3v.8c.5.1.9.4 1.2.8h.8c.3-.4.7-.7 1.2-.8v-.8H6.4ZM4.1 6.2c0 1.2 1.1 2.1 2.5 2.1h2.8c1.4 0 2.5-.9 2.5-2.1S10.8 4.1 9.4 4.1H6.6C5.2 4.1 4.1 5 4.1 6.2ZM7.3 12.3h1.4v1.6H7.3v-1.6Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "variety") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M2.2 3.1h8.3c.6 0 1.1.5 1.1 1.1v5.1c0 .6-.5 1.1-1.1 1.1H7.2L5.4 12H4.1l.7-1.6H2.2c-.6 0-1.1-.5-1.1-1.1V4.2c0-.6.5-1.1 1.1-1.1Zm10.4 2.2 2.2-1.2v6.3l-2.2-1.2V5.3ZM8 5.2c.9 0 1.6.7 1.6 1.6v1.3c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6V6.8c0-.9.7-1.6 1.6-1.6Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "official") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M8 1.3 9.5 2l1.7-.2.8 1.5 1.5.8-.2 1.7.7 1.5-.7 1.5.2 1.7-1.5.8-.8 1.5-1.7-.2L8 14.7 6.5 14l-1.7.2-.8-1.5-1.5-.8.2-1.7L2 8.7l.7-1.5-.2-1.7 1.5-.8.8-1.5 1.7.2L8 1.3Zm2.5 5.1L7.2 9.7 5.5 8l.8-.8 1 1 2.5-2.5.7.7Z"
         />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-      <path fill="currentColor" d="M3.2 7.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.8 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.8 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z" />
+      <path
+        fill="currentColor"
+        d="M8 1.3 9.5 2l1.7-.2.8 1.5 1.5.8-.2 1.7.7 1.5-.7 1.5.2 1.7-1.5.8-.8 1.5-1.7-.2L8 14.7 6.5 14l-1.7.2-.8-1.5-1.5-.8.2-1.7L2 8.7l.7-1.5-.2-1.7 1.5-.8.8-1.5 1.7.2L8 1.3Zm2.5 5.1L7.2 9.7 5.5 8l.8-.8 1 1 2.5-2.5.7.7Z"
+      />
     </svg>
   );
 }
@@ -610,10 +638,9 @@ function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
   if (section === "berriz") return "berriz";
   if (section === "shorts" || isShortVideo(video)) return "shorts";
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
-    const bucket = classifyContent(video as ContentVideo);
-    return bucket === "other" ? "etc" : bucket;
+    return classifyContent(video as ContentVideo);
   }
-  return "etc";
+  return "official";
 }
 
 function toChoseong(value: string): string {
@@ -643,40 +670,62 @@ function uniqueByVideoId<T extends Video>(list: T[]): T[] {
   return unique;
 }
 
-function isStageTitle(title: string): boolean {
-  return /직캠|fancam|face\s?cam|페이스캠|full\s?cam|풀캠|dance practice|choreography|안무|음악중심|인기가요|뮤직뱅크|music bank|music core|mcountdown|엠카|stagemix|교차편집|encore|앵콜|performance|무대|\bstage\b|live performance/i.test(
-    title,
-  );
-}
-
-function isMvTitle(title: string): boolean {
-  if (/\bmv\b|music video/i.test(title)) return true;
-  if (!/teaser|trailer|티저/i.test(title)) return false;
-  if (/dance practice|choreography|안무|직캠|fancam|face\s?cam|greetings|dvd|blu-?ray|concert|tour|kcon/i.test(title)) {
-    return false;
-  }
-  return /['‘’「『].+['‘’」』]/.test(title);
-}
+const TEASER_TITLE = /teaser|trailer|티저|preview|프리뷰/i;
+const BEHIND_TITLE = /behind|비하인드|making film|메이킹/i;
+const DANCE_PRACTICE =
+  /dance practice|dance\s*practice|안무\s*연습|안무연습|연습\s*영상|연습영상|rehearsal|리허설/i;
+const MV_TITLE = /\bM\s*\/\s*V\b|\bMV\b|music video|뮤직비디오|(?<![가-힣A-Za-z])뮤비(?![가-힣A-Za-z])/i;
+const PERFORMANCE_VIDEO = /performance video/i;
+const STAGE_TITLE =
+  /엠카운트다운|m\s*countdown|mcountdown|뮤직뱅크|music bank|음악중심|music core|쇼음악중심|인기가요|inkigayo|더쇼|the show|쇼챔피언|show champion|직캠|입덕직캠|페이스캠|fancam|fan cam|face\s*cam|열린\s*음악회|open concert|comeback stage|컴백\s*무대/i;
+const CONCERT_TITLE =
+  /콘서트|concert|팬콘|fan concert|팬\s*콘서트|롤라팔루자|lollapalooza|서머소닉|summer sonic|가요대전|가요대축제|가요대제전|MAMA|MMA|KGMA|골든디스크|golden disc|축제|festival|festiiival/i;
+const ORIGINAL_SERIES_TITLE =
+  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|Inside Scout|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
+const ORIGINAL_TITLE =
+  /1\s*,\s*2\s*,\s*3\s*IVE|(?<![A-Za-z])IVE ON(?![A-Za-z])|(?<![A-Za-z])IVE OFF(?![A-Za-z])|(?<![A-Za-z])IVE LOG(?![A-Za-z])|알아이브|앜아이브|IVE-minute|Inside IVE|DIVE INTO IVE|IVE'S WEEK|IVE SPECIAL CLIP|Behind|비하인드|키키팡팡|KiiiPoiiint|Kiiiword|티키타카|Kiiick it|WhyKiiiKiii|KiiiDEO/i;
+const VARIETY_SHOW =
+  /컬투쇼|가요광장|살롱드립|차쥐뿔|할명수|집대성|리무진서비스|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|아이돌 인간극장|아는 형님|놀라운 토요일|런닝맨|지구오락실|워크맨/i;
+const VARIETY_GENERIC = /예능|라디오/i;
 
 function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
-  const title = video.title ?? "";
-  const playlist = video.category.trim().toLowerCase();
-  const behind = /behind|비하인드/i.test(title);
+  const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
+  if (stored) return stored;
 
-  if (!behind && isStageTitle(title) && !/\bmv\b|music video/i.test(title)) return "stage";
-  if (!behind && isMvTitle(title)) return "mv";
-  if (MV_PLAYLISTS.includes(playlist) || playlist === "looks can kill" && isMvTitle(title)) return "mv";
-  if (STAGE_PLAYLISTS.some((name) => playlist.includes(name))) return "stage";
-  if (playlist === "looks can kill") {
-    if (isStageTitle(title)) return "stage";
-    if (isMvTitle(title)) return "mv";
+  const title = video.title ?? "";
+  const description = video.description ?? "";
+  const playlist = video.category.trim().toLowerCase();
+
+  const isTeaser = TEASER_TITLE.test(title);
+  const isBehind = BEHIND_TITLE.test(title);
+  const isDance = DANCE_PRACTICE.test(title);
+
+  if (
+    !isTeaser &&
+    !isBehind &&
+    !/reaction|리액션|making|메이킹|sketch|concept film|coming soon|spoiler|acceptance|수상|찍어봄|watch the mv|뮤비 설명|watching the mv/i.test(title) &&
+    !VARIETY_SHOW.test(title) &&
+    (MV_TITLE.test(title) || (PERFORMANCE_VIDEO.test(title) && !STAGE_TITLE.test(title) && !CONCERT_TITLE.test(title)))
+  ) {
+    return "mv";
+  }
+  if (isBehind) return "original";
+  if (VARIETY_SHOW.test(title)) return "variety";
+  if (isDance) return "official";
+  if (ORIGINAL_SERIES_TITLE.test(title)) return "original";
+  if (!isDance && !isBehind && !isTeaser && !VARIETY_SHOW.test(title) && (STAGE_TITLE.test(title) || (STAGE_SERIES.has(playlist) && !CONCERT_TITLE.test(title) && !ORIGINAL_SERIES_TITLE.test(title)))) {
+    return "stage";
+  }
+  if (!isBehind && !isDance && !isTeaser && !ORIGINAL_SERIES_TITLE.test(title) && !STAGE_TITLE.test(title) && !/quiz|퀴즈/i.test(title) && (CONCERT_TITLE.test(title) || CONCERT_TITLE.test(video.category) || CONCERT_SERIES.has(playlist))) {
+    return "concert";
+  }
+  if (ORIGINAL_TITLE.test(title) || ORIGINAL_TITLE.test(video.category) || ORIGINAL_SERIES.has(playlist)) {
     return "original";
   }
-  if (ALBUM_KEYWORDS.some((keyword) => playlist.includes(keyword)) || /\bep\b/.test(playlist)) return "album";
-  if (ORIGINAL_KEYWORDS.some((keyword) => playlist.includes(keyword)) || playlist.includes("special clip")) {
-    return "original";
+  if (VARIETY_SHOW.test(title) || (VARIETY_GENERIC.test(title) && !STAGE_TITLE.test(title)) || VARIETY_SHOW.test(description.slice(0, 240))) {
+    return "variety";
   }
-  return "other";
+  return "official";
 }
 
 function bucketLabel(bucket: ContentBucket): string | null {
@@ -710,11 +759,16 @@ function searchHaystack(video: Video): string {
   const compact = date.replaceAll("-", "");
   const yymmdd = compact.slice(2);
   const category = contentCategory(video);
+  const bucket =
+    "category" in video && typeof (video as ContentVideo).category === "string"
+      ? bucketLabel(classifyContent(video as ContentVideo))
+      : "";
   return [
     video.title,
     video.group ?? "",
     video.member ?? "",
     category ?? "",
+    bucket ?? "",
     date,
     dotted,
     compact,
@@ -725,18 +779,18 @@ function searchHaystack(video: Video): string {
     .toLowerCase();
 }
 
+function latinQueryPattern(query: string): RegExp | null {
+  if (!/^[\x00-\x7F]+$/.test(query)) return null;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i");
+}
+
 function matchesQuery(video: Video, query: string): boolean {
   if (!query) return true;
   const haystack = searchHaystack(video);
-  if (haystack.includes(query)) return true;
+  const latin = latinQueryPattern(query);
+  if (latin ? latin.test(haystack) : haystack.includes(query)) return true;
   return toChoseong(haystack).includes(query.replaceAll(" ", ""));
-}
-
-function matchesTitle(video: Video, query: string): boolean {
-  if (!query) return true;
-  const title = video.title.toLowerCase();
-  if (title.includes(query)) return true;
-  return toChoseong(title).includes(query.replaceAll(" ", ""));
 }
 
 function formatCount(value: number): string {
@@ -1043,7 +1097,7 @@ export function Gallery({
       if (contentGroup !== "all" && notice.group !== contentGroup) return false;
       if (year !== "all" && !notice.date?.startsWith(year)) return false;
       if (!needle) return true;
-      return `${notice.title} ${notice.text}`.toLowerCase().includes(needle);
+      return `${notice.title} ${notice.text} ${notice.group ?? ""} Notice 공지`.toLowerCase().includes(needle);
     });
   }, [section, contentBucket, notices, contentGroup, year, query]);
   const yearOptions = useMemo(
@@ -1413,7 +1467,7 @@ export function Gallery({
         if (contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
-        return matchesTitle(video, needle);
+        return matchesQuery(video, needle);
       });
       if (recentOnly) {
         return [...list].sort((a, b) => recentIds.indexOf(a.video_id) - recentIds.indexOf(b.video_id));
@@ -1860,6 +1914,80 @@ export function Gallery({
     setQuery("");
   }
 
+  const officialFilters = isOfficialSection(section);
+  const activeGroup = officialFilters ? contentGroup : group;
+  const activeMembers = officialFilters ? contentMembers : members;
+  const activeGroupOnly = officialFilters ? contentGroupOnly : groupOnly;
+  const activeFilterChips: Array<{ id: string; label: string; onClear: () => void }> = [];
+  if (activeGroup !== "all") {
+    activeFilterChips.push({
+      id: "group",
+      label: activeGroup,
+      onClear: () => {
+        if (officialFilters) setContentGroup("all");
+        else setGroup("all");
+      },
+    });
+  }
+  if (activeGroupOnly) {
+    activeFilterChips.push({
+      id: "group-only",
+      label: `${activeGroupOnly} 단체`,
+      onClear: () => {
+        if (officialFilters) setContentGroupOnly(null);
+        else setGroupOnly(null);
+      },
+    });
+  }
+  for (const name of activeMembers) {
+    activeFilterChips.push({
+      id: `member-${name}`,
+      label: name,
+      onClear: () => {
+        if (officialFilters) setContentMembers((current) => current.filter((item) => item !== name));
+        else setMembers((current) => current.filter((item) => item !== name));
+      },
+    });
+  }
+  if (section === "contents" && contentBucket !== "all") {
+    activeFilterChips.push({
+      id: "bucket",
+      label: bucketLabel(contentBucket) ?? contentBucket,
+      onClear: () => {
+        setContentBucket("all");
+        setContentCategoryFilter(null);
+      },
+    });
+  }
+  if (section === "contents" && contentCategoryFilter) {
+    activeFilterChips.push({
+      id: "series",
+      label: contentCategoryFilter,
+      onClear: () => setContentCategoryFilter(null),
+    });
+  }
+  if (year !== "all") {
+    activeFilterChips.push({
+      id: "year",
+      label: year,
+      onClear: () => setYear("all"),
+    });
+  }
+  if (favoritesOnly) {
+    activeFilterChips.push({
+      id: "favorites",
+      label: "★",
+      onClear: () => setFavoritesOnly(false),
+    });
+  }
+  if (query.trim()) {
+    activeFilterChips.push({
+      id: "query",
+      label: query.trim(),
+      onClear: () => setQuery(""),
+    });
+  }
+
   function clearRecentHistory() {
     if (!window.confirm("최근 시청 기록을 비울까요?")) return;
     setRecentIds([]);
@@ -1952,6 +2080,28 @@ export function Gallery({
                       </button>
                     </span>
                   ))}
+                </div>
+              ) : null}
+              {activeFilterChips.length > 0 ? (
+                <div className="active-filter-bar mt-3" role="region" aria-label="적용 중인 필터">
+                  <div className="active-filter-chips">
+                    {activeFilterChips.map((chip) => (
+                      <span key={chip.id} className="active-filter-chip">
+                        <span className="truncate">{chip.label}</span>
+                        <button
+                          type="button"
+                          className="active-filter-clear"
+                          aria-label={`${chip.label} 필터 해제`}
+                          onClick={chip.onClear}
+                        >
+                          ✕
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                  <button type="button" className="active-filter-reset" onClick={resetFilters}>
+                    전체 초기화 ↺
+                  </button>
                 </div>
               ) : null}
               <div
@@ -2960,6 +3110,16 @@ function ExpandableSearch({
             onChange={(event) => onQuery(event.target.value)}
             className="h-full min-w-0 flex-1 bg-transparent px-3 text-[15px] text-[var(--text)] outline-none"
           />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => onQuery("")}
+              aria-label="검색어 지우기"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+            >
+              ✕
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={onClose}

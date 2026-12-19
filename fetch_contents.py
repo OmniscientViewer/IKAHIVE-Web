@@ -19,6 +19,7 @@ from pathlib import Path
 
 import yt_dlp
 
+from classify_contents import apply_bucket
 from member_detect import extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
@@ -255,6 +256,7 @@ def apply_descriptions(records: list[dict]) -> None:
             extract_members(description, record["group"]),
         )
         record["member"] = format_members(members)
+        apply_bucket(record)
 
 
 def main() -> None:
