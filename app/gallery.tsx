@@ -49,8 +49,6 @@ const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "�
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
 const PAGE_SIZE = 24;
 const INITIAL_VISIBLE = 40;
-const LAST_VISIT_KEY = "archive-last-visit";
-const PREV_VISIT_SESSION_KEY = "archive-prev-visit";
 const FAVORITES_KEY = "archive-favorites";
 const PROGRESS_KEY = "archive-progress";
 const COMMENTS_KEY = "archive-comments";
@@ -726,9 +724,9 @@ function noticePublishedAt(notice: NoticePost, nowMs: number): string | null {
   return notice.date ? `${notice.date}T00:00:00+09:00` : null;
 }
 
-function withinLastDay(publishedAt: string | null, date: string | null, today: string, nowMs: number): boolean {
+function withinKstToday(publishedAt: string | null, date: string | null, today: string): boolean {
   const stamp = parseTime(publishedAt);
-  if (stamp != null) return nowMs - stamp <= 86_400_000 && stamp <= nowMs + 60_000;
+  if (stamp != null) return kstIsoDate(stamp) === today;
   return date === today;
 }
 
@@ -750,14 +748,14 @@ function collectTodayFeed(
   const kstToday = kstIsoDate(nowMs) || today;
   for (const notice of notices) {
     const publishedAt = noticePublishedAt(notice, nowMs);
-    if (!withinLastDay(publishedAt, notice.date, kstToday, nowMs) || seen.has(notice.post_id)) continue;
+    if (!withinKstToday(publishedAt, notice.date, kstToday) || seen.has(notice.post_id)) continue;
     seen.add(notice.post_id);
     items.push({ kind: "notice", notice, publishedAt });
   }
   const push = (video: Video, tab: SectionTab, label: string) => {
     const publishedAt =
       feedTimes[video.video_id] ?? video.published_at ?? (video.date ? `${video.date}T00:00:00+09:00` : null);
-    if (!withinLastDay(publishedAt, video.date, kstToday, nowMs) || seen.has(video.video_id)) return;
+    if (!withinKstToday(publishedAt, video.date, kstToday) || seen.has(video.video_id)) return;
     seen.add(video.video_id);
     items.push({ kind: "video", video, tab, label, publishedAt });
   };
@@ -1119,7 +1117,6 @@ export function Gallery({
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [feedOpen, setFeedOpen] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [visitNewCount, setVisitNewCount] = useState(0);
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const feedStripRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -1273,43 +1270,6 @@ export function Gallery({
     window.addEventListener("popstate", applyUrlState);
     return () => window.removeEventListener("popstate", applyUrlState);
   }, [videos, youtubeLives, contents]);
-
-  useEffect(() => {
-    let previous = 0;
-    try {
-      const sessionPrev = sessionStorage.getItem(PREV_VISIT_SESSION_KEY);
-      if (sessionPrev) {
-        previous = Date.parse(sessionPrev) || 0;
-      } else {
-        const stored = localStorage.getItem(LAST_VISIT_KEY);
-        previous = Date.parse(stored ?? "") || 0;
-        if (stored) sessionStorage.setItem(PREV_VISIT_SESSION_KEY, stored);
-      }
-    } catch {
-      previous = 0;
-    }
-    if (previous) {
-      const seen = new Set<string>();
-      let count = 0;
-      const consider = (video: Video) => {
-        if (seen.has(video.video_id)) return;
-        seen.add(video.video_id);
-        const stamp = parseTime(
-          feedTimes[video.video_id] ?? video.published_at ?? (video.date ? `${video.date}T00:00:00+09:00` : null),
-        );
-        if (stamp != null && stamp > previous) count += 1;
-      };
-      uniqueByVideoId(contents).forEach(consider);
-      youtubeLives.forEach(consider);
-      videos.forEach(consider);
-      setVisitNewCount(count);
-    }
-    try {
-      localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString());
-    } catch {
-      /* ignore quota / private mode */
-    }
-  }, [contents, youtubeLives, videos, feedTimes]);
 
   useEffect(() => {
     setDescriptionOpen(false);
@@ -2091,14 +2051,7 @@ export function Gallery({
               {todayFeed.length > 0 ? (
                 <section className="pt-5" aria-label="Today's feed">
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <p className="shrink-0 text-[15px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
-                      {visitNewCount > 0 ? (
-                        <span className="rounded-full border border-amber-200/30 bg-amber-300/10 px-2 py-0.5 text-[11px] font-medium tracking-tight text-amber-100">
-                          방문 이후 새 떡밥 {visitNewCount}건
-                        </span>
-                      ) : null}
-                    </div>
+                    <p className="shrink-0 text-[16px] font-medium tracking-[0.16em] text-zinc-400">Today's feed</p>
                     <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
                       {FEED_FILTERS.map((filter, index) => (
                         <span key={filter.id} className="flex items-center gap-1.5">
@@ -2142,7 +2095,7 @@ export function Gallery({
                           return (
                             <div
                               key={key}
-                              className={`today-feed-card today-feed-card-${kind} shrink-0 transition hover:border-white/20`}
+                              className={`today-feed-card today-feed-card-${kind} shrink-0`}
                             >
                               <button
                                 type="button"
