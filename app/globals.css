@@ -73,6 +73,26 @@
   backdrop-filter: blur(12px);
 }
 
+.segmented-tabs {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.segment-tab {
+  color: rgb(161 161 170);
+}
+
+.segment-tab:hover {
+  color: rgb(244 244 245);
+}
+
+.segment-tab.is-active {
+  background: rgb(255 255 255 / 0.12);
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
 .group-tile,
 .member-pill,
 .group-dot,

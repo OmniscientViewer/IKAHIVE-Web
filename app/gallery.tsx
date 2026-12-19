@@ -507,7 +507,6 @@ export function Gallery({
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState("all");
   const [query, setQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -533,8 +532,6 @@ export function Gallery({
   const [commentText, setCommentText] = useState("");
   const [myCommentIds, setMyCommentIds] = useState<string[]>([]);
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const contentSearchRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
@@ -601,10 +598,6 @@ export function Gallery({
   }, [playing]);
 
   useEffect(() => {
-    if (searchOpen) searchInputRef.current?.focus();
-  }, [searchOpen]);
-
-  useEffect(() => {
     syncVideoParam(playing?.video_id ?? null, section);
   }, [playing, section]);
 
@@ -624,11 +617,6 @@ export function Gallery({
       if (event.key === "Escape") {
         if (yearOpen) {
           setYearOpen(false);
-          return;
-        }
-        if (searchOpen) {
-          setSearchOpen(false);
-          setQuery("");
           return;
         }
         if (playing) closePlayer();
@@ -662,7 +650,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, searchOpen, playing]);
+  }, [yearOpen, playing]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -934,7 +922,6 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
-    setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
     setFavoritesOnly(false);
@@ -945,7 +932,6 @@ export function Gallery({
   function selectSection(next: SectionTab) {
     setSection(next);
     setQuery("");
-    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
@@ -1107,11 +1093,6 @@ export function Gallery({
     });
   }
 
-  function closeSearch() {
-    setSearchOpen(false);
-    setQuery("");
-  }
-
   async function sharePlaying() {
     if (!playing) return;
     const url =
@@ -1206,7 +1187,6 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
-    setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
@@ -1234,174 +1214,132 @@ export function Gallery({
         ref={headerRef}
         className="sticky top-0 z-30 border-b border-white/10 bg-black shadow-[var(--shadow-card)]"
       >
-        <div className="relative mx-auto flex min-h-[7.25rem] w-full max-w-5xl items-center justify-end gap-1 px-6 py-3 sm:min-h-[8rem] lg:px-10">
-          {searchOpen ? (
-            <form
-              className="mr-auto flex w-[min(20rem,calc(100%-8.5rem))] items-center sm:absolute sm:left-1/2 sm:mr-0 sm:w-[22rem] sm:-translate-x-1/2"
-              onSubmit={(event) => event.preventDefault()}
-              role="search"
-            >
-              <label className="sr-only" htmlFor="title-search">
-                검색
-              </label>
-              <input
-                ref={searchInputRef}
-                id="title-search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                className="h-10 min-w-0 flex-1 rounded-l-full border border-r-0 border-slate-200/70 bg-[var(--search-bg)] px-4 text-sm text-[var(--text)] outline-none transition focus:border-slate-400 dark:border-zinc-700/70"
-              />
-              <button
-                type="button"
-                onClick={closeSearch}
-                aria-label="검색 닫기"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-r-full border border-slate-200/70 bg-slate-50 text-slate-700 transition duration-200 ease-out hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
-              >
-                <CloseMark />
-              </button>
-            </form>
-          ) : (
-            <button
-              type="button"
-              onClick={resetToList}
-              className="absolute left-1/2 top-1/2 flex w-[min(calc(100vw-11rem),24rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center"
-              aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
-            >
-              <span className="relative block aspect-[810/230] w-[min(100%,10.25rem)] overflow-hidden bg-black sm:w-[18.5rem]">
-                <img
-                  src="/logo.png"
-                  alt=""
-                  className="pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
-                />
-              </span>
-              <span className="mt-1.5 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#E4EAF2] sm:text-[16px] sm:tracking-[0.2em]">
-                IVE,KiiiKiii Archiving Site
-              </span>
-            </button>
-          )}
-          {searchOpen ? null : (
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="검색 열기"
-              className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-transparent text-slate-700 transition duration-200 ease-out hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
-            >
-              <SearchMark />
-            </button>
-          )}
+        <div className="relative mx-auto flex min-h-[7.25rem] w-full max-w-4xl items-center justify-center px-4 py-3 sm:min-h-[8rem] sm:px-6">
           <button
             type="button"
-            onClick={selectRecent}
-            aria-label="최근 시청 기록"
-            aria-pressed={recentOnly}
-            className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition duration-200 ease-out active:scale-95 ${
-              recentOnly
-                ? "border-slate-900 bg-slate-900 text-white hover:bg-slate-900 hover:text-white"
-                : "border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
-            }`}
+            onClick={resetToList}
+            className="flex w-[min(100%,24rem)] flex-col items-center"
+            aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
           >
-            <ClockMark />
+            <span className="relative block aspect-[810/230] w-[min(100%,10.25rem)] overflow-hidden bg-black sm:w-[18.5rem]">
+              <img
+                src="/logo.png"
+                alt=""
+                className="pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
+              />
+            </span>
+            <span className="mt-1.5 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#E4EAF2] sm:text-[16px] sm:tracking-[0.2em]">
+              IVE,KiiiKiii Archiving Site
+            </span>
           </button>
         </div>
 
         {focusMode ? null : (
           <div className="border-t border-slate-200/70 py-3 dark:border-zinc-700/70">
-            <div
-              className="mx-auto mb-3 flex w-full max-w-5xl items-center justify-center gap-2 px-6 lg:px-10"
-              role="tablist"
-              aria-label="상위 메뉴"
-            >
-              <Chip active={section === "contents"} onClick={() => selectSection("contents")} tone="sky">
-                Contents
-              </Chip>
-              <Chip active={section === "youtube"} onClick={() => selectSection("youtube")} tone="rose">
-                Youtube live
-              </Chip>
-              <Chip active={section === "berriz"} onClick={() => selectSection("berriz")} tone="rose">
-                Berriz live
-              </Chip>
-            </div>
-            {section === "contents" ? (
-              <>
-                <div
-                  className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 lg:px-10"
-                  role="toolbar"
-                  aria-label="컨텐츠 그룹, 정렬, 검색"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Chip
-                      active={
-                        contentGroup === "all" &&
-                        contentMembers.length === 0 &&
-                        contentGroupOnly === null &&
-                        !favoritesOnly &&
-                        !recentOnly
-                      }
-                      onClick={selectContentAll}
-                      tone="rose"
-                    >
-                      전체
-                    </Chip>
+            <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+              <div className="mb-3 flex justify-center" role="tablist" aria-label="상위 메뉴">
+                <div className="segmented-tabs inline-flex rounded-full p-1">
+                  <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
+                    Contents
+                  </SegmentTab>
+                  <SegmentTab active={section === "youtube"} onClick={() => selectSection("youtube")}>
+                    Youtube live
+                  </SegmentTab>
+                  <SegmentTab active={section === "berriz"} onClick={() => selectSection("berriz")}>
+                    Berriz live
+                  </SegmentTab>
+                </div>
+              </div>
+              {section === "contents" ? (
+                <>
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-2"
+                    role="toolbar"
+                    aria-label="컨텐츠 그룹, 정렬, 검색"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <Chip
+                        size="sm"
+                        active={
+                          contentGroup === "all" &&
+                          contentMembers.length === 0 &&
+                          contentGroupOnly === null &&
+                          !favoritesOnly &&
+                          !recentOnly
+                        }
+                        onClick={selectContentAll}
+                        tone="rose"
+                      >
+                        전체
+                      </Chip>
+                      <Chip size="sm" active={recentOnly} onClick={selectRecent} ariaLabel="최근 시청 기록" tone="moon">
+                        <ClockMark />
+                      </Chip>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Chip size="sm" active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
+                        최신순
+                      </Chip>
+                      <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
+                        오래된순
+                      </Chip>
+                    </div>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <label className="sr-only" htmlFor="content-title-search">
+                        컨텐츠 제목 검색
+                      </label>
+                      <span className="relative">
+                        <SearchMark className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+                        <input
+                          id="content-title-search"
+                          value={query}
+                          onChange={(event) => setQuery(event.target.value)}
+                          placeholder="검색"
+                          className="h-[34px] w-[7.25rem] rounded-full border border-white/10 bg-[var(--search-bg)] pr-3 pl-8 text-[13px] text-[var(--text)] outline-none transition focus:border-slate-400 sm:w-36"
+                        />
+                      </span>
+                      <p className="shrink-0 text-[12px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
+                        총 {filtered.length}개
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
-                    <Chip active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
-                      최신순
-                    </Chip>
-                    <Chip active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                      오래된순
-                    </Chip>
-                    <label className="sr-only" htmlFor="content-title-search">
-                      컨텐츠 제목 검색
-                    </label>
-                    <input
-                      ref={contentSearchRef}
-                      id="content-title-search"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                      placeholder="제목 검색"
-                      className="h-9 w-[min(100%,11rem)] rounded-full border border-white/10 bg-[var(--search-bg)] px-3 text-sm text-[var(--text)] outline-none transition focus:border-slate-400"
+                  <div className="mt-3">
+                    <GroupMemberPanel
+                      group={contentGroup}
+                      selected={contentMembers}
+                      playing={playing}
+                      onGroup={selectContentGroup}
+                      onMember={selectContentMember}
                     />
-                    <p className="shrink-0 text-[13px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-                      총 {filtered.length}개 영상
-                    </p>
                   </div>
-                </div>
-                <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
-                  <GroupMemberPanel
-                    group={contentGroup}
-                    selected={contentMembers}
-                    playing={playing}
-                    onGroup={selectContentGroup}
-                    onMember={selectContentMember}
-                  />
-                </div>
-                <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center gap-2 px-6 lg:px-10">
-                  {CONTENT_BUCKETS.map((bucket) => (
-                    <Chip
-                      key={bucket.id}
-                      active={contentBucket === bucket.id}
-                      onClick={() => selectContentBucket(bucket.id)}
-                      tone={
-                        bucket.id === "album"
-                          ? "lavender"
-                          : bucket.id === "original"
-                            ? "sky"
-                            : bucket.id === "stage"
-                              ? "emerald"
-                              : "rose"
-                      }
-                    >
-                      {bucket.label}
-                    </Chip>
-                  ))}
-                </div>
-                {contentBucket !== "all" ? (
-                  <div className="mx-auto mt-3 w-full max-w-5xl px-6 lg:px-10">
-                    <div className="rounded-2xl border border-white/15 bg-white/[0.04] px-3 py-3 backdrop-blur-md">
-                      <div className="flex flex-wrap items-center gap-2">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    {CONTENT_BUCKETS.map((bucket) => (
+                      <Chip
+                        key={bucket.id}
+                        size="sm"
+                        active={contentBucket === bucket.id}
+                        onClick={() => selectContentBucket(bucket.id)}
+                        tone={
+                          bucket.id === "album"
+                            ? "lavender"
+                            : bucket.id === "original"
+                              ? "sky"
+                              : bucket.id === "stage"
+                                ? "emerald"
+                                : "rose"
+                        }
+                      >
+                        {bucket.label}
+                      </Chip>
+                    ))}
+                  </div>
+                  {contentBucket !== "all" ? (
+                    <div className="mt-3 rounded-2xl border border-white/15 bg-white/[0.04] px-3 py-3 backdrop-blur-md">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         {contentCategories.map((name) => (
                           <Chip
                             key={name}
+                            size="sm"
                             active={contentCategoryFilter === name}
                             onClick={() => selectContentCategory(name)}
                             tone={
@@ -1413,93 +1351,112 @@ export function Gallery({
                         ))}
                       </div>
                     </div>
-                  </div>
-                ) : null}
-              </>
-            ) : (
-              <>
-            <div
-              className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-10"
-              role="toolbar"
-              aria-label="전체, 찜, 정렬, 연도"
-            >
-              <div className="flex items-center gap-2 justify-self-start">
-                <Chip
-                  active={group === "all" && members.length === 0 && groupOnly === null && !favoritesOnly && !recentOnly}
-                  onClick={selectAll}
-                  tone="rose"
-                >
-                  전체
-                </Chip>
-                <Chip active={favoritesOnly} onClick={selectFavorites} ariaLabel="찜 모아보기" tone="gold">
-                  <StarMark />
-                </Chip>
-              </div>
-              <div className="flex items-center justify-center gap-2">
-                <Chip active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
-                  최신순
-                </Chip>
-                <Chip active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                  오래된순
-                </Chip>
-              </div>
-              <div ref={yearMenuRef} className="relative justify-self-end">
-                <Chip
-                  active={year !== "all"}
-                  onClick={() => setYearOpen((open) => !open)}
-                  ariaExpanded={yearOpen}
-                  tone="lavender"
-                >
-                  {yearLabel} ▾
-                </Chip>
-                {yearOpen ? (
+                  ) : null}
+                </>
+              ) : (
+                <>
                   <div
-                    className="surface-card absolute top-[calc(100%+0.4rem)] right-0 z-40 min-w-[8.5rem] overflow-hidden rounded-2xl border py-1 shadow-[var(--shadow-card)]"
-                    role="menu"
-                    aria-label="연도 선택"
+                    className="flex flex-wrap items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]"
+                    role="toolbar"
+                    aria-label="전체, 찜, 정렬, 연도, 검색"
                   >
-                    <YearOption
-                      active={year === "all"}
-                      onClick={() => {
-                        setYear("all");
-                        setYearOpen(false);
-                      }}
-                    >
-                      전체 연도
-                    </YearOption>
-                    {YEAR_TABS.map((item) => (
-                      <YearOption
-                        key={item}
-                        active={year === item}
-                        onClick={() => {
-                          setYear(item);
-                          setYearOpen(false);
-                        }}
+                    <div className="flex items-center gap-1.5 justify-self-start">
+                      <Chip
+                        size="sm"
+                        active={group === "all" && members.length === 0 && groupOnly === null && !favoritesOnly && !recentOnly}
+                        onClick={selectAll}
+                        tone="rose"
                       >
-                        {item}
-                      </YearOption>
-                    ))}
+                        전체
+                      </Chip>
+                      <Chip size="sm" active={favoritesOnly} onClick={selectFavorites} ariaLabel="찜 모아보기" tone="gold">
+                        <StarMark />
+                      </Chip>
+                      <Chip size="sm" active={recentOnly} onClick={selectRecent} ariaLabel="최근 시청 기록" tone="moon">
+                        <ClockMark />
+                      </Chip>
+                    </div>
+                    <div className="flex items-center justify-center gap-1.5">
+                      <Chip size="sm" active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
+                        최신순
+                      </Chip>
+                      <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
+                        오래된순
+                      </Chip>
+                    </div>
+                    <div className="flex items-center justify-end gap-1.5 justify-self-end">
+                      <div ref={yearMenuRef} className="relative">
+                        <Chip
+                          size="sm"
+                          active={year !== "all"}
+                          onClick={() => setYearOpen((open) => !open)}
+                          ariaExpanded={yearOpen}
+                          tone="lavender"
+                        >
+                          {yearLabel} ▾
+                        </Chip>
+                        {yearOpen ? (
+                          <div
+                            className="surface-card absolute top-[calc(100%+0.4rem)] right-0 z-40 min-w-[8.5rem] overflow-hidden rounded-2xl border py-1 shadow-[var(--shadow-card)]"
+                            role="menu"
+                            aria-label="연도 선택"
+                          >
+                            <YearOption
+                              active={year === "all"}
+                              onClick={() => {
+                                setYear("all");
+                                setYearOpen(false);
+                              }}
+                            >
+                              전체 연도
+                            </YearOption>
+                            {YEAR_TABS.map((item) => (
+                              <YearOption
+                                key={item}
+                                active={year === item}
+                                onClick={() => {
+                                  setYear(item);
+                                  setYearOpen(false);
+                                }}
+                              >
+                                {item}
+                              </YearOption>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                      <label className="sr-only" htmlFor="live-title-search">
+                        라이브 제목 검색
+                      </label>
+                      <span className="relative">
+                        <SearchMark className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+                        <input
+                          id="live-title-search"
+                          value={query}
+                          onChange={(event) => setQuery(event.target.value)}
+                          placeholder="검색"
+                          className="h-[34px] w-[7.25rem] rounded-full border border-white/10 bg-[var(--search-bg)] pr-3 pl-8 text-[13px] text-[var(--text)] outline-none transition focus:border-slate-400 sm:w-36"
+                        />
+                      </span>
+                    </div>
                   </div>
-                ) : null}
-              </div>
+                  <div className="mt-3">
+                    <GroupMemberPanel
+                      group={group}
+                      selected={members}
+                      playing={playing}
+                      onGroup={selectGroup}
+                      onMember={selectMember}
+                    />
+                  </div>
+                </>
+              )}
             </div>
-
-            <div className="mx-auto mt-3 w-full max-w-6xl px-6 pb-1 lg:px-10">
-              <GroupMemberPanel
-                group={group}
-                selected={members}
-                playing={playing}
-                onGroup={selectGroup}
-                onMember={selectMember}
-              />
-            </div>
-              </>
-            )}
           </div>
         )}
       </header>
 
-      <main className="relative z-10 mx-auto w-full max-w-5xl flex-1 px-6 py-6 lg:px-10">
+      <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6">
         {playing ? (
           <div className="relative mb-6">
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,6.5fr)_minmax(0,3.5fr)]">
@@ -1848,7 +1805,7 @@ export function Gallery({
       </main>
 
       <footer className="relative z-10 mt-8 border-t border-slate-200/70 dark:border-white/10">
-        <div className="mx-auto max-w-5xl px-6 py-8 text-center lg:px-10">
+        <div className="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6">
           {lastUpdated ? (
             <p className="mb-1 text-[11px] tracking-tight text-[var(--text-muted)]">
               Last Updated {formatDate(lastUpdated)}
@@ -1891,7 +1848,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-1.5 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:h-9 sm:px-2 sm:text-[13px]"
+      className="member-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-1.5 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:h-[34px] sm:px-2 sm:text-[13px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2080,6 +2037,7 @@ function Chip({
   ariaExpanded,
   ariaLabel,
   tone = "moon",
+  size = "md",
 }: {
   active: boolean;
   onClick: () => void;
@@ -2087,6 +2045,7 @@ function Chip({
   ariaExpanded?: boolean;
   ariaLabel?: string;
   tone?: keyof typeof CHIP_LIT;
+  size?: "md" | "sm";
 }) {
   return (
     <button
@@ -2095,8 +2054,32 @@ function Chip({
       aria-expanded={ariaExpanded}
       aria-label={ariaLabel}
       onClick={onClick}
-      className={`inline-flex min-h-9 shrink-0 items-center justify-center gap-2.5 rounded-full border px-5 py-1.5 text-[15px] font-semibold whitespace-nowrap shadow-none backdrop-blur-md transition duration-200 ease-out active:scale-95 ${
-        active ? CHIP_LIT[tone] : CHIP_IDLE[tone]
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border font-semibold whitespace-nowrap shadow-none backdrop-blur-md transition duration-200 ease-out active:scale-95 ${
+        size === "sm" ? "h-[34px] gap-1.5 px-3 text-[13px]" : "min-h-9 gap-2.5 px-5 py-1.5 text-[15px]"
+      } ${active ? CHIP_LIT[tone] : CHIP_IDLE[tone]}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SegmentTab({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={`segment-tab h-9 rounded-full px-4 text-[13px] font-semibold tracking-tight transition duration-200 sm:px-5 sm:text-[14px] ${
+        active ? "is-active" : ""
       }`}
     >
       {children}
@@ -2151,26 +2134,18 @@ function StarMark() {
 
 function ClockMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
       <path d="M12 8v4.2L15 14" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function SearchMark() {
+function SearchMark({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4 4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CloseMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
     </svg>
   );
 }
