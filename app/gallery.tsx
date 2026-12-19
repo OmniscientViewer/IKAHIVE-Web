@@ -1869,37 +1869,6 @@ export function Gallery({
   );
 }
 
-function GroupTile({
-  title,
-  tone,
-  active,
-  lit = false,
-  onClick,
-}: {
-  title: string;
-  tone: Tone;
-  active: boolean;
-  lit?: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      data-lit={lit ? "true" : "false"}
-      onClick={onClick}
-      className={`group-tile flex h-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.045] px-3 text-zinc-200 transition-all duration-300 sm:h-11 ${
-        tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
-      }`}
-    >
-      <span className="flex items-center gap-2 text-[18px] font-extrabold tracking-tight sm:text-[20px]">
-        <span className="group-dot h-2.5 w-2.5 rounded-full bg-zinc-500" aria-hidden="true" />
-        {title}
-      </span>
-    </button>
-  );
-}
-
 function MemberPill({
   name,
   active,
@@ -1922,10 +1891,10 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[14px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:px-3 sm:text-[15px]"
+      className="member-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-1.5 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:h-9 sm:px-2 sm:text-[13px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
-      <span className="member-dot h-2 w-2 rounded-full bg-zinc-500" aria-hidden="true" />
+      <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
       {name}
     </button>
   );
@@ -1945,98 +1914,117 @@ function GroupMemberPanel({
   onMember: (name: string) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-white/12 bg-white/[0.035] p-3 backdrop-blur-md">
-      <div className="mb-2.5 grid grid-cols-2 gap-2.5">
-        <GroupTile
-          title="IVE"
-          tone="ive"
-          active={group === "IVE"}
-          lit={videoHasSignature(playing, "IVE")}
-          onClick={() => onGroup("IVE")}
-        />
-        <GroupTile
-          title="KiiiKiii"
-          tone="kiki"
-          active={group === "KiiiKiii"}
-          lit={videoHasSignature(playing, "KiiiKiii")}
-          onClick={() => onGroup("KiiiKiii")}
-        />
-      </div>
-      <MemberFilterBar group={group} selected={selected} playing={playing} onMember={onMember} />
-    </div>
-  );
-}
-
-function MemberFilterBar({
-  group,
-  selected,
-  playing,
-  onMember,
-}: {
-  group: GroupFilter;
-  selected: string[];
-  playing: Video | null;
-  onMember: (name: string) => void;
-}) {
-  return (
-    <div className="grid grid-cols-2 gap-2.5">
-      <MemberColumn
+    <div className="grid grid-cols-2 items-stretch gap-3">
+      <GroupCard
+        title="IVE"
         tone="ive"
         names={IVE_MEMBERS}
         active={group === "IVE"}
-        dimmed={group === "KiiiKiii"}
+        lit={videoHasSignature(playing, "IVE")}
         selected={selected}
         playing={playing}
+        onGroup={onGroup}
         onMember={onMember}
       />
-      <MemberColumn
+      <GroupCard
+        title="KiiiKiii"
         tone="kiki"
         names={KIIIKIII_MEMBERS}
         active={group === "KiiiKiii"}
-        dimmed={group === "IVE"}
+        lit={videoHasSignature(playing, "KiiiKiii")}
         selected={selected}
         playing={playing}
+        onGroup={onGroup}
         onMember={onMember}
       />
     </div>
   );
 }
 
-function MemberColumn({
+function GroupCard({
+  title,
   tone,
   names,
   active,
-  dimmed,
+  lit,
   selected,
   playing,
+  onGroup,
   onMember,
 }: {
+  title: "IVE" | "KiiiKiii";
   tone: Tone;
   names: readonly string[];
   active: boolean;
-  dimmed: boolean;
+  lit: boolean;
   selected: string[];
   playing: Video | null;
+  onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
 }) {
+  const topRow = names.slice(0, 3);
+  const bottomRow = names.slice(3);
   return (
-    <div
-      className={`member-column rounded-xl border px-2 py-2 transition-all duration-300 ${
-        tone === "ive" ? "member-column-ive" : "member-column-kiki"
-      } ${active ? "is-active" : ""} ${dimmed ? "is-dimmed" : ""}`}
+    <section
+      className={`group-card flex h-full flex-col overflow-hidden rounded-2xl ${
+        tone === "ive" ? "group-card-ive" : "group-card-kiki"
+      } ${active ? "is-active" : ""}`}
     >
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {names.map((name) => (
-          <MemberPill
-            key={name}
-            name={name}
-            active={selected.includes(name)}
-            lit={videoHasSignature(playing, name)}
-            onClick={() => onMember(name)}
-          />
-        ))}
+      <button
+        type="button"
+        aria-pressed={active}
+        data-lit={lit ? "true" : "false"}
+        onClick={() => onGroup(title)}
+        className={`group-tile flex h-11 w-full items-center justify-center px-3 text-zinc-100 transition-all duration-300 sm:h-12 ${
+          tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
+        }`}
+      >
+        <span className="flex items-center gap-2 text-[17px] font-extrabold tracking-tight sm:text-[19px]">
+          <span className="group-dot h-2.5 w-2.5 rounded-full" aria-hidden="true" />
+          {title}
+        </span>
+      </button>
+      <div className="group-card-divider" />
+      <div className="flex flex-1 flex-col justify-center gap-1.5 px-2 py-2.5 sm:gap-2 sm:px-2.5 sm:py-3">
+        <div className="grid grid-cols-3 gap-1.5">
+          {topRow.map((name) => (
+            <MemberPill
+              key={name}
+              name={name}
+              active={selected.includes(name)}
+              lit={videoHasSignature(playing, name)}
+              onClick={() => onMember(name)}
+            />
+          ))}
+        </div>
+        {tone === "ive" ? (
+          <div className="grid grid-cols-3 gap-1.5">
+            {bottomRow.map((name) => (
+              <MemberPill
+                key={name}
+                name={name}
+                active={selected.includes(name)}
+                lit={videoHasSignature(playing, name)}
+                onClick={() => onMember(name)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-6 gap-1.5">
+            {bottomRow.map((name, index) => (
+              <div key={name} className={index === 0 ? "col-span-2 col-start-2" : "col-span-2"}>
+                <MemberPill
+                  name={name}
+                  active={selected.includes(name)}
+                  lit={videoHasSignature(playing, name)}
+                  onClick={() => onMember(name)}
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 }
 
