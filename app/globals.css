@@ -412,6 +412,34 @@
   color: #111827;
 }
 
+.youtube-logo-btn {
+  border: 1px solid rgb(229 231 235 / 0.8);
+  background: rgb(255 255 255 / 0.82);
+  color: #e11d48;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.04);
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.youtube-logo-btn:hover {
+  color: #ff0000;
+  border-color: rgb(255 0 0 / 0.28);
+  background: rgb(255 255 255 / 0.96);
+  box-shadow:
+    0 8px 20px rgb(255 0 0 / 0.16),
+    0 0 0 1px rgb(255 0 0 / 0.12);
+  transform: translateY(-1px);
+}
+
+.youtube-logo-btn:active {
+  transform: scale(0.96);
+}
+
 .type-capsule.is-icon {
   min-width: 1.7rem;
   min-height: 1.35rem;
@@ -578,12 +606,14 @@ input {
   .glass-pill,
   .member-pill,
   .group-tile,
+  .youtube-logo-btn,
   button {
     transition: none;
   }
 
   .video-card:hover,
   .glass-pill:hover,
+  .youtube-logo-btn:hover,
   .video-card:hover .video-thumb,
   .video-card:hover .video-play {
     transform: none;

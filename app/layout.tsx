@@ -4,6 +4,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "IKHIVE - IVE,KiiiKiii Archiving Site",
   description: "IVE,KiiiKiii Archiving Site",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 const themeScript = `(function(){try{document.documentElement.classList.remove("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.remove("dark")}})();`;

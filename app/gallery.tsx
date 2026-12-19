@@ -2022,9 +2022,10 @@ export function Gallery({
                         href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
+                        aria-label="유튜브에서 직접 보기"
+                        className="youtube-logo-btn inline-flex h-9 w-9 items-center justify-center rounded-full"
                       >
-                        [유튜브에서 직접 보기 ↗]
+                        <YoutubeLogoMark />
                       </a>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -2259,10 +2260,15 @@ export function Gallery({
 
         {filterActive || recentOnly || favoritesOnly ? (
           <div className="mb-5 flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2">
+            <div className="flex min-w-0 flex-col gap-1">
               {filterActive ? (
                 <p className="truncate text-[14px] font-medium tracking-tight text-[var(--text-muted)]">
                   {filterParts.join(" · ")}
+                </p>
+              ) : null}
+              {favoritesOnly ? (
+                <p className="text-[12px] tracking-tight text-[#374151]">
+                  즐겨찾기는 현재 브라우저에 자동 저장됩니다
                 </p>
               ) : null}
             </div>
@@ -2868,6 +2874,18 @@ function ExpandableSearch({
         </button>
       )}
     </div>
+  );
+}
+
+function YoutubeLogoMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8Z"
+      />
+      <path fill="#fff" d="M9.75 15.52V8.48L15.82 12 9.75 15.52Z" />
+    </svg>
   );
 }
 
