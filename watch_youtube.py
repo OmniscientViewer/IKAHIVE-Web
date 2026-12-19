@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
+from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 
 ROOT = Path(__file__).resolve().parent
@@ -428,6 +429,10 @@ def main() -> None:
     elapsed = time.perf_counter() - started
     print(f"rss {elapsed:.3f}s")
     if failures == len(CHANNELS):
+        try:
+            sync_notices()
+        except Exception as error:
+            print(f"notices failed: {error}", file=sys.stderr)
         raise SystemExit(1)
 
     contents = load_records(CONTENTS_PATH)
@@ -445,6 +450,10 @@ def main() -> None:
     fresh.sort(key=lambda item: item["published"], reverse=True)
     print(f"new {len(fresh)}")
     if not fresh:
+        try:
+            sync_notices()
+        except Exception as error:
+            print(f"notices failed: {error}", file=sys.stderr)
         return
 
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
@@ -462,6 +471,10 @@ def main() -> None:
     prepend_records(YOUTUBE_LIVES_PATH, grouped["youtube_lives"])
     added = sum(len(items) for items in grouped.values())
     print(f"added {added}")
+    try:
+        sync_notices()
+    except Exception as error:
+        print(f"notices failed: {error}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,17 @@ export type ContentVideo = Video & {
   category: string;
 };
 
+export type NoticePost = {
+  date: string | null;
+  title: string;
+  text: string;
+  group: string | null;
+  post_id: string;
+  thumbnail_url: string | null;
+  url: string;
+  published_text?: string | null;
+};
+
 export type SectionTab = "contents" | "youtube" | "berriz";
 
 type CommentItem = {
@@ -52,7 +63,10 @@ type Tone = "ive" | "kiki";
 type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type DurationFilter = (typeof DURATION_FILTERS)[number]["id"];
-type FeedItem = { video: Video; tab: SectionTab; label: string };
+type FeedKind = "notice" | "live" | "shorts" | "content";
+type FeedItem =
+  | { kind: "video"; video: Video; tab: SectionTab; label: string }
+  | { kind: "notice"; notice: NoticePost };
 
 const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
@@ -258,6 +272,105 @@ function ThumbnailImage({
   );
 }
 
+function NoticeThumb({ notice, className }: { notice: NoticePost; className?: string }) {
+  if (notice.thumbnail_url) {
+    return <img src={notice.thumbnail_url} alt="" className={className ?? "h-full w-full object-cover"} />;
+  }
+  const [first, second] = noticePreviewLines(notice.text || notice.title);
+  return (
+    <span className={`notice-thumb ${className ?? ""}`.trim()}>
+      <span className="notice-thumb-copy">
+        <span>{first}</span>
+        {second ? <span>{second}</span> : null}
+      </span>
+    </span>
+  );
+}
+
+function FeedThumb({ item }: { item: FeedItem }) {
+  const kind = feedKind(item);
+  const group = feedGroup(item);
+  return (
+    <span className="feed-thumb">
+      {item.kind === "notice" ? (
+        <NoticeThumb notice={item.notice} />
+      ) : (
+        <ThumbnailImage video={item.video} className="h-full w-full object-cover" />
+      )}
+      <span className={`feed-badge feed-badge-${kind}`}>
+        {kind === "notice" ? <MegaphoneMark /> : null}
+        {kind === "live" ? <span className="feed-live-dot" aria-hidden="true" /> : null}
+        {kind === "shorts" ? <ShortsMark /> : null}
+        {feedBadgeLabel(item)}
+      </span>
+      {group ? (
+        <span className={`feed-team feed-team-${group === "IVE" ? "ive" : "kiki"}`}>
+          <span className="feed-team-dot" aria-hidden="true" />
+          {group}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => void }) {
+  return (
+    <section className="surface-card mb-6 overflow-hidden rounded-2xl border" aria-label="공지">
+      <div className={`notice-viewer-media ${notice.thumbnail_url ? "" : "is-text"}`.trim()}>
+        <NoticeThumb notice={notice} className="h-full w-full object-cover" />
+      </div>
+      <div className="space-y-3 px-5 py-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/70 bg-black/50 px-2 py-0.5 text-[11px] text-amber-200">
+            <MegaphoneMark />
+            Notice
+          </span>
+          {notice.group === "IVE" || notice.group === "KiiiKiii" ? (
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-zinc-200">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${notice.group === "IVE" ? "bg-sky-300" : "bg-pink-300"}`}
+                aria-hidden="true"
+              />
+              {notice.group}
+            </span>
+          ) : null}
+        </div>
+        <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{noticeTitle(notice)}</h2>
+        <p className="whitespace-pre-wrap text-[13px] leading-6 text-zinc-300">{notice.text}</p>
+        <div className="flex flex-wrap items-center gap-3 text-[12px] text-[var(--text-muted)]">
+          <span>{formatDate(notice.date)}</span>
+          <a href={notice.url} target="_blank" rel="noreferrer" className="text-zinc-200 underline-offset-2 hover:underline">
+            Youtube에서 보기 ↗
+          </a>
+          <button type="button" onClick={onClose} className="text-zinc-400 hover:text-zinc-200">
+            목록으로
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MegaphoneMark() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M2.2 6.1h1.7l5.2-2.7c.5-.3 1.1.1 1.1.6v8c0 .5-.6.9-1.1.6L3.9 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7Zm9.3-.4c.8.5 1.3 1.3 1.3 2.3s-.5 1.8-1.3 2.3V5.7ZM4.4 10.4l.7 2.3c.1.4-.1.8-.5.9l-.7.2c-.4.1-.8-.1-.9-.5L2.3 11c.7-.1 1.4-.3 2.1-.6Z"
+      />
+    </svg>
+  );
+}
+
+function ShortsMark() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
+      <rect x="4.2" y="1.6" width="7.6" height="12.8" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path fill="currentColor" d="M7 5.6v4.8l3.4-2.4L7 5.6Z" />
+    </svg>
+  );
+}
+
 function toChoseong(value: string): string {
   return [...value]
     .map((char) => {
@@ -396,19 +509,67 @@ function collectTodayFeed(
   contents: ContentVideo[],
   youtubeLives: Video[],
   videos: Video[],
+  notices: NoticePost[],
   today: string,
 ): FeedItem[] {
   const seen = new Set<string>();
   const items: FeedItem[] = [];
+  for (const notice of notices) {
+    if (notice.date !== today || seen.has(notice.post_id)) continue;
+    seen.add(notice.post_id);
+    items.push({ kind: "notice", notice });
+  }
   const push = (video: Video, tab: SectionTab, label: string) => {
     if (video.date !== today || seen.has(video.video_id)) return;
     seen.add(video.video_id);
-    items.push({ video, tab, label });
+    items.push({ kind: "video", video, tab, label });
   };
   for (const video of uniqueByVideoId(contents)) push(video, "contents", "Contents");
   for (const video of youtubeLives) push(video, "youtube", "Youtube live");
   for (const video of videos) push(video, "berriz", "Berriz live");
   return items;
+}
+
+function isShortVideo(video: Video): boolean {
+  if (video.duration != null) return video.duration <= 60;
+  return /#shorts?\b/i.test(video.title);
+}
+
+function feedKind(item: FeedItem): FeedKind {
+  if (item.kind === "notice") return "notice";
+  if (item.tab === "youtube" || item.tab === "berriz") return "live";
+  if (isShortVideo(item.video)) return "shorts";
+  return "content";
+}
+
+function feedBadgeLabel(item: FeedItem): string {
+  const kind = feedKind(item);
+  if (kind === "notice") return "Notice";
+  if (kind === "live") return item.kind === "video" ? item.label : "Youtube live";
+  if (kind === "shorts") return "Shorts";
+  if (item.kind === "video" && "category" in item.video) {
+    return bucketLabel(classifyContent(item.video as ContentVideo)) ?? "Etc";
+  }
+  return "Etc";
+}
+
+function feedGroup(item: FeedItem): "IVE" | "KiiiKiii" | null {
+  const group = item.kind === "notice" ? item.notice.group : item.video.group;
+  if (group === "IVE" || group === "KiiiKiii") return group;
+  return null;
+}
+
+function noticePreviewLines(text: string): [string, string] {
+  const lines = text
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter((line) => line && !/^\[?📢\]?$/.test(line));
+  return [lines[0] ?? "Notice", lines[1] ?? ""];
+}
+
+function noticeTitle(notice: NoticePost): string {
+  const [first] = noticePreviewLines(notice.text || notice.title);
+  return first;
 }
 
 function isRecent(date: string | null, today: string): boolean {
@@ -521,6 +682,7 @@ export function Gallery({
   videos,
   contents,
   youtubeLives,
+  notices,
   initialVideoId,
   initialTab,
   today,
@@ -529,6 +691,7 @@ export function Gallery({
   videos: Video[];
   contents: ContentVideo[];
   youtubeLives: Video[];
+  notices: NoticePost[];
   initialVideoId: string | null;
   initialTab: SectionTab;
   today: string;
@@ -567,6 +730,7 @@ export function Gallery({
   const [playing, setPlaying] = useState<Video | null>(
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
+  const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [autoplayNext, setAutoplayNext] = useState(true);
   const [playlistTab, setPlaylistTab] = useState<string | null>(() => {
     const initial =
@@ -611,8 +775,8 @@ export function Gallery({
   const catalog = section === "contents" ? contents : liveVideos;
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
   const todayFeed = useMemo(
-    () => collectTodayFeed(contents, youtubeLives, videos, today),
-    [contents, youtubeLives, videos, today],
+    () => collectTodayFeed(contents, youtubeLives, videos, notices, today),
+    [contents, youtubeLives, videos, notices, today],
   );
   const yearOptions = useMemo(
     () => yearsFrom(section === "contents" ? uniqueContents : liveVideos),
@@ -993,6 +1157,7 @@ export function Gallery({
     }
     destroyPlayer();
     setPlaying(null);
+    setViewingNotice(null);
   }
 
   function resetToList() {
@@ -1170,20 +1335,26 @@ export function Gallery({
   function playVideo(video: Video) {
     resumeRef.current = video.video_id;
     rememberRecent(video.video_id);
+    setViewingNotice(null);
     setPlaying(video);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function playFeedItem(item: FeedItem) {
-    if (section !== item.tab) {
-      setSection(item.tab);
-      setQuery("");
-      setSearchOpen(false);
-      setFavoritesOnly(false);
-      setRecentOnly(false);
-      setYearOpen(false);
-      setDurationOpen(false);
+    setQuery("");
+    setSearchOpen(false);
+    setFavoritesOnly(false);
+    setRecentOnly(false);
+    setYearOpen(false);
+    setDurationOpen(false);
+    if (item.kind === "notice") {
+      destroyPlayer();
+      setPlaying(null);
+      setViewingNotice(item.notice);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
+    if (section !== item.tab) setSection(item.tab);
     playVideo(item.video);
   }
 
@@ -1258,7 +1429,7 @@ export function Gallery({
 
   const yearLabel = year === "all" ? "전체 연도" : year;
   const durationLabel = DURATION_FILTERS.find((item) => item.id === durationFilter)?.label ?? "전체 길이";
-  const focusMode = playing !== null;
+  const focusMode = playing !== null || viewingNotice !== null;
   const filterParts = (
     section === "contents"
       ? [
@@ -1358,22 +1529,25 @@ export function Gallery({
                 <section className="pt-5" aria-label="Today's feed">
                   <p className="mb-2 text-[11px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
                   <div className="today-feed">
-                    {todayFeed.map((item) => (
-                      <button
-                        key={`${item.tab}-${item.video.video_id}`}
-                        type="button"
-                        onClick={() => playFeedItem(item)}
-                        className="today-feed-card shrink-0 transition hover:border-white/20"
-                      >
-                        <span className="relative h-12 w-[4.6rem] shrink-0 overflow-hidden rounded-md bg-zinc-950">
-                          <ThumbnailImage video={item.video} className="h-full w-full object-cover" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[10px] tracking-[0.12em] text-zinc-500">{item.label}</span>
-                          <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-zinc-200">{item.video.title}</span>
-                        </span>
-                      </button>
-                    ))}
+                    {todayFeed.map((item) => {
+                      const key = item.kind === "notice" ? item.notice.post_id : `${item.tab}-${item.video.video_id}`;
+                      const title = item.kind === "notice" ? noticeTitle(item.notice) : item.video.title;
+                      const caption = item.kind === "notice" ? "Notice" : item.label;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => playFeedItem(item)}
+                          className="today-feed-card shrink-0 transition hover:border-white/20"
+                        >
+                          <FeedThumb item={item} />
+                          <span className="min-w-0">
+                            <span className="block text-[10px] tracking-[0.12em] text-zinc-500">{caption}</span>
+                            <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-zinc-200">{title}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </section>
               ) : null}
@@ -1532,7 +1706,9 @@ export function Gallery({
         )}
 
       <main className="relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6">
-        {playing ? (
+        {viewingNotice ? (
+          <NoticeViewer notice={viewingNotice} onClose={resetToList} />
+        ) : playing ? (
           <div className="relative mb-6">
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,6.5fr)_minmax(0,3.5fr)]">
               <section

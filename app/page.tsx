@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { loadArchiveContents } from "./contents";
 import { Gallery, type ContentVideo, type SectionTab, type Video } from "./gallery";
+import { loadArchiveNotices } from "./notices";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos, loadYoutubeLives } from "./youtube-sync";
 
@@ -90,10 +91,11 @@ export default async function HomePage({
   const videos = await loadArchiveVideos();
   const contents = loadArchiveContents();
   const youtubeLives = loadYoutubeLives();
+  const notices = loadArchiveNotices();
   const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);
   const initialTab = tabFromParams(params.tab);
-  const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives]);
+  const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives, ...notices]);
 
   return (
     <>
@@ -102,6 +104,7 @@ export default async function HomePage({
         videos={videos}
         contents={contents}
         youtubeLives={youtubeLives}
+        notices={notices}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         today={localIsoDate()}
