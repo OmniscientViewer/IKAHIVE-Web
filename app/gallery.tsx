@@ -772,6 +772,21 @@ function noticeTitle(notice: NoticePost): string {
   return first;
 }
 
+function cleanFeedTitle(title: string): string {
+  const cleaned = title
+    .replace(/#[^\s#]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (/[0-9A-Za-z가-힣]/.test(cleaned)) return cleaned;
+  const withoutMarks = title.replace(/#/g, " ").replace(/\s+/g, " ").trim();
+  return withoutMarks || title;
+}
+
+function feedSourceLabel(item: FeedItem): string {
+  if (item.kind === "notice") return "Notice";
+  return item.label;
+}
+
 function isRecent(date: string | null, today: string): boolean {
   if (!date) return false;
   const start = Date.parse(`${today}T00:00:00`);
@@ -986,11 +1001,18 @@ export function Gallery({
   const [nowMs, setNowMs] = useState(() => Date.parse(nowIso) || Date.now());
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [feedOpen, setFeedOpen] = useState(true);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const feedStripRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     setNowMs(Date.now());
     const timer = window.setInterval(() => setNowMs(Date.now()), 60_000);
     return () => window.clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 480);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const todayFeed = useMemo(
     () => collectTodayFeed(contents, youtubeLives, videos, notices, feedTimes, today, nowMs),
@@ -1820,7 +1842,7 @@ export function Gallery({
               {todayFeed.length > 0 ? (
                 <section className="pt-5" aria-label="Today's feed">
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <p className="shrink-0 text-[13px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
+                    <p className="shrink-0 text-[15px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
                     <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
                       {FEED_FILTERS.map((filter, index) => (
                         <span key={filter.id} className="flex items-center gap-1.5">
@@ -1856,7 +1878,7 @@ export function Gallery({
                       <div className="today-feed" ref={feedStripRef}>
                         {visibleFeed.map((item) => {
                           const key = item.kind === "notice" ? item.notice.post_id : `${item.tab}-${item.video.video_id}`;
-                          const title = item.kind === "notice" ? noticeTitle(item.notice) : item.video.title;
+                          const title = cleanFeedTitle(item.kind === "notice" ? noticeTitle(item.notice) : item.video.title);
                           const kind = feedKind(item);
                           const people = feedPeopleLabel(item);
                           return (
@@ -1864,39 +1886,42 @@ export function Gallery({
                               key={key}
                               className={`today-feed-card today-feed-card-${kind} shrink-0 transition hover:border-white/20`}
                             >
-                              <button type="button" onClick={() => playFeedItem(item)} className="shrink-0">
+                              <button type="button" onClick={() => playFeedItem(item)} className="today-feed-thumb-btn">
                                 <FeedThumb item={item} />
                               </button>
-                              <span className="min-w-0">
-                                <span className="block text-[12px] tracking-[0.08em] text-zinc-500">
-                                  {formatRelativeTime(item.publishedAt, nowMs)}
-                                </span>
+                              <div className="today-feed-body">
+                                <div className="today-feed-meta">
+                                  <span className="today-feed-people">
+                                    {people.mode === "members"
+                                      ? people.names.map((name) => (
+                                          <button
+                                            key={name}
+                                            type="button"
+                                            onClick={() => focusArchiveMember(name, item)}
+                                            className="today-feed-chip"
+                                          >
+                                            {name}
+                                          </button>
+                                        ))
+                                      : people.names.map((name) => (
+                                          <span key={name} className="today-feed-chip is-group">
+                                            {name}
+                                          </span>
+                                        ))}
+                                  </span>
+                                  <span className="today-feed-time">{formatRelativeTime(item.publishedAt, nowMs)}</span>
+                                </div>
                                 <button
                                   type="button"
                                   onClick={() => playFeedItem(item)}
-                                  className="mt-0.5 line-clamp-2 text-left text-[14px] leading-snug text-zinc-200"
+                                  className="today-feed-title"
                                 >
                                   {title}
                                 </button>
-                                <span className="mt-1 flex flex-col items-start gap-0.5">
-                                  {people.mode === "members"
-                                    ? people.names.map((name) => (
-                                        <button
-                                          key={name}
-                                          type="button"
-                                          onClick={() => focusArchiveMember(name, item)}
-                                          className="text-[13px] text-zinc-400 hover:text-zinc-100"
-                                        >
-                                          {name}
-                                        </button>
-                                      ))
-                                    : people.names.map((name) => (
-                                        <span key={name} className="text-[13px] text-zinc-500">
-                                          {name}
-                                        </span>
-                                      ))}
-                                </span>
-                              </span>
+                                <div className="today-feed-source">
+                                  <TypeCapsule kind={kind} label={feedSourceLabel(item)} />
+                                </div>
+                              </div>
                             </div>
                           );
                         })}
@@ -1930,44 +1955,27 @@ export function Gallery({
                 onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
                 onMember={isOfficialSection(section) ? selectContentMember : selectMember}
               />
+              {section === "contents" ? (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="컨텐츠 분류">
+                  {CONTENT_BUCKETS.map((bucket) => (
+                    <button
+                      key={bucket.id}
+                      type="button"
+                      aria-pressed={contentBucket === bucket.id}
+                      onClick={() => selectContentBucket(bucket.id)}
+                      className={`toolbar-text ${contentBucket === bucket.id ? "is-active" : ""}`}
+                    >
+                      {bucket.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <div
                 className="archive-toolbar mt-3 flex flex-wrap items-center gap-2"
                 role="toolbar"
-                aria-label="카테고리, 정렬, 연도, 검색"
+                aria-label="정렬, 연도, 검색"
               >
                 <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-                  {section === "contents"
-                    ? CONTENT_BUCKETS.map((bucket) => (
-                        <button
-                          key={bucket.id}
-                          type="button"
-                          aria-pressed={contentBucket === bucket.id}
-                          onClick={() => selectContentBucket(bucket.id)}
-                          className={`toolbar-text ${contentBucket === bucket.id ? "is-active" : ""}`}
-                        >
-                          {bucket.label}
-                        </button>
-                      ))
-                    : null}
-                  <div className="sort-toggle" role="group" aria-label="정렬">
-                    <button
-                      type="button"
-                      aria-pressed={sort === "newest"}
-                      onClick={() => setSort("newest")}
-                      className={sort === "newest" ? "is-active" : ""}
-                    >
-                      최신순
-                    </button>
-                    <span aria-hidden="true">|</span>
-                    <button
-                      type="button"
-                      aria-pressed={sort === "oldest"}
-                      onClick={() => setSort("oldest")}
-                      className={sort === "oldest" ? "is-active" : ""}
-                    >
-                      날짜순
-                    </button>
-                  </div>
                   <div ref={yearMenuRef} className="relative">
                     <button
                       type="button"
@@ -2014,6 +2022,28 @@ export function Gallery({
                   ) : null}
                 </div>
                 <div className="ml-auto flex items-center gap-1.5">
+                  <div className="sort-toggle" role="group" aria-label="정렬">
+                    <button
+                      type="button"
+                      aria-pressed={sort === "newest"}
+                      onClick={() => setSort("newest")}
+                      className={sort === "newest" ? "is-active" : ""}
+                    >
+                      최신순
+                    </button>
+                    <span aria-hidden="true">|</span>
+                    <button
+                      type="button"
+                      aria-pressed={sort === "oldest"}
+                      onClick={() => setSort("oldest")}
+                      className={sort === "oldest" ? "is-active" : ""}
+                    >
+                      오래된순
+                    </button>
+                  </div>
+                  <span className="toolbar-split" aria-hidden="true">
+                    |
+                  </span>
                   <button
                     type="button"
                     aria-label="찜 모아보기"
@@ -2297,7 +2327,7 @@ export function Gallery({
                                 <WatchProgress ratio={ratio} color={protagonistColor(video, members)} />
                               </span>
                               <span className="min-w-0">
-                                <span className="line-clamp-2 text-[15px] leading-snug font-medium text-[var(--text)]">
+                                <span className="line-clamp-2 text-[16px] leading-snug font-medium text-[var(--text)]">
                                   {active ? "▶ " : ""}
                                   {video.title}
                                 </span>
@@ -2360,10 +2390,10 @@ export function Gallery({
                         <TypeCapsule kind="notice" label="Notice" />
                       </span>
                     </div>
-                    <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)]">
+                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
                       {noticeTitle(notice)}
                     </h2>
-                    <p className="mt-0.5 px-1 pb-1 text-[12px] tracking-tight text-[var(--text-muted)]">
+                    <p className="mt-0.5 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
                       {notice.group ?? "그룹"} · {formatDate(notice.date)}
                     </p>
                   </button>
@@ -2424,7 +2454,7 @@ export function Gallery({
                           />
                         </span>
                         {isRecent(video.date, today) ? (
-                          <span className="absolute top-2.5 right-2.5 rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-zinc-100">
+                          <span className="absolute top-2.5 right-2.5 rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[11px] font-semibold tracking-[0.12em] text-zinc-100">
                             NEW
                           </span>
                         ) : null}
@@ -2441,7 +2471,7 @@ export function Gallery({
                           color={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
                         />
                       </div>
-                      <h2 className="mt-3.5 line-clamp-2 min-h-[2.75rem] px-1 text-[15px] leading-[1.375rem] font-semibold tracking-tight text-[var(--text)] sm:text-base sm:leading-6">
+                      <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
                         {video.title}
                       </h2>
                     </button>
@@ -2473,7 +2503,7 @@ export function Gallery({
                         />
                       ))}
                     </div>
-                    <p className="mt-0.5 px-1 pb-1 text-[12px] tracking-tight text-[var(--text-muted)]">
+                    <p className="mt-0.5 px-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
                       {video.group ?? "기타"} · {formatDate(video.date)}
                     </p>
                   </article>
@@ -2505,6 +2535,16 @@ export function Gallery({
           링크가 복사되었습니다
         </div>
       ) : null}
+
+      {showBackToTop ? (
+        <button
+          type="button"
+          className="back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          맨 위로 가기 ↑
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -2531,7 +2571,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 text-[14px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:text-[15px]"
+      className="member-pill inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 text-[15px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2683,7 +2723,7 @@ function SignatureBadge({
       type="button"
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[12px] font-medium text-zinc-400 transition-all duration-300"
+      className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[13px] font-medium text-zinc-400 transition-all duration-300 sm:text-[14px]"
       style={{ ["--sig-color" as string]: signatureColor(name) === "#A1A1AA" ? "#94A3B8" : signatureColor(name) }}
     >
       <span className="sig-dot h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2737,7 +2777,7 @@ function Chip({
       aria-label={ariaLabel}
       onClick={onClick}
       className={`inline-flex shrink-0 items-center justify-center rounded-full border font-semibold whitespace-nowrap shadow-none backdrop-blur-md transition duration-200 ease-out active:scale-95 ${
-        size === "sm" ? "h-[34px] gap-1.5 px-3 text-[13px]" : "min-h-9 gap-2.5 px-5 py-1.5 text-[15px]"
+        size === "sm" ? "h-[36px] gap-1.5 px-3 text-[14px]" : "min-h-9 gap-2.5 px-5 py-1.5 text-[15px]"
       } ${active ? CHIP_LIT[tone] : CHIP_IDLE[tone]}`}
     >
       {children}
@@ -2760,7 +2800,7 @@ function SegmentTab({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`segment-tab h-9 rounded-full px-4 text-[13px] font-semibold tracking-tight transition duration-200 sm:px-5 sm:text-[14px] ${
+      className={`segment-tab h-10 rounded-full px-4 text-[15px] font-semibold tracking-tight transition duration-200 sm:px-5 sm:text-[15px] ${
         active ? "is-active" : ""
       }`}
     >
