@@ -2014,21 +2014,21 @@ export function Gallery({
               <span
                 className="site-logo-wordmark"
                 style={{
-                  fontFamily: '"Cinzel Decorative", serif',
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
                   fontWeight: 700,
                   fontStyle: "normal",
-                  letterSpacing: "0.18em",
+                  letterSpacing: "0.10em",
                 }}
               >
                 IKAHIVE
               </span>
               <span
-                className="site-logo-sub mt-1.5 whitespace-nowrap"
+                className="site-logo-sub mt-3.5 whitespace-nowrap"
                 style={{
                   fontFamily: '"Plus Jakarta Sans", sans-serif',
                   fontWeight: 500,
-                  fontStyle: "italic",
-                  letterSpacing: "0.14em",
+                  fontStyle: "normal",
+                  letterSpacing: "0.08em",
                 }}
               >
                 IVE · KiiiKiii Archiving
