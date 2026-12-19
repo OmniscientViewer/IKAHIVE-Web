@@ -78,7 +78,7 @@ function fromNotice(notice: NoticePost): CatalogItem {
     group: notice.group,
     members: [],
     category: "Notice",
-    published_at: notice.date,
+    published_at: notice.published_at ?? notice.date,
     thumbnail: notice.thumbnail_url,
     title: notice.title,
     content: notice.text,
@@ -169,5 +169,6 @@ export function catalogNotices(items: CatalogItem[]): NoticePost[] {
       thumbnail_url: item.thumbnail_url ?? item.thumbnail,
       url: item.url,
       published_text: item.published_text,
+      published_at: item.published_at,
     }));
 }

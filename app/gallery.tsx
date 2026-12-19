@@ -30,6 +30,7 @@ export type NoticePost = {
   thumbnail_url: string | null;
   url: string;
   published_text?: string | null;
+  published_at?: string | null;
 };
 
 export type SectionTab = "contents" | "shorts" | "youtube" | "berriz";
@@ -583,26 +584,48 @@ function yearsFrom(videos: Array<{ date: string | null }>): string[] {
 
 function parseTime(value: string | null | undefined): number | null {
   if (!value) return null;
-  const parsed = Date.parse(value);
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed);
+  const normalized = hasZone
+    ? trimmed
+    : /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+      ? `${trimmed}T00:00:00+09:00`
+      : /^\d{4}-\d{2}-\d{2}T/.test(trimmed)
+        ? `${trimmed}+09:00`
+        : trimmed;
+  const parsed = Date.parse(normalized);
   return Number.isNaN(parsed) ? null : parsed;
 }
 
+function kstIsoDate(nowMs: number): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(nowMs));
+}
+
 function noticePublishedAt(notice: NoticePost, nowMs: number): string | null {
+  if (notice.published_at) return notice.published_at;
   const text = notice.published_text?.trim().toLowerCase() ?? "";
   if (/just now|방금/.test(text)) return new Date(nowMs).toISOString();
-  const match = text.match(/(\d+)\s*(second|minute|hour|초|분|시간)/);
+  const match = text.match(/(\d+)\s*(second|minute|hour|day|초|분|시간|일)/);
   if (match) {
     const count = Number(match[1]);
     const unit = match[2];
     const delta =
-      unit.startsWith("hour") || unit === "시간"
-        ? count * 3_600_000
-        : unit.startsWith("minute") || unit === "분"
-          ? count * 60_000
-          : count * 1_000;
+      unit.startsWith("day") || unit === "일"
+        ? count * 86_400_000
+        : unit.startsWith("hour") || unit === "시간"
+          ? count * 3_600_000
+          : unit.startsWith("minute") || unit === "분"
+            ? count * 60_000
+            : count * 1_000;
     return new Date(nowMs - delta).toISOString();
   }
-  return notice.date ? `${notice.date}T00:00:00` : null;
+  return notice.date ? `${notice.date}T00:00:00+09:00` : null;
 }
 
 function withinLastDay(publishedAt: string | null, date: string | null, today: string, nowMs: number): boolean {
@@ -626,15 +649,17 @@ function collectTodayFeed(
 ): FeedItem[] {
   const seen = new Set<string>();
   const items: FeedItem[] = [];
+  const kstToday = kstIsoDate(nowMs) || today;
   for (const notice of notices) {
     const publishedAt = noticePublishedAt(notice, nowMs);
-    if (!withinLastDay(publishedAt, notice.date, today, nowMs) || seen.has(notice.post_id)) continue;
+    if (!withinLastDay(publishedAt, notice.date, kstToday, nowMs) || seen.has(notice.post_id)) continue;
     seen.add(notice.post_id);
     items.push({ kind: "notice", notice, publishedAt });
   }
   const push = (video: Video, tab: SectionTab, label: string) => {
-    const publishedAt = feedTimes[video.video_id] ?? (video.date ? `${video.date}T00:00:00` : null);
-    if (!withinLastDay(publishedAt, video.date, today, nowMs) || seen.has(video.video_id)) return;
+    const publishedAt =
+      feedTimes[video.video_id] ?? video.published_at ?? (video.date ? `${video.date}T00:00:00+09:00` : null);
+    if (!withinLastDay(publishedAt, video.date, kstToday, nowMs) || seen.has(video.video_id)) return;
     seen.add(video.video_id);
     items.push({ kind: "video", video, tab, label, publishedAt });
   };
@@ -1727,7 +1752,7 @@ export function Gallery({
         ref={headerRef}
         className="sticky top-0 z-30 border-b border-white/10 bg-black shadow-[var(--shadow-card)]"
       >
-        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-7 pb-6 sm:px-6 sm:pt-9 sm:pb-8">
+        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-6 pb-5 sm:px-6 sm:pt-[1.9rem] sm:pb-[1.7rem]">
           <button
             type="button"
             onClick={resetToList}
@@ -1754,11 +1779,11 @@ export function Gallery({
               {todayFeed.length > 0 ? (
                 <section className="pt-5" aria-label="Today's feed">
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <p className="shrink-0 text-[11px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
+                    <p className="shrink-0 text-[13px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
                     <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
                       {FEED_FILTERS.map((filter, index) => (
                         <span key={filter.id} className="flex items-center gap-1.5">
-                          {index > 0 ? <span className="text-[10px] text-zinc-500">·</span> : null}
+                          {index > 0 ? <span className="text-[12px] text-zinc-500">·</span> : null}
                           <button
                             type="button"
                             aria-pressed={feedFilter === filter.id}
@@ -1802,13 +1827,13 @@ export function Gallery({
                                 <FeedThumb item={item} />
                               </button>
                               <span className="min-w-0">
-                                <span className="block text-[10px] tracking-[0.08em] text-zinc-500">
+                                <span className="block text-[12px] tracking-[0.08em] text-zinc-500">
                                   {formatRelativeTime(item.publishedAt, nowMs)}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => playFeedItem(item)}
-                                  className="mt-0.5 line-clamp-2 text-left text-[12px] leading-snug text-zinc-200"
+                                  className="mt-0.5 line-clamp-2 text-left text-[14px] leading-snug text-zinc-200"
                                 >
                                   {title}
                                 </button>
@@ -1819,13 +1844,13 @@ export function Gallery({
                                           key={name}
                                           type="button"
                                           onClick={() => focusArchiveMember(name, item)}
-                                          className="text-[11px] text-zinc-400 hover:text-zinc-100"
+                                          className="text-[13px] text-zinc-400 hover:text-zinc-100"
                                         >
                                           {name}
                                         </button>
                                       ))
                                     : people.names.map((name) => (
-                                        <span key={name} className="text-[11px] text-zinc-500">
+                                        <span key={name} className="text-[13px] text-zinc-500">
                                           {name}
                                         </span>
                                       ))}
@@ -1976,7 +2001,7 @@ export function Gallery({
                     onClose={closeSearch}
                     onQuery={setQuery}
                   />
-                  <p className="shrink-0 text-[12px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
+                  <p className="shrink-0 text-[15px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
                     총 {formatCount(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
@@ -2247,37 +2272,26 @@ export function Gallery({
           </div>
         ) : null}
 
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <p className="truncate text-[13px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-              {isOfficialSection(section)
-                ? filterActive
-                  ? `${filterParts.join(" · ")} · 총 ${section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length}개 영상`
-                  : `총 ${section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length}개 영상`
-                : filterActive
-                  ? `${filterParts.join(" · ")} · 총 ${filtered.length}개`
-                  : `${filtered.length}개 영상`}
-            </p>
-            {filterActive ? (
+        {filterActive || recentOnly || favoritesOnly ? (
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2">
+              {filterActive ? (
+                <p className="truncate text-[14px] font-medium tracking-tight text-[var(--text-muted)]">
+                  {filterParts.join(" · ")}
+                </p>
+              ) : null}
+            </div>
+            {recentOnly || favoritesOnly ? (
               <button
                 type="button"
-                onClick={resetFilters}
-                className="shrink-0 rounded-full border border-slate-200/70 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                onClick={recentOnly ? clearRecentHistory : clearFavoriteHistory}
+                className="shrink-0 text-[13px] font-medium text-slate-400 transition hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300"
               >
-                초기화 ↺
+                기록 비우기
               </button>
             ) : null}
           </div>
-          {recentOnly || favoritesOnly ? (
-            <button
-              type="button"
-              onClick={recentOnly ? clearRecentHistory : clearFavoriteHistory}
-              className="shrink-0 text-[11px] font-medium text-slate-400 transition hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300"
-            >
-              기록 비우기
-            </button>
-          ) : null}
-        </div>
+        ) : null}
 
         {section === "contents" && contentBucket === "notice" ? (
           visibleNotices.length === 0 ? (
@@ -2476,7 +2490,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:text-[13px]"
+      className="member-pill inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 text-[14px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2561,12 +2575,12 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className={`group-tile flex h-11 w-full items-center justify-center px-3 text-zinc-100 transition-all duration-300 sm:h-12 ${
+        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-zinc-100 transition-all duration-300 sm:h-[3.25rem] ${
           tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
         }`}
       >
-        <span className="flex items-center gap-2 text-[17px] font-extrabold tracking-tight sm:text-[19px]">
-          <span className="group-dot h-2.5 w-2.5 rounded-full" aria-hidden="true" />
+        <span className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight sm:text-[21px]">
+          <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
           {title}
         </span>
       </button>
@@ -2728,7 +2742,7 @@ function YearOption({
       type="button"
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center px-3 py-2 text-left text-[13px] transition ${
+      className={`flex w-full items-center px-3 py-2 text-left text-[15px] transition ${
         active
           ? "bg-slate-100 font-semibold text-slate-900 dark:bg-zinc-800 dark:text-zinc-50"
           : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
@@ -2753,7 +2767,7 @@ function WatchProgress({ ratio, color }: { ratio: number; color: string }) {
 
 function StarMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
       <path d="M12 3.4 14.6 9l6.2.6-4.7 4.1 1.4 6.1L12 16.8 6.5 19.8l1.4-6.1L3.2 9.6 9.4 9 12 3.4Z" />
     </svg>
   );
@@ -2761,14 +2775,14 @@ function StarMark() {
 
 function ClockMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
       <path d="M12 8v4.2L15 14" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function SearchMark({ className = "h-4 w-4" }: { className?: string }) {
+function SearchMark({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" />
@@ -2841,13 +2855,13 @@ function ExpandableSearch({
             value={query}
             autoFocus
             onChange={(event) => onQuery(event.target.value)}
-            className="h-full min-w-0 flex-1 bg-transparent px-3 text-[13px] text-[var(--text)] outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent px-3 text-[15px] text-[var(--text)] outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="검색 닫기"
-            className="mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:bg-white/10 hover:text-white"
+            className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:bg-white/10 hover:text-white"
           >
             ×
           </button>
@@ -2858,7 +2872,7 @@ function ExpandableSearch({
           onClick={onOpen}
           aria-label="검색 열기"
           aria-expanded={false}
-          className="flex h-[34px] w-[34px] items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
+          className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-zinc-300 transition hover:bg-white/10 hover:text-white"
         >
           <SearchMark />
         </button>
