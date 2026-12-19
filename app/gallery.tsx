@@ -2215,17 +2215,23 @@ export function Gallery({
                 onMember={isOfficialSection(section) ? selectContentMember : selectMember}
               />
               {section === "contents" ? (
-                <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="컨텐츠 분류">
-                  {CONTENT_BUCKETS.map((bucket) => (
-                    <button
-                      key={bucket.id}
-                      type="button"
-                      aria-pressed={contentBucket === bucket.id}
-                      onClick={() => selectContentBucket(bucket.id)}
-                      className={`toolbar-text ${contentBucket === bucket.id ? "is-active" : ""}`}
-                    >
-                      {bucket.label}
-                    </button>
+                <div className="content-bucket-bar mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="컨텐츠 분류">
+                  {CONTENT_BUCKETS.map((bucket, index) => (
+                    <span key={bucket.id} className="inline-flex items-center gap-1.5">
+                      {index === 1 ? (
+                        <span className="content-bucket-divider" aria-hidden="true">
+                          |
+                        </span>
+                      ) : null}
+                      <button
+                        type="button"
+                        aria-pressed={contentBucket === bucket.id}
+                        onClick={() => selectContentBucket(bucket.id)}
+                        className={`content-bucket-pill ${contentBucket === bucket.id ? "is-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    </span>
                   ))}
                 </div>
               ) : null}
