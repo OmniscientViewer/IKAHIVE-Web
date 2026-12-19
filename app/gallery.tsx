@@ -1047,6 +1047,7 @@ export function Gallery({
   );
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [autoplayNext, setAutoplayNext] = useState(true);
+  const [playlistReversed, setPlaylistReversed] = useState(false);
   const [playlistTab, setPlaylistTab] = useState<string | null>(() => {
     const initial =
       videos.find((video) => video.video_id === initialVideoId) ??
@@ -1070,6 +1071,8 @@ export function Gallery({
   const embedSeedRef = useRef<string | null>(playing?.video_id ?? null);
   const autoplayRef = useRef(autoplayNext);
   const playlistRef = useRef<Video[]>([]);
+  const playlistListRef = useRef<HTMLUListElement>(null);
+  const activePlaylistItemRef = useRef<HTMLLIElement>(null);
   const playingRef = useRef<Video | null>(playing);
   const toastTimerRef = useRef<number | null>(null);
   const resumeRef = useRef<string | null>(null);
@@ -1136,14 +1139,16 @@ export function Gallery({
 
   const watchPlaylist = useMemo(() => {
     if (!playing) return [];
-    return buildPlaylist(playing, catalog, sort, members);
-  }, [playing, catalog, sort, members]);
+    const list = buildPlaylist(playing, catalog, sort, members);
+    return playlistReversed ? [...list].reverse() : list;
+  }, [playing, catalog, sort, members, playlistReversed]);
   playlistRef.current = watchPlaylist;
 
   const playlist = useMemo(() => {
     if (!playing || !playlistTab) return [];
-    return buildPlaylistForTab(playlistTab, catalog, sort);
-  }, [playing, playlistTab, catalog, sort]);
+    const list = buildPlaylistForTab(playlistTab, catalog, sort);
+    return playlistReversed ? [...list].reverse() : list;
+  }, [playing, playlistTab, catalog, sort, playlistReversed]);
 
   const watchLabel = playing ? playlistSubject(playing, members) : "";
   const playlistTabs = playing ? playlistTabsFor(playing) : [];
@@ -1168,6 +1173,7 @@ export function Gallery({
     if (!playing) {
       setComments([]);
       setPlaylistTab(null);
+      setPlaylistReversed(false);
       return;
     }
     const stored = readJson<Record<string, CommentItem[]>>(COMMENTS_KEY, {});
@@ -1245,6 +1251,14 @@ export function Gallery({
     if (!playing) return;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [playing]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const frame = window.requestAnimationFrame(() => {
+      activePlaylistItemRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [playing, playlist, playlistReversed, playlistTab]);
 
   useEffect(() => {
     function isTypingTarget(target: EventTarget | null) {
@@ -2466,6 +2480,19 @@ export function Gallery({
                           재생목록 · ▶ {watchLabel}
                         </h2>
                         <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            aria-pressed={playlistReversed}
+                            aria-label="재생목록 역순"
+                            onClick={() => setPlaylistReversed((value) => !value)}
+                            className={`inline-flex h-6 items-center rounded-full border px-2 text-[10px] font-semibold tracking-tight transition-all duration-500 ${
+                              playlistReversed
+                                ? "border-[color-mix(in_srgb,var(--theme-glow)_45%,transparent)] bg-[color-mix(in_srgb,var(--theme-glow)_18%,#191c2b)] text-[var(--text)]"
+                                : "border-[var(--border)] bg-[var(--bg-chip)] text-[var(--text-muted)] hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)]"
+                            }`}
+                          >
+                            ⇅ 역순
+                          </button>
                           <span className="text-[11px] text-[var(--text-secondary)]">자동재생</span>
                           <button
                             type="button"
@@ -2514,7 +2541,7 @@ export function Gallery({
                         })}
                       </div>
                     </div>
-                    <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
+                    <ul ref={playlistListRef} className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
                       {playlist.map((video) => {
                         const active = video.video_id === playing.video_id;
                         const saved = progress[video.video_id];
@@ -2523,16 +2550,16 @@ export function Gallery({
                             ? Math.min(100, (saved.time / (saved.duration || video.duration || 1)) * 100)
                             : 0;
                         return (
-                          <li key={video.video_id}>
+                          <li key={video.video_id} ref={active ? activePlaylistItemRef : undefined}>
                             <button
                               type="button"
                               onClick={() => playVideo(video)}
-                              className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition ${
+                              className={`flex w-full items-center gap-2.5 rounded-xl border p-1.5 text-left transition ${
                                 active
                                   ? playingTone === "ive"
-                                    ? "bg-rose-400/15"
-                                    : "bg-sky-400/15"
-                                  : "hover:bg-[var(--bg-elevated)]"
+                                    ? "border-rose-300/50 bg-rose-400/15 shadow-[0_0_0_1px_rgb(251_113_133_/_0.16)]"
+                                    : "border-sky-300/50 bg-sky-400/15 shadow-[0_0_0_1px_rgb(125_211_252_/_0.16)]"
+                                  : "border-transparent hover:bg-[var(--bg-elevated)]"
                               }`}
                             >
                               <span className="relative aspect-video w-[136px] shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
@@ -2738,9 +2765,11 @@ export function Gallery({
         <button
           type="button"
           className="back-to-top"
+          aria-label="맨 위로"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          맨 위로 가기 ↑
+          <span aria-hidden="true">↑</span>
+          <span className="back-to-top-tip">맨 위로</span>
         </button>
       ) : null}
     </div>
