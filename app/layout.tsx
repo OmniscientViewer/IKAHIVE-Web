@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `(function(){try{document.documentElement.classList.remove("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.remove("dark")}})();`;
+const themeScript = `(function(){try{document.documentElement.classList.add("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.add("dark")}})();`;
 
 export default function RootLayout({
   children,
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link

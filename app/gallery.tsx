@@ -401,7 +401,7 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
         <div className="flex flex-wrap items-center gap-2">
           <TypeCapsule kind="notice" label="Notice" />
           {notice.group === "IVE" || notice.group === "KiiiKiii" ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-gray-200/80 bg-white/90 px-2 py-0.5 text-[11px] text-[#111827]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-2 py-0.5 text-[11px] text-[var(--text)]">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${notice.group === "IVE" ? "bg-sky-300" : "bg-pink-300"}`}
                 aria-hidden="true"
@@ -411,12 +411,12 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
           ) : null}
         </div>
         <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{noticeTitle(notice)}</h2>
-        <p className="whitespace-pre-wrap text-[13px] leading-6 text-[#374151]">{notice.text}</p>
+        <p className="whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-muted)]">{notice.text}</p>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={copyNoticeText}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95"
           >
             {copied ? "복사됨 ✓" : "본문 복사"}
           </button>
@@ -424,14 +424,14 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
             href={notice.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95"
           >
             유튜브 원문 보기 ↗
           </a>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[12px] text-[var(--text-muted)]">
           <span>{formatDate(notice.date)}</span>
-          <button type="button" onClick={onClose} className="text-[#374151] hover:text-[#111827]">
+          <button type="button" onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text)]">
             목록으로
           </button>
         </div>
@@ -443,7 +443,7 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
 function DescriptionText({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
   return (
-    <p className="whitespace-pre-wrap text-[13px] leading-6 text-[#374151]">
+    <p className="whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-muted)]">
       {parts.map((part, index) =>
         /^https?:\/\//.test(part) ? (
           <a
@@ -451,7 +451,7 @@ function DescriptionText({ text }: { text: string }) {
             href={part}
             target="_blank"
             rel="noreferrer"
-            className="break-all text-[#111827] underline-offset-2 hover:underline"
+            className="break-all text-[var(--text)] underline-offset-2 hover:underline"
           >
             {part}
           </a>
@@ -1797,7 +1797,7 @@ export function Gallery({
       <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-gray-200/80 bg-white/80 shadow-[var(--shadow-card)] backdrop-blur-xl"
+        className="sticky top-0 z-30 border-b border-[var(--header-line)] bg-[var(--header)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
         <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-6 pb-5 sm:px-6 sm:pt-[1.9rem] sm:pb-[1.7rem]">
           <button
@@ -1806,14 +1806,17 @@ export function Gallery({
             className="flex w-[min(100%,24rem)] flex-col items-center"
             aria-label="IKHIVE - IVE,KiiiKiii Archiving Site"
           >
-            <span className="site-logo-frame relative block aspect-[810/230] w-[min(100%,10.25rem)] overflow-hidden sm:w-[18.5rem]">
-              <img
-                src="/logo.png"
-                alt=""
-                className="site-logo-img pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
-              />
+            <span className="relative block w-[min(100%,10.25rem)] sm:w-[18.5rem]">
+              <span className="site-logo-aurora" aria-hidden="true" />
+              <span className="site-logo-frame relative block aspect-[810/230] w-full overflow-hidden">
+                <img
+                  src="/logo-clear.png"
+                  alt=""
+                  className="site-logo-img pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
+                />
+              </span>
             </span>
-            <span className="mt-2 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#111827] sm:text-[16px] sm:tracking-[0.2em]">
+            <span className="mt-2 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[var(--text)] sm:text-[16px] sm:tracking-[0.2em]">
               IVE,KiiiKiii Archiving Site
             </span>
           </button>
@@ -1821,7 +1824,7 @@ export function Gallery({
       </header>
 
         {focusMode ? null : (
-          <div className="relative z-20 border-b border-gray-200/80 bg-white/70 pb-4 backdrop-blur-xl">
+          <div className="relative z-20 border-b border-[var(--header-line)] bg-[var(--header)] pb-4 backdrop-blur-xl">
             <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
               <div id="archive-explorer" className="flex justify-center pt-10 pb-6 sm:pt-12" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
@@ -1872,7 +1875,7 @@ export function Gallery({
                 role="toolbar"
                 aria-label="정렬, 연도, 검색"
               >
-                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <div ref={yearMenuRef} className="relative">
                     <button
                       type="button"
@@ -1975,7 +1978,7 @@ export function Gallery({
                 </div>
               </div>
               {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
-                <div className="mt-3 rounded-xl border border-gray-200/80 bg-white/85 px-3 py-3">
+                <div className="series-panel glass-panel mt-3 backdrop-blur-xl">
                   {contentBucket === "original" && originalSeriesGroups && contentGroup === "all" ? (
                     <div className="flex flex-col gap-3">
                       {(
@@ -1983,10 +1986,16 @@ export function Gallery({
                           ["IVE", originalSeriesGroups.ive],
                           ["KiiiKiii", originalSeriesGroups.kiki],
                         ] as const
-                      ).map(([label, names]) =>
-                        names.length > 0 ? (
+                      )
+                        .filter(([, names]) => names.length > 0)
+                        .map(([label, names], index) => (
                           <div key={label}>
-                            <p className="mb-1.5 text-[12px] font-semibold tracking-[0.14em] text-[#374151]">
+                            {index > 0 ? <div className="series-rule" aria-hidden="true" /> : null}
+                            <p className="series-group-label">
+                              <span
+                                className={`series-dot ${label === "IVE" ? "is-ive" : "is-kiki"}`}
+                                aria-hidden="true"
+                              />
                               {label}
                             </p>
                             <div className="flex flex-wrap items-center gap-1.5">
@@ -1994,6 +2003,7 @@ export function Gallery({
                                 <Chip
                                   key={name}
                                   size="sm"
+                                  seriesGroup={label}
                                   active={contentCategoryFilter === name}
                                   onClick={() => selectContentCategory(name)}
                                 >
@@ -2002,21 +2012,38 @@ export function Gallery({
                               ))}
                             </div>
                           </div>
-                        ) : null,
-                      )}
+                        ))}
                     </div>
                   ) : (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {contentCategories.map((name) => (
-                        <Chip
-                          key={name}
-                          size="sm"
-                          active={contentCategoryFilter === name}
-                          onClick={() => selectContentCategory(name)}
-                        >
-                          {name}
-                        </Chip>
-                      ))}
+                    <div>
+                      {contentBucket === "original" && (contentGroup === "IVE" || contentGroup === "KiiiKiii") ? (
+                        <p className="series-group-label">
+                          <span
+                            className={`series-dot ${contentGroup === "IVE" ? "is-ive" : "is-kiki"}`}
+                            aria-hidden="true"
+                          />
+                          {contentGroup}
+                        </p>
+                      ) : null}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {contentCategories.map((name) => (
+                          <Chip
+                            key={name}
+                            size="sm"
+                            seriesGroup={
+                              contentBucket === "original"
+                                ? contentGroup === "IVE" || contentGroup === "KiiiKiii"
+                                  ? contentGroup
+                                  : seriesOwner(contents, name)
+                                : seriesOwner(contents, name)
+                            }
+                            active={contentCategoryFilter === name}
+                            onClick={() => selectContentCategory(name)}
+                          >
+                            {name}
+                          </Chip>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -2055,8 +2082,8 @@ export function Gallery({
                         onClick={() => toggleFavorite(playing.video_id)}
                         className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition active:scale-95 ${
                           favoriteSet.has(playing.video_id)
-                            ? "border-amber-200 bg-amber-50 text-amber-600"
-                            : "border-gray-200/80 bg-white/90 text-[#374151] hover:bg-white hover:text-[#111827]"
+                            ? "border-amber-300/40 bg-amber-400/15 text-amber-200"
+                            : "border-[var(--border)] bg-[var(--bg-chip)] text-[var(--text-muted)] hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)]"
                         }`}
                       >
                         ★ 찜하기
@@ -2065,7 +2092,7 @@ export function Gallery({
                         type="button"
                         onClick={sharePlaying}
                         aria-label="공유"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95"
                       >
                         🔗 공유
                       </button>
@@ -2084,7 +2111,7 @@ export function Gallery({
                         type="button"
                         onClick={() => playAdjacentVideo(-1)}
                         disabled={!adjacentVideos.prev}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         ◀ 이전 영상
                       </button>
@@ -2092,22 +2119,22 @@ export function Gallery({
                         type="button"
                         onClick={() => playAdjacentVideo(1)}
                         disabled={!adjacentVideos.next}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/90 px-3 text-[12px] font-medium text-[#374151] transition hover:bg-white hover:text-[#111827] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         다음 영상 ▶
                       </button>
                     </div>
-                    <div className="rounded-xl border border-gray-200/80 bg-white/85">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] backdrop-blur-xl">
                       <button
                         type="button"
                         onClick={() => setDescriptionOpen((open) => !open)}
                         aria-expanded={descriptionOpen}
-                        className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[13px] font-medium text-[#111827]"
+                        className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[13px] font-medium text-[var(--text)]"
                       >
                         <span>설명란 원문 보기 {descriptionOpen ? "▴" : "▾"}</span>
                       </button>
                       {descriptionOpen ? (
-                        <div className="border-t border-gray-200/80 px-3 py-3">
+                        <div className="border-t border-[var(--border)] px-3 py-3">
                           {playing.description?.trim() ? (
                             <DescriptionText text={playing.description} />
                           ) : (
@@ -2116,7 +2143,7 @@ export function Gallery({
                         </div>
                       ) : null}
                     </div>
-                    <div className="border-t border-gray-200/80 pt-4">
+                    <div className="border-t border-[var(--border)] pt-4">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-[14px] font-semibold tracking-tight">
                           댓글 {comments.length}
@@ -2135,8 +2162,8 @@ export function Gallery({
                               onClick={() => setCommentSort(value)}
                               className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
                                 commentSort === value
-                                  ? "bg-[#111827] text-white hover:bg-[#111827] hover:text-white"
-                                  : "text-[#374151] hover:bg-gray-100 hover:text-[#111827]"
+                                  ? "bg-[color-mix(in_srgb,var(--theme-glow)_22%,#191c2b)] text-[var(--text)] hover:bg-[color-mix(in_srgb,var(--theme-glow)_22%,#191c2b)] hover:text-[var(--text)]"
+                                  : "text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
                               }`}
                             >
                               {label}
@@ -2152,18 +2179,18 @@ export function Gallery({
                           value={nickname}
                           onChange={(event) => setNickname(event.target.value)}
                           placeholder="닉네임"
-                          className="h-10 w-full rounded-xl border border-gray-200/80 bg-[var(--search-bg)] px-3 text-sm text-[#111827] outline-none focus:border-gray-400"
+                          className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--search-bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[color-mix(in_srgb,var(--theme-glow)_55%,transparent)]"
                         />
                         <div className="flex gap-2">
                           <input
                             value={commentText}
                             onChange={(event) => setCommentText(event.target.value)}
                             placeholder="댓글 내용"
-                            className="h-10 min-w-0 flex-1 rounded-xl border border-gray-200/80 bg-[var(--search-bg)] px-3 text-sm text-[#111827] outline-none focus:border-gray-400"
+                            className="h-10 min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--search-bg)] px-3 text-sm text-[var(--text)] outline-none focus:border-[color-mix(in_srgb,var(--theme-glow)_55%,transparent)]"
                           />
                           <button
                             type="submit"
-                            className="h-10 shrink-0 rounded-xl bg-[#111827] px-4 text-[13px] font-medium text-white"
+                            className="h-10 shrink-0 rounded-xl bg-[color-mix(in_srgb,var(--theme-glow)_28%,#191c2b)] px-4 text-[13px] font-medium text-[var(--text)]"
                           >
                             등록
                           </button>
@@ -2174,7 +2201,7 @@ export function Gallery({
                           const liked = likedCommentIds.includes(item.id);
                           const mine = myCommentIds.includes(item.id);
                           return (
-                            <li key={item.id} className="rounded-xl bg-gray-50 px-3 py-2.5">
+                            <li key={item.id} className="rounded-xl bg-[var(--bg-elevated)] px-3 py-2.5">
                               <div className="flex items-start justify-between gap-2">
                                 <p className="text-[12px] font-semibold text-[var(--text)]">{item.nickname}</p>
                                 {mine ? (
@@ -2194,8 +2221,8 @@ export function Gallery({
                                 onClick={() => toggleLike(item.id)}
                                 className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] ${
                                   liked
-                                    ? "bg-sky-50 font-semibold text-sky-600"
-                                    : "text-[#374151] hover:bg-gray-100 hover:text-[#111827]"
+                                    ? "bg-sky-400/15 font-semibold text-sky-200"
+                                    : "text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
                                 }`}
                               >
                                 👍 {item.likes}
@@ -2210,7 +2237,7 @@ export function Gallery({
 
               <aside className="relative min-h-[22rem] lg:min-h-0 lg:self-stretch">
                   <div className="surface-card flex h-full max-h-[36rem] flex-col overflow-hidden rounded-2xl border shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:max-h-none">
-                    <div className="border-b border-gray-200/80 px-3 py-2">
+                    <div className="border-b border-[var(--border)] px-3 py-2">
                       <div className="flex items-center justify-between gap-2">
                         <h2 className="min-w-0 truncate text-[12px] font-semibold tracking-tight text-[var(--text)]">
                           재생목록 · ▶ {watchLabel}
@@ -2228,11 +2255,11 @@ export function Gallery({
                                 ? playingTone === "ive"
                                   ? "bg-rose-400"
                                   : "bg-sky-400"
-                                : "bg-gray-300"
+                                : "bg-slate-600"
                             }`}
                           >
                             <span
-                              className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition ${
+                              className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#f8fafc] shadow-sm transition ${
                                 autoplayNext ? "left-[1.125rem]" : "left-0.5"
                               }`}
                             />
@@ -2248,7 +2275,7 @@ export function Gallery({
                               type="button"
                               aria-pressed={active}
                               onClick={() => setPlaylistTab(tab)}
-                              className={`sig-tab inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200/80 bg-white/85 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-[#374151] transition-all duration-300 ${
+                              className={`sig-tab inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-[var(--text-muted)] transition-all duration-500 ${
                                 active || tab === protagonistName(playing, members) ? "is-lit" : ""
                               }`}
                               style={{
@@ -2280,12 +2307,12 @@ export function Gallery({
                               className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition ${
                                 active
                                   ? playingTone === "ive"
-                                    ? "bg-rose-50"
-                                    : "bg-sky-50"
-                                  : "hover:bg-gray-50"
+                                    ? "bg-rose-400/15"
+                                    : "bg-sky-400/15"
+                                  : "hover:bg-[var(--bg-elevated)]"
                               }`}
                             >
-                              <span className="relative aspect-video w-[136px] shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                              <span className="relative aspect-video w-[136px] shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
                                 <ThumbnailImage video={video} className="h-full w-full object-cover" />
                                 <span className="absolute top-1/2 left-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white">
                                   <PlayMark small />
@@ -2318,7 +2345,7 @@ export function Gallery({
                 </p>
               ) : null}
               {favoritesOnly ? (
-                <p className="text-[12px] tracking-tight text-[#374151]">
+                <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
                   즐겨찾기는 현재 브라우저에 자동 저장됩니다
                 </p>
               ) : null}
@@ -2327,7 +2354,7 @@ export function Gallery({
               <button
                 type="button"
                 onClick={recentOnly ? clearRecentHistory : clearFavoriteHistory}
-                className="shrink-0 text-[13px] font-medium text-[#374151] transition hover:text-[#111827]"
+                className="shrink-0 text-[13px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
               >
                 기록 비우기
               </button>
@@ -2482,7 +2509,7 @@ export function Gallery({
         ) : null}
       </main>
 
-      <footer className="relative z-10 mt-8 border-t border-gray-200/80">
+      <footer className="relative z-10 mt-8 border-t border-[var(--border)]">
         <div className="mx-auto max-w-5xl px-4 py-8 text-center sm:px-6">
           {lastUpdated ? (
             <p className="mb-1 text-[11px] tracking-tight text-[var(--text-muted)]">
@@ -2536,7 +2563,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap text-[#111827] sm:text-[15px]"
+      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap text-[var(--text)] sm:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2621,7 +2648,7 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-[#111827] sm:h-[3.25rem] ${
+        className={`group-tile flex h-12 w-full items-center justify-center px-3 text-[var(--text)] sm:h-[3.25rem] ${
           tone === "ive" ? "group-tile-ive" : "group-tile-kiki"
         }`}
       >
@@ -2691,7 +2718,7 @@ function SignatureBadge({
       type="button"
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/85 px-2.5 py-0.5 text-[13px] font-medium text-[#374151] transition-all duration-300 sm:text-[14px]"
+      className="sig-badge inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-2.5 py-0.5 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-500 sm:text-[14px]"
       style={{ ["--sig-color" as string]: signatureColor(name) === "#A1A1AA" ? "#94A3B8" : signatureColor(name) }}
     >
       <span className="sig-dot h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2700,33 +2727,13 @@ function SignatureBadge({
   );
 }
 
-const CHIP_LIT = {
-  rose: "theme-glow-active border-transparent text-[#111827]",
-  gold: "theme-glow-active border-transparent text-[#111827]",
-  sky: "theme-glow-active border-transparent text-[#111827]",
-  emerald: "theme-glow-active border-transparent text-[#111827]",
-  moon: "theme-glow-active border-transparent text-[#111827]",
-  lavender: "theme-glow-active border-transparent text-[#111827]",
-} as const;
-
-const CHIP_IDLE = {
-  rose: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
-  gold: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
-  sky: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
-  emerald:
-    "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
-  moon: "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
-  lavender:
-    "border-gray-200/80 bg-white/85 text-[#374151] hover:border-gray-300 hover:bg-white hover:text-[#111827]",
-} as const;
-
 function Chip({
   active,
   onClick,
   children,
   ariaExpanded,
   ariaLabel,
-  tone = "moon",
+  seriesGroup,
   size = "md",
 }: {
   active: boolean;
@@ -2734,7 +2741,7 @@ function Chip({
   children: React.ReactNode;
   ariaExpanded?: boolean;
   ariaLabel?: string;
-  tone?: keyof typeof CHIP_LIT;
+  seriesGroup?: "IVE" | "KiiiKiii" | null;
   size?: "md" | "sm";
 }) {
   return (
@@ -2743,10 +2750,11 @@ function Chip({
       aria-pressed={active}
       aria-expanded={ariaExpanded}
       aria-label={ariaLabel}
+      data-series-group={seriesGroup ?? undefined}
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border font-semibold whitespace-nowrap shadow-none backdrop-blur-md transition duration-200 ease-out active:scale-95 ${
+      className={`series-chip inline-flex shrink-0 items-center justify-center rounded-full border font-semibold whitespace-nowrap backdrop-blur-xl transition-all duration-500 active:scale-95 ${
         size === "sm" ? "h-[36px] gap-1.5 px-3 text-[14px]" : "min-h-9 gap-2.5 px-5 py-1.5 text-[15px]"
-      } ${active ? CHIP_LIT[tone] : CHIP_IDLE[tone]}`}
+      }`}
     >
       {children}
     </button>
@@ -2791,8 +2799,8 @@ function YearOption({
       onClick={onClick}
       className={`flex w-full items-center px-3 py-2 text-left text-[15px] transition ${
         active
-          ? "bg-gray-100 font-semibold text-[#111827]"
-          : "text-[#374151] hover:bg-gray-100 hover:text-[#111827]"
+          ? "bg-[var(--bg-elevated)] font-semibold text-[var(--text)]"
+          : "text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
       }`}
     >
       {children}
@@ -2861,7 +2869,7 @@ function EmptyArchive({
         <button
           type="button"
           onClick={onShowAll}
-          className="mt-4 text-[13px] font-medium text-[#111827] underline-offset-2 hover:underline"
+          className="mt-4 text-[13px] font-medium text-[var(--text)] underline-offset-2 hover:underline"
         >
           전체 아카이브 보기
         </button>
@@ -2908,7 +2916,7 @@ function ExpandableSearch({
             type="button"
             onClick={onClose}
             aria-label="검색 닫기"
-            className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#374151] transition hover:bg-gray-100 hover:text-[#111827]"
+            className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
           >
             ×
           </button>
@@ -2919,7 +2927,7 @@ function ExpandableSearch({
           onClick={onOpen}
           aria-label="검색 열기"
           aria-expanded={false}
-          className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-[#374151] transition hover:bg-gray-100 hover:text-[#111827]"
+          className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
         >
           <SearchMark />
         </button>
