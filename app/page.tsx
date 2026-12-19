@@ -23,6 +23,22 @@ function tabFromParams(value: string | string[] | undefined): SectionTab {
   return "berriz";
 }
 
+function firstParam(value: string | string[] | undefined): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function groupFromParams(value: string | string[] | undefined): "IVE" | "KiiiKiii" | null {
+  const group = firstParam(value);
+  return group === "IVE" || group === "KiiiKiii" ? group : null;
+}
+
+function membersFromParams(value: string | string[] | undefined): string[] {
+  return firstParam(value)
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
 function latestDate(videos: Array<{ date: string | null }>): string | null {
   return videos.reduce<string | null>((latest, video) => {
     if (!video.date) return latest;
@@ -87,7 +103,14 @@ export async function generateMetadata({
 export default async function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string | string[]; tab?: string | string[] }>;
+  searchParams: Promise<{
+    v?: string | string[];
+    tab?: string | string[];
+    group?: string | string[];
+    member?: string | string[];
+    year?: string | string[];
+    q?: string | string[];
+  }>;
 }) {
   const catalog = loadCatalog();
   const videos = await loadArchiveVideos();
@@ -111,6 +134,10 @@ export default async function HomePage({
         feedTimes={feedTimes}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
+        initialGroup={groupFromParams(params.group)}
+        initialMembers={membersFromParams(params.member)}
+        initialYear={firstParam(params.year)}
+        initialQuery={firstParam(params.q)}
         today={localIsoDate()}
         nowIso={new Date().toISOString()}
         lastUpdated={lastUpdated}

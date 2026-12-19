@@ -48,6 +48,9 @@ type ProgressMap = Record<string, { time: number; duration: number }>;
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
 const PAGE_SIZE = 24;
+const INITIAL_VISIBLE = 40;
+const LAST_VISIT_KEY = "archive-last-visit";
+const PREV_VISIT_SESSION_KEY = "archive-prev-visit";
 const FAVORITES_KEY = "archive-favorites";
 const PROGRESS_KEY = "archive-progress";
 const COMMENTS_KEY = "archive-comments";
@@ -400,6 +403,23 @@ function FeedThumb({ item }: { item: FeedItem }) {
 }
 
 function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => void }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyNoticeText() {
+    try {
+      await navigator.clipboard.writeText(notice.text);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = notice.text;
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  }
+
   return (
     <section className="surface-card mb-6 overflow-hidden rounded-2xl border" aria-label="공지">
       <div className={`notice-viewer-media ${notice.thumbnail_url ? "" : "is-text"}`.trim()}>
@@ -420,17 +440,54 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
         </div>
         <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{noticeTitle(notice)}</h2>
         <p className="whitespace-pre-wrap text-[13px] leading-6 text-zinc-300">{notice.text}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={copyNoticeText}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+          >
+            {copied ? "복사됨 ✓" : "본문 복사"}
+          </button>
+          <a
+            href={notice.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+          >
+            유튜브 원문 보기 ↗
+          </a>
+        </div>
         <div className="flex flex-wrap items-center gap-3 text-[12px] text-[var(--text-muted)]">
           <span>{formatDate(notice.date)}</span>
-          <a href={notice.url} target="_blank" rel="noreferrer" className="text-zinc-200 underline-offset-2 hover:underline">
-            Youtube에서 보기 ↗
-          </a>
           <button type="button" onClick={onClose} className="text-zinc-400 hover:text-zinc-200">
             목록으로
           </button>
         </div>
       </div>
     </section>
+  );
+}
+
+function DescriptionText({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return (
+    <p className="whitespace-pre-wrap text-[13px] leading-6 text-zinc-300">
+      {parts.map((part, index) =>
+        /^https?:\/\//.test(part) ? (
+          <a
+            key={`${part}-${index}`}
+            href={part}
+            target="_blank"
+            rel="noreferrer"
+            className="break-all text-zinc-100 underline-offset-2 hover:underline"
+          >
+            {part}
+          </a>
+        ) : (
+          <span key={`${index}-${part.slice(0, 12)}`}>{part}</span>
+        ),
+      )}
+    </p>
   );
 }
 
@@ -857,13 +914,45 @@ function playlistTabsFor(video: Video): string[] {
   return [];
 }
 
-function syncVideoParam(videoId: string | null, tab: SectionTab) {
+function parseMembersParam(value: string | null): string[] {
+  if (!value) return [];
+  const known = new Set<string>([...IVE_MEMBERS, ...KIIIKIII_MEMBERS]);
+  return value
+    .split(",")
+    .map((name) => name.trim())
+    .filter((name) => known.has(name));
+}
+
+function syncArchiveUrl({
+  videoId,
+  tab,
+  group,
+  members,
+  year,
+  query,
+}: {
+  videoId: string | null;
+  tab: SectionTab;
+  group: GroupFilter;
+  members: string[];
+  year: string;
+  query: string;
+}) {
   const url = new URL(window.location.href);
   if (videoId) url.searchParams.set("v", videoId);
   else url.searchParams.delete("v");
-  if (tab === "berriz") url.searchParams.delete("tab");
-  else url.searchParams.set("tab", tab);
-  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  url.searchParams.set("tab", tab);
+  if (group === "IVE" || group === "KiiiKiii") url.searchParams.set("group", group);
+  else url.searchParams.delete("group");
+  if (members.length > 0) url.searchParams.set("member", members.join(","));
+  else url.searchParams.delete("member");
+  if (year && year !== "all") url.searchParams.set("year", year);
+  else url.searchParams.delete("year");
+  if (query.trim()) url.searchParams.set("q", query.trim());
+  else url.searchParams.delete("q");
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== current) window.history.replaceState(null, "", next);
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -911,6 +1000,10 @@ export function Gallery({
   feedTimes,
   initialVideoId,
   initialTab,
+  initialGroup,
+  initialMembers,
+  initialYear,
+  initialQuery,
   today,
   nowIso,
   lastUpdated,
@@ -922,6 +1015,10 @@ export function Gallery({
   feedTimes: Record<string, string>;
   initialVideoId: string | null;
   initialTab: SectionTab;
+  initialGroup: "IVE" | "KiiiKiii" | null;
+  initialMembers: string[];
+  initialYear: string;
+  initialQuery: string;
   today: string;
   nowIso: string;
   lastUpdated: string | null;
@@ -940,20 +1037,30 @@ export function Gallery({
     if (initialYoutube && !initialBerriz) return "youtube";
     return "berriz";
   });
-  const [group, setGroup] = useState<GroupFilter>("all");
-  const [members, setMembers] = useState<string[]>([]);
-  const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(null);
-  const [contentGroup, setContentGroup] = useState<GroupFilter>("all");
+  const officialInitial = initialTab === "contents" || initialTab === "shorts";
+  const restoredMembers = initialMembers.filter((name) => memberGroup(name));
+  const restoredGroup =
+    initialGroup ??
+    (restoredMembers[0] ? memberGroup(restoredMembers[0]) : null) ??
+    "all";
+  const [group, setGroup] = useState<GroupFilter>(officialInitial ? "all" : restoredGroup);
+  const [members, setMembers] = useState<string[]>(officialInitial ? [] : restoredMembers);
+  const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(
+    !officialInitial && restoredGroup !== "all" && restoredMembers.length === 0 ? restoredGroup : null,
+  );
+  const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
-  const [contentMembers, setContentMembers] = useState<string[]>([]);
-  const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
-  const [year, setYear] = useState("all");
-  const [query, setQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [contentMembers, setContentMembers] = useState<string[]>(officialInitial ? restoredMembers : []);
+  const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(
+    officialInitial && restoredGroup !== "all" && restoredMembers.length === 0 ? restoredGroup : null,
+  );
+  const [year, setYear] = useState(initialYear || "all");
+  const [query, setQuery] = useState(initialQuery);
+  const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [recentOnly, setRecentOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -1012,6 +1119,8 @@ export function Gallery({
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [feedOpen, setFeedOpen] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [visitNewCount, setVisitNewCount] = useState(0);
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
   const feedStripRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     setNowMs(Date.now());
@@ -1101,8 +1210,110 @@ export function Gallery({
   }, [playing]);
 
   useEffect(() => {
-    syncVideoParam(playing?.video_id ?? null, section);
-  }, [playing, section]);
+    const official = isOfficialSection(section);
+    syncArchiveUrl({
+      videoId: playing?.video_id ?? null,
+      tab: section,
+      group: official ? contentGroup : group,
+      members: official ? contentMembers : members,
+      year,
+      query,
+    });
+  }, [playing, section, group, members, contentGroup, contentMembers, year, query]);
+
+  useEffect(() => {
+    function applyUrlState() {
+      const params = new URLSearchParams(window.location.search);
+      const nextTab = params.get("tab");
+      const tab: SectionTab =
+        nextTab === "contents" || nextTab === "shorts" || nextTab === "youtube" || nextTab === "berriz"
+          ? nextTab
+          : "berriz";
+      const nextMembers = parseMembersParam(params.get("member"));
+      const nextGroupRaw = params.get("group");
+      const nextGroup: GroupFilter =
+        nextGroupRaw === "IVE" || nextGroupRaw === "KiiiKiii"
+          ? nextGroupRaw
+          : nextMembers[0]
+            ? (memberGroup(nextMembers[0]) ?? "all")
+            : "all";
+      const official = tab === "contents" || tab === "shorts";
+      setSection(tab);
+      if (official) {
+        setContentGroup(nextGroup);
+        setContentMembers(nextMembers);
+        setContentGroupOnly(nextGroup !== "all" && nextMembers.length === 0 ? nextGroup : null);
+        setGroup("all");
+        setMembers([]);
+        setGroupOnly(null);
+      } else {
+        setGroup(nextGroup);
+        setMembers(nextMembers);
+        setGroupOnly(nextGroup !== "all" && nextMembers.length === 0 ? nextGroup : null);
+        setContentGroup("all");
+        setContentMembers([]);
+        setContentGroupOnly(null);
+      }
+      setYear(params.get("year") || "all");
+      const nextQuery = params.get("q") ?? "";
+      setQuery(nextQuery);
+      setSearchOpen(Boolean(nextQuery));
+      const videoId = params.get("v");
+      if (!videoId) {
+        setPlaying(null);
+        return;
+      }
+      const found =
+        videos.find((item) => item.video_id === videoId) ??
+        youtubeLives.find((item) => item.video_id === videoId) ??
+        contents.find((item) => item.video_id === videoId) ??
+        null;
+      setPlaying(found);
+    }
+    window.addEventListener("popstate", applyUrlState);
+    return () => window.removeEventListener("popstate", applyUrlState);
+  }, [videos, youtubeLives, contents]);
+
+  useEffect(() => {
+    let previous = 0;
+    try {
+      const sessionPrev = sessionStorage.getItem(PREV_VISIT_SESSION_KEY);
+      if (sessionPrev) {
+        previous = Date.parse(sessionPrev) || 0;
+      } else {
+        const stored = localStorage.getItem(LAST_VISIT_KEY);
+        previous = Date.parse(stored ?? "") || 0;
+        if (stored) sessionStorage.setItem(PREV_VISIT_SESSION_KEY, stored);
+      }
+    } catch {
+      previous = 0;
+    }
+    if (previous) {
+      const seen = new Set<string>();
+      let count = 0;
+      const consider = (video: Video) => {
+        if (seen.has(video.video_id)) return;
+        seen.add(video.video_id);
+        const stamp = parseTime(
+          feedTimes[video.video_id] ?? video.published_at ?? (video.date ? `${video.date}T00:00:00+09:00` : null),
+        );
+        if (stamp != null && stamp > previous) count += 1;
+      };
+      uniqueByVideoId(contents).forEach(consider);
+      youtubeLives.forEach(consider);
+      videos.forEach(consider);
+      setVisitNewCount(count);
+    }
+    try {
+      localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString());
+    } catch {
+      /* ignore quota / private mode */
+    }
+  }, [contents, youtubeLives, videos, feedTimes]);
+
+  useEffect(() => {
+    setDescriptionOpen(false);
+  }, [playing?.video_id]);
 
   useEffect(() => {
     if (!playing) return;
@@ -1384,7 +1595,7 @@ export function Gallery({
   ]);
 
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(INITIAL_VISIBLE);
   }, [
     section,
     group,
@@ -1415,6 +1626,22 @@ export function Gallery({
     );
     observer.observe(node);
     return () => observer.disconnect();
+  }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket]);
+
+  useEffect(() => {
+    const total = section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length;
+    if (visibleCount >= total) return;
+    let cancelled = false;
+    const bump = () => {
+      if (!cancelled) setVisibleCount((current) => Math.min(total, current + INITIAL_VISIBLE));
+    };
+    const canIdle = typeof window.requestIdleCallback === "function";
+    const handle = canIdle ? window.requestIdleCallback(bump, { timeout: 500 }) : window.setTimeout(bump, 80);
+    return () => {
+      cancelled = true;
+      if (canIdle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+    };
   }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket]);
 
   const sortedComments = useMemo(() => {
@@ -1668,6 +1895,21 @@ export function Gallery({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const adjacentVideos = useMemo(() => {
+    if (!playing) return { prev: null as Video | null, next: null as Video | null };
+    const index = filtered.findIndex((video) => video.video_id === playing.video_id);
+    if (index < 0) return { prev: null, next: null };
+    return {
+      prev: index > 0 ? filtered[index - 1] : null,
+      next: index < filtered.length - 1 ? filtered[index + 1] : null,
+    };
+  }, [playing, filtered]);
+
+  function playAdjacentVideo(direction: -1 | 1) {
+    const next = direction < 0 ? adjacentVideos.prev : adjacentVideos.next;
+    if (next) playVideo(next);
+  }
+
   function playFeedItem(item: FeedItem) {
     setQuery("");
     setSearchOpen(false);
@@ -1697,10 +1939,7 @@ export function Gallery({
 
   async function sharePlaying() {
     if (!playing) return;
-    const url =
-      section === "berriz"
-        ? `${window.location.origin}/?v=${playing.video_id}`
-        : `${window.location.origin}/?tab=${section}&v=${playing.video_id}`;
+    const url = window.location.href;
     try {
       await navigator.clipboard.writeText(url);
       setToast(true);
@@ -1852,7 +2091,14 @@ export function Gallery({
               {todayFeed.length > 0 ? (
                 <section className="pt-5" aria-label="Today's feed">
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <p className="shrink-0 text-[15px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <p className="shrink-0 text-[15px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
+                      {visitNewCount > 0 ? (
+                        <span className="rounded-full border border-amber-200/30 bg-amber-300/10 px-2 py-0.5 text-[11px] font-medium tracking-tight text-amber-100">
+                          방문 이후 새 떡밥 {visitNewCount}건
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
                       {FEED_FILTERS.map((filter, index) => (
                         <span key={filter.id} className="flex items-center gap-1.5">
@@ -2181,6 +2427,43 @@ export function Gallery({
                       >
                         [유튜브에서 직접 보기 ↗]
                       </a>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => playAdjacentVideo(-1)}
+                        disabled={!adjacentVideos.prev}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                      >
+                        ◀ 이전 영상
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => playAdjacentVideo(1)}
+                        disabled={!adjacentVideos.next}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50 px-3 text-[12px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/70 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                      >
+                        다음 영상 ▶
+                      </button>
+                    </div>
+                    <div className="rounded-xl border border-white/10 bg-white/[0.02]">
+                      <button
+                        type="button"
+                        onClick={() => setDescriptionOpen((open) => !open)}
+                        aria-expanded={descriptionOpen}
+                        className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[13px] font-medium text-zinc-200"
+                      >
+                        <span>설명란 원문 보기 {descriptionOpen ? "▴" : "▾"}</span>
+                      </button>
+                      {descriptionOpen ? (
+                        <div className="border-t border-white/10 px-3 py-3">
+                          {playing.description?.trim() ? (
+                            <DescriptionText text={playing.description} />
+                          ) : (
+                            <p className="text-[13px] text-[var(--text-muted)]">저장된 설명란이 없습니다.</p>
+                          )}
+                        </div>
+                      ) : null}
                     </div>
                     <div className="border-t border-slate-200/70 pt-4 dark:border-zinc-700/70">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
