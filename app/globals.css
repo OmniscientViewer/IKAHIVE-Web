@@ -777,7 +777,8 @@
   color: #f8fafc;
 }
 
-.fav-star-btn {
+.fav-star-btn,
+.watch-later-btn {
   position: relative;
   overflow: visible;
 }
@@ -785,21 +786,41 @@
 .icon-tool.fav-star-btn.is-active,
 .player-fav-btn.is-active,
 .active-filter-chip.is-favorite {
-  color: #f3e6c4;
-  border-color: rgb(232 213 163 / 0.42);
-  background: rgb(232 213 163 / 0.12);
+  color: #f4a8b8;
+  border-color: rgb(244 168 184 / 0.42);
+  background: rgb(244 168 184 / 0.12);
   box-shadow:
-    0 0 12px rgb(232 213 163 / 0.28),
-    0 0 10px rgb(226 232 240 / 0.16);
+    0 0 12px rgb(244 168 184 / 0.28),
+    0 0 10px rgb(251 207 232 / 0.16);
 }
 
 .icon-tool.fav-star-btn.is-active {
-  border: 1px solid rgb(232 213 163 / 0.42);
+  border: 1px solid rgb(244 168 184 / 0.42);
   border-radius: 9999px;
 }
 
 .icon-tool.fav-star-btn.is-active:hover {
-  color: #f3e6c4;
+  color: #f4a8b8;
+}
+
+.icon-tool.watch-later-btn.is-active,
+.player-fav-btn.is-watch-later-active,
+.active-filter-chip.is-watch-later {
+  color: #c4b5fd;
+  border-color: rgb(196 181 253 / 0.42);
+  background: rgb(196 181 253 / 0.12);
+  box-shadow:
+    0 0 12px rgb(196 181 253 / 0.28),
+    0 0 10px rgb(226 232 240 / 0.16);
+}
+
+.icon-tool.watch-later-btn.is-active {
+  border: 1px solid rgb(196 181 253 / 0.42);
+  border-radius: 9999px;
+}
+
+.icon-tool.watch-later-btn.is-active:hover {
+  color: #c4b5fd;
 }
 
 .player-fav-btn {
@@ -829,28 +850,41 @@
   transform: scale(0.95);
 }
 
-.fav-star-chip {
+.fav-star-chip,
+.watch-later-chip {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #f3e6c4;
-  filter: drop-shadow(0 0 6px rgb(232 213 163 / 0.45)) drop-shadow(0 0 4px rgb(226 232 240 / 0.28));
 }
 
-.active-filter-chip.is-favorite {
+.fav-star-chip {
+  color: #f4a8b8;
+  filter: drop-shadow(0 0 6px rgb(244 168 184 / 0.45)) drop-shadow(0 0 4px rgb(251 207 232 / 0.28));
+}
+
+.watch-later-chip {
+  color: #c4b5fd;
+  filter: drop-shadow(0 0 6px rgb(196 181 253 / 0.45)) drop-shadow(0 0 4px rgb(226 232 240 / 0.28));
+}
+
+.active-filter-chip.is-favorite,
+.active-filter-chip.is-watch-later {
   position: relative;
   overflow: visible;
   padding-left: 0.55rem;
 }
 
-.active-filter-chip.is-favorite .fav-star-tip {
+.active-filter-chip.is-favorite .fav-star-tip,
+.active-filter-chip.is-watch-later .fav-star-tip {
   bottom: auto;
   top: calc(100% + 0.4rem);
 }
 
 .active-filter-chip.is-favorite:hover .fav-star-tip,
-.active-filter-chip.is-favorite:focus-within .fav-star-tip {
+.active-filter-chip.is-favorite:focus-within .fav-star-tip,
+.active-filter-chip.is-watch-later:hover .fav-star-tip,
+.active-filter-chip.is-watch-later:focus-within .fav-star-tip {
   opacity: 1;
 }
 
@@ -878,7 +912,10 @@
 
 .fav-star-btn:hover .fav-star-tip,
 .fav-star-btn:focus .fav-star-tip,
-.fav-star-btn:focus-visible .fav-star-tip {
+.fav-star-btn:focus-visible .fav-star-tip,
+.watch-later-btn:hover .fav-star-tip,
+.watch-later-btn:focus .fav-star-tip,
+.watch-later-btn:focus-visible .fav-star-tip {
   opacity: 1;
 }
 

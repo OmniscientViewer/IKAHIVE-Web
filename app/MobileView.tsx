@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
+  BookmarkMark,
+  HeartMark,
   ThumbBadge,
   thumbKindFor,
   type ContentBucket,
@@ -108,6 +110,8 @@ export function MobileView({
   viewingNotice,
   favorites,
   favoritesOnly,
+  watchLater,
+  watchLaterOnly,
   today,
   lastUpdated,
   themeGlow,
@@ -130,6 +134,8 @@ export function MobileView({
   canPlayNext,
   onToggleFavorite,
   onFavorites,
+  onToggleWatchLater,
+  onWatchLater,
   onOpenNotice,
   onCloseNotice,
   onReset,
@@ -152,6 +158,8 @@ export function MobileView({
   viewingNotice: NoticePost | null;
   favorites: string[];
   favoritesOnly: boolean;
+  watchLater: string[];
+  watchLaterOnly: boolean;
   today: string;
   lastUpdated: string | null;
   themeGlow: string;
@@ -174,6 +182,8 @@ export function MobileView({
   canPlayNext: boolean;
   onToggleFavorite: (videoId: string) => void;
   onFavorites: () => void;
+  onToggleWatchLater: (videoId: string) => void;
+  onWatchLater: () => void;
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
   onReset: () => void;
@@ -189,7 +199,8 @@ export function MobileView({
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
-  const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly;
+  const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
+  const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly;
   const shortsOpen = Boolean(playing && (section === "shorts" || isShortVideo(playing)));
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const listVideos = videos.slice(0, visibleCount);
@@ -274,13 +285,18 @@ export function MobileView({
     window.setTimeout(() => setCopied(false), 1400);
   }
 
-  function handleTab(next: SectionTab | "favorites") {
+  function handleTab(next: SectionTab | "favorites" | "watchLater") {
     if (next === "favorites") {
       if (favoritesOnly) window.scrollTo({ top: 0, behavior: "smooth" });
       else onFavorites();
       return;
     }
-    if (!favoritesOnly && section === next) {
+    if (next === "watchLater") {
+      if (watchLaterOnly) window.scrollTo({ top: 0, behavior: "smooth" });
+      else onWatchLater();
+      return;
+    }
+    if (!favoritesOnly && !watchLaterOnly && section === next) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -337,6 +353,30 @@ export function MobileView({
             >
               다음 영상 ›
             </button>
+            <span className="ml-auto inline-flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="좋아요"
+                title="좋아요"
+                onClick={() => onToggleFavorite(playing.video_id)}
+                className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
+                  favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-slate-300"
+                }`}
+              >
+                <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="나중에 볼 동영상"
+                title="나중에 볼 동영상"
+                onClick={() => onToggleWatchLater(playing.video_id)}
+                className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
+                  watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-slate-300"
+                }`}
+              >
+                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
+              </button>
+            </span>
           </div>
         </div>
       ) : null}
@@ -503,7 +543,9 @@ export function MobileView({
             </ul>
           )
         ) : listVideos.length === 0 ? (
-          <p className="py-16 text-center text-[13px] text-slate-400">조건에 맞는 영상이 없습니다.</p>
+          <p className="py-16 text-center text-[13px] text-slate-400">
+            {favoritesOnly ? "좋아요한 영상이 없습니다." : watchLaterOnly ? "나중에 볼 동영상이 없습니다." : "조건에 맞는 영상이 없습니다."}
+          </p>
         ) : viewMode === "card" ? (
           <ul className={section === "shorts" ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-4"}>
             {listVideos.map((video) => (
@@ -513,8 +555,11 @@ export function MobileView({
                   section={section}
                   today={today}
                   favorite={favoriteSet.has(video.video_id)}
+                  watchLater={watchLaterSet.has(video.video_id)}
                   onPlay={() => openVideo(video)}
                   onMore={() => setSheet({ kind: "video", video })}
+                  onToggleFavorite={() => onToggleFavorite(video.video_id)}
+                  onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
                 />
               </li>
             ))}
@@ -527,8 +572,12 @@ export function MobileView({
                   video={video}
                   section={section}
                   today={today}
+                  favorite={favoriteSet.has(video.video_id)}
+                  watchLater={watchLaterSet.has(video.video_id)}
                   onPlay={() => openVideo(video)}
                   onMore={() => setSheet({ kind: "video", video })}
+                  onToggleFavorite={() => onToggleFavorite(video.video_id)}
+                  onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
                 />
               </li>
             ))}
@@ -546,12 +595,13 @@ export function MobileView({
         className="fixed right-0 bottom-0 left-0 z-40 border-t border-white/10 bg-[rgb(17_19_31_/_0.88)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
         aria-label="모바일 하단 메뉴"
       >
-        <div className="grid h-12 grid-cols-5">
-          <TabButton active={!favoritesOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
-          <TabButton active={!favoritesOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-          <TabButton active={!favoritesOnly && section === "youtube"} label="YT Live" icon="live" onClick={() => handleTab("youtube")} />
-          <TabButton active={!favoritesOnly && section === "berriz"} label="Berriz" icon="berriz" onClick={() => handleTab("berriz")} />
-          <TabButton active={favoritesOnly} label="★" icon="star" onClick={() => handleTab("favorites")} />
+        <div className="grid h-12 grid-cols-6">
+          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
+          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
+          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="YT Live" icon="live" onClick={() => handleTab("youtube")} />
+          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "berriz"} label="Berriz" icon="berriz" onClick={() => handleTab("berriz")} />
+          <TabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
+          <TabButton active={watchLaterOnly} label="나중에" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
         </div>
       </nav>
 
@@ -663,10 +713,16 @@ export function MobileView({
               <>
                 <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
                 <SheetAction
-                  label={favoriteSet.has(sheet.video.video_id) ? "찜 해제" : "찜하기"}
+                  label={favoriteSet.has(sheet.video.video_id) ? "좋아요 해제" : "좋아요"}
                   onClick={() => onToggleFavorite(sheet.video.video_id)}
                 >
-                  ★
+                  <HeartMark filled={favoriteSet.has(sheet.video.video_id)} className="h-4 w-4" />
+                </SheetAction>
+                <SheetAction
+                  label={watchLaterSet.has(sheet.video.video_id) ? "나중에 볼 동영상 해제" : "나중에 볼 동영상"}
+                  onClick={() => onToggleWatchLater(sheet.video.video_id)}
+                >
+                  <BookmarkMark filled={watchLaterSet.has(sheet.video.video_id)} className="h-4 w-4" />
                 </SheetAction>
                 <SheetAction
                   label="YouTube에서 열기"
@@ -723,6 +779,30 @@ export function MobileView({
             >
               다음 영상 ›
             </button>
+            <span className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="좋아요"
+                title="좋아요"
+                onClick={() => onToggleFavorite(playing.video_id)}
+                className={`flex h-8 w-8 items-center justify-center rounded-full bg-black/55 ${
+                  favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-white"
+                }`}
+              >
+                <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="나중에 볼 동영상"
+                title="나중에 볼 동영상"
+                onClick={() => onToggleWatchLater(playing.video_id)}
+                className={`flex h-8 w-8 items-center justify-center rounded-full bg-black/55 ${
+                  watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-white"
+                }`}
+              >
+                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
+              </button>
+            </span>
           </div>
           {videos.map((video, index) => (
             <section
@@ -764,14 +844,22 @@ function VideoRow({
   video,
   section,
   today,
+  favorite,
+  watchLater,
   onPlay,
   onMore,
+  onToggleFavorite,
+  onToggleWatchLater,
 }: {
   video: Video;
   section: SectionTab;
   today: string;
+  favorite: boolean;
+  watchLater: boolean;
   onPlay: () => void;
   onMore: () => void;
+  onToggleFavorite: () => void;
+  onToggleWatchLater: () => void;
 }) {
   const parsed = splitTitleHashtags(video.title);
   const names = memberNames(video);
@@ -807,9 +895,29 @@ function VideoRow({
           </span>
         </span>
       </button>
-      <button type="button" aria-label="더보기" onClick={onMore} className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center text-slate-400">
-        ⋮
-      </button>
+      <span className="mt-1 flex shrink-0 flex-col items-center">
+        <button
+          type="button"
+          aria-label="좋아요"
+          title="좋아요"
+          onClick={onToggleFavorite}
+          className={`flex h-7 w-7 items-center justify-center ${favorite ? "text-[#f4a8b8]" : "text-slate-400"}`}
+        >
+          <HeartMark filled={favorite} className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="나중에 볼 동영상"
+          title="나중에 볼 동영상"
+          onClick={onToggleWatchLater}
+          className={`flex h-7 w-7 items-center justify-center ${watchLater ? "text-[#c4b5fd]" : "text-slate-400"}`}
+        >
+          <BookmarkMark filled={watchLater} className="h-4 w-4" />
+        </button>
+        <button type="button" aria-label="더보기" onClick={onMore} className="flex h-7 w-7 items-center justify-center text-slate-400">
+          ⋮
+        </button>
+      </span>
     </div>
   );
 }
@@ -819,15 +927,21 @@ function VideoCard({
   section,
   today,
   favorite,
+  watchLater,
   onPlay,
   onMore,
+  onToggleFavorite,
+  onToggleWatchLater,
 }: {
   video: Video;
   section: SectionTab;
   today: string;
   favorite: boolean;
+  watchLater: boolean;
   onPlay: () => void;
   onMore: () => void;
+  onToggleFavorite: () => void;
+  onToggleWatchLater: () => void;
 }) {
   const parsed = splitTitleHashtags(video.title);
   const names = memberNames(video);
@@ -851,12 +965,31 @@ function VideoCard({
           <span className="truncate">
             {kind.label} · {names.join(", ") || video.group || "그룹"} · {formatDate(video.date)}
             {video.date === today ? " · NEW" : ""}
-            {favorite ? " · ★" : ""}
           </span>
         </span>
-        <button type="button" aria-label="더보기" onClick={onMore} className="flex h-8 w-8 items-center justify-center">
-          ⋮
-        </button>
+        <span className="flex shrink-0 items-center">
+          <button
+            type="button"
+            aria-label="좋아요"
+            title="좋아요"
+            onClick={onToggleFavorite}
+            className={`flex h-8 w-8 items-center justify-center ${favorite ? "text-[#f4a8b8]" : "text-slate-400"}`}
+          >
+            <HeartMark filled={favorite} className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            aria-label="나중에 볼 동영상"
+            title="나중에 볼 동영상"
+            onClick={onToggleWatchLater}
+            className={`flex h-8 w-8 items-center justify-center ${watchLater ? "text-[#c4b5fd]" : "text-slate-400"}`}
+          >
+            <BookmarkMark filled={watchLater} className="h-4 w-4" />
+          </button>
+          <button type="button" aria-label="더보기" onClick={onMore} className="flex h-8 w-8 items-center justify-center">
+            ⋮
+          </button>
+        </span>
       </div>
     </article>
   );
@@ -983,33 +1116,44 @@ function TabButton({
   active,
   label,
   icon,
+  filled = false,
   onClick,
 }: {
   active: boolean;
   label: string;
-  icon: "contents" | "shorts" | "live" | "berriz" | "star";
+  icon: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
+  filled?: boolean;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${active ? "text-white" : "text-slate-400"}`}
+      aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
+      title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
+      className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${
+        active ? (icon === "heart" ? "text-[#f4a8b8]" : icon === "bookmark" ? "text-[#c4b5fd]" : "text-white") : "text-slate-400"
+      }`}
     >
-      <TabIcon name={icon} />
+      <TabIcon name={icon} filled={filled} />
       {label}
     </button>
   );
 }
 
-function TabIcon({ name }: { name: "contents" | "shorts" | "live" | "berriz" | "star" }) {
+function TabIcon({
+  name,
+  filled = false,
+}: {
+  name: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
+  filled?: boolean;
+}) {
   const className = "h-4 w-4";
-  if (name === "star") {
-    return (
-      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-        <path d="M12 3.6 14.5 9l5.9.5-4.5 3.8 1.4 5.7L12 16.8 6.7 19l1.4-5.7L3.6 9.5 9.5 9 12 3.6Z" />
-      </svg>
-    );
+  if (name === "heart") {
+    return <HeartMark filled={filled} className={className} />;
+  }
+  if (name === "bookmark") {
+    return <BookmarkMark filled={filled} className={className} />;
   }
   if (name === "shorts") {
     return (
