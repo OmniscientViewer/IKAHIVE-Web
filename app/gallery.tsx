@@ -2456,7 +2456,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap text-[var(--text)] sm:text-[15px]"
+      className="member-pill glass-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-1.5 text-center text-[14px] font-medium whitespace-nowrap text-[var(--text)] sm:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -2540,16 +2540,16 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className="group-tile flex h-12 w-full items-center justify-start px-3 text-[var(--text)] sm:h-[3.25rem] sm:px-4"
+        className="group-tile flex h-12 w-full items-center justify-center px-3 text-center text-[var(--text)] sm:h-[3.25rem] sm:px-4"
       >
-        <span className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight sm:text-[21px]">
+        <span className="flex items-center justify-center gap-2 text-center text-[19px] font-extrabold tracking-tight sm:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
           {title}
         </span>
       </button>
       <div className="group-card-divider" />
-      <div className="flex flex-1 flex-col justify-center gap-1.5 px-2 py-2.5 sm:gap-2 sm:px-3 sm:py-3">
-        <div className="grid grid-cols-3 gap-1.5">
+      <div className="flex flex-1 flex-col items-center justify-center gap-1.5 px-2 py-2.5 text-center sm:gap-2 sm:px-3 sm:py-3">
+        <div className="grid w-full grid-cols-3 justify-items-center gap-1.5">
           {topRow.map((name) => (
             <MemberPill
               key={name}
@@ -2561,7 +2561,7 @@ function GroupCard({
           ))}
         </div>
         {tone === "ive" ? (
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid w-full grid-cols-3 justify-items-center gap-1.5">
             {bottomRow.map((name) => (
               <MemberPill
                 key={name}
@@ -2573,7 +2573,7 @@ function GroupCard({
             ))}
           </div>
         ) : (
-          <div className="flex justify-center gap-1.5">
+          <div className="flex w-full items-center justify-center gap-1.5">
             {bottomRow.map((name) => (
               <div key={name} className="w-[calc((100%-0.75rem)/3)]">
                 <MemberPill

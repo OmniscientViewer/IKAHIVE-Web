@@ -822,8 +822,15 @@ body {
 }
 
 body {
-  font-family: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: Pretendard, "Pretendard Variable", "Noto Sans KR", sans-serif;
   letter-spacing: -0.01em;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 button,
