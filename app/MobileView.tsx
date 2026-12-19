@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   BookmarkMark,
   HeartMark,
+  NewThumbBadge,
   SearchMark,
+  ShareMark,
   ThumbBadge,
   thumbKindFor,
   type ContentBucket,
@@ -137,6 +139,7 @@ export function MobileView({
   onFavorites,
   onToggleWatchLater,
   onWatchLater,
+  onShareYoutube,
   onOpenNotice,
   onCloseNotice,
   onReset,
@@ -185,6 +188,7 @@ export function MobileView({
   onFavorites: () => void;
   onToggleWatchLater: (videoId: string) => void;
   onWatchLater: () => void;
+  onShareYoutube: () => void;
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
   onReset: () => void;
@@ -455,6 +459,15 @@ export function MobileView({
                 >
                   <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
                 </button>
+                <button
+                  type="button"
+                  aria-label="링크 복사"
+                  title="링크 복사"
+                  onClick={onShareYoutube}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-slate-300"
+                >
+                  <ShareMark className="h-4 w-4" />
+                </button>
               </span>
             </div>
           )}
@@ -634,7 +647,6 @@ export function MobileView({
                 <VideoCard
                   video={video}
                   section={section}
-                  today={today}
                   favorite={favoriteSet.has(video.video_id)}
                   watchLater={watchLaterSet.has(video.video_id)}
                   onPlay={() => openVideo(video)}
@@ -652,7 +664,6 @@ export function MobileView({
                 <VideoRow
                   video={video}
                   section={section}
-                  today={today}
                   favorite={favoriteSet.has(video.video_id)}
                   watchLater={watchLaterSet.has(video.video_id)}
                   onPlay={() => openVideo(video)}
@@ -883,6 +894,15 @@ export function MobileView({
               >
                 <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
               </button>
+              <button
+                type="button"
+                aria-label="링크 복사"
+                title="링크 복사"
+                onClick={onShareYoutube}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
+              >
+                <ShareMark className="h-4 w-4" />
+              </button>
             </span>
           </div>
           {videos.map((video, index) => (
@@ -924,7 +944,6 @@ export function MobileView({
 function VideoRow({
   video,
   section,
-  today,
   favorite,
   watchLater,
   onPlay,
@@ -934,7 +953,6 @@ function VideoRow({
 }: {
   video: Video;
   section: SectionTab;
-  today: string;
   favorite: boolean;
   watchLater: boolean;
   onPlay: () => void;
@@ -960,6 +978,7 @@ function VideoRow({
               {formatDuration(video.duration)}
             </span>
           ) : null}
+          <NewThumbBadge video={video} compact className="absolute top-1 right-1" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#f8fafc]">
@@ -972,7 +991,6 @@ function VideoRow({
             <span className="truncate">{names.join(", ") || video.group || "그룹"}</span>
             <span>·</span>
             <span>{formatDate(video.date)}</span>
-            {video.date === today ? <span className="text-sky-200">NEW</span> : null}
           </span>
         </span>
       </button>
@@ -1006,7 +1024,6 @@ function VideoRow({
 function VideoCard({
   video,
   section,
-  today,
   favorite,
   watchLater,
   onPlay,
@@ -1016,7 +1033,6 @@ function VideoCard({
 }: {
   video: Video;
   section: SectionTab;
-  today: string;
   favorite: boolean;
   watchLater: boolean;
   onPlay: () => void;
@@ -1037,6 +1053,7 @@ function VideoCard({
               <ThumbBadge kind={thumbKindFor(video, section)} />
             </span>
           ) : null}
+          <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
         <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5">{parsed.title || video.title}</span>
       </button>
@@ -1045,7 +1062,6 @@ function VideoCard({
           <i className="inline-block h-2 w-2 rounded-full" style={{ background: kind.color }} />
           <span className="truncate">
             {kind.label} · {names.join(", ") || video.group || "그룹"} · {formatDate(video.date)}
-            {video.date === today ? " · NEW" : ""}
           </span>
         </span>
         <span className="flex shrink-0 items-center">

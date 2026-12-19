@@ -850,13 +850,35 @@ export function noticeTitle(notice: NoticePost): string {
   return first;
 }
 
-function isRecent(date: string | null, today: string): boolean {
-  if (!date) return false;
-  const start = Date.parse(`${today}T00:00:00`);
-  const target = Date.parse(`${date}T00:00:00`);
-  if (Number.isNaN(start) || Number.isNaN(target)) return false;
-  const diff = (start - target) / 86_400_000;
-  return diff >= 0 && diff <= 7;
+export function youtubeOriginalUrl(video: { video_id: string; url?: string | null }): string {
+  if (video.url && /(?:youtube\.com|youtu\.be)\//.test(video.url)) return video.url;
+  return `https://www.youtube.com/watch?v=${video.video_id}`;
+}
+
+export async function copyTextToClipboard(value: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = value;
+    document.body.appendChild(field);
+    field.select();
+    document.execCommand("copy");
+    field.remove();
+  }
+}
+
+export function isFreshUpload(
+  video: { date: string | null; published_at?: string | null },
+  nowMs = Date.now(),
+): boolean {
+  const raw = video.published_at?.trim() || video.date?.trim() || "";
+  if (!raw) return false;
+  const stamp = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T00:00:00+09:00` : raw;
+  const uploaded = Date.parse(stamp);
+  if (Number.isNaN(uploaded)) return false;
+  const age = nowMs - uploaded;
+  return age >= -60_000 && age <= 48 * 60 * 60 * 1000;
 }
 
 function sortVideos(list: Video[], sort: SortOrder): Video[] {
@@ -1103,6 +1125,8 @@ export function Gallery({
   const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" ? officialContents : videos;
   const catalog = isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const linkToastTimer = useRef<number | null>(null);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
     onScroll();
@@ -2051,8 +2075,23 @@ export function Gallery({
     writeJson(WATCH_LATER_KEY, []);
   }
 
+  function sharePlayingVideo() {
+    if (!playing) return;
+    void copyTextToClipboard(youtubeOriginalUrl(playing));
+    setLinkCopied(true);
+    if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
+    linkToastTimer.current = window.setTimeout(() => setLinkCopied(false), 1500);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
+    };
+  }, []);
+
   if (isMobileViewport) {
     return (
+      <>
       <div className="md:hidden">
       <MobileView
         section={section}
@@ -2099,6 +2138,7 @@ export function Gallery({
         onFavorites={selectFavorites}
         onToggleWatchLater={toggleWatchLater}
         onWatchLater={selectWatchLater}
+        onShareYoutube={sharePlayingVideo}
         onOpenNotice={(notice) => {
           setPlaying(null);
           setViewingNotice(notice);
@@ -2107,10 +2147,13 @@ export function Gallery({
         onReset={resetToList}
       />
       </div>
+      <CopyLinkToast show={linkCopied} mobile />
+      </>
     );
   }
 
   return (
+    <>
     <div className="hidden md:block">
     <div
       className="relative box-border flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
@@ -2588,6 +2631,16 @@ export function Gallery({
                       <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[18px] w-[18px]" />
                       <span className="fav-star-tip">나중에 볼 동영상</span>
                     </button>
+                    <button
+                      type="button"
+                      aria-label="링크 복사"
+                      title="링크 복사"
+                      onClick={sharePlayingVideo}
+                      className="player-fav-btn"
+                    >
+                      <ShareMark className="h-[18px] w-[18px]" />
+                      <span className="fav-star-tip">링크 복사</span>
+                    </button>
                     <a
                       href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                       target="_blank"
@@ -2721,11 +2774,7 @@ export function Gallery({
                         <span className="absolute top-2.5 left-2.5">
                           <ThumbBadge kind={thumbKindFor(video, section)} />
                         </span>
-                        {isRecent(video.date, today) ? (
-                          <span className="thumb-badge thumb-badge-new absolute top-2.5 right-2.5">
-                            NEW
-                          </span>
-                        ) : null}
+                        <NewThumbBadge video={video} className="absolute top-2.5 right-2.5" />
                         <span className="video-play pointer-events-none absolute top-1/2 left-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md">
                           <PlayMark />
                         </span>
@@ -2835,6 +2884,8 @@ export function Gallery({
       ) : null}
     </div>
     </div>
+    <CopyLinkToast show={linkCopied} />
+    </>
   );
 }
 
@@ -3144,6 +3195,56 @@ export function HeartMark({
     >
       <path d="M12 20.35 10.55 19.03C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.54L12 20.35Z" />
     </svg>
+  );
+}
+
+export function ShareMark({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="5" r="2.4" />
+      <circle cx="6" cy="12" r="2.4" />
+      <circle cx="18" cy="19" r="2.4" />
+      <path d="M8.2 10.8 15.7 6.4M8.2 13.2l7.5 4.4" />
+    </svg>
+  );
+}
+
+export function NewThumbBadge({
+  video,
+  className = "",
+  compact = false,
+}: {
+  video: { date: string | null; published_at?: string | null };
+  className?: string;
+  compact?: boolean;
+}) {
+  const [fresh, setFresh] = useState(false);
+  useEffect(() => {
+    setFresh(isFreshUpload(video));
+  }, [video]);
+  if (!fresh) return null;
+  return (
+    <span className={`thumb-badge thumb-badge-new ${compact ? "is-compact" : ""} ${className}`.trim()}>
+      NEW
+    </span>
+  );
+}
+
+export function CopyLinkToast({ show, mobile = false }: { show: boolean; mobile?: boolean }) {
+  if (!show) return null;
+  return (
+    <div className={`copy-link-toast toast-in ${mobile ? "is-mobile" : ""}`} role="status" aria-live="polite">
+      링크가 복사되었습니다
+    </div>
   );
 }
 
