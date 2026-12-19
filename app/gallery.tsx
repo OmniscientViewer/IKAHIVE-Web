@@ -31,7 +31,12 @@ type ProgressMap = Record<string, { time: number; duration: number }>;
 
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
-const YEAR_TABS = ["2026", "2025"] as const;
+const DURATION_FILTERS = [
+  { id: "all", label: "전체 길이" },
+  { id: "short", label: "쇼츠(~1분)" },
+  { id: "normal", label: "일반(1~25분)" },
+  { id: "full", label: "풀버전(25분+)" },
+] as const;
 const FAVORITES_KEY = "archive-favorites";
 const PROGRESS_KEY = "archive-progress";
 const COMMENTS_KEY = "archive-comments";
@@ -46,6 +51,8 @@ type CommentSort = "newest" | "oldest" | "likes";
 type Tone = "ive" | "kiki";
 type ContentBucket = "all" | "mv" | "stage" | "original" | "album" | "other";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
+type DurationFilter = (typeof DURATION_FILTERS)[number]["id"];
+type FeedItem = { video: Video; tab: SectionTab; label: string };
 
 const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "전체" },
@@ -364,6 +371,46 @@ function matchesTitle(video: Video, query: string): boolean {
   return toChoseong(title).includes(query.replaceAll(" ", ""));
 }
 
+function matchesDuration(video: Video, filter: DurationFilter): boolean {
+  if (filter === "all") return true;
+  const duration = video.duration;
+  if (duration == null) return false;
+  if (filter === "short") return duration <= 60;
+  if (filter === "normal") return duration > 60 && duration <= 25 * 60;
+  return duration > 25 * 60;
+}
+
+function formatCount(value: number): string {
+  return value.toLocaleString("ko-KR");
+}
+
+function yearsFrom(videos: Array<{ date: string | null }>): string[] {
+  const years = new Set<string>();
+  for (const video of videos) {
+    if (video.date && /^\d{4}/.test(video.date)) years.add(video.date.slice(0, 4));
+  }
+  return [...years].sort((left, right) => right.localeCompare(left));
+}
+
+function collectTodayFeed(
+  contents: ContentVideo[],
+  youtubeLives: Video[],
+  videos: Video[],
+  today: string,
+): FeedItem[] {
+  const seen = new Set<string>();
+  const items: FeedItem[] = [];
+  const push = (video: Video, tab: SectionTab, label: string) => {
+    if (video.date !== today || seen.has(video.video_id)) return;
+    seen.add(video.video_id);
+    items.push({ video, tab, label });
+  };
+  for (const video of uniqueByVideoId(contents)) push(video, "contents", "Contents");
+  for (const video of youtubeLives) push(video, "youtube", "Youtube live");
+  for (const video of videos) push(video, "berriz", "Berriz live");
+  return items;
+}
+
 function isRecent(date: string | null, today: string): boolean {
   if (!date) return false;
   const start = Date.parse(`${today}T00:00:00`);
@@ -506,10 +553,12 @@ export function Gallery({
   const [contentMembers, setContentMembers] = useState<string[]>([]);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState("all");
+  const [durationFilter, setDurationFilter] = useState<DurationFilter>("all");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
+  const [durationOpen, setDurationOpen] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [recentOnly, setRecentOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -535,6 +584,7 @@ export function Gallery({
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
+  const durationMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
   const youtubeRef = useRef<YoutubePlayer | null>(null);
@@ -560,6 +610,14 @@ export function Gallery({
   const liveVideos = section === "youtube" ? youtubeLives : videos;
   const catalog = section === "contents" ? contents : liveVideos;
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
+  const todayFeed = useMemo(
+    () => collectTodayFeed(contents, youtubeLives, videos, today),
+    [contents, youtubeLives, videos, today],
+  );
+  const yearOptions = useMemo(
+    () => yearsFrom(section === "contents" ? uniqueContents : liveVideos),
+    [section, uniqueContents, liveVideos],
+  );
   const contentCategories = useMemo(
     () => categoriesFor(contents, contentGroup, contentBucket),
     [contents, contentGroup, contentBucket],
@@ -629,6 +687,10 @@ export function Gallery({
           setYearOpen(false);
           return;
         }
+        if (durationOpen) {
+          setDurationOpen(false);
+          return;
+        }
         if (searchOpen) {
           setSearchOpen(false);
           setQuery("");
@@ -665,12 +727,15 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, searchOpen, playing]);
+  }, [yearOpen, durationOpen, searchOpen, playing]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
       if (!yearMenuRef.current?.contains(event.target as Node)) {
         setYearOpen(false);
+      }
+      if (!durationMenuRef.current?.contains(event.target as Node)) {
+        setDurationOpen(false);
       }
     }
     window.addEventListener("pointerdown", onPointerDown);
@@ -841,6 +906,8 @@ export function Gallery({
         if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
         if (contentGroup !== "all" && video.group !== contentGroup) return false;
         if (contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
+        if (year !== "all" && !video.date?.startsWith(year)) return false;
+        if (!matchesDuration(video, durationFilter)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
         return matchesTitle(video, needle);
       });
@@ -855,6 +922,7 @@ export function Gallery({
       if (group !== "all" && video.group !== group) return false;
       if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
+      if (!matchesDuration(video, durationFilter)) return false;
       if (!matchesSelectedMembers(video, members)) return false;
       return matchesQuery(video, needle);
     });
@@ -877,6 +945,7 @@ export function Gallery({
     contentBucket,
     contentCategoryFilter,
     year,
+    durationFilter,
     query,
     sort,
     favoritesOnly,
@@ -936,10 +1005,12 @@ export function Gallery({
     setContentBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
+    setDurationFilter("all");
     setQuery("");
     setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
+    setDurationOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     closePlayer();
@@ -951,33 +1022,24 @@ export function Gallery({
     setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
+    setYear("all");
+    setDurationFilter("all");
     setYearOpen(false);
-    closePlayer();
-  }
-
-  function selectAll() {
-    setGroup("all");
-    setMembers([]);
-    setGroupOnly(null);
-    setFavoritesOnly(false);
-    setRecentOnly(false);
-    closePlayer();
-  }
-
-  function selectContentAll() {
-    setContentGroup("all");
-    setContentMembers([]);
-    setContentGroupOnly(null);
-    setContentBucket("all");
-    setContentCategoryFilter(null);
-    setFavoritesOnly(false);
-    setRecentOnly(false);
+    setDurationOpen(false);
     closePlayer();
   }
 
   function selectContentGroup(next: GroupFilter) {
     setFavoritesOnly(false);
     setRecentOnly(false);
+    if (contentGroup === next && contentMembers.length === 0) {
+      setContentGroup("all");
+      setContentMembers([]);
+      setContentGroupOnly(null);
+      setContentCategoryFilter(null);
+      closePlayer();
+      return;
+    }
     setContentGroup(next);
     setContentMembers([]);
     setContentGroupOnly(next === "all" ? null : next);
@@ -1015,11 +1077,14 @@ export function Gallery({
   }
 
   function selectFavorites() {
-    setFavoritesOnly(true);
+    setFavoritesOnly((value) => !value);
     setRecentOnly(false);
     setGroup("all");
     setMembers([]);
     setGroupOnly(null);
+    setContentGroup("all");
+    setContentMembers([]);
+    setContentGroupOnly(null);
     closePlayer();
   }
 
@@ -1035,6 +1100,13 @@ export function Gallery({
   function selectGroup(next: GroupFilter) {
     setFavoritesOnly(false);
     setRecentOnly(false);
+    if (group === next && members.length === 0) {
+      setGroup("all");
+      setMembers([]);
+      setGroupOnly(null);
+      closePlayer();
+      return;
+    }
     setGroup(next);
     setMembers([]);
     setGroupOnly(next === "all" ? null : next);
@@ -1100,6 +1172,19 @@ export function Gallery({
     rememberRecent(video.video_id);
     setPlaying(video);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function playFeedItem(item: FeedItem) {
+    if (section !== item.tab) {
+      setSection(item.tab);
+      setQuery("");
+      setSearchOpen(false);
+      setFavoritesOnly(false);
+      setRecentOnly(false);
+      setYearOpen(false);
+      setDurationOpen(false);
+    }
+    playVideo(item.video);
   }
 
   function toggleFavorite(videoId: string) {
@@ -1172,6 +1257,7 @@ export function Gallery({
   }
 
   const yearLabel = year === "all" ? "전체 연도" : year;
+  const durationLabel = DURATION_FILTERS.find((item) => item.id === durationFilter)?.label ?? "전체 길이";
   const focusMode = playing !== null;
   const filterParts = (
     section === "contents"
@@ -1181,6 +1267,9 @@ export function Gallery({
           contentMembers.length > 0 ? contentMembers.join(" + ") : null,
           bucketLabel(contentBucket),
           contentCategoryFilter,
+          year !== "all" ? year : null,
+          durationFilter !== "all" ? durationLabel : null,
+          favoritesOnly ? "찜" : null,
           query.trim() ? query.trim() : null,
         ]
         : [
@@ -1188,6 +1277,8 @@ export function Gallery({
             groupOnly ? `${groupOnly} 단체` : null,
             members.length > 0 ? members.join(" + ") : null,
             year !== "all" ? year : null,
+            durationFilter !== "all" ? durationLabel : null,
+            favoritesOnly ? "찜" : null,
             query.trim() ? query.trim() : null,
           ]
   ).filter((part): part is string => Boolean(part));
@@ -1203,11 +1294,13 @@ export function Gallery({
     setContentBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
+    setDurationFilter("all");
     setQuery("");
     setSearchOpen(false);
     setFavoritesOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
+    setDurationOpen(false);
   }
 
   function closeSearch() {
@@ -1237,7 +1330,7 @@ export function Gallery({
         ref={headerRef}
         className="sticky top-0 z-30 border-b border-white/10 bg-black shadow-[var(--shadow-card)]"
       >
-        <div className="relative mx-auto flex min-h-[7.25rem] w-full max-w-4xl items-center justify-center px-4 py-3 sm:min-h-[8rem] sm:px-6">
+        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 pt-7 pb-6 sm:px-6 sm:pt-9 sm:pb-8">
           <button
             type="button"
             onClick={resetToList}
@@ -1251,16 +1344,40 @@ export function Gallery({
                 className="pointer-events-none absolute top-[-99.13%] left-[-32.1%] h-auto w-[165.93%] max-w-none select-none"
               />
             </span>
-            <span className="mt-1.5 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#E4EAF2] sm:text-[16px] sm:tracking-[0.2em]">
+            <span className="mt-2 whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-[#E4EAF2] sm:text-[16px] sm:tracking-[0.2em]">
               IVE,KiiiKiii Archiving Site
             </span>
           </button>
         </div>
+      </header>
 
         {focusMode ? null : (
-          <div className="border-t border-slate-200/70 py-3 dark:border-zinc-700/70">
-            <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
-              <div className="mb-3 flex justify-center" role="tablist" aria-label="상위 메뉴">
+          <div className="relative z-20 border-b border-white/10 bg-black pb-4">
+            <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+              {todayFeed.length > 0 ? (
+                <section className="pt-5" aria-label="Today's feed">
+                  <p className="mb-2 text-[11px] font-medium tracking-[0.16em] text-zinc-500">Today's feed</p>
+                  <div className="today-feed">
+                    {todayFeed.map((item) => (
+                      <button
+                        key={`${item.tab}-${item.video.video_id}`}
+                        type="button"
+                        onClick={() => playFeedItem(item)}
+                        className="today-feed-card shrink-0 transition hover:border-white/20"
+                      >
+                        <span className="relative h-12 w-[4.6rem] shrink-0 overflow-hidden rounded-md bg-zinc-950">
+                          <ThumbnailImage video={item.video} className="h-full w-full object-cover" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[10px] tracking-[0.12em] text-zinc-500">{item.label}</span>
+                          <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-zinc-200">{item.video.title}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+              <div className="flex justify-center pt-6 pb-5" role="tablist" aria-label="상위 메뉴">
                 <div className="segmented-tabs inline-flex rounded-full p-1">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
                     Contents
@@ -1273,207 +1390,148 @@ export function Gallery({
                   </SegmentTab>
                 </div>
               </div>
-              {section === "contents" ? (
-                <>
-                  <div
-                    className="flex flex-wrap items-center justify-between gap-2"
-                    role="toolbar"
-                    aria-label="컨텐츠 그룹, 정렬, 검색"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <Chip
-                        size="sm"
-                        active={
-                          contentGroup === "all" &&
-                          contentMembers.length === 0 &&
-                          contentGroupOnly === null &&
-                          !favoritesOnly &&
-                          !recentOnly
-                        }
-                        onClick={selectContentAll}
-                        tone="rose"
-                      >
-                        전체
-                      </Chip>
-                      <Chip size="sm" active={recentOnly} onClick={selectRecent} ariaLabel="최근 시청 기록" tone="moon">
-                        <ClockMark />
-                      </Chip>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Chip size="sm" active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
-                        최신순
-                      </Chip>
-                      <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                        날짜순
-                      </Chip>
-                    </div>
-                    <div className="flex min-w-0 items-center justify-end gap-2">
-                      <p className="shrink-0 text-[12px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
-                        총 {filtered.length}개
-                      </p>
-                      <ExpandableSearch
-                        id="content-title-search"
-                        label="컨텐츠 제목 검색"
-                        open={searchOpen}
-                        query={query}
-                        inputRef={searchInputRef}
-                        onOpen={() => setSearchOpen(true)}
-                        onClose={closeSearch}
-                        onQuery={setQuery}
-                      />
-                    </div>
-                  </div>
-                  <div className="mt-3">
-                    <GroupMemberPanel
-                      group={contentGroup}
-                      selected={contentMembers}
-                      playing={playing}
-                      onGroup={selectContentGroup}
-                      onMember={selectContentMember}
-                    />
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    {CONTENT_BUCKETS.map((bucket) => (
+              <GroupMemberPanel
+                group={section === "contents" ? contentGroup : group}
+                selected={section === "contents" ? contentMembers : members}
+                playing={playing}
+                onGroup={section === "contents" ? selectContentGroup : selectGroup}
+                onMember={section === "contents" ? selectContentMember : selectMember}
+              />
+              <div
+                className="mt-3 flex flex-wrap items-center gap-1.5"
+                role="toolbar"
+                aria-label="카테고리, 길이, 정렬, 연도, 검색"
+              >
+                {section === "contents"
+                  ? CONTENT_BUCKETS.map((bucket) => (
                       <Chip
                         key={bucket.id}
                         size="sm"
                         active={contentBucket === bucket.id}
                         onClick={() => selectContentBucket(bucket.id)}
-                        tone={
-                          bucket.id === "album"
-                            ? "lavender"
-                            : bucket.id === "original"
-                              ? "sky"
-                              : bucket.id === "stage"
-                                ? "emerald"
-                                : "rose"
-                        }
                       >
                         {bucket.label}
                       </Chip>
-                    ))}
-                  </div>
-                  {contentBucket !== "all" ? (
-                    <div className="mt-3 rounded-2xl border border-white/15 bg-white/[0.04] px-3 py-3 backdrop-blur-md">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {contentCategories.map((name) => (
-                          <Chip
-                            key={name}
-                            size="sm"
-                            active={contentCategoryFilter === name}
-                            onClick={() => selectContentCategory(name)}
-                            tone={
-                              contents.find((item) => item.category === name)?.group === "KiiiKiii" ? "sky" : "rose"
-                            }
-                          >
-                            {name}
-                          </Chip>
-                        ))}
-                      </div>
+                    ))
+                  : null}
+                <div ref={durationMenuRef} className="relative">
+                  <Chip
+                    size="sm"
+                    active={durationFilter !== "all"}
+                    onClick={() => setDurationOpen((open) => !open)}
+                    ariaExpanded={durationOpen}
+                  >
+                    {durationLabel} ▾
+                  </Chip>
+                  {durationOpen ? (
+                    <div
+                      className="surface-card absolute top-[calc(100%+0.4rem)] left-0 z-40 min-w-[9.5rem] overflow-hidden rounded-xl border py-1"
+                      role="menu"
+                      aria-label="길이 선택"
+                    >
+                      {DURATION_FILTERS.map((item) => (
+                        <YearOption
+                          key={item.id}
+                          active={durationFilter === item.id}
+                          onClick={() => {
+                            setDurationFilter(item.id);
+                            setDurationOpen(false);
+                          }}
+                        >
+                          {item.label}
+                        </YearOption>
+                      ))}
                     </div>
                   ) : null}
-                </>
-              ) : (
-                <>
-                  <div
-                    className="flex flex-wrap items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]"
-                    role="toolbar"
-                    aria-label="전체, 찜, 정렬, 연도, 검색"
+                </div>
+                <Chip size="sm" active={sort === "newest"} onClick={() => setSort("newest")}>
+                  최신순
+                </Chip>
+                <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")}>
+                  날짜순
+                </Chip>
+                <div ref={yearMenuRef} className="relative">
+                  <Chip
+                    size="sm"
+                    active={year !== "all"}
+                    onClick={() => setYearOpen((open) => !open)}
+                    ariaExpanded={yearOpen}
                   >
-                    <div className="flex items-center gap-1.5 justify-self-start">
-                      <Chip
-                        size="sm"
-                        active={group === "all" && members.length === 0 && groupOnly === null && !favoritesOnly && !recentOnly}
-                        onClick={selectAll}
-                        tone="rose"
+                    {yearLabel} ▾
+                  </Chip>
+                  {yearOpen ? (
+                    <div
+                      className="surface-card absolute top-[calc(100%+0.4rem)] left-0 z-40 min-w-[8.5rem] overflow-hidden rounded-xl border py-1"
+                      role="menu"
+                      aria-label="연도 선택"
+                    >
+                      <YearOption
+                        active={year === "all"}
+                        onClick={() => {
+                          setYear("all");
+                          setYearOpen(false);
+                        }}
                       >
-                        전체
-                      </Chip>
-                      <Chip size="sm" active={favoritesOnly} onClick={selectFavorites} ariaLabel="찜 모아보기" tone="gold">
-                        <StarMark />
-                      </Chip>
-                      <Chip size="sm" active={recentOnly} onClick={selectRecent} ariaLabel="최근 시청 기록" tone="moon">
-                        <ClockMark />
-                      </Chip>
-                    </div>
-                    <div className="flex items-center justify-center gap-1.5">
-                      <Chip size="sm" active={sort === "newest"} onClick={() => setSort("newest")} tone="sky">
-                        최신순
-                      </Chip>
-                      <Chip size="sm" active={sort === "oldest"} onClick={() => setSort("oldest")} tone="emerald">
-                        날짜순
-                      </Chip>
-                    </div>
-                    <div className="flex items-center justify-end gap-1.5 justify-self-end">
-                      <div ref={yearMenuRef} className="relative">
-                        <Chip
-                          size="sm"
-                          active={year !== "all"}
-                          onClick={() => setYearOpen((open) => !open)}
-                          ariaExpanded={yearOpen}
-                          tone="lavender"
+                        전체 연도
+                      </YearOption>
+                      {yearOptions.map((item) => (
+                        <YearOption
+                          key={item}
+                          active={year === item}
+                          onClick={() => {
+                            setYear(item);
+                            setYearOpen(false);
+                          }}
                         >
-                          {yearLabel} ▾
-                        </Chip>
-                        {yearOpen ? (
-                          <div
-                            className="surface-card absolute top-[calc(100%+0.4rem)] right-0 z-40 min-w-[8.5rem] overflow-hidden rounded-2xl border py-1 shadow-[var(--shadow-card)]"
-                            role="menu"
-                            aria-label="연도 선택"
-                          >
-                            <YearOption
-                              active={year === "all"}
-                              onClick={() => {
-                                setYear("all");
-                                setYearOpen(false);
-                              }}
-                            >
-                              전체 연도
-                            </YearOption>
-                            {YEAR_TABS.map((item) => (
-                              <YearOption
-                                key={item}
-                                active={year === item}
-                                onClick={() => {
-                                  setYear(item);
-                                  setYearOpen(false);
-                                }}
-                              >
-                                {item}
-                              </YearOption>
-                            ))}
-                          </div>
-                        ) : null}
-                      </div>
-                      <ExpandableSearch
-                        id="live-title-search"
-                        label="라이브 제목 검색"
-                        open={searchOpen}
-                        query={query}
-                        inputRef={searchInputRef}
-                        onOpen={() => setSearchOpen(true)}
-                        onClose={closeSearch}
-                        onQuery={setQuery}
-                      />
+                          {item}
+                        </YearOption>
+                      ))}
                     </div>
+                  ) : null}
+                </div>
+                <Chip size="sm" active={favoritesOnly} onClick={selectFavorites} ariaLabel="찜 모아보기">
+                  <StarMark />
+                </Chip>
+                <Chip size="sm" active={recentOnly} onClick={selectRecent} ariaLabel="최근 시청 기록">
+                  <ClockMark />
+                </Chip>
+                <div className="ml-auto flex items-center gap-2">
+                  <ExpandableSearch
+                    id={section === "contents" ? "content-title-search" : "live-title-search"}
+                    label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
+                    open={searchOpen}
+                    query={query}
+                    inputRef={searchInputRef}
+                    onOpen={() => setSearchOpen(true)}
+                    onClose={closeSearch}
+                    onQuery={setQuery}
+                  />
+                  <p className="shrink-0 text-[12px] font-medium tracking-tight text-[var(--text-muted)]" aria-live="polite">
+                    총 {formatCount(filtered.length)}개
+                  </p>
+                </div>
+              </div>
+              {section === "contents" && contentBucket !== "all" ? (
+                <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {contentCategories.map((name) => (
+                      <Chip
+                        key={name}
+                        size="sm"
+                        active={contentCategoryFilter === name}
+                        onClick={() => selectContentCategory(name)}
+                      >
+                        {name}
+                      </Chip>
+                    ))}
                   </div>
-                  <div className="mt-3">
-                    <GroupMemberPanel
-                      group={group}
-                      selected={members}
-                      playing={playing}
-                      onGroup={selectGroup}
-                      onMember={selectMember}
-                    />
-                  </div>
-                </>
-              )}
+                </div>
+              ) : null}
             </div>
           </div>
         )}
-      </header>
 
-      <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6">
+      <main className="relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6">
         {playing ? (
           <div className="relative mb-6">
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,6.5fr)_minmax(0,3.5fr)]">
@@ -1779,7 +1837,7 @@ export function Gallery({
                           {category ?? (section === "youtube" ? "Youtube live" : "Berriz live")}
                         </span>
                         {isRecent(video.date, today) ? (
-                          <span className="absolute top-2.5 right-2.5 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-rose-500 shadow-sm">
+                          <span className="absolute top-2.5 right-2.5 rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-zinc-100">
                             NEW
                           </span>
                         ) : null}
@@ -1822,7 +1880,7 @@ export function Gallery({
       </main>
 
       <footer className="relative z-10 mt-8 border-t border-slate-200/70 dark:border-white/10">
-        <div className="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 py-8 text-center sm:px-6">
           {lastUpdated ? (
             <p className="mb-1 text-[11px] tracking-tight text-[var(--text-muted)]">
               Last Updated {formatDate(lastUpdated)}
@@ -1865,7 +1923,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-1 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:h-[34px] sm:px-1.5 sm:text-[13px]"
+      className="member-pill inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 text-[12px] font-medium whitespace-nowrap text-zinc-400 transition-all duration-300 sm:text-[13px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -1888,7 +1946,7 @@ function GroupMemberPanel({
   onMember: (name: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 items-stretch gap-3">
+    <div className="camp-board">
       <GroupCard
         title="IVE"
         tone="ive"
@@ -1900,6 +1958,7 @@ function GroupMemberPanel({
         onGroup={onGroup}
         onMember={onMember}
       />
+      <div className="camp-rule" aria-hidden="true" />
       <GroupCard
         title="KiiiKiii"
         tone="kiki"
@@ -1940,7 +1999,7 @@ function GroupCard({
   const bottomRow = names.slice(3);
   return (
     <section
-      className={`group-card flex h-full flex-col overflow-hidden rounded-2xl ${
+      className={`group-card flex h-full flex-col overflow-hidden ${
         tone === "ive" ? "group-card-ive" : "group-card-kiki"
       } ${active ? "is-active" : ""}`}
     >
@@ -2026,25 +2085,23 @@ function SignatureBadge({
 }
 
 const CHIP_LIT = {
-  rose: "border-rose-400/70 bg-rose-500/[0.15] text-rose-200 hover:border-rose-400/70 hover:bg-rose-500/[0.15] hover:text-rose-200",
-  gold: "border-amber-300/70 bg-amber-400/[0.15] text-amber-200 hover:border-amber-300/70 hover:bg-amber-400/[0.15] hover:text-amber-200",
-  sky: "border-sky-400/70 bg-sky-400/[0.15] text-sky-200 hover:border-sky-400/70 hover:bg-sky-400/[0.15] hover:text-sky-200",
-  emerald:
-    "border-emerald-400/70 bg-emerald-400/[0.15] text-emerald-200 hover:border-emerald-400/70 hover:bg-emerald-400/[0.15] hover:text-emerald-200",
-  moon: "border-white/60 bg-white/[0.12] text-white hover:border-white/60 hover:bg-white/[0.12] hover:text-white",
-  lavender:
-    "border-purple-400/70 bg-purple-500/[0.15] text-purple-200 hover:border-purple-400/70 hover:bg-purple-500/[0.15] hover:text-purple-200",
+  rose: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
+  gold: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
+  sky: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
+  emerald: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
+  moon: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
+  lavender: "border-white/30 bg-white/[0.08] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08] hover:text-zinc-100",
 } as const;
 
 const CHIP_IDLE = {
-  rose: "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-rose-400/70 hover:bg-rose-500/[0.15] hover:text-rose-200",
-  gold: "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-amber-300/70 hover:bg-amber-400/[0.15] hover:text-amber-200",
-  sky: "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-sky-400/70 hover:bg-sky-400/[0.15] hover:text-sky-200",
+  rose: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
+  gold: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
+  sky: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
   emerald:
-    "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-emerald-400/70 hover:bg-emerald-400/[0.15] hover:text-emerald-200",
-  moon: "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-white/60 hover:bg-white/[0.12] hover:text-white",
+    "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
+  moon: "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
   lavender:
-    "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-purple-400/70 hover:bg-purple-500/[0.15] hover:text-purple-200",
+    "border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-zinc-200",
 } as const;
 
 function Chip({
