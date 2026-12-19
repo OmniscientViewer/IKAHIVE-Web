@@ -24,6 +24,7 @@ from classify_contents import apply_bucket
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
 from unified import hq_thumbnail, rebuild_catalog
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -169,6 +170,7 @@ def ydl_options(playlist_end: int) -> dict:
         "ignoreerrors": True,
         "playlistend": playlist_end,
         "logger": QuietLogger(),
+        "http_headers": {"Accept-Language": KR_ACCEPT_LANGUAGE},
     }
 
 
@@ -427,7 +429,7 @@ def collect_candidates(playlist_end: int) -> list[dict]:
     for handle, queries in CHANNEL_SEARCHES:
         for query in queries:
             encoded = urllib.parse.quote(query)
-            sources.append((f"https://www.youtube.com/{handle}/search?query={encoded}", playlist_end))
+            sources.append((f"https://www.youtube.com/{handle}/search?query={encoded}&hl=ko&gl=KR", playlist_end))
     for query in GLOBAL_SEARCHES:
         sources.append((f"ytsearch{playlist_end}:{query}", playlist_end))
 
@@ -457,26 +459,19 @@ def collect_candidates(playlist_end: int) -> list[dict]:
 
 
 def fetch_player(video_id: str) -> dict | None:
-    payload = json.dumps(
-        {
-            "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241219.01.00"}},
-            "videoId": video_id,
-        }
-    ).encode()
-    request = urllib.request.Request(
-        "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
-        data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
-    )
     last_error: Exception | None = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(korean_player_request(video_id), timeout=20) as response:
                 data = json.loads(response.read().decode("utf-8"))
             details = data.get("videoDetails") or {}
             status = ((data.get("playabilityStatus") or {}).get("status") or "").upper()
             micro = ((data.get("microformat") or {}).get("playerMicroformatRenderer") or {})
             playable = status in {"OK", "LIVE_STREAM_OFFLINE", "LOGIN_REQUIRED"} or bool(details.get("videoId"))
+            if not details.get("title"):
+                korean_title = fetch_korean_title(video_id)
+                if korean_title:
+                    details = {**details, "videoId": details.get("videoId") or video_id, "title": korean_title}
             if not details.get("videoId") and not details.get("title"):
                 return {"playable": playable, "status": status or "UNAVAILABLE"}
             return {"details": details, "micro": micro, "playable": playable, "status": status or "OK"}
@@ -507,6 +502,7 @@ def fetch_ytdlp_meta(video_id: str) -> dict:
                 "no_warnings": True,
                 "ignoreerrors": True,
                 "logger": QuietLogger(),
+                "http_headers": {"Accept-Language": KR_ACCEPT_LANGUAGE},
             }
         ) as ydl:
             info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
@@ -518,8 +514,8 @@ def fetch_ytdlp_meta(video_id: str) -> dict:
 def build_record(candidate: dict, player: dict | None) -> dict | None:
     details = (player or {}).get("details") or {}
     micro = (player or {}).get("micro") or {}
-    title = str(details.get("title") or candidate.get("title") or "").strip()
-    if not title or title.lower() in UNAVAILABLE_TITLES:
+    title = details.get("title") or candidate.get("title") or ""
+    if not isinstance(title, str) or not title or title.lower() in UNAVAILABLE_TITLES:
         return None
     description = details.get("shortDescription")
     if not isinstance(description, str) or not description.strip():
@@ -545,7 +541,9 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         if not channel:
             channel = str(meta.get("channel") or meta.get("uploader") or "")
         if not title:
-            title = str(meta.get("title") or title)
+            title = meta.get("title") or title
+            if not isinstance(title, str):
+                title = str(title)
     members = merge_members(
         extract_members(title, group.split(",")[0].strip()),
         extract_members(description, group.split(",")[0].strip()),

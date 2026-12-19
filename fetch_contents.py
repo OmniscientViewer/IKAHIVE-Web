@@ -23,6 +23,7 @@ from classify_contents import apply_bucket
 from member_detect import extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
 
 OUTPUT_PATH = Path(__file__).with_name("contents.json")
 DESCRIPTION_CACHE = Path(__file__).with_name(".description_cache.json")
@@ -107,6 +108,7 @@ def ydl_options() -> dict:
         "password": None,
         "logger": QuietLogger(),
         "extractor_args": {"youtubetab": {"approximate_date": [""]}},
+        "http_headers": {"Accept-Language": KR_ACCEPT_LANGUAGE},
     }
 
 
@@ -202,21 +204,10 @@ def save_description_cache(cache: dict[str, str]) -> None:
 
 
 def fetch_description(video_id: str) -> tuple[str, str | None]:
-    payload = json.dumps(
-        {
-            "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241219.01.00"}},
-            "videoId": video_id,
-        }
-    ).encode()
-    request = urllib.request.Request(
-        "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
-        data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
-    )
     last_error: Exception | None = None
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(korean_player_request(video_id), timeout=20) as response:
                 data = json.loads(response.read().decode("utf-8"))
             details = data.get("videoDetails") or {}
             description = details.get("shortDescription")
@@ -228,6 +219,25 @@ def fetch_description(video_id: str) -> tuple[str, str | None]:
             time.sleep(8 * (attempt + 1))
     print(f"skip description: {video_id} ({last_error})", file=sys.stderr)
     return video_id, None
+
+
+def apply_korean_titles(records: list[dict]) -> None:
+    video_ids = sorted({record["video_id"] for record in records})
+    titles: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fetch_korean_title, video_id): video_id for video_id in video_ids}
+        for future in as_completed(futures):
+            video_id = futures[future]
+            title = future.result()
+            if title:
+                titles[video_id] = title
+    for record in records:
+        title = titles.get(record["video_id"])
+        if title:
+            record["title"] = title
+            members = extract_members(title, record["group"])
+            if members:
+                record["member"] = format_members(members)
 
 
 def apply_descriptions(records: list[dict]) -> None:
@@ -285,6 +295,7 @@ def main() -> None:
         print(f"listed {group} / {category}: {kept}")
 
     apply_descriptions(records)
+    apply_korean_titles(records)
     shorts_ids = refresh_shorts_ids()
     for record in records:
         apply_shorts_flag(record, shorts_ids)

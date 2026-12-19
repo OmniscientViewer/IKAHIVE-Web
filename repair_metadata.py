@@ -24,6 +24,7 @@ import yt_dlp
 from member_detect import extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
+from youtube_kr import KR_ACCEPT_LANGUAGE, KR_CLIENT
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -199,7 +200,10 @@ def refresh_player_session() -> None:
     global _player_opener, _player_visitor
     jar = CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    request = urllib.request.Request("https://www.youtube.com/", headers={"User-Agent": PLAYER_UA})
+    request = urllib.request.Request(
+        "https://www.youtube.com/?hl=ko&gl=KR",
+        headers={"User-Agent": PLAYER_UA, "Accept-Language": KR_ACCEPT_LANGUAGE},
+    )
     with opener.open(request, timeout=20) as response:
         html = response.read().decode("utf-8", "replace")
     match = re.search(r'"visitorData":"([^"]+)"', html)
@@ -215,21 +219,17 @@ def player_info(video_id: str) -> dict | None:
             try:
                 if _player_opener is None:
                     refresh_player_session()
-                client = {
-                    "clientName": "WEB",
-                    "clientVersion": "2.20251219.01.00",
-                    "hl": "en",
-                    "gl": "US",
-                }
+                client = dict(KR_CLIENT)
                 if _player_visitor:
                     client["visitorData"] = _player_visitor
                 payload = json.dumps({"context": {"client": client}, "videoId": video_id}).encode()
                 request = urllib.request.Request(
-                    "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
+                    "https://www.youtube.com/youtubei/v1/player?prettyPrint=false&hl=ko&gl=KR",
                     data=payload,
                     headers={
                         "Content-Type": "application/json",
                         "User-Agent": PLAYER_UA,
+                        "Accept-Language": KR_ACCEPT_LANGUAGE,
                         "Origin": "https://www.youtube.com",
                     },
                 )
@@ -291,6 +291,7 @@ def fetch_video(video_id: str) -> tuple[str, dict | None]:
         "no_warnings": True,
         "ignoreerrors": True,
         "logger": QuietLogger(),
+        "http_headers": {"Accept-Language": KR_ACCEPT_LANGUAGE},
     }
     last_error: Exception | None = None
     try:
@@ -324,8 +325,8 @@ def needs_fetch(record: dict) -> bool:
 
 def apply_info(record: dict, info: dict, cache: dict[str, str]) -> None:
     video_id = str(record.get("video_id") or "")
-    title = str(info.get("title") or "").strip()
-    if missing_text(record.get("title")) and title:
+    title = info.get("title")
+    if missing_text(record.get("title")) and isinstance(title, str) and title:
         record["title"] = title
     date = parse_upload_date(info)
     if missing_date(record.get("date")) and date:

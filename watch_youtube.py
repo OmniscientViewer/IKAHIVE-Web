@@ -37,6 +37,7 @@ from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag as apply_radar_shorts_flag
 from unified import hq_thumbnail, rebuild_catalog
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -192,13 +193,16 @@ def known_fingerprints(*lists: list[dict]) -> set[tuple[str, str, str]]:
 
 
 def decode_rss(url: str) -> ET.Element:
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0", "Accept-Language": KR_ACCEPT_LANGUAGE},
+    )
     with urllib.request.urlopen(request, timeout=12) as response:
         return ET.fromstring(response.read())
 
 
 def fetch_feed(channel: dict) -> tuple[dict, list[dict]]:
-    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel['channel_id']}"
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel['channel_id']}&hl=ko&gl=KR"
     root = decode_rss(url)
     entries: list[dict] = []
     for entry in root.findall("atom:entry", NS):
@@ -242,23 +246,16 @@ def iso_date(value: str | None) -> str | None:
 
 
 def fetch_player(video_id: str) -> dict | None:
-    payload = json.dumps(
-        {
-            "context": {"client": {"clientName": "WEB", "clientVersion": "2.20241219.01.00"}},
-            "videoId": video_id,
-        }
-    ).encode()
-    request = urllib.request.Request(
-        "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
-        data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
-    )
     last_error: Exception | None = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(korean_player_request(video_id), timeout=20) as response:
                 data = json.loads(response.read().decode("utf-8"))
             details = data.get("videoDetails") or {}
+            if not details.get("title"):
+                korean_title = fetch_korean_title(video_id)
+                if korean_title:
+                    details = {**details, "videoId": details.get("videoId") or video_id, "title": korean_title}
             if not details.get("videoId") and not details.get("title"):
                 status = (data.get("playabilityStatus") or {}).get("status")
                 print(f"skip unavailable: {video_id} ({status})", file=sys.stderr)
@@ -412,8 +409,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     channel = entry["channel"]
     details = (player or {}).get("details") or {}
     micro = (player or {}).get("micro") or {}
-    title = (details.get("title") or entry["title"] or "").strip()
-    if not title or title.lower() in UNAVAILABLE_TITLES:
+    title = details.get("title") or entry["title"] or ""
+    if not isinstance(title, str) or not title or title.lower() in UNAVAILABLE_TITLES:
         return None
     description = details.get("shortDescription")
     if not isinstance(description, str) or not description.strip():
@@ -431,7 +428,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
             members = merge_members(parsed["members"], extract_members(description, parsed["group"]))
             record = {
                 "date": parsed["date"] or published,
-                "title": parsed["title"],
+                "title": title,
                 "member": format_members(members),
                 "group": parsed["group"],
                 "video_id": entry["video_id"],
@@ -608,7 +605,7 @@ def latest_keyword_uploads(limit: int) -> list[dict]:
     found: dict[str, dict] = {}
     for query in RADAR_QUERIES:
         encoded = urllib.parse.quote(query)
-        url = f"https://www.youtube.com/results?search_query={encoded}&sp=CAI%253D"
+        url = f"https://www.youtube.com/results?search_query={encoded}&sp=CAI%253D&hl=ko&gl=KR"
         entries = extract_entries(url, limit)
         kept = 0
         for entry in entries:

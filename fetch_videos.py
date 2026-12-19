@@ -16,6 +16,7 @@ import yt_dlp
 
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title
 
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
@@ -65,6 +66,7 @@ def ydl_options(*, extract_flat: bool) -> dict:
         "username": None,
         "password": None,
         "logger": QuietLogger(),
+        "http_headers": {"Accept-Language": KR_ACCEPT_LANGUAGE},
     }
 
 
@@ -213,11 +215,16 @@ def fetch_public_video(video_id: str) -> dict | None:
             file=sys.stderr,
         )
         return None
+    korean_title = fetch_korean_title(video_id)
+    if korean_title:
+        info["title"] = korean_title
     return info
 
 
 def build_record(info: dict) -> dict:
     raw_title = info.get("title") or ""
+    if not isinstance(raw_title, str):
+        raw_title = str(raw_title)
     parsed = parse_title(raw_title)
     if parsed is None:
         print(f"parse failed: {raw_title}", file=sys.stderr)
@@ -238,7 +245,7 @@ def build_record(info: dict) -> dict:
     duration = info.get("duration")
     return {
         "date": parsed["date"],
-        "title": parsed["title"],
+        "title": raw_title,
         "member": format_members(members),
         "group": ", ".join(groups) if groups else None,
         "group_live": bool(parsed.get("group_live")),
