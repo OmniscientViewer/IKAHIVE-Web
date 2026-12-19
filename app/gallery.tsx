@@ -440,29 +440,6 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
   );
 }
 
-function DescriptionText({ text }: { text: string }) {
-  const parts = text.split(/(https?:\/\/[^\s]+)/g);
-  return (
-    <p className="whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-muted)]">
-      {parts.map((part, index) =>
-        /^https?:\/\//.test(part) ? (
-          <a
-            key={`${part}-${index}`}
-            href={part}
-            target="_blank"
-            rel="noreferrer"
-            className="break-all text-[var(--text)] underline-offset-2 hover:underline"
-          >
-            {part}
-          </a>
-        ) : (
-          <span key={`${index}-${part.slice(0, 12)}`}>{part}</span>
-        ),
-      )}
-    </p>
-  );
-}
-
 function MegaphoneMark() {
   return (
     <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
@@ -525,6 +502,118 @@ function TypeCapsule({
       {iconOnly ? null : label}
     </span>
   );
+}
+
+type ThumbKind = "mv" | "stage" | "original" | "album" | "notice" | "shorts" | "youtube" | "berriz" | "etc";
+
+const THUMB_LABELS: Record<ThumbKind, string> = {
+  mv: "MV",
+  stage: "Stage",
+  original: "Original contents",
+  album: "Album",
+  notice: "Notice",
+  shorts: "Shorts",
+  youtube: "Youtube live",
+  berriz: "Berriz live",
+  etc: "Etc",
+};
+
+function ThumbMark({ kind }: { kind: ThumbKind }) {
+  if (kind === "notice") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M2.2 6.1h1.7l5.2-2.7c.5-.3 1.1.1 1.1.6v8c0 .5-.6.9-1.1.6L3.9 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7Zm9.3-.4c.8.5 1.3 1.3 1.3 2.3s-.5 1.8-1.3 2.3V5.7ZM4.4 10.4l.7 2.3c.1.4-.1.8-.5.9l-.7.2c-.4.1-.8-.1-.9-.5L2.3 11c.7-.1 1.4-.3 2.1-.6Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "shorts") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path fill="currentColor" d="M8.7 1.4 3.8 8.6h3.1L6.6 14.6l5.6-8.1H9.1L8.7 1.4Z" />
+      </svg>
+    );
+  }
+  if (kind === "youtube" || kind === "berriz") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          d="M4.4 4.4a5.1 5.1 0 0 0 0 7.2M11.6 4.4a5.1 5.1 0 0 1 0 7.2M2.6 2.6a7.6 7.6 0 0 0 0 10.8M13.4 2.6a7.6 7.6 0 0 1 0 10.8"
+        />
+      </svg>
+    );
+  }
+  if (kind === "mv") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M2.2 3.2h11.6c.5 0 .9.4.9.9v7.8c0 .5-.4.9-.9.9H2.2c-.5 0-.9-.4-.9-.9V4.1c0-.5.4-.9.9-.9Zm4.2 2.3v5L10.6 8 6.4 5.5Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "stage") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M8 1.6c1.3 0 2.3 1 2.3 2.3v3.2c0 1.3-1 2.3-2.3 2.3S5.7 8.4 5.7 7.1V3.9C5.7 2.6 6.7 1.6 8 1.6Zm-3.6 5.4a3.6 3.6 0 0 0 7.2 0h1.2a4.8 4.8 0 0 1-4.2 4.7V13h2.1v1.2H5.3V13h2.1v-1.3A4.8 4.8 0 0 1 3.2 7h1.2Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "original") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M8 1.4 9.2 5l3.8.2-3 2.3 1 3.7L8 9.2l-3 2 1-3.7-3-2.3L6.8 5 8 1.4Zm4.7 8.3.6 1.7 1.8.1-1.4 1.1.5 1.7-1.5-.9-1.5.9.5-1.7-1.4-1.1 1.8-.1.6-1.7Z"
+        />
+      </svg>
+    );
+  }
+  if (kind === "album") {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M8 1.6a6.4 6.4 0 1 1 0 12.8A6.4 6.4 0 0 1 8 1.6Zm0 4.3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2Zm0 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+      <path fill="currentColor" d="M3.2 7.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.8 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.8 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z" />
+    </svg>
+  );
+}
+
+function ThumbBadge({ kind }: { kind: ThumbKind }) {
+  const label = THUMB_LABELS[kind];
+  return (
+    <span className={`type-capsule is-thumb type-capsule-${kind}`} title={label} aria-label={label}>
+      <ThumbMark kind={kind} />
+    </span>
+  );
+}
+
+function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
+  if (section === "youtube") return "youtube";
+  if (section === "berriz") return "berriz";
+  if (section === "shorts" || isShortVideo(video)) return "shorts";
+  if ("category" in video && typeof (video as ContentVideo).category === "string") {
+    const bucket = classifyContent(video as ContentVideo);
+    return bucket === "other" ? "etc" : bucket;
+  }
+  return "etc";
 }
 
 function toChoseong(value: string): string {
@@ -941,7 +1030,6 @@ export function Gallery({
   const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" ? officialContents : videos;
   const catalog = isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [descriptionOpen, setDescriptionOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
     onScroll();
@@ -1090,10 +1178,6 @@ export function Gallery({
     window.addEventListener("popstate", applyUrlState);
     return () => window.removeEventListener("popstate", applyUrlState);
   }, [videos, youtubeLives, contents]);
-
-  useEffect(() => {
-    setDescriptionOpen(false);
-  }, [playing?.video_id]);
 
   useEffect(() => {
     if (!playing) return;
@@ -2124,25 +2208,6 @@ export function Gallery({
                         다음 영상 ▶
                       </button>
                     </div>
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] backdrop-blur-xl">
-                      <button
-                        type="button"
-                        onClick={() => setDescriptionOpen((open) => !open)}
-                        aria-expanded={descriptionOpen}
-                        className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[13px] font-medium text-[var(--text)]"
-                      >
-                        <span>설명란 원문 보기 {descriptionOpen ? "▴" : "▾"}</span>
-                      </button>
-                      {descriptionOpen ? (
-                        <div className="border-t border-[var(--border)] px-3 py-3">
-                          {playing.description?.trim() ? (
-                            <DescriptionText text={playing.description} />
-                          ) : (
-                            <p className="text-[13px] text-[var(--text-muted)]">저장된 설명란이 없습니다.</p>
-                          )}
-                        </div>
-                      ) : null}
-                    </div>
                     <div className="border-t border-[var(--border)] pt-4">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-[14px] font-semibold tracking-tight">
@@ -2384,8 +2449,8 @@ export function Gallery({
                   >
                     <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--bg-elevated)]">
                       <NoticeThumb notice={notice} className="h-full w-full object-cover" />
-                      <span className="absolute top-2.5 left-2.5">
-                        <TypeCapsule kind="notice" label="Notice" />
+                        <span className="absolute top-2.5 left-2.5">
+                        <ThumbBadge kind="notice" />
                       </span>
                     </div>
                     <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] px-1 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
@@ -2432,24 +2497,7 @@ export function Gallery({
                           className="video-thumb h-full w-full object-cover"
                         />
                         <span className="absolute top-2.5 left-2.5">
-                          <TypeCapsule
-                            kind={
-                              section === "youtube" || section === "berriz"
-                                ? "live"
-                                : isShortVideo(video)
-                                  ? "shorts"
-                                  : "content"
-                            }
-                            label={
-                              section === "youtube"
-                                ? "Youtube live"
-                                : section === "berriz"
-                                  ? "Berriz live"
-                                  : isShortVideo(video)
-                                    ? "Shorts"
-                                    : "Contents"
-                            }
-                          />
+                          <ThumbBadge kind={thumbKindFor(video, section)} />
                         </span>
                         {isRecent(video.date, today) ? (
                           <span className="thumb-badge thumb-badge-new absolute top-2.5 right-2.5">

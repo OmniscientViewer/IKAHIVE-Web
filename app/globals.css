@@ -478,17 +478,24 @@
 }
 
 .sort-toggle button {
-  border: 0;
+  border: 1px solid transparent;
+  border-radius: 9999px;
   background: transparent;
-  padding: 0;
-  color: #e2e8f0;
+  padding: 0.22rem 0.62rem;
+  color: #94a3b8;
   font-size: 15px;
   font-weight: 550;
 }
 
-.sort-toggle button.is-active,
 .sort-toggle button:hover {
-  color: #f8fafc;
+  color: #cbd5e1;
+}
+
+.sort-toggle button.is-active {
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.15);
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .icon-tool {
@@ -541,6 +548,54 @@
   min-height: 1.35rem;
   padding: 0.22rem 0.42rem;
   border-radius: 9999px;
+}
+
+.type-capsule.is-thumb {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.32);
+}
+
+.type-capsule-mv {
+  background: #be185d;
+}
+
+.type-capsule-stage {
+  background: #1d4ed8;
+}
+
+.type-capsule-original {
+  background: #047857;
+}
+
+.type-capsule-album {
+  background: #6d28d9;
+}
+
+.type-capsule-notice.is-thumb {
+  background: #b45309;
+}
+
+.type-capsule-shorts.is-thumb {
+  background: #7e22ce;
+}
+
+.type-capsule-youtube {
+  background: #dc2626;
+}
+
+.type-capsule-berriz {
+  background: #be123c;
+}
+
+.type-capsule-etc {
+  background: #334155;
 }
 
 .toolbar-split {
