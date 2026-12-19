@@ -246,13 +246,13 @@
   min-width: min(92vw, 22rem);
   width: min(92vw, 34rem);
   max-width: 36rem;
-  min-height: 11.75rem;
+  min-height: 10.5rem;
   align-items: stretch;
-  gap: 1rem;
+  gap: 0.85rem;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 1rem;
   background: rgb(255 255 255 / 0.025);
-  padding: 0.9rem;
+  padding: 0.7rem 0.8rem;
   text-align: left;
 }
 
@@ -269,14 +269,46 @@
   flex: 1 1 auto;
   flex-direction: column;
   justify-content: center;
+  gap: 0;
+}
+
+.today-feed-head {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.today-feed-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.today-feed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  max-width: 100%;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.035);
+  padding: 0.08rem 0.42rem;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .today-feed-meta {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-bottom: 0.6rem;
+  padding: 0.42rem 0;
   border-bottom: 1px solid rgb(255 255 255 / 0.08);
 }
 
@@ -285,7 +317,8 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.22rem;
+  gap: 0.18rem;
+  padding-top: 0.42rem;
 }
 
 .today-feed-chip {
@@ -310,7 +343,6 @@
 
 .today-feed-time {
   flex-shrink: 0;
-  padding-top: 0.12rem;
   color: #71717a;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -321,21 +353,16 @@
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
-  padding: 0.7rem 0;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
   background: transparent;
   color: #e4e4e7;
   font-size: 16px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: left;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-.today-feed-source {
-  padding-top: 0.6rem;
 }
 
 @media (min-width: 768px) {
@@ -343,9 +370,9 @@
     min-width: calc((100% - 1rem) / 2);
     width: calc((100% - 1rem) / 2);
     max-width: none;
-    min-height: 15.25rem;
-    padding: 1.15rem 1.2rem;
-    gap: 1.25rem;
+    min-height: 13.25rem;
+    padding: 0.85rem 0.95rem;
+    gap: 1rem;
   }
 
   .today-feed-title {
@@ -355,6 +382,10 @@
   .today-feed-chip,
   .today-feed-time {
     font-size: 14px;
+  }
+
+  .today-feed-tag {
+    font-size: 12px;
   }
 }
 

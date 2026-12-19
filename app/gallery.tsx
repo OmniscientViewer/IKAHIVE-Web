@@ -772,14 +772,24 @@ function noticeTitle(notice: NoticePost): string {
   return first;
 }
 
-function cleanFeedTitle(title: string): string {
+function feedHashtags(title: string): string[] {
+  const tags: string[] = [];
+  const seen = new Set<string>();
+  for (const match of title.matchAll(/#([^\s#]+)/g)) {
+    const tag = match[1];
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+  }
+  return tags;
+}
+
+function feedBodyTitle(title: string): string {
   const cleaned = title
     .replace(/#[^\s#]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  if (/[0-9A-Za-z가-힣]/.test(cleaned)) return cleaned;
-  const withoutMarks = title.replace(/#/g, " ").replace(/\s+/g, " ").trim();
-  return withoutMarks || title;
+  return /[0-9A-Za-z가-힣]/.test(cleaned) ? cleaned : "";
 }
 
 function feedSourceLabel(item: FeedItem): string {
@@ -1878,7 +1888,9 @@ export function Gallery({
                       <div className="today-feed" ref={feedStripRef}>
                         {visibleFeed.map((item) => {
                           const key = item.kind === "notice" ? item.notice.post_id : `${item.tab}-${item.video.video_id}`;
-                          const title = cleanFeedTitle(item.kind === "notice" ? noticeTitle(item.notice) : item.video.title);
+                          const rawTitle = item.kind === "notice" ? noticeTitle(item.notice) : item.video.title;
+                          const title = feedBodyTitle(rawTitle);
+                          const tags = feedHashtags(rawTitle);
                           const kind = feedKind(item);
                           const people = feedPeopleLabel(item);
                           return (
@@ -1886,40 +1898,59 @@ export function Gallery({
                               key={key}
                               className={`today-feed-card today-feed-card-${kind} shrink-0 transition hover:border-white/20`}
                             >
-                              <button type="button" onClick={() => playFeedItem(item)} className="today-feed-thumb-btn">
+                              <button
+                                type="button"
+                                onClick={() => playFeedItem(item)}
+                                className="today-feed-thumb-btn"
+                                aria-label={rawTitle}
+                              >
                                 <FeedThumb item={item} />
                               </button>
                               <div className="today-feed-body">
-                                <div className="today-feed-meta">
-                                  <span className="today-feed-people">
-                                    {people.mode === "members"
-                                      ? people.names.map((name) => (
-                                          <button
-                                            key={name}
-                                            type="button"
-                                            onClick={() => focusArchiveMember(name, item)}
-                                            className="today-feed-chip"
-                                          >
-                                            {name}
-                                          </button>
-                                        ))
-                                      : people.names.map((name) => (
-                                          <span key={name} className="today-feed-chip is-group">
-                                            {name}
+                                {title || tags.length > 0 ? (
+                                  <div className="today-feed-head">
+                                    {title ? (
+                                      <button
+                                        type="button"
+                                        onClick={() => playFeedItem(item)}
+                                        className="today-feed-title"
+                                      >
+                                        {title}
+                                      </button>
+                                    ) : null}
+                                    {tags.length > 0 ? (
+                                      <div className="today-feed-tags">
+                                        {tags.map((tag) => (
+                                          <span key={tag} className="today-feed-tag">
+                                            <span aria-hidden="true">#</span>
+                                            {tag}
                                           </span>
                                         ))}
-                                  </span>
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                ) : null}
+                                <div className="today-feed-meta">
+                                  <TypeCapsule kind={kind} label={feedSourceLabel(item)} />
                                   <span className="today-feed-time">{formatRelativeTime(item.publishedAt, nowMs)}</span>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() => playFeedItem(item)}
-                                  className="today-feed-title"
-                                >
-                                  {title}
-                                </button>
-                                <div className="today-feed-source">
-                                  <TypeCapsule kind={kind} label={feedSourceLabel(item)} />
+                                <div className="today-feed-people">
+                                  {people.mode === "members"
+                                    ? people.names.map((name) => (
+                                        <button
+                                          key={name}
+                                          type="button"
+                                          onClick={() => focusArchiveMember(name, item)}
+                                          className="today-feed-chip"
+                                        >
+                                          {name}
+                                        </button>
+                                      ))
+                                    : people.names.map((name) => (
+                                        <span key={name} className="today-feed-chip is-group">
+                                          {name}
+                                        </span>
+                                      ))}
                                 </div>
                               </div>
                             </div>
