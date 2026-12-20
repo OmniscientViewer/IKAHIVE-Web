@@ -750,25 +750,31 @@
 
 .sort-toggle button {
   flex-shrink: 0;
-  border: 1px solid transparent;
+  border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 9999px;
-  background: transparent;
-  padding: 0.18rem 0.42rem;
-  color: #94a3b8;
+  background: rgb(255 255 255 / 0.06);
+  padding: 0.18rem 0.55rem;
+  color: #e2e8f0;
   font-size: 0.75rem;
   font-weight: 550;
   white-space: nowrap;
+  transition: all 180ms ease;
 }
 
 .sort-toggle button:hover {
-  color: #cbd5e1;
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.1);
+  color: #f8fafc;
 }
 
 .sort-toggle button.is-active {
-  border-color: rgb(255 255 255 / 0.25);
-  background: rgb(255 255 255 / 0.15);
-  color: #ffffff;
+  border-color: rgb(165 180 252 / 0.7);
+  background: rgb(99 102 241 / 0.32);
+  color: #eef2ff;
   font-weight: 700;
+  box-shadow:
+    0 0 0 1px rgb(165 180 252 / 0.28),
+    0 0 14px rgb(129 140 248 / 0.38);
 }
 
 .icon-tool {
@@ -792,6 +798,24 @@
   height: 2rem;
   min-width: 2rem;
   min-height: 2rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.06);
+  transition: all 180ms ease;
+}
+
+.icon-tool.utility-icon:hover {
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.icon-tool.utility-icon.is-active:not(.fav-star-btn):not(.watch-later-btn) {
+  border-color: rgb(125 211 252 / 0.55);
+  background: rgb(125 211 252 / 0.16);
+  color: #e0f2fe;
+  box-shadow:
+    0 0 0 1px rgb(125 211 252 / 0.22),
+    0 0 12px rgb(125 211 252 / 0.28);
 }
 
 .fav-star-btn,

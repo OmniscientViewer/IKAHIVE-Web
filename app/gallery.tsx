@@ -2632,7 +2632,7 @@ export function Gallery({
                       type="button"
                       aria-pressed={sort === "newest"}
                       onClick={() => setSort("newest")}
-                      className={`min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${sort === "newest" ? "is-active" : ""}`}
+                      className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm md:min-h-0 ${sort === "newest" ? "is-active" : ""}`}
                     >
                       최신순
                     </button>
@@ -2641,7 +2641,7 @@ export function Gallery({
                       type="button"
                       aria-pressed={sort === "oldest"}
                       onClick={() => setSort("oldest")}
-                      className={`min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${sort === "oldest" ? "is-active" : ""}`}
+                      className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm md:min-h-0 ${sort === "oldest" ? "is-active" : ""}`}
                     >
                       날짜순
                     </button>
@@ -2655,7 +2655,7 @@ export function Gallery({
                     aria-pressed={favoritesOnly}
                     title="좋아요"
                     onClick={selectFavorites}
-                    className={`icon-tool utility-icon fav-star-btn flex h-8 w-8 items-center justify-center ${favoritesOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon fav-star-btn flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${favoritesOnly ? "is-active" : ""}`}
                   >
                     <HeartMark filled={favoritesOnly} className="h-4 w-4" />
                     <span className="fav-star-tip">좋아요</span>
@@ -2666,7 +2666,7 @@ export function Gallery({
                     aria-pressed={watchLaterOnly}
                     title="나중에 볼 동영상"
                     onClick={selectWatchLater}
-                    className={`icon-tool utility-icon watch-later-btn flex h-8 w-8 items-center justify-center ${watchLaterOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon watch-later-btn flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${watchLaterOnly ? "is-active" : ""}`}
                   >
                     <BookmarkMark filled={watchLaterOnly} className="h-4 w-4" />
                     <span className="fav-star-tip">나중에 볼 동영상</span>
@@ -2677,7 +2677,7 @@ export function Gallery({
                     aria-pressed={recentOnly}
                     title="최근 기록"
                     onClick={selectRecent}
-                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center ${recentOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${recentOnly ? "is-active" : ""}`}
                   >
                     <ClockMark />
                   </button>
@@ -2686,7 +2686,7 @@ export function Gallery({
                     aria-label="개발자 노트"
                     title="개발자 노트"
                     onClick={() => setReleaseNotesOpen(true)}
-                    className="icon-tool utility-icon flex h-8 w-8 items-center justify-center"
+                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${releaseNotesOpen ? "is-active" : ""}`}
                   >
                     <MegaphoneMark className="h-4 w-4" />
                   </button>
