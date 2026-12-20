@@ -62,7 +62,7 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@300&family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@300;500;600;700&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -6,7 +6,7 @@
 
 - 아카이브 데이터 총량은 **5,675개**다. 기존 기록은 유지하고, 새로 수집된 영상만 중복 없이 더한다.
 - 배경 테마는 트와일라잇 코스믹 `#11131F`다.
-- PC와 모바일 상단 `IKAHIVE` 제목 로고는 글자 안에서 순백색 `#FFFFFF`과 연보라·은빛 `#C7D2FE`, `#E0E7FF` 결이 **3.8초** 주기(`logo-silk-shimmer 3.8s ease-in-out infinite`)로 흐른다.
+- PC와 모바일 상단 `IKAHIVE` 제목 로고는 빛 줄기·반짝임 애니메이션 없이 고정 타이포그래피로 둔다. 앞부분 `IKA`는 에디토리얼 세리프(`Playfair Display` / `Cinzel`, `font-semibold`)이고, 뒷부분 `HIVE`는 모던 산세리프(`Plus Jakarta Sans` / `Inter`, `font-light`, `tracking-[0.22em]`, `text-indigo-200`)다. 클릭·터치하면 그림자나 회색 잔상 없이 `/` 홈으로 이동한다.
 
 ## 홈 버튼 터치·클릭 잔상 금지
 

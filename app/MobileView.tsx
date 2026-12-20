@@ -802,10 +802,11 @@ export function MobileView({
               setHomeRefreshKey((key) => key + 1);
               onLogoHome();
             }}
-            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none text-[15px] font-bold tracking-[0.12em] shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
-            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
+            aria-label="IKAHIVE"
           >
-            IKAHIVE
+            <span className="mobile-logo-ika">IKA</span>
+            <span className="mobile-logo-hive">HIVE</span>
           </button>
           {searchOpen ? (
             <>

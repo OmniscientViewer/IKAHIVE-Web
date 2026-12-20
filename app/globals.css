@@ -153,38 +153,42 @@
     opacity: 0.7;
   }
 
-  .site-logo-wordmark,
-  .mobile-logo-wordmark,
   .home-refresh-in {
     animation: none;
   }
 }
 
 .site-logo-wordmark {
-  display: block;
-  background-image: linear-gradient(
-    110deg,
-    #c7d2fe 0%,
-    #e0e7ff 18%,
-    #ffffff 34%,
-    #e0e7ff 50%,
-    #c7d2fe 66%,
-    #ffffff 82%,
-    #c7d2fe 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
   padding-left: 0.10em;
-  font-family: "Plus Jakarta Sans", sans-serif !important;
   font-size: clamp(2.15rem, 6.4vw, 3.55rem);
-  font-weight: 700 !important;
   font-style: normal !important;
-  letter-spacing: 0.10em !important;
   line-height: 1.12;
-  filter: drop-shadow(0 0 16px rgb(186 230 253 / 0.22));
-  animation: logo-silk-shimmer 3.8s ease-in-out infinite;
+  animation: none;
+  filter: none;
+  background: none;
+  color: inherit;
+}
+
+.site-logo-ika,
+.mobile-logo-ika {
+  font-family: "Playfair Display", Cinzel, serif;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+}
+
+.site-logo-hive,
+.mobile-logo-hive {
+  margin-left: 0.08em;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  color: #c7d2fe;
 }
 
 .site-logo-sub {
@@ -198,39 +202,19 @@
 }
 
 .mobile-logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
   cursor: pointer;
   user-select: none;
   outline: none;
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
-  background-image: linear-gradient(
-    110deg,
-    #c7d2fe 0%,
-    #e0e7ff 18%,
-    #ffffff 34%,
-    #e0e7ff 50%,
-    #c7d2fe 66%,
-    #ffffff 82%,
-    #c7d2fe 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: inherit;
+  font-size: 15px;
   transition: transform 150ms ease;
-  animation: logo-silk-shimmer 3.8s ease-in-out infinite;
-}
-
-@keyframes logo-silk-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  animation: none;
+  filter: none;
 }
 
 @keyframes logo-twilight-shimmer {

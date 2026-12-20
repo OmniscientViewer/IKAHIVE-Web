@@ -3676,16 +3676,9 @@ export function Gallery({
               </g>
             </svg>
             <span className="site-logo-copy relative z-[1] flex flex-col items-center">
-              <span
-                className="site-logo-wordmark"
-                style={{
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  fontWeight: 700,
-                  fontStyle: "normal",
-                  letterSpacing: "0.10em",
-                }}
-              >
-                IKAHIVE
+              <span className="site-logo-wordmark">
+                <span className="site-logo-ika">IKA</span>
+                <span className="site-logo-hive">HIVE</span>
               </span>
               <span
                 className="site-logo-sub mt-1.5 whitespace-nowrap md:mt-3.5"
