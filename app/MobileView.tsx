@@ -209,7 +209,6 @@ export function MobileView({
   const [miniPlayer, setMiniPlayer] = useState(false);
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
-  const swipeStartY = useRef<number | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly;
@@ -345,8 +344,6 @@ export function MobileView({
       className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
-      <div className="film-grain" aria-hidden="true" />
-
       {stickyPlayer && playing ? (
         <div
           className={
@@ -372,17 +369,6 @@ export function MobileView({
                   ? "relative flex h-14 w-full items-center"
                   : "relative aspect-video w-full bg-black"
             }
-            onTouchStart={(event) => {
-              swipeStartY.current = event.touches[0]?.clientY ?? null;
-            }}
-            onTouchEnd={(event) => {
-              const start = swipeStartY.current;
-              const end = event.changedTouches[0]?.clientY;
-              swipeStartY.current = null;
-              if (start == null || end == null) return;
-              if (!miniPlayer && !cinema && end - start > 56) setMiniPlayer(true);
-              if (miniPlayer && start - end > 40) setMiniPlayer(false);
-            }}
           >
             <div
               className={miniPlayer && !cinema ? "relative h-14 w-[6.25rem] shrink-0 bg-black" : "h-full w-full"}
@@ -436,9 +422,11 @@ export function MobileView({
                     setCinemaMode((value) => !value);
                     setMiniPlayer(false);
                   }}
-                  className="absolute right-2 bottom-2 z-10 flex h-8 items-center justify-center rounded-full bg-black/55 px-2 text-[12px] text-white"
+                  className="absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
                 >
-                  ⛶ 전체화면
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </button>
               </>
             )}
@@ -556,7 +544,7 @@ export function MobileView({
 
       <header
         ref={headerRef}
-        className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[rgb(17_19_31_/_0.82)] pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-transform duration-300 ${
+        className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[#11131F] pt-[env(safe-area-inset-top)] ${
           stickyPlayer && !miniPlayer ? "hidden" : "top-0"
         } ${headerHidden && (!stickyPlayer || miniPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
@@ -755,7 +743,7 @@ export function MobileView({
       </main>
 
       <nav
-        className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[rgb(17_19_31_/_0.88)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl ${
+        className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
           cinema ? "hidden" : ""
         }`}
         aria-label="모바일 하단 메뉴"
@@ -773,7 +761,7 @@ export function MobileView({
       {filterOpen ? (
         <div className="fixed inset-0 z-50">
           <button type="button" aria-label="필터 닫기" className="absolute inset-0 bg-black/45" onClick={() => setFilterOpen(false)} />
-          <div className="absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto rounded-t-2xl border border-white/10 bg-[rgb(25_28_43_/_0.96)] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-xl">
+          <div className="absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             <div className="mb-3 flex items-center justify-between">
               <p className="text-[15px] font-semibold">필터</p>
@@ -872,7 +860,7 @@ export function MobileView({
       {sheet ? (
         <div className="fixed inset-0 z-50">
           <button type="button" aria-label="닫기" className="absolute inset-0 bg-black/45" onClick={() => setSheet(null)} />
-          <div className="absolute right-0 bottom-0 left-0 rounded-t-2xl border border-white/10 bg-[rgb(25_28_43_/_0.96)] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-xl">
+          <div className="absolute right-0 bottom-0 left-0 rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             {sheet.kind === "video" ? (
               <>
@@ -985,17 +973,11 @@ export function MobileView({
               className="relative flex h-[100dvh] snap-start snap-always items-center justify-center"
             >
               {video.video_id === playing.video_id ? (
-                <iframe
-                  title={video.title}
-                  src={`https://www.youtube.com/embed/${video.video_id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                  allowFullScreen
-                  className="h-full w-full"
-                />
+                <div ref={playerHostRef} title={video.title} className="h-full w-full" />
               ) : (
                 <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} className="h-full w-full object-cover" />
               )}
-              <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white drop-shadow">
+              <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white">
                 {splitTitleHashtags(video.title).title || video.title}
               </p>
             </section>
@@ -1006,6 +988,10 @@ export function MobileView({
       <style>{`
         .mobile-chip-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .mobile-chip-row::-webkit-scrollbar { display: none; }
+        .mobile-shell .thumb-badge,
+        .mobile-shell .thumb-badge-new,
+        .mobile-shell .type-capsule,
+        .copy-link-toast.is-mobile { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
         .mobile-shell svg { pointer-events: none; }
         .mobile-shell input[type="search"]::-webkit-search-decoration,
         .mobile-shell input[type="search"]::-webkit-search-cancel-button { display: none; }

@@ -4,6 +4,16 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MobileView } from "./MobileView";
 import { SafeThumbnail } from "./SafeThumbnail";
 
+export function detectPhoneView(): boolean {
+  if (typeof window === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  const mobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
+  const iPadOs = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const hoverNone = window.matchMedia("(hover: none)").matches;
+  return mobileUa || iPadOs || (coarsePointer && hoverNone);
+}
+
 export type Video = {
   date: string | null;
   title: string;
@@ -1228,6 +1238,7 @@ export function Gallery({
   const listSnapshotRef = useRef<ListHistoryState>({});
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [viewReady, setViewReady] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -1244,11 +1255,21 @@ export function Gallery({
   playingRef.current = playing;
 
   useLayoutEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsMobileViewport(media.matches);
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const hoverNone = window.matchMedia("(hover: none)");
+    const sync = () => {
+      setIsMobileViewport(detectPhoneView());
+      setViewReady(true);
+    };
     sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    coarse.addEventListener("change", sync);
+    hoverNone.addEventListener("change", sync);
+    window.addEventListener("orientationchange", sync);
+    return () => {
+      coarse.removeEventListener("change", sync);
+      hoverNone.removeEventListener("change", sync);
+      window.removeEventListener("orientationchange", sync);
+    };
   }, []);
 
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
@@ -1533,21 +1554,11 @@ export function Gallery({
       }, 350);
     }
 
-    if (isMobileViewport && isShortVideo(playing)) {
-      const player = youtubeRef.current;
-      youtubeRef.current = null;
-      try {
-        player?.destroy();
-      } catch {
-        /* player already gone */
-      }
-      playerHostRef.current?.replaceChildren();
-      return;
-    }
-
     loadYoutubeApi().then((YT) => {
       if (cancelled || !playerHostRef.current) return;
-      if (youtubeRef.current) {
+      const host = playerHostRef.current;
+      const playerMounted = Boolean(host.querySelector("#archive-youtube-player, iframe"));
+      if (youtubeRef.current && playerMounted) {
         youtubeRef.current.loadVideoById(videoId);
         youtubeRef.current.playVideo();
         window.setTimeout(() => {
@@ -1555,14 +1566,22 @@ export function Gallery({
         }, 450);
         return;
       }
+      if (youtubeRef.current && !playerMounted) {
+        try {
+          youtubeRef.current.destroy();
+        } catch {
+          /* player already gone */
+        }
+        youtubeRef.current = null;
+      }
       const mount = playerHostRef.current;
       mount.replaceChildren();
-      const host = document.createElement("div");
-      host.id = "archive-youtube-player";
-      host.style.width = "100%";
-      host.style.height = "100%";
-      mount.appendChild(host);
-      youtubeRef.current = new YT.Player(host, {
+      const playerNode = document.createElement("div");
+      playerNode.id = "archive-youtube-player";
+      playerNode.style.width = "100%";
+      playerNode.style.height = "100%";
+      mount.appendChild(playerNode);
+      youtubeRef.current = new YT.Player(playerNode, {
         videoId,
         width: "100%",
         height: "100%",
@@ -1572,6 +1591,7 @@ export function Gallery({
           playsinline: 1,
           modestbranding: 1,
           enablejsapi: 1,
+          fs: isMobileViewport ? 0 : 1,
         },
         events: {
           onReady: (event) => {
@@ -1614,7 +1634,7 @@ export function Gallery({
     return () => {
       cancelled = true;
     };
-  }, [playing, isMobileViewport]);
+  }, [playing, isMobileViewport, viewReady]);
 
   useEffect(() => {
     if (!playing) return;
@@ -2262,10 +2282,13 @@ export function Gallery({
     };
   }, []);
 
+  if (!viewReady) {
+    return <div className="min-h-[100dvh] bg-[#11131F]" />;
+  }
+
   if (isMobileViewport) {
     return (
       <>
-      <div className="md:hidden">
       <MobileView
         section={section}
         query={query}
@@ -2320,7 +2343,6 @@ export function Gallery({
         onCloseNotice={() => setViewingNotice(null)}
         onReset={resetToList}
       />
-      </div>
       <CopyLinkToast show={linkCopied} mobile />
       </>
     );
@@ -2328,7 +2350,6 @@ export function Gallery({
 
   return (
     <>
-    <div className="hidden md:block">
     <div
       className="relative box-border flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
@@ -3029,7 +3050,6 @@ export function Gallery({
           <span className="back-to-top-tip">맨 위로</span>
         </button>
       ) : null}
-    </div>
     </div>
     <CopyLinkToast show={linkCopied} />
     </>

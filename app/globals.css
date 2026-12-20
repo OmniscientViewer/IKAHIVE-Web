@@ -1331,3 +1331,14 @@ select {
     transform: none;
   }
 }
+
+.mobile-shell .thumb-badge,
+.mobile-shell .thumb-badge-new,
+.copy-link-toast.is-mobile {
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+}
+
+.mobile-shell .thumb-badge {
+  background: rgb(17 19 31 / 0.92);
+}
