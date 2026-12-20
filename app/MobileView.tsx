@@ -212,6 +212,8 @@ export function MobileView({
   const [miniPlayer, setMiniPlayer] = useState(false);
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
+  const [pipPos, setPipPos] = useState({ x: 12, y: 12 });
+  const pipDragRef = useRef<{ pointerId: number; dx: number; dy: number; moved: boolean } | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly;
@@ -260,6 +262,25 @@ export function MobileView({
       setCinemaMode(false);
     }
   }, [playing]);
+
+  useEffect(() => {
+    if (!miniPlayer) return;
+    const width = 192;
+    const height = Math.round((width * 9) / 16);
+    setPipPos({
+      x: Math.max(8, window.innerWidth - width - 12),
+      y: Math.max(8, window.innerHeight - height - 72),
+    });
+  }, [miniPlayer]);
+
+  function clampPip(x: number, y: number) {
+    const width = 192;
+    const height = Math.round((width * 9) / 16);
+    return {
+      x: Math.min(Math.max(8, x), Math.max(8, window.innerWidth - width - 8)),
+      y: Math.min(Math.max(8, y), Math.max(8, window.innerHeight - height - 64)),
+    };
+  }
 
   useEffect(() => {
     const media = window.matchMedia("(orientation: landscape)");
@@ -353,15 +374,54 @@ export function MobileView({
             cinema
               ? "fixed inset-0 z-50 h-[100dvh] w-screen bg-black"
               : miniPlayer
-                ? "fixed right-0 left-0 z-50 h-14 w-full border-t border-white/10 bg-[rgb(17_19_31_/_0.96)]"
+                ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
                 : "fixed inset-x-0 top-0 z-40 overflow-y-auto bg-[#11131F] pt-[env(safe-area-inset-top)]"
           }
           style={
             cinema
               ? undefined
               : miniPlayer
-                ? { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }
+                ? { left: pipPos.x, top: pipPos.y, touchAction: "none" }
                 : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }
+          }
+          onPointerDown={
+            miniPlayer && !cinema
+              ? (event) => {
+                  if ((event.target as HTMLElement).closest("[data-pip-close]")) return;
+                  pipDragRef.current = {
+                    pointerId: event.pointerId,
+                    dx: event.clientX - pipPos.x,
+                    dy: event.clientY - pipPos.y,
+                    moved: false,
+                  };
+                  try {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                  } catch {
+                    /* capture is optional if the pointer is already gone */
+                  }
+                }
+              : undefined
+          }
+          onPointerMove={
+            miniPlayer && !cinema
+              ? (event) => {
+                  const drag = pipDragRef.current;
+                  if (!drag || drag.pointerId !== event.pointerId) return;
+                  const next = clampPip(event.clientX - drag.dx, event.clientY - drag.dy);
+                  if (Math.abs(next.x - pipPos.x) > 3 || Math.abs(next.y - pipPos.y) > 3) drag.moved = true;
+                  setPipPos(next);
+                }
+              : undefined
+          }
+          onPointerUp={
+            miniPlayer && !cinema
+              ? (event) => {
+                  const drag = pipDragRef.current;
+                  if (!drag || drag.pointerId !== event.pointerId) return;
+                  pipDragRef.current = null;
+                  if (!drag.moved) setMiniPlayer(false);
+                }
+              : undefined
           }
         >
           <div
@@ -369,31 +429,23 @@ export function MobileView({
               cinema
                 ? "relative h-full w-full bg-black"
                 : miniPlayer
-                  ? "relative flex h-14 w-full items-center"
+                  ? "relative h-full w-full bg-black"
                   : "relative aspect-video w-full bg-black"
             }
           >
-            <div
-              className={miniPlayer && !cinema ? "relative h-14 w-[6.25rem] shrink-0 bg-black" : "h-full w-full"}
-            >
+            <div className="h-full w-full">
               <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
             </div>
             {miniPlayer && !cinema ? (
               <>
+                <div className="absolute inset-0 z-10" aria-hidden="true" />
                 <button
                   type="button"
-                  aria-label="플레이어 펼치기"
-                  onClick={() => setMiniPlayer(false)}
-                  className="absolute inset-0 z-10"
-                />
-                <p className="min-w-0 flex-1 truncate px-3 text-[13px] font-semibold text-white">
-                  {splitTitleHashtags(playing.title).title || playing.title}
-                </p>
-                <button
-                  type="button"
+                  data-pip-close=""
                   aria-label="플레이어 닫기"
+                  onPointerDown={(event) => event.stopPropagation()}
                   onClick={onClosePlayer}
-                  className="relative z-20 flex h-14 w-12 shrink-0 items-center justify-center text-[16px] text-white"
+                  className="absolute top-1 right-1 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-[13px] font-semibold text-white ring-1 ring-white/40"
                 >
                   ✕
                 </button>
@@ -410,12 +462,15 @@ export function MobileView({
                 </button>
                 <button
                   type="button"
-                  aria-label="미니 플레이어"
-                  title="미니 플레이어"
+                  aria-label="팝업 플레이어"
+                  title="팝업 플레이어"
                   onClick={() => setMiniPlayer(true)}
-                  className="absolute top-2 right-12 z-10 flex h-8 items-center justify-center rounded-full bg-black/55 px-2 text-[12px] text-white"
+                  className="absolute top-2 right-12 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
                 >
-                  ⌄
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <rect x="3.5" y="5" width="17" height="14" rx="2" />
+                    <rect x="11" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none" />
+                  </svg>
                 </button>
                 <button
                   type="button"
@@ -490,23 +545,6 @@ export function MobileView({
                     <ShareMark className="h-4 w-4" />
                   </button>
                 </span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setMiniPlayer(true)}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100"
-                >
-                  🎧 오디오 모드
-                </button>
-                <a
-                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100"
-                >
-                  YouTube 앱에서 백그라운드 재생
-                </a>
               </div>
               <div className="mt-4">
                 <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
@@ -653,7 +691,7 @@ export function MobileView({
         ) : null}
       </header>
 
-      <main className={`px-3 pt-2 ${miniPlayer && stickyPlayer ? "pb-[calc(7rem+env(safe-area-inset-bottom))]" : "pb-[calc(4.75rem+env(safe-area-inset-bottom))]"}`}>
+      <main className="px-3 pt-2 pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
         {viewingNotice ? (
           <article className="py-3">
             <button type="button" onClick={onCloseNotice} className="mb-3 text-[13px] text-slate-300">
@@ -671,10 +709,10 @@ export function MobileView({
           ) : (
             <ul>
               {listNotices.map((notice) => (
-                <li key={notice.post_id} className="border-b border-white/5">
+                <li key={notice.post_id} className="border-b border-white/[0.06]">
                   <div className="flex items-start gap-3 py-3">
                     <button type="button" onClick={() => onOpenNotice(notice)} className="flex min-w-0 flex-1 gap-3 text-left">
-                      <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-xl bg-[#191c2b]">
+                      <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
                         <SafeThumbnail src={notice.thumbnail_url} className="h-full w-full object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -722,7 +760,7 @@ export function MobileView({
         ) : (
           <ul>
             {listVideos.map((video) => (
-              <li key={video.video_id} className="border-b border-white/5">
+              <li key={video.video_id} className="border-b border-white/[0.06]">
                 <VideoRow
                   video={video}
                   section={section}
@@ -1000,6 +1038,18 @@ export function MobileView({
         .mobile-shell .thumb-badge-new,
         .mobile-shell .type-capsule,
         .copy-link-toast.is-mobile { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        .mobile-shell .thumb-badge-new.is-compact {
+          border: 1px solid #fff !important;
+          background: #fb7185 !important;
+          padding: 0.12rem 0.34rem !important;
+          color: #fff !important;
+          font-size: 9px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.14em !important;
+          box-shadow: 0 1px 3px rgb(0 0 0 / 0.45) !important;
+          filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55));
+          text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+        }
         .mobile-shell svg { pointer-events: none; }
         .mobile-shell input[type="search"]::-webkit-search-decoration,
         .mobile-shell input[type="search"]::-webkit-search-cancel-button { display: none; }
@@ -1031,7 +1081,7 @@ function VideoRow({
   return (
     <div className="flex items-start gap-3 py-3">
       <button type="button" onClick={onPlay} className="flex min-w-0 flex-1 gap-3 text-left">
-        <span className={`relative shrink-0 overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "h-28 w-16" : "h-16 w-28"}`}>
+        <span className={`relative shrink-0 overflow-hidden rounded-lg bg-[#191c2b] ${section === "shorts" ? "h-28 w-16" : "h-16 w-28"}`}>
           <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
           {section === "shorts" || isShortVideo(video) ? (
             <span className="mobile-thumb-badge absolute top-1 left-1">
@@ -1046,10 +1096,10 @@ function VideoRow({
           <NewThumbBadge video={video} compact className="absolute top-1 right-1" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#f8fafc]">
+          <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">
             {parsed.title || video.title}
           </span>
-          <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
+          <VideoMetaLine video={video} section={section} className="mt-1 truncate text-[11px] text-slate-400" />
         </span>
       </button>
       <span className="mt-1 flex shrink-0 flex-col items-center">
@@ -1102,7 +1152,7 @@ function VideoCard({
   return (
     <article>
       <button type="button" onClick={onPlay} className="block w-full text-left">
-        <span className={`relative block overflow-hidden rounded-xl bg-[#191c2b] ${section === "shorts" ? "aspect-[9/16]" : "aspect-video"}`}>
+        <span className={`relative block overflow-hidden rounded-lg bg-[#191c2b] ${section === "shorts" ? "aspect-[9/16]" : "aspect-video"}`}>
           <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
           {section === "shorts" || isShortVideo(video) ? (
             <span className="mobile-thumb-badge absolute top-2 left-2">
@@ -1111,10 +1161,10 @@ function VideoCard({
           ) : null}
           <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
-        <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5">{parsed.title || video.title}</span>
+        <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">{parsed.title || video.title}</span>
       </button>
       <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-400">
-        <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 text-[11px] text-slate-400" />
+        <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-slate-400" />
         <span className="flex shrink-0 items-center">
           <button
             type="button"
@@ -1281,10 +1331,11 @@ function TabButton({
       onClick={onClick}
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
-      className={`flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
-        active ? (icon === "heart" ? "text-[#f4a8b8]" : icon === "bookmark" ? "text-[#c4b5fd]" : "text-white") : "text-slate-400"
+      className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
+        active ? "text-sky-200" : "text-slate-400"
       }`}
     >
+      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]" aria-hidden="true" /> : null}
       <TabIcon name={icon} filled={filled} />
       {lines ? (
         <span className="leading-tight text-center">
@@ -1318,10 +1369,11 @@ function UtilityTabButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "text-[#f4a8b8]" : icon === "bookmark" ? "text-[#c4b5fd]" : "text-white") : "text-slate-400"
+      className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
+      {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}
       {icon === "notice" ? <MegaphoneMark className="h-4 w-4" /> : <TabIcon name={icon} filled={filled} />}
     </button>
   );
