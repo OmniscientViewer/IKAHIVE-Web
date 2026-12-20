@@ -1422,7 +1422,26 @@ select {
 }
 
 .shorts-portrait-modal {
-  overflow-y: auto;
+  overflow: hidden;
+}
+
+.shorts-video-meta {
+  background: linear-gradient(180deg, transparent 0%, rgb(8 10 18 / 0.18) 28%, rgb(8 10 18 / 0.78) 100%);
+}
+
+.shorts-details-drawer {
+  animation: shorts-drawer-in 220ms ease;
+}
+
+@keyframes shorts-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .copy-link-toast {
