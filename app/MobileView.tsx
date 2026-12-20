@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { ThemeSwitch } from "./ThemeSwitch";
 import { useBodyScrollLock } from "./scroll-lock";
 import {
   BookmarkMark,
@@ -914,10 +913,6 @@ export function MobileView({
               </span>
             ) : null}
           </button>
-        </div>
-
-        <div className="flex justify-end">
-          <ThemeSwitch compact />
         </div>
 
         <div className="flex justify-center overflow-x-auto pb-1">
@@ -1911,7 +1906,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-red-500/15 text-red-500" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
-import { ThemeSwitch } from "./ThemeSwitch";
 import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
@@ -3887,9 +3886,6 @@ export function Gallery({
         className="relative z-10 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
         <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10">
-          <div className="absolute top-3 right-4 z-20 sm:right-6 md:top-5">
-            <ThemeSwitch />
-          </div>
           <button
             type="button"
             onClick={resetHomeFromLogo}
@@ -5733,7 +5729,7 @@ export function LikeHeart({
     <HeartMark
       filled={filled}
       outlined={filled}
-      className={`${className}${filled ? " text-red-500 fill-red-500" : ""}${popping ? " like-heart-pop" : ""}`}
+      className={`${className}${filled ? " text-rose-500 fill-rose-500" : ""}${popping ? " like-heart-pop" : ""}`}
     />
   );
 }
