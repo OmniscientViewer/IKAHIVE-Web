@@ -2022,7 +2022,6 @@ export function Gallery({
 
   useEffect(() => {
     if (playing) {
-      if (!isMobileViewport) window.scrollTo({ top: 0 });
       return;
     }
     if (!restoreScrollRef.current) return;
@@ -2131,9 +2130,8 @@ export function Gallery({
   }, [playing, section, isMobileViewport, shortsStarted]);
 
   useEffect(() => {
-    const portraitShortsOpen =
-      Boolean(playing) && section === "shorts" && !shortsWidePlayer && !isMobileViewport;
-    if (!portraitShortsOpen) return;
+    const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
+    if (!pcPlayerOpen) return;
     const previousBody = document.body.style.overflow;
     const previousHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
@@ -2142,7 +2140,7 @@ export function Gallery({
       document.body.style.overflow = previousBody;
       document.documentElement.style.overflow = previousHtml;
     };
-  }, [playing, section, shortsWidePlayer, isMobileViewport]);
+  }, [playing, isMobileViewport]);
 
   useEffect(() => {
     if (!searchOpen || isMobileViewport) return;
@@ -2931,7 +2929,6 @@ export function Gallery({
       pushPlayerHistory(video.video_id, snapshot);
     }
     setPlaying(video);
-    if (opening && !isMobileViewport) window.scrollTo({ top: 0 });
   }
 
   function stopPcShortsPlayback() {
@@ -3699,11 +3696,12 @@ export function Gallery({
                   if (event.target === event.currentTarget) closePlayer("back");
                 }}
               >
-                <div className="relative">
-                  <div className="absolute inset-x-0 bottom-full mb-3 flex items-center justify-between">
+                <div className="flex flex-col">
+                  <div className="mb-3 flex items-center justify-between">
                     <PlayerHomeLogo onClick={resetHomeFromLogo} />
                     <PlayerCloseButton onClick={() => closePlayer("back")} />
                   </div>
+                <div className="flex items-end gap-4">
                 <div className="shorts-portrait-player relative aspect-[9/16] h-[84vh] max-h-[820px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
                   {shortsStarted ? null : (
                     <SafeThumbnail
@@ -3777,9 +3775,7 @@ export function Gallery({
                     ) : null}
                   </div>
                 </div>
-                </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
-                  <PlayerHomeButton onClick={resetHomeFromLogo} />
                   <button
                     type="button"
                     aria-label="좋아요"
@@ -3856,6 +3852,8 @@ export function Gallery({
                     ↓
                   </button>
                 </div>
+                </div>
+                </div>
                 {shortsDetailsOpen ? (
                   <div className="shorts-details-drawer ml-1 h-[84vh] max-h-[820px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
                     <PlayerInfoPanel
@@ -3871,89 +3869,73 @@ export function Gallery({
               </section>
             </div>
           ) : (
-          <div className="relative mx-auto mb-6 w-full">
-            <div className="mb-3 flex items-center justify-between">
-              <PlayerHomeLogo onClick={resetHomeFromLogo} />
-              <PlayerCloseButton onClick={() => closePlayer("back")} />
-            </div>
-            <section
-              className="surface-card overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
-              aria-label="재생 중인 영상"
+            <div
+              className="cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#11131F] px-4 py-8"
+              onClick={(event) => {
+                if (event.target === event.currentTarget) closePlayer("back");
+              }}
             >
-              <div className="relative aspect-video bg-black">
-                {section === "shorts" && !shortsStarted ? (
-                  <SafeThumbnail
-                    videoId={playing.video_id}
-                    src={playing.thumbnail_url}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                ) : null}
-                <div
-                  ref={playerHostRef}
-                  title={playing.title}
-                  className={`relative h-full w-full ${
-                    section === "shorts" && !shortsStarted ? "pointer-events-none opacity-0" : ""
-                  }`}
-                />
-                {section === "shorts" && !shortsStarted ? (
-                  <button
-                    type="button"
-                    aria-label="쇼츠 재생"
-                    onClick={startShortsPlayback}
-                    className="absolute inset-0 z-[2] flex items-center justify-center"
-                  >
-                    <span className="shorts-play-btn">▶</span>
-                  </button>
-                ) : null}
-              </div>
-              <div className="space-y-3 px-5 py-4">
-                <div className="flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => playAdjacent(-1)}
-                    disabled={!canPlayPrev}
-                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium tracking-tight text-[var(--text)] transition enabled:hover:bg-[var(--bg-elevated)] disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    ‹ 이전 영상
-                  </button>
-                  <div className="flex items-center gap-2">
-                    <PlayerHomeButton
-                      onClick={resetHomeFromLogo}
-                      className="player-fav-btn"
-                      iconClassName="h-[16px] w-[16px]"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => playAdjacent(1)}
-                    disabled={!canPlayNext}
-                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium tracking-tight text-[var(--text)] transition enabled:hover:bg-[var(--bg-elevated)] disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    다음 영상 ›
-                  </button>
+              <div
+                className="w-full max-w-5xl"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <PlayerHomeLogo onClick={resetHomeFromLogo} />
+                  <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
-                <PlayerInfoPanel
-                  video={playing}
-                  section={section}
-                  onGroup={(name) => jumpToBadge(name)}
-                  onMember={jumpToBadge}
-                  onChannel={jumpToChannel}
-                  onHashtag={jumpToHashtag}
-                />
-                <div className="flex flex-wrap items-center justify-end gap-3">
-                  <div className="flex shrink-0 items-center gap-2">
+                <section
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)]"
+                  aria-label="재생 중인 영상"
+                >
+                  <div className="relative aspect-video bg-black">
+                    {section === "shorts" && !shortsStarted ? (
+                      <SafeThumbnail
+                        videoId={playing.video_id}
+                        src={playing.thumbnail_url}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    ) : null}
+                    <div
+                      ref={playerHostRef}
+                      title={playing.title}
+                      className={`relative h-full w-full ${
+                        section === "shorts" && !shortsStarted ? "pointer-events-none opacity-0" : ""
+                      }`}
+                    />
+                    {section === "shorts" && !shortsStarted ? (
+                      <button
+                        type="button"
+                        aria-label="쇼츠 재생"
+                        onClick={startShortsPlayback}
+                        className="absolute inset-0 z-[2] flex items-center justify-center"
+                      >
+                        <span className="shorts-play-btn">▶</span>
+                      </button>
+                    ) : null}
+                  </div>
+                </section>
+                <div className="mt-3 space-y-3">
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       aria-label="좋아요"
                       aria-pressed={favoriteSet.has(playing.video_id)}
                       title="좋아요"
                       onClick={() => toggleFavorite(playing.video_id)}
-                      className={`fav-star-btn player-fav-btn ${
-                        favoriteSet.has(playing.video_id) ? "is-active" : ""
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
+                        favoriteSet.has(playing.video_id) ? "is-active text-[#f4a8b8]" : ""
                       }`}
                     >
-                      <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[18px] w-[18px]" />
-                      <span className="fav-star-tip">좋아요</span>
+                      <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
+                      좋아요
                     </button>
                     <button
                       type="button"
@@ -3961,37 +3943,52 @@ export function Gallery({
                       aria-pressed={watchLaterSet.has(playing.video_id)}
                       title="나중에 볼 동영상"
                       onClick={() => toggleWatchLater(playing.video_id)}
-                      className={`watch-later-btn player-fav-btn ${
-                        watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
+                        watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : ""
                       }`}
                     >
-                      <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[18px] w-[18px]" />
-                      <span className="fav-star-tip">나중에 볼 동영상</span>
+                      <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
+                      나중에 볼 동영상
                     </button>
                     <button
                       type="button"
                       aria-label="링크 복사"
                       title="링크 복사"
                       onClick={sharePlayingVideo}
-                      className="player-fav-btn"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)]"
                     >
-                      <ShareMark className="h-[18px] w-[18px]" />
-                      <span className="fav-star-tip">링크 복사</span>
+                      <ShareMark className="h-[16px] w-[16px]" />
+                      링크 복사
                     </button>
                     <a
                       href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="유튜브에서 직접 보기"
-                      className="youtube-logo-btn inline-flex h-9 w-9 items-center justify-center rounded-full"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)]"
                     >
-                      <YoutubeLogoMark />
+                      ↗ YouTube 보기
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => playAdjacent(-1)}
+                      disabled={!canPlayPrev}
+                      className="ml-auto inline-flex h-9 items-center rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      ‹ 이전 영상
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => playAdjacent(1)}
+                      disabled={!canPlayNext}
+                      className="inline-flex h-9 items-center rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      다음 영상 ›
+                    </button>
                   </div>
                 </div>
               </div>
-            </section>
-          </div>
+            </div>
           )
         ) : null}
 

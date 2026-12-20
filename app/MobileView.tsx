@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   BookmarkMark,
   HeartMark,
-  HomeMark,
   MegaphoneMark,
   PlayerCloseButton,
   PlayerHomeLogo,
@@ -492,23 +491,7 @@ export function MobileView({
                   onLogoHome();
                 }}
               />
-              <span className="inline-flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="홈으로"
-                  title="홈으로"
-                  onClick={() => {
-                    setSearchOpen(false);
-                    setFilterOpen(false);
-                    setSheet(null);
-                    onLogoHome();
-                  }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md"
-                >
-                  <HomeMark className="h-4 w-4" />
-                </button>
-                <PlayerCloseButton onClick={onClosePlayer} />
-              </span>
+              <PlayerCloseButton onClick={onClosePlayer} />
             </div>
           ) : null}
           <div
@@ -1118,23 +1101,7 @@ export function MobileView({
                 onLogoHome();
               }}
             />
-            <span className="inline-flex items-center gap-2">
-              <button
-                type="button"
-                aria-label="홈으로"
-                title="홈으로"
-                onClick={() => {
-                  setSearchOpen(false);
-                  setFilterOpen(false);
-                  setSheet(null);
-                  onLogoHome();
-                }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md"
-              >
-                <HomeMark className="h-4 w-4" />
-              </button>
-              <PlayerCloseButton onClick={onClosePlayer} label="쇼츠 닫기" />
-            </span>
+            <PlayerCloseButton onClick={onClosePlayer} label="쇼츠 닫기" />
           </div>
           <div className="fixed right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-3 z-10 flex items-center justify-between gap-2">
             <button
