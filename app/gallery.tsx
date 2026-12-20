@@ -475,7 +475,7 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
   return tags;
 }
 
-function PlayerDescription({ text }: { text: string }) {
+function PlayerDescription({ text, compact = false }: { text: string; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const textRef = useRef<HTMLParagraphElement | null>(null);
@@ -488,7 +488,7 @@ function PlayerDescription({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <div className="mt-3">
+    <div className={compact ? "mt-2.5" : "mt-3"}>
       <p
         ref={textRef}
         className={`whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-3"}`}
@@ -517,6 +517,7 @@ export function PlayerInfoPanel({
   onChannel,
   onHashtag,
   actions,
+  compact = false,
 }: {
   video: Video;
   section?: SectionTab;
@@ -525,13 +526,18 @@ export function PlayerInfoPanel({
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
   actions?: ReactNode;
+  compact?: boolean;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
   const tags = playerHashtags(video);
 
   return (
-    <section className="w-full rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+    <section
+      className={`w-full rounded-2xl border border-white/10 bg-white/5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] ${
+        compact ? "p-3.5" : "p-4"
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
         <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
@@ -539,7 +545,7 @@ export function PlayerInfoPanel({
         </time>
       </div>
       {tags.length > 0 ? (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>
           {tags.map((tag) => {
             const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
             return (
@@ -572,8 +578,10 @@ export function PlayerInfoPanel({
           })}
         </div>
       ) : null}
-      {description ? <PlayerDescription key={video.video_id} text={description} /> : null}
-      {actions ? <div className="mt-3 border-t border-white/10 pt-3">{actions}</div> : null}
+      {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} /> : null}
+      {actions ? (
+        <div className={compact ? "mt-2.5 border-t border-white/10 pt-2.5" : "mt-3 border-t border-white/10 pt-3"}>{actions}</div>
+      ) : null}
     </section>
   );
 }
@@ -3905,18 +3913,20 @@ export function Gallery({
             </div>
           ) : (
             <div
-              className={`cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center bg-[#11131F] px-4 ${
-                section === "shorts" ? "overflow-y-auto py-8" : "overflow-y-auto py-3"
-              }`}
+              className={
+                section === "shorts"
+                  ? "cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#11131F] px-4 py-8"
+                  : "cinema-player-modal fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#11131F] p-4"
+              }
             >
               <div
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack mx-auto flex w-[88vw] max-w-[900px] flex-col"
+                    : "cinema-player-stack mx-auto flex w-full max-w-[min(860px,92vh)] flex-col"
                 }
               >
-                <div className="mb-3 flex w-full items-center justify-between">
+                <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
@@ -3961,7 +3971,7 @@ export function Gallery({
                   </div>
                 </section>
                 <div
-                  className={`mt-3 w-full transition-opacity duration-200 ${
+                  className={`${section === "shorts" ? "mt-3" : "mt-2.5"} w-full transition-opacity duration-200 ${
                     playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 >
@@ -4043,6 +4053,7 @@ export function Gallery({
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
+                    compact
                     onGroup={(name) => jumpToBadge(name)}
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
