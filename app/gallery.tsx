@@ -591,17 +591,18 @@ export function PlayerInfoPanel({
               {formatDate(video.date)}
             </time>
           </div>
-          <div className={`mt-1.5 flex items-center ${wrapTags ? "flex-wrap gap-2" : "justify-between gap-2"}`}>
-            <div
-              className={
-                wrapTags
-                  ? "flex flex-wrap items-center gap-2"
-                  : "flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto"
-              }
-            >
-              {tagButtons}
-            </div>
-            {!wrapTags && actions ? <div className="shrink-0">{actions}</div> : null}
+          <div className={`mt-1.5 flex items-center ${wrapTags ? "flex-wrap" : "justify-between gap-2"}`}>
+            {wrapTags ? (
+              <div className="flex flex-wrap items-center">
+                <div className="flex flex-wrap items-center gap-2">{tagButtons}</div>
+                {actions ? <div className="ml-4 shrink-0">{actions}</div> : null}
+              </div>
+            ) : (
+              <>
+                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">{tagButtons}</div>
+                {actions ? <div className="shrink-0">{actions}</div> : null}
+              </>
+            )}
           </div>
         </section>
       </div>
@@ -3853,6 +3854,26 @@ export function Gallery({
                   ) : null}
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
+                  <a
+                    href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="유튜브에서 직접 보기"
+                    className="youtube-logo-btn player-fav-btn"
+                  >
+                    <YoutubeLogoMark />
+                    <span className="fav-star-tip">YouTube 보기</span>
+                  </a>
+                  <button
+                    type="button"
+                    aria-label="상세 설명"
+                    aria-pressed={shortsDetailsOpen}
+                    title="상세 설명"
+                    onClick={() => setShortsDetailsOpen((open) => !open)}
+                    className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
+                  >
+                    ⋮
+                  </button>
                   <button
                     type="button"
                     aria-label="좋아요"
@@ -3868,6 +3889,16 @@ export function Gallery({
                   </button>
                   <button
                     type="button"
+                    aria-label="링크 복사"
+                    title="공유"
+                    onClick={sharePlayingVideo}
+                    className="player-fav-btn"
+                  >
+                    <ShareMark className="h-[17px] w-[17px]" />
+                    <span className="fav-star-tip">공유</span>
+                  </button>
+                  <button
+                    type="button"
                     aria-label="나중에 볼 동영상"
                     aria-pressed={watchLaterSet.has(playing.video_id)}
                     title="나중에 볼 동영상"
@@ -3879,36 +3910,6 @@ export function Gallery({
                     <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">나중에 볼 동영상</span>
                   </button>
-                  <button
-                    type="button"
-                    aria-label="상세 설명"
-                    aria-pressed={shortsDetailsOpen}
-                    title="상세 설명"
-                    onClick={() => setShortsDetailsOpen((open) => !open)}
-                    className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
-                  >
-                    ⋮
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="링크 복사"
-                    title="공유"
-                    onClick={sharePlayingVideo}
-                    className="player-fav-btn"
-                  >
-                    <ShareMark className="h-[17px] w-[17px]" />
-                    <span className="fav-star-tip">공유</span>
-                  </button>
-                  <a
-                    href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="유튜브에서 직접 보기"
-                    className="youtube-logo-btn player-fav-btn"
-                  >
-                    <YoutubeLogoMark />
-                    <span className="fav-star-tip">YouTube 보기</span>
-                  </a>
                   <button
                     type="button"
                     aria-label="이전 영상"
@@ -4019,6 +4020,17 @@ export function Gallery({
                   <div className="cinema-action-rail ml-3.5 flex shrink-0 flex-col items-center justify-end gap-2.5">
                     <button
                       type="button"
+                      aria-label="상세 설명"
+                      aria-pressed={regularDetailsOpen}
+                      title="상세 설명"
+                      onClick={() => setRegularDetailsOpen((open) => !open)}
+                      className={`player-fav-btn ${regularDetailsOpen ? "is-active" : ""}`}
+                    >
+                      ⋮
+                      <span className="fav-star-tip">상세 설명</span>
+                    </button>
+                    <button
+                      type="button"
                       aria-label="좋아요"
                       aria-pressed={favoriteSet.has(playing.video_id)}
                       title="좋아요"
@@ -4029,6 +4041,16 @@ export function Gallery({
                     >
                       <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
                       <span className="fav-star-tip">좋아요</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="링크 복사"
+                      title="링크 복사"
+                      onClick={sharePlayingVideo}
+                      className="player-fav-btn"
+                    >
+                      <ShareMark className="h-[16px] w-[16px]" />
+                      <span className="fav-star-tip">링크 복사</span>
                     </button>
                     <button
                       type="button"
@@ -4043,38 +4065,6 @@ export function Gallery({
                       <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
                       <span className="fav-star-tip">나중에 볼 동영상</span>
                     </button>
-                    <button
-                      type="button"
-                      aria-label="상세 설명"
-                      aria-pressed={regularDetailsOpen}
-                      title="상세 설명"
-                      onClick={() => setRegularDetailsOpen((open) => !open)}
-                      className={`player-fav-btn ${regularDetailsOpen ? "is-active" : ""}`}
-                    >
-                      ⋮
-                      <span className="fav-star-tip">상세 설명</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="링크 복사"
-                      title="링크 복사"
-                      onClick={sharePlayingVideo}
-                      className="player-fav-btn"
-                    >
-                      <ShareMark className="h-[16px] w-[16px]" />
-                      <span className="fav-star-tip">링크 복사</span>
-                    </button>
-                    <a
-                      href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="유튜브에서 직접 보기"
-                      title="YouTube 보기"
-                      className="youtube-logo-btn player-fav-btn"
-                    >
-                      <YoutubeLogoMark />
-                      <span className="fav-star-tip">YouTube 보기</span>
-                    </a>
                     <button
                       type="button"
                       aria-label="이전 영상"
@@ -4115,6 +4105,19 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    actions={
+                      <a
+                        href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="유튜브에서 직접 보기"
+                        title="YouTube 보기"
+                        className="youtube-logo-btn player-fav-btn"
+                      >
+                        <YoutubeLogoMark />
+                        <span className="fav-star-tip">YouTube 보기</span>
+                      </a>
+                    }
                   />
                 </div>
                 )}

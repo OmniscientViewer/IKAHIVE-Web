@@ -1552,6 +1552,12 @@ select {
   backdrop-filter: blur(16px);
 }
 
+.mobile-shell .cinema-action-rail .player-fav-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 13px;
+}
+
 .shorts-play-btn {
   display: inline-flex;
   height: 4rem;
