@@ -3396,34 +3396,21 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="relative mx-auto mb-6 w-full">
-              <section
-                className="flex flex-col items-center gap-5 lg:flex-row lg:items-start lg:justify-center"
-                aria-label="재생 중인 쇼츠"
-              >
-                <div className="shorts-portrait-player relative mx-auto aspect-[9/16] h-[min(78vh,720px)] max-w-full overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
-                  <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
-                </div>
-                <div className="flex w-full max-w-md flex-col gap-4 lg:w-[22rem] lg:max-w-none">
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      aria-label="플레이어 닫기"
-                      onClick={() => closePlayer("back")}
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-[14px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-                    >
-                      ✕
-                    </button>
+            <div className="shorts-portrait-modal relative mx-auto mb-6 max-h-[calc(100dvh-1.25rem)] w-full overflow-y-auto">
+              <section className="relative mx-auto flex w-fit max-w-full flex-col items-stretch pb-4" aria-label="재생 중인 쇼츠">
+                <button
+                  type="button"
+                  aria-label="플레이어 닫기"
+                  onClick={() => closePlayer("back")}
+                  className="absolute -top-1 right-0 z-10 flex h-8 w-8 items-center justify-center rounded-full text-[14px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+                >
+                  ✕
+                </button>
+                <div className="mx-auto flex items-end justify-center gap-4 pt-8">
+                  <div className="shorts-portrait-player relative aspect-[9/16] h-[min(78vh,720px)] max-w-[calc(100vw-5.75rem)] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
+                    <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
                   </div>
-                  <PlayerInfoPanel
-                    video={playing}
-                    section={section}
-                    onGroup={(name) => jumpToBadge(name)}
-                    onMember={jumpToBadge}
-                    onChannel={jumpToChannel}
-                    onHashtag={jumpToHashtag}
-                  />
-                  <div className="flex flex-row flex-wrap items-center justify-center gap-3 lg:flex-col">
+                  <div className="flex shrink-0 flex-col items-center gap-3">
                     <button
                       type="button"
                       aria-label="좋아요"
@@ -3465,9 +3452,9 @@ export function Gallery({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="유튜브에서 직접 보기"
-                      className="youtube-logo-btn inline-flex h-9 w-9 items-center justify-center rounded-full"
+                      className="player-fav-btn"
                     >
-                      <YoutubeLogoMark />
+                      ▶
                     </a>
                     <button
                       type="button"
@@ -3490,6 +3477,16 @@ export function Gallery({
                       ↓
                     </button>
                   </div>
+                </div>
+                <div className="mt-4 w-[min(100%,calc(min(78vh,720px)*9/16))] max-w-[calc(100vw-5.75rem)]">
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                  />
                 </div>
               </section>
             </div>
