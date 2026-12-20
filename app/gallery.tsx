@@ -9,6 +9,13 @@ import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./arch
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
+  ListPager,
+  cappedListLength,
+  pageCountFor,
+  pageSizeFor,
+  pageSlice,
+} from "./list-pager";
+import {
   buildSearchHaystack,
   eraPlaylistLabel,
   matchesHaystack,
@@ -179,8 +186,6 @@ type ProgressMap = Record<string, { time: number; duration: number }>;
 
 export const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 export const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
-const PAGE_SIZE = 24;
-const INITIAL_VISIBLE = 40;
 const FAVORITES_KEY = "archive-favorites";
 const WATCH_LATER_KEY = "archive-watch-later";
 const PROGRESS_KEY = "archive-progress";
@@ -1977,7 +1982,7 @@ export function Gallery({
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
   const [playlistOpen, setPlaylistOpen] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  const [listPage, setListPage] = useState(1);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [watchLaterOnly, setWatchLaterOnly] = useState(false);
   const [recentOnly, setRecentOnly] = useState(false);
@@ -2013,10 +2018,6 @@ export function Gallery({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const playlistMenuRef = useRef<HTMLDivElement>(null);
-  const [loadMoreNode, setLoadMoreNode] = useState<HTMLDivElement | null>(null);
-  const attachLoadMore = useCallback((node: HTMLDivElement | null) => {
-    setLoadMoreNode(node);
-  }, []);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
   const youtubeRef = useRef<YoutubePlayer | null>(null);
@@ -2909,8 +2910,42 @@ export function Gallery({
   ]);
   filteredRef.current = filtered;
 
+  const showingNoticeList = section === "contents" && contentBucket === "notice" && !bucketExclude;
+  const listPageSize = pageSizeFor(section);
+  const listHomeAll =
+    !isHubSection(section) &&
+    (usesContentScope(section) ? contentGroup : group) === "all" &&
+    (usesContentScope(section) ? contentMembers : members).length === 0 &&
+    !groupOnly &&
+    !contentGroupOnly &&
+    year === "all" &&
+    !query.trim() &&
+    !channelFilter &&
+    !favoritesOnly &&
+    !watchLaterOnly &&
+    !recentOnly &&
+    !playlistFilter &&
+    !pastPlaylist &&
+    !contentCategoryFilter &&
+    !bucketExclude &&
+    (section !== "contents" || contentBucket === "all") &&
+    (section !== "shorts" || shortsBucket === "all") &&
+    (section !== "youtube" || youtubeBucket === "all") &&
+    (section !== "berriz" || berrizBucket === "all");
+  const rawListLength = showingNoticeList ? visibleNotices.length : filtered.length;
+  const cappedLength = cappedListLength(rawListLength, listPageSize, listHomeAll);
+  const listPageCount = pageCountFor(cappedLength, listPageSize);
+  const safeListPage = Math.min(listPage, listPageCount);
+  const pagedVideos = pageSlice(filtered.slice(0, cappedLength), safeListPage, listPageSize);
+  const pagedNotices = pageSlice(visibleNotices.slice(0, cappedLength), safeListPage, listPageSize);
+
+  function goToListPage(next: number) {
+    setListPage(Math.min(Math.max(1, next), listPageCount));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   useEffect(() => {
-    setVisibleCount(INITIAL_VISIBLE);
+    setListPage(1);
   }, [
     section,
     group,
@@ -2931,22 +2966,14 @@ export function Gallery({
     favoritesOnly,
     watchLaterOnly,
     recentOnly,
+    shortsBucket,
+    youtubeBucket,
+    berrizBucket,
   ]);
 
   useEffect(() => {
-    const node = loadMoreNode;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisibleCount((current) => current + PAGE_SIZE);
-        }
-      },
-      { rootMargin: "480px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [loadMoreNode, visibleCount, filtered.length, visibleNotices.length, section, contentBucket, bucketExclude, isMobileViewport]);
+    if (listPage > listPageCount) setListPage(listPageCount);
+  }, [listPage, listPageCount]);
 
   function saveProgress(videoId: string, time: number, duration: number, clear: boolean) {
     setProgress((current) => {
@@ -3016,7 +3043,7 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
-    setVisibleCount(INITIAL_VISIBLE);
+    setListPage(1);
     if (!isMobileViewport || !playingRef.current) {
       closePlayer();
       resetHomeHistory();
@@ -3051,7 +3078,7 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
-    setVisibleCount(INITIAL_VISIBLE);
+    setListPage(1);
     setViewingNotice(null);
     setReleaseNotesOpen(false);
     closePlayer();
@@ -3761,9 +3788,11 @@ export function Gallery({
         channelFilter={channelFilter}
         contentCategories={contentCategories}
         categoryShelf={categoryShelf}
-        videos={filtered}
-        notices={visibleNotices}
-        visibleCount={visibleCount}
+        videos={pagedVideos}
+        notices={pagedNotices}
+        listPage={safeListPage}
+        listPageCount={isHubSection(section) ? 1 : listPageCount}
+        onListPage={goToListPage}
         playing={playing}
         playlist={watchPlaylist}
         viewingNotice={viewingNotice}
@@ -3776,7 +3805,6 @@ export function Gallery({
         lastUpdated={lastUpdated}
         themeGlow={themeGlow}
         playerHostRef={playerHostRef}
-        loadMoreRef={attachLoadMore}
         onQuery={setQuery}
         onSort={setSort}
         onYear={setYear}
@@ -4799,7 +4827,7 @@ export function Gallery({
             />
           ) : (
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {visibleNotices.slice(0, visibleCount).map((notice) => (
+              {pagedNotices.map((notice) => (
                 <li key={notice.post_id}>
                   <button
                     type="button"
@@ -4838,11 +4866,11 @@ export function Gallery({
           <ul
             className={
               section === "shorts"
-                ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4"
+                ? "grid grid-cols-2 gap-4 md:grid-cols-4"
                 : "grid grid-cols-1 gap-6 md:grid-cols-2"
             }
           >
-            {filtered.slice(0, visibleCount).map((video) => {
+            {pagedVideos.map((video) => {
               const duration = formatDuration(video.duration);
               const saved = progress[video.video_id];
               const ratio =
@@ -4923,9 +4951,7 @@ export function Gallery({
             })}
           </ul>
         )}
-        {(section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length) > visibleCount ? (
-          <div ref={attachLoadMore} className="h-10" aria-hidden="true" />
-        ) : null}
+        {!isHubSection(section) ? <ListPager page={safeListPage} pageCount={listPageCount} onPage={goToListPage} /> : null}
           </>
         )}
       </main>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import {
   BookmarkMark,
   ClockMark,
@@ -38,6 +38,7 @@ import {
 import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
+import { ListPager } from "./list-pager";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
   MobileShortsCommentPanel,
@@ -116,8 +117,6 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
   past: "#7c3aed",
 };
 
-type ViewMode = "list" | "card";
-
 type SheetTarget =
   | { kind: "video"; video: Video }
   | { kind: "notice"; notice: NoticePost }
@@ -146,7 +145,9 @@ export function MobileView({
   categoryShelf,
   videos,
   notices,
-  visibleCount,
+  listPage,
+  listPageCount,
+  onListPage,
   playing,
   playlist,
   viewingNotice,
@@ -159,7 +160,6 @@ export function MobileView({
   lastUpdated,
   themeGlow,
   playerHostRef,
-  loadMoreRef,
   onQuery,
   onSort,
   onYear,
@@ -227,7 +227,9 @@ export function MobileView({
   categoryShelf: CategoryShelfData | null;
   videos: Video[];
   notices: NoticePost[];
-  visibleCount: number;
+  listPage: number;
+  listPageCount: number;
+  onListPage: (page: number) => void;
   playing: Video | null;
   playlist: Video[];
   viewingNotice: NoticePost | null;
@@ -240,7 +242,6 @@ export function MobileView({
   lastUpdated: string | null;
   themeGlow: string;
   playerHostRef: RefObject<HTMLDivElement | null>;
-  loadMoreRef: Ref<HTMLDivElement>;
   onQuery: (value: string) => void;
   onSort: (value: SortOrder) => void;
   onYear: (value: string) => void;
@@ -286,7 +287,6 @@ export function MobileView({
   awardsArchive: AwardsArchive;
   hubVideos: Video[];
 }) {
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(Boolean(query));
@@ -314,8 +314,15 @@ export function MobileView({
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible || regularDetailsOpen;
   const shortsChromeVisible = playerChromeVisible || shortsDetailsOpen || shortsCommentsOpen;
-  const listVideos = videos.slice(0, visibleCount);
-  const listNotices = notices.slice(0, visibleCount);
+  const listVideos = videos;
+  const listNotices = notices;
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 480);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const groupMembers =
     section === "music" || section === "awards"
       ? group === "KiiiKiii"
@@ -1123,8 +1130,8 @@ export function MobileView({
                   ? "최근 시청한 영상이 없습니다."
                   : "조건에 맞는 영상이 없습니다."}
           </p>
-        ) : viewMode === "card" ? (
-          <ul className={section === "shorts" ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-4"}>
+        ) : (
+          <ul className={section === "shorts" ? "grid grid-cols-2 gap-3 md:grid-cols-4" : "grid grid-cols-1 gap-4 md:grid-cols-2"}>
             {listVideos.map((video) => (
               <li key={video.video_id}>
                 <VideoCard
@@ -1141,34 +1148,33 @@ export function MobileView({
               </li>
             ))}
           </ul>
-        ) : (
-          <ul>
-            {listVideos.map((video) => (
-              <li key={video.video_id} className="border-b border-white/[0.06]">
-                <VideoRow
-                  video={video}
-                  section={section}
-                  favorite={favoriteSet.has(video.video_id)}
-                  watchLater={watchLaterSet.has(video.video_id)}
-                  onPlay={() => openVideo(video)}
-                  onMore={() => setSheet({ kind: "video", video })}
-                  onToggleFavorite={() => onToggleFavorite(video.video_id)}
-                  onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
-                  onRemoveRecent={recentOnly ? () => onRemoveRecent(video.video_id) : undefined}
-                />
-              </li>
-            ))}
-          </ul>
         )}
           </>
         )}
-        {(showingNotices ? notices.length : videos.length) > visibleCount ? (
-          <div ref={loadMoreRef} className="h-10" aria-hidden="true" />
-        ) : null}
-        {lastUpdated ? (
-          <p className="pt-6 text-center text-[11px] text-slate-500">Last Updated {formatDate(lastUpdated)}</p>
-        ) : null}
+        {section === "music" || section === "awards" ? null : (
+          <ListPager page={listPage} pageCount={listPageCount} onPage={onListPage} />
+        )}
+        <div className="pt-6 text-center">
+          {lastUpdated ? (
+            <p className="mb-1 text-[11px] text-slate-500">Last Updated {formatDate(lastUpdated)}</p>
+          ) : null}
+          <p className="text-[12px] text-slate-500">
+            본 사이트는 비영리를 목적으로 운영하는 팬 페이지입니다. · © STARSHIP Entertainment. All rights reserved.
+          </p>
+        </div>
       </main>
+
+      {showBackToTop ? (
+        <button
+          type="button"
+          className="back-to-top mobile-back-to-top"
+          aria-label="맨 위로"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <span aria-hidden="true">↑</span>
+          <span className="back-to-top-tip">맨 위로</span>
+        </button>
+      ) : null}
 
       <nav
         className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
@@ -1331,20 +1337,10 @@ export function MobileView({
               </FilterChip>
             </FilterSection>
 
-            <FilterSection title="보기">
-              <FilterChip active={viewMode === "list"} onClick={() => setViewMode("list")}>
-                리스트 ☰
-              </FilterChip>
-              <FilterChip active={viewMode === "card"} onClick={() => setViewMode("card")}>
-                카드 ⊞
-              </FilterChip>
-            </FilterSection>
-
             <button
               type="button"
               onClick={() => {
                 onReset();
-                setViewMode("list");
                 setFilterOpen(false);
               }}
               className="mt-2 flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold text-slate-100"
@@ -1651,90 +1647,6 @@ function MobilePlayerInfo({
           </p>
         </div>
       ) : null}
-    </div>
-  );
-}
-
-function VideoRow({
-  video,
-  section,
-  favorite,
-  watchLater,
-  onPlay,
-  onMore,
-  onToggleFavorite,
-  onToggleWatchLater,
-  onRemoveRecent,
-}: {
-  video: Video;
-  section: SectionTab;
-  favorite: boolean;
-  watchLater: boolean;
-  onPlay: () => void;
-  onMore: () => void;
-  onToggleFavorite: () => void;
-  onToggleWatchLater: () => void;
-  onRemoveRecent?: () => void;
-}) {
-  const parsed = splitTitleHashtags(video.title);
-  return (
-    <div className="archive-list-card flex items-start gap-3 py-3">
-      <button type="button" onClick={onPlay} className="flex min-w-0 flex-1 gap-3 text-left">
-        <span className={`relative shrink-0 overflow-hidden rounded-lg bg-[#191c2b] ${section === "shorts" ? "h-28 w-16" : "h-16 w-28"}`}>
-          <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
-          {section === "shorts" || isShortVideo(video) ? (
-            <span className="mobile-thumb-badge absolute top-1 left-1">
-              <ThumbBadge kind={thumbKindFor(video, section)} />
-            </span>
-          ) : null}
-          {formatDuration(video.duration) ? (
-            <span className="absolute right-1 bottom-1 rounded bg-black/70 px-1 text-[10px] text-white">
-              {formatDuration(video.duration)}
-            </span>
-          ) : null}
-          <NewThumbBadge video={video} compact className="absolute top-1 right-1" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">
-            {parsed.title || video.title}
-          </span>
-          <VideoMetaLine video={video} section={section} className="mt-1 min-w-0 flex-1 truncate text-[11px] text-slate-400" />
-        </span>
-      </button>
-      <span className="mt-1 flex shrink-0 flex-col items-center">
-        <button
-          type="button"
-          aria-label="좋아요"
-          title="좋아요"
-          onClick={onToggleFavorite}
-          className={`fav-star-btn flex h-7 w-7 items-center justify-center ${favorite ? "is-active" : "text-slate-400"}`}
-        >
-          <LikeHeart filled={favorite} className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          aria-label="나중에 볼 동영상"
-          title="나중에 볼 동영상"
-          onClick={onToggleWatchLater}
-          className={`flex h-7 w-7 items-center justify-center ${watchLater ? "text-[#c4b5fd]" : "text-slate-400"}`}
-        >
-          <BookmarkMark filled={watchLater} className="h-4 w-4" />
-        </button>
-        <button type="button" aria-label="더보기" onClick={onMore} className="flex h-7 w-7 items-center justify-center text-slate-400">
-          ⋮
-        </button>
-        {onRemoveRecent ? (
-          <button
-            type="button"
-            aria-label="최근 기록에서 삭제"
-            title="최근 기록에서 삭제"
-            onClick={onRemoveRecent}
-            className="flex h-7 w-7 items-center justify-center text-slate-400"
-          >
-            ✕
-          </button>
-        ) : null}
-      </span>
     </div>
   );
 }

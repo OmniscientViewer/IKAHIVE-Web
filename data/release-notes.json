@@ -1,11 +1,31 @@
 {
   "status": {
     "archive_count": 6085,
-    "updated_at": "2026-12-21T01:50:00+09:00",
+    "updated_at": "2026-12-21T01:55:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.18",
+      "title": "전 화면 목록을 일반 30개·쇼츠 24개 고정 페이지 템플릿으로 통일",
+      "period": "2026.12.21",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "Contents · Youtube live · Berriz live는 2열 30개, Shorts는 4열 24개로 고정하고 하단 숫자 페이지네이션·크레딧·맨 위로 버튼을 둠"
+            },
+            {
+              "label": "",
+              "text": "홈(전체)은 최대 10페이지를 유지하고, 그룹·멤버·카테고리·검색을 고르면 같은 템플릿으로 전체 페이지를 넘겨볼 수 있게 함"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.17",
       "title": "Music & Chart & Awards 그룹·멤버 100% 분리 격리, MV 1:1 커버·주식 메타 증감률, 16:9 가로형 수상 카드 및 유튜브 아이콘 연동 재정비",
