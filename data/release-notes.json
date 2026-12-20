@@ -1,11 +1,31 @@
 {
   "status": {
     "archive_count": 6085,
-    "updated_at": "2026-12-21T02:16:00+09:00",
+    "updated_at": "2026-12-21T02:22:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.20",
+      "title": "과거 하위 메뉴의 데뷔 전 멤버 표기를 한글 이름 + Pre-debut로 통일",
+      "period": "2026.12.21",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "과거 하위 메뉴의 Gaeul · Rei · Liz · Leeseo 표기를 가을 · Pre-debut, 레이 · Pre-debut, 리즈 · Pre-debut, 이서 · Pre-debut로 바꿈"
+            },
+            {
+              "label": "",
+              "text": "안유진(IZ*ONE)·장원영(IZ*ONE) 표기와 과거 필터 로직은 그대로 유지함"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.19",
       "title": "외부 링크 아이콘화 헌법 잠금, 참여 음반 역할 명세, 플랫폼별 24시간 변동 그래프 및 수상 누락 날짜 전수 보완",

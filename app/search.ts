@@ -378,10 +378,10 @@ export function eraPlaylistLabel(playlist: string): string {
   const labels: Record<string, string> = {
     "안유진(IZ*ONE)": "안유진(IZ*ONE)",
     "장원영(IZ*ONE)": "장원영(IZ*ONE)",
-    "가을(데뷔 전)": "Gaeul · Pre-debut",
-    "레이(데뷔 전)": "Rei · Pre-debut",
-    "리즈(데뷔 전)": "Liz · Pre-debut",
-    "이서(데뷔 전)": "Leeseo · Pre-debut",
+    "가을(데뷔 전)": "가을 · Pre-debut",
+    "레이(데뷔 전)": "레이 · Pre-debut",
+    "리즈(데뷔 전)": "리즈 · Pre-debut",
+    "이서(데뷔 전)": "이서 · Pre-debut",
   };
   return labels[playlist] ?? displayEraTag(playlist);
 }
@@ -407,6 +407,17 @@ export function buildSearchHaystack(
     ...collectAliases(sourceText),
     ...eraTags.map(displayEraTag),
     ...playlists.map(eraPlaylistLabel),
+    ...playlists.flatMap((name) =>
+      name === "가을(데뷔 전)"
+        ? ["Gaeul · Pre-debut"]
+        : name === "레이(데뷔 전)"
+          ? ["Rei · Pre-debut"]
+          : name === "리즈(데뷔 전)"
+            ? ["Liz · Pre-debut"]
+            : name === "이서(데뷔 전)"
+              ? ["Leeseo · Pre-debut"]
+              : [],
+    ),
   ];
   const inPast = playlists.some((name) => name.includes("IZ*ONE") || name.includes("데뷔 전"));
   const haystack = [
