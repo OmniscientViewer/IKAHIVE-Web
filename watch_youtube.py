@@ -25,6 +25,7 @@ from datetime import datetime
 from pathlib import Path
 
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety
+from crosscheck import apply_crosscheck
 from collect_external import (
     build_record as build_radar_record,
     extract_entries,
@@ -486,6 +487,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "channel": channel_name,
     }
     apply_bucket(record)
+    apply_crosscheck(record, contents=True)
     return "contents", record
 
 
@@ -591,6 +593,7 @@ def main() -> None:
         if destination == "contents":
             apply_shorts_flag(record, shorts_ids)
             apply_bucket(record)
+        apply_crosscheck(record, contents=destination == "contents")
         grouped[destination].append(record)
         print(f"add {destination}: {record['video_id']} {record['title']}")
 
@@ -678,6 +681,7 @@ def scan_appearance_radar(dry_run: bool = False) -> int:
         record["thumbnail_url"] = hq_thumbnail(record["video_id"])
         apply_radar_shorts_flag(record, shorts_ids)
         apply_bucket(record)
+        apply_crosscheck(record, contents=True)
         added.append(record)
         seen.add(record["video_id"])
         if fingerprint:

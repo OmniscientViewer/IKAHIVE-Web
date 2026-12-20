@@ -20,6 +20,7 @@ from pathlib import Path
 import yt_dlp
 
 from classify_contents import apply_bucket
+from crosscheck import apply_crosscheck
 from member_detect import extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
@@ -284,6 +285,7 @@ def apply_descriptions(records: list[dict]) -> None:
         record["member"] = format_members(members)
         record["description"] = description
         apply_bucket(record)
+        apply_crosscheck(record, contents=True)
 
 
 def main() -> None:

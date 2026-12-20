@@ -21,6 +21,7 @@ from pathlib import Path
 import yt_dlp
 
 from classify_contents import apply_bucket
+from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
 from unified import hq_thumbnail, rebuild_catalog
@@ -573,6 +574,7 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         "playable": bool((player or {}).get("playable")),
     }
     apply_bucket(record)
+    apply_crosscheck(record, contents=True)
     return record
 
 
@@ -657,8 +659,7 @@ def main() -> None:
     for record in contents:
         if repair_record_date(record):
             date_repairs += 1
-        refresh_members(record)
-        apply_bucket(record)
+        apply_crosscheck(record, contents=True)
         fill_thumbnail(record)
 
     contents, id_removed = dedup_by_id(contents)

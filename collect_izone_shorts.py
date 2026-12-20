@@ -28,6 +28,7 @@ from collect_predebut import (
     shorts_bucket_for,
     snapshot_existing,
 )
+from crosscheck import apply_crosscheck
 from era_tags import apply_era_tags
 from member_detect import format_members, merge_members
 from shorts_tabs import probe_shorts_format
@@ -225,6 +226,7 @@ def build_short_record(candidate: dict, player: dict | None, probe: dict) -> dic
         "shorts": True,
         "bucket": "Official",
     }
+    apply_crosscheck(record, contents=True)
     raw_duration = details.get("lengthSeconds")
     if isinstance(raw_duration, str) and raw_duration.isdigit():
         record["duration"] = int(raw_duration)

@@ -2633,7 +2633,7 @@ export function Gallery({
         if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
         if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
         if (contentGroup !== "all" && video.group !== contentGroup) return false;
-        if (contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
+        if (contentBucket !== "past" && contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;

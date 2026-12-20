@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from classify_contents import apply_bucket, classify_record
+from crosscheck import apply_crosscheck
 from collect_external import (
     UNAVAILABLE_TITLES,
     fetch_player,
@@ -459,6 +460,7 @@ def build_new_record(candidate: dict, player: dict | None) -> dict | None:
     elif isinstance(candidate.get("duration"), (int, float)):
         record["duration"] = int(candidate["duration"])
     record["bucket"] = classify_new(record)
+    apply_crosscheck(record, contents=True)
     apply_shorts_flag(record)
     if record.get("shorts") is True:
         record["shorts_bucket"] = shorts_bucket_for(record)

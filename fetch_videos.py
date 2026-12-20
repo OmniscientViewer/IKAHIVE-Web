@@ -14,6 +14,7 @@ from pathlib import Path
 
 import yt_dlp
 
+from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title
@@ -264,7 +265,9 @@ def main() -> None:
     for video_id in collect_candidate_ids():
         info = fetch_public_video(video_id)
         if info:
-            records.append(build_record(info))
+            record = build_record(info)
+            apply_crosscheck(record, contents=False)
+            records.append(record)
 
     if len(records) > 0:
         OUTPUT_PATH.write_text(

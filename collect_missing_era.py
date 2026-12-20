@@ -36,6 +36,7 @@ from collect_predebut import (
     remember,
     snapshot_existing,
 )
+from crosscheck import apply_crosscheck
 from era_tags import apply_era_tags, former_member_named, yujin_or_wonyoung_in_title
 from unified import rebuild_catalog
 
@@ -281,6 +282,7 @@ def accept_record(record: dict) -> bool:
     if VARIETY_EXTRA.search(f"{title}\n{description}\n{channel}") and record.get("shorts") is not True:
         if record.get("bucket") not in {"MV", "Stage", "Concert"}:
             record["bucket"] = "Variety"
+    apply_crosscheck(record, contents=True)
     return in_scope(record)
 
 

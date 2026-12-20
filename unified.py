@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from crosscheck import apply_archive_crosscheck
 from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
 
@@ -136,6 +137,7 @@ def build_catalog() -> list[dict]:
 
 
 def rebuild_catalog() -> int:
+    apply_archive_crosscheck(write=True)
     apply_contents_tags()
     items = build_catalog()
     CATALOG_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
