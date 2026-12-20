@@ -2370,7 +2370,7 @@ export function Gallery({
   return (
     <>
     <div
-      className="relative box-border flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-hidden bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
+      className="relative box-border flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-clip bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
@@ -2457,9 +2457,9 @@ export function Gallery({
       </header>
 
         {focusMode ? null : (
-          <div className="relative z-20 box-border w-full max-w-full overflow-x-hidden border-b border-[var(--header-line)] bg-[var(--header)] pb-2 backdrop-blur-xl md:pb-4">
-            <div className={`mx-auto box-border w-full max-w-full px-4 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
-              <div className="archive-search-wrap box-border w-full max-w-full pt-2 pb-0 md:pt-6 md:pb-1">
+          <div className="relative z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pb-6 backdrop-blur-xl">
+            <div className={`mx-auto flex box-border w-full max-w-full flex-col gap-6 px-4 pt-6 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
+              <div className="archive-search-wrap box-border w-full max-w-xs">
                 <ArchiveSearch
                   id={section === "contents" ? "content-title-search" : "live-title-search"}
                   label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
@@ -2468,7 +2468,7 @@ export function Gallery({
                   onQuery={setQuery}
                 />
               </div>
-              <div id="archive-explorer" className="flex justify-center pt-2 pb-2 md:pt-8 md:pb-6" role="tablist" aria-label="상위 메뉴">
+              <div id="archive-explorer" className="flex justify-center" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
                     Contents
@@ -2576,12 +2576,12 @@ export function Gallery({
                 <div className="console-rule" aria-hidden="true" />
               ) : null}
               <div
-                className="archive-toolbar box-border flex w-full max-w-full flex-wrap items-center gap-2"
+                className="archive-toolbar relative z-50 box-border flex w-full max-w-full flex-wrap items-center gap-2 overflow-visible"
                 role="toolbar"
                 aria-label="정렬, 연도"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <div ref={yearMenuRef} className="relative shrink-0">
+                  <div ref={yearMenuRef} className="relative z-50 shrink-0">
                     <button
                       type="button"
                       aria-expanded={yearOpen}
@@ -2592,7 +2592,7 @@ export function Gallery({
                     </button>
                     {yearOpen ? (
                       <div
-                        className="surface-card absolute top-[calc(100%+0.4rem)] left-0 z-40 min-w-[8.5rem] overflow-hidden rounded-xl border py-1"
+                        className="absolute top-[calc(100%+0.4rem)] left-0 z-50 min-w-[8.5rem] overflow-hidden rounded-xl border border-white/10 bg-[#181B2C] py-1 shadow-2xl"
                         role="menu"
                         aria-label="연도 선택"
                       >
@@ -2626,7 +2626,7 @@ export function Gallery({
                     </button>
                   ) : null}
                 </div>
-                <div className="ml-auto flex shrink-0 items-center gap-1.5">
+                <div className="ml-auto flex shrink-0 items-center gap-2">
                   <div className="sort-toggle shrink-0 whitespace-nowrap" role="group" aria-label="정렬">
                     <button
                       type="button"
@@ -2697,7 +2697,7 @@ export function Gallery({
               </div>
               </div>
               {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
-                <div className="series-panel glass-panel mt-3 backdrop-blur-xl">
+                <div className="series-panel glass-panel backdrop-blur-xl">
                   {contentBucket === "original" && originalSeriesGroups && contentGroup === "all" ? (
                     <div className="flex flex-col gap-3">
                       {(
@@ -2772,7 +2772,7 @@ export function Gallery({
         )}
 
       <main
-        className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 py-3 sm:px-6 md:py-6 ${
+        className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
           playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
         }`}
       >
@@ -3541,7 +3541,7 @@ function ArchiveSearch({
   onQuery: (value: string) => void;
 }) {
   return (
-    <div className="archive-search box-border flex w-full max-w-full items-center">
+    <div className="archive-search box-border flex h-9 w-full max-w-xs items-center">
       <label className="sr-only" htmlFor={id}>
         {label}
       </label>

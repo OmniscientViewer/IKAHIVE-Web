@@ -202,6 +202,8 @@ export function MobileView({
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(Boolean(query));
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState<SheetTarget>(null);
   const [copied, setCopied] = useState(false);
   const [shortsIndex, setShortsIndex] = useState(0);
@@ -298,7 +300,26 @@ export function MobileView({
     const observer = new ResizeObserver(sync);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [section, stickyPlayer]);
+  }, [section, stickyPlayer, searchOpen, query, activeFilters.length]);
+
+  useEffect(() => {
+    if (query) setSearchOpen(true);
+  }, [query]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    searchInputRef.current?.focus();
+  }, [searchOpen]);
+
+  useEffect(() => {
+    const lock = Boolean((stickyPlayer && !miniPlayer) || shortsOpen || filterOpen || sheet);
+    if (!lock) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [stickyPlayer, miniPlayer, shortsOpen, filterOpen, sheet]);
 
   useEffect(() => {
     if (!shortsOpen || !playing) return;
@@ -589,7 +610,8 @@ export function MobileView({
           stickyPlayer && !miniPlayer ? "hidden" : "top-0"
         } ${headerHidden && (!stickyPlayer || miniPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="flex h-12 items-center gap-2 px-3">
+        <div className="flex flex-col gap-6 px-3 pt-3 pb-6">
+        <div className="flex h-12 items-center gap-2">
           <button
             type="button"
             onClick={onReset}
@@ -598,30 +620,57 @@ export function MobileView({
           >
             IKAHIVE
           </button>
-          <label className="sr-only" htmlFor="mobile-archive-search">
-            제목, 멤버, 시리즈 검색
-          </label>
-          <div className="flex h-8 min-w-0 flex-1 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
-            <SearchMark className="mr-1.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-            <input
-              id="mobile-archive-search"
-              type="search"
-              value={query}
-              placeholder=""
-              onChange={(event) => onQuery(event.target.value)}
-              className="h-full min-w-0 flex-1 bg-transparent text-base text-[#f8fafc] outline-none placeholder:text-slate-400"
-            />
-            {query ? (
-              <button
-                type="button"
-                aria-label="검색어 지우기"
-                onClick={() => onQuery("")}
-                className="ml-1 flex h-6 w-6 items-center justify-center rounded-full text-[11px] text-slate-300"
-              >
-                ✕
-              </button>
-            ) : null}
-          </div>
+          {searchOpen ? (
+            <>
+              <label className="sr-only" htmlFor="mobile-archive-search">
+                제목, 멤버, 시리즈 검색
+              </label>
+              <div className="flex h-9 min-w-0 max-w-xs flex-1 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
+                <SearchMark className="mr-1.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <input
+                  ref={searchInputRef}
+                  id="mobile-archive-search"
+                  type="search"
+                  value={query}
+                  placeholder=""
+                  onChange={(event) => onQuery(event.target.value)}
+                  className="h-full min-w-0 flex-1 bg-transparent text-base text-[#f8fafc] outline-none placeholder:text-slate-400"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    aria-label="검색어 지우기"
+                    onClick={() => onQuery("")}
+                    className="ml-1 flex h-6 w-6 items-center justify-center rounded-full text-[11px] text-slate-300"
+                  >
+                    ✕
+                  </button>
+                ) : null}
+              </div>
+            </>
+          ) : (
+            <div className="min-w-0 flex-1" />
+          )}
+          <button
+            type="button"
+            aria-label={searchOpen ? "검색 닫기" : "검색"}
+            aria-expanded={searchOpen}
+            onClick={() => {
+              if (searchOpen && !query) {
+                setSearchOpen(false);
+                return;
+              }
+              if (searchOpen && query) {
+                onQuery("");
+                setSearchOpen(false);
+                return;
+              }
+              setSearchOpen(true);
+            }}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100"
+          >
+            <SearchMark className="h-4 w-4" />
+          </button>
           <button
             type="button"
             aria-label="필터"
@@ -637,7 +686,7 @@ export function MobileView({
           </button>
         </div>
 
-        <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto px-3">
+        <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
           <FilterChip active={group === "all" && members.length === 0} onClick={() => onGroup("all")}>
             전체
           </FilterChip>
@@ -668,7 +717,7 @@ export function MobileView({
         </div>
 
         {activeFilters.length > 0 ? (
-          <div className="mobile-chip-row flex h-8 items-center gap-1.5 overflow-x-auto px-3 pb-1">
+          <div className="mobile-chip-row flex h-8 items-center gap-1.5 overflow-x-auto">
             {activeFilters.map((item) => (
               <button
                 key={item.key}
@@ -689,9 +738,10 @@ export function MobileView({
             </button>
           </div>
         ) : null}
+        </div>
       </header>
 
-      <main className="px-3 pt-2 pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
+      <main className="px-3 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
         {viewingNotice ? (
           <article className="py-3">
             <button type="button" onClick={onCloseNotice} className="mb-3 text-[13px] text-slate-300">

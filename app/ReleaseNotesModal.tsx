@@ -52,7 +52,7 @@ export function ReleaseNotesModal({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6">
-      <button type="button" aria-label="개발 노트 닫기" className="absolute inset-0 bg-black/55" onClick={onClose} />
+      <button type="button" aria-label="개발자 노트 닫기" className="absolute inset-0 bg-black/55" onClick={onClose} />
       <section
         role="dialog"
         aria-modal="true"

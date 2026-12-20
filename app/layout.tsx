@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="dark w-full max-w-full box-border overflow-x-hidden" suppressHydrationWarning>
+    <html lang="ko" className="dark w-full max-w-full box-border overflow-x-clip" suppressHydrationWarning>
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="preconnect" href="https://www.youtube.com" />
@@ -56,7 +56,7 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-[100dvh] w-full max-w-full box-border overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased">{children}</body>
+      <body className="min-h-[100dvh] w-full max-w-full box-border overflow-x-clip pb-[env(safe-area-inset-bottom)] antialiased">{children}</body>
     </html>
   );
 }
