@@ -5410,7 +5410,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-[var(--text)] md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
+      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-[20px] px-1 text-center text-[12px] font-medium whitespace-nowrap text-[var(--text)] transition-all duration-200 active:scale-[0.97] md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -5485,7 +5485,7 @@ function GroupCard({
   const bottomRow = names.slice(3);
   return (
     <section
-      className={`group-card flex h-full flex-col overflow-hidden rounded-2xl ${
+      className={`group-card flex h-full flex-col overflow-hidden rounded-[28px] ${
         tone === "ive" ? "group-card-ive" : "group-card-kiki"
       } ${active ? "is-active" : ""}`}
     >

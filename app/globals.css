@@ -606,19 +606,37 @@
 }
 
 .group-tile,
-.member-pill,
 .group-dot,
 .member-dot {
-  transition: all 500ms ease;
+  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.member-pill {
+  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .group-card {
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-top-color: var(--edge-top);
-  background: var(--card);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-top-color: rgb(255 255 255 / 0.15);
+  border-radius: 28px;
+  background: rgb(24 29 48 / 0.8);
   backdrop-filter: blur(24px);
-  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.28),
+    0 8px 10px -6px rgb(0 0 0 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.group-card.is-active {
+  border-color: color-mix(in srgb, var(--card-accent) 62%, rgb(255 255 255 / 0.12));
+  border-top-color: color-mix(in srgb, var(--card-accent) 78%, white);
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.28),
+    0 8px 10px -6px rgb(0 0 0 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 0 28px color-mix(in srgb, var(--card-accent) 32%, transparent);
 }
 
 .group-card-ive {
@@ -665,7 +683,15 @@
 .group-card-ive .group-dot,
 .group-card-kiki .group-dot {
   background: var(--card-accent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--card-accent) 58%, transparent);
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--card-accent) 78%, transparent),
+    0 0 16px color-mix(in srgb, var(--card-accent) 48%, transparent);
+}
+
+.group-card.is-active .group-dot {
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--card-accent) 92%, transparent),
+    0 0 22px color-mix(in srgb, var(--card-accent) 62%, transparent);
 }
 
 .group-card-divider {
@@ -680,50 +706,66 @@
 }
 
 .group-tile:hover,
-.group-tile[aria-pressed="true"],
 .group-tile[data-lit="true"] {
   color: #ffffff;
-  background: color-mix(in srgb, var(--card-accent) 12%, #191c2b);
+  background: color-mix(in srgb, var(--card-accent) 12%, transparent);
 }
 
 .group-tile[aria-pressed="true"] {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--card-accent) 18%, transparent);
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.75),
-    0 0 20px rgb(255 255 255 / 0.32);
+    inset 0 -1px 0 color-mix(in srgb, var(--card-accent) 42%, transparent),
+    0 0 22px color-mix(in srgb, var(--card-accent) 28%, transparent);
 }
 
-.member-pill {
-  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+.member-pill.glass-pill {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-top-color: rgb(255 255 255 / 0.1);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.1);
   color: #ffffff;
 }
 
 .member-pill .member-dot {
   background: var(--member-color);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--member-color) 62%, transparent);
+  box-shadow:
+    0 0 7px color-mix(in srgb, var(--member-color) 72%, transparent),
+    0 0 14px color-mix(in srgb, var(--member-color) 42%, transparent);
   opacity: 1;
 }
 
-.member-pill:hover {
+.member-pill.glass-pill:hover {
   color: #ffffff;
-  border-color: color-mix(in srgb, var(--member-color) 42%, rgb(199 210 254 / 0.18));
-  background: color-mix(in srgb, var(--member-color) 10%, #191c2b);
+  border-color: color-mix(in srgb, var(--member-color) 58%, rgb(255 255 255 / 0.12));
+  background: color-mix(in srgb, var(--member-color) 14%, rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+    0 0 16px color-mix(in srgb, var(--member-color) 28%, transparent);
 }
 
-.member-pill[aria-pressed="true"],
-.member-pill[data-lit="true"] {
+.member-pill.glass-pill[aria-pressed="true"],
+.member-pill.glass-pill[data-lit="true"] {
   color: #ffffff;
-  border-color: rgb(255 255 255 / 0.75);
-  border-top-color: rgb(255 255 255 / 0.75);
-  background: color-mix(in srgb, var(--member-color) 18%, #191c2b);
+  border-color: color-mix(in srgb, var(--member-color) 72%, rgb(255 255 255 / 0.16));
+  border-top-color: color-mix(in srgb, var(--member-color) 72%, rgb(255 255 255 / 0.16));
+  background: color-mix(in srgb, var(--member-color) 20%, rgb(255 255 255 / 0.04));
   box-shadow:
     inset 0 1px 0 0 rgb(255 255 255 / 0.16),
-    0 0 20px rgb(255 255 255 / 0.32);
+    0 0 18px color-mix(in srgb, var(--member-color) 38%, transparent);
 }
 
 .member-pill[aria-pressed="true"] .member-dot,
 .member-pill[data-lit="true"] .member-dot {
   opacity: 1;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--member-color) 50%, transparent);
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--member-color) 88%, transparent),
+    0 0 16px color-mix(in srgb, var(--member-color) 52%, transparent);
+}
+
+.member-pill:active {
+  transform: scale(0.97);
 }
 
 .sig-badge:hover,

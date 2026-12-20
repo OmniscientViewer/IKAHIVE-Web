@@ -1,11 +1,39 @@
 {
   "status": {
     "archive_count": 6085,
-    "updated_at": "2026-12-21T03:45:00+09:00",
+    "updated_at": "2026-12-21T03:50:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.25",
+      "title": "IVE·KiiiKiii 그룹 및 멤버 선택 패널 삼성 One UI 위젯 글래스 스타일 업그레이드",
+      "period": "2026.12.21",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "IVE·KiiiKiii 그룹 및 멤버 선택 패널 삼성 One UI 위젯 글래스 스타일 업그레이드"
+            },
+            {
+              "label": "",
+              "text": "IVE 3×2, KiiiKiii 3+2 배치와 선택 기능은 유지하고, 외곽을 28px 슈퍼 타원 프로스트 글래스 위젯으로 마감함"
+            },
+            {
+              "label": "",
+              "text": "그룹 헤더 도트에 시그니처 글로우를 두고, 그룹 선택 시 카드 테두리와 헤더가 해당 그룹 컬러로 점등되게 함"
+            },
+            {
+              "label": "",
+              "text": "멤버 버튼을 20px 스쿼클 알약으로 다듬고, 호버·선택 시 멤버 컬러 틴트와 글로우, 클릭 시 탄성 축소를 적용함"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.24",
       "title": "섹션 헤더 통일, Music·Awards IVE 기본 선택, Notice를 Official로 통합, 위버스형 공지 바",

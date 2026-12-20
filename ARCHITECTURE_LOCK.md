@@ -2,6 +2,14 @@
 
 이 문서에 적힌 규격은 잠금 상태다. 이후 수정에서도 그대로 유지한다.
 
+## IVE·KiiiKiii 그룹 및 멤버 선택 패널 삼성 One UI 위젯 글래스 스타일 업그레이드 (2026.12.21)
+
+- IVE · KiiiKiii 그룹 및 멤버 선택 패널의 배치와 기능은 그대로 둔다. IVE는 3×2, KiiiKiii는 3+2다.
+- 외곽 컨테이너는 슈퍼 타원 곡률 `rounded-[28px]`, 프로스트 글래스 `bg-[#181D30]/80 backdrop-blur-xl`, 상단 유리 하이라이트 `border-t-white/15 border-white/10 shadow-xl`로 마감한다.
+- 그룹 헤더 도트는 IVE 스카이블루, KiiiKiii 로즈핑크에 발광 글로우를 둔다. 그룹 전체가 선택되면 카드 테두리와 상단 헤더가 해당 그룹 시그니처 컬러로 점등된다.
+- 멤버 버튼은 One UI 스쿼클 알약 `rounded-[20px] bg-white/[0.04] border border-white/10`이다. 호버와 선택 시 멤버 시그니처 컬러 틴트와 테두리 글로우가 살아나고, 클릭·터치 시 `transition-all duration-200 active:scale-[0.97]`를 쓴다.
+- 초승달 밤하늘 배경(`#11131F`), 로고, 삼성 One UI 6대 탭, 상단 공지 바, 플레이어 규격, 전 화면 고정 그리드, 데이터 전체는 그대로 보존한다.
+
 ## 공지 바 · Music 기본 그룹 · Official 통합 (2026.12.21)
 
 - `Contents` · `Shorts` · `Youtube live` · `Berriz live` 목록 상단 타이틀은 상단 메뉴명과 같게 둔다. `아카이브`, `동영상`, `쇼츠` 같은 부가 단어를 붙이지 않는다.
