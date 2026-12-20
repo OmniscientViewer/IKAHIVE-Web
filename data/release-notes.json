@@ -7,6 +7,26 @@
   },
   "releases": [
     {
+      "version": "v1.5",
+      "title": "최종 브랜드 디자인 확정",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "카드·플레이어 제목과 메뉴 버튼 텍스트 순백색 고정"
+            },
+            {
+              "label": "",
+              "text": "상단 IKAHIVE 타이틀 Montserrat·Outfit 서체 및 그룹·멤버 상징색 발광 확정"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "v1.4",
       "title": "그룹·멤버 상징색 타이틀 연동",
       "period": "2026.12.20",

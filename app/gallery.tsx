@@ -4822,7 +4822,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-slate-100 md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
+      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-white md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -4906,7 +4906,7 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-slate-100 md:h-[3.25rem] md:px-4"
+        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-white md:h-[3.25rem] md:px-4"
       >
         <span className="flex items-center justify-center gap-2 text-center text-[16px] font-extrabold tracking-tight md:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />

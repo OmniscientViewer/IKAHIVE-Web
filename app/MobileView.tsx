@@ -862,7 +862,7 @@ export function MobileView({
               }
               setSearchOpen(true);
             }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
           >
             <SearchMark className="h-4 w-4" />
           </button>
@@ -875,7 +875,7 @@ export function MobileView({
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
               recentOnly
                 ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
-                : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
+                : "border-white/10 bg-white/5 text-white hover:border-white/25 hover:bg-white/10"
             }`}
           >
             <ClockMark />
@@ -884,7 +884,7 @@ export function MobileView({
             type="button"
             aria-label="필터"
             onClick={() => setFilterOpen(true)}
-            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
+            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
           >
             필터
             {filterCount > 0 ? (
@@ -948,7 +948,7 @@ export function MobileView({
                 type="button"
                 onClick={item.toggle ?? item.clear}
                 className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-[11px] ${
-                  item.except ? "border-red-400/70 bg-white/8 text-red-200" : "border-white/15 bg-white/8 text-slate-100"
+                  item.except ? "border-red-400/70 bg-white/8 text-red-200" : "border-white/15 bg-white/8 text-white"
                 }`}
               >
                 {item.label}
@@ -1284,7 +1284,7 @@ export function MobileView({
                 setViewMode("list");
                 setFilterOpen(false);
               }}
-              className="mt-2 flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold text-slate-100"
+              className="mt-2 flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold text-white"
             >
               전체 초기화
             </button>
@@ -1884,7 +1884,7 @@ function FilterChip({
       className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
         active
           ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
-          : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
+          : "border-white/10 bg-white/5 text-white hover:border-white/25 hover:bg-white/10"
       }`}
     >
       {color ? <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} /> : null}
@@ -1915,7 +1915,7 @@ function TabButton({
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
       className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
-        active ? "text-white font-bold" : "text-slate-100"
+        active ? "text-white font-bold" : "text-white"
       }`}
     >
       {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc,0_0_10px_#fda4af]" aria-hidden="true" /> : null}
@@ -1953,7 +1953,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white") : "text-slate-100"
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white") : "text-white"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}
@@ -2046,7 +2046,7 @@ function SheetAction({
   href?: string;
   children?: React.ReactNode;
 }) {
-  const className = "flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[14px] text-slate-100";
+  const className = "flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[14px] text-white";
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>

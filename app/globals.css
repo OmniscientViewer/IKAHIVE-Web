@@ -237,18 +237,14 @@
   --logo-via: #bef264;
   --logo-to: #c084fc;
   --logo-glow: #ff4d8d;
-  transition:
-    --logo-from 300ms ease,
-    --logo-via 300ms ease,
-    --logo-to 300ms ease,
-    --logo-glow 300ms ease;
+  transition: all 300ms ease;
 }
 
 .site-logo-ika,
 .mobile-logo-ika,
 .site-logo-hive,
 .mobile-logo-hive {
-  font-family: Cinzel, Montserrat, sans-serif;
+  font-family: Montserrat, Outfit, sans-serif;
   font-weight: 900;
   font-style: normal;
   letter-spacing: 0.18em;
@@ -258,12 +254,7 @@
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--logo-glow) 55%, transparent));
-  transition:
-    filter 300ms ease,
-    --logo-from 300ms ease,
-    --logo-via 300ms ease,
-    --logo-to 300ms ease,
-    --logo-glow 300ms ease;
+  transition: all 300ms ease;
 }
 
 .site-logo-hive,
@@ -567,7 +558,7 @@
   align-items: center;
   border-radius: 9999px;
   padding: 0 1.05rem;
-  color: #f1f5f9;
+  color: #ffffff;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -673,7 +664,7 @@
   border-radius: 9999px;
   background: rgb(255 255 255 / 0.06);
   padding: 0.28rem 0.7rem;
-  color: #e2e8f0;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
@@ -755,7 +746,7 @@
 .group-tile {
   position: relative;
   background: transparent;
-  color: #f1f5f9;
+  color: #ffffff;
 }
 
 .group-tile:hover,
@@ -773,7 +764,7 @@
 
 .member-pill {
   box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
-  color: #f1f5f9;
+  color: #ffffff;
 }
 
 .member-pill .member-dot {
@@ -886,7 +877,7 @@
   align-items: center;
   border-radius: 9999px;
   padding: 0 0.85rem;
-  color: #f1f5f9;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -949,13 +940,13 @@
 .series-chip {
   border-color: rgb(199 210 254 / 0.14);
   background: rgb(25 28 43 / 0.88);
-  color: #f1f5f9;
+  color: #ffffff;
   transition: all 500ms ease;
 }
 
 .series-chip:hover {
   transform: translateY(-1px);
-  color: #f8fafc;
+  color: #ffffff;
   border-color: color-mix(in srgb, var(--theme-glow) 42%, rgb(199 210 254 / 0.2));
 }
 
@@ -993,14 +984,14 @@
   font-size: 0.75rem;
   font-weight: 550;
   letter-spacing: 0.01em;
-  color: #e2e8f0;
+  color: #ffffff;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .toolbar-text.is-active,
 .toolbar-text:hover {
-  color: #f8fafc;
+  color: #ffffff;
 }
 
 .sort-toggle {
@@ -1019,7 +1010,7 @@
   border-radius: 9999px;
   background: rgb(255 255 255 / 0.05);
   padding: 0.18rem 0.55rem;
-  color: #f1f5f9;
+  color: #ffffff;
   font-size: 0.75rem;
   font-weight: 550;
   white-space: nowrap;
@@ -1051,7 +1042,7 @@
   justify-content: center;
   border: 0;
   background: transparent;
-  color: #f1f5f9;
+  color: #ffffff;
 }
 
 .icon-tool.is-active,
