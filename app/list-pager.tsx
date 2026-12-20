@@ -2,14 +2,9 @@
 
 export const VIDEO_PAGE_SIZE = 30;
 export const SHORTS_PAGE_SIZE = 24;
-export const HOME_PAGE_CAP = 10;
 
 export function pageSizeFor(section: string) {
   return section === "shorts" ? SHORTS_PAGE_SIZE : VIDEO_PAGE_SIZE;
-}
-
-export function cappedListLength(total: number, pageSize: number, homeAll: boolean) {
-  return homeAll ? Math.min(total, pageSize * HOME_PAGE_CAP) : total;
 }
 
 export function pageCountFor(total: number, pageSize: number) {

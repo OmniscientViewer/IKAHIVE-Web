@@ -10,7 +10,6 @@ import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
   ListPager,
-  cappedListLength,
   pageCountFor,
   pageSizeFor,
   pageSlice,
@@ -2915,39 +2914,18 @@ export function Gallery({
 
   const showingNoticeList = section === "contents" && contentBucket === "notice" && !bucketExclude;
   const listPageSize = pageSizeFor(section);
-  const listHomeAll =
-    !isHubSection(section) &&
-    (usesContentScope(section) ? contentGroup : group) === "all" &&
-    (usesContentScope(section) ? contentMembers : members).length === 0 &&
-    !groupOnly &&
-    !contentGroupOnly &&
-    year === "all" &&
-    !query.trim() &&
-    !channelFilter &&
-    !favoritesOnly &&
-    !watchLaterOnly &&
-    !recentOnly &&
-    !playlistFilter &&
-    !pastPlaylist &&
-    !contentCategoryFilter &&
-    !bucketExclude &&
-    (section !== "contents" || contentBucket === "all") &&
-    (section !== "shorts" || shortsBucket === "all") &&
-    (section !== "youtube" || youtubeBucket === "all") &&
-    (section !== "berriz" || berrizBucket === "all");
   const rawListLength = showingNoticeList ? visibleNotices.length : filtered.length;
-  const cappedLength = cappedListLength(rawListLength, listPageSize, listHomeAll);
-  const listPageCount = pageCountFor(cappedLength, listPageSize);
+  const listPageCount = pageCountFor(rawListLength, listPageSize);
   const safeListPage = Math.min(listPage, listPageCount);
-  const pagedVideos = pageSlice(filtered.slice(0, cappedLength), safeListPage, listPageSize);
-  const pagedNotices = pageSlice(visibleNotices.slice(0, cappedLength), safeListPage, listPageSize);
+  const pagedVideos = pageSlice(filtered, safeListPage, listPageSize);
+  const pagedNotices = pageSlice(visibleNotices, safeListPage, listPageSize);
 
   function goToListPage(next: number) {
     setListPage(Math.min(Math.max(1, next), listPageCount));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setListPage(1);
   }, [
     section,
@@ -2973,10 +2951,6 @@ export function Gallery({
     youtubeBucket,
     berrizBucket,
   ]);
-
-  useEffect(() => {
-    if (listPage > listPageCount) setListPage(listPageCount);
-  }, [listPage, listPageCount]);
 
   function saveProgress(videoId: string, time: number, duration: number, clear: boolean) {
     setProgress((current) => {
