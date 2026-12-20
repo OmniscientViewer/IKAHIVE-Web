@@ -5,8 +5,9 @@
 ## 데이터와 테마
 
 - 아카이브 데이터 총량은 **5,675개**다. 기존 기록은 유지하고, 새로 수집된 영상만 중복 없이 더한다.
-- 배경 테마는 트와일라잇 코스믹 `#11131F`다.
-- PC와 모바일 상단 `IKAHIVE` 제목 로고는 빛 줄기·반짝임 애니메이션 없이 고정 타이포그래피로 둔다. 앞부분 `IKA`는 에디토리얼 세리프(`Playfair Display` / `Cinzel`, `font-semibold`)이고, 뒷부분 `HIVE`는 모던 산세리프(`Plus Jakarta Sans` / `Inter`, `font-light`, `tracking-[0.22em]`, `text-indigo-200`)다. 클릭·터치하면 그림자나 회색 잔상 없이 `/` 홈으로 이동한다.
+- 배경 테마는 깊은 밤하늘 `#0E101A`에서 `#11131F`로 이어진다. 상단 중앙에는 미드나잇 블루·바이올렛 은하수 빛과 미세한 고정 별빛 점묘를 깔고, 시청을 가리지 않게 `pointer-events-none`으로 둔다.
+- PC와 모바일 상단 `IKAHIVE` 제목 로고는 빛 줄기·반짝임 애니메이션 없이 고정 타이포그래피로 둔다. 앞부분 `IKA`는 세리프(`Cinzel` / `Playfair Display`, `font-semibold`, 흰색)이고, 뒷부분 `HIVE`는 모던 산세리프(`Plus Jakarta Sans`, `font-light`, `tracking-[0.24em]`, indigo-100에서 purple-200, sky-200으로 이어지는 그라데이션)다. 로고 우측 상단에는 작은 `✦` 별빛 포인트를 둔다. 클릭·터치하면 그림자나 회색 잔상 없이 `/` 홈으로 이동한다.
+- 유리 카드와 캡슐 버튼은 테두리 `border-white/10`, 상단 테두리 `border-t-white/20`의 달빛 유리 질감을 유지한다.
 
 ## 홈 버튼 터치·클릭 잔상 금지
 

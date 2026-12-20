@@ -18,24 +18,24 @@
   --sig-kya: #fda4af;
   --theme-glow: #b7d4e8;
   color-scheme: dark;
-  --bg: #11131f;
-  --bg-elevated: #191c2b;
-  --card: rgb(25 28 43 / 0.78);
-  --bg-chip: rgb(25 28 43 / 0.82);
-  --bg-chip-hover: rgb(32 36 54 / 0.92);
+  --bg: #0e101a;
+  --bg-elevated: #11131f;
+  --card: rgb(17 19 31 / 0.78);
+  --bg-chip: rgb(17 19 31 / 0.82);
+  --bg-chip-hover: rgb(25 28 43 / 0.92);
   --bg-chip-active: #f8fafc;
   --text: #f8fafc;
   --text-secondary: #e2e8f0;
   --text-muted: #e2e8f0;
   --text-on-active: #f8fafc;
-  --border: rgb(199 210 254 / 0.14);
+  --border: rgb(255 255 255 / 0.1);
   --header: rgb(17 19 31 / 0.62);
-  --header-line: rgb(199 210 254 / 0.12);
-  --search-bg: rgb(25 28 43 / 0.88);
-  --search-btn: rgb(25 28 43 / 0.88);
-  --shadow-card: 0 18px 40px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(199 210 254 / 0.16);
-  --shadow-card-hover: 0 22px 48px rgb(0 0 0 / 0.46), inset 0 1px 0 rgb(199 210 254 / 0.22);
-  --edge-top: rgb(199 210 254 / 0.2);
+  --header-line: rgb(255 255 255 / 0.1);
+  --search-bg: rgb(17 19 31 / 0.88);
+  --search-btn: rgb(17 19 31 / 0.88);
+  --shadow-card: 0 18px 40px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  --shadow-card-hover: 0 22px 48px rgb(0 0 0 / 0.46), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  --edge-top: rgb(255 255 255 / 0.2);
 }
 
 .film-grain {
@@ -53,13 +53,29 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 0;
-  height: 30rem;
+  height: 34rem;
   overflow: hidden;
+  opacity: 0.14;
   background:
-    radial-gradient(ellipse 52% 48% at 24% 2%, rgb(125 211 252 / 0.34), transparent 70%),
-    radial-gradient(ellipse 52% 48% at 76% 2%, rgb(216 180 254 / 0.32), transparent 70%),
-    radial-gradient(ellipse 62% 46% at 50% -4%, color-mix(in srgb, var(--theme-glow) 22%, transparent), transparent 72%);
-  transition: background 500ms ease;
+    radial-gradient(ellipse 58% 52% at 50% -8%, rgb(99 102 241 / 0.95), transparent 68%),
+    radial-gradient(ellipse 42% 40% at 28% 8%, rgb(76 29 149 / 0.72), transparent 70%),
+    radial-gradient(ellipse 42% 40% at 74% 6%, rgb(56 89 168 / 0.7), transparent 72%);
+}
+
+.starlight-field {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(1px 1px at 18px 24px, rgb(224 231 255 / 0.55), transparent),
+    radial-gradient(1px 1px at 76px 92px, rgb(199 210 254 / 0.38), transparent),
+    radial-gradient(1.2px 1.2px at 142px 48px, rgb(255 255 255 / 0.42), transparent),
+    radial-gradient(1px 1px at 188px 136px, rgb(186 230 253 / 0.32), transparent),
+    radial-gradient(1px 1px at 54px 168px, rgb(233 213 255 / 0.34), transparent),
+    radial-gradient(1px 1px at 210px 198px, rgb(224 231 255 / 0.28), transparent);
+  background-size: 240px 240px;
 }
 
 .site-logo-stage {
@@ -159,6 +175,7 @@
 }
 
 .site-logo-wordmark {
+  position: relative;
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
@@ -174,21 +191,35 @@
 
 .site-logo-ika,
 .mobile-logo-ika {
-  font-family: "Playfair Display", Cinzel, serif;
+  font-family: Cinzel, "Playfair Display", serif;
   font-weight: 600;
   font-style: normal;
   letter-spacing: 0.04em;
-  color: #f8fafc;
+  color: #ffffff;
 }
 
 .site-logo-hive,
 .mobile-logo-hive {
   margin-left: 0.08em;
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 300;
   font-style: normal;
-  letter-spacing: 0.22em;
-  color: #c7d2fe;
+  letter-spacing: 0.24em;
+  background-image: linear-gradient(to right, #e0e7ff, #e9d5ff, #bae6fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-logo-starpoint,
+.mobile-logo-starpoint {
+  pointer-events: none;
+  position: absolute;
+  top: -0.18em;
+  right: -0.62em;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: rgb(199 210 254 / 0.8);
 }
 
 .site-logo-sub {
@@ -202,6 +233,7 @@
 }
 
 .mobile-logo-wordmark {
+  position: relative;
   display: inline-flex;
   align-items: baseline;
   cursor: pointer;
@@ -354,7 +386,7 @@
 .glass-pill,
 .mobile-glass-chip {
   border: 1px solid rgb(255 255 255 / 0.1);
-  border-top-color: rgb(255 255 255 / 0.1);
+  border-top-color: rgb(255 255 255 / 0.2);
   border-radius: 9999px;
   background: rgb(255 255 255 / 0.05);
   backdrop-filter: blur(16px) saturate(1.5);

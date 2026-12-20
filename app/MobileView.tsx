@@ -483,9 +483,11 @@ export function MobileView({
 
   return (
     <div
-      className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
+      className="mobile-shell relative min-h-[100dvh] bg-[#0E101A] text-[#f8fafc]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
+      <div className="ambient-glow" aria-hidden="true" />
+      <div className="starlight-field" aria-hidden="true" />
       {stickyPlayer && playing ? (
         <div
           className={
@@ -807,6 +809,9 @@ export function MobileView({
           >
             <span className="mobile-logo-ika">IKA</span>
             <span className="mobile-logo-hive">HIVE</span>
+            <span className="mobile-logo-starpoint" aria-hidden="true">
+              ✦
+            </span>
           </button>
           {searchOpen ? (
             <>

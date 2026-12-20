@@ -3622,6 +3622,7 @@ export function Gallery({
     >
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
+      <div className="starlight-field" aria-hidden="true" />
       <header
         ref={headerRef}
         className="relative z-10 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
@@ -3679,6 +3680,9 @@ export function Gallery({
               <span className="site-logo-wordmark">
                 <span className="site-logo-ika">IKA</span>
                 <span className="site-logo-hive">HIVE</span>
+                <span className="site-logo-starpoint" aria-hidden="true">
+                  ✦
+                </span>
               </span>
               <span
                 className="site-logo-sub mt-1.5 whitespace-nowrap md:mt-3.5"
