@@ -4226,7 +4226,7 @@ export function Gallery({
                       }
                       setSearchOpen((open) => !open);
                     }}
-                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${query || searchOpen ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${query || searchOpen ? "is-active" : ""}`}
                   >
                     <SearchMark className="h-4 w-4" />
                   </button>
@@ -4249,7 +4249,7 @@ export function Gallery({
                     aria-pressed={favoritesOnly}
                     title="좋아요"
                     onClick={selectFavorites}
-                    className={`icon-tool utility-icon fav-star-btn flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${favoritesOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon fav-star-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${favoritesOnly ? "is-active" : ""}`}
                   >
                     <HeartMark filled={favoritesOnly} className="h-4 w-4" />
                     <span className="fav-star-tip">좋아요</span>
@@ -4260,7 +4260,7 @@ export function Gallery({
                     aria-pressed={watchLaterOnly}
                     title="나중에 볼 동영상"
                     onClick={selectWatchLater}
-                    className={`icon-tool utility-icon watch-later-btn flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${watchLaterOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon watch-later-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${watchLaterOnly ? "is-active" : ""}`}
                   >
                     <BookmarkMark filled={watchLaterOnly} className="h-4 w-4" />
                     <span className="fav-star-tip">나중에 볼 동영상</span>
@@ -4271,7 +4271,7 @@ export function Gallery({
                     aria-pressed={recentOnly}
                     title="최근 기록"
                     onClick={selectRecent}
-                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${recentOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${recentOnly ? "is-active" : ""}`}
                   >
                     <ClockMark />
                   </button>
@@ -4280,11 +4280,11 @@ export function Gallery({
                     aria-label="업데이트 내역"
                     title="업데이트 내역"
                     onClick={() => setReleaseNotesOpen(true)}
-                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${releaseNotesOpen ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${releaseNotesOpen ? "is-active" : ""}`}
                   >
                     <MegaphoneMark className="h-4 w-4" />
                   </button>
-                  <p className="shrink-0 whitespace-nowrap text-xs font-medium tracking-tight text-[var(--text-muted)] sm:text-sm" aria-live="polite">
+                  <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
                     총 {formatCount(isHubSection(section) ? (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
