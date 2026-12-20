@@ -65,7 +65,7 @@ export function ReleaseNotesModal({
               RELEASE NOTES {latest?.version ?? "v1.0"}
             </span>
             <h2 id="release-notes-title" className="mt-2 text-[15px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px]">
-              {latest?.title ?? "IKAHIVE(아이카이브) 시스템 구축 및 최적화 개발 노트"}
+              개발자 노트
             </h2>
           </div>
           <button
@@ -77,34 +77,41 @@ export function ReleaseNotesModal({
             ✕
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 text-[13px] leading-6 text-[var(--text-muted)] sm:px-5">
-          <p className="rounded-xl border border-sky-200/20 bg-sky-300/8 px-3 py-2 text-[12px] leading-5 text-sky-50">
-            총 {total.toLocaleString("ko-KR")}편 · 마지막 자동 업데이트 {updatedAt} · {notes.status.auto_sync}
-          </p>
-          {notes.releases.map((release) => (
-            <article key={`${release.version}-${release.period}-${release.title}`} className="mt-5">
-              {release !== latest ? (
-                <h3 className="mb-2 text-[13px] font-semibold text-[var(--text)]">
-                  {release.version} · {release.title}
-                </h3>
-              ) : null}
-              {release.sections.map((section) => (
-                <section key={`${release.version}-${section.heading}`} className="mt-4 first:mt-0">
-                  <h3 className="text-[12px] font-semibold tracking-[0.08em] text-sky-100">{section.heading}</h3>
-                  <ul className="mt-2 space-y-2">
-                    {section.items.map((item) => (
-                      <li key={`${section.heading}-${item.label}-${item.text}`}>
-                        <strong className="font-semibold text-[var(--text)]">{item.label}:</strong> {item.text}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </article>
-          ))}
-          <section className="mt-5 border-t border-[var(--border)] pt-4">
-            <p className="text-[12px] leading-5 text-slate-300">{notes.disclaimer_ko}</p>
-            <p className="mt-2 text-[12px] leading-5 text-slate-300">{notes.disclaimer}</p>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 text-[13px] leading-7 break-keep text-[var(--text-muted)] sm:px-5">
+          <section className="border-b border-white/10 py-4">
+            <p className="rounded-xl border border-sky-200/20 bg-sky-300/8 px-3 py-2 text-[12px] leading-7 text-sky-50">
+              총 {total.toLocaleString("ko-KR")}편 · 마지막 자동 업데이트 {updatedAt} · {notes.status.auto_sync}
+            </p>
+          </section>
+          <section className="border-b border-white/10 py-4">
+            {notes.releases.map((release) => (
+              <article key={`${release.version}-${release.period}-${release.title}`} className="mt-5 first:mt-0">
+                {release !== latest ? (
+                  <h3 className="mb-2 text-[13px] font-semibold text-[var(--text)]">
+                    {release.version} · {release.title}
+                  </h3>
+                ) : null}
+                {release.sections.map((section) => (
+                  <section key={`${release.version}-${section.heading}`} className="mt-4 first:mt-0">
+                    <h3 className="text-[12px] font-semibold tracking-[0.08em] text-sky-100">{section.heading}</h3>
+                    <ul className="mt-3 space-y-3">
+                      {section.items.map((item) => (
+                        <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-3">
+                          <strong className="w-[10.75rem] shrink-0 text-right text-[12px] leading-7 font-semibold text-[var(--text)]">
+                            {item.label}
+                          </strong>
+                          <span className="min-w-0 flex-1 leading-7">{item.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </article>
+            ))}
+          </section>
+          <section className="py-4">
+            <p className="text-[12px] leading-7 text-slate-300">{notes.disclaimer_ko}</p>
+            <p className="mt-2 text-[12px] leading-7 text-slate-300">{notes.disclaimer}</p>
           </section>
         </div>
       </section>

@@ -2683,8 +2683,8 @@ export function Gallery({
                   </button>
                   <button
                     type="button"
-                    aria-label="공지(업데이트 노트)"
-                    title="공지(업데이트 노트)"
+                    aria-label="개발자 노트"
+                    title="개발자 노트"
                     onClick={() => setReleaseNotesOpen(true)}
                     className="icon-tool utility-icon flex h-8 w-8 items-center justify-center"
                   >
