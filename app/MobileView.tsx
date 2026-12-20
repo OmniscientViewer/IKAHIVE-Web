@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   BookmarkMark,
+  ClockMark,
   HeartMark,
   MegaphoneMark,
   NewThumbBadge,
@@ -129,6 +130,7 @@ export function MobileView({
   viewingNotice,
   favorites,
   favoritesOnly,
+  recentOnly,
   watchLater,
   watchLaterOnly,
   today,
@@ -161,6 +163,9 @@ export function MobileView({
   onFavorites,
   onToggleWatchLater,
   onWatchLater,
+  onRecent,
+  onClearRecent,
+  onRemoveRecent,
   onShareYoutube,
   onOpenNotice,
   onCloseNotice,
@@ -192,6 +197,7 @@ export function MobileView({
   viewingNotice: NoticePost | null;
   favorites: string[];
   favoritesOnly: boolean;
+  recentOnly: boolean;
   watchLater: string[];
   watchLaterOnly: boolean;
   today: string;
@@ -224,6 +230,9 @@ export function MobileView({
   onFavorites: () => void;
   onToggleWatchLater: (videoId: string) => void;
   onWatchLater: () => void;
+  onRecent: () => void;
+  onClearRecent: () => void;
+  onRemoveRecent: (videoId: string) => void;
   onShareYoutube: () => void;
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
@@ -251,7 +260,7 @@ export function MobileView({
   const pipDragRef = useRef<{ pointerId: number; dx: number; dy: number; moved: boolean } | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
-  const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly;
+  const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
@@ -397,7 +406,7 @@ export function MobileView({
     window.setTimeout(() => setCopied(false), 1400);
   }
 
-  function handleTab(next: SectionTab | "favorites" | "watchLater") {
+  function handleTab(next: SectionTab | "favorites" | "watchLater" | "recent") {
     if (next === "favorites") {
       if (favoritesOnly) window.scrollTo({ top: 0, behavior: "smooth" });
       else onFavorites();
@@ -408,11 +417,16 @@ export function MobileView({
       else onWatchLater();
       return;
     }
+    if (next === "recent") {
+      if (recentOnly) window.scrollTo({ top: 0, behavior: "smooth" });
+      else onRecent();
+      return;
+    }
     if (next === "contents") {
       onReset();
       return;
     }
-    if (!favoritesOnly && !watchLaterOnly && section === next) {
+    if (!favoritesOnly && !watchLaterOnly && !recentOnly && section === next) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -781,6 +795,20 @@ export function MobileView({
           </button>
           <button
             type="button"
+            aria-label="최근 시청 기록"
+            aria-pressed={recentOnly}
+            title="최근 기록"
+            onClick={() => handleTab("recent")}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+              recentOnly
+                ? "border-white/25 bg-white/12 text-white"
+                : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
+            }`}
+          >
+            <ClockMark />
+          </button>
+          <button
+            type="button"
             aria-label="필터"
             onClick={() => setFilterOpen(true)}
             className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
@@ -910,9 +938,29 @@ export function MobileView({
               ))}
             </ul>
           )
-        ) : listVideos.length === 0 ? (
+        ) : (
+          <>
+        {recentOnly ? (
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-[12px] text-slate-400">최근 시청 기록</p>
+            <button
+              type="button"
+              onClick={onClearRecent}
+              className="text-[13px] font-medium text-slate-400"
+            >
+              기록 비우기
+            </button>
+          </div>
+        ) : null}
+        {listVideos.length === 0 ? (
           <p className="py-16 text-center text-[13px] text-slate-400">
-            {favoritesOnly ? "좋아요한 영상이 없습니다." : watchLaterOnly ? "나중에 볼 동영상이 없습니다." : "조건에 맞는 영상이 없습니다."}
+            {favoritesOnly
+              ? "좋아요한 영상이 없습니다."
+              : watchLaterOnly
+                ? "나중에 볼 동영상이 없습니다."
+                : recentOnly
+                  ? "최근 시청한 영상이 없습니다."
+                  : "조건에 맞는 영상이 없습니다."}
           </p>
         ) : viewMode === "card" ? (
           <ul className={section === "shorts" ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-4"}>
@@ -927,6 +975,7 @@ export function MobileView({
                   onMore={() => setSheet({ kind: "video", video })}
                   onToggleFavorite={() => onToggleFavorite(video.video_id)}
                   onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
+                  onRemoveRecent={recentOnly ? () => onRemoveRecent(video.video_id) : undefined}
                 />
               </li>
             ))}
@@ -944,10 +993,13 @@ export function MobileView({
                   onMore={() => setSheet({ kind: "video", video })}
                   onToggleFavorite={() => onToggleFavorite(video.video_id)}
                   onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
+                  onRemoveRecent={recentOnly ? () => onRemoveRecent(video.video_id) : undefined}
                 />
               </li>
             ))}
           </ul>
+        )}
+          </>
         )}
         {(showingNotices ? notices.length : videos.length) > visibleCount ? (
           <div ref={loadMoreRef} className="h-10" aria-hidden="true" />
@@ -965,10 +1017,10 @@ export function MobileView({
       >
         <div className="flex h-14 shrink-0 items-stretch">
           <div className="grid min-w-0 flex-1 grid-cols-4">
-            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
           </div>
           <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
             <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
@@ -1261,6 +1313,7 @@ function VideoRow({
   onMore,
   onToggleFavorite,
   onToggleWatchLater,
+  onRemoveRecent,
 }: {
   video: Video;
   section: SectionTab;
@@ -1270,6 +1323,7 @@ function VideoRow({
   onMore: () => void;
   onToggleFavorite: () => void;
   onToggleWatchLater: () => void;
+  onRemoveRecent?: () => void;
 }) {
   const parsed = splitTitleHashtags(video.title);
   return (
@@ -1318,6 +1372,17 @@ function VideoRow({
         <button type="button" aria-label="더보기" onClick={onMore} className="flex h-7 w-7 items-center justify-center text-slate-400">
           ⋮
         </button>
+        {onRemoveRecent ? (
+          <button
+            type="button"
+            aria-label="최근 기록에서 삭제"
+            title="최근 기록에서 삭제"
+            onClick={onRemoveRecent}
+            className="flex h-7 w-7 items-center justify-center text-slate-400"
+          >
+            ✕
+          </button>
+        ) : null}
       </span>
     </div>
   );
@@ -1332,6 +1397,7 @@ function VideoCard({
   onMore,
   onToggleFavorite,
   onToggleWatchLater,
+  onRemoveRecent,
 }: {
   video: Video;
   section: SectionTab;
@@ -1341,6 +1407,7 @@ function VideoCard({
   onMore: () => void;
   onToggleFavorite: () => void;
   onToggleWatchLater: () => void;
+  onRemoveRecent?: () => void;
 }) {
   const parsed = splitTitleHashtags(video.title);
   return (
@@ -1381,6 +1448,17 @@ function VideoCard({
           <button type="button" aria-label="더보기" onClick={onMore} className="flex h-8 w-8 items-center justify-center">
             ⋮
           </button>
+          {onRemoveRecent ? (
+            <button
+              type="button"
+              aria-label="최근 기록에서 삭제"
+              title="최근 기록에서 삭제"
+              onClick={onRemoveRecent}
+              className="flex h-8 w-8 items-center justify-center text-slate-400"
+            >
+              ✕
+            </button>
+          ) : null}
         </span>
       </div>
     </article>

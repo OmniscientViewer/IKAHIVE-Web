@@ -2369,6 +2369,7 @@ export function Gallery({
           playsinline: 1,
           modestbranding: 1,
           enablejsapi: 1,
+          cc_load_policy: 0,
           fs: isMobileViewport ? 0 : 1,
         },
         events: {
@@ -2660,6 +2661,16 @@ export function Gallery({
       const next = { ...current };
       if (clear || time < 5) delete next[videoId];
       else next[videoId] = { time, duration };
+      writeJson(PROGRESS_KEY, next);
+      return next;
+    });
+  }
+
+  function clearProgressFor(videoIds: string[]) {
+    if (videoIds.length === 0) return;
+    setProgress((current) => {
+      const next = { ...current };
+      for (const videoId of videoIds) delete next[videoId];
       writeJson(PROGRESS_KEY, next);
       return next;
     });
@@ -3252,8 +3263,19 @@ export function Gallery({
 
   function clearRecentHistory() {
     if (!window.confirm("최근 시청 기록을 비울까요?")) return;
+    const clearedIds = recentIds;
     setRecentIds([]);
     writeJson(RECENT_KEY, []);
+    clearProgressFor(clearedIds);
+  }
+
+  function removeRecentHistory(videoId: string) {
+    setRecentIds((current) => {
+      const next = current.filter((id) => id !== videoId);
+      writeJson(RECENT_KEY, next);
+      return next;
+    });
+    clearProgressFor([videoId]);
   }
 
   function clearFavoriteHistory() {
@@ -3313,6 +3335,7 @@ export function Gallery({
         viewingNotice={viewingNotice}
         favorites={favorites}
         favoritesOnly={favoritesOnly}
+        recentOnly={recentOnly}
         watchLater={watchLater}
         watchLaterOnly={watchLaterOnly}
         today={today}
@@ -3345,6 +3368,9 @@ export function Gallery({
         onFavorites={selectFavorites}
         onToggleWatchLater={toggleWatchLater}
         onWatchLater={selectWatchLater}
+        onRecent={selectRecent}
+        onClearRecent={clearRecentHistory}
+        onRemoveRecent={removeRecentHistory}
         onShareYoutube={sharePlayingVideo}
         onOpenNotice={(notice) => {
           setPlaying(null);
@@ -4336,6 +4362,18 @@ export function Gallery({
                           <BookmarkMark filled={watchLaterSet.has(video.video_id)} className="h-4 w-4" />
                           <span className="fav-star-tip">나중에 볼 동영상</span>
                         </button>
+                        {recentOnly ? (
+                          <button
+                            type="button"
+                            aria-label="최근 기록에서 삭제"
+                            title="최근 기록에서 삭제"
+                            onClick={() => removeRecentHistory(video.video_id)}
+                            className="player-fav-btn h-8 w-8"
+                          >
+                            ✕
+                            <span className="fav-star-tip">기록에서 삭제</span>
+                          </button>
+                        ) : null}
                       </span>
                     </p>
                   </article>
@@ -4843,7 +4881,7 @@ export function BookmarkMark({
   );
 }
 
-function ClockMark() {
+export function ClockMark() {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
