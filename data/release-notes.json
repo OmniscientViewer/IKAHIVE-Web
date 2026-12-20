@@ -1,11 +1,27 @@
 {
   "status": {
     "archive_count": 6089,
-    "updated_at": "2026-12-20T19:10:00+09:00",
+    "updated_at": "2026-12-20T19:25:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.4",
+      "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.20",
+              "text": "안유진·장원영 아이즈원·프리데뷔 공식 유튜브 쇼츠 전수조사 완료(총 0건 신규 추가) — 공식 채널의 해당 시기 클립은 기존 Contents에 보존되어 있고, Shorts 탭 기준(/shorts/·세로형)을 충족하는 미수집 공식 쇼츠는 확인되지 않음"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.3",
       "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
