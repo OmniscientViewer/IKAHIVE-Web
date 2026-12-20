@@ -1,11 +1,39 @@
 {
   "status": {
     "archive_count": 6085,
-    "updated_at": "2026-12-21T03:10:00+09:00",
+    "updated_at": "2026-12-21T03:45:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.24",
+      "title": "섹션 헤더 통일, Music·Awards IVE 기본 선택, Notice를 Official로 통합, 위버스형 공지 바",
+      "period": "2026.12.21",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "Contents · Shorts · Youtube live · Berriz live 섹션 헤더를 상단 메뉴명과 같게 두고 아카이브·동영상 부가 단어를 뺌"
+            },
+            {
+              "label": "",
+              "text": "Music과 Chart & Awards는 그룹이 선택되지 않은 초기 상태에서 IVE가 기본으로 열리고, KiiiKiii와 멤버 알약을 누르면 바로 전환됨"
+            },
+            {
+              "label": "",
+              "text": "동영상 카테고리 바에서 Notice를 삭제하고 기존 Notice 티저·안내 영상을 Official로 통합함. 기본 분류는 All · M/V · Stage · Cover · Concert · Original contents · Variety · Official"
+            },
+            {
+              "label": "",
+              "text": "로고와 메인 메뉴 사이에 NOTICE 배지·최신 공지 제목·전체보기 공지 바를 두고, 전체·IVE·KiiiKiii 최신순 게시판과 본문·공식 아이콘 링크 상세를 열 수 있게 함"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.23",
       "title": "구현 불가 영역(비주얼 갤러리·5대 음원 순위 보드) 전면 삭제 및 100% 실제 검증 데이터 정예 구조 확정",

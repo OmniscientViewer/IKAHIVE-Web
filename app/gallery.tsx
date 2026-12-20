@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
+import { NoticeStrip } from "./NoticeBoard";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
@@ -212,7 +213,6 @@ export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "original", label: "Original contents" },
   { id: "variety", label: "Variety" },
   { id: "official", label: "Official" },
-  { id: "notice", label: "Notice" },
   { id: "past", label: "과거" },
 ];
 
@@ -1154,6 +1154,7 @@ const VARIETY_GENERIC = /예능|라디오/i;
 export function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
   if (stored) return stored;
+  if (video.category.trim().toLowerCase() === "notice" || video.bucket === "Notice") return "official";
 
   const title = video.title ?? "";
   const description = video.description ?? "";
@@ -2248,6 +2249,13 @@ export function Gallery({
   }, [contentGroup, contentBucket, pastPlaylist, playlistFilter, playlistOpen]);
 
   useEffect(() => {
+    if ((section === "music" || section === "awards") && contentGroup === "all") {
+      setContentGroup("IVE");
+      setContentMembers([]);
+    }
+  }, [section, contentGroup]);
+
+  useEffect(() => {
     const official = usesContentScope(section);
     if (!playing && playerHistoryOpen()) return;
     syncArchiveUrl({
@@ -3107,9 +3115,12 @@ export function Gallery({
       setPastPlaylist(null);
       setPlaylistFilter(null);
     }
-    if ((next === "music" || next === "awards") && (contentGroup === "all" || group === "all")) {
-      setContentGroup(contentGroup === "KiiiKiii" || group === "KiiiKiii" ? "KiiiKiii" : "IVE");
-      setContentMembers([]);
+    if (next === "music" || next === "awards") {
+      const current = fromOfficial ? contentGroup : group;
+      if (current !== "KiiiKiii") {
+        setContentGroup("IVE");
+        if (current === "all") setContentMembers([]);
+      }
     }
     if (!isMobileViewport) closePlayer();
   }
@@ -3771,7 +3782,7 @@ export function Gallery({
         contentCategories={contentCategories}
         categoryShelf={categoryShelf}
         videos={pagedVideos}
-        notices={pagedNotices}
+        notices={notices}
         listPage={safeListPage}
         listPageCount={isHubSection(section) ? 1 : listPageCount}
         onListPage={goToListPage}
@@ -3934,6 +3945,8 @@ export function Gallery({
           </button>
         </div>
       </header>
+
+        {focusMode ? null : <NoticeStrip notices={notices} />}
 
         {focusMode ? null : (
           <div className="relative z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pb-6 backdrop-blur-xl">
@@ -4808,45 +4821,7 @@ export function Gallery({
           </div>
         ) : null}
 
-        {section === "contents" && contentBucket === "notice" && !bucketExclude ? (
-          visibleNotices.length === 0 ? (
-            <EmptyArchive
-              favoritesOnly={favoritesOnly}
-              watchLaterOnly={watchLaterOnly}
-              recentOnly={recentOnly}
-              onShowAll={resetFilters}
-              fallback="조건에 맞는 공지가 없습니다."
-            />
-          ) : (
-            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {pagedNotices.map((notice) => (
-                <li key={notice.post_id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPlaying(null);
-                      setViewingNotice(notice);
-                    }}
-                    className="video-card group block w-full text-left"
-                  >
-                    <div className="video-thumb-frame relative aspect-video">
-                      <NoticeThumb notice={notice} className="video-thumb h-full w-full object-cover" />
-                        <span className="absolute top-2.5 left-2.5">
-                        <ThumbBadge kind="notice" />
-                      </span>
-                    </div>
-                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]">
-                      {noticeTitle(notice)}
-                    </h2>
-                    <p className="mt-0.5 pb-1 text-[13px] tracking-tight text-[#94A3B8] sm:text-[14px]">
-                      {notice.group ?? "그룹"} · {formatDate(notice.date)}
-                    </p>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <EmptyArchive
             favoritesOnly={favoritesOnly}
             watchLaterOnly={watchLaterOnly}

@@ -37,6 +37,7 @@ import {
   type Video,
 } from "./gallery";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { NoticeStrip } from "./NoticeBoard";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
 import { ListPager } from "./list-pager";
@@ -58,7 +59,6 @@ const MOBILE_BUCKETS: Array<{ id: Exclude<ContentBucket, "all">; label: string }
   { id: "original", label: "Original contents" },
   { id: "variety", label: "Variety" },
   { id: "official", label: "Official" },
-  { id: "notice", label: "Notice" },
 ];
 const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" | "past">> = {
   Cover: "cover",
@@ -922,6 +922,8 @@ export function MobileView({
           </button>
         </div>
 
+        <NoticeStrip notices={notices} compact />
+
         <div className="flex justify-center overflow-x-auto pb-1">
           <OneUiDock section={section} onSection={onSection} compact />
         </div>
@@ -1061,55 +1063,6 @@ export function MobileView({
               }}
             />
           )
-        ) : viewingNotice ? (
-          <article className="py-3">
-            <button type="button" onClick={onCloseNotice} className="mb-3 text-[13px] text-slate-300">
-              ← 목록
-            </button>
-            <h2 className="text-[17px] font-semibold leading-6">{noticeTitle(viewingNotice)}</h2>
-            <p className="mt-1 text-[12px] text-slate-400">
-              {viewingNotice.group ?? "그룹"} · {formatDate(viewingNotice.date)}
-            </p>
-            <p className="mt-3 whitespace-pre-wrap text-[14px] leading-6 text-slate-200">{viewingNotice.text}</p>
-          </article>
-        ) : showingNotices ? (
-          <>
-          <div className="archive-video-panel">
-            <ArchiveSectionHead tone="video" title={sectionListTitle(section)} />
-          </div>
-          {listNotices.length === 0 ? (
-            <p className="py-16 text-center text-[13px] text-slate-400">조건에 맞는 공지가 없습니다.</p>
-          ) : (
-            <ul>
-              {listNotices.map((notice) => (
-                <li key={notice.post_id} className="border-b border-white/[0.06]">
-                  <div className="flex items-start gap-3 py-3">
-                    <button type="button" onClick={() => onOpenNotice(notice)} className="flex min-w-0 flex-1 gap-3 text-left">
-                      <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
-                        <SafeThumbnail src={notice.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-[14px] font-semibold leading-5">{noticeTitle(notice)}</span>
-                        <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
-                          <i className="inline-block h-2 w-2 rounded-full" style={{ background: BUCKET_COLORS.notice }} />
-                          Notice · {notice.group ?? "그룹"} · {formatDate(notice.date)}
-                        </span>
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="더보기"
-                      onClick={() => setSheet({ kind: "notice", notice })}
-                      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center text-slate-400"
-                    >
-                      ⋮
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          </>
         ) : (
           <>
         <div className="archive-video-panel">
@@ -1821,6 +1774,7 @@ function splitTitleHashtags(raw: string): { title: string; tags: string[] } {
 function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
   if (stored) return stored;
+  if ((video.category ?? "").trim().toLowerCase() === "notice" || video.bucket === "Notice") return "official";
   const category = (video.category ?? "").toLowerCase();
   if (category.includes("mv") || category.includes("music video")) return "mv";
   if (category.includes("stage")) return "stage";
