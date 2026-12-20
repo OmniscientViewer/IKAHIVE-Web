@@ -174,45 +174,58 @@
   }
 }
 
-.site-logo-wordmark {
+.site-logo-wordmark,
+.mobile-logo-wordmark {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  padding-left: 0.10em;
-  font-size: clamp(2.15rem, 6.4vw, 3.55rem);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  padding: 0.625rem 1.75rem;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1px 1px at 18% 32%, rgb(226 232 240 / 0.28), transparent),
+    radial-gradient(1px 1px at 72% 58%, rgb(199 210 254 / 0.22), transparent),
+    radial-gradient(1px 1px at 46% 78%, rgb(221 214 254 / 0.18), transparent),
+    linear-gradient(to right, rgb(26 30 50 / 0.8), rgb(35 33 59 / 0.7), rgb(26 30 50 / 0.8));
   font-style: normal !important;
   line-height: 1.12;
   animation: none;
-  filter: none;
-  background: none;
   color: inherit;
+}
+
+.site-logo-wordmark,
+.mobile-logo-wordmark {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.site-logo-wordmark {
+  padding-left: 1.75rem;
+  font-size: clamp(2.15rem, 6.4vw, 3.55rem);
 }
 
 .site-logo-ika,
 .mobile-logo-ika,
 .site-logo-hive,
 .mobile-logo-hive {
-  font-family: Montserrat, Outfit, sans-serif;
-  font-weight: 800;
+  font-family: Cinzel, Montserrat, sans-serif;
+  font-weight: 700;
   font-style: normal;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-}
-
-.site-logo-ika,
-.mobile-logo-ika {
-  background-image: linear-gradient(to right, #fde68a, #f5c563, #d99b38);
+  background-image: linear-gradient(to right, #e2e8f0, #c7d2fe, #ddd6fe);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 10px rgb(199 210 254 / 0.22));
 }
 
 .site-logo-hive,
 .mobile-logo-hive {
-  margin-left: 0.02em;
-  color: #c7d2fe;
-  background: none;
+  margin-left: 0;
 }
 
 .site-logo-starpoint,
@@ -237,20 +250,13 @@
 }
 
 .mobile-logo-wordmark {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
   cursor: pointer;
   user-select: none;
   outline: none;
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
-  background: none;
-  color: inherit;
   font-size: 15px;
   transition: transform 150ms ease;
-  animation: none;
-  filter: none;
 }
 
 @keyframes logo-twilight-shimmer {
