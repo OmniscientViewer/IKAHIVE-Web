@@ -3551,6 +3551,7 @@ export function Gallery({
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
             <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-hidden bg-[#11131F]">
+              <PlayerHomeLogo onClick={resetHomeFromLogo} className="absolute top-4 left-4 z-10" />
               <button
                 type="button"
                 aria-label="플레이어 닫기"
@@ -3634,6 +3635,7 @@ export function Gallery({
                   </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
+                  <PlayerHomeButton onClick={resetHomeFromLogo} />
                   <button
                     type="button"
                     aria-label="좋아요"
@@ -3731,6 +3733,7 @@ export function Gallery({
               aria-label="재생 중인 영상"
             >
               <div className="relative aspect-video bg-black">
+                <PlayerHomeLogo onClick={resetHomeFromLogo} className="absolute top-3 left-3 z-[4]" />
                 {section === "shorts" && !shortsStarted ? (
                   <SafeThumbnail
                     videoId={playing.video_id}
@@ -3766,14 +3769,21 @@ export function Gallery({
                   >
                     ‹ 이전 영상
                   </button>
-                  <button
-                    type="button"
-                    aria-label="플레이어 닫기"
-                    onClick={() => closePlayer("back")}
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-[14px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-                  >
-                    ✕
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <PlayerHomeButton
+                      onClick={resetHomeFromLogo}
+                      className="player-fav-btn"
+                      iconClassName="h-[16px] w-[16px]"
+                    />
+                    <button
+                      type="button"
+                      aria-label="플레이어 닫기"
+                      onClick={() => closePlayer("back")}
+                      className="flex h-8 w-8 items-center justify-center rounded-full text-[14px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+                    >
+                      ✕
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={() => playAdjacent(1)}
@@ -4386,6 +4396,63 @@ export function ShareMark({ className = "h-4 w-4" }: { className?: string }) {
       <circle cx="18" cy="19" r="2.4" />
       <path d="M8.2 10.8 15.7 6.4M8.2 13.2l7.5 4.4" />
     </svg>
+  );
+}
+
+export function HomeMark({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 11.2 12 4.8l7.5 6.4" />
+      <path d="M7 10.6V19h10v-8.4" />
+      <path d="M10.2 19v-4.4h3.6V19" />
+    </svg>
+  );
+}
+
+export function PlayerHomeLogo({
+  onClick,
+  className = "",
+}: {
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label="홈으로 이동"
+      title="홈으로 이동"
+      onClick={onClick}
+      className={`player-home-logo ${className.includes("absolute") || className.includes("fixed") ? "" : "relative"} ${className}`}
+    >
+      <span className="player-home-logo-word">IKAHIVE</span>
+      <span className="fav-star-tip player-home-tip">홈으로 이동</span>
+    </button>
+  );
+}
+
+export function PlayerHomeButton({
+  onClick,
+  className = "player-fav-btn",
+  iconClassName = "h-[17px] w-[17px]",
+}: {
+  onClick: () => void;
+  className?: string;
+  iconClassName?: string;
+}) {
+  return (
+    <button type="button" aria-label="홈으로" title="홈으로" onClick={onClick} className={className}>
+      <HomeMark className={iconClassName} />
+      <span className="fav-star-tip">홈으로</span>
+    </button>
   );
 }
 

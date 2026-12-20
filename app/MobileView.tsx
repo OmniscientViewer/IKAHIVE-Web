@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   BookmarkMark,
   HeartMark,
+  HomeMark,
   MegaphoneMark,
+  PlayerHomeLogo,
   NewThumbBadge,
   PlayerInfoPanel,
   type PlayerHashtag,
@@ -493,6 +495,29 @@ export function MobileView({
               </>
             ) : (
               <>
+                <PlayerHomeLogo
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setFilterOpen(false);
+                    setSheet(null);
+                    onLogoHome();
+                  }}
+                  className="absolute top-2 left-2 z-10"
+                />
+                <button
+                  type="button"
+                  aria-label="홈으로"
+                  title="홈으로"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setFilterOpen(false);
+                    setSheet(null);
+                    onLogoHome();
+                  }}
+                  className="absolute top-2 right-12 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md"
+                >
+                  <HomeMark className="h-4 w-4" />
+                </button>
                 <button
                   type="button"
                   aria-label="플레이어 닫기"
@@ -506,7 +531,7 @@ export function MobileView({
                   aria-label="팝업 플레이어"
                   title="팝업 플레이어"
                   onClick={() => setMiniPlayer(true)}
-                  className="absolute top-2 right-12 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
+                  className="absolute top-2 right-[5.5rem] z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <rect x="3.5" y="5" width="17" height="14" rx="2" />
@@ -1049,6 +1074,29 @@ export function MobileView({
             setShortsIndex(index);
           }}
         >
+          <PlayerHomeLogo
+            onClick={() => {
+              setSearchOpen(false);
+              setFilterOpen(false);
+              setSheet(null);
+              onLogoHome();
+            }}
+            className="fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-3 z-10"
+          />
+          <button
+            type="button"
+            aria-label="홈으로"
+            title="홈으로"
+            onClick={() => {
+              setSearchOpen(false);
+              setFilterOpen(false);
+              setSheet(null);
+              onLogoHome();
+            }}
+            className="fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-14 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md"
+          >
+            <HomeMark className="h-4 w-4" />
+          </button>
           <button
             type="button"
             aria-label="쇼츠 닫기"
