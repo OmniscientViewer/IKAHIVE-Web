@@ -546,6 +546,15 @@
   font-weight: 600;
 }
 
+.active-filter-chip.is-except {
+  border-color: rgb(248 113 113 / 0.72);
+  color: #fecaca;
+}
+
+.active-filter-chip.is-except button {
+  color: inherit;
+}
+
 .active-filter-clear {
   display: inline-flex;
   height: 20px;

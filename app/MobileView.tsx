@@ -126,6 +126,7 @@ export function MobileView({
   group,
   members,
   contentBucket,
+  bucketExclude,
   pastPlaylist,
   playlistFilter,
   shortsBucket,
@@ -158,6 +159,7 @@ export function MobileView({
   onGroup,
   onMember,
   onBucket,
+  onToggleCategoryExclude,
   onPastPlaylist,
   onPlaylist,
   onShortsBucket,
@@ -198,6 +200,7 @@ export function MobileView({
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
+  bucketExclude: boolean;
   pastPlaylist: EraPlaylist | null;
   playlistFilter: EraPlaylist | null;
   shortsBucket: ShortsBucket;
@@ -230,6 +233,7 @@ export function MobileView({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onBucket: (bucket: ContentBucket) => void;
+  onToggleCategoryExclude: () => void;
   onPastPlaylist: (playlist: EraPlaylist | null) => void;
   onPlaylist: (playlist: EraPlaylist | null) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
@@ -284,7 +288,7 @@ export function MobileView({
   const pipDragRef = useRef<{ pointerId: number; dx: number; dy: number; moved: boolean } | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
-  const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly && !recentOnly;
+  const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
@@ -297,7 +301,7 @@ export function MobileView({
   const bucketLabel = contentBucket === "past" ? "과거" : MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
   const activeFilters = [
     section === "contents" && contentBucket !== "all" && bucketLabel
-      ? { key: "bucket", label: bucketLabel, clear: () => onBucket("all") }
+      ? { key: "bucket", label: bucketExclude ? `-${bucketLabel}` : bucketLabel, except: bucketExclude, clear: () => onBucket("all"), toggle: onToggleCategoryExclude }
       : null,
     (section === "contents" || section === "shorts") && playlistFilter
       ? { key: "playlist", label: `[${playlistFilter}]`, clear: () => onPlaylist(null) }
@@ -308,22 +312,28 @@ export function MobileView({
     section === "shorts" && shortsBucket !== "all"
       ? {
           key: "shorts-bucket",
-          label: MOBILE_SHORTS_BUCKETS.find((bucket) => bucket.id === shortsBucket)?.label ?? shortsBucket,
+          label: `${bucketExclude ? "-" : ""}${MOBILE_SHORTS_BUCKETS.find((bucket) => bucket.id === shortsBucket)?.label ?? shortsBucket}`,
+          except: bucketExclude,
           clear: () => onShortsBucket("all"),
+          toggle: onToggleCategoryExclude,
         }
       : null,
     section === "youtube" && youtubeBucket !== "all"
       ? {
           key: "youtube-bucket",
-          label: YOUTUBE_LIVE_BUCKETS.find((bucket) => bucket.id === youtubeBucket)?.label ?? youtubeBucket,
+          label: `${bucketExclude ? "-" : ""}${YOUTUBE_LIVE_BUCKETS.find((bucket) => bucket.id === youtubeBucket)?.label ?? youtubeBucket}`,
+          except: bucketExclude,
           clear: () => onYoutubeBucket("all"),
+          toggle: onToggleCategoryExclude,
         }
       : null,
     section === "berriz" && berrizBucket !== "all"
       ? {
           key: "berriz-bucket",
-          label: BERRIZ_LIVE_BUCKETS.find((bucket) => bucket.id === berrizBucket)?.label ?? berrizBucket,
+          label: `${bucketExclude ? "-" : ""}${BERRIZ_LIVE_BUCKETS.find((bucket) => bucket.id === berrizBucket)?.label ?? berrizBucket}`,
+          except: bucketExclude,
           clear: () => onBerrizBucket("all"),
+          toggle: onToggleCategoryExclude,
         }
       : null,
     contentCategoryFilter
@@ -332,7 +342,7 @@ export function MobileView({
     channelFilter ? { key: "channel", label: `채널: ${channelFilter}`, clear: onClearChannel } : null,
     year !== "all" ? { key: "year", label: year, clear: () => onYear("all") } : null,
     sort === "oldest" ? { key: "sort", label: "날짜순", clear: () => onSort("newest") } : null,
-  ].filter((item): item is { key: string; label: string; clear: () => void } => Boolean(item));
+  ].flatMap((item) => (item ? [item] : []));
   const filterCount = activeFilters.length;
 
   useEffect(() => {
@@ -928,10 +938,29 @@ export function MobileView({
               <button
                 key={item.key}
                 type="button"
-                onClick={item.clear}
-                className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/8 px-2 text-[11px] text-slate-100"
+                onClick={item.toggle ?? item.clear}
+                className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-[11px] ${
+                  item.except ? "border-red-400/70 bg-white/8 text-red-200" : "border-white/15 bg-white/8 text-slate-100"
+                }`}
               >
-                {item.label} ✕
+                {item.label}
+                <span
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${item.label} 필터 해제`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    item.clear();
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    item.clear();
+                  }}
+                >
+                  ✕
+                </span>
               </button>
             ))}
             <button

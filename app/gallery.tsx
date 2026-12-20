@@ -1910,6 +1910,7 @@ export function Gallery({
   );
   const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
+  const [bucketExclude, setBucketExclude] = useState(false);
   const [playlistFilter, setPlaylistFilter] = useState<EraPlaylist | null>(null);
   const [pastPlaylist, setPastPlaylist] = useState<EraPlaylist | null>(null);
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
@@ -2021,7 +2022,7 @@ export function Gallery({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const visibleNotices = useMemo(() => {
-    if (section !== "contents" || contentBucket !== "notice") return [];
+    if (section !== "contents" || contentBucket !== "notice" || bucketExclude) return [];
     const needle = query.trim().toLowerCase();
     return notices.filter((notice) => {
       if (contentGroup !== "all" && notice.group !== contentGroup) return false;
@@ -2029,17 +2030,17 @@ export function Gallery({
       if (!needle) return true;
       return `${notice.title} ${notice.text} ${notice.group ?? ""} Notice 공지`.toLowerCase().includes(needle);
     });
-  }, [section, contentBucket, notices, contentGroup, year, query]);
+  }, [section, contentBucket, bucketExclude, notices, contentGroup, year, query]);
   const yearOptions = useMemo(
     () =>
       yearsFrom(
-        section === "contents" && contentBucket === "notice"
+        section === "contents" && contentBucket === "notice" && !bucketExclude
           ? notices
           : isOfficialSection(section)
             ? catalog
             : liveVideos,
       ),
-    [section, contentBucket, notices, catalog, liveVideos],
+    [section, contentBucket, bucketExclude, notices, catalog, liveVideos],
   );
   const contentCategories = useMemo(
     () => categoriesFor(contents, contentGroup, contentBucket),
@@ -2047,10 +2048,10 @@ export function Gallery({
   );
   const categoryShelf = useMemo(
     () =>
-      section === "contents" && contentBucket !== "all"
+      section === "contents" && contentBucket !== "all" && !bucketExclude
         ? buildCategoryShelf(officialContents, notices, contentGroup, contentBucket)
         : null,
-    [section, contentBucket, officialContents, notices, contentGroup],
+    [section, contentBucket, bucketExclude, officialContents, notices, contentGroup],
   );
 
   const watchPlaylist = useMemo(() => {
@@ -2635,30 +2636,39 @@ export function Gallery({
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (isOfficialSection(section)) {
-      if (section === "contents" && contentBucket === "notice") return [];
+      if (section === "contents" && contentBucket === "notice" && !bucketExclude) return [];
       const room = section === "shorts" ? officialShorts : officialContents;
       const source = contentCategoryFilter
         ? room.filter((video) => video.category === contentCategoryFilter)
         : section === "shorts"
           ? shortsBucket === "all"
             ? room
-            : room.filter((video) => (video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official") === shortsBucket)
-          : contentBucket === "all"
+            : room.filter((video) => {
+                const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
+                return bucketExclude ? bucket !== shortsBucket : bucket === shortsBucket;
+              })
+          : contentBucket === "all" || (contentBucket === "notice" && bucketExclude)
             ? room
             : contentBucket === "past"
-              ? room.filter((video) => (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist)))
-              : room.filter((video) => classifyContent(video) === contentBucket);
+              ? room.filter((video) => {
+                  const inPast = (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
+                  return bucketExclude ? !inPast : inPast;
+                })
+              : room.filter((video) => {
+                  const matched = classifyContent(video) === contentBucket;
+                  return bucketExclude ? !matched : matched;
+                });
       const list = source.filter((video) => {
         if (recentOnly && !recentIds.includes(video.video_id)) return false;
         if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
         if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
         if (contentGroup !== "all" && video.group !== contentGroup) return false;
-        if (contentBucket !== "past" && contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
+        if (!(contentBucket === "past" && !bucketExclude) && contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         if (playlistFilter && !(video.playlists ?? []).includes(playlistFilter)) return false;
-        if (contentBucket === "past" && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
+        if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
         return matchesQuery(video, needle);
       });
       if (recentOnly) {
@@ -2670,8 +2680,14 @@ export function Gallery({
       if (recentOnly && !recentIds.includes(video.video_id)) return false;
       if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
       if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
-      if (section === "youtube" && youtubeBucket !== "all" && classifyYoutubeLive(video) !== youtubeBucket) return false;
-      if (section === "berriz" && berrizBucket !== "all" && classifyBerrizLive(video) !== berrizBucket) return false;
+      if (section === "youtube" && youtubeBucket !== "all") {
+        const matched = classifyYoutubeLive(video) === youtubeBucket;
+        if (bucketExclude ? matched : !matched) return false;
+      }
+      if (section === "berriz" && berrizBucket !== "all") {
+        const matched = classifyBerrizLive(video) === berrizBucket;
+        if (bucketExclude ? matched : !matched) return false;
+      }
       if (group !== "all" && video.group !== group) return false;
       if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
@@ -2698,6 +2714,7 @@ export function Gallery({
     contentMembers,
     contentGroupOnly,
     contentBucket,
+    bucketExclude,
     playlistFilter,
     pastPlaylist,
     shortsBucket,
@@ -2728,6 +2745,7 @@ export function Gallery({
     contentMembers,
     contentGroupOnly,
     contentBucket,
+    bucketExclude,
     playlistFilter,
     pastPlaylist,
     contentCategoryFilter,
@@ -2753,7 +2771,7 @@ export function Gallery({
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [loadMoreNode, visibleCount, filtered.length, visibleNotices.length, section, contentBucket, isMobileViewport]);
+  }, [loadMoreNode, visibleCount, filtered.length, visibleNotices.length, section, contentBucket, bucketExclude, isMobileViewport]);
 
   function saveProgress(videoId: string, time: number, duration: number, clear: boolean) {
     setProgress((current) => {
@@ -2807,6 +2825,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setBucketExclude(false);
     setPastPlaylist(null);
     setPlaylistFilter(null);
     setShortsBucket("all");
@@ -2842,6 +2861,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setBucketExclude(false);
     setPastPlaylist(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
@@ -2873,22 +2893,50 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
-    setYear("all");
     setYearOpen(false);
     setContentBucket("all");
+    setBucketExclude(false);
     setPastPlaylist(null);
+    setPlaylistFilter(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
     setBerrizBucket("all");
     setContentCategoryFilter(null);
+    setChannelFilter("");
+    const fromOfficial = isOfficialSection(section);
+    const toOfficial = next === "contents" || next === "shorts";
+    if (fromOfficial && !toOfficial) {
+      const liveMembers = contentMembers.filter((name) => !contentGroup || contentGroup === "all" || memberGroup(name) === contentGroup);
+      setGroup(contentGroup);
+      setMembers(liveMembers);
+      setGroupOnly(contentMembers.length === 0 && contentGroup !== "all" ? contentGroup : null);
+    } else if (!fromOfficial && toOfficial) {
+      const officialMembers = members.filter((name) => group === "all" || memberGroup(name) === group);
+      setContentGroup(group);
+      setContentMembers(officialMembers);
+      setContentGroupOnly(members.length === 0 && group !== "all" ? group : null);
+      if (group !== "IVE") {
+        setPastPlaylist(null);
+        setPlaylistFilter(null);
+      }
+    } else if (toOfficial && contentGroup !== "IVE") {
+      setPastPlaylist(null);
+      setPlaylistFilter(null);
+    }
     if (!isMobileViewport) closePlayer();
   }
 
   function clearPastScope() {
     setContentBucket((current) => (current === "past" ? "all" : current));
+    setBucketExclude(false);
     setPastPlaylist(null);
     setPlaylistFilter(null);
     setPlaylistOpen(false);
+  }
+
+  function toggleCategoryExclude() {
+    setBucketExclude((current) => !current);
+    closePlayer();
   }
 
   function selectContentGroup(next: GroupFilter) {
@@ -2908,6 +2956,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(next === "all" ? null : next);
     setContentCategoryFilter(null);
+    setBucketExclude(false);
     if (next !== "IVE") clearPastScope();
     closePlayer();
   }
@@ -2933,7 +2982,16 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
+    if (next !== "all" && next === contentBucket) {
+      setContentBucket("all");
+      setBucketExclude(false);
+      setPastPlaylist(null);
+      setContentCategoryFilter(null);
+      closePlayer();
+      return;
+    }
     setContentBucket(next);
+    setBucketExclude(false);
     if (next !== "past") setPastPlaylist(null);
     setContentCategoryFilter(null);
     closePlayer();
@@ -2943,7 +3001,14 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
+    if (next !== "all" && next === shortsBucket) {
+      setShortsBucket("all");
+      setBucketExclude(false);
+      closePlayer();
+      return;
+    }
     setShortsBucket(next);
+    setBucketExclude(false);
     closePlayer();
   }
 
@@ -2951,7 +3016,14 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
+    if (next !== "all" && next === youtubeBucket) {
+      setYoutubeBucket("all");
+      setBucketExclude(false);
+      closePlayer();
+      return;
+    }
     setYoutubeBucket(next);
+    setBucketExclude(false);
     closePlayer();
   }
 
@@ -2959,7 +3031,14 @@ export function Gallery({
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
+    if (next !== "all" && next === berrizBucket) {
+      setBerrizBucket("all");
+      setBucketExclude(false);
+      closePlayer();
+      return;
+    }
     setBerrizBucket(next);
+    setBucketExclude(false);
     closePlayer();
   }
 
@@ -3217,7 +3296,7 @@ export function Gallery({
           contentGroup !== "all" ? contentGroup : null,
           contentGroupOnly ? `${contentGroupOnly} 단체` : null,
           contentMembers.length > 0 ? contentMembers.join(" + ") : null,
-          bucketLabel(contentBucket),
+          contentBucket !== "all" ? `${bucketExclude ? "-" : ""}${bucketLabel(contentBucket) ?? contentBucket}` : null,
           pastPlaylist,
           playlistFilter ? `[${playlistFilter}]` : null,
           contentCategoryFilter,
@@ -3248,6 +3327,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setBucketExclude(false);
     setPastPlaylist(null);
     setPlaylistFilter(null);
     setShortsBucket("all");
@@ -3302,13 +3382,26 @@ export function Gallery({
     });
   }
   if (section === "contents" && contentBucket !== "all") {
+    const label = bucketLabel(contentBucket) ?? contentBucket;
     activeFilterChips.push({
       id: "bucket",
-      label: bucketLabel(contentBucket) ?? contentBucket,
+      label: bucketExclude ? `-${label}` : label,
       onClear: () => {
         setContentBucket("all");
+        setBucketExclude(false);
         setPastPlaylist(null);
         setContentCategoryFilter(null);
+      },
+    });
+  }
+  if (section === "shorts" && shortsBucket !== "all") {
+    const label = SHORTS_BUCKETS.find((item) => item.id === shortsBucket)?.label ?? shortsBucket;
+    activeFilterChips.push({
+      id: "shorts-bucket",
+      label: bucketExclude ? `-${label}` : label,
+      onClear: () => {
+        setShortsBucket("all");
+        setBucketExclude(false);
       },
     });
   }
@@ -3320,17 +3413,25 @@ export function Gallery({
     });
   }
   if (section === "youtube" && youtubeBucket !== "all") {
+    const label = YOUTUBE_LIVE_BUCKETS.find((item) => item.id === youtubeBucket)?.label ?? youtubeBucket;
     activeFilterChips.push({
       id: "youtube-bucket",
-      label: YOUTUBE_LIVE_BUCKETS.find((item) => item.id === youtubeBucket)?.label ?? youtubeBucket,
-      onClear: () => setYoutubeBucket("all"),
+      label: bucketExclude ? `-${label}` : label,
+      onClear: () => {
+        setYoutubeBucket("all");
+        setBucketExclude(false);
+      },
     });
   }
   if (section === "berriz" && berrizBucket !== "all") {
+    const label = BERRIZ_LIVE_BUCKETS.find((item) => item.id === berrizBucket)?.label ?? berrizBucket;
     activeFilterChips.push({
       id: "berriz-bucket",
-      label: BERRIZ_LIVE_BUCKETS.find((item) => item.id === berrizBucket)?.label ?? berrizBucket,
-      onClear: () => setBerrizBucket("all"),
+      label: bucketExclude ? `-${label}` : label,
+      onClear: () => {
+        setBerrizBucket("all");
+        setBucketExclude(false);
+      },
     });
   }
   if (section === "contents" && contentCategoryFilter) {
@@ -3435,6 +3536,7 @@ export function Gallery({
         group={isOfficialSection(section) ? contentGroup : group}
         members={isOfficialSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
+        bucketExclude={bucketExclude}
         pastPlaylist={pastPlaylist}
         playlistFilter={playlistFilter}
         shortsBucket={shortsBucket}
@@ -3467,6 +3569,7 @@ export function Gallery({
         onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
         onMember={isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
+        onToggleCategoryExclude={toggleCategoryExclude}
         onPastPlaylist={setPastPlaylist}
         onPlaylist={setPlaylistFilter}
         onShortsBucket={selectShortsBucket}
@@ -3729,7 +3832,7 @@ export function Gallery({
                     {activeFilterChips.map((chip) => (
                       <span
                         key={chip.id}
-                        className={`active-filter-chip${chip.id === "favorites" ? " is-favorite" : ""}${chip.id === "watch-later" ? " is-watch-later" : ""}`}
+                        className={`active-filter-chip${chip.id === "favorites" ? " is-favorite" : ""}${chip.id === "watch-later" ? " is-watch-later" : ""}${bucketExclude && (chip.id === "bucket" || chip.id === "shorts-bucket" || chip.id === "youtube-bucket" || chip.id === "berriz-bucket") ? " is-except" : ""}`}
                         title={chip.id === "favorites" ? "좋아요" : chip.id === "watch-later" ? "나중에 볼 동영상" : undefined}
                       >
                         {chip.id === "favorites" ? (
@@ -3742,6 +3845,10 @@ export function Gallery({
                             <BookmarkMark filled className="h-3.5 w-3.5" />
                             <span className="fav-star-tip">나중에 볼 동영상</span>
                           </span>
+                        ) : chip.id === "bucket" || chip.id === "shorts-bucket" || chip.id === "youtube-bucket" || chip.id === "berriz-bucket" ? (
+                          <button type="button" className="truncate" onClick={toggleCategoryExclude}>
+                            {chip.label}
+                          </button>
                         ) : (
                           <span className="truncate">{chip.label}</span>
                         )}
@@ -3955,7 +4062,7 @@ export function Gallery({
                     <MegaphoneMark className="h-4 w-4" />
                   </button>
                   <p className="shrink-0 whitespace-nowrap text-xs font-medium tracking-tight text-[var(--text-muted)] sm:text-sm" aria-live="polite">
-                    총 {formatCount(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length)}개
+                    총 {formatCount(section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
@@ -4455,7 +4562,7 @@ export function Gallery({
           </div>
         ) : null}
 
-        {section === "contents" && contentBucket === "notice" ? (
+        {section === "contents" && contentBucket === "notice" && !bucketExclude ? (
           visibleNotices.length === 0 ? (
             <EmptyArchive
               favoritesOnly={favoritesOnly}
@@ -4608,7 +4715,7 @@ export function Gallery({
             })}
           </ul>
         )}
-        {(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length) > visibleCount ? (
+        {(section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length) > visibleCount ? (
           <div ref={attachLoadMore} className="h-10" aria-hidden="true" />
         ) : null}
       </main>
