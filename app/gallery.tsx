@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import type { ReleaseNotesData } from "./release-notes";
@@ -304,6 +304,55 @@ const PLATINUM_GLOW = "#B7D4E8";
 
 export function signatureColor(name: string): string {
   return SIGNATURE_COLORS[name] ?? "#A1A1AA";
+}
+
+const LOGO_MEMBER_COLORS: Record<string, string> = {
+  안유진: "#38BDF8",
+  가을: "#60A5FA",
+  레이: "#A3E635",
+  장원영: "#FB7185",
+  리즈: "#22D3EE",
+  이서: "#C084FC",
+  지유: "#F472B6",
+  이솔: "#34D399",
+  수이: "#FACC15",
+  하음: "#FB923C",
+  키야: "#A78BFA",
+};
+
+export function logoTitleStyle(group: GroupFilter, members: string[]): CSSProperties {
+  const member = members.length > 0 ? members[members.length - 1] : null;
+  const memberColor = member ? LOGO_MEMBER_COLORS[member] : null;
+  if (memberColor) {
+    return {
+      ["--logo-from" as string]: memberColor,
+      ["--logo-via" as string]: memberColor,
+      ["--logo-to" as string]: memberColor,
+      ["--logo-glow" as string]: memberColor,
+    };
+  }
+  if (group === "IVE") {
+    return {
+      ["--logo-from" as string]: "#FF4D8D",
+      ["--logo-via" as string]: "#FF9EBE",
+      ["--logo-to" as string]: "#FFE4E6",
+      ["--logo-glow" as string]: "#FF4D8D",
+    };
+  }
+  if (group === "KiiiKiii") {
+    return {
+      ["--logo-from" as string]: "#BEF264",
+      ["--logo-via" as string]: "#BEF264",
+      ["--logo-to" as string]: "#C084FC",
+      ["--logo-glow" as string]: "#C084FC",
+    };
+  }
+  return {
+    ["--logo-from" as string]: "#FF4D8D",
+    ["--logo-via" as string]: "#BEF264",
+    ["--logo-to" as string]: "#C084FC",
+    ["--logo-glow" as string]: "#FF4D8D",
+  };
 }
 
 function themeAccent(group: GroupFilter, members: string[]): string {
@@ -3677,7 +3726,7 @@ export function Gallery({
               </g>
             </svg>
             <span className="site-logo-copy relative z-[1] flex flex-col items-center">
-              <span className="site-logo-wordmark">
+              <span className="site-logo-wordmark" style={logoTitleStyle(activeGroup, activeMembers)}>
                 <span className="site-logo-ika">IKA</span>
                 <span className="site-logo-hive">HIVE</span>
                 <span className="site-logo-starpoint" aria-hidden="true">

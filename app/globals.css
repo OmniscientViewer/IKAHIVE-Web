@@ -207,6 +207,43 @@
   font-size: clamp(2.15rem, 6.4vw, 3.55rem);
 }
 
+@property --logo-from {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff4d8d;
+}
+
+@property --logo-via {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bef264;
+}
+
+@property --logo-to {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c084fc;
+}
+
+@property --logo-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff4d8d;
+}
+
+.site-logo-wordmark,
+.mobile-logo-wordmark {
+  --logo-from: #ff4d8d;
+  --logo-via: #bef264;
+  --logo-to: #c084fc;
+  --logo-glow: #ff4d8d;
+  transition:
+    --logo-from 300ms ease,
+    --logo-via 300ms ease,
+    --logo-to 300ms ease,
+    --logo-glow 300ms ease;
+}
+
 .site-logo-ika,
 .mobile-logo-ika,
 .site-logo-hive,
@@ -216,11 +253,17 @@
   font-style: normal;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  background-image: linear-gradient(to right, #7dd3fc, #e0e7ff, #fda4af);
+  background-image: linear-gradient(to right, var(--logo-from), var(--logo-via), var(--logo-to));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 16px rgb(125 211 252 / 0.4));
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--logo-glow) 55%, transparent));
+  transition:
+    filter 300ms ease,
+    --logo-from 300ms ease,
+    --logo-via 300ms ease,
+    --logo-to 300ms ease,
+    --logo-glow 300ms ease;
 }
 
 .site-logo-hive,
@@ -236,7 +279,8 @@
   right: -0.62em;
   font-size: 0.75rem;
   line-height: 1;
-  color: rgb(253 164 175 / 0.88);
+  color: var(--logo-to);
+  transition: color 300ms ease;
 }
 
 .site-logo-sub {

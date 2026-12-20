@@ -28,6 +28,7 @@ import {
   type BerrizLiveBucket,
   YOUTUBE_LIVE_BUCKETS,
   BERRIZ_LIVE_BUCKETS,
+  logoTitleStyle,
   type GroupFilter,
   type NoticePost,
   type SectionTab,
@@ -805,6 +806,7 @@ export function MobileView({
               onLogoHome();
             }}
             className="mobile-logo-wordmark shrink-0 cursor-pointer select-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
+            style={logoTitleStyle(group, members)}
             aria-label="IKAHIVE"
           >
             <span className="mobile-logo-ika">IKA</span>
