@@ -49,7 +49,7 @@ import {
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
 const MOBILE_BUCKETS: Array<{ id: Exclude<ContentBucket, "all">; label: string }> = [
-  { id: "mv", label: "MV" },
+  { id: "mv", label: "M/V" },
   { id: "stage", label: "Stage" },
   { id: "cover", label: "Cover" },
   { id: "concert", label: "Concert" },

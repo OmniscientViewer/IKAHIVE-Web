@@ -194,7 +194,7 @@ type FeedKind = "notice" | "live" | "shorts" | "content";
 
 export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "all", label: "All" },
-  { id: "mv", label: "MV" },
+  { id: "mv", label: "M/V" },
   { id: "stage", label: "Stage" },
   { id: "cover", label: "Cover" },
   { id: "concert", label: "Concert" },
@@ -1459,7 +1459,7 @@ export function CategoryShelf({
 }
 
 const BUCKET_SEARCH_ALIASES: Record<string, string[]> = {
-  mv: ["MV", "뮤비", "뮤직비디오"],
+  mv: ["MV", "M/V", "뮤비", "뮤직비디오"],
   stage: ["Stage", "무대"],
   cover: ["Cover", "커버"],
   concert: ["Concert", "콘서트", "공연"],
@@ -5287,50 +5287,6 @@ function HoverPreviewThumb({
               }}
             >
               CC
-            </span>
-            <span
-              role="button"
-              tabIndex={0}
-              className="hover-preview-ctl"
-              aria-label="10초 전"
-              title="[↺ 10s]"
-              onMouseDown={stopPreviewControlEvent}
-              onClick={(event) => {
-                stopPreviewControlEvent(event);
-                seekPreview((currentTimeRef.current ?? 0) - 10);
-              }}
-              onKeyDown={(event) => {
-                if (event.key !== "Enter" && event.key !== " ") return;
-                stopPreviewControlEvent(event);
-                seekPreview((currentTimeRef.current ?? 0) - 10);
-              }}
-            >
-              <PreviewCtlIcon>
-                <path d="M4.2 8A3.8 3.8 0 1 0 8 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                <path d="M4.1 3.4v2.5h2.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-              </PreviewCtlIcon>
-            </span>
-            <span
-              role="button"
-              tabIndex={0}
-              className="hover-preview-ctl"
-              aria-label="10초 후"
-              title="[10s ↻]"
-              onMouseDown={stopPreviewControlEvent}
-              onClick={(event) => {
-                stopPreviewControlEvent(event);
-                seekPreview((currentTimeRef.current ?? 0) + 10);
-              }}
-              onKeyDown={(event) => {
-                if (event.key !== "Enter" && event.key !== " ") return;
-                stopPreviewControlEvent(event);
-                seekPreview((currentTimeRef.current ?? 0) + 10);
-              }}
-            >
-              <PreviewCtlIcon>
-                <path d="M11.8 8A3.8 3.8 0 1 1 8 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                <path d="M11.9 3.4v2.5H9.4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-              </PreviewCtlIcon>
             </span>
             <span
               role="button"
