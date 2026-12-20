@@ -8,7 +8,6 @@ const RATES = [
   { value: 1.25, label: "1.25x" },
   { value: 1.5, label: "1.5x" },
   { value: 2, label: "2.0x" },
-  { value: 4, label: "4.0x" },
 ];
 
 export type CaptionLang = "off" | "ko";
@@ -223,7 +222,11 @@ export function PlayerControls({
                     }}
                   >
                     <span className="ikahive-player-menu-check" aria-hidden="true">
-                      {rate === item.value ? "✓" : ""}
+                      {rate === item.value ? (
+                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M3.5 8.2 6.4 11l6.1-6.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      ) : null}
                     </span>
                     <span>{item.label}</span>
                   </button>

@@ -246,7 +246,7 @@ async function enableKoreanCaptions(root: HTMLElement | null, videoId: string) {
   return track;
 }
 
-function readYoutubeMessage(data: unknown): { playbackRate?: number; availablePlaybackRates?: number[] } | null {
+function parseYoutubeMessage(data: unknown): { event?: string; info?: unknown } | null {
   let payload = data;
   if (typeof payload === "string") {
     try {
@@ -256,9 +256,24 @@ function readYoutubeMessage(data: unknown): { playbackRate?: number; availablePl
     }
   }
   if (!payload || typeof payload !== "object") return null;
-  const message = payload as { event?: string; info?: { playbackRate?: number; availablePlaybackRates?: number[] } };
-  if (message.event !== "infoDelivery" || !message.info) return null;
-  return message.info;
+  return payload as { event?: string; info?: unknown };
+}
+
+function readYoutubeMessage(data: unknown): { playbackRate?: number; availablePlaybackRates?: number[] } | null {
+  const message = parseYoutubeMessage(data);
+  if (!message || message.event !== "infoDelivery" || !message.info || typeof message.info !== "object") return null;
+  return message.info as { playbackRate?: number; availablePlaybackRates?: number[] };
+}
+
+function readYoutubePlayerState(data: unknown): number | null {
+  const message = parseYoutubeMessage(data);
+  if (!message) return null;
+  if (message.event === "onStateChange" && typeof message.info === "number") return message.info;
+  if (message.event === "infoDelivery" && message.info && typeof message.info === "object") {
+    const state = (message.info as { playerState?: number }).playerState;
+    if (typeof state === "number") return state;
+  }
+  return null;
 }
 
 function waitForYoutubeRates(timeoutMs = 400): Promise<number[]> {
@@ -335,6 +350,12 @@ export const IkahiveUniversalPlayer = forwardRef<
   const rateRef = useRef(1);
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(true);
+  const [buffering, setBuffering] = useState(false);
+  const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
+  const [ytPlayerState, setYtPlayerState] = useState(-1);
+  const [startCover, setStartCover] = useState(true);
+  const startCoverTimer = useRef<number>(0);
+  const startCoverArmedRef = useRef(false);
   const [chromeVisible, setChromeVisible] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -413,6 +434,12 @@ export const IkahiveUniversalPlayer = forwardRef<
     lastProgressSaveRef.current = 0;
     setPlaying(false);
     setPaused(true);
+    setBuffering(false);
+    setHasStartedPlaying(false);
+    setYtPlayerState(-1);
+    setStartCover(true);
+    startCoverArmedRef.current = false;
+    window.clearTimeout(startCoverTimer.current);
     setChromeVisible(true);
     setCurrentTime(0);
     setDuration(0);
@@ -431,6 +458,7 @@ export const IkahiveUniversalPlayer = forwardRef<
       window.clearTimeout(skipTimer.current);
       window.clearTimeout(captionToastTimer.current);
       window.clearTimeout(resumeTimer.current);
+      window.clearTimeout(startCoverTimer.current);
       const frame = rootRef.current?.querySelector("iframe");
       if (frame) frame.src = "about:blank";
     };
@@ -445,6 +473,46 @@ export const IkahiveUniversalPlayer = forwardRef<
     syncFullscreen();
     return () => document.removeEventListener("fullscreenchange", syncFullscreen);
   }, [fallbackFullscreen]);
+
+  useEffect(() => {
+    function onMessage(event: MessageEvent) {
+      const state = readYoutubePlayerState(event.data);
+      if (state === null) return;
+      setYtPlayerState(state);
+      if (state === 1) {
+        setHasStartedPlaying(true);
+        setBuffering(false);
+        setPlaying(true);
+        setPaused(false);
+        if (!startCoverArmedRef.current) {
+          startCoverArmedRef.current = true;
+          const startedAt = playerRef.current?.currentTime ?? 0;
+          window.clearTimeout(startCoverTimer.current);
+          if (startedAt < 2) {
+            setStartCover(true);
+            startCoverTimer.current = window.setTimeout(() => setStartCover(false), 3000);
+          } else {
+            setStartCover(false);
+          }
+        }
+      } else if (state === 3) {
+        setBuffering(true);
+      } else if (state === 2 || state === 0) {
+        setBuffering(false);
+        setPlaying(false);
+        setPaused(true);
+      }
+    }
+    window.addEventListener("message", onMessage);
+    const ping = window.setInterval(() => {
+      const frame = rootRef.current?.querySelector("iframe");
+      frame?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+    }, 300);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      window.clearInterval(ping);
+    };
+  }, [videoId]);
 
   useEffect(() => {
     function isTypingTarget(target: EventTarget | null) {
@@ -547,6 +615,12 @@ export const IkahiveUniversalPlayer = forwardRef<
   const posterSrc = posterFallback
     ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
     : `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  const youtubeReady = ytPlayerState !== -1;
+  const showCurtain = startCover
+    || (youtubeReady
+      ? ytPlayerState !== 1 || buffering
+      : !hasStartedPlaying || !playing || paused || buffering);
+  const showCenterPlay = hasStartedPlaying && (paused || buffering || (youtubeReady && ytPlayerState !== 1) || !playing);
 
   function showCaptionToast() {
     setCaptionToast(true);
@@ -603,6 +677,26 @@ export const IkahiveUniversalPlayer = forwardRef<
         onRateChange={(next) => {
           if (Number.isFinite(next) && next > 0) setRate(next);
         }}
+        onWaiting={() => {
+          setBuffering(true);
+        }}
+        onPlaying={() => {
+          setBuffering(false);
+          setHasStartedPlaying(true);
+          setPlaying(true);
+          setPaused(false);
+          if (!startCoverArmedRef.current) {
+            startCoverArmedRef.current = true;
+            const startedAt = playerRef.current?.currentTime ?? 0;
+            window.clearTimeout(startCoverTimer.current);
+            if (startedAt < 2) {
+              setStartCover(true);
+              startCoverTimer.current = window.setTimeout(() => setStartCover(false), 3000);
+            } else {
+              setStartCover(false);
+            }
+          }
+        }}
         onPlay={() => {
           setPlaying(true);
           setPaused(false);
@@ -628,6 +722,7 @@ export const IkahiveUniversalPlayer = forwardRef<
         onPause={() => {
           setPlaying(false);
           setPaused(true);
+          setBuffering(false);
           setChromeVisible(true);
           clearHide();
           onPause?.();
@@ -689,13 +784,18 @@ export const IkahiveUniversalPlayer = forwardRef<
           void player.play();
         }}
       >
-        <MediaProvider iframeProps={{ allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" }} />
+        <MediaProvider
+          iframeProps={{
+            allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen",
+            className: "pointer-events-none select-none",
+          }}
+        />
       </MediaPlayer>
 
       <div className="ikahive-player-hit" aria-hidden="true" />
 
-      {paused ? (
-        <div className="ikahive-player-pause-curtain">
+      {showCurtain ? (
+        <div className={`ikahive-player-pause-curtain${!hasStartedPlaying || startCover ? " is-loading" : ""}`}>
           <img
             className="ikahive-player-pause-thumb"
             src={posterSrc}
@@ -705,19 +805,21 @@ export const IkahiveUniversalPlayer = forwardRef<
               if (event.currentTarget.naturalWidth > 0 && event.currentTarget.naturalWidth <= 120) setPosterFallback(true);
             }}
           />
-          <button
-            type="button"
-            className="ikahive-player-center-play"
-            aria-label="재생"
-            onClick={(event) => {
-              event.stopPropagation();
-              togglePlay();
-            }}
-          >
-            <svg viewBox="0 0 24 24" width="54" height="54" fill="#fff" aria-hidden="true">
-              <path d="M8 5.2v13.6L19.2 12 8 5.2z" />
-            </svg>
-          </button>
+          {showCenterPlay ? (
+            <button
+              type="button"
+              className="ikahive-player-center-play"
+              aria-label="재생"
+              onClick={(event) => {
+                event.stopPropagation();
+                togglePlay();
+              }}
+            >
+              <svg viewBox="0 0 24 24" width="54" height="54" fill="#fff" aria-hidden="true">
+                <path d="M8 5.2v13.6L19.2 12 8 5.2z" />
+              </svg>
+            </button>
+          ) : null}
         </div>
       ) : null}
 
