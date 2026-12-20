@@ -984,15 +984,21 @@ export function MobileView({
                 key={item.key}
                 type="button"
                 onClick={item.toggle ?? item.clear}
-                className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-[11px] ${
-                  item.except ? "border-red-400/70 bg-white/8 text-red-200" : "border-white/15 bg-white/8 text-slate-100"
+                className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] font-semibold ${
+                  item.except
+                    ? "border-red-400/70 bg-red-400/15 text-red-100 shadow-[0_0_12px_rgba(248,113,113,0.28)]"
+                    : "border-sky-400/60 bg-sky-500/20 text-white shadow-[0_0_14px_rgba(56,189,248,0.28)]"
                 }`}
               >
-                {item.label}
+                <span className={item.except ? "text-red-300" : "text-sky-400"} aria-hidden="true">
+                  ✦
+                </span>
+                {item.label.replaceAll("Original contents", "Original Contents")}
                 <span
                   role="button"
                   tabIndex={0}
                   aria-label={`${item.label} 필터 해제`}
+                  className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 hover:bg-white/25"
                   onClick={(event) => {
                     event.stopPropagation();
                     item.clear();

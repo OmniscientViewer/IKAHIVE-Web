@@ -1241,6 +1241,13 @@ function bucketLabel(bucket: ContentBucket): string | null {
   return CONTENT_BUCKETS.find((item) => item.id === bucket)?.label ?? null;
 }
 
+function filterChipLabel(label: string): string {
+  return label
+    .replaceAll("Original contents", "Original Contents")
+    .replaceAll("Official / challenge", "Official / Challenge")
+    .replaceAll("Behind / teaser", "Behind / Teaser");
+}
+
 function categoriesFor(contents: ContentVideo[], group: GroupFilter, bucket: ContentBucket): string[] {
   const ive: string[] = [];
   const kiki: string[] = [];
@@ -1439,7 +1446,7 @@ export function CategoryShelf({
 
   return (
     <div ref={rootRef}>
-      <div className="flex w-full items-center gap-2.5 overflow-x-auto">
+      <div className="flex w-full items-center gap-2.5 overflow-x-auto py-1.5">
         {data.firstTier.map((item) => (
           <button
             key={item.name}
@@ -1449,14 +1456,15 @@ export function CategoryShelf({
               onSelect(item.name);
               setOpen(false);
             }}
+            data-group={item.group ?? undefined}
             className={`series-shelf-pill inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 transition-all duration-200 active:scale-95 ${
-              active === item.name ? "is-active" : ""
+              active === item.name ? "is-active font-bold" : ""
             }`}
           >
             <span className="series-shelf-spark text-[11px]" data-group={item.group ?? undefined} aria-hidden="true">
               ✦
             </span>
-            <span className="text-[13px] font-medium">{item.name}</span>
+            <span className={`text-[13px] ${active === item.name ? "font-bold" : "font-medium"}`}>{item.name}</span>
             <span className="series-shelf-count text-[11px] tabular-nums">{item.count}</span>
           </button>
         ))}
@@ -1489,14 +1497,15 @@ export function CategoryShelf({
                         onSelect(item.name);
                         setOpen(false);
                       }}
+                      data-group={item.group ?? undefined}
                       className={`series-shelf-pill inline-flex h-9 items-center gap-1.5 rounded-full px-3 transition-all duration-200 active:scale-95 ${
-                        active === item.name ? "is-active" : ""
+                        active === item.name ? "is-active font-bold" : ""
                       }`}
                     >
                       <span className="series-shelf-spark text-[11px]" data-group={item.group ?? undefined} aria-hidden="true">
                         ✦
                       </span>
-                      <span className="text-[12px] font-medium">{item.name}</span>
+                      <span className={`text-[12px] ${active === item.name ? "font-bold" : "font-medium"}`}>{item.name}</span>
                       <span className="series-shelf-count text-[11px] tabular-nums">{item.count}</span>
                     </button>
                   ))}
@@ -4070,11 +4079,21 @@ export function Gallery({
                             <span className="fav-star-tip">나중에 볼 동영상</span>
                           </span>
                         ) : chip.id === "bucket" || chip.id === "shorts-bucket" || chip.id === "youtube-bucket" || chip.id === "berriz-bucket" ? (
-                          <button type="button" className="truncate" onClick={toggleCategoryExclude}>
-                            {chip.label}
-                          </button>
+                          <>
+                            <span className="active-filter-spark" aria-hidden="true">
+                              ✦
+                            </span>
+                            <button type="button" className="truncate" onClick={toggleCategoryExclude}>
+                              {filterChipLabel(chip.label)}
+                            </button>
+                          </>
                         ) : (
-                          <span className="truncate">{chip.label}</span>
+                          <>
+                            <span className="active-filter-spark" aria-hidden="true">
+                              ✦
+                            </span>
+                            <span className="truncate">{filterChipLabel(chip.label)}</span>
+                          </>
                         )}
                         <button
                           type="button"
