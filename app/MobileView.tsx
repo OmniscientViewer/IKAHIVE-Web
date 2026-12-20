@@ -15,6 +15,7 @@ import {
   ThumbBadge,
   thumbKindFor,
   VideoMetaLine,
+  YoutubeLogoMark,
   CategoryShelf,
   type CategoryShelfData,
   type ContentBucket,
@@ -561,56 +562,78 @@ export function MobileView({
                 onChannel={onChannel}
                 onHashtag={onHashtag}
               />
-              <div className="mt-3 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={onPrevVideo}
-                  disabled={!canPlayPrev}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
-                >
-                  ‹ 이전 영상
-                </button>
-                <button
-                  type="button"
-                  onClick={onNextVideo}
-                  disabled={!canPlayNext}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
-                >
-                  다음 영상 ›
-                </button>
-                <span className="ml-auto inline-flex items-center gap-1">
+              <div className="mobile-player-actions mt-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     aria-label="좋아요"
                     title="좋아요"
                     onClick={() => onToggleFavorite(playing.video_id)}
-                    className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
-                      favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-slate-300"
+                    className={`fav-star-btn player-fav-btn ${
+                      favoriteSet.has(playing.video_id) ? "is-active" : ""
                     }`}
                   >
                     <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+                    <span className="fav-star-tip">좋아요</span>
                   </button>
                   <button
                     type="button"
                     aria-label="나중에 볼 동영상"
                     title="나중에 볼 동영상"
                     onClick={() => onToggleWatchLater(playing.video_id)}
-                    className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
-                      watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-slate-300"
+                    className={`watch-later-btn player-fav-btn ${
+                      watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
                     }`}
                   >
                     <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
+                    <span className="fav-star-tip">나중에 볼 동영상</span>
                   </button>
                   <button
                     type="button"
                     aria-label="링크 복사"
                     title="링크 복사"
                     onClick={onShareYoutube}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-slate-300"
+                    className="player-fav-btn"
                   >
                     <ShareMark className="h-4 w-4" />
+                    <span className="fav-star-tip">링크 복사</span>
                   </button>
-                </span>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="유튜브에서 직접 보기"
+                    title="YouTube 보기"
+                    className="youtube-logo-btn player-fav-btn"
+                  >
+                    <YoutubeLogoMark />
+                    <span className="fav-star-tip">YouTube 보기</span>
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="이전 영상"
+                    title="이전 영상"
+                    onClick={onPrevVideo}
+                    disabled={!canPlayPrev}
+                    className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    ‹
+                    <span className="fav-star-tip">이전 영상</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="다음 영상"
+                    title="다음 영상"
+                    onClick={onNextVideo}
+                    disabled={!canPlayNext}
+                    className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    ›
+                    <span className="fav-star-tip">다음 영상</span>
+                  </button>
+                </div>
               </div>
               <div className="mt-4">
                 <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
@@ -1086,12 +1109,7 @@ export function MobileView({
       ) : null}
 
       {shortsOpen && playing ? (
-        <div
-          className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-black"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) onClosePlayer();
-          }}
-        >
+        <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-black">
           <div className="mb-3 flex shrink-0 items-center justify-between pt-[calc(0.75rem+env(safe-area-inset-top))]">
             <PlayerHomeLogo
               onClick={() => {
