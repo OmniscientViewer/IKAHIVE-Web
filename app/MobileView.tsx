@@ -1130,7 +1130,7 @@ export function MobileView({
           <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
             <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
             <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
-            <UtilityTabButton active={false} label="개발자 노트" icon="notice" onClick={onOpenReleaseNotes} />
+            <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
           </div>
         </div>
       </nav>

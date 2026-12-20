@@ -4048,8 +4048,8 @@ export function Gallery({
                   </button>
                   <button
                     type="button"
-                    aria-label="개발자 노트"
-                    title="개발자 노트"
+                    aria-label="업데이트 내역"
+                    title="업데이트 내역"
                     onClick={() => setReleaseNotesOpen(true)}
                     className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${releaseNotesOpen ? "is-active" : ""}`}
                   >

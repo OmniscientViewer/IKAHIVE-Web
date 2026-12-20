@@ -46,13 +46,14 @@ export function ReleaseNotesModal({
 
   if (!open) return null;
 
-  const latest = notes.releases[0];
+  const releases = [...notes.releases].sort((left, right) => right.period.localeCompare(left.period) || right.version.localeCompare(left.version, undefined, { numeric: true }));
+  const latest = releases[0];
   const total = archiveCount || notes.status.archive_count;
   const updatedAt = formatUpdatedAt(notes.status.updated_at, lastUpdated);
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6">
-      <button type="button" aria-label="개발자 노트 닫기" className="absolute inset-0 bg-black/55" onClick={onClose} />
+      <button type="button" aria-label="업데이트 내역 닫기" className="absolute inset-0 bg-black/55" onClick={onClose} />
       <section
         role="dialog"
         aria-modal="true"
@@ -62,10 +63,10 @@ export function ReleaseNotesModal({
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <span className="inline-flex items-center rounded-full border border-sky-200/30 bg-sky-300/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-sky-100">
-              RELEASE NOTES {latest?.version ?? "v1.0"}
+              PATCH NOTES {latest?.version ?? "v1.0"}
             </span>
             <h2 id="release-notes-title" className="mt-2 text-[15px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px]">
-              개발자 노트
+              업데이트 내역
             </h2>
           </div>
           <button
@@ -84,27 +85,21 @@ export function ReleaseNotesModal({
             </p>
           </section>
           <section className="border-b border-white/10 py-4">
-            {notes.releases.map((release) => (
-              <article key={`${release.version}-${release.period}-${release.title}`} className="mt-5 first:mt-0">
-                {release !== latest ? (
-                  <h3 className="mb-2 text-[13px] font-semibold text-[var(--text)]">
-                    {release.version} · {release.title}
-                  </h3>
-                ) : null}
+            {releases.map((release) => (
+              <article key={`${release.version}-${release.period}-${release.title}`} className="mt-6 first:mt-0">
+                <h3 className="text-[13px] font-semibold text-[var(--text)]">
+                  {release.version} · {release.title}
+                </h3>
+                <p className="mt-1 text-[12px] leading-6 text-sky-100">{release.period}</p>
                 {release.sections.map((section) => (
-                  <section key={`${release.version}-${section.heading}`} className="mt-4 first:mt-0">
-                    <h3 className="text-[12px] font-semibold tracking-[0.08em] text-sky-100">{section.heading}</h3>
-                    <ul className="mt-3 space-y-3">
-                      {section.items.map((item) => (
-                        <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-3">
-                          <strong className="w-[10.75rem] shrink-0 text-right text-[12px] leading-7 font-semibold text-[var(--text)]">
-                            {item.label}
-                          </strong>
-                          <span className="min-w-0 flex-1 leading-7">{item.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                  <ul key={`${release.version}-${section.heading}`} className="mt-2 space-y-1.5">
+                    {section.items.map((item) => (
+                      <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-2 leading-7">
+                        <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-sky-200/80" />
+                        <span className="min-w-0 flex-1">{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
                 ))}
               </article>
             ))}
