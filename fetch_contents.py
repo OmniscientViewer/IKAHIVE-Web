@@ -23,7 +23,7 @@ from classify_contents import apply_bucket
 from member_detect import extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
-from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title, korean_player_request
 
 OUTPUT_PATH = Path(__file__).with_name("contents.json")
 DESCRIPTION_CACHE = Path(__file__).with_name(".description_cache.json")
@@ -240,6 +240,22 @@ def apply_korean_titles(records: list[dict]) -> None:
                 record["member"] = format_members(members)
 
 
+def apply_korean_channels(records: list[dict]) -> None:
+    video_ids = sorted({record["video_id"] for record in records if not str(record.get("channel") or "").strip()})
+    channels: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fetch_korean_channel, video_id): video_id for video_id in video_ids}
+        for future in as_completed(futures):
+            video_id = futures[future]
+            channel = future.result()
+            if channel:
+                channels[video_id] = channel
+    for record in records:
+        channel = channels.get(record["video_id"])
+        if channel:
+            record["channel"] = channel
+
+
 def apply_descriptions(records: list[dict]) -> None:
     cache = load_description_cache()
     missing = sorted({record["video_id"] for record in records if record["video_id"] not in cache})
@@ -296,6 +312,7 @@ def main() -> None:
 
     apply_descriptions(records)
     apply_korean_titles(records)
+    apply_korean_channels(records)
     shorts_ids = refresh_shorts_ids()
     for record in records:
         apply_shorts_flag(record, shorts_ids)

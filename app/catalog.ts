@@ -26,6 +26,7 @@ export type CatalogItem = {
   description?: string | null;
   shorts?: boolean;
   shorts_bucket?: string | null;
+  channel?: string | null;
   post_id?: string;
   text?: string;
   published_text?: string | null;
@@ -72,6 +73,7 @@ function fromVideo(video: Video, type: CatalogItem["type"], category: string | n
     description: video.description ?? null,
     shorts: isShort(video),
     shorts_bucket: isShort(video) ? (video.shorts_bucket ?? null) : null,
+    channel: video.channel ?? null,
   };
 }
 
@@ -141,6 +143,7 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       shorts: item.shorts ?? item.type === "shorts",
       shorts_bucket: item.shorts_bucket ?? null,
       url: item.url,
+      channel: item.channel ?? null,
     }));
 }
 
@@ -160,6 +163,7 @@ export function catalogLives(items: CatalogItem[], type: "youtube_live" | "berri
       description: item.description ?? item.content ?? null,
       shorts: item.shorts ?? false,
       url: item.url,
+      channel: item.channel ?? null,
     }));
 }
 

@@ -16,7 +16,7 @@ import yt_dlp
 
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
-from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title
 
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
@@ -218,6 +218,9 @@ def fetch_public_video(video_id: str) -> dict | None:
     korean_title = fetch_korean_title(video_id)
     if korean_title:
         info["title"] = korean_title
+    korean_channel = fetch_korean_channel(video_id)
+    if korean_channel:
+        info["channel"] = korean_channel
     return info
 
 
@@ -252,6 +255,7 @@ def build_record(info: dict) -> dict:
         "video_id": info.get("id"),
         "duration": int(duration) if isinstance(duration, (int, float)) else None,
         "thumbnail_url": best_thumbnail(info),
+        "channel": info.get("channel") or info.get("uploader") or None,
     }
 
 

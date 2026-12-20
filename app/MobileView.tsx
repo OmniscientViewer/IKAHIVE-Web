@@ -9,6 +9,7 @@ import {
   ShareMark,
   ThumbBadge,
   thumbKindFor,
+  VideoMetaLine,
   type ContentBucket,
   type ContentVideo,
   type ShortsBucket,
@@ -110,6 +111,7 @@ export function MobileView({
   notices,
   visibleCount,
   playing,
+  playlist,
   viewingNotice,
   favorites,
   favoritesOnly,
@@ -159,6 +161,7 @@ export function MobileView({
   notices: NoticePost[];
   visibleCount: number;
   playing: Video | null;
+  playlist: Video[];
   viewingNotice: NoticePost | null;
   favorites: string[];
   favoritesOnly: boolean;
@@ -204,11 +207,15 @@ export function MobileView({
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
   const [miniPlayer, setMiniPlayer] = useState(false);
+  const [cinemaMode, setCinemaMode] = useState(false);
+  const [landscape, setLandscape] = useState(false);
+  const swipeStartY = useRef<number | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly;
-  const shortsOpen = Boolean(playing && (section === "shorts" || isShortVideo(playing)));
+  const shortsOpen = Boolean(playing && isShortVideo(playing));
   const stickyPlayer = Boolean(playing && !shortsOpen);
+  const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
   const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
@@ -238,16 +245,27 @@ export function MobileView({
       if (y < 24) setHeaderHidden(false);
       else if (y > lastScrollY.current + 8) setHeaderHidden(true);
       else if (y < lastScrollY.current - 8) setHeaderHidden(false);
-      if (stickyPlayer && y > 180) setMiniPlayer(true);
+      if (stickyPlayer && !cinema && y > 180) setMiniPlayer(true);
       lastScrollY.current = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [stickyPlayer]);
+  }, [stickyPlayer, cinema]);
 
   useEffect(() => {
-    if (!playing) setMiniPlayer(false);
+    if (!playing) {
+      setMiniPlayer(false);
+      setCinemaMode(false);
+    }
   }, [playing]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(orientation: landscape)");
+    const sync = () => setLandscape(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const node = headerRef.current;
@@ -332,15 +350,66 @@ export function MobileView({
       {stickyPlayer && playing ? (
         <div
           className={
-            miniPlayer
-              ? "fixed right-3 z-50 overflow-hidden rounded-2xl border border-white/15 bg-[rgb(17_19_31_/_0.82)] shadow-[0_12px_32px_rgb(0_0_0_/_0.45)] backdrop-blur-xl"
-              : "fixed top-0 right-0 left-0 z-40 bg-black pt-[env(safe-area-inset-top)]"
+            cinema
+              ? "fixed inset-0 z-50 h-[100dvh] w-screen bg-black"
+              : miniPlayer
+                ? "fixed right-0 left-0 z-50 h-14 w-full border-t border-white/10 bg-[rgb(17_19_31_/_0.96)]"
+                : "fixed inset-x-0 top-0 z-40 overflow-y-auto bg-[#11131F] pt-[env(safe-area-inset-top)]"
           }
-          style={miniPlayer ? { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" } : undefined}
+          style={
+            cinema
+              ? undefined
+              : miniPlayer
+                ? { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }
+                : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }
+          }
         >
-          <div className={miniPlayer ? "relative h-[90px] w-[160px] bg-black" : "relative aspect-video w-full bg-black"}>
-            <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
-            {miniPlayer ? null : (
+          <div
+            className={
+              cinema
+                ? "relative h-full w-full bg-black"
+                : miniPlayer
+                  ? "relative flex h-14 w-full items-center"
+                  : "relative aspect-video w-full bg-black"
+            }
+            onTouchStart={(event) => {
+              swipeStartY.current = event.touches[0]?.clientY ?? null;
+            }}
+            onTouchEnd={(event) => {
+              const start = swipeStartY.current;
+              const end = event.changedTouches[0]?.clientY;
+              swipeStartY.current = null;
+              if (start == null || end == null) return;
+              if (!miniPlayer && !cinema && end - start > 56) setMiniPlayer(true);
+              if (miniPlayer && start - end > 40) setMiniPlayer(false);
+            }}
+          >
+            <div
+              className={miniPlayer && !cinema ? "relative h-14 w-[6.25rem] shrink-0 bg-black" : "h-full w-full"}
+            >
+              <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+            </div>
+            {miniPlayer && !cinema ? (
+              <>
+                <button
+                  type="button"
+                  aria-label="플레이어 펼치기"
+                  onClick={() => setMiniPlayer(false)}
+                  className="absolute inset-0 z-10"
+                />
+                <p className="min-w-0 flex-1 truncate px-3 text-[13px] font-semibold text-white">
+                  {splitTitleHashtags(playing.title).title || playing.title}
+                </p>
+                <button
+                  type="button"
+                  aria-label="플레이어 닫기"
+                  onClick={onClosePlayer}
+                  className="relative z-20 flex h-14 w-12 shrink-0 items-center justify-center text-[16px] text-white"
+                >
+                  ✕
+                </button>
+              </>
+            ) : (
               <>
                 <button
                   type="button"
@@ -350,15 +419,6 @@ export function MobileView({
                 >
                   ✕
                 </button>
-                <a
-                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="유튜브에서 직접 보기"
-                  className="absolute top-2 left-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[#ff4d4d]"
-                >
-                  <YoutubeMark />
-                </a>
                 <button
                   type="button"
                   aria-label="미니 플레이어"
@@ -368,129 +428,136 @@ export function MobileView({
                 >
                   ⌄
                 </button>
+                <button
+                  type="button"
+                  aria-label="전체화면"
+                  title="전체화면"
+                  onClick={() => {
+                    setCinemaMode((value) => !value);
+                    setMiniPlayer(false);
+                  }}
+                  className="absolute right-2 bottom-2 z-10 flex h-8 items-center justify-center rounded-full bg-black/55 px-2 text-[12px] text-white"
+                >
+                  ⛶ 전체화면
+                </button>
               </>
             )}
           </div>
-          {miniPlayer ? (
-            <div className="flex w-[160px] items-center justify-between gap-0.5 px-1 py-1">
-              <button
-                type="button"
-                aria-label="크게 펼치기"
-                title="크게 펼치기"
-                onClick={() => {
-                  setMiniPlayer(false);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[12px] text-slate-100"
-              >
-                ⌃
-              </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                disabled={!canPlayPrev}
-                onClick={onPrevVideo}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[13px] text-slate-100 disabled:opacity-35"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                disabled={!canPlayNext}
-                onClick={onNextVideo}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[13px] text-slate-100 disabled:opacity-35"
-              >
-                ›
-              </button>
-              <a
-                href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube 앱 열기"
-                title="YouTube 앱 열기"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#ff4d4d]"
-              >
-                <YoutubeMark />
-              </a>
-              <button
-                type="button"
-                aria-label="플레이어 닫기"
-                onClick={onClosePlayer}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[12px] text-white"
-              >
-                ✕
-              </button>
+          {!miniPlayer && !cinema ? (
+            <div className="px-3 pt-3 pb-4">
+              <h2 className="text-[16px] leading-6 font-semibold text-white">
+                {splitTitleHashtags(playing.title).title || playing.title}
+              </h2>
+              <VideoMetaLine video={playing} section={section} className="mt-2 text-[12px] text-slate-400" />
+              <div className="mt-3 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onPrevVideo}
+                  disabled={!canPlayPrev}
+                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
+                >
+                  ‹ 이전 영상
+                </button>
+                <button
+                  type="button"
+                  onClick={onNextVideo}
+                  disabled={!canPlayNext}
+                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
+                >
+                  다음 영상 ›
+                </button>
+                <span className="ml-auto inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label="좋아요"
+                    title="좋아요"
+                    onClick={() => onToggleFavorite(playing.video_id)}
+                    className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
+                      favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-slate-300"
+                    }`}
+                  >
+                    <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="나중에 볼 동영상"
+                    title="나중에 볼 동영상"
+                    onClick={() => onToggleWatchLater(playing.video_id)}
+                    className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
+                      watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-slate-300"
+                    }`}
+                  >
+                    <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="링크 복사"
+                    title="링크 복사"
+                    onClick={onShareYoutube}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-slate-300"
+                  >
+                    <ShareMark className="h-4 w-4" />
+                  </button>
+                </span>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMiniPlayer(true)}
+                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100"
+                >
+                  🎧 오디오 모드
+                </button>
+                <a
+                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100"
+                >
+                  YouTube 앱에서 백그라운드 재생
+                </a>
+              </div>
+              <div className="mt-4">
+                <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
+                <ul className="space-y-2">
+                  {playlist.map((video) => (
+                    <li key={video.video_id}>
+                      <button
+                        type="button"
+                        onClick={() => onPlay(video)}
+                        className={`flex w-full gap-3 rounded-xl p-1.5 text-left ${
+                          video.video_id === playing.video_id ? "bg-white/8" : ""
+                        }`}
+                      >
+                        <span className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
+                          <SafeThumbnail
+                            videoId={video.video_id}
+                            src={video.thumbnail_url}
+                            className="h-full w-full object-cover"
+                          />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="line-clamp-2 text-[13px] font-semibold text-white">
+                            {splitTitleHashtags(video.title).title || video.title}
+                          </span>
+                          <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          ) : (
-            <div className="flex items-center justify-between gap-2 bg-[#11131F] px-3 py-2">
-              <button
-                type="button"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
-              >
-                ‹ 이전 영상
-              </button>
-              <button
-                type="button"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-medium text-slate-100 disabled:opacity-35"
-              >
-                다음 영상 ›
-              </button>
-              <span className="ml-auto inline-flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="좋아요"
-                  title="좋아요"
-                  onClick={() => onToggleFavorite(playing.video_id)}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
-                    favoriteSet.has(playing.video_id) ? "text-[#f4a8b8]" : "text-slate-300"
-                  }`}
-                >
-                  <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="나중에 볼 동영상"
-                  title="나중에 볼 동영상"
-                  onClick={() => onToggleWatchLater(playing.video_id)}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/10 ${
-                    watchLaterSet.has(playing.video_id) ? "text-[#c4b5fd]" : "text-slate-300"
-                  }`}
-                >
-                  <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="링크 복사"
-                  title="링크 복사"
-                  onClick={onShareYoutube}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-slate-300"
-                >
-                  <ShareMark className="h-4 w-4" />
-                </button>
-              </span>
-            </div>
-          )}
+          ) : null}
         </div>
       ) : null}
 
-      {stickyPlayer && !miniPlayer ? (
-        <div className="w-full pt-[env(safe-area-inset-top)]" aria-hidden="true">
-          <div className="aspect-video w-full" />
-          <div className="h-11" />
-        </div>
-      ) : null}
-
-      <div style={{ height: headerHeight }} aria-hidden="true" />
+      <div style={{ height: stickyPlayer && !miniPlayer ? 0 : headerHeight }} aria-hidden="true" />
 
       <header
         ref={headerRef}
         className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[rgb(17_19_31_/_0.82)] pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-transform duration-300 ${
-          stickyPlayer && !miniPlayer ? "top-[calc(56.25vw+2.75rem+env(safe-area-inset-top))]" : "top-0"
+          stickyPlayer && !miniPlayer ? "hidden" : "top-0"
         } ${headerHidden && (!stickyPlayer || miniPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="flex h-12 items-center gap-2 px-3">
@@ -595,7 +662,7 @@ export function MobileView({
         ) : null}
       </header>
 
-      <main className="px-3 pt-2 pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
+      <main className={`px-3 pt-2 ${miniPlayer && stickyPlayer ? "pb-[calc(7rem+env(safe-area-inset-bottom))]" : "pb-[calc(4.75rem+env(safe-area-inset-bottom))]"}`}>
         {viewingNotice ? (
           <article className="py-3">
             <button type="button" onClick={onCloseNotice} className="mb-3 text-[13px] text-slate-300">
@@ -688,10 +755,12 @@ export function MobileView({
       </main>
 
       <nav
-        className="fixed right-0 bottom-0 left-0 z-40 border-t border-white/10 bg-[rgb(17_19_31_/_0.88)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
+        className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[rgb(17_19_31_/_0.88)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl ${
+          cinema ? "hidden" : ""
+        }`}
         aria-label="모바일 하단 메뉴"
       >
-        <div className="grid h-12 grid-cols-6">
+        <div className="grid h-14 shrink-0 grid-cols-6">
           <TabButton active={!favoritesOnly && !watchLaterOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
           <TabButton active={!favoritesOnly && !watchLaterOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
           <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
@@ -965,8 +1034,6 @@ function VideoRow({
   onToggleWatchLater: () => void;
 }) {
   const parsed = splitTitleHashtags(video.title);
-  const names = memberNames(video);
-  const kind = categoryKind(video, section);
   return (
     <div className="flex items-start gap-3 py-3">
       <button type="button" onClick={onPlay} className="flex min-w-0 flex-1 gap-3 text-left">
@@ -988,14 +1055,7 @@ function VideoRow({
           <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#f8fafc]">
             {parsed.title || video.title}
           </span>
-          <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
-            <i className="inline-block h-2 w-2 rounded-full" style={{ background: kind.color }} />
-            <span>{kind.label}</span>
-            <span>·</span>
-            <span className="truncate">{names.join(", ") || video.group || "그룹"}</span>
-            <span>·</span>
-            <span>{formatDate(video.date)}</span>
-          </span>
+          <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
         </span>
       </button>
       <span className="mt-1 flex shrink-0 flex-col items-center">
@@ -1045,8 +1105,6 @@ function VideoCard({
   onToggleWatchLater: () => void;
 }) {
   const parsed = splitTitleHashtags(video.title);
-  const names = memberNames(video);
-  const kind = categoryKind(video, section);
   return (
     <article>
       <button type="button" onClick={onPlay} className="block w-full text-left">
@@ -1062,12 +1120,7 @@ function VideoCard({
         <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5">{parsed.title || video.title}</span>
       </button>
       <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-400">
-        <span className="flex min-w-0 items-center gap-1.5">
-          <i className="inline-block h-2 w-2 rounded-full" style={{ background: kind.color }} />
-          <span className="truncate">
-            {kind.label} · {names.join(", ") || video.group || "그룹"} · {formatDate(video.date)}
-          </span>
-        </span>
+        <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 text-[11px] text-slate-400" />
         <span className="flex shrink-0 items-center">
           <button
             type="button"
@@ -1234,7 +1287,7 @@ function TabButton({
       onClick={onClick}
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
-      className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
+      className={`flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
         active ? (icon === "heart" ? "text-[#f4a8b8]" : icon === "bookmark" ? "text-[#c4b5fd]" : "text-white") : "text-slate-400"
       }`}
     >

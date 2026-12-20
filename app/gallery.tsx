@@ -18,6 +18,7 @@ export type Video = {
   shorts?: boolean;
   shorts_bucket?: string | null;
   url?: string | null;
+  channel?: string | null;
 };
 
 export type ShortsBucket = "all" | "official" | "stage" | "variety" | "behind";
@@ -243,6 +244,96 @@ export function formatDuration(seconds: number | null): string | null {
     return `${hours}:${String(minutes).padStart(2, "0")}:${String(remain).padStart(2, "0")}`;
   }
   return `${minutes}:${String(remain).padStart(2, "0")}`;
+}
+
+export function videoChannelName(video: { channel?: string | null }): string | null {
+  const value = video.channel?.trim();
+  return value ? value : null;
+}
+
+const META_CATEGORY_COLORS: Record<string, string> = {
+  mv: "#be185d",
+  stage: "#1d4ed8",
+  cover: "#a21caf",
+  concert: "#c2410c",
+  original: "#047857",
+  variety: "#0f766e",
+  official: "#4338ca",
+  notice: "#b45309",
+  youtube: "#dc2626",
+  berriz: "#be123c",
+  "shorts-official": "#7e22ce",
+  "shorts-stage": "#1d4ed8",
+  "shorts-variety": "#0f766e",
+  "shorts-behind": "#047857",
+};
+
+export function videoCategoryMeta(video: Video, section: SectionTab): { label: string; color: string } {
+  if (section === "youtube") return { label: "Youtube live", color: META_CATEGORY_COLORS.youtube };
+  if (section === "berriz") return { label: "Berriz live", color: META_CATEGORY_COLORS.berriz };
+  if (section === "shorts" || isShortVideo(video)) {
+    const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
+    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
+    return { label, color: META_CATEGORY_COLORS[`shorts-${bucket}`] ?? META_CATEGORY_COLORS["shorts-official"] };
+  }
+  if ("category" in video && typeof (video as ContentVideo).category === "string") {
+    const bucket = classifyContent(video as ContentVideo);
+    const label = CONTENT_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official";
+    return { label, color: META_CATEGORY_COLORS[bucket] ?? META_CATEGORY_COLORS.official };
+  }
+  return { label: "Official", color: META_CATEGORY_COLORS.official };
+}
+
+export function VideoMetaLine({
+  video,
+  section,
+  onMember,
+  className = "",
+}: {
+  video: Video;
+  section: SectionTab;
+  onMember?: (name: string) => void;
+  className?: string;
+}) {
+  const names = memberNames(video);
+  const channel = videoChannelName(video);
+  const kind = videoCategoryMeta(video, section);
+  return (
+    <span className={`flex min-w-0 items-center gap-x-1.5 ${className}`}>
+      <i className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: kind.color }} aria-hidden="true" />
+      <span className="shrink-0">{kind.label}</span>
+      {names.length > 0 ? (
+        <>
+          <span aria-hidden="true">·</span>
+          {onMember ? (
+            <span className="flex min-w-0 items-center gap-x-1 truncate">
+              {names.map((name, index) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => onMember(name)}
+                  className="truncate text-inherit transition hover:text-[var(--text)]"
+                >
+                  {index > 0 ? ", " : ""}
+                  {name}
+                </button>
+              ))}
+            </span>
+          ) : (
+            <span className="truncate">{names.join(", ")}</span>
+          )}
+        </>
+      ) : null}
+      {channel ? (
+        <>
+          <span aria-hidden="true">·</span>
+          <span className="min-w-0 truncate">{channel}</span>
+        </>
+      ) : null}
+      <span aria-hidden="true">·</span>
+      <span className="shrink-0">{formatDate(video.date)}</span>
+    </span>
+  );
 }
 
 export function formatDate(date: string | null, noDate = "날짜 없음"): string {
@@ -1761,9 +1852,11 @@ export function Gallery({
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setVisibleCount(INITIAL_VISIBLE);
-    closePlayer();
+    if (!isMobileViewport || !playingRef.current) {
+      closePlayer();
+      resetHomeHistory();
+    }
     restoreScrollRef.current = false;
-    resetHomeHistory();
     window.scrollTo({ top: 0 });
   }
 
@@ -1778,7 +1871,7 @@ export function Gallery({
     setContentBucket("all");
     setShortsBucket("all");
     setContentCategoryFilter(null);
-    closePlayer();
+    if (!isMobileViewport) closePlayer();
   }
 
   function selectContentGroup(next: GroupFilter) {
@@ -1850,7 +1943,7 @@ export function Gallery({
     setContentGroup("all");
     setContentMembers([]);
     setContentGroupOnly(null);
-    closePlayer();
+    if (!isMobileViewport) closePlayer();
   }
 
   function selectWatchLater() {
@@ -1863,7 +1956,7 @@ export function Gallery({
     setContentGroup("all");
     setContentMembers([]);
     setContentGroupOnly(null);
-    closePlayer();
+    if (!isMobileViewport) closePlayer();
   }
 
   function selectRecent() {
@@ -2189,6 +2282,7 @@ export function Gallery({
         notices={visibleNotices}
         visibleCount={visibleCount}
         playing={playing}
+        playlist={watchPlaylist}
         viewingNotice={viewingNotice}
         favorites={favorites}
         favoritesOnly={favoritesOnly}
@@ -2675,15 +2769,12 @@ export function Gallery({
                 ) : null}
                 {playingTitle.tags.length > 0 ? <HashTags tags={playingTitle.tags} /> : null}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    {(memberNames(playing).length > 0
-                      ? memberNames(playing)
-                      : [playing.group ?? "그룹"]
-                    ).map((name) => (
-                      <SignatureBadge key={name} name={name} lit onClick={() => jumpToBadge(name)} />
-                    ))}
-                    <span className="text-[12px] text-[var(--text-muted)]">{formatDate(playing.date)}</span>
-                  </div>
+                  <VideoMetaLine
+                    video={playing}
+                    section={section}
+                    onMember={jumpToBadge}
+                    className="text-[12px] text-[var(--text-muted)]"
+                  />
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
@@ -2829,8 +2920,6 @@ export function Gallery({
                 saved && (saved.duration || video.duration)
                   ? Math.min(100, (saved.time / (saved.duration || video.duration || 1)) * 100)
                   : 0;
-              const badges =
-                memberNames(video).length > 0 ? memberNames(video) : [video.group ?? "그룹"];
               const parsed = splitTitleHashtags(video.title);
               const tagOnly = !parsed.title && parsed.tags.length > 0;
               return (
@@ -2878,31 +2967,9 @@ export function Gallery({
                         </h2>
                       )}
                     </button>
-                    <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
-                      <span>
-                        {section === "youtube"
-                          ? "Youtube live"
-                          : section === "berriz"
-                            ? "Berriz live"
-                            : isShortVideo(video)
-                              ? "Shorts"
-                              : "Contents"}
-                      </span>
-                      {badges.map((name) => (
-                        <span key={name} className="inline-flex items-center gap-x-1.5">
-                          <span aria-hidden="true">·</span>
-                          <button
-                            type="button"
-                            onClick={() => jumpToBadge(name)}
-                            className="text-[var(--text-muted)] transition hover:text-[var(--text)]"
-                          >
-                            {name}
-                          </button>
-                        </span>
-                      ))}
-                      <span aria-hidden="true">·</span>
-                      <span>{formatDate(video.date)}</span>
-                      <span className="ml-auto inline-flex items-center gap-1">
+                    <p className="mt-1.5 flex items-center gap-x-1.5 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                      <VideoMetaLine video={video} section={section} onMember={jumpToBadge} className="min-w-0 flex-1" />
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           aria-label="좋아요"

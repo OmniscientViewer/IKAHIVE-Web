@@ -37,7 +37,7 @@ from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag as apply_radar_shorts_flag
 from unified import hq_thumbnail, rebuild_catalog
-from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
+from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title, korean_player_request
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -412,6 +412,11 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     title = details.get("title") or entry["title"] or ""
     if not isinstance(title, str) or not title or title.lower() in UNAVAILABLE_TITLES:
         return None
+    channel_name = details.get("author") or micro.get("ownerChannelName") or fetch_korean_channel(entry["video_id"])
+    if isinstance(channel_name, str):
+        channel_name = channel_name.strip() or None
+    else:
+        channel_name = None
     description = details.get("shortDescription")
     if not isinstance(description, str) or not description.strip():
         description = entry["description"]
@@ -435,6 +440,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "duration": duration,
                 "thumbnail_url": thumbnail,
                 "group_live": parsed["group_live"],
+                "channel": channel_name,
             }
         else:
             member, group, group_live = member_fields(title, description, None)
@@ -447,6 +453,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "duration": duration,
                 "thumbnail_url": thumbnail,
                 "group_live": group_live,
+                "channel": channel_name,
             }
         return "videos", record
 
@@ -463,6 +470,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
             "duration": duration,
             "thumbnail_url": thumbnail,
             "group_live": group_live,
+            "channel": channel_name,
         }
 
     record = {
@@ -475,6 +483,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "duration": duration,
         "thumbnail_url": thumbnail,
         "description": description if isinstance(description, str) else "",
+        "channel": channel_name,
     }
     apply_bucket(record)
     return "contents", record
