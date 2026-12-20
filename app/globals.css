@@ -190,25 +190,29 @@
 }
 
 .site-logo-ika,
-.mobile-logo-ika {
-  font-family: Cinzel, "Playfair Display", serif;
-  font-weight: 600;
+.mobile-logo-ika,
+.site-logo-hive,
+.mobile-logo-hive {
+  font-family: Montserrat, Outfit, sans-serif;
+  font-weight: 800;
   font-style: normal;
-  letter-spacing: 0.04em;
-  color: #ffffff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-logo-ika,
+.mobile-logo-ika {
+  background-image: linear-gradient(to right, #fde68a, #f5c563, #d99b38);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .site-logo-hive,
 .mobile-logo-hive {
-  margin-left: 0.08em;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-  letter-spacing: 0.24em;
-  background-image: linear-gradient(to right, #e0e7ff, #e9d5ff, #bae6fd);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  margin-left: 0.02em;
+  color: #c7d2fe;
+  background: none;
 }
 
 .site-logo-starpoint,

@@ -7,6 +7,22 @@
   },
   "releases": [
     {
+      "version": "v1.9",
+      "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.20",
+              "text": "브랜드 로고 컬러·타이포그래피 확정. 상단 IKAHIVE는 굵은 디스플레이 서체로 두고, IKA는 샴페인 골드 그라데이션, HIVE는 라벤더 실버로 밤하늘 위에서 아카이브의 무게감을 보여 준다"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "v1.8",
       "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
       "period": "2026.12.20",
