@@ -227,6 +227,7 @@ type YoutubeNamespace = {
       videoId?: string;
       width?: string | number;
       height?: string | number;
+      host?: string;
       playerVars?: Record<string, string | number>;
       events?: {
         onReady?: (event: { target: YoutubePlayer }) => void;
@@ -2313,6 +2314,7 @@ export function Gallery({
         videoId,
         width: "100%",
         height: "100%",
+        host: "https://www.youtube-nocookie.com",
         playerVars: {
           autoplay:
             sectionRef.current === "shorts" ? (shortsPlayRequestedRef.current ? 1 : 0) : 1,
@@ -2366,8 +2368,16 @@ export function Gallery({
             }
             if (event.data === YT.PlayerState.ENDED) {
               saveProgress(videoId, 0, 0, true);
-              if (pcShorts) {
-                stopPcShortsPlayback();
+              if (sectionRef.current === "shorts") {
+                if (pcShorts) stopPcShortsPlayback();
+                else {
+                  try {
+                    youtubeRef.current?.pauseVideo();
+                  } catch {
+                    /* player already gone */
+                  }
+                  setPlayerActive(false);
+                }
                 return;
               }
               const current = playingRef.current;
@@ -3004,8 +3014,7 @@ export function Gallery({
     } catch {
       /* player not ready */
     }
-    const active = document.activeElement;
-    if (active instanceof HTMLElement) active.blur();
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     playerHostRef.current?.querySelector("iframe")?.blur();
   }
 
@@ -3741,7 +3750,7 @@ export function Gallery({
                     <PlayerCloseButton onClick={() => closePlayer("back")} />
                   </div>
                 <div className="flex items-end gap-4">
-                <div className="shorts-portrait-player relative aspect-[9/16] h-[76vh] max-h-[740px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
+                <div className="shorts-portrait-player relative aspect-[9/16] h-[76vh] max-h-[720px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
                   {shortsStarted ? null : (
                     <SafeThumbnail
                       videoId={playing.video_id}
@@ -3753,6 +3762,9 @@ export function Gallery({
                     ref={playerHostRef}
                     title={playing.title}
                     className={`relative h-full w-full ${shortsStarted ? "" : "pointer-events-none opacity-0"}`}
+                    onPointerDown={() => {
+                      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+                    }}
                   />
                   {shortsStarted ? null : (
                     <button
@@ -3767,55 +3779,6 @@ export function Gallery({
                   {shortsStarted && !playerChromeVisible ? (
                     <div className="absolute inset-0 z-[4]" aria-hidden="true" />
                   ) : null}
-                  <div
-                    className={`shorts-video-meta absolute inset-x-0 bottom-0 z-[3] px-3.5 pt-16 pb-3.5 transition-opacity duration-200 ${
-                      shortsStarted && shortsMetaVisible
-                        ? "pointer-events-none opacity-100"
-                        : "pointer-events-none opacity-0"
-                    }`}
-                  >
-                    <p className="line-clamp-2 text-[14px] leading-5 font-semibold tracking-tight text-white">
-                      {splitTitleHashtags(playing.title).title || playing.title}
-                    </p>
-                    {playerHashtags(playing).length > 0 ? (
-                      <div
-                        className={`mt-2 flex flex-wrap items-center gap-1.5 ${
-                          shortsStarted && shortsMetaVisible ? "pointer-events-auto" : "pointer-events-none"
-                        }`}
-                      >
-                        {playerHashtags(playing).map((tag) => {
-                          const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
-                          return (
-                            <button
-                              key={`${tag.kind}-${tag.label}`}
-                              type="button"
-                              data-kind={tag.kind}
-                              onClick={() => {
-                                if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
-                                  jumpToBadge(tag.value);
-                                  return;
-                                }
-                                if (tag.kind === "member") {
-                                  jumpToBadge(tag.value);
-                                  return;
-                                }
-                                if (tag.kind === "channel") {
-                                  jumpToChannel(tag.value);
-                                  return;
-                                }
-                                jumpToHashtag(tag);
-                              }}
-                              className="player-keyword-tag rounded-full px-3 py-1 text-xs font-medium"
-                              style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
-                            >
-                              <span className="player-keyword-tag-dot" aria-hidden="true" />
-                              {tag.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <button
@@ -3898,7 +3861,7 @@ export function Gallery({
                 </div>
                 </div>
                 {shortsDetailsOpen ? (
-                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[740px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
+                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
                     <PlayerInfoPanel
                       video={playing}
                       section={section}
@@ -3923,7 +3886,7 @@ export function Gallery({
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack mx-auto flex w-full max-w-[min(860px,92vh)] flex-col"
+                    : "cinema-player-stack mx-auto flex w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] flex-col"
                 }
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
@@ -3954,6 +3917,9 @@ export function Gallery({
                       className={`relative h-full w-full ${
                         section === "shorts" && !shortsStarted ? "pointer-events-none opacity-0" : ""
                       }`}
+                      onPointerDown={() => {
+                        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+                      }}
                     />
                     {section === "shorts" && !shortsStarted ? (
                       <button

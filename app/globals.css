@@ -1439,7 +1439,7 @@ select {
 }
 
 .cinema-player-stack {
-  width: min(100%, 860px, 92vh);
+  width: min(88vw, calc((100vh - 340px) * 16 / 9), 820px);
 }
 
 .cinema-player-stack .aspect-video {

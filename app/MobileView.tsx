@@ -480,6 +480,11 @@ export function MobileView({
         >
           {!miniPlayer ? (
             <MobilePlayerHeader
+              className={
+                cinema
+                  ? undefined
+                  : "mx-auto w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px]"
+              }
               onHome={() => {
                 setSearchOpen(false);
                 setFilterOpen(false);
@@ -495,11 +500,18 @@ export function MobileView({
                 ? "relative min-h-0 w-full flex-1 bg-black"
                 : miniPlayer
                   ? "relative h-full w-full bg-black"
-                  : "relative aspect-video w-full overflow-hidden rounded-2xl bg-black"
+                  : "relative mx-auto aspect-video w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
-              <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+              <div
+                ref={playerHostRef}
+                title={playing.title}
+                className="h-full w-full"
+                onPointerDown={() => {
+                  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+                }}
+              />
             </div>
             {!miniPlayer && !playerChromeVisible ? (
               <div className="absolute inset-0 z-[5]" aria-hidden="true" />
@@ -555,7 +567,7 @@ export function MobileView({
           </div>
           {!miniPlayer && !cinema ? (
             <div
-              className={`w-full pt-3 pb-4 transition-opacity duration-200 ${
+              className={`mx-auto w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-3 pb-4 transition-opacity duration-200 ${
                 playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
@@ -1183,17 +1195,17 @@ export function MobileView({
             </span>
           </div>
           <section className="relative flex min-h-0 flex-1 items-center justify-center">
-            <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+            <div
+              ref={playerHostRef}
+              title={playing.title}
+              className="h-full w-full"
+              onPointerDown={() => {
+                if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+              }}
+            />
             {!playerChromeVisible ? (
               <div className="absolute inset-0 z-[5]" aria-hidden="true" />
             ) : null}
-            <p
-              className={`absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white transition-opacity duration-200 ${
-                playerChromeVisible ? "pointer-events-none opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            >
-              {splitTitleHashtags(playing.title).title || playing.title}
-            </p>
           </section>
         </div>
       ) : null}
@@ -1392,13 +1404,19 @@ function MobilePlayerHeader({
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
+  className = "",
 }: {
   onHome: () => void;
   onClose: () => void;
   closeLabel?: string;
+  className?: string;
 }) {
   return (
-    <div className="box-border flex w-full max-w-full shrink-0 items-center justify-between px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5">
+    <div
+      className={`box-border flex max-w-full shrink-0 items-center justify-between px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5 ${
+        className || "w-full"
+      }`}
+    >
       <button
         type="button"
         aria-label="홈으로 이동"
