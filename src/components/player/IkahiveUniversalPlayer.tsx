@@ -42,23 +42,76 @@ function requestHdAudio(root: HTMLElement | null) {
   send("setPlaybackQuality", ["hd1080"]);
 }
 
-function setYoutubeCaptions(root: HTMLElement | null, lang: CaptionLang) {
+function postYoutubeCommand(root: HTMLElement | null, func: string, args: unknown[] = []) {
   const frame = root?.querySelector("iframe");
   if (!frame?.contentWindow) return;
-  const send = (func: string, args: unknown[] = []) => {
-    frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  };
+  frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+  frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+}
+
+function setYoutubeCaptions(root: HTMLElement | null, lang: CaptionLang) {
   if (lang === "off") {
-    send("unloadModule", ["captions"]);
-    send("unloadModule", ["cc"]);
-    send("setOption", ["captions", "track", {}]);
+    postYoutubeCommand(root, "unloadModule", ["captions"]);
+    postYoutubeCommand(root, "unloadModule", ["cc"]);
+    postYoutubeCommand(root, "setOption", ["captions", "track", {}]);
     return;
   }
-  send("loadModule", ["captions"]);
-  send("loadModule", ["cc"]);
-  send("setOption", ["captions", "track", { languageCode: lang }]);
-  send("setOption", ["cc", "track", { languageCode: lang }]);
-  send("setOption", ["captions", "reload", true]);
+  postYoutubeCommand(root, "loadModule", ["captions"]);
+  postYoutubeCommand(root, "loadModule", ["cc"]);
+  postYoutubeCommand(root, "setOption", ["captions", "track", { languageCode: "ko" }]);
+  postYoutubeCommand(root, "setOption", ["cc", "track", { languageCode: "ko" }]);
+  postYoutubeCommand(root, "setOption", ["captions", "reload", true]);
+}
+
+function readYoutubeMessage(data: unknown): { playbackRate?: number; availablePlaybackRates?: number[] } | null {
+  let payload = data;
+  if (typeof payload === "string") {
+    try {
+      payload = JSON.parse(payload);
+    } catch {
+      return null;
+    }
+  }
+  if (!payload || typeof payload !== "object") return null;
+  const message = payload as { event?: string; info?: { playbackRate?: number; availablePlaybackRates?: number[] } };
+  if (message.event !== "infoDelivery" || !message.info) return null;
+  return message.info;
+}
+
+function waitForYoutubeRates(timeoutMs = 400): Promise<number[]> {
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(() => {
+      window.removeEventListener("message", onMessage);
+      resolve([]);
+    }, timeoutMs);
+    function onMessage(event: MessageEvent) {
+      const info = readYoutubeMessage(event.data);
+      if (!info?.availablePlaybackRates?.length) return;
+      window.clearTimeout(timer);
+      window.removeEventListener("message", onMessage);
+      resolve(info.availablePlaybackRates.filter((rate) => Number.isFinite(rate)));
+    }
+    window.addEventListener("message", onMessage);
+  });
+}
+
+async function applyYoutubePlaybackRate(root: HTMLElement | null, player: MediaPlayerInstance, requested: number) {
+  const ratesPromise = waitForYoutubeRates();
+  postYoutubeCommand(root, "getAvailablePlaybackRates");
+  const available = await ratesPromise;
+  let applied = requested;
+  if (available.length > 0) {
+    const supported = available.some((rate) => Math.abs(rate - requested) < 0.01);
+    if (!supported) {
+      const candidates = available.filter((rate) => rate <= requested);
+      applied = candidates.length > 0 ? Math.max(...candidates) : Math.max(...available);
+    }
+  } else if (requested > 2) {
+    applied = 2;
+  }
+  player.playbackRate = applied;
+  postYoutubeCommand(root, "setPlaybackRate", [applied]);
+  return applied;
 }
 
 function splitTitle(title: string) {
@@ -95,6 +148,7 @@ export const IkahiveUniversalPlayer = forwardRef<
   const startedRef = useRef(false);
   const menuOpenRef = useRef(false);
   const captionRef = useRef<CaptionLang>("off");
+  const rateRef = useRef(1);
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(true);
   const [chromeVisible, setChromeVisible] = useState(true);
@@ -156,6 +210,8 @@ export const IkahiveUniversalPlayer = forwardRef<
     setDuration(0);
     captionRef.current = "off";
     setCaption("off");
+    rateRef.current = 1;
+    setRate(1);
     setSkipFlash(null);
     return () => {
       clearHide();
@@ -277,7 +333,7 @@ export const IkahiveUniversalPlayer = forwardRef<
   return (
     <div
       ref={rootRef}
-      className={`ikahive-universal-player ${shorts ? "is-shorts" : "is-landscape"}${fallbackFullscreen ? " is-fallback-fullscreen" : ""}`}
+      className={`ikahive-universal-player ${shorts ? "is-shorts" : "is-landscape"}${fallbackFullscreen ? " is-fallback-fullscreen" : ""}${caption !== "off" ? " has-captions" : ""}`}
       data-shorts={shorts ? "true" : "false"}
       onMouseMove={revealChrome}
       onClick={onSurfaceClick}
@@ -295,7 +351,13 @@ export const IkahiveUniversalPlayer = forwardRef<
         volume={1}
         playbackRate={rate}
         onProviderChange={(provider) => {
-          if (isYouTubeProvider(provider)) provider.cookies = false;
+          if (isYouTubeProvider(provider)) {
+            provider.cookies = false;
+            provider.language = "ko";
+          }
+        }}
+        onRateChange={(next) => {
+          if (Number.isFinite(next) && next > 0) setRate(next);
         }}
         onPlay={() => {
           setPlaying(true);
@@ -304,6 +366,12 @@ export const IkahiveUniversalPlayer = forwardRef<
           hideChromeSoon(100);
           requestHdAudio(rootRef.current);
           setYoutubeCaptions(rootRef.current, captionRef.current);
+          if (playerRef.current) {
+            void applyYoutubePlaybackRate(rootRef.current, playerRef.current, rateRef.current).then((applied) => {
+              rateRef.current = applied;
+              setRate(applied);
+            });
+          }
           onPlay?.();
         }}
         onPause={() => {
@@ -339,6 +407,11 @@ export const IkahiveUniversalPlayer = forwardRef<
           player.volume = 1;
           requestHdAudio(rootRef.current);
           if (captionRef.current === "off") setYoutubeCaptions(rootRef.current, "off");
+          else setYoutubeCaptions(rootRef.current, captionRef.current);
+          void applyYoutubePlaybackRate(rootRef.current, player, rateRef.current).then((applied) => {
+            rateRef.current = applied;
+            setRate(applied);
+          });
           if (!startedRef.current && startAt > 0) {
             player.currentTime = startAt;
             startedRef.current = true;
@@ -420,8 +493,16 @@ export const IkahiveUniversalPlayer = forwardRef<
             setMuted(next === 0);
           }}
           onRate={(next) => {
-            setRate(next);
-            if (playerRef.current) playerRef.current.playbackRate = next;
+            const player = playerRef.current;
+            if (!player) {
+              rateRef.current = next;
+              setRate(next);
+              return;
+            }
+            void applyYoutubePlaybackRate(rootRef.current, player, next).then((applied) => {
+              rateRef.current = applied;
+              setRate(applied);
+            });
           }}
           onCaption={(next) => {
             captionRef.current = next;
