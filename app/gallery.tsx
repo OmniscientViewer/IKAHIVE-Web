@@ -348,62 +348,15 @@ export function VideoMetaLine({
   );
 }
 
-export function PlayerMetaTags({
-  video,
-  onGroup,
-  onMember,
-  onChannel,
-  className = "",
-}: {
-  video: Video;
-  section?: SectionTab;
-  onGroup: (group: "IVE" | "KiiiKiii") => void;
-  onMember: (name: string) => void;
-  onChannel: (channel: string) => void;
-  className?: string;
-}) {
-  const names = memberNames(video);
-  const channel = videoChannelName(video);
-  const group = video.group === "IVE" || video.group === "KiiiKiii" ? video.group : null;
-  const tagClass =
-    "inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10";
-  return (
-    <div className={`flex min-w-0 flex-wrap items-center gap-1.5 ${className}`}>
-      {group ? (
-        <button
-          type="button"
-          onClick={() => onGroup(group)}
-          className={tagClass}
-          style={{ color: signatureColor(group), borderColor: `${signatureColor(group)}66` }}
-        >
-          {group}
-        </button>
-      ) : null}
-      {names.map((name) => (
-        <button
-          key={name}
-          type="button"
-          onClick={() => onMember(name)}
-          className={tagClass}
-          style={{ color: signatureColor(name), borderColor: `${signatureColor(name)}66` }}
-        >
-          {name}
-        </button>
-      ))}
-      {channel ? (
-        <button type="button" onClick={() => onChannel(channel)} className={`${tagClass} text-[var(--text)]`}>
-          {channel}
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
 export type PlayerHashtag = {
   label: string;
-  kind: "group" | "member" | "category" | "series";
+  kind: "group" | "member" | "channel" | "category" | "series";
   value: string;
 };
+
+function normalizePlayerTagKey(label: string): string {
+  return label.replace(/^#/, "").replace(/[\s_]+/g, "").toLowerCase();
+}
 
 const PLAYER_SERIES: Array<{ test: RegExp; label: string; query: string }> = [
   { test: /1\s*,\s*2\s*,\s*3\s*IVE/i, label: "1_2_3_IVE", query: "1,2,3 IVE" },
@@ -428,20 +381,12 @@ const PLAYER_SERIES: Array<{ test: RegExp; label: string; query: string }> = [
   { test: /(?:^|[^A-Za-z])MMA(?:[^A-Za-z]|$)/i, label: "MMA", query: "MMA" },
 ];
 
-function categoryHashtagLabel(label: string): string {
-  return label
-    .split(/[\s/]+/)
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-}
-
-export function playerHashtags(video: Video, section: SectionTab): PlayerHashtag[] {
+export function playerHashtags(video: Video, _section?: SectionTab): PlayerHashtag[] {
   const tags: PlayerHashtag[] = [];
   const seen = new Set<string>();
   const push = (tag: PlayerHashtag) => {
-    const key = `${tag.kind}:${tag.label}`;
-    if (seen.has(key) || /^\d{4}$/.test(tag.label)) return;
+    const key = normalizePlayerTagKey(tag.label);
+    if (!key || seen.has(key) || /^\d{4}$/.test(tag.label)) return;
     seen.add(key);
     tags.push(tag);
   };
@@ -453,15 +398,8 @@ export function playerHashtags(video: Video, section: SectionTab): PlayerHashtag
     push({ label: name, kind: "member", value: name });
   }
 
-  if (section === "contents" && "category" in video && typeof (video as ContentVideo).category === "string") {
-    const bucket = classifyContent(video as ContentVideo);
-    const label = CONTENT_BUCKETS.find((item) => item.id === bucket)?.label;
-    if (label) push({ label: categoryHashtagLabel(label), kind: "category", value: bucket });
-  } else if (section === "shorts" || isShortVideo(video)) {
-    const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
-    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label;
-    if (label) push({ label: categoryHashtagLabel(label), kind: "category", value: bucket });
-  }
+  const channel = videoChannelName(video);
+  if (channel) push({ label: channel, kind: "channel", value: channel });
 
   const title = video.title ?? "";
   for (const series of PLAYER_SERIES) {
@@ -509,14 +447,13 @@ function PlayerDescription({ text }: { text: string }) {
 
 export function PlayerInfoPanel({
   video,
-  section,
   onGroup,
   onMember,
   onChannel,
   onHashtag,
 }: {
   video: Video;
-  section: SectionTab;
+  section?: SectionTab;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -524,7 +461,7 @@ export function PlayerInfoPanel({
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
-  const tags = playerHashtags(video, section);
+  const tags = playerHashtags(video);
 
   return (
     <section className="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
@@ -534,29 +471,40 @@ export function PlayerInfoPanel({
           {formatDate(video.date)}
         </time>
       </div>
-      <PlayerMetaTags
-        video={video}
-        onGroup={onGroup}
-        onMember={onMember}
-        onChannel={onChannel}
-        className="mt-3"
-      />
-      {description ? <PlayerDescription key={video.video_id} text={description} /> : null}
       {tags.length > 0 ? (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {tags.map((tag) => (
-            <button
-              key={`${tag.kind}-${tag.label}`}
-              type="button"
-              onClick={() => onHashtag(tag)}
-              className="hash-chip cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
-            >
-              <span aria-hidden="true">#</span>
-              {tag.label}
-            </button>
-          ))}
+          {tags.map((tag) => {
+            const accent =
+              tag.kind === "group" || tag.kind === "member" ? signatureColor(tag.value) : null;
+            return (
+              <button
+                key={`${tag.kind}-${tag.label}`}
+                type="button"
+                onClick={() => {
+                  if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
+                    onGroup(tag.value);
+                    return;
+                  }
+                  if (tag.kind === "member") {
+                    onMember(tag.value);
+                    return;
+                  }
+                  if (tag.kind === "channel") {
+                    onChannel(tag.value);
+                    return;
+                  }
+                  onHashtag(tag);
+                }}
+                className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
+                style={accent ? { color: accent, borderColor: `${accent}66` } : undefined}
+              >
+                {tag.label}
+              </button>
+            );
+          })}
         </div>
       ) : null}
+      {description ? <PlayerDescription key={video.video_id} text={description} /> : null}
     </section>
   );
 }
@@ -2352,6 +2300,10 @@ export function Gallery({
     }
     if (tag.kind === "member") {
       jumpToBadge(tag.value);
+      return;
+    }
+    if (tag.kind === "channel") {
+      jumpToChannel(tag.value);
       return;
     }
     if (tag.kind === "category") {
