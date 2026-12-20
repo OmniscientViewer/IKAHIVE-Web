@@ -162,6 +162,10 @@ export function MobileView({
   lastUpdated,
   themeGlow,
   playerHostRef,
+  playerFrameRef,
+  liveReplay,
+  liveReplayBar,
+  modalPlayer,
   onQuery,
   onSort,
   onYear,
@@ -243,6 +247,10 @@ export function MobileView({
   lastUpdated: string | null;
   themeGlow: string;
   playerHostRef: RefObject<HTMLDivElement | null>;
+  playerFrameRef: RefObject<HTMLDivElement | null>;
+  liveReplay: boolean;
+  liveReplayBar: ReactNode;
+  modalPlayer: ReactNode;
   onQuery: (value: string) => void;
   onSort: (value: SortOrder) => void;
   onYear: (value: string) => void;
@@ -596,8 +604,19 @@ export function MobileView({
             }
           >
           <div className={cinema || miniPlayer ? "contents" : "flex shrink-0 flex-col"}>
+          <div
+            ref={liveReplay ? playerFrameRef : undefined}
+            className={
+              liveReplay
+                ? `live-replay-stage${cinema ? " flex min-h-0 w-full flex-1 flex-col" : ""}`
+                : cinema || miniPlayer
+                  ? "contents"
+                  : undefined
+            }
+          >
           <div className={cinema || miniPlayer ? "contents" : "flex items-end"}>
           <div
+            ref={liveReplay ? undefined : playerFrameRef}
             className={
               cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
@@ -610,15 +629,15 @@ export function MobileView({
               <div
                 ref={playerHostRef}
                 title={playing.title}
-                className="h-full w-full"
+                className="flex h-full w-full items-center justify-center"
                 onPointerDown={() => {
                   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                 }}
-              />
+              >
+                {modalPlayer}
+              </div>
             </div>
-            {!miniPlayer && (!regularChromeVisible || playerHoverShield) ? (
-              <div className="absolute inset-0 z-[5]" aria-hidden="true" />
-            ) : null}
+            {null}
             {miniPlayer && !cinema ? (
               <>
                 <div className="absolute inset-0 z-10" aria-hidden="true" />
@@ -739,6 +758,8 @@ export function MobileView({
               </button>
             </div>
           ) : null}
+          </div>
+          {null}
           </div>
           {!miniPlayer && !cinema ? (
             <div className="w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-2 pb-3">
@@ -1375,14 +1396,13 @@ export function MobileView({
             <div
               ref={playerHostRef}
               title={playing.title}
-              className="h-full w-full"
+              className="flex h-full w-full items-center justify-center"
               onPointerDown={() => {
                 if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
               }}
-            />
-            {!shortsChromeVisible || playerHoverShield ? (
-              <div className="absolute inset-0 z-[5]" aria-hidden="true" />
-            ) : null}
+            >
+              {modalPlayer}
+            </div>
             <div
               className={`shorts-action-rail absolute right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-2.5 transition-opacity duration-200 ${
                 shortsChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"

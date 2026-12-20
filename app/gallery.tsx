@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
+import {
+  IkahiveUniversalPlayer,
+  isShortsPlayback,
+  type IkahivePlayerHandle,
+} from "../src/components/player/IkahiveUniversalPlayer";
 import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
@@ -262,6 +267,9 @@ type YoutubePlayer = {
   getCurrentTime: () => number;
   getDuration: () => number;
   getPlayerState: () => number;
+  mute: () => void;
+  unMute: () => void;
+  isMuted: () => boolean;
   setPlaybackQuality: (quality: string) => void;
   getAvailableQualityLevels?: () => string[];
   setVolume: (volume: number) => void;
@@ -2051,7 +2059,14 @@ export function Gallery({
   const playlistMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
+  const playerFrameRef = useRef<HTMLDivElement>(null);
   const youtubeRef = useRef<YoutubePlayer | null>(null);
+  const universalPlayerRef = useRef<IkahivePlayerHandle | null>(null);
+  const [liveReplayPlaying, setLiveReplayPlaying] = useState(false);
+  const [liveReplayTime, setLiveReplayTime] = useState(0);
+  const [liveReplayDuration, setLiveReplayDuration] = useState(0);
+  const [liveReplayMuted, setLiveReplayMuted] = useState(false);
+  const [liveReplayFullscreen, setLiveReplayFullscreen] = useState(false);
   const embedSeedRef = useRef<string | null>(playing?.video_id ?? null);
   const playlistRef = useRef<Video[]>([]);
   const filteredRef = useRef<Video[]>([]);
@@ -2093,6 +2108,7 @@ export function Gallery({
   const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
   const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
   const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" || isHubSection(section) ? officialContents : videos;
+  const liveReplay = Boolean(playing && youtubeLives.some((video) => video.video_id === playing.video_id));
   const catalog = isHubSection(section) ? uniqueContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
@@ -2390,31 +2406,6 @@ export function Gallery({
         return;
       }
       if (!playing || isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return;
-      const player = youtubeRef.current;
-      if (event.key === " " || event.code === "Space") {
-        event.preventDefault();
-        if (!player) return;
-        try {
-          if (player.getPlayerState() === 1) player.pauseVideo();
-          else player.playVideo();
-        } catch {
-          /* player not ready */
-        }
-        return;
-      }
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        if (!player) return;
-        try {
-          const time = player.getCurrentTime();
-          const duration = player.getDuration() || playing.duration || 0;
-          const delta = event.key === "ArrowLeft" ? -5 : 5;
-          const next = Math.max(0, duration ? Math.min(duration, time + delta) : time + delta);
-          player.seekTo(next, true);
-        } catch {
-          /* player not ready */
-        }
-      }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -2502,6 +2493,21 @@ export function Gallery({
   }, [playing, isMobileViewport]);
 
   useEffect(() => {
+    setLiveReplayPlaying(false);
+    setLiveReplayTime(0);
+    setLiveReplayDuration(playing?.duration ?? 0);
+    setLiveReplayMuted(false);
+  }, [playing?.video_id, playing?.duration]);
+
+  useEffect(() => {
+    function onFullscreenChange() {
+      setLiveReplayFullscreen(Boolean(document.fullscreenElement));
+    }
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
+  useEffect(() => {
     if (!searchOpen || isMobileViewport) return;
     searchInputRef.current?.focus();
   }, [searchOpen, isMobileViewport]);
@@ -2541,12 +2547,10 @@ export function Gallery({
   }
 
   function destroyPlayer() {
-    const player = youtubeRef.current;
     youtubeRef.current = null;
     embedSeedRef.current = null;
-    const frames = document.querySelectorAll<HTMLIFrameElement>(
-      'iframe[src*="youtube.com"], iframe[src*="youtube-nocookie.com"], #archive-youtube-player iframe',
-    );
+    universalPlayerRef.current?.pause();
+    const frames = document.querySelectorAll<HTMLIFrameElement>(".ikahive-universal-player iframe");
     frames.forEach((frame) => {
       try {
         frame.src = "about:blank";
@@ -2554,22 +2558,6 @@ export function Gallery({
         /* iframe already gone */
       }
     });
-    if (player) {
-      try {
-        player.stopVideo();
-      } catch {
-        /* player already gone */
-      }
-      try {
-        player.destroy();
-      } catch {
-        /* player already gone */
-      }
-    }
-    frames.forEach((frame) => {
-      frame.remove();
-    });
-    playerHostRef.current?.replaceChildren();
   }
 
   useEffect(() => {
@@ -2596,159 +2584,7 @@ export function Gallery({
       destroyPlayer();
       return;
     }
-
-    let cancelled = false;
-    const videoId = playing.video_id;
-    resumedForRef.current = null;
-    if (!embedSeedRef.current) embedSeedRef.current = videoId;
-
-    function resumeIfNeeded(player: YoutubePlayer, attempt = 0) {
-      if (resumedForRef.current === videoId && attempt === 0) return;
-      if (skipSavedResumeRef.current) {
-        const startAt = previewStartRef.current;
-        if (startAt > 0) player.seekTo(startAt, true);
-        resumedForRef.current = videoId;
-        return;
-      }
-      const saved = readJson<ProgressMap>(PROGRESS_KEY, {})[videoId];
-      if (!saved || saved.time < 5) return;
-      const duration = player.getDuration() || saved.duration;
-      if (duration && saved.time >= duration - 8) return;
-      player.seekTo(saved.time, true);
-      if (attempt >= 8) {
-        resumedForRef.current = videoId;
-        return;
-      }
-      window.setTimeout(() => {
-        if (cancelled) return;
-        try {
-          if (Math.abs(player.getCurrentTime() - saved.time) > 3) {
-            resumeIfNeeded(player, attempt + 1);
-          } else {
-            resumedForRef.current = videoId;
-          }
-        } catch {
-          resumeIfNeeded(player, attempt + 1);
-        }
-      }, 350);
-    }
-
-    loadYoutubeApi().then((YT) => {
-      const mountPlayer = (attempt = 0) => {
-      if (cancelled) return;
-      if (!playerHostRef.current) {
-        if (attempt < 40) window.setTimeout(() => mountPlayer(attempt + 1), 50);
-        return;
-      }
-      const host = playerHostRef.current;
-      const playerMounted = Boolean(host.querySelector("#archive-youtube-player, iframe"));
-      if (youtubeRef.current && playerMounted) {
-        youtubeRef.current.loadVideoById(videoId);
-        youtubeRef.current.playVideo();
-        applyPlayerHdAudio(youtubeRef.current);
-        window.setTimeout(() => {
-          if (!cancelled && youtubeRef.current) {
-            applyPlayerHdAudio(youtubeRef.current);
-            resumeIfNeeded(youtubeRef.current);
-          }
-          if (!cancelled) lockEmbedPlaybackParams();
-        }, 450);
-        return;
-      }
-      if (youtubeRef.current && !playerMounted) {
-        try {
-          youtubeRef.current.destroy();
-        } catch {
-          /* player already gone */
-        }
-        youtubeRef.current = null;
-      }
-      const mount = playerHostRef.current;
-      mount.replaceChildren();
-      const playerNode = document.createElement("div");
-      playerNode.id = "archive-youtube-player";
-      playerNode.style.width = "100%";
-      playerNode.style.height = "100%";
-      mount.appendChild(playerNode);
-      const previewStart = previewStartRef.current;
-      youtubeRef.current = new YT.Player(playerNode, {
-        videoId,
-        width: "100%",
-        height: "100%",
-        host: "https://www.youtube-nocookie.com",
-        playerVars: {
-          autoplay: 1,
-          loop: 0,
-          rel: 0,
-          playsinline: 1,
-          iv_load_policy: 3,
-          modestbranding: 1,
-          enablejsapi: 1,
-          cc_load_policy: 0,
-          fs: isMobileViewport ? 0 : 1,
-          ...(previewStart > 0 ? { start: previewStart } : {}),
-        },
-        events: {
-          onReady: (event) => {
-            if (cancelled) return;
-            const frame = mount.querySelector("iframe");
-            if (frame) {
-              frame.setAttribute(
-                "allow",
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen",
-              );
-              frame.setAttribute("allowfullscreen", "true");
-              frame.setAttribute("playsinline", "1");
-              frame.style.pointerEvents = playerChromeVisibleRef.current ? "" : "none";
-            }
-            lockEmbedPlaybackParams();
-            applyPlayerHdAudio(event.target);
-            event.target.playVideo();
-            resumeIfNeeded(event.target);
-            const active = document.activeElement;
-            if (active instanceof HTMLElement) active.blur();
-            mount.querySelector("iframe")?.blur();
-          },
-          onStateChange: (event) => {
-            if (cancelled) return;
-            const pcShorts = sectionRef.current === "shorts" && !isMobileViewport;
-            if (event.data === YT.PlayerState.PLAYING && youtubeRef.current) {
-              applyPlayerHdAudio(youtubeRef.current);
-              if (sectionRef.current === "shorts") setShortsStarted(true);
-              setPlayerActive(true);
-              const active = document.activeElement;
-              if (active instanceof HTMLElement) active.blur();
-              playerHostRef.current?.querySelector("iframe")?.blur();
-              resumeIfNeeded(youtubeRef.current);
-            }
-            if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-              setPlayerActive(false);
-            }
-            if (event.data === YT.PlayerState.ENDED) {
-              saveProgress(videoId, 0, 0, true);
-              if (sectionRef.current === "shorts" && pcShorts) {
-                stopPcShortsPlayback();
-                return;
-              }
-              try {
-                youtubeRef.current?.pauseVideo();
-              } catch {
-                /* player already gone */
-              }
-              setPlayerActive(false);
-            }
-          },
-        },
-      });
-      if (cancelled) destroyPlayer();
-      };
-      mountPlayer();
-    });
-
-    return () => {
-      cancelled = true;
-      destroyPlayer();
-    };
+    if (!embedSeedRef.current) embedSeedRef.current = playing.video_id;
   }, [playing, isMobileViewport, viewReady, section, playerFrameKey]);
 
   useEffect(() => {
@@ -2779,6 +2615,12 @@ export function Gallery({
           shortsLastTimeRef.current = time;
         }
         if (time > 1) saveProgress(playing.video_id, time, duration, false);
+        if (youtubeLives.some((video) => video.video_id === playing.video_id)) {
+          setLiveReplayTime(time);
+          setLiveReplayDuration(duration);
+          setLiveReplayPlaying(player.getPlayerState() === 1);
+          setLiveReplayMuted(player.isMuted());
+        }
       } catch {
         /* player not ready */
       }
@@ -2799,18 +2641,10 @@ export function Gallery({
       ],
     });
     const play = () => {
-      try {
-        youtubeRef.current?.playVideo();
-      } catch {
-        /* player not ready */
-      }
+      universalPlayerRef.current?.play();
     };
     const pause = () => {
-      try {
-        youtubeRef.current?.pauseVideo();
-      } catch {
-        /* player not ready */
-      }
+      universalPlayerRef.current?.pause();
     };
     navigator.mediaSession.setActionHandler("play", play);
     navigator.mediaSession.setActionHandler("pause", pause);
@@ -3002,7 +2836,7 @@ export function Gallery({
   }
 
   function closePlayer(historyMode: "back" | "replace" = "replace") {
-    const player = youtubeRef.current;
+    const player = universalPlayerRef.current;
     const current = playingRef.current;
     if (player && current) {
       try {
@@ -3512,6 +3346,55 @@ export function Gallery({
     };
   }
 
+  function toggleLiveReplayPlay() {
+    const player = youtubeRef.current;
+    if (!player) return;
+    try {
+      if (player.getPlayerState() === 1) player.pauseVideo();
+      else player.playVideo();
+    } catch {
+      /* player not ready */
+    }
+  }
+
+  function seekLiveReplay(time: number) {
+    const player = youtubeRef.current;
+    if (!player) return;
+    try {
+      player.seekTo(time, true);
+      setLiveReplayTime(time);
+    } catch {
+      /* player not ready */
+    }
+  }
+
+  function toggleLiveReplayMute() {
+    const player = youtubeRef.current;
+    if (!player) return;
+    try {
+      if (player.isMuted()) {
+        player.unMute();
+        player.setVolume(100);
+        setLiveReplayMuted(false);
+      } else {
+        player.mute();
+        setLiveReplayMuted(true);
+      }
+    } catch {
+      /* player not ready */
+    }
+  }
+
+  function toggleLiveReplayFullscreen() {
+    const frame = playerFrameRef.current;
+    if (!frame) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+      return;
+    }
+    void frame.requestFullscreen();
+  }
+
   function playVideo(video: Video) {
     const previewStart = takePreviewHandoff(video.video_id);
     previewStartRef.current = previewStart;
@@ -3536,11 +3419,7 @@ export function Gallery({
     setShortsMetaVisible(false);
     setPlayerActive(false);
     setPlayerChromeVisible(true);
-    try {
-      youtubeRef.current?.pauseVideo();
-    } catch {
-      /* player already gone */
-    }
+    universalPlayerRef.current?.pause();
   }
 
   function playAdjacent(step: number) {
@@ -3769,6 +3648,40 @@ export function Gallery({
     };
   }, []);
 
+  const modalPlayerStart = (() => {
+    if (!playing) return 0;
+    if (previewStartRef.current > 0) return previewStartRef.current;
+    if (skipSavedResumeRef.current) return 0;
+    const saved = progress[playing.video_id];
+    if (!saved || saved.time < 5) return 0;
+    if (saved.duration && saved.time >= saved.duration - 8) return 0;
+    return saved.time;
+  })();
+
+  const modalPlayer = playing ? (
+    <IkahiveUniversalPlayer
+      ref={universalPlayerRef}
+      videoId={playing.video_id}
+      title={playing.title}
+      group={playing.group}
+      shorts={isShortsPlayback(playing)}
+      startAt={modalPlayerStart}
+      onPlay={() => {
+        setPlayerActive(true);
+        if (section === "shorts") setShortsStarted(true);
+      }}
+      onPause={() => setPlayerActive(false)}
+      onEnded={() => {
+        saveProgress(playing.video_id, 0, 0, true);
+        if (section === "shorts" && !isMobileViewport) stopPcShortsPlayback();
+        else setPlayerActive(false);
+      }}
+      onTimeUpdate={(time, duration) => {
+        if (time > 1) saveProgress(playing.video_id, time, duration || playing.duration || 0, false);
+      }}
+    />
+  ) : null;
+
   if (!viewReady) {
     return <div className="min-h-[100dvh] bg-[#11131F]" />;
   }
@@ -3814,6 +3727,10 @@ export function Gallery({
         lastUpdated={lastUpdated}
         themeGlow={themeGlow}
         playerHostRef={playerHostRef}
+        playerFrameRef={playerFrameRef}
+        liveReplay={liveReplay}
+        liveReplayBar={null}
+        modalPlayer={modalPlayer}
         onQuery={setQuery}
         onSort={setSort}
         onYear={setYear}
@@ -4343,14 +4260,13 @@ export function Gallery({
                   <div
                     ref={playerHostRef}
                     title={playing.title}
-                    className="relative h-full w-full"
+                    className="relative flex h-full w-full items-center justify-center"
                     onPointerDown={() => {
                       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                     }}
-                  />
-                  {!playerChromeVisible || playerHoverShield ? (
-                    <div className="absolute inset-0 z-[4]" aria-hidden="true" />
-                  ) : null}
+                  >
+                    {modalPlayer}
+                  </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <a
@@ -4495,6 +4411,10 @@ export function Gallery({
                 </div>
                 <div className={section === "shorts" ? undefined : "flex flex-row items-stretch"}>
                 <div className={section === "shorts" ? undefined : "flex flex-col"}>
+                <div
+                  ref={liveReplay ? playerFrameRef : undefined}
+                  className={liveReplay ? "live-replay-stage" : undefined}
+                >
                 <div className={section === "shorts" ? undefined : "flex items-end"}>
                 <section
                   className={`overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)] ${
@@ -4505,6 +4425,7 @@ export function Gallery({
                   aria-label="재생 중인 영상"
                 >
                   <div
+                    ref={liveReplay ? undefined : playerFrameRef}
                     className={`relative aspect-video bg-black ${
                       section === "shorts" ? "" : "w-full overflow-hidden rounded-2xl"
                     }`}
@@ -4512,14 +4433,13 @@ export function Gallery({
                     <div
                       ref={playerHostRef}
                       title={playing.title}
-                      className="relative h-full w-full"
+                      className="relative flex h-full w-full items-center justify-center"
                       onPointerDown={() => {
                         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                       }}
-                    />
-                    {!playerChromeVisible || playerHoverShield ? (
-                      <div className="absolute inset-0 z-[4]" aria-hidden="true" />
-                    ) : null}
+                    >
+                      {modalPlayer}
+                    </div>
                   </div>
                 </section>
                 {section === "shorts" ? null : (
@@ -4595,6 +4515,8 @@ export function Gallery({
                     </button>
                   </div>
                 )}
+                </div>
+                {null}
                 </div>
                 {section === "shorts" ? null : (
                 <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px] opacity-100">

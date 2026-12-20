@@ -1,0 +1,266 @@
+.ikahive-universal-player {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  color: #f8fafc;
+}
+
+.ikahive-universal-player.is-landscape {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 75vh;
+  height: 100%;
+}
+
+.ikahive-universal-player.is-shorts {
+  aspect-ratio: 9 / 16;
+  height: 75vh;
+  max-height: 760px;
+  width: auto;
+  margin-inline: auto;
+}
+
+.ikahive-universal-player [data-media-player] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: #000;
+}
+
+.ikahive-universal-player [data-media-provider] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.ikahive-universal-player iframe {
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -48px !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% + 96px) !important;
+  max-width: none !important;
+  border: 0;
+}
+
+.ikahive-player-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.ikahive-player-pause-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgb(5 7 10 / 0.65);
+  pointer-events: none;
+}
+
+.ikahive-player-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.45));
+  transition: transform 160ms ease;
+}
+
+.ikahive-player-center-play:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.ikahive-player-top,
+.ikahive-player-bottom {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  transition: opacity 100ms linear;
+}
+
+.ikahive-player-top {
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem 1.4rem;
+  background: linear-gradient(to bottom, rgb(9 11 16 / 0.88), transparent);
+}
+
+.ikahive-player-badge {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: rgb(241 245 249 / 0.9);
+  color: #0f1117;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.55rem;
+}
+
+.ikahive-player-title {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ikahive-player-watermark {
+  flex-shrink: 0;
+  color: rgb(255 255 255 / 0.42);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ikahive-player-bottom {
+  bottom: 0;
+}
+
+.ikahive-player-chrome-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ikahive-player-controls {
+  padding: 1.6rem 0.75rem 0.65rem;
+  background: linear-gradient(to top, rgb(9 11 16 / 0.95), rgb(9 11 16 / 0.7), transparent);
+}
+
+.ikahive-player-timeline {
+  position: relative;
+  height: 0.85rem;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+}
+
+.ikahive-player-timeline-track {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.22);
+  transform: translateY(-50%);
+  transition: height 140ms ease;
+}
+
+.ikahive-player-timeline:hover .ikahive-player-timeline-track {
+  height: 5px;
+}
+
+.ikahive-player-timeline-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.ikahive-player-time-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 6;
+  padding: 0.18rem 0.42rem;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 9999px;
+  background: rgb(15 17 23 / 0.95);
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ikahive-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ikahive-player-left,
+.ikahive-player-right,
+.ikahive-player-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.ikahive-player-btn,
+.ikahive-player-rate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #f8fafc;
+}
+
+.ikahive-player-btn:hover,
+.ikahive-player-rate:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.ikahive-player-rate {
+  min-width: 2.6rem;
+  background: rgb(15 17 23 / 0.72);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ikahive-player-time {
+  margin-left: 0.2rem;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ikahive-player-volume-slider {
+  width: 0;
+  opacity: 0;
+  accent-color: #fff;
+  transition: width 160ms ease, opacity 160ms ease;
+}
+
+.ikahive-player-volume:hover .ikahive-player-volume-slider,
+.ikahive-player-volume:focus-within .ikahive-player-volume-slider {
+  width: 4.4rem;
+  opacity: 1;
+}
+
+.ikahive-player-controls.is-shorts {
+  padding: 0.45rem 0.55rem 0.4rem;
+  background: linear-gradient(to top, rgb(9 11 16 / 0.82), transparent);
+}
+
+.ikahive-player-controls.is-shorts .ikahive-player-timeline {
+  height: 0.55rem;
+  margin-bottom: 0.2rem;
+}
+
+.ikahive-player-controls.is-shorts .ikahive-player-timeline-track,
+.ikahive-player-controls.is-shorts .ikahive-player-timeline:hover .ikahive-player-timeline-track {
+  height: 3px;
+}
