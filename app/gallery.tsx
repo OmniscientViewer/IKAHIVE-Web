@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import type { ReleaseNotesData } from "./release-notes";
@@ -304,126 +304,6 @@ const PLATINUM_GLOW = "#B7D4E8";
 
 export function signatureColor(name: string): string {
   return SIGNATURE_COLORS[name] ?? "#A1A1AA";
-}
-
-const LOGO_MEMBER_COLORS: Record<string, string> = {
-  안유진: "#38BDF8",
-  가을: "#60A5FA",
-  레이: "#A3E635",
-  장원영: "#FB7185",
-  리즈: "#22D3EE",
-  이서: "#C084FC",
-  지유: "#F472B6",
-  이솔: "#34D399",
-  수이: "#FACC15",
-  하음: "#FB923C",
-  키야: "#A78BFA",
-};
-
-const LOGO_LETTER_BASE: CSSProperties = {
-  fontFamily: "Montserrat, Outfit, sans-serif",
-  fontWeight: 900,
-  fontStyle: "normal",
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
-  transition: "all 300ms ease",
-};
-
-function logoPalette(group: GroupFilter, members: string[]) {
-  const member = members.length > 0 ? members[members.length - 1] : null;
-  const memberColor = member ? LOGO_MEMBER_COLORS[member] : null;
-  if (memberColor) {
-    return { solid: memberColor, gradient: "", glow: memberColor, star: memberColor };
-  }
-  if (group === "IVE") {
-    return {
-      solid: "",
-      gradient: "linear-gradient(90deg, #FF4D8D 0%, #FFE4E6 100%)",
-      glow: "#FF4D8D",
-      star: "#FFE4E6",
-    };
-  }
-  if (group === "KiiiKiii") {
-    return {
-      solid: "",
-      gradient: "linear-gradient(90deg, #BEF264 0%, #C084FC 100%)",
-      glow: "#C084FC",
-      star: "#C084FC",
-    };
-  }
-  return {
-    solid: "",
-    gradient: "linear-gradient(90deg, #FF4D8D 0%, #FFFFFF 34%, #BEF264 67%, #C084FC 100%)",
-    glow: "#FF4D8D",
-    star: "#C084FC",
-  };
-}
-
-export function logoTitleStyle(group: GroupFilter, members: string[]): CSSProperties {
-  const palette = logoPalette(group, members);
-  if (palette.solid) {
-    return {
-      ["--logo-from" as string]: palette.solid,
-      ["--logo-via" as string]: palette.solid,
-      ["--logo-to" as string]: palette.solid,
-      ["--logo-glow" as string]: palette.glow,
-    };
-  }
-  if (group === "IVE") {
-    return {
-      ["--logo-from" as string]: "#FF4D8D",
-      ["--logo-via" as string]: "#FFE4E6",
-      ["--logo-to" as string]: "#FFE4E6",
-      ["--logo-glow" as string]: "#FF4D8D",
-    };
-  }
-  if (group === "KiiiKiii") {
-    return {
-      ["--logo-from" as string]: "#BEF264",
-      ["--logo-via" as string]: "#BEF264",
-      ["--logo-to" as string]: "#C084FC",
-      ["--logo-glow" as string]: "#C084FC",
-    };
-  }
-  return {
-    ["--logo-from" as string]: "#FF4D8D",
-    ["--logo-via" as string]: "#FFFFFF",
-    ["--logo-to" as string]: "#C084FC",
-    ["--logo-glow" as string]: "#FF4D8D",
-  };
-}
-
-export function logoLetterStyle(group: GroupFilter, members: string[]): CSSProperties {
-  const palette = logoPalette(group, members);
-  if (palette.solid) {
-    return {
-      ...LOGO_LETTER_BASE,
-      color: palette.solid,
-      WebkitTextFillColor: palette.solid,
-      backgroundImage: "none",
-      WebkitBackgroundClip: "border-box",
-      backgroundClip: "border-box",
-      filter: `drop-shadow(0 0 12px ${palette.glow})`,
-      textShadow: `0 0 16px ${palette.glow}`,
-    };
-  }
-  return {
-    ...LOGO_LETTER_BASE,
-    backgroundImage: palette.gradient,
-    WebkitBackgroundClip: "text",
-    backgroundClip: "text",
-    color: "transparent",
-    WebkitTextFillColor: "transparent",
-    filter: `drop-shadow(0 0 12px ${palette.glow})`,
-    textShadow: "none",
-  };
-}
-
-export function logoStarStyle(group: GroupFilter, members: string[]): CSSProperties {
-  return {
-    color: logoPalette(group, members).star,
-    transition: "color 300ms ease",
-  };
 }
 
 function themeAccent(group: GroupFilter, members: string[]): string {
@@ -752,7 +632,7 @@ export function PlayerInfoPanel({
         ) : null}
         <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="min-w-0 truncate text-[14px] leading-5 font-bold tracking-tight text-white md:text-[15px]" style={{ color: "#FFFFFF" }}>
+            <h2 className="min-w-0 truncate text-[14px] leading-5 font-semibold tracking-tight text-[var(--text)] md:text-[15px]">
               {title}
             </h2>
             <time className="shrink-0 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
@@ -784,7 +664,7 @@ export function PlayerInfoPanel({
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="min-w-0 text-[16px] leading-6 font-bold tracking-tight text-white md:text-lg" style={{ color: "#FFFFFF" }}>{title}</h2>
+        <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
         <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
@@ -3742,7 +3622,6 @@ export function Gallery({
     >
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
-      <div className="starlight-field" aria-hidden="true" />
       <header
         ref={headerRef}
         className="relative z-10 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
@@ -3797,16 +3676,16 @@ export function Gallery({
               </g>
             </svg>
             <span className="site-logo-copy relative z-[1] flex flex-col items-center">
-              <span className="site-logo-wordmark" style={logoTitleStyle(activeGroup, activeMembers)}>
-                <span className="site-logo-ika" style={logoLetterStyle(activeGroup, activeMembers)}>
-                  IKA
-                </span>
-                <span className="site-logo-hive" style={logoLetterStyle(activeGroup, activeMembers)}>
-                  HIVE
-                </span>
-                <span className="site-logo-starpoint" style={logoStarStyle(activeGroup, activeMembers)} aria-hidden="true">
-                  ✦
-                </span>
+              <span
+                className="site-logo-wordmark"
+                style={{
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
+                  fontWeight: 700,
+                  fontStyle: "normal",
+                  letterSpacing: "0.10em",
+                }}
+              >
+                IKAHIVE
               </span>
               <span
                 className="site-logo-sub mt-1.5 whitespace-nowrap md:mt-3.5"
@@ -3865,7 +3744,6 @@ export function Gallery({
                         aria-pressed={contentBucket === bucket.id}
                         onClick={() => selectContentBucket(bucket.id)}
                         className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                        style={{ color: "#FFFFFF" }}
                       >
                         {bucket.label}
                       </button>
@@ -3882,7 +3760,6 @@ export function Gallery({
                       aria-pressed={pastPlaylist === item}
                       onClick={() => setPastPlaylist((current) => (current === item ? null : item))}
                       className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
-                      style={{ color: "#FFFFFF" }}
                     >
                       {item}
                     </button>
@@ -3898,7 +3775,6 @@ export function Gallery({
                       aria-pressed={shortsBucket === bucket.id}
                       onClick={() => selectShortsBucket(bucket.id)}
                       className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      style={{ color: "#FFFFFF" }}
                     >
                       {bucket.label}
                     </button>
@@ -3919,7 +3795,6 @@ export function Gallery({
                         aria-pressed={youtubeBucket === bucket.id}
                         onClick={() => selectYoutubeBucket(bucket.id)}
                         className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                        style={{ color: "#FFFFFF" }}
                       >
                         {bucket.label}
                       </button>
@@ -3941,7 +3816,6 @@ export function Gallery({
                         aria-pressed={berrizBucket === bucket.id}
                         onClick={() => selectBerrizBucket(bucket.id)}
                         className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                        style={{ color: "#FFFFFF" }}
                       >
                         {bucket.label}
                       </button>
@@ -4712,7 +4586,7 @@ export function Gallery({
                         <ThumbBadge kind="notice" />
                       </span>
                     </div>
-                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]" style={{ color: "#FFFFFF" }}>
+                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
                       {noticeTitle(notice)}
                     </h2>
                     <p className="mt-0.5 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
@@ -4788,7 +4662,7 @@ export function Gallery({
                           <HashTags tags={parsed.tags} limit={4} />
                         </div>
                       ) : (
-                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]" style={{ color: "#FFFFFF" }}>
+                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
                           {parsed.title || video.title}
                         </h2>
                       )}
@@ -4902,8 +4776,8 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-white md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
-      style={{ ["--member-color" as string]: color ?? signatureColor(name), color: "#FFFFFF" }}
+      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-[var(--text)] md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
+      style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
       {name}
@@ -4986,8 +4860,7 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-white md:h-[3.25rem] md:px-4"
-        style={{ color: "#FFFFFF" }}
+        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-[var(--text)] md:h-[3.25rem] md:px-4"
       >
         <span className="flex items-center justify-center gap-2 text-center text-[16px] font-extrabold tracking-tight md:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
@@ -5125,7 +4998,6 @@ function SegmentTab({
       aria-selected={active}
       onClick={onClick}
       className={`segment-tab glass-pill ${active ? "is-active theme-glow-active" : ""}`}
-      style={{ color: "#FFFFFF" }}
     >
       {children}
     </button>

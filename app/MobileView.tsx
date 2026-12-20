@@ -28,9 +28,6 @@ import {
   type BerrizLiveBucket,
   YOUTUBE_LIVE_BUCKETS,
   BERRIZ_LIVE_BUCKETS,
-  logoLetterStyle,
-  logoStarStyle,
-  logoTitleStyle,
   type GroupFilter,
   type NoticePost,
   type SectionTab,
@@ -489,8 +486,6 @@ export function MobileView({
       className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
-      <div className="ambient-glow" aria-hidden="true" />
-      <div className="starlight-field" aria-hidden="true" />
       {stickyPlayer && playing ? (
         <div
           className={
@@ -771,7 +766,7 @@ export function MobileView({
                           />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="line-clamp-2 text-[13px] font-bold text-white" style={{ color: "#FFFFFF" }}>
+                          <span className="line-clamp-2 text-[13px] font-semibold text-white">
                             {splitTitleHashtags(video.title).title || video.title}
                           </span>
                           <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
@@ -807,19 +802,10 @@ export function MobileView({
               setHomeRefreshKey((key) => key + 1);
               onLogoHome();
             }}
-            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
-            style={logoTitleStyle(group, members)}
-            aria-label="IKAHIVE"
+            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none text-[15px] font-bold tracking-[0.12em] shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
+            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
           >
-            <span className="mobile-logo-ika" style={logoLetterStyle(group, members)}>
-              IKA
-            </span>
-            <span className="mobile-logo-hive" style={logoLetterStyle(group, members)}>
-              HIVE
-            </span>
-            <span className="mobile-logo-starpoint" style={logoStarStyle(group, members)} aria-hidden="true">
-              ✦
-            </span>
+            IKAHIVE
           </button>
           {searchOpen ? (
             <>
@@ -868,7 +854,7 @@ export function MobileView({
               }
               setSearchOpen(true);
             }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
           >
             <SearchMark className="h-4 w-4" />
           </button>
@@ -880,8 +866,8 @@ export function MobileView({
             onClick={() => handleTab("recent")}
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
               recentOnly
-                ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
-                : "border-white/10 bg-white/5 text-white hover:border-white/25 hover:bg-white/10"
+                ? "border-white/25 bg-white/12 text-white"
+                : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
             }`}
           >
             <ClockMark />
@@ -890,7 +876,7 @@ export function MobileView({
             type="button"
             aria-label="필터"
             onClick={() => setFilterOpen(true)}
-            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
+            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
           >
             필터
             {filterCount > 0 ? (
@@ -954,7 +940,7 @@ export function MobileView({
                 type="button"
                 onClick={item.toggle ?? item.clear}
                 className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-[11px] ${
-                  item.except ? "border-red-400/70 bg-white/8 text-red-200" : "border-white/15 bg-white/8 text-white"
+                  item.except ? "border-red-400/70 bg-white/8 text-red-200" : "border-white/15 bg-white/8 text-slate-100"
                 }`}
               >
                 {item.label}
@@ -1031,7 +1017,7 @@ export function MobileView({
                         <SafeThumbnail src={notice.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-[14px] font-semibold leading-5" style={{ color: "#FFFFFF" }}>{noticeTitle(notice)}</span>
+                        <span className="line-clamp-2 text-[14px] font-semibold leading-5">{noticeTitle(notice)}</span>
                         <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
                           <i className="inline-block h-2 w-2 rounded-full" style={{ background: BUCKET_COLORS.notice }} />
                           Notice · {notice.group ?? "그룹"} · {formatDate(notice.date)}
@@ -1290,7 +1276,7 @@ export function MobileView({
                 setViewMode("list");
                 setFilterOpen(false);
               }}
-              className="mt-2 flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold text-white"
+              className="mt-2 flex h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold text-slate-100"
             >
               전체 초기화
             </button>
@@ -1305,7 +1291,7 @@ export function MobileView({
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             {sheet.kind === "video" ? (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold" style={{ color: "#FFFFFF" }}>{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
+                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
                 <SheetAction
                   label={favoriteSet.has(sheet.video.video_id) ? "좋아요 해제" : "좋아요"}
                   onClick={() => onToggleFavorite(sheet.video.video_id)}
@@ -1326,7 +1312,7 @@ export function MobileView({
               </>
             ) : (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold" style={{ color: "#FFFFFF" }}>{noticeTitle(sheet.notice)}</p>
+                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{noticeTitle(sheet.notice)}</p>
                 <SheetAction label="공지 열기" onClick={() => { onOpenNotice(sheet.notice); setSheet(null); }} />
                 {sheet.notice.url ? <SheetAction label="원문 열기" href={sheet.notice.url} /> : null}
               </>
@@ -1544,7 +1530,7 @@ function MobilePlayerInfo({
     <div className="mobile-player-info relative w-full">
       <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-2.5 py-1.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="min-w-0 truncate text-[13px] leading-4 font-bold tracking-tight text-white">
+          <h2 className="min-w-0 truncate text-[13px] leading-4 font-semibold tracking-tight text-[var(--text)]">
             {title}
           </h2>
           <time className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
@@ -1638,7 +1624,7 @@ function VideoRow({
           <NewThumbBadge video={video} compact className="absolute top-1 right-1" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[14px] font-bold leading-5 text-white" style={{ color: "#FFFFFF" }}>
+          <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">
             {parsed.title || video.title}
           </span>
           <VideoMetaLine video={video} section={section} className="mt-1 min-w-0 flex-1 truncate text-[11px] text-slate-400" />
@@ -1716,7 +1702,7 @@ function VideoCard({
           ) : null}
           <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
-        <span className="mt-2 line-clamp-2 text-[14px] font-bold leading-5 text-white" style={{ color: "#FFFFFF" }}>{parsed.title || video.title}</span>
+        <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">{parsed.title || video.title}</span>
       </button>
       <div className="mt-1 flex items-center text-[11px] text-slate-400">
         <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-slate-400" />
@@ -1888,11 +1874,17 @@ function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-        active
-          ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
-          : "border-white/10 bg-white/5 text-white hover:border-white/25 hover:bg-white/10"
+        active ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
       }`}
-      style={{ color: "#FFFFFF" }}
+      style={
+        active && color
+          ? {
+              borderColor: color,
+              background: `color-mix(in srgb, ${color} 22%, transparent)`,
+              color: "#f8fafc",
+            }
+          : undefined
+      }
     >
       {color ? <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} /> : null}
       {children}
@@ -1922,11 +1914,10 @@ function TabButton({
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
       className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
-        active ? "text-white font-bold" : "text-white"
+        active ? "text-sky-200" : "text-slate-400"
       }`}
-      style={{ color: "#FFFFFF" }}
     >
-      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc,0_0_10px_#fda4af]" aria-hidden="true" /> : null}
+      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]" aria-hidden="true" /> : null}
       <TabIcon name={icon} filled={active || filled} />
       {lines ? (
         <span className="leading-tight text-center">
@@ -1961,7 +1952,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white") : "text-white"
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}
@@ -2054,7 +2045,7 @@ function SheetAction({
   href?: string;
   children?: React.ReactNode;
 }) {
-  const className = "flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[14px] text-white";
+  const className = "flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[14px] text-slate-100";
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
