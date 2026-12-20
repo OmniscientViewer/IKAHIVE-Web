@@ -1226,6 +1226,7 @@ export function Gallery({
   );
   const [year, setYear] = useState(initialYear || "all");
   const [query, setQuery] = useState(initialQuery);
+  const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
@@ -1451,8 +1452,8 @@ export function Gallery({
           setYearOpen(false);
           return;
         }
-        if (query && event.target === searchInputRef.current) {
-          setQuery("");
+        if (searchOpen) {
+          setSearchOpen(false);
           return;
         }
         if (playing) closePlayer("back");
@@ -1495,7 +1496,12 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, query, playing, isMobileViewport, releaseNotesOpen]);
+  }, [yearOpen, query, playing, isMobileViewport, releaseNotesOpen, searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen || isMobileViewport) return;
+    searchInputRef.current?.focus();
+  }, [searchOpen, isMobileViewport]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -2459,15 +2465,6 @@ export function Gallery({
         {focusMode ? null : (
           <div className="relative z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pb-6 backdrop-blur-xl">
             <div className={`mx-auto flex box-border w-full max-w-full flex-col gap-6 px-4 pt-6 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
-              <div className="archive-search-wrap box-border w-full max-w-xs">
-                <ArchiveSearch
-                  id={section === "contents" ? "content-title-search" : "live-title-search"}
-                  label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
-                  query={query}
-                  inputRef={searchInputRef}
-                  onQuery={setQuery}
-                />
-              </div>
               <div id="archive-explorer" className="flex justify-center" role="tablist" aria-label="상위 메뉴">
                 <div className="main-tab-row">
                   <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
@@ -2649,6 +2646,36 @@ export function Gallery({
                   <span className="toolbar-split" aria-hidden="true">
                     |
                   </span>
+                  <button
+                    type="button"
+                    aria-label="검색"
+                    aria-expanded={searchOpen}
+                    aria-pressed={Boolean(query)}
+                    title="검색"
+                    onClick={() => {
+                      if (searchOpen && !query) {
+                        setSearchOpen(false);
+                        return;
+                      }
+                      setSearchOpen((open) => !open);
+                    }}
+                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/10 ${query || searchOpen ? "is-active" : ""}`}
+                  >
+                    <SearchMark className="h-4 w-4" />
+                  </button>
+                  {searchOpen ? (
+                    <ArchiveSearch
+                      id={section === "contents" ? "content-title-search" : "live-title-search"}
+                      label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
+                      query={query}
+                      inputRef={searchInputRef}
+                      onQuery={setQuery}
+                      onClose={() => {
+                        setQuery("");
+                        setSearchOpen(false);
+                      }}
+                    />
+                  ) : null}
                   <button
                     type="button"
                     aria-label="좋아요"
@@ -3533,38 +3560,38 @@ function ArchiveSearch({
   query,
   inputRef,
   onQuery,
+  onClose,
 }: {
   id: string;
   label: string;
   query: string;
   inputRef: React.RefObject<HTMLInputElement | null>;
   onQuery: (value: string) => void;
+  onClose: () => void;
 }) {
   return (
-    <div className="archive-search box-border flex h-9 w-full max-w-xs items-center">
+    <div className="archive-search archive-search-toolbar box-border flex h-8 w-40 max-w-[12rem] items-center sm:w-48">
       <label className="sr-only" htmlFor={id}>
         {label}
       </label>
-      <SearchMark className="ml-1 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
       <input
         ref={inputRef}
         id={id}
         type="search"
         value={query}
         placeholder=""
+        autoFocus
         onChange={(event) => onQuery(event.target.value)}
-        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-base text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] md:text-[15px]"
+        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-[var(--text)] outline-none placeholder:text-[var(--text-muted)]"
       />
-      {query ? (
-        <button
-          type="button"
-          onClick={() => onQuery("")}
-          aria-label="검색어 지우기"
-          className="mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-        >
-          ✕
-        </button>
-      ) : null}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="검색 닫기"
+        className="mr-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+      >
+        ✕
+      </button>
     </div>
   );
 }
