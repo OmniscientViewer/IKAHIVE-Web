@@ -227,9 +227,7 @@ export function MobileView({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState<SheetTarget>(null);
   const [copied, setCopied] = useState(false);
-  const [shortsIndex, setShortsIndex] = useState(0);
   const lastScrollY = useRef(0);
-  const shortsScrollerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
   const [miniPlayer, setMiniPlayer] = useState(false);
@@ -342,20 +340,6 @@ export function MobileView({
       document.body.style.overflow = previous;
     };
   }, [stickyPlayer, miniPlayer, shortsOpen, filterOpen, sheet]);
-
-  useEffect(() => {
-    if (!shortsOpen || !playing) return;
-    const index = videos.findIndex((video) => video.video_id === playing.video_id);
-    setShortsIndex(index >= 0 ? index : 0);
-  }, [shortsOpen, playing, videos]);
-
-  useEffect(() => {
-    if (!shortsOpen) return;
-    const node = shortsScrollerRef.current;
-    if (!node) return;
-    const slide = node.querySelector<HTMLElement>(`[data-short-index="${shortsIndex}"]`);
-    slide?.scrollIntoView({ block: "start" });
-  }, [shortsOpen, shortsIndex]);
 
   function shareUrl(videoId: string) {
     const url = new URL(window.location.href);
@@ -1062,18 +1046,7 @@ export function MobileView({
       ) : null}
 
       {shortsOpen && playing ? (
-        <div
-          ref={shortsScrollerRef}
-          className="fixed inset-0 z-50 overflow-y-auto bg-black"
-          style={{ scrollSnapType: "y mandatory" }}
-          onScroll={(event) => {
-            const node = event.currentTarget;
-            const index = Math.round(node.scrollTop / node.clientHeight);
-            const next = videos[index];
-            if (next && next.video_id !== playing.video_id) onPlay(next);
-            setShortsIndex(index);
-          }}
-        >
+        <div className="fixed inset-0 z-50 overflow-hidden bg-black">
           <PlayerHomeLogo
             onClick={() => {
               setSearchOpen(false);
@@ -1156,22 +1129,12 @@ export function MobileView({
               </button>
             </span>
           </div>
-          {videos.map((video, index) => (
-            <section
-              key={video.video_id}
-              data-short-index={index}
-              className="relative flex h-[100dvh] snap-start snap-always items-center justify-center"
-            >
-              {video.video_id === playing.video_id ? (
-                <div ref={playerHostRef} title={video.title} className="h-full w-full" />
-              ) : (
-                <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} className="h-full w-full object-cover" />
-              )}
-              <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white">
-                {splitTitleHashtags(video.title).title || video.title}
-              </p>
-            </section>
-          ))}
+          <section className="relative flex h-[100dvh] items-center justify-center">
+            <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+            <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white">
+              {splitTitleHashtags(playing.title).title || playing.title}
+            </p>
+          </section>
         </div>
       ) : null}
 

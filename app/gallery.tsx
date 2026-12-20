@@ -1985,20 +1985,8 @@ export function Gallery({
         return;
       }
       if (!playing || isTypingTarget(event.target)) return;
-      if (
-        (event.key === "ArrowUp" || event.key === "ArrowDown") &&
-        !isMobileViewport &&
-        sectionRef.current === "shorts"
-      ) {
-        event.preventDefault();
-        const current = playingRef.current;
-        if (!current) return;
-        const index = filteredRef.current.findIndex((video) => video.video_id === current.video_id);
-        const next = index >= 0 ? filteredRef.current[index + (event.key === "ArrowUp" ? -1 : 1)] : null;
-        if (next) playVideo(next);
-        return;
-      }
       if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !isMobileViewport) {
+        if (sectionRef.current === "shorts") return;
         event.preventDefault();
         const current = playingRef.current;
         if (!current) return;
@@ -2081,28 +2069,6 @@ export function Gallery({
       document.documentElement.style.overflow = previousHtml;
     };
   }, [playing, section, shortsWidePlayer, isMobileViewport]);
-
-  useEffect(() => {
-    if (!playing || section !== "shorts" || isMobileViewport) return;
-    let locked = false;
-    function onWheel(event: WheelEvent) {
-      if (Math.abs(event.deltaY) < 8) return;
-      event.preventDefault();
-      if (locked) return;
-      locked = true;
-      const current = playingRef.current;
-      if (current) {
-        const index = filteredRef.current.findIndex((video) => video.video_id === current.video_id);
-        const next = index >= 0 ? filteredRef.current[index + (event.deltaY > 0 ? 1 : -1)] : null;
-        if (next) playVideo(next);
-      }
-      window.setTimeout(() => {
-        locked = false;
-      }, 480);
-    }
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => window.removeEventListener("wheel", onWheel);
-  }, [playing, section, isMobileViewport]);
 
   useEffect(() => {
     if (!searchOpen || isMobileViewport) return;
