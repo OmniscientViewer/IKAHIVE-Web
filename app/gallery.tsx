@@ -3856,7 +3856,7 @@ export function Gallery({
                       favoriteSet.has(playing.video_id) ? "is-active" : ""
                     }`}
                   >
-                    <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
+                    <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">좋아요</span>
                   </button>
                   <button
@@ -3992,7 +3992,7 @@ export function Gallery({
                         favoriteSet.has(playing.video_id) ? "is-active" : ""
                       }`}
                     >
-                      <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
+                      <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
                       <span className="fav-star-tip">좋아요</span>
                     </button>
                     <button
@@ -4118,11 +4118,11 @@ export function Gallery({
                         aria-pressed={favoriteSet.has(playing.video_id)}
                         title="좋아요"
                         onClick={() => toggleFavorite(playing.video_id)}
-                        className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
-                          favoriteSet.has(playing.video_id) ? "is-active text-[#f4a8b8]" : ""
+                        className={`fav-star-btn inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
+                          favoriteSet.has(playing.video_id) ? "is-active" : ""
                         }`}
                       >
-                        <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
+                        <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
                         좋아요
                       </button>
                       <button
@@ -4333,7 +4333,7 @@ export function Gallery({
                           onClick={() => toggleFavorite(video.video_id)}
                           className={`fav-star-btn player-fav-btn h-8 w-8 ${favoriteSet.has(video.video_id) ? "is-active" : ""}`}
                         >
-                          <HeartMark filled={favoriteSet.has(video.video_id)} className="h-4 w-4" />
+                          <LikeHeart filled={favoriteSet.has(video.video_id)} className="h-4 w-4" />
                           <span className="fav-star-tip">좋아요</span>
                         </button>
                         <button
@@ -4698,23 +4698,55 @@ function WatchProgress({ ratio, color }: { ratio: number; color: string }) {
 
 export function HeartMark({
   filled = false,
+  outlined = false,
   className = "h-5 w-5",
 }: {
   filled?: boolean;
+  outlined?: boolean;
   className?: string;
 }) {
+  const showStroke = !filled || outlined;
   return (
     <svg
       viewBox="0 0 24 24"
       className={className}
       fill={filled ? "currentColor" : "none"}
-      stroke="currentColor"
-      strokeWidth={filled ? 0 : 1.7}
+      stroke={showStroke ? "currentColor" : "none"}
+      strokeWidth={showStroke ? 1.7 : 0}
       strokeLinejoin="round"
       aria-hidden="true"
     >
       <path d="M12 20.35 10.55 19.03C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.54L12 20.35Z" />
     </svg>
+  );
+}
+
+export function LikeHeart({
+  filled,
+  className = "h-4 w-4",
+}: {
+  filled: boolean;
+  className?: string;
+}) {
+  const [popping, setPopping] = useState(false);
+  const wasFilled = useRef(filled);
+
+  useEffect(() => {
+    if (filled && !wasFilled.current) {
+      setPopping(true);
+      const timer = window.setTimeout(() => setPopping(false), 200);
+      wasFilled.current = filled;
+      return () => window.clearTimeout(timer);
+    }
+    wasFilled.current = filled;
+  }, [filled]);
+
+  return (
+    <HeartMark
+      filled={filled}
+      outlined={filled}
+      className={`${className}${filled ? " text-rose-500 fill-rose-500" : ""}${popping ? " like-heart-pop" : ""}`}
+    />
   );
 }
 

@@ -5,6 +5,7 @@ import {
   BookmarkMark,
   ClockMark,
   HeartMark,
+  LikeHeart,
   MegaphoneMark,
   NewThumbBadge,
   playerHashtags,
@@ -624,7 +625,7 @@ export function MobileView({
                   favoriteSet.has(playing.video_id) ? "is-active" : ""
                 }`}
               >
-                <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
+                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
                 <span className="fav-star-tip">좋아요</span>
               </button>
               <button
@@ -1274,7 +1275,7 @@ export function MobileView({
                   favoriteSet.has(playing.video_id) ? "is-active" : ""
                 }`}
               >
-                <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
+                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                 <span className="fav-star-tip">좋아요</span>
               </button>
               <button
@@ -1502,9 +1503,9 @@ function VideoRow({
           aria-label="좋아요"
           title="좋아요"
           onClick={onToggleFavorite}
-          className={`flex h-7 w-7 items-center justify-center ${favorite ? "text-[#f4a8b8]" : "text-slate-400"}`}
+          className={`fav-star-btn flex h-7 w-7 items-center justify-center ${favorite ? "is-active" : "text-slate-400"}`}
         >
-          <HeartMark filled={favorite} className="h-4 w-4" />
+          <LikeHeart filled={favorite} className="h-4 w-4" />
         </button>
         <button
           type="button"
@@ -1578,9 +1579,9 @@ function VideoCard({
             aria-label="좋아요"
             title="좋아요"
             onClick={onToggleFavorite}
-            className={`flex h-8 w-8 items-center justify-center ${favorite ? "text-[#f4a8b8]" : "text-slate-400"}`}
+            className={`fav-star-btn flex h-8 w-8 items-center justify-center ${favorite ? "is-active" : "text-slate-400"}`}
           >
-            <HeartMark filled={favorite} className="h-4 w-4" />
+            <LikeHeart filled={favorite} className="h-4 w-4" />
           </button>
           <button
             type="button"

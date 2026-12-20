@@ -993,6 +993,31 @@
     0 0 10px rgb(251 207 232 / 0.16);
 }
 
+.fav-star-btn.is-active,
+.fav-star-btn.player-fav-btn.is-active {
+  color: #f43f5e;
+  border-color: rgb(244 63 94 / 0.28);
+  background: transparent;
+  box-shadow: none;
+}
+
+.like-heart-pop {
+  transform-origin: center;
+  animation: like-heart-pop 200ms ease-out;
+}
+
+@keyframes like-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 .icon-tool.fav-star-btn.is-active {
   border: 1px solid rgb(244 168 184 / 0.42);
   border-radius: 9999px;
