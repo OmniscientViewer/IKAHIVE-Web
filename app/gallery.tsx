@@ -3370,6 +3370,7 @@ export function Gallery({
   }
 
   function playVideo(video: Video) {
+    stopActiveHoverPreview?.();
     const opening = !playingRef.current;
     resumeRef.current = video.video_id;
     rememberRecent(video.video_id);
@@ -4729,33 +4730,14 @@ export function Gallery({
                     }`}
                   >
                     <button type="button" onClick={() => playVideo(video)} className="block w-full text-left">
-                      <div
-                        className={`video-thumb-frame relative ${
-                          section === "shorts" ? "aspect-[9/16]" : "aspect-video"
-                        }`}
-                      >
-                        <ThumbnailImage
-                          video={video}
-                          loading="lazy"
-                          className="video-thumb h-full w-full object-cover"
-                        />
-                        <span className="absolute top-2.5 left-2.5">
-                          <ThumbBadge kind={thumbKindFor(video, section)} />
-                        </span>
-                        <NewThumbBadge video={video} className="absolute top-2.5 right-2.5" />
-                        <span className="video-play pointer-events-none absolute top-1/2 left-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md">
-                          <PlayMark />
-                        </span>
-                        {duration ? (
-                          <span className="thumb-badge thumb-badge-duration absolute right-2 bottom-2">
-                            {duration}
-                          </span>
-                        ) : null}
-                        <WatchProgress
-                          ratio={ratio}
-                          color={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
-                        />
-                      </div>
+                      <HoverPreviewThumb
+                        video={video}
+                        shorts={section === "shorts"}
+                        duration={duration}
+                        ratio={ratio}
+                        progressColor={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
+                        badgeKind={thumbKindFor(video, section)}
+                      />
                       {tagOnly ? (
                         <div className="mt-3.5 min-h-[3rem]">
                           <HashTags tags={parsed.tags} limit={4} />
@@ -4850,6 +4832,198 @@ export function Gallery({
     />
     <CopyLinkToast show={linkCopied} />
     </>
+  );
+}
+
+let stopActiveHoverPreview: (() => void) | null = null;
+
+function claimHoverPreview(stop: () => void) {
+  if (stopActiveHoverPreview && stopActiveHoverPreview !== stop) {
+    stopActiveHoverPreview();
+  }
+  stopActiveHoverPreview = stop;
+}
+
+function releaseHoverPreview(stop: () => void) {
+  if (stopActiveHoverPreview === stop) stopActiveHoverPreview = null;
+}
+
+function previewEmbedUrl(videoId: string) {
+  const origin = typeof window === "undefined" ? "" : encodeURIComponent(window.location.origin);
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&loop=0&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=${origin}`;
+}
+
+function postPreviewCommand(iframe: HTMLIFrameElement | null, func: "mute" | "unMute" | "setVolume") {
+  if (!iframe?.contentWindow) return;
+  const args = func === "setVolume" ? [100] : [];
+  iframe.contentWindow.postMessage(
+    JSON.stringify({ event: "command", func, args }),
+    "https://www.youtube-nocookie.com",
+  );
+}
+
+function destroyPreviewIframe(iframe: HTMLIFrameElement | null) {
+  if (!iframe) return;
+  iframe.src = "";
+}
+
+function HoverPreviewThumb({
+  video,
+  shorts,
+  duration,
+  ratio,
+  progressColor,
+  badgeKind,
+}: {
+  video: Video;
+  shorts: boolean;
+  duration: string | null;
+  ratio: number;
+  progressColor: string;
+  badgeKind: ThumbKind;
+}) {
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const hoverTimerRef = useRef<number | null>(null);
+  const stopTimerRef = useRef<number | null>(null);
+  const [previewing, setPreviewing] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const previewingRef = useRef(false);
+  const mutedRef = useRef(true);
+
+  const clearTimers = useCallback(() => {
+    if (hoverTimerRef.current != null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    if (stopTimerRef.current != null) {
+      window.clearTimeout(stopTimerRef.current);
+      stopTimerRef.current = null;
+    }
+  }, []);
+
+  const stopPreview = useCallback(() => {
+    clearTimers();
+    destroyPreviewIframe(iframeRef.current);
+    iframeRef.current = null;
+    previewingRef.current = false;
+    mutedRef.current = true;
+    setPreviewing(false);
+    setMuted(true);
+    releaseHoverPreview(stopPreview);
+  }, [clearTimers]);
+
+  const startPreview = useCallback(() => {
+    claimHoverPreview(stopPreview);
+    previewingRef.current = true;
+    mutedRef.current = true;
+    setMuted(true);
+    setPreviewing(true);
+    stopTimerRef.current = window.setTimeout(stopPreview, 20000);
+  }, [stopPreview]);
+
+  useEffect(() => {
+    return () => {
+      stopPreview();
+    };
+  }, [stopPreview]);
+
+  const applyMute = useCallback((nextMuted: boolean) => {
+    mutedRef.current = nextMuted;
+    setMuted(nextMuted);
+    const iframe = iframeRef.current;
+    if (!nextMuted) postPreviewCommand(iframe, "setVolume");
+    postPreviewCommand(iframe, nextMuted ? "mute" : "unMute");
+    window.setTimeout(() => {
+      if (!previewingRef.current) return;
+      if (!nextMuted) postPreviewCommand(iframeRef.current, "setVolume");
+      postPreviewCommand(iframeRef.current, nextMuted ? "mute" : "unMute");
+    }, 160);
+  }, []);
+
+  const onPreviewLoad = useCallback(() => {
+    const iframe = iframeRef.current;
+    iframe?.contentWindow?.postMessage(
+      JSON.stringify({ event: "listening", id: video.video_id, channel: "widget" }),
+      "https://www.youtube-nocookie.com",
+    );
+    postPreviewCommand(iframe, "mute");
+  }, [video.video_id]);
+
+  return (
+    <div
+      className={`video-thumb-frame relative ${shorts ? "aspect-[9/16]" : "aspect-video"} ${
+        previewing ? "is-previewing" : ""
+      }`}
+      onMouseEnter={() => {
+        if (hoverTimerRef.current != null) window.clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = window.setTimeout(startPreview, 500);
+      }}
+      onMouseLeave={() => {
+        stopPreview();
+      }}
+    >
+      <ThumbnailImage
+        video={video}
+        loading="lazy"
+        className="video-thumb h-full w-full object-cover"
+      />
+      {previewing ? (
+        <iframe
+          ref={iframeRef}
+          className="hover-preview-frame"
+          src={previewEmbedUrl(video.video_id)}
+          title=""
+          allow="autoplay; encrypted-media; picture-in-picture"
+          tabIndex={-1}
+          onLoad={onPreviewLoad}
+        />
+      ) : null}
+      <span className={`absolute top-2.5 left-2.5 ${previewing ? "hover-preview-hide" : ""}`}>
+        <ThumbBadge kind={badgeKind} />
+      </span>
+      <NewThumbBadge
+        video={video}
+        className={`absolute top-2.5 right-2.5 ${previewing ? "hover-preview-hide" : ""}`}
+      />
+      <span className="video-play pointer-events-none absolute top-1/2 left-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md">
+        <PlayMark />
+      </span>
+      {duration ? (
+        <span
+          className={`thumb-badge thumb-badge-duration absolute right-2 bottom-2 ${
+            previewing ? "hover-preview-hide" : ""
+          }`}
+        >
+          {duration}
+        </span>
+      ) : null}
+      <WatchProgress ratio={ratio} color={progressColor} />
+      {previewing ? (
+        <span
+          role="button"
+          tabIndex={0}
+          className="hover-preview-mute"
+          aria-label={muted ? "미리보기 소리 켜기" : "미리보기 소리 끄기"}
+          onMouseDown={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            applyMute(!mutedRef.current);
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            event.stopPropagation();
+            applyMute(!mutedRef.current);
+          }}
+        >
+          {muted ? "[🔇]" : "[🔊]"}
+        </span>
+      ) : null}
+    </div>
   );
 }
 
@@ -5131,7 +5305,7 @@ function YearOption({
 function WatchProgress({ ratio, color }: { ratio: number; color: string }) {
   if (ratio <= 0) return null;
   return (
-    <span className="absolute right-0 bottom-0 left-0 h-[2.5px] bg-black/20">
+    <span className="watch-progress absolute right-0 bottom-0 left-0 h-[2.5px] bg-black/20">
       <span
         className="block h-full"
         style={{ width: `${ratio}%`, background: color, boxShadow: `0 0 8px ${color}` }}
