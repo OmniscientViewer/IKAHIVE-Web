@@ -6,6 +6,7 @@ import {
   HeartMark,
   HomeMark,
   MegaphoneMark,
+  PlayerCloseButton,
   PlayerHomeLogo,
   NewThumbBadge,
   PlayerInfoPanel,
@@ -425,7 +426,7 @@ export function MobileView({
         <div
           className={
             cinema
-              ? "fixed inset-0 z-50 h-[100dvh] w-screen bg-black"
+              ? "fixed inset-0 z-50 flex h-[100dvh] w-screen flex-col bg-black"
               : miniPlayer
                 ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
                 : "fixed inset-x-0 top-0 z-40 overflow-y-auto bg-[#11131F] pt-[env(safe-area-inset-top)]"
@@ -477,10 +478,43 @@ export function MobileView({
               : undefined
           }
         >
+          {!miniPlayer ? (
+            <div
+              className={`mb-3 flex items-center justify-between ${
+                cinema ? "pt-[calc(0.5rem+env(safe-area-inset-top))]" : "pt-2"
+              }`}
+            >
+              <PlayerHomeLogo
+                onClick={() => {
+                  setSearchOpen(false);
+                  setFilterOpen(false);
+                  setSheet(null);
+                  onLogoHome();
+                }}
+              />
+              <span className="inline-flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="홈으로"
+                  title="홈으로"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setFilterOpen(false);
+                    setSheet(null);
+                    onLogoHome();
+                  }}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md"
+                >
+                  <HomeMark className="h-4 w-4" />
+                </button>
+                <PlayerCloseButton onClick={onClosePlayer} />
+              </span>
+            </div>
+          ) : null}
           <div
             className={
               cinema
-                ? "relative h-full w-full bg-black"
+                ? "relative min-h-0 w-full flex-1 bg-black"
                 : miniPlayer
                   ? "relative h-full w-full bg-black"
                   : "relative aspect-video w-full bg-black"
@@ -505,43 +539,12 @@ export function MobileView({
               </>
             ) : (
               <>
-                <PlayerHomeLogo
-                  onClick={() => {
-                    setSearchOpen(false);
-                    setFilterOpen(false);
-                    setSheet(null);
-                    onLogoHome();
-                  }}
-                  className="absolute top-2 left-2 z-10"
-                />
-                <button
-                  type="button"
-                  aria-label="홈으로"
-                  title="홈으로"
-                  onClick={() => {
-                    setSearchOpen(false);
-                    setFilterOpen(false);
-                    setSheet(null);
-                    onLogoHome();
-                  }}
-                  className="absolute top-2 right-12 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md"
-                >
-                  <HomeMark className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="플레이어 닫기"
-                  onClick={onClosePlayer}
-                  className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[15px] text-white"
-                >
-                  ✕
-                </button>
                 <button
                   type="button"
                   aria-label="팝업 플레이어"
                   title="팝업 플레이어"
                   onClick={() => setMiniPlayer(true)}
-                  className="absolute top-2 right-[5.5rem] z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
+                  className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <rect x="3.5" y="5" width="17" height="14" rx="2" />
@@ -1100,38 +1103,39 @@ export function MobileView({
       ) : null}
 
       {shortsOpen && playing ? (
-        <div className="fixed inset-0 z-50 overflow-hidden bg-black">
-          <PlayerHomeLogo
-            onClick={() => {
-              setSearchOpen(false);
-              setFilterOpen(false);
-              setSheet(null);
-              onLogoHome();
-            }}
-            className="fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-3 z-10"
-          />
-          <button
-            type="button"
-            aria-label="홈으로"
-            title="홈으로"
-            onClick={() => {
-              setSearchOpen(false);
-              setFilterOpen(false);
-              setSheet(null);
-              onLogoHome();
-            }}
-            className="fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-14 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md"
-          >
-            <HomeMark className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="쇼츠 닫기"
-            onClick={onClosePlayer}
-            className="fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white"
-          >
-            ✕
-          </button>
+        <div
+          className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-black"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) onClosePlayer();
+          }}
+        >
+          <div className="mb-3 flex shrink-0 items-center justify-between pt-[calc(0.75rem+env(safe-area-inset-top))]">
+            <PlayerHomeLogo
+              onClick={() => {
+                setSearchOpen(false);
+                setFilterOpen(false);
+                setSheet(null);
+                onLogoHome();
+              }}
+            />
+            <span className="inline-flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="홈으로"
+                title="홈으로"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setFilterOpen(false);
+                  setSheet(null);
+                  onLogoHome();
+                }}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md"
+              >
+                <HomeMark className="h-4 w-4" />
+              </button>
+              <PlayerCloseButton onClick={onClosePlayer} label="쇼츠 닫기" />
+            </span>
+          </div>
           <div className="fixed right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-3 z-10 flex items-center justify-between gap-2">
             <button
               type="button"
@@ -1183,7 +1187,7 @@ export function MobileView({
               </button>
             </span>
           </div>
-          <section className="relative flex h-[100dvh] items-center justify-center">
+          <section className="relative flex min-h-0 flex-1 items-center justify-center">
             <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
             <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white">
               {splitTitleHashtags(playing.title).title || playing.title}

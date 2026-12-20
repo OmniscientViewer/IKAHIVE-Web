@@ -3674,22 +3674,36 @@ export function Gallery({
         className={`relative z-10 mx-auto mt-6 box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
           playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
         } ${homeRefreshKey ? "home-refresh-in" : ""}`}
+        onClick={
+          playing
+            ? (event) => {
+                if (event.target === event.currentTarget) closePlayer("back");
+              }
+            : undefined
+        }
       >
         {viewingNotice ? (
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-hidden bg-[#11131F]">
-              <PlayerHomeLogo onClick={resetHomeFromLogo} className="absolute top-4 left-4 z-10" />
-              <button
-                type="button"
-                aria-label="플레이어 닫기"
-                onClick={() => closePlayer("back")}
-                className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-[15px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+            <div
+              className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-hidden bg-[#11131F]"
+              onClick={(event) => {
+                if (event.target === event.currentTarget) closePlayer("back");
+              }}
+            >
+              <section
+                className="flex items-end justify-center gap-4"
+                aria-label="재생 중인 쇼츠"
+                onClick={(event) => {
+                  if (event.target === event.currentTarget) closePlayer("back");
+                }}
               >
-                ✕
-              </button>
-              <section className="flex items-end justify-center gap-4" aria-label="재생 중인 쇼츠">
+                <div className="relative">
+                  <div className="absolute inset-x-0 bottom-full mb-3 flex items-center justify-between">
+                    <PlayerHomeLogo onClick={resetHomeFromLogo} />
+                    <PlayerCloseButton onClick={() => closePlayer("back")} />
+                  </div>
                 <div className="shorts-portrait-player relative aspect-[9/16] h-[84vh] max-h-[820px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
                   {shortsStarted ? null : (
                     <SafeThumbnail
@@ -3762,6 +3776,7 @@ export function Gallery({
                       </div>
                     ) : null}
                   </div>
+                </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <PlayerHomeButton onClick={resetHomeFromLogo} />
@@ -3857,12 +3872,15 @@ export function Gallery({
             </div>
           ) : (
           <div className="relative mx-auto mb-6 w-full">
+            <div className="mb-3 flex items-center justify-between">
+              <PlayerHomeLogo onClick={resetHomeFromLogo} />
+              <PlayerCloseButton onClick={() => closePlayer("back")} />
+            </div>
             <section
               className="surface-card overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
               aria-label="재생 중인 영상"
             >
               <div className="relative aspect-video bg-black">
-                <PlayerHomeLogo onClick={resetHomeFromLogo} className="absolute top-3 left-3 z-[4]" />
                 {section === "shorts" && !shortsStarted ? (
                   <SafeThumbnail
                     videoId={playing.video_id}
@@ -3904,14 +3922,6 @@ export function Gallery({
                       className="player-fav-btn"
                       iconClassName="h-[16px] w-[16px]"
                     />
-                    <button
-                      type="button"
-                      aria-label="플레이어 닫기"
-                      onClick={() => closePlayer("back")}
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-[14px] text-[var(--text-muted)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
-                    >
-                      ✕
-                    </button>
                   </div>
                   <button
                     type="button"
@@ -4544,6 +4554,25 @@ export function HomeMark({ className = "h-4 w-4" }: { className?: string }) {
       <path d="M7 10.6V19h10v-8.4" />
       <path d="M10.2 19v-4.4h3.6V19" />
     </svg>
+  );
+}
+
+export function PlayerCloseButton({
+  onClick,
+  label = "플레이어 닫기",
+}: {
+  onClick: () => void;
+  label?: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[15px] text-white transition hover:border-rose-400/50 hover:bg-rose-500/25"
+    >
+      ✕
+    </button>
   );
 }
 
