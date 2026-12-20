@@ -310,40 +310,33 @@ export function VideoMetaLine({
   const names = memberNames(video);
   const channel = videoChannelName(video);
   const kind = videoCategoryMeta(video, section);
+  const dateText = video.date?.trim() ? formatDate(video.date) : "";
+  const memberText = names.join(", ");
+  const leading = [kind.label, names.length > 0 ? memberText : "", channel, dateText].filter(Boolean);
   return (
-    <span className={`flex min-w-0 items-center gap-x-1.5 ${className}`}>
+    <span className={`flex min-w-0 flex-1 items-center gap-x-1.5 truncate ${className}`}>
       <i className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: kind.color }} aria-hidden="true" />
-      <span className="shrink-0">{kind.label}</span>
-      {names.length > 0 ? (
-        <>
-          <span aria-hidden="true">·</span>
-          {onMember ? (
-            <span className="flex min-w-0 items-center gap-x-1 truncate">
-              {names.map((name, index) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => onMember(name)}
-                  className="truncate text-inherit transition hover:text-[var(--text)]"
-                >
-                  {index > 0 ? ", " : ""}
-                  {name}
-                </button>
-              ))}
-            </span>
-          ) : (
-            <span className="truncate">{names.join(", ")}</span>
-          )}
-        </>
-      ) : null}
-      {channel ? (
-        <>
-          <span aria-hidden="true">·</span>
-          <span className="min-w-0 truncate">{channel}</span>
-        </>
-      ) : null}
-      <span aria-hidden="true">·</span>
-      <span className="shrink-0">{formatDate(video.date)}</span>
+      {onMember && names.length > 0 ? (
+        <span className="min-w-0 truncate">
+          {kind.label}
+          {" · "}
+          {names.map((name, index) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => onMember(name)}
+              className="text-inherit transition hover:text-[var(--text)]"
+            >
+              {index > 0 ? ", " : ""}
+              {name}
+            </button>
+          ))}
+          {channel ? ` · ${channel}` : ""}
+          {dateText ? ` · ${dateText}` : ""}
+        </span>
+      ) : (
+        <span className="min-w-0 truncate">{leading.join(" · ")}</span>
+      )}
     </span>
   );
 }
@@ -3496,9 +3489,9 @@ export function Gallery({
                         </h2>
                       )}
                     </button>
-                    <p className="mt-1.5 flex items-center gap-x-1.5 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
-                      <VideoMetaLine video={video} section={section} onMember={jumpToBadge} className="min-w-0 flex-1" />
-                      <span className="ml-auto inline-flex shrink-0 items-center gap-1">
+                    <p className="mt-1.5 flex items-center pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                      <VideoMetaLine video={video} section={section} onMember={jumpToBadge} className="min-w-0 flex-1 truncate" />
+                      <span className="ml-2 inline-flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           aria-label="좋아요"

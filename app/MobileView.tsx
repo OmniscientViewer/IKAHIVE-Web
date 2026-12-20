@@ -1195,7 +1195,7 @@ function VideoRow({
           <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">
             {parsed.title || video.title}
           </span>
-          <VideoMetaLine video={video} section={section} className="mt-1 truncate text-[11px] text-slate-400" />
+          <VideoMetaLine video={video} section={section} className="mt-1 min-w-0 flex-1 truncate text-[11px] text-slate-400" />
         </span>
       </button>
       <span className="mt-1 flex shrink-0 flex-col items-center">
@@ -1259,9 +1259,9 @@ function VideoCard({
         </span>
         <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">{parsed.title || video.title}</span>
       </button>
-      <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div className="mt-1 flex items-center text-[11px] text-slate-400">
         <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-slate-400" />
-        <span className="flex shrink-0 items-center">
+        <span className="ml-2 flex shrink-0 items-center">
           <button
             type="button"
             aria-label="좋아요"
