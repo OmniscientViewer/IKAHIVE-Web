@@ -174,6 +174,7 @@ export function MobileView({
   onLogoHome,
   onOpenReleaseNotes,
   playerChromeVisible,
+  playerHoverShield,
 }: {
   section: SectionTab;
   query: string;
@@ -241,6 +242,7 @@ export function MobileView({
   onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
   playerChromeVisible: boolean;
+  playerHoverShield: boolean;
 }) {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -548,7 +550,7 @@ export function MobileView({
                 }}
               />
             </div>
-            {!miniPlayer && !regularChromeVisible ? (
+            {!miniPlayer && (!regularChromeVisible || playerHoverShield) ? (
               <div className="absolute inset-0 z-[5]" aria-hidden="true" />
             ) : null}
             {miniPlayer && !cinema ? (
@@ -1233,7 +1235,7 @@ export function MobileView({
                 if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
               }}
             />
-            {!shortsChromeVisible ? (
+            {!shortsChromeVisible || playerHoverShield ? (
               <div className="absolute inset-0 z-[5]" aria-hidden="true" />
             ) : null}
             <div

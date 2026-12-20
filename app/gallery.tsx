@@ -1907,7 +1907,9 @@ export function Gallery({
   const [shortsEmbedAutoplay, setShortsEmbedAutoplay] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
   const [playerChromeVisible, setPlayerChromeVisible] = useState(true);
+  const [playerHoverShield, setPlayerHoverShield] = useState(false);
   const [playerActive, setPlayerActive] = useState(false);
+  const playerChromeVisibleRef = useRef(true);
   const shortsPlayRequestedRef = useRef(false);
   const shortsLastTimeRef = useRef(0);
   const listScrollRef = useRef(0);
@@ -2183,6 +2185,8 @@ export function Gallery({
     setShortsEmbedAutoplay(false);
     setShortsMetaVisible(false);
     setPlayerChromeVisible(true);
+    setPlayerHoverShield(false);
+    playerChromeVisibleRef.current = true;
     setPlayerActive(false);
     shortsPlayRequestedRef.current = false;
     shortsLastTimeRef.current = 0;
@@ -2191,42 +2195,63 @@ export function Gallery({
   useEffect(() => {
     const shortsWaiting =
       section === "shorts" && !isMobileViewport && !shortsStarted;
+    const setFrameInteractive = (interactive: boolean) => {
+      const frame = playerHostRef.current?.querySelector("iframe");
+      if (frame) frame.style.pointerEvents = interactive ? "" : "none";
+    };
     if (!playing || !playerActive || shortsWaiting || regularDetailsOpen) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
       setPlayerChromeVisible(true);
+      setPlayerHoverShield(false);
+      playerChromeVisibleRef.current = true;
+      setFrameInteractive(true);
       return;
     }
     const releaseFocus = () => {
       const active = document.activeElement;
       if (active instanceof HTMLElement) active.blur();
       playerHostRef.current?.querySelector("iframe")?.blur();
+      window.focus();
+    };
+    const hideChrome = () => {
+      setShortsMetaVisible(false);
+      setPlayerChromeVisible(false);
+      setPlayerHoverShield(false);
+      playerChromeVisibleRef.current = false;
+      setFrameInteractive(false);
+      releaseFocus();
+      window.requestAnimationFrame(() => {
+        setPlayerHoverShield(true);
+        releaseFocus();
+      });
     };
     setShortsMetaVisible(true);
     setPlayerChromeVisible(true);
+    setPlayerHoverShield(false);
+    playerChromeVisibleRef.current = true;
+    setFrameInteractive(true);
     releaseFocus();
-    let hideTimer = window.setTimeout(() => {
-      setShortsMetaVisible(false);
-      setPlayerChromeVisible(false);
-      releaseFocus();
-    }, 1500);
+    let hideTimer = window.setTimeout(hideChrome, 1500);
     const revealChrome = () => {
       setShortsMetaVisible(true);
       setPlayerChromeVisible(true);
+      setPlayerHoverShield(false);
+      playerChromeVisibleRef.current = true;
+      setFrameInteractive(true);
       window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(() => {
-        setShortsMetaVisible(false);
-        setPlayerChromeVisible(false);
-        releaseFocus();
-      }, 1500);
+      hideTimer = window.setTimeout(hideChrome, 1500);
     };
     window.addEventListener("mousemove", revealChrome);
     window.addEventListener("pointermove", revealChrome);
     window.addEventListener("touchstart", revealChrome);
+    window.addEventListener("touchmove", revealChrome);
     return () => {
       window.clearTimeout(hideTimer);
       window.removeEventListener("mousemove", revealChrome);
       window.removeEventListener("pointermove", revealChrome);
       window.removeEventListener("touchstart", revealChrome);
+      window.removeEventListener("touchmove", revealChrome);
+      setFrameInteractive(true);
     };
   }, [playing, section, isMobileViewport, shortsStarted, playerActive, regularDetailsOpen]);
 
@@ -2400,6 +2425,7 @@ export function Gallery({
               );
               frame.setAttribute("allowfullscreen", "true");
               frame.setAttribute("playsinline", "1");
+              frame.style.pointerEvents = playerChromeVisibleRef.current ? "" : "none";
             }
             if (sectionRef.current !== "shorts") event.target.playVideo();
             else if (shortsPlayRequestedRef.current) event.target.playVideo();
@@ -3398,6 +3424,7 @@ export function Gallery({
         onLogoHome={resetHomeFromLogo}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
         playerChromeVisible={playerChromeVisible}
+        playerHoverShield={playerHoverShield}
       />
       <ReleaseNotesModal
         open={releaseNotesOpen}
@@ -3865,7 +3892,7 @@ export function Gallery({
                       <span className="shorts-play-btn">▶</span>
                     </button>
                   )}
-                  {shortsStarted && !playerChromeVisible ? (
+                  {shortsStarted && (!playerChromeVisible || playerHoverShield) ? (
                     <div className="absolute inset-0 z-[4]" aria-hidden="true" />
                   ) : null}
                 </div>
@@ -4027,7 +4054,7 @@ export function Gallery({
                         <span className="shorts-play-btn">▶</span>
                       </button>
                     ) : null}
-                    {!playerChromeVisible ? (
+                    {!playerChromeVisible || playerHoverShield ? (
                       <div className="absolute inset-0 z-[4]" aria-hidden="true" />
                     ) : null}
                   </div>
