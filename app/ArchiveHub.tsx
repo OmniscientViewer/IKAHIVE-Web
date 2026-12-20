@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
+import type { AwardsArchive, ChartEntry, ChartRankings, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, Video } from "./gallery";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
@@ -130,6 +130,68 @@ function YoutubePlayMark() {
   );
 }
 
+function MelonMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="24" height="24" rx="7" fill="#00CD3C" />
+      <path fill="#ffffff" d="M7.2 16.8V7.2h2.3l2.5 5.4 2.5-5.4h2.3v9.6h-2.1v-5.5l-2.2 4.8h-1.1L9.3 11.3v5.5H7.2z" />
+    </svg>
+  );
+}
+
+function SpotifyMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#1DB954" />
+      <path
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        d="M6.4 9.2c3.8-1.2 8.3-.8 11.4.8M6.8 12.2c3.2-1 7.1-.7 9.8.8M7.3 15.1c2.6-.8 5.7-.5 8 .7"
+      />
+    </svg>
+  );
+}
+
+function PlatformIconLinks({ query }: { query: string }) {
+  const q = encodeURIComponent(query);
+  return (
+    <span className="hub-links">
+      <a
+        className="hub-brand is-melon"
+        href={`https://www.melon.com/search/total/index.htm?q=${q}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Melon"
+        title="Melon"
+      >
+        <MelonMark />
+      </a>
+      <a
+        className="hub-brand is-spotify"
+        href={`https://open.spotify.com/search/${q}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Spotify"
+        title="Spotify"
+      >
+        <SpotifyMark />
+      </a>
+      <a
+        className="hub-brand is-youtube"
+        href={`https://music.youtube.com/search?q=${q}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="YouTube"
+        title="YouTube"
+      >
+        <YoutubePlayMark />
+      </a>
+    </span>
+  );
+}
+
 function YoutubeOriginLink({ href }: { href: string }) {
   return (
     <a
@@ -204,42 +266,69 @@ function DeltaMeta({ track }: { track: MvViewTrack }) {
 }
 
 function AlbumLinks({ album }: { album: HubAlbum }) {
-  const q = encodeURIComponent(`${album.group} ${album.title}`);
-  return (
-    <span className="hub-links">
-      <a href={`https://www.melon.com/search/total/index.htm?q=${q}`} target="_blank" rel="noreferrer">
-        Melon ↗
-      </a>
-      <a href={`https://open.spotify.com/search/${q}`} target="_blank" rel="noreferrer">
-        Spotify ↗
-      </a>
-      <a href={`https://music.youtube.com/search?q=${q}`} target="_blank" rel="noreferrer">
-        YouTube ↗
-      </a>
-    </span>
-  );
+  return <PlatformIconLinks query={`${album.group} ${album.title}`} />;
 }
 
 function TrackLinks({ album, title }: { album: HubAlbum; title: string }) {
-  const q = encodeURIComponent(`${album.group} ${title}`);
+  return <PlatformIconLinks query={`${album.group} ${title}`} />;
+}
+
+function coverForTitle(archive: MusicArchive, group: string, title: string) {
+  const album =
+    archive.albums.find((item) => item.group === group && item.tracks.some((track) => track.title === title || track.title.startsWith(title))) ??
+    archive.albums.find((item) => item.group === group && item.title === title);
+  return album?.cover || FALLBACK_COVER;
+}
+
+function rankSparkPoints(history: number[]) {
+  const values = history.filter((value) => Number.isFinite(value) && value > 0);
+  if (values.length < 2) return "0,12 40,12";
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(1, max - min);
+  return values
+    .map((value, index) => {
+      const x = (index / (values.length - 1)) * 40;
+      const y = 2 + ((value - min) / span) * 12;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+
+function RankDelta({ entry }: { entry: ChartEntry | null }) {
+  if (!entry) return <em className="hub-delta is-flat">차트 밖</em>;
+  const tone = entry.change === "up" ? "is-up" : entry.change === "down" ? "is-down" : "is-flat";
+  const label =
+    entry.change === "new"
+      ? "NEW"
+      : entry.delta === 0
+        ? "보합"
+        : `${entry.change === "up" ? "▲" : "▼"} ${entry.delta}`;
+  const history = entry.history && entry.history.length > 1 ? entry.history : [entry.previous_rank ?? entry.rank, entry.rank];
   return (
-    <span className="hub-links">
-      <a href={`https://www.melon.com/search/total/index.htm?q=${q}`} target="_blank" rel="noreferrer">
-        Melon ↗
-      </a>
-      <a href={`https://open.spotify.com/search/${q}`} target="_blank" rel="noreferrer">
-        Spotify ↗
-      </a>
-      <a href={`https://www.youtube.com/results?search_query=${q}`} target="_blank" rel="noreferrer">
-        YouTube ↗
-      </a>
-    </span>
+    <em className={`hub-delta ${tone}`}>
+      <span>{label}</span>
+      <svg className="hub-spark" viewBox="0 0 40 16" aria-hidden="true">
+        <polyline fill="none" stroke="currentColor" strokeWidth="1.5" points={rankSparkPoints(history)} />
+      </svg>
+    </em>
   );
 }
+
+const CHART_PLATFORMS = [
+  ["melon", "Melon"],
+  ["youtube", "YouTube Music"],
+  ["flo", "FLO"],
+  ["bugs", "Bugs"],
+  ["spotify", "Spotify"],
+] as const;
+
+type ChartPlatformId = (typeof CHART_PLATFORMS)[number][0];
 
 export function MusicArchiveView({
   archive,
   views,
+  charts,
   videos,
   group,
   members,
@@ -250,6 +339,7 @@ export function MusicArchiveView({
 }: {
   archive: MusicArchive;
   views: MvViews;
+  charts: ChartRankings;
   videos: Video[];
   group: GroupFilter;
   members: string[];
@@ -263,6 +353,7 @@ export function MusicArchiveView({
   const [order, setOrder] = useState<"newest" | "oldest">("newest");
   const [photoTab, setPhotoTab] = useState<"all" | "jacket" | "concept" | "activity">("all");
   const [photoMember, setPhotoMember] = useState<string | null>(null);
+  const [songPlatform, setSongPlatform] = useState<Record<string, ChartPlatformId>>({});
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
   const scopeKey = `${hubGroup}:${hubMember ?? ""}`;
@@ -299,6 +390,32 @@ export function MusicArchiveView({
     .filter((track) => !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
     .sort((a, b) => b.released.localeCompare(a.released) || a.title.localeCompare(b.title));
 
+  const chartSongs = (() => {
+    const songs = new Map<string, { title: string; group: HubGroup; platforms: Partial<Record<ChartPlatformId, ChartEntry>> }>();
+    for (const board of charts.charts) {
+      const platform = CHART_PLATFORMS.find(([id]) => id === board.id)?.[0];
+      if (!platform) continue;
+      for (const entry of board.entries) {
+        if (entry.group !== hubGroup) continue;
+        if (!entry.title || ["▲", "▼", "NEW", "–", "-"].includes(entry.title) || entry.title.includes("KPOP Ranker")) continue;
+        if (needle && !`${entry.group} ${entry.title}`.toLowerCase().includes(needle)) continue;
+        if (hubMember) {
+          const album = archive.albums.find(
+            (item) => item.group === hubGroup && item.tracks.some((track) => track.title === entry.title || track.title.startsWith(entry.title)),
+          );
+          if (!album || !album.members.includes(hubMember)) continue;
+        }
+        const current = songs.get(entry.title) ?? { title: entry.title, group: hubGroup, platforms: {} };
+        current.platforms[platform] = entry;
+        songs.set(entry.title, current);
+      }
+    }
+    return [...songs.values()].sort((a, b) => {
+      const best = (song: typeof a) => Math.min(...Object.values(song.platforms).map((entry) => entry?.rank ?? 999));
+      return best(a) - best(b) || a.title.localeCompare(b.title);
+    });
+  })();
+
   const selected = archive.albums.find((album) => album.id === albumId && album.group === hubGroup) ?? null;
   const playQuery = (title: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, title);
@@ -321,7 +438,7 @@ export function MusicArchiveView({
       .sort((a, b) => b.released.localeCompare(a.released) || a.version.localeCompare(b.version));
     const lightbox = lightboxIndex !== null ? albumPhotos[lightboxIndex] ?? null : null;
     return (
-      <div className="hub-stack">
+      <div className="hub-stack hub-album-detail">
         <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
         <button type="button" className="hub-back" onClick={() => setAlbumId(null)}>
           ← 앨범 목록으로
@@ -343,6 +460,12 @@ export function MusicArchiveView({
                 <dt>유형</dt>
                 <dd>{selected.kind_label}</dd>
               </div>
+              {selected.participation ? (
+                <div>
+                  <dt>참여 내용</dt>
+                  <dd>{selected.participation}</dd>
+                </div>
+              ) : null}
               <div>
                 <dt>장르</dt>
                 <dd>{selected.genre}</dd>
@@ -373,7 +496,7 @@ export function MusicArchiveView({
         </section>
         <section className="hub-card">
           <div className="hub-card-head">
-            <h2>DISC 1 전 수록곡</h2>
+            <h2>수록곡 & 크레딧</h2>
           </div>
           <ol className="hub-tracklist">
             {selected.tracks.map((track) => (
@@ -492,20 +615,81 @@ export function MusicArchiveView({
               <span>증감</span>
             </div>
             {board.map((track) => (
-              <button key={track.id} type="button" className="hub-mv-row" onClick={() => playQuery(track.query, track.video_id)}>
+              <div key={track.id} className="hub-mv-row">
                 <span className="hub-mv-song">
-                  <HubImg src={coverForTrack(archive, track)} fallback={FALLBACK_COVER} alt="" className="hub-mv-cover" />
-                  <span>{track.title}</span>
+                  <button type="button" className="hub-mv-cover-btn" onClick={() => playQuery(track.query, track.video_id)}>
+                    <HubImg src={coverForTrack(archive, track)} fallback={FALLBACK_COVER} alt="" className="hub-mv-cover" />
+                  </button>
+                  <button type="button" className="hub-mv-title" onClick={() => playQuery(track.query, track.video_id)}>
+                    {track.title}
+                  </button>
+                  <button
+                    type="button"
+                    className="hub-mv-play"
+                    aria-label={`${track.title} M/V 재생`}
+                    title="M/V 재생"
+                    onClick={() => playQuery(track.query, track.video_id)}
+                  >
+                    <YoutubePlayMark />
+                  </button>
                 </span>
                 <span>{track.album}</span>
                 <span>{track.released.replaceAll("-", ".")}</span>
                 <span>{formatViews(track.view_count)}</span>
                 <DeltaMeta track={track} />
-              </button>
+              </div>
             ))}
           </div>
         </section>
       ) : null}
+
+      <section className="hub-card">
+        <div className="hub-card-head">
+          <h2>{hubGroup} 곡별 플랫폼 음원 순위</h2>
+          <p>{charts.updated_at ? `업데이트 ${charts.updated_at.replace("T", " ").slice(0, 16)}` : "순위 준비 중"}</p>
+        </div>
+        <div className="hub-rank-table" role="table" aria-label={`${hubGroup} 곡별 플랫폼 음원 순위`}>
+          {chartSongs.length ? (
+            chartSongs.map((song) => {
+              const selectedPlatform =
+                songPlatform[song.title] ??
+                CHART_PLATFORMS.find(([id]) => song.platforms[id])?.[0] ??
+                "melon";
+              const entry = song.platforms[selectedPlatform] ?? null;
+              const best = Math.min(...Object.values(song.platforms).map((item) => item?.rank ?? 999));
+              return (
+                <article key={song.title} className="hub-rank-row">
+                  <div className="hub-rank-song">
+                    <HubImg src={coverForTitle(archive, song.group, song.title)} fallback={FALLBACK_COVER} alt="" className="hub-mv-cover" />
+                    <div>
+                      <strong>{song.title}</strong>
+                      <span>최고 {best}위</span>
+                    </div>
+                  </div>
+                  <div className="hub-rank-platforms" role="tablist" aria-label={`${song.title} 플랫폼`}>
+                    {CHART_PLATFORMS.map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={selectedPlatform === id ? "is-active" : ""}
+                        onClick={() => setSongPlatform((prev) => ({ ...prev, [song.title]: id }))}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="hub-rank-meta">
+                    <strong>{entry ? `${entry.rank}위` : "차트 밖"}</strong>
+                    <RankDelta entry={entry} />
+                  </div>
+                </article>
+              );
+            })
+          ) : (
+            <p className="hub-empty">현재 차트에 오른 곡이 없습니다.</p>
+          )}
+        </div>
+      </section>
 
       <section className="hub-card">
         <div className="hub-card-head">
@@ -528,6 +712,7 @@ export function MusicArchiveView({
               <span>
                 {album.group} · {album.kind_label}
               </span>
+              {album.participation ? <span>참여 내용: {album.participation}</span> : null}
               <span>{album.released.replaceAll("-", ".")}</span>
             </button>
           ))}

@@ -26,6 +26,7 @@ export type HubAlbum = {
   cover: string;
   members: string[];
   tracks: HubTrack[];
+  participation?: string;
 };
 export type HubPhoto = {
   id: string;
@@ -50,6 +51,8 @@ export type ChartEntry = {
   title: string;
   artist: string;
   group: "IVE" | "KiiiKiii";
+  previous_rank?: number;
+  history?: number[];
 };
 export type ChartBoard = {
   id: string;

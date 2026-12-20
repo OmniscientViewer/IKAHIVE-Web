@@ -841,9 +841,12 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
             href={notice.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 text-[12px] font-medium text-[var(--text-muted)] transition-all duration-500 hover:bg-[var(--bg-chip-hover)] hover:text-[var(--text)] active:scale-95"
+            aria-label="YouTube 원문"
+            title="YouTube 원문"
+            className="youtube-logo-btn player-fav-btn"
           >
-            유튜브 원문 보기 ↗
+            <YoutubeLogoMark />
+            <span className="fav-star-tip">YouTube 원문</span>
           </a>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[12px] text-[var(--text-muted)]">
@@ -4725,9 +4728,11 @@ export function Gallery({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="유튜브에서 직접 보기"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)]"
+                        title="YouTube 보기"
+                        className="youtube-logo-btn player-fav-btn"
                       >
-                        ↗ YouTube 보기
+                        <YoutubeLogoMark />
+                        <span className="fav-star-tip">YouTube 보기</span>
                       </a>
                       <button
                         type="button"
@@ -4768,6 +4773,7 @@ export function Gallery({
             <MusicArchiveView
               archive={musicArchive}
               views={mvViews}
+              charts={chartRankings}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}

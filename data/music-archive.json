@@ -174,7 +174,8 @@
           "composer": "올다우 (AllThou), Suhyun Kim, 이아람",
           "arranger": "올다우 (AllThou), Suhyun Kim"
         }
-      ]
+      ],
+      "participation": "드라마 OST 가창"
     },
     {
       "id": "yujin-salt",
@@ -203,7 +204,8 @@
           "composer": "HAE, Zayvo, Stally",
           "arranger": "HAE"
         }
-      ]
+      ],
+      "participation": "드라마 OST 가창"
     },
     {
       "id": "liz-snow",
@@ -232,7 +234,8 @@
           "composer": "김시원(Chansline), 김성민 (Chansline)",
           "arranger": "김시원(Chansline), 김성민 (Chansline)"
         }
-      ]
+      ],
+      "participation": "드라마 OST 가창"
     },
     {
       "id": "kiii-goon",
@@ -265,7 +268,8 @@
           "composer": "",
           "arranger": ""
         }
-      ]
+      ],
+      "participation": "드라마 OST 가창"
     },
     {
       "id": "ive-revive",
@@ -604,7 +608,8 @@
           "composer": "",
           "arranger": ""
         }
-      ]
+      ],
+      "participation": "드라마 OST 가창"
     },
     {
       "id": "yujin-sunny",
@@ -633,7 +638,8 @@
           "composer": "장원(ELDORADO), Scarlett Nguyen, 박기왕",
           "arranger": "장원(ELDORADO), 박기왕"
         }
-      ]
+      ],
+      "participation": "드라마 OST 가창"
     },
     {
       "id": "kiii-uncut",
@@ -864,7 +870,7 @@
       "kind": "Collab",
       "kind_label": "참여",
       "lane": "collab",
-      "description": "IVE의 첫 영어 싱글. Saweetie가 피처링으로 참여한 All Night다.",
+      "description": "IVE가 Saweetie와 함께한 영어 싱글. 참여 내용은 보컬 피처링 (Feat. Saweetie)다.",
       "genre": "댄스",
       "agency": "스타쉽엔터테인먼트",
       "distributor": "카카오엔터테인먼트",
@@ -888,7 +894,8 @@
           "composer": "Brian Lee, Elof Loelv, Jonathan Sloan, Aino Jawo, Caroline Hjelt, Luke Steele, Nick Littlemore",
           "arranger": "Brian Lee, Elof Loelv"
         }
-      ]
+      ],
+      "participation": "보컬 피처링 (Feat. Saweetie)"
     },
     {
       "id": "ive-mine",

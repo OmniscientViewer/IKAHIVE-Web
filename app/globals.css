@@ -2262,6 +2262,44 @@ select {
   font-weight: 600;
 }
 
+.hub-links {
+  justify-content: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.hub-brand {
+  display: inline-flex;
+  width: 2.15rem;
+  height: 2.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(17 19 31 / 0.7);
+}
+
+.hub-brand svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.hub-album-detail {
+  gap: 1.7rem;
+}
+
+.hub-album-detail .hub-card {
+  padding: 1.3rem 1.3rem 1.4rem;
+}
+
+.hub-album-detail .hub-tracklist {
+  gap: 0.85rem;
+}
+
+.hub-album-detail .hub-credit {
+  margin-top: 0.35rem;
+}
+
 .hub-photo {
   display: flex;
   flex-direction: column;
@@ -2489,6 +2527,101 @@ select {
   gap: 0.55rem;
 }
 
+.hub-mv-cover-btn,
+.hub-mv-title,
+.hub-mv-play {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.hub-mv-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hub-mv-play {
+  display: inline-flex;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-mv-play svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.hub-rank-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hub-rank-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.3fr) minmax(16rem, 1.6fr) minmax(8rem, 0.8fr);
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(17 19 31 / 0.55);
+  border-radius: 1rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.hub-rank-song {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hub-rank-song strong,
+.hub-rank-meta strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.hub-rank-song span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.hub-rank-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.hub-rank-platforms button {
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(26 30 48 / 0.9);
+  padding: 0.28rem 0.55rem;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hub-rank-platforms button.is-active {
+  border-color: rgb(255 255 255 / 0.75);
+  color: #ffffff;
+}
+
+.hub-rank-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
 .hub-mv-cover {
   width: 2.75rem;
   height: 2.75rem;
@@ -2707,6 +2840,14 @@ select {
   .hub-mv-head,
   .hub-mv-row {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .hub-rank-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-rank-meta {
+    align-items: flex-start;
   }
 }
 

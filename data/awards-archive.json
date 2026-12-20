@@ -1,16 +1,22 @@
 {
   "timeline": [
     {
-      "date": "2026-12",
+      "date": "2026-12-06",
       "group": "KiiiKiii",
       "member": null,
-      "text": "KiiiKiii, AAA Best Artist · KGMA Grand Honor's Choice"
+      "text": "KiiiKiii, AAA Best Artist"
     },
     {
       "date": "2026-11-15",
       "group": "IVE",
       "member": null,
       "text": "BANG BANG, Melon Music Awards 올해의 노래"
+    },
+    {
+      "date": "2026-11-08",
+      "group": "KiiiKiii",
+      "member": null,
+      "text": "KiiiKiii, KGMA Grand Honor's Choice"
     },
     {
       "date": "2026-08-10",
@@ -37,13 +43,13 @@
       "text": "Delulu Pack 발매, 404 (New Era) 음방 3관왕"
     },
     {
-      "date": "2025-12",
+      "date": "2025-12-06",
       "group": "IVE",
       "member": "장원영",
       "text": "장원영, AAA 아시아 셀러브리티상"
     },
     {
-      "date": "2025-12",
+      "date": "2025-12-06",
       "group": "IVE",
       "member": null,
       "text": "REBEL HEART, AAA 올해의 노래"
@@ -67,7 +73,7 @@
       "text": "KiiiKiii 데뷔, UNCUT GEM · I DO ME · BTG"
     },
     {
-      "date": "2024-12",
+      "date": "2024-12-27",
       "group": "IVE",
       "member": "장원영",
       "text": "장원영, AAA 아시아 셀러브리티상 · 퀸 오브 AAA"
@@ -79,22 +85,34 @@
       "text": "안유진, 청룡시리즈어워즈 WHY NOT상"
     },
     {
+      "date": "2023-12-14",
+      "group": "IVE",
+      "member": "장원영",
+      "text": "장원영, AAA 아시아 셀러브리티상"
+    },
+    {
       "date": "2023-12-02",
       "group": "IVE",
       "member": null,
       "text": "I've IVE, Melon Music Awards 올해의 앨범"
     },
     {
-      "date": "2023-12",
-      "group": "IVE",
-      "member": "장원영",
-      "text": "장원영, AAA 아시아 셀러브리티상"
-    },
-    {
-      "date": "2022-12",
+      "date": "2022-12-13",
       "group": "IVE",
       "member": null,
-      "text": "LOVE DIVE, MMA · MAMA · AAA 올해의 노래 및 신인상"
+      "text": "LOVE DIVE, AAA 올해의 노래"
+    },
+    {
+      "date": "2022-11-29",
+      "group": "IVE",
+      "member": null,
+      "text": "LOVE DIVE, MAMA 올해의 노래 · IVE 신인상"
+    },
+    {
+      "date": "2022-11-26",
+      "group": "IVE",
+      "member": null,
+      "text": "LOVE DIVE, MMA 올해의 노래 · IVE 신인상"
     },
     {
       "date": "2022-11-26",
@@ -263,22 +281,7 @@
   "awards": [
     {
       "year": 2026,
-      "date": "2026-12",
-      "ceremony": "Korea Grand Music Awards",
-      "group": "KiiiKiii",
-      "member": null,
-      "award": "Grand Honor's Choice",
-      "work": "KiiiKiii",
-      "grade": "Daesang",
-      "query": "KiiiKiii KGMA",
-      "video_id": "g9L_o6iI9qw",
-      "image": "https://i.ytimg.com/vi/g9L_o6iI9qw/hqdefault.jpg",
-      "source": "KGMA_OFFICIAL Official",
-      "youtube": "https://www.youtube.com/watch?v=g9L_o6iI9qw"
-    },
-    {
-      "year": 2026,
-      "date": "2026-12",
+      "date": "2026-12-06",
       "ceremony": "Asia Artist Awards",
       "group": "KiiiKiii",
       "member": null,
@@ -323,6 +326,36 @@
     },
     {
       "year": 2026,
+      "date": "2026-11-08",
+      "ceremony": "Korea Grand Music Awards",
+      "group": "KiiiKiii",
+      "member": null,
+      "award": "Grand Honor's Choice",
+      "work": "KiiiKiii",
+      "grade": "Daesang",
+      "query": "KiiiKiii KGMA",
+      "video_id": "g9L_o6iI9qw",
+      "image": "https://i.ytimg.com/vi/g9L_o6iI9qw/hqdefault.jpg",
+      "source": "KGMA_OFFICIAL Official",
+      "youtube": "https://www.youtube.com/watch?v=g9L_o6iI9qw"
+    },
+    {
+      "year": 2026,
+      "date": "2026-09-19",
+      "ceremony": "The Fact Music Awards",
+      "group": "KiiiKiii",
+      "member": null,
+      "award": "Artist of the Year",
+      "work": "KiiiKiii",
+      "grade": "Bonsang",
+      "query": "KiiiKiii TMA",
+      "video_id": "QgRO9LY-cE0",
+      "image": "https://i.ytimg.com/vi/QgRO9LY-cE0/hqdefault.jpg",
+      "source": "THE FACT MUSIC AWARDS (TMA) Official",
+      "youtube": "https://www.youtube.com/watch?v=QgRO9LY-cE0"
+    },
+    {
+      "year": 2026,
       "date": "2026-07-31",
       "ceremony": "청룡시리즈어워즈",
       "group": "IVE",
@@ -338,22 +371,7 @@
     },
     {
       "year": 2026,
-      "date": "2026-01",
-      "ceremony": "The Fact Music Awards",
-      "group": "KiiiKiii",
-      "member": null,
-      "award": "Artist of the Year",
-      "work": "KiiiKiii",
-      "grade": "Bonsang",
-      "query": "KiiiKiii TMA",
-      "video_id": "QgRO9LY-cE0",
-      "image": "https://i.ytimg.com/vi/QgRO9LY-cE0/hqdefault.jpg",
-      "source": "THE FACT MUSIC AWARDS (TMA) Official",
-      "youtube": "https://www.youtube.com/watch?v=QgRO9LY-cE0"
-    },
-    {
-      "year": 2026,
-      "date": "2026-01",
+      "date": "2026-06-20",
       "ceremony": "Seoul Music Awards",
       "group": "KiiiKiii",
       "member": null,
@@ -368,7 +386,7 @@
     },
     {
       "year": 2026,
-      "date": "2026-01",
+      "date": "2026-01-10",
       "ceremony": "Golden Disc Awards",
       "group": "IVE",
       "member": null,
@@ -383,7 +401,7 @@
     },
     {
       "year": 2026,
-      "date": "2026-01",
+      "date": "2026-01-10",
       "ceremony": "Golden Disc Awards",
       "group": "IVE",
       "member": null,
@@ -398,67 +416,7 @@
     },
     {
       "year": 2025,
-      "date": "2025-12",
-      "ceremony": "Asia Artist Awards",
-      "group": "IVE",
-      "member": "장원영",
-      "award": "아시아 셀러브리티상",
-      "work": "장원영",
-      "grade": "Bonsang",
-      "query": "장원영 AAA",
-      "video_id": "R5iqj6vMJ2U",
-      "image": "https://i.ytimg.com/vi/R5iqj6vMJ2U/maxresdefault.jpg",
-      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
-      "youtube": "https://www.youtube.com/watch?v=R5iqj6vMJ2U"
-    },
-    {
-      "year": 2025,
-      "date": "2025-12",
-      "ceremony": "Asia Artist Awards",
-      "group": "IVE",
-      "member": null,
-      "award": "Song of the Year",
-      "work": "REBEL HEART",
-      "grade": "Daesang",
-      "query": "REBEL HEART AAA",
-      "video_id": "aQneVhxfa14",
-      "image": "https://i.ytimg.com/vi/aQneVhxfa14/hqdefault.jpg",
-      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
-      "youtube": "https://www.youtube.com/watch?v=aQneVhxfa14"
-    },
-    {
-      "year": 2025,
-      "date": "2025-12",
-      "ceremony": "Asia Artist Awards",
-      "group": "KiiiKiii",
-      "member": null,
-      "award": "Rookie of the Year",
-      "work": "KiiiKiii",
-      "grade": "Rookie",
-      "query": "KiiiKiii AAA",
-      "video_id": "NSHLCM8MNss",
-      "image": "https://i.ytimg.com/vi/NSHLCM8MNss/hqdefault.jpg",
-      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
-      "youtube": "https://www.youtube.com/watch?v=NSHLCM8MNss"
-    },
-    {
-      "year": 2025,
-      "date": "2025-12",
-      "ceremony": "Asia Artist Awards",
-      "group": "KiiiKiii",
-      "member": null,
-      "award": "Best Performance",
-      "work": "I Do Me",
-      "grade": "Bonsang",
-      "query": "I Do Me AAA",
-      "video_id": "uQzlCzm5euQ",
-      "image": "https://i.ytimg.com/vi/uQzlCzm5euQ/hqdefault.jpg",
-      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
-      "youtube": "https://www.youtube.com/watch?v=uQzlCzm5euQ"
-    },
-    {
-      "year": 2025,
-      "date": "2025-11",
+      "date": "2025-12-20",
       "ceremony": "Melon Music Awards",
       "group": "KiiiKiii",
       "member": null,
@@ -473,7 +431,67 @@
     },
     {
       "year": 2025,
-      "date": "2025-11",
+      "date": "2025-12-06",
+      "ceremony": "Asia Artist Awards",
+      "group": "IVE",
+      "member": "장원영",
+      "award": "아시아 셀러브리티상",
+      "work": "장원영",
+      "grade": "Bonsang",
+      "query": "장원영 AAA",
+      "video_id": "R5iqj6vMJ2U",
+      "image": "https://i.ytimg.com/vi/R5iqj6vMJ2U/maxresdefault.jpg",
+      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
+      "youtube": "https://www.youtube.com/watch?v=R5iqj6vMJ2U"
+    },
+    {
+      "year": 2025,
+      "date": "2025-12-06",
+      "ceremony": "Asia Artist Awards",
+      "group": "IVE",
+      "member": null,
+      "award": "Song of the Year",
+      "work": "REBEL HEART",
+      "grade": "Daesang",
+      "query": "REBEL HEART AAA",
+      "video_id": "aQneVhxfa14",
+      "image": "https://i.ytimg.com/vi/aQneVhxfa14/hqdefault.jpg",
+      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
+      "youtube": "https://www.youtube.com/watch?v=aQneVhxfa14"
+    },
+    {
+      "year": 2025,
+      "date": "2025-12-06",
+      "ceremony": "Asia Artist Awards",
+      "group": "KiiiKiii",
+      "member": null,
+      "award": "Rookie of the Year",
+      "work": "KiiiKiii",
+      "grade": "Rookie",
+      "query": "KiiiKiii AAA",
+      "video_id": "NSHLCM8MNss",
+      "image": "https://i.ytimg.com/vi/NSHLCM8MNss/hqdefault.jpg",
+      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
+      "youtube": "https://www.youtube.com/watch?v=NSHLCM8MNss"
+    },
+    {
+      "year": 2025,
+      "date": "2025-12-06",
+      "ceremony": "Asia Artist Awards",
+      "group": "KiiiKiii",
+      "member": null,
+      "award": "Best Performance",
+      "work": "I Do Me",
+      "grade": "Bonsang",
+      "query": "I Do Me AAA",
+      "video_id": "uQzlCzm5euQ",
+      "image": "https://i.ytimg.com/vi/uQzlCzm5euQ/hqdefault.jpg",
+      "source": "ASIA ARTIST AWARDS 스타뉴스 Official",
+      "youtube": "https://www.youtube.com/watch?v=uQzlCzm5euQ"
+    },
+    {
+      "year": 2025,
+      "date": "2025-11-28",
       "ceremony": "MAMA",
       "group": "IVE",
       "member": null,
@@ -488,7 +506,7 @@
     },
     {
       "year": 2025,
-      "date": "2025-10",
+      "date": "2025-09-20",
       "ceremony": "The Fact Music Awards",
       "group": "IVE",
       "member": null,
@@ -503,7 +521,7 @@
     },
     {
       "year": 2025,
-      "date": "2025-08",
+      "date": "2025-08-21",
       "ceremony": "K-WORLD DREAM AWARDS",
       "group": "KiiiKiii",
       "member": null,
@@ -518,7 +536,7 @@
     },
     {
       "year": 2025,
-      "date": "2025-08",
+      "date": "2025-08-21",
       "ceremony": "K-WORLD DREAM AWARDS",
       "group": "IVE",
       "member": null,
@@ -533,7 +551,7 @@
     },
     {
       "year": 2025,
-      "date": "2025-01",
+      "date": "2025-06-21",
       "ceremony": "Seoul Music Awards",
       "group": "KiiiKiii",
       "member": null,
@@ -548,7 +566,7 @@
     },
     {
       "year": 2025,
-      "date": "2025-01",
+      "date": "2025-01-05",
       "ceremony": "Golden Disc Awards",
       "group": "IVE",
       "member": null,
@@ -563,7 +581,7 @@
     },
     {
       "year": 2024,
-      "date": "2024-12",
+      "date": "2024-12-27",
       "ceremony": "Asia Artist Awards",
       "group": "IVE",
       "member": "장원영",
@@ -578,7 +596,7 @@
     },
     {
       "year": 2024,
-      "date": "2024-12",
+      "date": "2024-12-27",
       "ceremony": "Asia Artist Awards",
       "group": "IVE",
       "member": "장원영",
@@ -608,7 +626,7 @@
     },
     {
       "year": 2024,
-      "date": "2024-01",
+      "date": "2024-01-06",
       "ceremony": "Golden Disc Awards",
       "group": "IVE",
       "member": null,
@@ -623,7 +641,7 @@
     },
     {
       "year": 2024,
-      "date": "2024-01",
+      "date": "2024-01-06",
       "ceremony": "Golden Disc Awards",
       "group": "IVE",
       "member": null,
@@ -635,6 +653,21 @@
       "image": "https://i.ytimg.com/vi/M_viEhcSKIY/hqdefault.jpg",
       "source": "Golden Disc Official",
       "youtube": "https://www.youtube.com/watch?v=M_viEhcSKIY"
+    },
+    {
+      "year": 2023,
+      "date": "2023-12-14",
+      "ceremony": "Asia Artist Awards",
+      "group": "IVE",
+      "member": "장원영",
+      "award": "아시아 셀러브리티상",
+      "work": "장원영",
+      "grade": "Bonsang",
+      "query": "장원영 AAA 2023",
+      "video_id": "w2L0_uI6IuI",
+      "image": "https://i.ytimg.com/vi/w2L0_uI6IuI/maxresdefault.jpg",
+      "source": "IVE Official",
+      "youtube": "https://www.youtube.com/watch?v=w2L0_uI6IuI"
     },
     {
       "year": 2023,
@@ -653,18 +686,18 @@
     },
     {
       "year": 2023,
-      "date": "2023-12",
-      "ceremony": "Asia Artist Awards",
+      "date": "2023-01-19",
+      "ceremony": "Seoul Music Awards",
       "group": "IVE",
-      "member": "장원영",
-      "award": "아시아 셀러브리티상",
-      "work": "장원영",
+      "member": null,
+      "award": "Bonsang",
+      "work": "IVE",
       "grade": "Bonsang",
-      "query": "장원영 AAA 2023",
-      "video_id": "w2L0_uI6IuI",
-      "image": "https://i.ytimg.com/vi/w2L0_uI6IuI/maxresdefault.jpg",
-      "source": "IVE Official",
-      "youtube": "https://www.youtube.com/watch?v=w2L0_uI6IuI"
+      "query": "IVE Seoul Music Awards",
+      "video_id": "zeI_PMXAkT0",
+      "image": "https://i.ytimg.com/vi/zeI_PMXAkT0/maxresdefault.jpg",
+      "source": "서울가요대상 Seoul Music Awards Official",
+      "youtube": "https://www.youtube.com/watch?v=zeI_PMXAkT0"
     },
     {
       "year": 2023,
@@ -695,21 +728,6 @@
       "image": "https://i.ytimg.com/vi/EKA6UQPGu8g/hqdefault.jpg",
       "source": "Golden Disc Official",
       "youtube": "https://www.youtube.com/watch?v=EKA6UQPGu8g"
-    },
-    {
-      "year": 2023,
-      "date": "2023-01",
-      "ceremony": "Seoul Music Awards",
-      "group": "IVE",
-      "member": null,
-      "award": "Bonsang",
-      "work": "IVE",
-      "grade": "Bonsang",
-      "query": "IVE Seoul Music Awards",
-      "video_id": "zeI_PMXAkT0",
-      "image": "https://i.ytimg.com/vi/zeI_PMXAkT0/maxresdefault.jpg",
-      "source": "서울가요대상 Seoul Music Awards Official",
-      "youtube": "https://www.youtube.com/watch?v=zeI_PMXAkT0"
     },
     {
       "year": 2022,

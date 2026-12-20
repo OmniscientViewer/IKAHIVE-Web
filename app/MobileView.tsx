@@ -1036,6 +1036,7 @@ export function MobileView({
             <MusicArchiveView
               archive={musicArchive}
               views={mvViews}
+              charts={chartRankings}
               videos={hubVideos}
               group={group}
               members={members}
@@ -1372,16 +1373,22 @@ export function MobileView({
                   <BookmarkMark filled={watchLaterSet.has(sheet.video.video_id)} className="h-4 w-4" />
                 </SheetAction>
                 <SheetAction
-                  label="YouTube에서 열기"
+                  label="YouTube"
                   href={`https://www.youtube.com/watch?v=${sheet.video.video_id}`}
-                />
+                >
+                  <YoutubeLogoMark />
+                </SheetAction>
                 <SheetAction label={copied ? "복사됨" : "링크 복사"} onClick={() => copyLink(sheet.video.video_id)} />
               </>
             ) : (
               <>
                 <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{noticeTitle(sheet.notice)}</p>
                 <SheetAction label="공지 열기" onClick={() => { onOpenNotice(sheet.notice); setSheet(null); }} />
-                {sheet.notice.url ? <SheetAction label="원문 열기" href={sheet.notice.url} /> : null}
+                {sheet.notice.url ? (
+                  <SheetAction label="YouTube" href={sheet.notice.url}>
+                    <YoutubeLogoMark />
+                  </SheetAction>
+                ) : null}
               </>
             )}
           </div>
