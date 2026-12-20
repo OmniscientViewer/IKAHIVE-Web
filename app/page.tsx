@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./gallery";
 import { GalleryLoader } from "./gallery-loader";
+import { loadAwardsArchive, loadChartRankings, loadMusicArchive } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
@@ -22,7 +23,7 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
 }
 
 function tabFromParams(value: string | string[] | undefined): SectionTab | null {
-  if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz") return value;
+  if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz" || value === "music" || value === "awards") return value;
   return null;
 }
 
@@ -137,6 +138,9 @@ export default async function HomePage({
         notices={notices}
         archiveCount={catalog.length}
         releaseNotes={releaseNotes}
+        musicArchive={loadMusicArchive()}
+        chartRankings={loadChartRankings()}
+        awardsArchive={loadAwardsArchive()}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         initialGroup={groupFromParams(params.group)}

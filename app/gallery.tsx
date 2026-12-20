@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
+import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { OneUiDock } from "./OneUiDock";
+import type { AwardsArchive, ChartRankings, MusicArchive } from "./archive-hub";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
@@ -170,7 +173,7 @@ export type NoticePost = {
   published_at?: string | null;
 };
 
-export type SectionTab = "contents" | "shorts" | "youtube" | "berriz";
+export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "music" | "awards";
 
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
@@ -1620,6 +1623,14 @@ export function isOfficialSection(section: SectionTab): boolean {
   return section === "contents" || section === "shorts";
 }
 
+export function isHubSection(section: SectionTab): boolean {
+  return section === "music" || section === "awards";
+}
+
+export function usesContentScope(section: SectionTab): boolean {
+  return isOfficialSection(section) || isHubSection(section);
+}
+
 function noticePreviewLines(text: string): [string, string] {
   const lines = text
     .split(/\n+/)
@@ -1724,7 +1735,7 @@ function sectionStartsOfficial(
   initialBerriz: Video | null,
   initialYoutube: Video | null,
 ) {
-  if (initialTab === "contents" || initialTab === "shorts") return true;
+  if (initialTab === "contents" || initialTab === "shorts" || initialTab === "music" || initialTab === "awards") return true;
   if (initialTab === "youtube" || initialTab === "berriz") return false;
   if (initialContent && !initialBerriz && !initialYoutube) return true;
   if (initialYoutube || initialBerriz) return false;
@@ -1856,6 +1867,9 @@ export function Gallery({
   notices,
   archiveCount,
   releaseNotes,
+  musicArchive,
+  chartRankings,
+  awardsArchive,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1872,6 +1886,9 @@ export function Gallery({
   notices: NoticePost[];
   archiveCount: number;
   releaseNotes: ReleaseNotesData;
+  musicArchive: MusicArchive;
+  chartRankings: ChartRankings;
+  awardsArchive: AwardsArchive;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -1887,7 +1904,14 @@ export function Gallery({
   const initialBerriz = videos.find((video) => video.video_id === initialVideoId) ?? null;
   const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
   const [section, setSection] = useState<SectionTab>(() => {
-    if (initialTab === "contents" || initialTab === "shorts" || initialTab === "youtube" || initialTab === "berriz") {
+    if (
+      initialTab === "contents" ||
+      initialTab === "shorts" ||
+      initialTab === "youtube" ||
+      initialTab === "berriz" ||
+      initialTab === "music" ||
+      initialTab === "awards"
+    ) {
       return initialTab;
     }
     if (initialContent && !initialBerriz && !initialYoutube) {
@@ -2008,8 +2032,8 @@ export function Gallery({
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
   const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
   const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
-  const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" ? officialContents : videos;
-  const catalog = isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
+  const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" || isHubSection(section) ? officialContents : videos;
+  const catalog = isHubSection(section) ? uniqueContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const linkToastTimer = useRef<number | null>(null);
@@ -2042,13 +2066,13 @@ export function Gallery({
       );
     });
   }, [section, contentBucket, bucketExclude, notices, contentGroup, year, query]);
-  const facetMembers = isOfficialSection(section) ? contentMembers : members;
-  const facetGroup = isOfficialSection(section) ? contentGroup : group;
+  const facetMembers = usesContentScope(section) ? contentMembers : members;
+  const facetGroup = usesContentScope(section) ? contentGroup : group;
   const yearOptions = useMemo(() => {
     if (section === "contents" && contentBucket === "notice" && !bucketExclude) {
       return yearsFrom(notices.filter((notice) => videoInGroup(notice, contentGroup)));
     }
-    const room = isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
+    const room = usesContentScope(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
     return yearsFrom(
       room.filter((video) => {
         if (facetMembers.length > 0) {
@@ -2188,7 +2212,7 @@ export function Gallery({
   }, [contentGroup, contentBucket, pastPlaylist, playlistFilter, playlistOpen]);
 
   useEffect(() => {
-    const official = isOfficialSection(section);
+    const official = usesContentScope(section);
     if (!playing && playerHistoryOpen()) return;
     syncArchiveUrl({
       videoId: playing?.video_id ?? null,
@@ -2206,7 +2230,12 @@ export function Gallery({
       const params = new URLSearchParams(window.location.search);
       const nextTab = params.get("tab");
       const tab: SectionTab =
-        nextTab === "contents" || nextTab === "shorts" || nextTab === "youtube" || nextTab === "berriz"
+        nextTab === "contents" ||
+        nextTab === "shorts" ||
+        nextTab === "youtube" ||
+        nextTab === "berriz" ||
+        nextTab === "music" ||
+        nextTab === "awards"
           ? nextTab
           : DEFAULT_TAB;
       if (!params.get("v")) {
@@ -2220,7 +2249,7 @@ export function Gallery({
           : nextMembers[0]
             ? (memberGroup(nextMembers[0]) ?? "all")
             : "all";
-      const official = tab === "contents" || tab === "shorts";
+      const official = tab === "contents" || tab === "shorts" || tab === "music" || tab === "awards";
       setSection(tab);
       if (official) {
         setContentGroup(nextGroup);
@@ -2747,6 +2776,15 @@ export function Gallery({
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
+    if (isHubSection(section)) {
+      const list = uniqueContents.filter((video) => {
+        if (contentMembers.length > 0) {
+          if (!matchesSelectedMembers(video, contentMembers)) return false;
+        } else if (!videoInGroup(video, contentGroup)) return false;
+        return matchesQuery(video, needle);
+      });
+      return sortVideos(list, sort);
+    }
     if (isOfficialSection(section)) {
       if (section === "contents" && contentBucket === "notice" && !bucketExclude) return [];
       const room = section === "shorts" ? officialShorts : officialContents;
@@ -3015,8 +3053,8 @@ export function Gallery({
     setBerrizBucket("all");
     setContentCategoryFilter(null);
     setChannelFilter("");
-    const fromOfficial = isOfficialSection(section);
-    const toOfficial = next === "contents" || next === "shorts";
+    const fromOfficial = usesContentScope(section);
+    const toOfficial = next === "contents" || next === "shorts" || next === "music" || next === "awards";
     if (fromOfficial && !toOfficial) {
       const liveMembers = contentMembers.filter((name) => !contentGroup || contentGroup === "all" || memberGroup(name) === contentGroup);
       setGroup(contentGroup);
@@ -3279,7 +3317,7 @@ export function Gallery({
   }
 
   function jumpToBadge(name: string) {
-    if (isOfficialSection(section)) {
+    if (usesContentScope(section)) {
       const nextGroup = memberGroup(name);
       if (nextGroup) {
         selectContentMember(name);
@@ -3443,8 +3481,8 @@ export function Gallery({
   const yearLabel = year === "all" ? "연도" : year;
   const focusMode = playing !== null || viewingNotice !== null;
   const themeGlow = themeAccent(
-    isOfficialSection(section) ? contentGroup : group,
-    isOfficialSection(section) ? contentMembers : members,
+    usesContentScope(section) ? contentGroup : group,
+    usesContentScope(section) ? contentMembers : members,
   );
   function resetFilters() {
     setGroup("all");
@@ -3471,7 +3509,7 @@ export function Gallery({
     setPlaylistOpen(false);
   }
 
-  const officialFilters = isOfficialSection(section);
+  const officialFilters = usesContentScope(section);
   const activeGroup = officialFilters ? contentGroup : group;
   const activeMembers = officialFilters ? contentMembers : members;
   const activeFilterChips: Array<{ id: string; label: string; onClear: () => void }> = [];
@@ -3651,8 +3689,8 @@ export function Gallery({
         yearOptions={yearOptions}
         enabledContentBuckets={[...enabledContentBuckets]}
         enabledShortsBuckets={[...enabledShortsBuckets]}
-        group={isOfficialSection(section) ? contentGroup : group}
-        members={isOfficialSection(section) ? contentMembers : members}
+        group={isOfficialSection(section) || isHubSection(section) ? contentGroup : group}
+        members={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
         bucketExclude={bucketExclude}
         pastPlaylist={pastPlaylist}
@@ -3684,8 +3722,8 @@ export function Gallery({
         onSort={setSort}
         onYear={setYear}
         onSection={selectSection}
-        onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
-        onMember={isOfficialSection(section) ? selectContentMember : selectMember}
+        onGroup={isOfficialSection(section) || isHubSection(section) ? selectContentGroup : selectGroup}
+        onMember={isOfficialSection(section) || isHubSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
         onToggleCategoryExclude={toggleCategoryExclude}
         onPastPlaylist={selectPastPlaylist}
@@ -3722,6 +3760,10 @@ export function Gallery({
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
         playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
+        musicArchive={musicArchive}
+        chartRankings={chartRankings}
+        awardsArchive={awardsArchive}
+        hubVideos={uniqueContents}
       />
       <ReleaseNotesModal
         open={releaseNotesOpen}
@@ -3827,28 +3869,15 @@ export function Gallery({
         {focusMode ? null : (
           <div className="relative z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pb-6 backdrop-blur-xl">
             <div className={`mx-auto flex box-border w-full max-w-full flex-col gap-6 px-4 pt-6 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
-              <div id="archive-explorer" className="flex justify-center" role="tablist" aria-label="상위 메뉴">
-                <div className="main-tab-row">
-                  <SegmentTab active={section === "contents"} onClick={() => selectSection("contents")}>
-                    Contents
-                  </SegmentTab>
-                  <SegmentTab active={section === "shorts"} onClick={() => selectSection("shorts")}>
-                    Shorts
-                  </SegmentTab>
-                  <SegmentTab active={section === "youtube"} onClick={() => selectSection("youtube")}>
-                    Youtube live
-                  </SegmentTab>
-                  <SegmentTab active={section === "berriz"} onClick={() => selectSection("berriz")}>
-                    Berriz live
-                  </SegmentTab>
-                </div>
+              <div id="archive-explorer" className="flex justify-center">
+                <OneUiDock section={section} onSection={selectSection} />
               </div>
               <GroupMemberPanel
-                group={isOfficialSection(section) ? contentGroup : group}
-                selected={isOfficialSection(section) ? contentMembers : members}
+                group={isOfficialSection(section) || isHubSection(section) ? contentGroup : group}
+                selected={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
                 playing={playing}
-                onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
-                onMember={isOfficialSection(section) ? selectContentMember : selectMember}
+                onGroup={isOfficialSection(section) || isHubSection(section) ? selectContentGroup : selectGroup}
+                onMember={isOfficialSection(section) || isHubSection(section) ? selectContentMember : selectMember}
               />
               <div className="console-bar">
               {section === "contents" ? (
@@ -4177,7 +4206,7 @@ export function Gallery({
                     <MegaphoneMark className="h-4 w-4" />
                   </button>
                   <p className="shrink-0 whitespace-nowrap text-xs font-medium tracking-tight text-[var(--text-muted)] sm:text-sm" aria-live="polite">
-                    총 {formatCount(section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
+                    총 {formatCount(isHubSection(section) ? (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
@@ -4646,6 +4675,28 @@ export function Gallery({
           )
         ) : null}
 
+        {isHubSection(section) && !playing && !viewingNotice ? (
+          section === "music" ? (
+            <MusicArchiveView
+              archive={musicArchive}
+              charts={chartRankings}
+              videos={uniqueContents}
+              group={contentGroup}
+              members={contentMembers}
+              query={query}
+              onPlay={playVideo}
+            />
+          ) : (
+            <AwardsArchiveView
+              archive={awardsArchive}
+              videos={uniqueContents}
+              group={contentGroup}
+              query={query}
+              onPlay={playVideo}
+            />
+          )
+        ) : (
+          <>
         {recentOnly || favoritesOnly || watchLaterOnly ? (
           <div className="mb-5 flex items-center justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
@@ -4748,7 +4799,7 @@ export function Gallery({
                         shorts={section === "shorts"}
                         duration={duration}
                         ratio={ratio}
-                        progressColor={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
+                        progressColor={protagonistColor(video, usesContentScope(section) ? contentMembers : members)}
                         badgeKind={thumbKindFor(video, section)}
                         onOpenPlayer={() => playVideo(video)}
                       />
@@ -4810,6 +4861,8 @@ export function Gallery({
         {(section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length) > visibleCount ? (
           <div ref={attachLoadMore} className="h-10" aria-hidden="true" />
         ) : null}
+          </>
+        )}
       </main>
 
       <footer className="relative z-10 mt-8 border-t border-[var(--border)] pb-[env(safe-area-inset-bottom)]">

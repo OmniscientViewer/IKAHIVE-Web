@@ -1,0 +1,384 @@
+{
+  "timeline": [
+    {
+      "date": "2018-10-29",
+      "group": "IZ*ONE",
+      "text": "IZ*ONE debut with COLOR*IZ and La Vie en Rose"
+    },
+    {
+      "date": "2021-12-01",
+      "group": "IVE",
+      "text": "IVE debut with ELEVEN"
+    },
+    {
+      "date": "2022-08",
+      "group": "IVE",
+      "text": "LOVE DIVE wins Melon Music Awards Song of the Year"
+    },
+    {
+      "date": "2025-03-24",
+      "group": "KiiiKiii",
+      "text": "KiiiKiii debut with UNCUT GEM and I Do Me"
+    },
+    {
+      "date": "2025-12",
+      "group": "IVE",
+      "text": "REBEL HEART wins AAA Song of the Year"
+    },
+    {
+      "date": "2026-02-23",
+      "group": "IVE",
+      "text": "REVIVE+ released with BLACKHOLE and BANG BANG"
+    },
+    {
+      "date": "2026-11-15",
+      "group": "IVE",
+      "text": "BANG BANG wins Melon Music Awards Song of the Year"
+    },
+    {
+      "date": "2026-12",
+      "group": "KiiiKiii",
+      "text": "KiiiKiii wins KGMA Grand Honor's Choice and AAA Best Artist"
+    }
+  ],
+  "shows": [
+    {
+      "group": "IVE",
+      "song": "ELEVEN",
+      "wins": 13
+    },
+    {
+      "group": "IVE",
+      "song": "LOVE DIVE",
+      "wins": 10
+    },
+    {
+      "group": "IVE",
+      "song": "After LIKE",
+      "wins": 14
+    },
+    {
+      "group": "IVE",
+      "song": "Kitsch",
+      "wins": 2
+    },
+    {
+      "group": "IVE",
+      "song": "I AM",
+      "wins": 9
+    },
+    {
+      "group": "IVE",
+      "song": "Baddie",
+      "wins": 5
+    },
+    {
+      "group": "IVE",
+      "song": "Either Way",
+      "wins": 1
+    },
+    {
+      "group": "IVE",
+      "song": "REBEL HEART",
+      "wins": 11
+    },
+    {
+      "group": "IVE",
+      "song": "ATTITUDE",
+      "wins": 4
+    },
+    {
+      "group": "IVE",
+      "song": "XOXZ",
+      "wins": 5
+    },
+    {
+      "group": "KiiiKiii",
+      "song": "I Do Me",
+      "wins": 1
+    },
+    {
+      "group": "IZ*ONE",
+      "song": "La Vie en Rose",
+      "wins": 3
+    },
+    {
+      "group": "IZ*ONE",
+      "song": "Violeta",
+      "wins": 7
+    },
+    {
+      "group": "IZ*ONE",
+      "song": "Fiesta",
+      "wins": 4
+    },
+    {
+      "group": "IZ*ONE",
+      "song": "Secret Story of the Swan",
+      "wins": 7
+    }
+  ],
+  "awards": [
+    {
+      "year": 2022,
+      "ceremony": "MAMA",
+      "group": "IVE",
+      "award": "Song of the Year",
+      "work": "LOVE DIVE",
+      "grade": "Daesang",
+      "query": "LOVE DIVE MAMA"
+    },
+    {
+      "year": 2022,
+      "ceremony": "MAMA",
+      "group": "IVE",
+      "award": "Best New Female Artist",
+      "work": "IVE",
+      "grade": "Rookie",
+      "query": "IVE MAMA"
+    },
+    {
+      "year": 2022,
+      "ceremony": "Melon Music Awards",
+      "group": "IVE",
+      "award": "Song of the Year",
+      "work": "LOVE DIVE",
+      "grade": "Daesang",
+      "query": "LOVE DIVE MMA"
+    },
+    {
+      "year": 2023,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Song of the Year",
+      "work": "LOVE DIVE",
+      "grade": "Daesang",
+      "query": "LOVE DIVE Golden Disc"
+    },
+    {
+      "year": 2023,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Rookie Artist of the Year",
+      "work": "IVE",
+      "grade": "Rookie",
+      "query": "IVE Golden Disc"
+    },
+    {
+      "year": 2023,
+      "ceremony": "Seoul Music Awards",
+      "group": "IVE",
+      "award": "Bonsang",
+      "work": "IVE",
+      "grade": "Bonsang",
+      "query": "IVE Seoul Music Awards"
+    },
+    {
+      "year": 2024,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Best Album",
+      "work": "I'VE MINE",
+      "grade": "Bonsang",
+      "query": "I AM Golden Disc"
+    },
+    {
+      "year": 2024,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Best Digital Song",
+      "work": "I AM",
+      "grade": "Bonsang",
+      "query": "I AM"
+    },
+    {
+      "year": 2025,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Best Album",
+      "work": "IVE SWITCH",
+      "grade": "Bonsang",
+      "query": "HEYA"
+    },
+    {
+      "year": 2025,
+      "ceremony": "Asia Artist Awards",
+      "group": "IVE",
+      "award": "Song of the Year",
+      "work": "REBEL HEART",
+      "grade": "Daesang",
+      "query": "REBEL HEART AAA"
+    },
+    {
+      "year": 2025,
+      "ceremony": "MAMA",
+      "group": "IVE",
+      "award": "Favorite Female Group",
+      "work": "IVE",
+      "grade": "Bonsang",
+      "query": "IVE MAMA 2025"
+    },
+    {
+      "year": 2025,
+      "ceremony": "The Fact Music Awards",
+      "group": "IVE",
+      "award": "Artist of the Year",
+      "work": "IVE",
+      "grade": "Daesang",
+      "query": "IVE TMA"
+    },
+    {
+      "year": 2025,
+      "ceremony": "K-WORLD DREAM AWARDS",
+      "group": "IVE",
+      "award": "K-World Best Artist",
+      "work": "IVE",
+      "grade": "Daesang",
+      "query": "IVE K-WORLD"
+    },
+    {
+      "year": 2025,
+      "ceremony": "Asia Artist Awards",
+      "group": "KiiiKiii",
+      "award": "Rookie of the Year",
+      "work": "KiiiKiii",
+      "grade": "Rookie",
+      "query": "KiiiKiii AAA"
+    },
+    {
+      "year": 2025,
+      "ceremony": "Asia Artist Awards",
+      "group": "KiiiKiii",
+      "award": "Best Performance",
+      "work": "I Do Me",
+      "grade": "Bonsang",
+      "query": "I Do Me"
+    },
+    {
+      "year": 2025,
+      "ceremony": "Seoul Music Awards",
+      "group": "KiiiKiii",
+      "award": "Rookie of the Year",
+      "work": "KiiiKiii",
+      "grade": "Rookie",
+      "query": "KiiiKiii Seoul Music Awards"
+    },
+    {
+      "year": 2025,
+      "ceremony": "Melon Music Awards",
+      "group": "KiiiKiii",
+      "award": "Best Music Video",
+      "work": "I Do Me",
+      "grade": "Bonsang",
+      "query": "I Do Me"
+    },
+    {
+      "year": 2025,
+      "ceremony": "K-WORLD DREAM AWARDS",
+      "group": "KiiiKiii",
+      "award": "Super Rookie Award",
+      "work": "KiiiKiii",
+      "grade": "Rookie",
+      "query": "KiiiKiii"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Best Album",
+      "work": "IVE EMPATHY",
+      "grade": "Bonsang",
+      "query": "REBEL HEART"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Golden Disc Awards",
+      "group": "IVE",
+      "award": "Best Digital Song",
+      "work": "REBEL HEART",
+      "grade": "Bonsang",
+      "query": "REBEL HEART"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Melon Music Awards",
+      "group": "IVE",
+      "award": "Song of the Year",
+      "work": "BANG BANG",
+      "grade": "Daesang",
+      "query": "BANG BANG MMA"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Melon Music Awards",
+      "group": "IVE",
+      "award": "Best Female Group",
+      "work": "IVE",
+      "grade": "Bonsang",
+      "query": "IVE MMA 2026"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Korea Grand Music Awards",
+      "group": "KiiiKiii",
+      "award": "Grand Honor's Choice",
+      "work": "KiiiKiii",
+      "grade": "Daesang",
+      "query": "KiiiKiii KGMA"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Asia Artist Awards",
+      "group": "KiiiKiii",
+      "award": "Best Artist",
+      "work": "KiiiKiii",
+      "grade": "Bonsang",
+      "query": "KiiiKiii AAA 2026"
+    },
+    {
+      "year": 2026,
+      "ceremony": "The Fact Music Awards",
+      "group": "KiiiKiii",
+      "award": "Artist of the Year",
+      "work": "KiiiKiii",
+      "grade": "Bonsang",
+      "query": "KiiiKiii TMA"
+    },
+    {
+      "year": 2026,
+      "ceremony": "Seoul Music Awards",
+      "group": "KiiiKiii",
+      "award": "Bonsang",
+      "work": "KiiiKiii",
+      "grade": "Bonsang",
+      "query": "KiiiKiii"
+    },
+    {
+      "year": 2018,
+      "ceremony": "Melon Music Awards",
+      "group": "IZ*ONE",
+      "award": "Best New Artist",
+      "work": "IZ*ONE",
+      "grade": "Rookie",
+      "query": "La Vie en Rose"
+    },
+    {
+      "year": 2019,
+      "ceremony": "Golden Disc Awards",
+      "group": "IZ*ONE",
+      "award": "Rookie Artist of the Year",
+      "work": "IZ*ONE",
+      "grade": "Rookie",
+      "query": "IZ*ONE Golden Disc"
+    },
+    {
+      "year": 2020,
+      "ceremony": "Golden Disc Awards",
+      "group": "IZ*ONE",
+      "award": "Best Digital Song",
+      "work": "Fiesta",
+      "grade": "Bonsang",
+      "query": "Fiesta"
+    }
+  ]
+}

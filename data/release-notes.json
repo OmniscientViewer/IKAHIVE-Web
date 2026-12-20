@@ -7,6 +7,34 @@
   },
   "releases": [
     {
+      "version": "v1.11",
+      "title": "삼성 One UI 앱 스타일 개편 및 IKAHIVE 종합 아카이브(6대 탭 · Music 5대 실시간 차트/전 앨범/컨포 · Chart & Awards 역대 시상식/약력/무대 연동) 완성",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "삼성 One UI 6대 탭: Contents, Shorts, Youtube live, Berriz live, Music, Chart & Awards 순서로 고정하고, 아이콘만 보이다가 누르거나 올리면 알약 형태로 펼쳐짐"
+            },
+            {
+              "label": "",
+              "text": "Music 아카이브: Melon, YouTube Music, FLO, Bugs, Spotify 실시간 순위와 IVE · KiiiKiii · IZ*ONE 전 앨범·수록곡·콘셉트 포토를 한곳에서 확인"
+            },
+            {
+              "label": "",
+              "text": "Chart & Awards 기록관: 역대 시상식, 음방 1위, 커리어 약력을 정리하고 수상·무대 카드를 누르면 사이트 영상과 YouTube 원본이 함께 연결"
+            },
+            {
+              "label": "",
+              "text": "분류 격리 유지: IZ*ONE 앨범·사진·수상 기록은 IVE를 골랐을 때만 보이고, KiiiKiii에서는 숨김"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "v1.10",
       "title": "유튜브형 풀 영상 인라인 프리뷰",
       "period": "2026.12.20",

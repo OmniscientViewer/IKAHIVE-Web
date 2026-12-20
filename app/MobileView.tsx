@@ -35,6 +35,9 @@ import {
   type SortOrder,
   type Video,
 } from "./gallery";
+import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { OneUiDock } from "./OneUiDock";
+import type { AwardsArchive, ChartRankings, MusicArchive } from "./archive-hub";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
   MobileShortsCommentPanel,
@@ -196,6 +199,10 @@ export function MobileView({
   onOpenReleaseNotes,
   playerChromeVisible,
   playerHoverShield,
+  musicArchive,
+  chartRankings,
+  awardsArchive,
+  hubVideos,
 }: {
   section: SectionTab;
   query: string;
@@ -272,6 +279,10 @@ export function MobileView({
   onOpenReleaseNotes: () => void;
   playerChromeVisible: boolean;
   playerHoverShield: boolean;
+  musicArchive: MusicArchive;
+  chartRankings: ChartRankings;
+  awardsArchive: AwardsArchive;
+  hubVideos: Video[];
 }) {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -894,6 +905,10 @@ export function MobileView({
           </button>
         </div>
 
+        <div className="flex justify-center overflow-x-auto pb-1">
+          <OneUiDock section={section} onSection={onSection} compact />
+        </div>
+
         <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
           <FilterChip active={group === "all" && members.length === 0} onClick={() => onGroup("all")}>
             전체
@@ -996,7 +1011,27 @@ export function MobileView({
         key={homeRefreshKey}
         className={`px-3 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
-        {viewingNotice ? (
+        {section === "music" || section === "awards" ? (
+          section === "music" ? (
+            <MusicArchiveView
+              archive={musicArchive}
+              charts={chartRankings}
+              videos={hubVideos}
+              group={group}
+              members={members}
+              query={query}
+              onPlay={onPlay}
+            />
+          ) : (
+            <AwardsArchiveView
+              archive={awardsArchive}
+              videos={hubVideos}
+              group={group}
+              query={query}
+              onPlay={onPlay}
+            />
+          )
+        ) : viewingNotice ? (
           <article className="py-3">
             <button type="button" onClick={onCloseNotice} className="mb-3 text-[13px] text-slate-300">
               ← 목록
@@ -1118,11 +1153,13 @@ export function MobileView({
         aria-label="모바일 하단 메뉴"
       >
         <div className="flex h-14 shrink-0 items-stretch">
-          <div className="grid min-w-0 flex-1 grid-cols-4">
+          <div className="grid min-w-0 flex-1 grid-cols-6">
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "music"} label="Music" icon="music" onClick={() => handleTab("music")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Awards" icon="awards" onClick={() => handleTab("awards")} />
           </div>
           <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
             <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
@@ -1917,7 +1954,7 @@ function TabButton({
   active: boolean;
   label: string;
   lines?: [string, string];
-  icon: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
+  icon: "contents" | "shorts" | "live" | "berriz" | "music" | "awards" | "heart" | "bookmark";
   filled?: boolean;
   onClick: () => void;
 }) {
@@ -1979,7 +2016,7 @@ function TabIcon({
   name,
   filled = false,
 }: {
-  name: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
+  name: "contents" | "shorts" | "live" | "berriz" | "music" | "awards" | "heart" | "bookmark";
   filled?: boolean;
 }) {
   const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
@@ -2012,6 +2049,20 @@ function TabIcon({
         <circle cx="12" cy="12" r={filled ? 2.6 : 2.2} fill={filled ? "currentColor" : "none"} />
         <path d="M7.1 7.1a6.9 6.9 0 0 0 0 9.8M16.9 7.1a6.9 6.9 0 0 1 0 9.8" strokeLinecap="round" />
         <path d="M4.4 4.4a10.6 10.6 0 0 0 0 15.2M19.6 4.4a10.6 10.6 0 0 1 0 15.2" strokeLinecap="round" opacity={filled ? 1 : 0.85} />
+      </svg>
+    );
+  }
+  if (name === "music") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path d="M9 17.2a2.2 2.2 0 1 1-1.6-2.1V7.4l9-1.6v8.3a2.2 2.2 0 1 1-1.6-2.1V8.1L9 9.3v7.9Z" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (name === "awards") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path d="M8 5.5h8v2.2a4 4 0 0 1-3.1 3.9V14h2.2v1.6H8.9V14H11v-2.4A4 4 0 0 1 8 7.7V5.5Zm-2.4.8h1.6v1.4A2.6 2.6 0 0 1 5.6 6.3Zm12.8 0a2.6 2.6 0 0 1-1.6 1.4V6.3h1.6ZM9.2 18.2h5.6V20H9.2v-1.8Z" fill="currentColor" />
       </svg>
     );
   }
