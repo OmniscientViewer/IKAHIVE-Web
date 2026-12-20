@@ -348,6 +348,64 @@ export function VideoMetaLine({
   );
 }
 
+export function PlayerMetaTags({
+  video,
+  section,
+  onGroup,
+  onMember,
+  onChannel,
+  className = "",
+}: {
+  video: Video;
+  section: SectionTab;
+  onGroup: (group: "IVE" | "KiiiKiii") => void;
+  onMember: (name: string) => void;
+  onChannel: (channel: string) => void;
+  className?: string;
+}) {
+  const names = memberNames(video);
+  const channel = videoChannelName(video);
+  const kind = videoCategoryMeta(video, section);
+  const group = video.group === "IVE" || video.group === "KiiiKiii" ? video.group : null;
+  const tagClass =
+    "inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10";
+  return (
+    <div className={`flex min-w-0 flex-wrap items-center gap-1.5 ${className}`}>
+      <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
+        <i className="inline-block h-2 w-2 rounded-full" style={{ background: kind.color }} aria-hidden="true" />
+        {kind.label}
+      </span>
+      {group ? (
+        <button
+          type="button"
+          onClick={() => onGroup(group)}
+          className={tagClass}
+          style={{ color: signatureColor(group), borderColor: `${signatureColor(group)}66` }}
+        >
+          {group}
+        </button>
+      ) : null}
+      {names.map((name) => (
+        <button
+          key={name}
+          type="button"
+          onClick={() => onMember(name)}
+          className={tagClass}
+          style={{ color: signatureColor(name), borderColor: `${signatureColor(name)}66` }}
+        >
+          {name}
+        </button>
+      ))}
+      {channel ? (
+        <button type="button" onClick={() => onChannel(channel)} className={`${tagClass} text-[var(--text)]`}>
+          {channel}
+        </button>
+      ) : null}
+      <span className="text-[12px] text-[var(--text-muted)]">{formatDate(video.date)}</span>
+    </div>
+  );
+}
+
 export function formatDate(date: string | null, noDate = "날짜 없음"): string {
   if (!date) return noDate;
   const [year, month, day] = date.split("-");
@@ -1074,6 +1132,7 @@ function syncArchiveUrl({
   members,
   year,
   query,
+  channel,
 }: {
   videoId: string | null;
   tab: SectionTab;
@@ -1081,6 +1140,7 @@ function syncArchiveUrl({
   members: string[];
   year: string;
   query: string;
+  channel: string | null;
 }) {
   const url = new URL(window.location.href);
   if (videoId) url.searchParams.set("v", videoId);
@@ -1095,6 +1155,8 @@ function syncArchiveUrl({
   else url.searchParams.delete("year");
   if (query.trim()) url.searchParams.set("q", query.trim());
   else url.searchParams.delete("q");
+  if (channel?.trim()) url.searchParams.set("channel", channel.trim());
+  else url.searchParams.delete("channel");
   const next = url.searchParams.toString() ? `${url.pathname}${url.search}${url.hash}` : homeUrl();
   const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (next !== current) window.history.replaceState(window.history.state, "", next);
@@ -1110,16 +1172,22 @@ function pushPlayerHistory(videoId: string, listState: ListHistoryState) {
   window.history.pushState({ ...listState, playerOpen: true }, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
+function historyStateWithoutPlayer() {
+  const current = window.history.state;
+  if (!current || typeof current !== "object") return current ?? null;
+  return { ...current, playerOpen: false };
+}
+
 function clearPlayerHistory() {
   if (!playerHistoryOpen()) return;
   const url = new URL(window.location.href);
   url.searchParams.delete("v");
   const next = url.searchParams.toString() ? `${url.pathname}${url.search}${url.hash}` : homeUrl();
-  window.history.replaceState(null, "", next);
+  window.history.replaceState(historyStateWithoutPlayer(), "", next);
 }
 
 function resetHomeHistory() {
-  window.history.replaceState(null, "", homeUrl());
+  window.history.replaceState(historyStateWithoutPlayer(), "", homeUrl());
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -1172,6 +1240,7 @@ export function Gallery({
   initialMembers,
   initialYear,
   initialQuery,
+  initialChannel,
   today,
   lastUpdated,
 }: {
@@ -1187,6 +1256,7 @@ export function Gallery({
   initialMembers: string[];
   initialYear: string;
   initialQuery: string;
+  initialChannel: string;
   today: string;
   lastUpdated: string | null;
 }) {
@@ -1226,6 +1296,7 @@ export function Gallery({
   );
   const [year, setYear] = useState(initialYear || "all");
   const [query, setQuery] = useState(initialQuery);
+  const [channelFilter, setChannelFilter] = useState(initialChannel);
   const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
   const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const [sort, setSort] = useState<SortOrder>("newest");
@@ -1364,8 +1435,9 @@ export function Gallery({
       members: official ? contentMembers : members,
       year,
       query,
+      channel: channelFilter || null,
     });
-  }, [playing, section, group, members, contentGroup, contentMembers, year, query]);
+  }, [playing, section, group, members, contentGroup, contentMembers, year, query, channelFilter]);
 
   useEffect(() => {
     function applyUrlState() {
@@ -1406,6 +1478,7 @@ export function Gallery({
       setYear(params.get("year") || "all");
       const nextQuery = params.get("q") ?? "";
       setQuery(nextQuery);
+      setChannelFilter(params.get("channel") ?? "");
       const videoId = params.get("v");
       if (!videoId) {
         setPlaying(null);
@@ -1737,6 +1810,7 @@ export function Gallery({
         if (contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
+        if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         return matchesQuery(video, needle);
       });
       if (recentOnly) {
@@ -1752,6 +1826,7 @@ export function Gallery({
       if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
       if (!matchesSelectedMembers(video, members)) return false;
+      if (channelFilter && videoChannelName(video) !== channelFilter) return false;
       return matchesQuery(video, needle);
     });
     if (recentOnly) {
@@ -1777,6 +1852,7 @@ export function Gallery({
     contentCategoryFilter,
     year,
     query,
+    channelFilter,
     sort,
     favoritesOnly,
     favoriteSet,
@@ -1801,6 +1877,7 @@ export function Gallery({
     contentCategoryFilter,
     year,
     query,
+    channelFilter,
     sort,
     favoritesOnly,
     watchLaterOnly,
@@ -1884,6 +1961,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
+    setChannelFilter("");
     setSort("newest");
     setYearOpen(false);
     setFavoritesOnly(false);
@@ -1913,6 +1991,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
+    setChannelFilter("");
     setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
@@ -2105,6 +2184,14 @@ export function Gallery({
     }
   }
 
+  function jumpToChannel(name: string) {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setChannelFilter(name);
+    closePlayer();
+  }
+
   function rememberRecent(videoId: string) {
     setRecentIds((current) => {
       const next = [videoId, ...current.filter((id) => id !== videoId)].slice(0, 50);
@@ -2189,6 +2276,7 @@ export function Gallery({
           favoritesOnly ? "좋아요" : null,
           watchLaterOnly ? "나중에 볼 동영상" : null,
           query.trim() ? query.trim() : null,
+          channelFilter ? `채널: ${channelFilter}` : null,
         ]
         : [
             group !== "all" ? group : null,
@@ -2198,6 +2286,7 @@ export function Gallery({
             favoritesOnly ? "좋아요" : null,
           watchLaterOnly ? "나중에 볼 동영상" : null,
             query.trim() ? query.trim() : null,
+            channelFilter ? `채널: ${channelFilter}` : null,
           ]
   ).filter((part): part is string => Boolean(part));
   const filterActive = filterParts.length > 0;
@@ -2213,6 +2302,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
+    setChannelFilter("");
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
@@ -2299,6 +2389,13 @@ export function Gallery({
       onClear: () => setQuery(""),
     });
   }
+  if (channelFilter) {
+    activeFilterChips.push({
+      id: "channel",
+      label: `채널: ${channelFilter}`,
+      onClear: () => setChannelFilter(""),
+    });
+  }
 
   function clearRecentHistory() {
     if (!window.confirm("최근 시청 기록을 비울까요?")) return;
@@ -2350,6 +2447,7 @@ export function Gallery({
         contentBucket={contentBucket}
         shortsBucket={shortsBucket}
         contentCategoryFilter={contentCategoryFilter}
+        channelFilter={channelFilter}
         contentCategories={contentCategories}
         videos={filtered}
         notices={visibleNotices}
@@ -2375,6 +2473,8 @@ export function Gallery({
         onBucket={selectContentBucket}
         onShortsBucket={selectShortsBucket}
         onCategory={selectContentCategory}
+        onChannel={jumpToChannel}
+        onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
         onPrevVideo={() => playAdjacent(-1)}
@@ -2881,11 +2981,12 @@ export function Gallery({
                 ) : null}
                 {playingTitle.tags.length > 0 ? <HashTags tags={playingTitle.tags} /> : null}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <VideoMetaLine
+                  <PlayerMetaTags
                     video={playing}
                     section={section}
+                    onGroup={(name) => jumpToBadge(name)}
                     onMember={jumpToBadge}
-                    className="text-[12px] text-[var(--text-muted)]"
+                    onChannel={jumpToChannel}
                   />
                   <div className="flex shrink-0 items-center gap-2">
                     <button

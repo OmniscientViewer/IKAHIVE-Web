@@ -6,6 +6,7 @@ import {
   HeartMark,
   MegaphoneMark,
   NewThumbBadge,
+  PlayerMetaTags,
   SearchMark,
   ShareMark,
   ThumbBadge,
@@ -107,6 +108,7 @@ export function MobileView({
   contentBucket,
   shortsBucket,
   contentCategoryFilter,
+  channelFilter,
   contentCategories,
   videos,
   notices,
@@ -132,6 +134,8 @@ export function MobileView({
   onBucket,
   onShortsBucket,
   onCategory,
+  onChannel,
+  onClearChannel,
   onPlay,
   onClosePlayer,
   onPrevVideo,
@@ -159,6 +163,7 @@ export function MobileView({
   contentBucket: ContentBucket;
   shortsBucket: ShortsBucket;
   contentCategoryFilter: string | null;
+  channelFilter: string;
   contentCategories: string[];
   videos: Video[];
   notices: NoticePost[];
@@ -184,6 +189,8 @@ export function MobileView({
   onBucket: (bucket: ContentBucket) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
   onCategory: (name: string) => void;
+  onChannel: (channel: string) => void;
+  onClearChannel: () => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
   onPrevVideo: () => void;
@@ -243,6 +250,7 @@ export function MobileView({
     contentCategoryFilter
       ? { key: "series", label: contentCategoryFilter, clear: () => onCategory(contentCategoryFilter) }
       : null,
+    channelFilter ? { key: "channel", label: `채널: ${channelFilter}`, clear: onClearChannel } : null,
     year !== "all" ? { key: "year", label: year, clear: () => onYear("all") } : null,
     sort === "oldest" ? { key: "sort", label: "날짜순", clear: () => onSort("newest") } : null,
   ].filter((item): item is { key: string; label: string; clear: () => void } => Boolean(item));
@@ -518,7 +526,14 @@ export function MobileView({
               <h2 className="text-[16px] leading-6 font-semibold text-white">
                 {splitTitleHashtags(playing.title).title || playing.title}
               </h2>
-              <VideoMetaLine video={playing} section={section} className="mt-2 text-[12px] text-slate-400" />
+              <PlayerMetaTags
+                video={playing}
+                section={section}
+                onGroup={onGroup}
+                onMember={onMember}
+                onChannel={onChannel}
+                className="mt-2"
+              />
               <div className="mt-3 flex items-center gap-2">
                 <button
                   type="button"
@@ -676,7 +691,7 @@ export function MobileView({
               }
               setSearchOpen(true);
             }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
           >
             <SearchMark className="h-4 w-4" />
           </button>
@@ -684,7 +699,7 @@ export function MobileView({
             type="button"
             aria-label="필터"
             onClick={() => setFilterOpen(true)}
-            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100"
+            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
           >
             필터
             {filterCount > 0 ? (
@@ -1353,8 +1368,8 @@ function FilterChip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap ${
-        active ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-300"
+      className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        active ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
       }`}
       style={
         active && color
@@ -1398,7 +1413,7 @@ function TabButton({
       }`}
     >
       {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]" aria-hidden="true" /> : null}
-      <TabIcon name={icon} filled={filled} />
+      <TabIcon name={icon} filled={active || filled} />
       {lines ? (
         <span className="leading-tight text-center">
           {lines[0]}
@@ -1448,7 +1463,7 @@ function TabIcon({
   name: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
   filled?: boolean;
 }) {
-  const className = "h-4 w-4";
+  const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(186,230,253,0.7)]" : ""}`;
   if (name === "heart") {
     return <HeartMark filled={filled} className={className} />;
   }
@@ -1457,30 +1472,59 @@ function TabIcon({
   }
   if (name === "shorts") {
     return (
-      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <rect x="8" y="3.5" width="8" height="17" rx="2" />
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        {filled ? (
+          <>
+            <rect x="7" y="2.8" width="10" height="18.4" rx="2.4" fill="currentColor" />
+            <path d="M10.3 8.4v7.2L16.1 12 10.3 8.4Z" fill="#11131F" />
+          </>
+        ) : (
+          <>
+            <rect x="7" y="2.8" width="10" height="18.4" rx="2.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+            <path d="M10.3 8.4v7.2L16.1 12 10.3 8.4Z" fill="currentColor" />
+          </>
+        )}
       </svg>
     );
   }
   if (name === "live") {
     return (
-      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M6.2 6.2a8 8 0 0 0 0 11.6M17.8 6.2a8 8 0 0 1 0 11.6" />
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r={filled ? 2.6 : 2.2} fill={filled ? "currentColor" : "none"} />
+        <path d="M7.1 7.1a6.9 6.9 0 0 0 0 9.8M16.9 7.1a6.9 6.9 0 0 1 0 9.8" strokeLinecap="round" />
+        <path d="M4.4 4.4a10.6 10.6 0 0 0 0 15.2M19.6 4.4a10.6 10.6 0 0 1 0 15.2" strokeLinecap="round" opacity={filled ? 1 : 0.85} />
       </svg>
     );
   }
   if (name === "berriz") {
     return (
-      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <path d="M5 7.5h14v9.5H9l-4 3V7.5Z" />
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        {filled ? (
+          <rect x="3.4" y="6.2" width="13.4" height="11.2" rx="2.2" fill="currentColor" />
+        ) : (
+          <rect x="3.4" y="6.2" width="13.4" height="11.2" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        )}
+        <path d="M8.1 9.3v5l4.4-2.5-4.4-2.5Z" fill={filled ? "#11131F" : "currentColor"} />
+        <path
+          d="M18.6 3.4 19.2 5l1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z"
+          fill="currentColor"
+        />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <rect x="4" y="5" width="16" height="14" rx="2" />
-      <path d="M10 9.2v5.6L15 12 10 9.2Z" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {filled ? (
+        <>
+          <rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.6" fill="currentColor" />
+          <path d="M10.1 8.7v6.6L16 12l-5.9-3.3Z" fill="#11131F" />
+        </>
+      ) : (
+        <>
+          <rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.6" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M10.1 8.7v6.6L16 12l-5.9-3.3Z" fill="currentColor" />
+        </>
+      )}
     </svg>
   );
 }

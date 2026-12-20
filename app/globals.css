@@ -325,22 +325,25 @@
   transition: all 500ms ease;
 }
 
-.glass-pill {
-  border: 1px solid var(--border);
-  border-top-color: var(--edge-top);
-  background: var(--bg-chip);
-  backdrop-filter: blur(24px);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(199 210 254 / 0.12);
-  transition: all 500ms ease;
+.glass-pill,
+.mobile-glass-chip {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-top-color: rgb(255 255 255 / 0.1);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.glass-pill:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--theme-glow) 42%, rgb(199 210 254 / 0.2));
+.glass-pill:hover,
+.mobile-glass-chip:hover {
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.1);
   box-shadow:
-    0 12px 24px rgb(0 0 0 / 0.28),
-    0 0 0 1px color-mix(in srgb, var(--theme-glow) 28%, transparent),
-    inset 0 1px 0 rgb(199 210 254 / 0.16);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.16),
+    0 0 14px rgb(186 230 253 / 0.16);
 }
 
 .hash-chip {
@@ -370,8 +373,8 @@
   background: color-mix(in srgb, var(--theme-glow) 18%, #191c2b);
   color: #f8fafc;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--theme-glow) 26%, transparent),
-    inset 0 1px 0 rgb(199 210 254 / 0.16);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.16),
+    0 0 16px color-mix(in srgb, var(--theme-glow) 28%, transparent);
 }
 
 .main-tab-row {
@@ -577,7 +580,7 @@
 }
 
 .member-pill {
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
   color: #f8fafc;
 }
 
@@ -816,13 +819,16 @@
   flex-shrink: 0;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 9999px;
-  background: rgb(255 255 255 / 0.06);
+  background: rgb(255 255 255 / 0.05);
   padding: 0.18rem 0.55rem;
   color: #e2e8f0;
   font-size: 0.75rem;
   font-weight: 550;
   white-space: nowrap;
-  transition: all 180ms ease;
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .sort-toggle button:hover {
@@ -864,8 +870,11 @@
   min-height: 2rem;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 9999px;
-  background: rgb(255 255 255 / 0.06);
-  transition: all 180ms ease;
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .icon-tool.utility-icon:hover {
@@ -878,7 +887,7 @@
   background: rgb(125 211 252 / 0.16);
   color: #e0f2fe;
   box-shadow:
-    0 0 0 1px rgb(125 211 252 / 0.22),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.16),
     0 0 12px rgb(125 211 252 / 0.28);
 }
 

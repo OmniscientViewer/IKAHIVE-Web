@@ -112,6 +112,7 @@ export default async function HomePage({
     member?: string | string[];
     year?: string | string[];
     q?: string | string[];
+    channel?: string | string[];
   }>;
 }) {
   const catalog = loadCatalog();
@@ -141,6 +142,7 @@ export default async function HomePage({
         initialMembers={membersFromParams(params.member)}
         initialYear={firstParam(params.year)}
         initialQuery={firstParam(params.q)}
+        initialChannel={firstParam(params.channel)}
         today={localIsoDate()}
         lastUpdated={lastUpdated}
       />
