@@ -103,7 +103,8 @@ export function ReleaseNotesModal({
             </article>
           ))}
           <section className="mt-5 border-t border-[var(--border)] pt-4">
-            <p className="text-[12px] leading-5 text-slate-300">{notes.disclaimer}</p>
+            <p className="text-[12px] leading-5 text-slate-300">{notes.disclaimer_ko}</p>
+            <p className="mt-2 text-[12px] leading-5 text-slate-300">{notes.disclaimer}</p>
           </section>
         </div>
       </section>

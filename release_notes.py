@@ -11,6 +11,12 @@ NOTES_PATH = ROOT / "data" / "release-notes.json"
 CATALOG_PATH = ROOT / "catalog.json"
 KST = timezone(timedelta(hours=9))
 
+DISCLAIMER_KO = (
+    "IKAHIVE는 IVE와 KiiiKiii의 공식 활동 기록을 체계적으로 보존하고 팬들과 함께 나누기 위해 운영되는 "
+    "Non-Profit Fan Page입니다. 사이트 내 모든 영상 및 미디어의 저작권은 각 소속사(STARSHIP Entertainment), "
+    "방송국 및 원저작자에게 있습니다."
+)
+
 DISCLAIMER = (
     "IKAHIVE is a Non-Profit Fan Page created solely for archiving and celebrating "
     "the official activities of IVE and KiiiKiii. All copyrights and media rights "
@@ -86,6 +92,7 @@ def _ensure_seed(notes: dict) -> dict:
     if not any(isinstance(item, dict) and item.get("version") == "v1.0" for item in releases):
         releases.insert(0, SEED_RELEASE)
     notes["releases"] = releases
+    notes["disclaimer_ko"] = DISCLAIMER_KO
     notes["disclaimer"] = DISCLAIMER
     status = notes.get("status")
     if not isinstance(status, dict):
