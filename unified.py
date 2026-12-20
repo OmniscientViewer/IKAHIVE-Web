@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
 
 ROOT = Path(__file__).resolve().parent
@@ -135,6 +136,7 @@ def build_catalog() -> list[dict]:
 
 
 def rebuild_catalog() -> int:
+    apply_contents_tags()
     items = build_catalog()
     CATALOG_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"catalog {len(items)}")

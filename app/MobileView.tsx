@@ -54,7 +54,7 @@ const MOBILE_BUCKETS: Array<{ id: Exclude<ContentBucket, "all">; label: string }
   { id: "official", label: "Official" },
   { id: "notice", label: "Notice" },
 ];
-const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice">> = {
+const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" | "past">> = {
   Cover: "cover",
   MV: "mv",
   Stage: "stage",
@@ -107,6 +107,7 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
   variety: "#0f766e",
   official: "#4338ca",
   notice: "#b45309",
+  past: "#7c3aed",
 };
 
 type ViewMode = "list" | "card";
@@ -125,6 +126,7 @@ export function MobileView({
   group,
   members,
   contentBucket,
+  pastPlaylist,
   playlistFilter,
   shortsBucket,
   youtubeBucket,
@@ -156,6 +158,7 @@ export function MobileView({
   onGroup,
   onMember,
   onBucket,
+  onPastPlaylist,
   onPlaylist,
   onShortsBucket,
   onYoutubeBucket,
@@ -195,6 +198,7 @@ export function MobileView({
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
+  pastPlaylist: EraPlaylist | null;
   playlistFilter: EraPlaylist | null;
   shortsBucket: ShortsBucket;
   youtubeBucket: YoutubeLiveBucket;
@@ -226,6 +230,7 @@ export function MobileView({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onBucket: (bucket: ContentBucket) => void;
+  onPastPlaylist: (playlist: EraPlaylist | null) => void;
   onPlaylist: (playlist: EraPlaylist | null) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
   onYoutubeBucket: (bucket: YoutubeLiveBucket) => void;
@@ -288,13 +293,16 @@ export function MobileView({
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
   const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
-  const bucketLabel = MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
+  const bucketLabel = contentBucket === "past" ? "과거" : MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
   const activeFilters = [
     section === "contents" && contentBucket !== "all" && bucketLabel
       ? { key: "bucket", label: bucketLabel, clear: () => onBucket("all") }
       : null,
     (section === "contents" || section === "shorts") && playlistFilter
       ? { key: "playlist", label: `[${playlistFilter}]`, clear: () => onPlaylist(null) }
+      : null,
+    section === "contents" && pastPlaylist
+      ? { key: "past-playlist", label: pastPlaylist, clear: () => onPastPlaylist(null) }
       : null,
     section === "shorts" && shortsBucket !== "all"
       ? {
@@ -886,6 +894,11 @@ export function MobileView({
           >
             KiiiKiii
           </FilterChip>
+          {section === "contents" ? (
+            <FilterChip active={contentBucket === "past"} onClick={() => onBucket(contentBucket === "past" ? "all" : "past")}>
+              과거
+            </FilterChip>
+          ) : null}
           {groupMembers.map((name) => (
             <FilterChip
               key={name}
@@ -897,6 +910,16 @@ export function MobileView({
             </FilterChip>
           ))}
         </div>
+
+        {section === "contents" && contentBucket === "past" ? (
+          <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
+            {ERA_PLAYLISTS.map((item) => (
+              <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
+                {item}
+              </FilterChip>
+            ))}
+          </div>
+        ) : null}
 
         {activeFilters.length > 0 ? (
           <div className="mobile-chip-row flex h-8 items-center gap-1.5 overflow-x-auto">
@@ -1144,6 +1167,19 @@ export function MobileView({
                     onClick={() => onBucket(bucket.id)}
                   >
                     {bucket.label}
+                  </FilterChip>
+                ))}
+                <FilterChip active={contentBucket === "past"} color={BUCKET_COLORS.past} onClick={() => onBucket("past")}>
+                  과거
+                </FilterChip>
+              </FilterSection>
+            ) : null}
+
+            {section === "contents" && contentBucket === "past" ? (
+              <FilterSection title="과거 멤버">
+                {ERA_PLAYLISTS.map((item) => (
+                  <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
+                    {item}
                   </FilterChip>
                 ))}
               </FilterSection>
@@ -1751,7 +1787,7 @@ function splitTitleHashtags(raw: string): { title: string; tags: string[] } {
   return { title: raw.replace(/(^|\s)#[^\s#]+/g, " ").replace(/\s+/g, " ").trim(), tags: [] };
 }
 
-function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all"> {
+function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
   if (stored) return stored;
   const category = (video.category ?? "").toLowerCase();

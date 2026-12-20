@@ -1,11 +1,27 @@
 {
   "status": {
     "archive_count": 6089,
-    "updated_at": "2026-12-20T19:25:00+09:00",
+    "updated_at": "2026-12-20T19:35:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.5",
+      "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.20",
+              "text": "과거 카테고리 6인 개별 재생목록 탭 및 영문 IZ*ONE 키워드 자동 분류 알고리즘 구축"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.4",
       "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
