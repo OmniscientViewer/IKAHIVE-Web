@@ -483,7 +483,7 @@ export function MobileView({
 
   return (
     <div
-      className="mobile-shell relative min-h-[100dvh] bg-[#0E101A] text-[#f8fafc]"
+      className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="ambient-glow" aria-hidden="true" />
@@ -768,7 +768,7 @@ export function MobileView({
                           />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="line-clamp-2 text-[13px] font-semibold text-white">
+                          <span className="line-clamp-2 text-[13px] font-bold text-white">
                             {splitTitleHashtags(video.title).title || video.title}
                           </span>
                           <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
@@ -872,7 +872,7 @@ export function MobileView({
             onClick={() => handleTab("recent")}
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
               recentOnly
-                ? "border-white/25 bg-white/12 text-white"
+                ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
                 : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
             }`}
           >
@@ -1536,7 +1536,7 @@ function MobilePlayerInfo({
     <div className="mobile-player-info relative w-full">
       <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-2.5 py-1.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="min-w-0 truncate text-[13px] leading-4 font-semibold tracking-tight text-[var(--text)]">
+          <h2 className="min-w-0 truncate text-[13px] leading-4 font-bold tracking-tight text-white">
             {title}
           </h2>
           <time className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
@@ -1630,7 +1630,7 @@ function VideoRow({
           <NewThumbBadge video={video} compact className="absolute top-1 right-1" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">
+          <span className="line-clamp-2 text-[14px] font-bold leading-5 text-white">
             {parsed.title || video.title}
           </span>
           <VideoMetaLine video={video} section={section} className="mt-1 min-w-0 flex-1 truncate text-[11px] text-slate-400" />
@@ -1708,7 +1708,7 @@ function VideoCard({
           ) : null}
           <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
-        <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">{parsed.title || video.title}</span>
+        <span className="mt-2 line-clamp-2 text-[14px] font-bold leading-5 text-white">{parsed.title || video.title}</span>
       </button>
       <div className="mt-1 flex items-center text-[11px] text-slate-400">
         <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-slate-400" />
@@ -1880,17 +1880,10 @@ function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-        active ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
+        active
+          ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
+          : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
       }`}
-      style={
-        active && color
-          ? {
-              borderColor: color,
-              background: `color-mix(in srgb, ${color} 22%, transparent)`,
-              color: "#f8fafc",
-            }
-          : undefined
-      }
     >
       {color ? <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} /> : null}
       {children}
@@ -1920,10 +1913,10 @@ function TabButton({
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
       className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
-        active ? "text-sky-200" : "text-slate-400"
+        active ? "text-white font-bold" : "text-slate-100"
       }`}
     >
-      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]" aria-hidden="true" /> : null}
+      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc,0_0_10px_#fda4af]" aria-hidden="true" /> : null}
       <TabIcon name={icon} filled={active || filled} />
       {lines ? (
         <span className="leading-tight text-center">
@@ -1958,7 +1951,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white") : "text-slate-100"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}

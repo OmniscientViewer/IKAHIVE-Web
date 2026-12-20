@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0E101A",
+  themeColor: "#11131F",
 };
 
 const themeScript = `(function(){try{document.documentElement.classList.add("dark");localStorage.removeItem("theme")}catch(e){document.documentElement.classList.add("dark")}})();`;
@@ -62,7 +62,7 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300&family=Montserrat:wght@700;800&family=Outfit:wght@800&family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@300;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300&family=Montserrat:wght@700;800;900&family=Outfit:wght@800&family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@300;500;600;700&display=swap"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -632,7 +632,7 @@ export function PlayerInfoPanel({
         ) : null}
         <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="min-w-0 truncate text-[14px] leading-5 font-semibold tracking-tight text-[var(--text)] md:text-[15px]">
+            <h2 className="min-w-0 truncate text-[14px] leading-5 font-bold tracking-tight text-white md:text-[15px]">
               {title}
             </h2>
             <time className="shrink-0 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
@@ -664,7 +664,7 @@ export function PlayerInfoPanel({
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
+        <h2 className="min-w-0 text-[16px] leading-6 font-bold tracking-tight text-white md:text-lg">{title}</h2>
         <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
@@ -4583,7 +4583,7 @@ export function Gallery({
                         <ThumbBadge kind="notice" />
                       </span>
                     </div>
-                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]">
                       {noticeTitle(notice)}
                     </h2>
                     <p className="mt-0.5 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
@@ -4659,7 +4659,7 @@ export function Gallery({
                           <HashTags tags={parsed.tags} limit={4} />
                         </div>
                       ) : (
-                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]">
                           {parsed.title || video.title}
                         </h2>
                       )}
@@ -4773,7 +4773,7 @@ function MemberPill({
       aria-label={ariaLabel}
       data-lit={lit ? "true" : "false"}
       onClick={onClick}
-      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-[var(--text)] md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
+      className="member-pill glass-pill inline-flex h-8 w-full items-center justify-center gap-1 rounded-full px-1 text-center text-[12px] font-medium whitespace-nowrap text-slate-100 md:h-10 md:gap-1.5 md:px-1.5 md:text-[15px]"
       style={{ ["--member-color" as string]: color ?? signatureColor(name) }}
     >
       <span className="member-dot h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" aria-hidden="true" />
@@ -4857,7 +4857,7 @@ function GroupCard({
         aria-pressed={active}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-[var(--text)] md:h-[3.25rem] md:px-4"
+        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-slate-100 md:h-[3.25rem] md:px-4"
       >
         <span className="flex items-center justify-center gap-2 text-center text-[16px] font-extrabold tracking-tight md:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />
