@@ -14,6 +14,7 @@ import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
+import { DescriptionParser } from "./DescriptionParser";
 import {
   ListPager,
   pageCountFor,
@@ -579,7 +580,17 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
   return tags;
 }
 
-function PlayerDescription({ text, compact = false }: { text: string; compact?: boolean }) {
+function PlayerDescription({
+  text,
+  compact = false,
+  youtube = false,
+  onSeek,
+}: {
+  text: string;
+  compact?: boolean;
+  youtube?: boolean;
+  onSeek?: (time: number) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const textRef = useRef<HTMLParagraphElement | null>(null);
@@ -592,21 +603,29 @@ function PlayerDescription({ text, compact = false }: { text: string; compact?: 
   }, [text]);
 
   return (
-    <div className={compact ? "mt-2.5" : "mt-3"}>
+    <div className={youtube ? "mt-2" : compact ? "mt-2.5" : "mt-3"}>
       <p
         ref={textRef}
-        className={`whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-3"}`}
+        className={
+          youtube
+            ? `whitespace-pre-line text-sm leading-relaxed text-white/80 ${open ? "" : "line-clamp-3"}`
+            : `whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-3"}`
+        }
       >
-        {text}
+        <DescriptionParser text={text} onSeek={onSeek} />
       </p>
       {overflows ? (
-        <div className="mt-1.5 flex justify-end">
+        <div className={`mt-1.5 flex ${youtube ? "justify-start" : "justify-end"}`}>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="text-[12px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
+            className={
+              youtube
+                ? "text-sm font-semibold text-white/90 transition hover:text-white"
+                : "text-[12px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
+            }
           >
-            {open ? "접기 ▴" : "더보기 ▾"}
+            {youtube ? (open ? "간략히" : "...더보기") : open ? "접기 ▴" : "더보기 ▾"}
           </button>
         </div>
       ) : null}
@@ -625,6 +644,8 @@ export function PlayerInfoPanel({
   slim = false,
   detailsOpen = false,
   wrapTags = false,
+  variant,
+  onSeek,
 }: {
   video: Video;
   section?: SectionTab;
@@ -637,6 +658,8 @@ export function PlayerInfoPanel({
   slim?: boolean;
   detailsOpen?: boolean;
   wrapTags?: boolean;
+  variant?: "watch" | "shorts";
+  onSeek?: (time: number) => void;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
@@ -675,26 +698,36 @@ export function PlayerInfoPanel({
     );
   });
 
-  if (slim) {
+  if (variant === "shorts") {
+    return (
+      <div className="w-full">
+        <h2 className="text-base font-bold text-white">{video.title}</h2>
+        <time className="mt-1 block text-xs font-semibold text-white/75" dateTime={video.date ?? undefined}>
+          {formatDate(video.date)}
+        </time>
+        <p className="mt-2 whitespace-pre-line text-xs text-white/80">
+          {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
+        </p>
+        {tags.length > 0 ? <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div> : null}
+        {actions ? <div className="mt-2">{actions}</div> : null}
+      </div>
+    );
+  }
+
+  if (slim || variant === "watch") {
     return (
       <div className="relative w-full">
-        {detailsOpen ? (
-          <div className="absolute inset-x-0 bottom-[calc(100%+8px)] z-30 max-h-[min(42vh,320px)] overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
-            <p className="whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)]">
-              {description || "등록된 상세 설명이 없습니다."}
-            </p>
-          </div>
-        ) : null}
-        <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="min-w-0 truncate text-[14px] leading-5 font-semibold tracking-tight text-[var(--text)] md:text-[15px]">
-              {title}
-            </h2>
-            <time className="shrink-0 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
-              {formatDate(video.date)}
-            </time>
-          </div>
-          <div className={`mt-1.5 flex items-center ${wrapTags ? "flex-wrap" : "justify-between gap-2"}`}>
+        <h2 className="text-lg font-bold text-white">{title}</h2>
+        <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5 transition hover:bg-white/[0.09]">
+          <time className="block text-xs font-semibold text-white/90" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+          {description ? (
+            <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
+          ) : (
+            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-white/80">등록된 상세 설명이 없습니다.</p>
+          )}
+          <div className={`mt-3 flex items-center ${wrapTags ? "flex-wrap" : "justify-between gap-2"}`}>
             {wrapTags ? (
               <div className="flex flex-wrap items-center">
                 <div className="flex flex-wrap items-center gap-2">{tagButtons}</div>
@@ -727,7 +760,7 @@ export function PlayerInfoPanel({
       {tags.length > 0 ? (
         <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}</div>
       ) : null}
-      {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} /> : null}
+      {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} onSeek={onSeek} /> : null}
       {actions ? (
         <div className={compact ? "mt-2.5 border-t border-white/10 pt-2.5" : "mt-3 border-t border-white/10 pt-3"}>{actions}</div>
       ) : null}
@@ -2075,6 +2108,7 @@ export function Gallery({
   const resumedForRef = useRef<string | null>(null);
   const previewStartRef = useRef(0);
   const skipSavedResumeRef = useRef(false);
+  const lastProgressSaveRef = useRef(0);
 
   playingRef.current = playing;
   const sectionRef = useRef(section);
@@ -2818,7 +2852,9 @@ export function Gallery({
   function saveProgress(videoId: string, time: number, duration: number, clear: boolean) {
     setProgress((current) => {
       const next = { ...current };
-      if (clear || time < 5) delete next[videoId];
+      const longform = duration >= 180 || (duration <= 0 && time >= 180);
+      const finished = duration > 0 && time / duration >= 0.95;
+      if (clear || time < 5 || !longform || finished) delete next[videoId];
       else next[videoId] = { time, duration };
       writeJson(PROGRESS_KEY, next);
       return next;
@@ -3396,6 +3432,16 @@ export function Gallery({
   }
 
   function playVideo(video: Video) {
+    const current = playingRef.current;
+    const player = universalPlayerRef.current;
+    if (current && player && current.video_id !== video.video_id) {
+      try {
+        saveProgress(current.video_id, player.getCurrentTime(), player.getDuration() || current.duration || 0, false);
+      } catch {
+        /* player not ready */
+      }
+    }
+    lastProgressSaveRef.current = 0;
     const previewStart = takePreviewHandoff(video.video_id);
     previewStartRef.current = previewStart;
     skipSavedResumeRef.current = previewStart > 0;
@@ -3654,7 +3700,9 @@ export function Gallery({
     if (skipSavedResumeRef.current) return 0;
     const saved = progress[playing.video_id];
     if (!saved || saved.time < 5) return 0;
-    if (saved.duration && saved.time >= saved.duration - 8) return 0;
+    const duration = saved.duration || playing.duration || 0;
+    if (duration > 0 && duration < 180) return 0;
+    if (duration > 0 && saved.time / duration >= 0.95) return 0;
     return saved.time;
   })();
 
@@ -3676,8 +3724,12 @@ export function Gallery({
         if (section === "shorts" && !isMobileViewport) stopPcShortsPlayback();
         else setPlayerActive(false);
       }}
+      onRestart={() => saveProgress(playing.video_id, 0, 0, true)}
       onTimeUpdate={(time, duration) => {
-        if (time > 1) saveProgress(playing.video_id, time, duration || playing.duration || 0, false);
+        const now = Date.now();
+        if (now - lastProgressSaveRef.current < 5000) return;
+        lastProgressSaveRef.current = now;
+        saveProgress(playing.video_id, time, duration || playing.duration || 0, false);
       }}
     />
   ) : null;
@@ -3731,6 +3783,7 @@ export function Gallery({
         liveReplay={liveReplay}
         liveReplayBar={null}
         modalPlayer={modalPlayer}
+        onSeekTimestamp={(time) => universalPlayerRef.current?.seek(time)}
         onQuery={setQuery}
         onSort={setSort}
         onYear={setYear}
@@ -4066,7 +4119,7 @@ export function Gallery({
               ) : null}
               <div className="console-rule" aria-hidden="true" />
               <div
-                className="archive-toolbar relative z-50 box-border grid w-full max-w-full grid-cols-3 items-center gap-2 overflow-visible"
+                className="archive-toolbar relative z-50 box-border flex w-full max-w-full items-center justify-between gap-2 overflow-visible"
                 role="toolbar"
                 aria-label="정렬, 연도"
               >
@@ -4152,7 +4205,7 @@ export function Gallery({
                     </div>
                   ) : null}
                 </div>
-                <div className="sort-toggle shrink-0 justify-self-center whitespace-nowrap" role="group" aria-label="정렬">
+                <div className="sort-toggle shrink-0 whitespace-nowrap md:absolute md:left-1/2 md:-translate-x-1/2" role="group" aria-label="정렬">
                     <button
                       type="button"
                       aria-pressed={sort === "newest"}
@@ -4245,9 +4298,9 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-hidden overscroll-contain bg-[#11131F]">
+            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-y-auto overscroll-contain bg-[#11131F]">
               <section
-                className="flex items-end justify-center gap-4"
+                className="flex items-center justify-center gap-4 py-4"
                 aria-label="재생 중인 쇼츠"
               >
                 <div className="flex flex-col">
@@ -4256,7 +4309,8 @@ export function Gallery({
                     <PlayerCloseButton onClick={() => closePlayer("back")} />
                   </div>
                 <div className="flex items-end gap-4">
-                <div className="shorts-portrait-player relative aspect-[9/16] h-[76vh] max-h-[720px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
+                <div className="flex flex-col">
+                <div className="shorts-portrait-player relative aspect-[9/16] h-[min(62dvh,600px)] min-h-[480px] max-h-[600px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -4267,6 +4321,19 @@ export function Gallery({
                   >
                     {modalPlayer}
                   </div>
+                </div>
+                <div className="mt-3 w-full">
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    variant="shorts"
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
+                  />
+                </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <a
@@ -4379,10 +4446,12 @@ export function Gallery({
                     <PlayerInfoPanel
                       video={playing}
                       section={section}
+                      variant="shorts"
                       onGroup={(name) => jumpToBadge(name)}
                       onMember={jumpToBadge}
                       onChannel={jumpToChannel}
                       onHashtag={jumpToHashtag}
+                      onSeek={(time) => universalPlayerRef.current?.seek(time)}
                     />
                   </div>
                 ) : null}
@@ -4524,11 +4593,13 @@ export function Gallery({
                     video={playing}
                     section={section}
                     slim
+                    variant="watch"
                     wrapTags
                     onGroup={(name) => jumpToBadge(name)}
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
                     actions={
                       <a
                         href={`https://www.youtube.com/watch?v=${playing.video_id}`}
@@ -4570,7 +4641,14 @@ export function Gallery({
                       </button>
                     </div>
                     <p className="text-xs leading-relaxed break-words whitespace-pre-line text-slate-300">
-                      {(playing.description ?? "").trim() || "등록된 상세 설명이 없습니다."}
+                      {(playing.description ?? "").trim() ? (
+                        <DescriptionParser
+                          text={(playing.description ?? "").trim()}
+                          onSeek={(time) => universalPlayerRef.current?.seek(time)}
+                        />
+                      ) : (
+                        "등록된 상세 설명이 없습니다."
+                      )}
                     </p>
                   </aside>
                 )}
@@ -4583,10 +4661,12 @@ export function Gallery({
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
+                    variant="shorts"
                     onGroup={(name) => jumpToBadge(name)}
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                   </div>
                     <div

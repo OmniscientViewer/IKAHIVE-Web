@@ -809,9 +809,9 @@
 }
 
 .console-bar .archive-toolbar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
 .console-rule {

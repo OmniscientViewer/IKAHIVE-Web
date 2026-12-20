@@ -37,6 +37,7 @@ import {
   type SortOrder,
   type Video,
 } from "./gallery";
+import { DescriptionParser } from "./DescriptionParser";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
@@ -166,6 +167,7 @@ export function MobileView({
   liveReplay,
   liveReplayBar,
   modalPlayer,
+  onSeekTimestamp,
   onQuery,
   onSort,
   onYear,
@@ -251,6 +253,7 @@ export function MobileView({
   liveReplay: boolean;
   liveReplayBar: ReactNode;
   modalPlayer: ReactNode;
+  onSeekTimestamp?: (time: number) => void;
   onQuery: (value: string) => void;
   onSort: (value: SortOrder) => void;
   onYear: (value: string) => void;
@@ -771,6 +774,7 @@ export function MobileView({
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
+                onSeek={onSeekTimestamp}
                 actions={
                   <a
                     href={`https://www.youtube.com/watch?v=${playing.video_id}`}
@@ -1516,12 +1520,33 @@ export function MobileView({
                     ✕
                   </button>
                 </div>
-                <p className="text-xs leading-relaxed break-words whitespace-pre-line text-slate-300">
-                  {(playing.description ?? "").trim() || "등록된 상세 설명이 없습니다."}
+                <h2 className="text-base font-bold text-white">{playing.title}</h2>
+                <time className="mt-1 block text-xs font-semibold text-white/75" dateTime={playing.date ?? undefined}>
+                  {formatDate(playing.date)}
+                </time>
+                <p className="mt-2 whitespace-pre-line text-xs text-white/80">
+                  {(playing.description ?? "").trim() ? (
+                    <DescriptionParser text={(playing.description ?? "").trim()} onSeek={onSeekTimestamp} />
+                  ) : (
+                    "등록된 상세 설명이 없습니다."
+                  )}
                 </p>
               </aside>
             ) : null}
           </section>
+          <div className="px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+            <h2 className="text-base font-bold text-white">{playing.title}</h2>
+            <time className="mt-1 block text-xs font-semibold text-white/75" dateTime={playing.date ?? undefined}>
+              {formatDate(playing.date)}
+            </time>
+            <p className="mt-2 whitespace-pre-line text-xs text-white/80">
+              {(playing.description ?? "").trim() ? (
+                <DescriptionParser text={(playing.description ?? "").trim()} onSeek={onSeekTimestamp} />
+              ) : (
+                "등록된 상세 설명이 없습니다."
+              )}
+            </p>
+          </div>
           {shortsCommentsOpen ? (
             <MobileShortsCommentPanel
               comments={videoComments.comments}
@@ -1569,6 +1594,7 @@ function MobilePlayerInfo({
   onMember,
   onChannel,
   onHashtag,
+  onSeek,
   actions,
 }: {
   video: Video;
@@ -1577,24 +1603,46 @@ function MobilePlayerInfo({
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onSeek?: (time: number) => void;
   actions?: ReactNode;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
   const tags = playerHashtags(video);
+  const [open, setOpen] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const textRef = useRef<HTMLParagraphElement | null>(null);
+
+  useEffect(() => {
+    const node = textRef.current;
+    if (!node) return;
+    setOpen(false);
+    setOverflows(node.scrollHeight > node.clientHeight + 1);
+  }, [description, video.video_id]);
 
   return (
     <div className="mobile-player-info relative w-full">
-      <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-2.5 py-1.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="min-w-0 truncate text-[13px] leading-4 font-semibold tracking-tight text-[var(--text)]">
-            {title}
-          </h2>
-          <time className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
-            {formatDate(video.date)}
-          </time>
-        </div>
-        <div className="mt-1 flex flex-wrap items-center">
+      <h2 className="text-lg font-bold text-white">{title}</h2>
+      <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5 transition hover:bg-white/[0.09]">
+        <time className="block text-xs font-semibold text-white/90" dateTime={video.date ?? undefined}>
+          {formatDate(video.date)}
+        </time>
+        <p
+          ref={textRef}
+          className={`mt-2 whitespace-pre-line text-sm leading-relaxed text-white/80 ${open || detailsOpen ? "" : "line-clamp-3"}`}
+        >
+          {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
+        </p>
+        {overflows ? (
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="mt-1.5 text-sm font-semibold text-white/90 transition hover:text-white"
+          >
+            {open ? "간략히" : "...더보기"}
+          </button>
+        ) : null}
+        <div className="mt-3 flex flex-wrap items-center">
           <div className="flex flex-wrap items-center gap-1.5">
             {tags.map((tag) => {
               const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
@@ -1630,13 +1678,6 @@ function MobilePlayerInfo({
           {actions ? <div className="mobile-player-actions ml-4 shrink-0">{actions}</div> : null}
         </div>
       </section>
-      {detailsOpen ? (
-        <div className="mt-1.5 rounded-2xl border border-white/10 bg-[#191c2b]/95 px-2.5 py-1.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
-          <p className="whitespace-pre-wrap text-[12px] leading-5 text-[var(--text-secondary)]">
-            {description || "등록된 상세 설명이 없습니다."}
-          </p>
-        </div>
-      ) : null}
     </div>
   );
 }

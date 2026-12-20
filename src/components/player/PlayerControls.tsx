@@ -4,21 +4,14 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const RATES = [
   { value: 0.5, label: "0.5x" },
-  { value: 0.75, label: "0.75x" },
-  { value: 1, label: "1.0x (보통)" },
+  { value: 1, label: "1.0x" },
   { value: 1.25, label: "1.25x" },
   { value: 1.5, label: "1.5x" },
   { value: 2, label: "2.0x" },
-  { value: 3, label: "3.0x" },
   { value: 4, label: "4.0x" },
 ];
 
-const CAPTIONS = [
-  { id: "off", label: "자막 끄기 (Off)" },
-  { id: "ko", label: "한국어" },
-] as const;
-
-export type CaptionLang = (typeof CAPTIONS)[number]["id"];
+export type CaptionLang = "off" | "ko";
 
 export function formatPlayerClock(seconds: number, padMinutes = false): string {
   if (!Number.isFinite(seconds) || seconds < 0) return padMinutes ? "00:00" : "0:00";
@@ -46,13 +39,14 @@ export function PlayerControls({
   rate,
   fullscreen,
   caption,
+  buffered = 0,
   onTogglePlay,
   onSeek,
   onSkip,
   onToggleMute,
   onVolume,
   onRate,
-  onCaption,
+  onToggleCaption,
   onToggleFullscreen,
   onMenuOpenChange,
 }: {
@@ -65,22 +59,24 @@ export function PlayerControls({
   rate: number;
   fullscreen: boolean;
   caption: CaptionLang;
+  buffered?: number;
   onTogglePlay: () => void;
   onSeek: (time: number) => void;
   onSkip: (delta: number) => void;
   onToggleMute: () => void;
   onVolume: (volume: number) => void;
   onRate: (rate: number) => void;
-  onCaption: (caption: CaptionLang) => void;
+  onToggleCaption: () => void;
   onToggleFullscreen: () => void;
   onMenuOpenChange: (open: boolean) => void;
 }) {
   const [preview, setPreview] = useState<{ time: number; x: number } | null>(null);
   const [dragging, setDragging] = useState(false);
-  const [menu, setMenu] = useState<"rate" | "cc" | null>(null);
+  const [menu, setMenu] = useState<"rate" | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const max = duration > 0 ? duration : 0;
   const ratio = max > 0 ? Math.min(Math.max(currentTime / max, 0), 1) : 0;
+  const bufferedRatio = max > 0 ? Math.min(Math.max(buffered / max, 0), 1) : 0;
   const thumbRatio = preview && max > 0 ? preview.time / max : ratio;
   const iconClass = fullscreen ? "ikahive-player-icon is-fs" : "ikahive-player-icon";
 
@@ -146,6 +142,7 @@ export function PlayerControls({
         }}
       >
         <div className="ikahive-player-timeline-track">
+          <div className="ikahive-player-timeline-buffered" style={{ width: `${bufferedRatio * 100}%` }} />
           <div className="ikahive-player-timeline-fill" style={{ width: `${ratio * 100}%` }} />
         </div>
         <div className="ikahive-player-timeline-thumb" style={{ left: `${thumbRatio * 100}%` }} />
@@ -196,33 +193,11 @@ export function PlayerControls({
               className={`ikahive-player-btn ikahive-player-cc${caption !== "off" ? " is-on" : ""}`}
               aria-label="자막"
               aria-pressed={caption !== "off"}
-              aria-expanded={menu === "cc"}
-              onClick={() => setMenu((current) => (current === "cc" ? null : "cc"))}
+              onClick={onToggleCaption}
             >
-              <CcIcon className={iconClass} />
+              <CcIcon className={iconClass} on={caption !== "off"} />
               {caption !== "off" ? <span className="ikahive-player-cc-bar" aria-hidden="true" /> : null}
             </button>
-            {menu === "cc" ? (
-              <div className="ikahive-player-menu is-cc" role="menu" aria-label="자막 메뉴">
-                {CAPTIONS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="menuitem"
-                    className="ikahive-player-menu-item"
-                    onClick={() => {
-                      onCaption(item.id);
-                      setMenu(null);
-                    }}
-                  >
-                    <span className="ikahive-player-menu-check" aria-hidden="true">
-                      {caption === item.id ? "✓" : ""}
-                    </span>
-                    <span>{item.label}</span>
-                  </button>
-                ))}
-              </div>
-            ) : null}
           </div>
           <div className="ikahive-player-menu-wrap">
             <button
@@ -262,6 +237,115 @@ export function PlayerControls({
         </div>
       </div>
     </div>
+  );
+}
+
+export function ShortsPlayerChrome({
+  playing,
+  currentTime,
+  duration,
+  buffered = 0,
+  muted,
+  volume,
+  caption,
+  onTogglePlay,
+  onSeek,
+  onToggleMute,
+  onVolume,
+  onToggleCaption,
+}: {
+  playing: boolean;
+  currentTime: number;
+  duration: number;
+  buffered?: number;
+  muted: boolean;
+  volume: number;
+  caption: CaptionLang;
+  onTogglePlay: () => void;
+  onSeek: (time: number) => void;
+  onToggleMute: () => void;
+  onVolume: (volume: number) => void;
+  onToggleCaption: () => void;
+}) {
+  const [dragging, setDragging] = useState(false);
+  const max = duration > 0 ? duration : 0;
+  const ratio = max > 0 ? Math.min(Math.max(currentTime / max, 0), 1) : 0;
+  const bufferedRatio = max > 0 ? Math.min(Math.max(buffered / max, 0), 1) : 0;
+
+  function timeFromPointer(event: PointerEvent<HTMLDivElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nextRatio = rect.width > 0 ? Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1) : 0;
+    return nextRatio * max;
+  }
+
+  return (
+    <>
+      <div className="ikahive-shorts-top-left">
+        <button type="button" className="ikahive-shorts-round" aria-label={playing ? "일시정지" : "재생"} onClick={onTogglePlay}>
+          {playing ? <PauseIcon className="ikahive-shorts-icon" /> : <PlayIcon className="ikahive-shorts-icon" />}
+        </button>
+        <div className="ikahive-shorts-volume">
+          <button type="button" className="ikahive-shorts-round" aria-label={muted ? "음소거 해제" : "음소거"} onClick={onToggleMute}>
+            {muted || volume === 0 ? <MuteIcon className="ikahive-shorts-icon" /> : <VolumeIcon className="ikahive-shorts-icon" />}
+          </button>
+          <input
+            className="ikahive-shorts-volume-slider"
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={muted ? 0 : volume}
+            aria-label="볼륨"
+            onChange={(event) => onVolume(Number(event.target.value))}
+          />
+        </div>
+      </div>
+      <div className="ikahive-shorts-top-right">
+        <button
+          type="button"
+          className={`ikahive-shorts-round ikahive-shorts-cc${caption !== "off" ? " is-on" : ""}`}
+          aria-label="자막"
+          aria-pressed={caption !== "off"}
+          onClick={onToggleCaption}
+        >
+          <CcIcon className="ikahive-shorts-icon" on={caption !== "off"} />
+          {caption !== "off" ? <span className="ikahive-player-cc-bar" aria-hidden="true" /> : null}
+        </button>
+      </div>
+      <div
+        className={`ikahive-shorts-progress${dragging ? " is-dragging" : ""}`}
+        role="slider"
+        aria-label="재생 위치"
+        aria-valuemin={0}
+        aria-valuemax={Math.floor(max)}
+        aria-valuenow={Math.floor(currentTime)}
+        onPointerMove={(event) => {
+          if (!dragging || max <= 0) return;
+          onSeek(timeFromPointer(event));
+        }}
+        onPointerDown={(event) => {
+          if (max <= 0) return;
+          try {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          } catch {
+            /* pointer capture is unavailable for some synthetic events */
+          }
+          setDragging(true);
+          onSeek(timeFromPointer(event));
+        }}
+        onPointerUp={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+          setDragging(false);
+        }}
+      >
+        <div className="ikahive-shorts-progress-track">
+          <div className="ikahive-player-timeline-buffered" style={{ width: `${bufferedRatio * 100}%` }} />
+          <div className="ikahive-player-timeline-fill" style={{ width: `${ratio * 100}%` }} />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -316,7 +400,15 @@ function MuteIcon({ className }: { className: string }) {
   );
 }
 
-function CcIcon({ className }: { className: string }) {
+function CcIcon({ className, on = false }: { className: string; on?: boolean }) {
+  if (on) {
+    return (
+      <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="6" width="17" height="12" rx="2.2" fill="#fff" />
+        <path d="M10.2 10.2a2.1 2.1 0 1 0 0 3.6M16.4 10.2a2.1 2.1 0 1 0 0 3.6" fill="none" stroke="#090B10" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
       <rect x="3.5" y="6" width="17" height="12" rx="2.2" />
