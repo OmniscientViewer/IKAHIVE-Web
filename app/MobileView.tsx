@@ -169,6 +169,7 @@ export function MobileView({
   onReset,
   onLogoHome,
   onOpenReleaseNotes,
+  playerChromeVisible,
 }: {
   section: SectionTab;
   query: string;
@@ -231,6 +232,7 @@ export function MobileView({
   onReset: () => void;
   onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
+  playerChromeVisible: boolean;
 }) {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -507,6 +509,9 @@ export function MobileView({
             <div className="h-full w-full">
               <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
             </div>
+            {!miniPlayer && !playerChromeVisible ? (
+              <div className="absolute inset-0 z-[5]" aria-hidden="true" />
+            ) : null}
             {miniPlayer && !cinema ? (
               <>
                 <div className="absolute inset-0 z-10" aria-hidden="true" />
@@ -528,7 +533,9 @@ export function MobileView({
                   aria-label="팝업 플레이어"
                   title="팝업 플레이어"
                   onClick={() => setMiniPlayer(true)}
-                  className="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
+                  className={`absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
+                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <rect x="3.5" y="5" width="17" height="14" rx="2" />
@@ -543,7 +550,9 @@ export function MobileView({
                     setCinemaMode((value) => !value);
                     setMiniPlayer(false);
                   }}
-                  className="absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"
+                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
+                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
@@ -553,7 +562,11 @@ export function MobileView({
             )}
           </div>
           {!miniPlayer && !cinema ? (
-            <div className="px-3 pt-3 pb-4">
+            <div
+              className={`px-3 pt-3 pb-4 transition-opacity duration-200 ${
+                playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
               <PlayerInfoPanel
                 video={playing}
                 section={section}
@@ -1121,7 +1134,11 @@ export function MobileView({
             />
             <PlayerCloseButton onClick={onClosePlayer} label="쇼츠 닫기" />
           </div>
-          <div className="fixed right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-3 z-10 flex items-center justify-between gap-2">
+          <div
+            className={`fixed right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-3 z-10 flex items-center justify-between gap-2 transition-opacity duration-200 ${
+              playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
             <button
               type="button"
               onClick={onPrevVideo}
@@ -1174,7 +1191,14 @@ export function MobileView({
           </div>
           <section className="relative flex min-h-0 flex-1 items-center justify-center">
             <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
-            <p className="absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white">
+            {!playerChromeVisible ? (
+              <div className="absolute inset-0 z-[5]" aria-hidden="true" />
+            ) : null}
+            <p
+              className={`absolute right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 line-clamp-2 text-[14px] font-semibold text-white transition-opacity duration-200 ${
+                playerChromeVisible ? "pointer-events-none opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
               {splitTitleHashtags(playing.title).title || playing.title}
             </p>
           </section>

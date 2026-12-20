@@ -1832,6 +1832,8 @@ export function Gallery({
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsEmbedAutoplay, setShortsEmbedAutoplay] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
+  const [playerChromeVisible, setPlayerChromeVisible] = useState(true);
+  const [playerActive, setPlayerActive] = useState(false);
   const shortsPlayRequestedRef = useRef(false);
   const shortsLastTimeRef = useRef(0);
   const listScrollRef = useRef(0);
@@ -2105,28 +2107,53 @@ export function Gallery({
     setShortsStarted(false);
     setShortsEmbedAutoplay(false);
     setShortsMetaVisible(false);
+    setPlayerChromeVisible(true);
+    setPlayerActive(false);
     shortsPlayRequestedRef.current = false;
     shortsLastTimeRef.current = 0;
   }, [playing?.video_id]);
 
   useEffect(() => {
-    if (!playing || section !== "shorts" || isMobileViewport || !shortsStarted) {
-      setShortsMetaVisible(false);
+    const shortsWaiting =
+      section === "shorts" && !isMobileViewport && !shortsStarted;
+    if (!playing || !playerActive || shortsWaiting) {
+      setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
+      setPlayerChromeVisible(true);
       return;
     }
-    setShortsMetaVisible(true);
-    let hideTimer = window.setTimeout(() => setShortsMetaVisible(false), 2000);
-    const revealMeta = () => {
-      setShortsMetaVisible(true);
-      window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(() => setShortsMetaVisible(false), 2000);
+    const releaseFocus = () => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement) active.blur();
+      playerHostRef.current?.querySelector("iframe")?.blur();
     };
-    window.addEventListener("mousemove", revealMeta);
+    setShortsMetaVisible(true);
+    setPlayerChromeVisible(true);
+    releaseFocus();
+    let hideTimer = window.setTimeout(() => {
+      setShortsMetaVisible(false);
+      setPlayerChromeVisible(false);
+      releaseFocus();
+    }, 1500);
+    const revealChrome = () => {
+      setShortsMetaVisible(true);
+      setPlayerChromeVisible(true);
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        setShortsMetaVisible(false);
+        setPlayerChromeVisible(false);
+        releaseFocus();
+      }, 1500);
+    };
+    window.addEventListener("mousemove", revealChrome);
+    window.addEventListener("pointermove", revealChrome);
+    window.addEventListener("touchstart", revealChrome);
     return () => {
       window.clearTimeout(hideTimer);
-      window.removeEventListener("mousemove", revealMeta);
+      window.removeEventListener("mousemove", revealChrome);
+      window.removeEventListener("pointermove", revealChrome);
+      window.removeEventListener("touchstart", revealChrome);
     };
-  }, [playing, section, isMobileViewport, shortsStarted]);
+  }, [playing, section, isMobileViewport, shortsStarted, playerActive]);
 
   useEffect(() => {
     const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
@@ -2300,6 +2327,9 @@ export function Gallery({
             if (sectionRef.current !== "shorts") event.target.playVideo();
             else if (shortsPlayRequestedRef.current) event.target.playVideo();
             resumeIfNeeded(event.target);
+            const active = document.activeElement;
+            if (active instanceof HTMLElement) active.blur();
+            mount.querySelector("iframe")?.blur();
           },
           onStateChange: (event) => {
             if (cancelled) return;
@@ -2314,7 +2344,14 @@ export function Gallery({
                 return;
               }
               if (sectionRef.current === "shorts") setShortsStarted(true);
+              setPlayerActive(true);
+              const active = document.activeElement;
+              if (active instanceof HTMLElement) active.blur();
+              playerHostRef.current?.querySelector("iframe")?.blur();
               resumeIfNeeded(youtubeRef.current);
+            }
+            if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              setPlayerActive(false);
             }
             if (event.data === YT.PlayerState.ENDED) {
               saveProgress(videoId, 0, 0, true);
@@ -2934,6 +2971,8 @@ export function Gallery({
     shortsPlayRequestedRef.current = false;
     setShortsStarted(false);
     setShortsMetaVisible(false);
+    setPlayerActive(false);
+    setPlayerChromeVisible(true);
     try {
       youtubeRef.current?.pauseVideo();
       youtubeRef.current?.seekTo(0, true);
@@ -2947,12 +2986,16 @@ export function Gallery({
     setShortsStarted(true);
     setShortsEmbedAutoplay(true);
     setShortsMetaVisible(true);
+    setPlayerChromeVisible(true);
     try {
       youtubeRef.current?.seekTo(0, true);
       youtubeRef.current?.playVideo();
     } catch {
       /* player not ready */
     }
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
+    playerHostRef.current?.querySelector("iframe")?.blur();
   }
 
   function playAdjacent(step: number) {
@@ -3245,6 +3288,7 @@ export function Gallery({
         onReset={resetToList}
         onLogoHome={resetHomeFromLogo}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
+        playerChromeVisible={playerChromeVisible}
       />
       <ReleaseNotesModal
         open={releaseNotesOpen}
@@ -3709,8 +3753,11 @@ export function Gallery({
                       <span className="shorts-play-btn">▶</span>
                     </button>
                   )}
+                  {shortsStarted && !playerChromeVisible ? (
+                    <div className="absolute inset-0 z-[4]" aria-hidden="true" />
+                  ) : null}
                   <div
-                    className={`shorts-video-meta absolute inset-x-0 bottom-0 z-[3] px-3.5 pt-16 pb-3.5 transition-opacity duration-300 ${
+                    className={`shorts-video-meta absolute inset-x-0 bottom-0 z-[3] px-3.5 pt-16 pb-3.5 transition-opacity duration-200 ${
                       shortsStarted && shortsMetaVisible
                         ? "pointer-events-none opacity-100"
                         : "pointer-events-none opacity-0"
@@ -3903,9 +3950,16 @@ export function Gallery({
                         <span className="shorts-play-btn">▶</span>
                       </button>
                     ) : null}
+                    {!playerChromeVisible ? (
+                      <div className="absolute inset-0 z-[4]" aria-hidden="true" />
+                    ) : null}
                   </div>
                 </section>
-                <div className="mt-3 space-y-3">
+                <div
+                  className={`mt-3 space-y-3 transition-opacity duration-200 ${
+                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                >
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
