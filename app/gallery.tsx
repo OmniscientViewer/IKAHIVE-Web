@@ -5733,7 +5733,7 @@ export function LikeHeart({
     <HeartMark
       filled={filled}
       outlined={filled}
-      className={`${className}${filled ? " text-rose-500 fill-rose-500" : ""}${popping ? " like-heart-pop" : ""}`}
+      className={`${className}${filled ? " text-red-500 fill-red-500" : ""}${popping ? " like-heart-pop" : ""}`}
     />
   );
 }
