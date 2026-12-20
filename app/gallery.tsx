@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
+import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
@@ -1899,7 +1899,6 @@ export function Gallery({
   archiveCount,
   releaseNotes,
   musicArchive,
-  chartRankings,
   mvViews,
   awardsArchive,
   initialVideoId,
@@ -1919,7 +1918,6 @@ export function Gallery({
   archiveCount: number;
   releaseNotes: ReleaseNotesData;
   musicArchive: MusicArchive;
-  chartRankings: ChartRankings;
   mvViews: MvViews;
   awardsArchive: AwardsArchive;
   initialVideoId: string | null;
@@ -3825,7 +3823,6 @@ export function Gallery({
         playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
         musicArchive={musicArchive}
-        chartRankings={chartRankings}
         mvViews={mvViews}
         awardsArchive={awardsArchive}
         hubVideos={uniqueContents}
@@ -4747,7 +4744,6 @@ export function Gallery({
             <MusicArchiveView
               archive={musicArchive}
               views={mvViews}
-              charts={chartRankings}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}

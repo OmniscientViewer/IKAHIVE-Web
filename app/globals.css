@@ -2761,28 +2761,39 @@ select {
 
 .hub-award-card {
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+  align-items: flex-start;
+  gap: 0.7rem;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.08);
   border-radius: 1.5rem;
   background: rgb(17 19 31 / 0.55);
-  padding: 0.7rem;
+  padding: 0.9rem 0.95rem;
 }
 
-.hub-award-card button {
+.hub-award-card > button:first-child {
   display: flex;
-  width: 100%;
-  flex-direction: column;
-  gap: 0.55rem;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-start;
+  gap: 0.7rem;
   text-align: left;
 }
 
-.hub-award-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 1.1rem;
+.hub-award-trophy {
+  display: inline-flex;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  background: rgb(245 158 11 / 0.14);
+  color: #f59e0b;
+}
+
+.hub-award-trophy svg {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .hub-award-copy {
@@ -2828,11 +2839,14 @@ select {
 
 .hub-yt {
   display: inline-flex;
-  align-self: flex-end;
   width: 2rem;
   height: 2rem;
+  flex: none;
   align-items: center;
   justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
 }
 
 .hub-yt svg {
@@ -2940,10 +2954,17 @@ select {
   color: #10b981;
 }
 
-.hub-track-credit,
+.hub-track-credits,
 .hub-credit {
   color: #94a3b8;
   font-size: 12px;
+}
+
+.hub-track-credits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  line-height: 1.35;
 }
 
 .hub-track-row .hub-links {

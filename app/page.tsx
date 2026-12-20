@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./gallery";
 import { GalleryLoader } from "./gallery-loader";
-import { loadAwardsArchive, loadChartRankings, loadMusicArchive, loadMvViews } from "./archive-hub";
+import { loadAwardsArchive, loadMusicArchive, loadMvViews } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
@@ -139,7 +139,6 @@ export default async function HomePage({
         archiveCount={catalog.length}
         releaseNotes={releaseNotes}
         musicArchive={loadMusicArchive()}
-        chartRankings={loadChartRankings()}
         mvViews={loadMvViews()}
         awardsArchive={loadAwardsArchive()}
         initialVideoId={initialVideoId}

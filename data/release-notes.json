@@ -1,11 +1,35 @@
 {
   "status": {
     "archive_count": 6085,
-    "updated_at": "2026-12-21T02:50:00+09:00",
+    "updated_at": "2026-12-21T03:10:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.23",
+      "title": "구현 불가 영역(비주얼 갤러리·5대 음원 순위 보드) 전면 삭제 및 100% 실제 검증 데이터 정예 구조 확정",
+      "period": "2026.12.21",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "앨범 상세에서 공식 비주얼 아카이브 사진 갤러리를 삭제하고, 앨범 헤더와 TRACKLIST만 남김"
+            },
+            {
+              "label": "",
+              "text": "실시간 음원 차트 · 추이 보드를 삭제하고, YouTube 실제 수치의 공식 M/V 누적 · 증감 지표만 남김"
+            },
+            {
+              "label": "",
+              "text": "Chart & Awards는 실제 수상 텍스트와 트로피 카드만 두고, 우측 YouTube 아이콘으로 사이트 플레이어에서 무대 영상을 재생함"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.22",
       "title": "콘텐츠 영역별 시인성 극대화(시그니처 컬러 헤더·비율 물리적 차별화·고대비 타이포 위계) 적용",
