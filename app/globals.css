@@ -1448,7 +1448,12 @@ select {
 }
 
 .cinema-player-stack {
-  width: min(88vw, calc((100vh - 340px) * 16 / 9), 820px);
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+}
+
+.cinema-player-frame {
+  width: min(84vw, calc((100vh - 165px) * 16 / 9), 1060px);
 }
 
 .cinema-player-stack .aspect-video {
@@ -1538,7 +1543,8 @@ select {
   opacity: 1;
 }
 
-.shorts-action-rail .player-fav-btn {
+.shorts-action-rail .player-fav-btn,
+.cinema-action-rail .player-fav-btn {
   width: 2.25rem;
   height: 2.25rem;
   font-size: 16px;
