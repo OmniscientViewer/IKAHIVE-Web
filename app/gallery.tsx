@@ -250,8 +250,32 @@ type YoutubePlayer = {
   getCurrentTime: () => number;
   getDuration: () => number;
   getPlayerState: () => number;
+  setPlaybackQuality: (quality: string) => void;
+  getAvailableQualityLevels?: () => string[];
+  setVolume: (volume: number) => void;
   destroy: () => void;
 };
+
+const PLAYER_QUALITY_FALLBACK = ["hd1080", "hd720", "large", "medium", "small", "tiny", "highres"] as const;
+
+function applyPlayerHdAudio(player: YoutubePlayer) {
+  try {
+    player.setVolume(100);
+  } catch {
+    /* player not ready */
+  }
+  try {
+    const levels = typeof player.getAvailableQualityLevels === "function" ? player.getAvailableQualityLevels() : [];
+    if (Array.isArray(levels) && levels.length > 0 && !levels.includes("hd1080")) {
+      const next = PLAYER_QUALITY_FALLBACK.find((quality) => levels.includes(quality));
+      player.setPlaybackQuality(next ?? levels[0]);
+      return;
+    }
+    player.setPlaybackQuality("hd1080");
+  } catch {
+    /* player not ready */
+  }
+}
 
 type YoutubeNamespace = {
   Player: new (
@@ -2596,8 +2620,12 @@ export function Gallery({
       if (youtubeRef.current && playerMounted) {
         youtubeRef.current.loadVideoById(videoId);
         youtubeRef.current.playVideo();
+        applyPlayerHdAudio(youtubeRef.current);
         window.setTimeout(() => {
-          if (!cancelled && youtubeRef.current) resumeIfNeeded(youtubeRef.current);
+          if (!cancelled && youtubeRef.current) {
+            applyPlayerHdAudio(youtubeRef.current);
+            resumeIfNeeded(youtubeRef.current);
+          }
           if (!cancelled) lockEmbedPlaybackParams();
         }, 450);
         return;
@@ -2649,6 +2677,7 @@ export function Gallery({
               frame.style.pointerEvents = playerChromeVisibleRef.current ? "" : "none";
             }
             lockEmbedPlaybackParams();
+            applyPlayerHdAudio(event.target);
             event.target.playVideo();
             resumeIfNeeded(event.target);
             const active = document.activeElement;
@@ -2659,6 +2688,7 @@ export function Gallery({
             if (cancelled) return;
             const pcShorts = sectionRef.current === "shorts" && !isMobileViewport;
             if (event.data === YT.PlayerState.PLAYING && youtubeRef.current) {
+              applyPlayerHdAudio(youtubeRef.current);
               if (sectionRef.current === "shorts") setShortsStarted(true);
               setPlayerActive(true);
               const active = document.activeElement;
