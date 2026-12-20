@@ -37,7 +37,7 @@ import {
 } from "./gallery";
 import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive, ChartRankings, MusicArchive } from "./archive-hub";
+import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
   MobileShortsCommentPanel,
@@ -201,6 +201,7 @@ export function MobileView({
   playerHoverShield,
   musicArchive,
   chartRankings,
+  mvViews,
   awardsArchive,
   hubVideos,
 }: {
@@ -281,6 +282,7 @@ export function MobileView({
   playerHoverShield: boolean;
   musicArchive: MusicArchive;
   chartRankings: ChartRankings;
+  mvViews: MvViews;
   awardsArchive: AwardsArchive;
   hubVideos: Video[];
 }) {
@@ -1015,7 +1017,7 @@ export function MobileView({
           section === "music" ? (
             <MusicArchiveView
               archive={musicArchive}
-              charts={chartRankings}
+              views={mvViews}
               videos={hubVideos}
               group={group}
               members={members}
@@ -1027,6 +1029,7 @@ export function MobileView({
               archive={awardsArchive}
               videos={hubVideos}
               group={group}
+              members={members}
               query={query}
               onPlay={onPlay}
             />

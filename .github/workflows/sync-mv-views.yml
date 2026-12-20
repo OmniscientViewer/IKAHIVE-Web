@@ -1,0 +1,45 @@
+name: Sync MV views
+
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mv-view-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yt-dlp
+        run: pip install yt-dlp
+
+      - name: Refresh official MV view counts
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python sync_mv_views.py
+
+      - name: Commit and push if view counts changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mv-views.json
+          if git diff --cached --quiet; then
+            echo "No view count changes."
+            exit 0
+          fi
+          git commit -m "Refresh IVE and KiiiKiii official MV view counts"
+          git push

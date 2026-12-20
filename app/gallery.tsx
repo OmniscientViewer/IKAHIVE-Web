@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive, ChartRankings, MusicArchive } from "./archive-hub";
+import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
@@ -1869,6 +1869,7 @@ export function Gallery({
   releaseNotes,
   musicArchive,
   chartRankings,
+  mvViews,
   awardsArchive,
   initialVideoId,
   initialTab,
@@ -1888,6 +1889,7 @@ export function Gallery({
   releaseNotes: ReleaseNotesData;
   musicArchive: MusicArchive;
   chartRankings: ChartRankings;
+  mvViews: MvViews;
   awardsArchive: AwardsArchive;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
@@ -3762,6 +3764,7 @@ export function Gallery({
         playerHoverShield={playerHoverShield}
         musicArchive={musicArchive}
         chartRankings={chartRankings}
+        mvViews={mvViews}
         awardsArchive={awardsArchive}
         hubVideos={uniqueContents}
       />
@@ -4679,7 +4682,7 @@ export function Gallery({
           section === "music" ? (
             <MusicArchiveView
               archive={musicArchive}
-              charts={chartRankings}
+              views={mvViews}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}
@@ -4691,6 +4694,7 @@ export function Gallery({
               archive={awardsArchive}
               videos={uniqueContents}
               group={contentGroup}
+              members={contentMembers}
               query={query}
               onPlay={playVideo}
             />
