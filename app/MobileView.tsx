@@ -431,7 +431,7 @@ export function MobileView({
               ? "fixed inset-0 z-50 flex h-[100dvh] w-screen flex-col bg-black"
               : miniPlayer
                 ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
-                : "fixed inset-x-0 top-0 z-40 overflow-y-auto bg-[#11131F] pt-[env(safe-area-inset-top)]"
+                : "fixed inset-x-0 top-0 z-40 w-full overflow-y-auto bg-[#11131F] pt-[env(safe-area-inset-top)]"
           }
           style={
             cinema
@@ -482,8 +482,8 @@ export function MobileView({
         >
           {!miniPlayer ? (
             <div
-              className={`mb-3 flex items-center justify-between ${
-                cinema ? "pt-[calc(0.5rem+env(safe-area-inset-top))]" : "pt-2"
+              className={`mb-3 flex w-full items-center justify-between ${
+                cinema ? "px-3 pt-[calc(0.5rem+env(safe-area-inset-top))]" : "pt-2"
               }`}
             >
               <PlayerHomeLogo
@@ -503,7 +503,7 @@ export function MobileView({
                 ? "relative min-h-0 w-full flex-1 bg-black"
                 : miniPlayer
                   ? "relative h-full w-full bg-black"
-                  : "relative aspect-video w-full bg-black"
+                  : "relative aspect-video w-full overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -563,7 +563,7 @@ export function MobileView({
           </div>
           {!miniPlayer && !cinema ? (
             <div
-              className={`px-3 pt-3 pb-4 transition-opacity duration-200 ${
+              className={`w-full pt-3 pb-4 transition-opacity duration-200 ${
                 playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
@@ -574,8 +574,8 @@ export function MobileView({
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
-              />
-              <div className="mobile-player-actions mt-3 flex items-center justify-between gap-2">
+                actions={
+              <div className="mobile-player-actions flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -648,6 +648,8 @@ export function MobileView({
                   </button>
                 </div>
               </div>
+                }
+              />
               <div className="mt-4">
                 <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
                 <ul className="space-y-2">

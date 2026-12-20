@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MobileView } from "./MobileView";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import type { ReleaseNotesData } from "./release-notes";
@@ -516,6 +516,7 @@ export function PlayerInfoPanel({
   onMember,
   onChannel,
   onHashtag,
+  actions,
 }: {
   video: Video;
   section?: SectionTab;
@@ -523,13 +524,14 @@ export function PlayerInfoPanel({
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  actions?: ReactNode;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
   const tags = playerHashtags(video);
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+    <section className="w-full rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
       <div className="flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
         <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
@@ -571,6 +573,7 @@ export function PlayerInfoPanel({
         </div>
       ) : null}
       {description ? <PlayerDescription key={video.video_id} text={description} /> : null}
+      {actions ? <div className="mt-3 border-t border-white/10 pt-3">{actions}</div> : null}
     </section>
   );
 }
@@ -3903,27 +3906,29 @@ export function Gallery({
           ) : (
             <div
               className={`cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center bg-[#11131F] px-4 ${
-                section === "shorts" ? "overflow-y-auto py-8" : "overflow-hidden py-3"
+                section === "shorts" ? "overflow-y-auto py-8" : "overflow-y-auto py-3"
               }`}
             >
               <div
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack mx-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl flex-col"
+                    : "cinema-player-stack mx-auto flex w-[88vw] max-w-[900px] flex-col"
                 }
               >
-                <div className="mb-3 flex items-center justify-between">
+                <div className="mb-3 flex w-full items-center justify-between">
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
                 <section
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)]"
+                  className={`overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)] ${
+                    section === "shorts" ? "" : "w-full"
+                  }`}
                   aria-label="재생 중인 영상"
                 >
                   <div
                     className={`relative aspect-video bg-black ${
-                      section === "shorts" ? "" : "mx-auto max-h-[56vh] w-full"
+                      section === "shorts" ? "" : "w-full overflow-hidden rounded-2xl"
                     }`}
                   >
                     {section === "shorts" && !shortsStarted ? (
@@ -3956,10 +3961,12 @@ export function Gallery({
                   </div>
                 </section>
                 <div
-                  className={`mt-3 space-y-3 transition-opacity duration-200 ${
+                  className={`mt-3 w-full transition-opacity duration-200 ${
                     playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 >
+                  {section === "shorts" ? (
+                    <div className="space-y-3">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -3968,7 +3975,6 @@ export function Gallery({
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
                   />
-                  {section === "shorts" ? (
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
@@ -4032,7 +4038,16 @@ export function Gallery({
                         다음 영상 ›
                       </button>
                     </div>
+                    </div>
                   ) : (
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                    actions={
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <button
@@ -4108,6 +4123,8 @@ export function Gallery({
                         </button>
                       </div>
                     </div>
+                    }
+                  />
                   )}
                 </div>
               </div>

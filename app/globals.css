@@ -1439,12 +1439,12 @@ select {
 }
 
 .cinema-player-stack {
-  width: min(100%, 56rem, calc(56vh * 16 / 9));
+  width: min(88vw, 900px);
 }
 
 .cinema-player-stack .aspect-video {
   width: 100%;
-  max-height: 56vh;
+  max-height: none;
 }
 
 .player-fav-btn:hover .fav-star-tip,
