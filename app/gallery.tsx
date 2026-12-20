@@ -4750,6 +4750,7 @@ export function Gallery({
                         ratio={ratio}
                         progressColor={protagonistColor(video, isOfficialSection(section) ? contentMembers : members)}
                         badgeKind={thumbKindFor(video, section)}
+                        onOpenPlayer={() => playVideo(video)}
                       />
                       {tagOnly ? (
                         <div className="mt-3.5 min-h-[3rem]">
@@ -4870,7 +4871,7 @@ function takePreviewHandoff(videoId: string) {
     previewHandoff = null;
     return 0;
   }
-  const start = Math.min(20, Math.max(0, Math.floor(activePreviewElapsed)));
+  const start = Math.max(0, Math.floor(activePreviewElapsed));
   previewHandoff = { videoId, start };
   return start;
 }
@@ -4882,7 +4883,16 @@ function previewEmbedUrl(videoId: string) {
 
 function postPreviewCommand(
   iframe: HTMLIFrameElement | null,
-  func: "mute" | "unMute" | "setVolume" | "loadModule" | "unloadModule" | "setOption",
+  func:
+    | "mute"
+    | "unMute"
+    | "setVolume"
+    | "loadModule"
+    | "unloadModule"
+    | "setOption"
+    | "seekTo"
+    | "pauseVideo"
+    | "playVideo",
   args: unknown[] = [],
 ) {
   if (!iframe?.contentWindow) return;
@@ -4904,12 +4914,28 @@ function applyPreviewCaptions(iframe: HTMLIFrameElement | null, enabled: boolean
   postPreviewCommand(iframe, "unloadModule", ["captions"]);
 }
 
-function readPreviewMessage(data: unknown): { currentTime?: number } | null {
+function readPreviewMessage(data: unknown): { currentTime?: number; duration?: number; playerState?: number } | null {
   if (!data) return null;
   try {
-    const parsed = typeof data === "string" ? (JSON.parse(data) as { event?: string; info?: { currentTime?: number } }) : (data as { event?: string; info?: { currentTime?: number } });
-    if (parsed?.event === "infoDelivery" && typeof parsed.info?.currentTime === "number") {
-      return { currentTime: parsed.info.currentTime };
+    const parsed =
+      typeof data === "string"
+        ? (JSON.parse(data) as {
+            event?: string;
+            info?: { currentTime?: number; duration?: number; playerState?: number };
+          })
+        : (data as {
+            event?: string;
+            info?: { currentTime?: number; duration?: number; playerState?: number };
+          });
+    if (parsed?.event === "infoDelivery" && parsed.info) {
+      return {
+        currentTime: typeof parsed.info.currentTime === "number" ? parsed.info.currentTime : undefined,
+        duration: typeof parsed.info.duration === "number" ? parsed.info.duration : undefined,
+        playerState: typeof parsed.info.playerState === "number" ? parsed.info.playerState : undefined,
+      };
+    }
+    if (parsed?.event === "onStateChange" && typeof (parsed as { info?: number }).info === "number") {
+      return { playerState: (parsed as { info?: number }).info };
     }
   } catch {
     return null;
@@ -4927,6 +4953,14 @@ function stopPreviewControlEvent(event: { preventDefault: () => void; stopPropag
   event.stopPropagation();
 }
 
+function PreviewCtlIcon({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 16 16" className="hover-preview-icon" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
 function HoverPreviewThumb({
   video,
   shorts,
@@ -4934,6 +4968,7 @@ function HoverPreviewThumb({
   ratio,
   progressColor,
   badgeKind,
+  onOpenPlayer,
 }: {
   video: Video;
   shorts: boolean;
@@ -4941,13 +4976,15 @@ function HoverPreviewThumb({
   ratio: number;
   progressColor: string;
   badgeKind: ThumbKind;
+  onOpenPlayer: () => void;
 }) {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const hoverTimerRef = useRef<number | null>(null);
-  const stopTimerRef = useRef<number | null>(null);
   const progressTimerRef = useRef<number | null>(null);
   const startedAtRef = useRef(0);
   const currentTimeRef = useRef<number | null>(null);
+  const durationRef = useRef(video.duration || 0);
+  const endedRef = useRef(false);
   const [previewing, setPreviewing] = useState(false);
   const [muted, setMuted] = useState(true);
   const [captionsOn, setCaptionsOn] = useState(false);
@@ -4961,10 +4998,6 @@ function HoverPreviewThumb({
       window.clearTimeout(hoverTimerRef.current);
       hoverTimerRef.current = null;
     }
-    if (stopTimerRef.current != null) {
-      window.clearTimeout(stopTimerRef.current);
-      stopTimerRef.current = null;
-    }
     if (progressTimerRef.current != null) {
       window.clearInterval(progressTimerRef.current);
       progressTimerRef.current = null;
@@ -4973,10 +5006,11 @@ function HoverPreviewThumb({
 
   const syncPreviewClock = useCallback(() => {
     const wall = startedAtRef.current ? (Date.now() - startedAtRef.current) / 1000 : 0;
-    const elapsed = Math.min(20, Math.max(0, currentTimeRef.current ?? wall));
+    const elapsed = Math.max(0, currentTimeRef.current ?? wall);
+    const total = durationRef.current || video.duration || 0;
     activePreviewElapsed = elapsed;
-    setPreviewProgress((elapsed / 20) * 100);
-  }, []);
+    setPreviewProgress(total > 0 ? Math.min(100, (elapsed / total) * 100) : 0);
+  }, [video.duration]);
 
   const stopPreview = useCallback(() => {
     clearTimers();
@@ -4986,6 +5020,7 @@ function HoverPreviewThumb({
     captionsRef.current = false;
     currentTimeRef.current = null;
     startedAtRef.current = 0;
+    endedRef.current = false;
     if (activePreviewVideoId === video.video_id) {
       activePreviewVideoId = null;
       activePreviewElapsed = 0;
@@ -5002,16 +5037,17 @@ function HoverPreviewThumb({
     mutedRef.current = previewSessionMuted;
     captionsRef.current = false;
     currentTimeRef.current = null;
+    durationRef.current = video.duration || 0;
     startedAtRef.current = Date.now();
+    endedRef.current = false;
     activePreviewVideoId = video.video_id;
     activePreviewElapsed = 0;
     setMuted(previewSessionMuted);
     setCaptionsOn(false);
     setPreviewProgress(0);
     setPreviewing(true);
-    stopTimerRef.current = window.setTimeout(stopPreview, 20000);
     progressTimerRef.current = window.setInterval(syncPreviewClock, 100);
-  }, [stopPreview, syncPreviewClock, video.video_id]);
+  }, [stopPreview, syncPreviewClock, video.duration, video.video_id]);
 
   useEffect(() => {
     return () => {
@@ -5019,14 +5055,32 @@ function HoverPreviewThumb({
     };
   }, [stopPreview]);
 
+  const seekPreview = useCallback(
+    (seconds: number) => {
+      const total = durationRef.current || video.duration || 0;
+      const next = Math.max(0, total > 0 ? Math.min(seconds, Math.max(0, total - 0.25)) : seconds);
+      currentTimeRef.current = next;
+      endedRef.current = false;
+      postPreviewCommand(iframeRef.current, "seekTo", [next, true]);
+      postPreviewCommand(iframeRef.current, "playVideo");
+      syncPreviewClock();
+    },
+    [syncPreviewClock, video.duration],
+  );
+
   useEffect(() => {
     if (!previewing) return;
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== "https://www.youtube-nocookie.com" && event.origin !== "https://www.youtube.com") return;
       if (event.source !== iframeRef.current?.contentWindow) return;
       const info = readPreviewMessage(event.data);
-      if (!info || info.currentTime == null) return;
-      currentTimeRef.current = info.currentTime;
+      if (!info) return;
+      if (info.duration && info.duration > 0) durationRef.current = info.duration;
+      if (info.currentTime != null) currentTimeRef.current = info.currentTime;
+      if (info.playerState === 0 && !endedRef.current) {
+        endedRef.current = true;
+        postPreviewCommand(iframeRef.current, "pauseVideo");
+      }
       syncPreviewClock();
     };
     window.addEventListener("message", onMessage);
@@ -5131,6 +5185,7 @@ function HoverPreviewThumb({
               tabIndex={0}
               className="hover-preview-ctl"
               aria-label={muted ? "미리보기 소리 켜기" : "미리보기 소리 끄기"}
+              title={muted ? "[🔇]" : "[🔊]"}
               onMouseDown={stopPreviewControlEvent}
               onClick={(event) => {
                 stopPreviewControlEvent(event);
@@ -5142,7 +5197,19 @@ function HoverPreviewThumb({
                 applyMute(!mutedRef.current);
               }}
             >
-              {muted ? "[🔇]" : "[🔊]"}
+              <PreviewCtlIcon>
+                {muted ? (
+                  <>
+                    <path d="M3 6.2h2.1L8 4.1v7.8L5.1 9.8H3V6.2Z" fill="currentColor" />
+                    <path d="m10 6.2 3.2 3.6M13.2 6.2 10 9.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M3 6.2h2.1L8 4.1v7.8L5.1 9.8H3V6.2Z" fill="currentColor" />
+                    <path d="M10.1 6.1a2.4 2.4 0 0 1 0 3.8M11.7 4.8a4.2 4.2 0 0 1 0 6.4" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  </>
+                )}
+              </PreviewCtlIcon>
             </span>
             <span
               role="button"
@@ -5150,6 +5217,7 @@ function HoverPreviewThumb({
               className={`hover-preview-ctl ${captionsOn ? "is-on" : ""}`}
               aria-label={captionsOn ? "미리보기 자막 끄기" : "미리보기 자막 켜기"}
               aria-pressed={captionsOn}
+              title="[CC]"
               onMouseDown={stopPreviewControlEvent}
               onClick={(event) => {
                 stopPreviewControlEvent(event);
@@ -5161,10 +5229,90 @@ function HoverPreviewThumb({
                 applyCaptions(!captionsRef.current);
               }}
             >
-              [CC]
+              CC
+            </span>
+            <span
+              role="button"
+              tabIndex={0}
+              className="hover-preview-ctl"
+              aria-label="10초 전"
+              title="[↺ 10s]"
+              onMouseDown={stopPreviewControlEvent}
+              onClick={(event) => {
+                stopPreviewControlEvent(event);
+                seekPreview((currentTimeRef.current ?? 0) - 10);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                stopPreviewControlEvent(event);
+                seekPreview((currentTimeRef.current ?? 0) - 10);
+              }}
+            >
+              <PreviewCtlIcon>
+                <path d="M4.2 8A3.8 3.8 0 1 0 8 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                <path d="M4.1 3.4v2.5h2.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+              </PreviewCtlIcon>
+            </span>
+            <span
+              role="button"
+              tabIndex={0}
+              className="hover-preview-ctl"
+              aria-label="10초 후"
+              title="[10s ↻]"
+              onMouseDown={stopPreviewControlEvent}
+              onClick={(event) => {
+                stopPreviewControlEvent(event);
+                seekPreview((currentTimeRef.current ?? 0) + 10);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                stopPreviewControlEvent(event);
+                seekPreview((currentTimeRef.current ?? 0) + 10);
+              }}
+            >
+              <PreviewCtlIcon>
+                <path d="M11.8 8A3.8 3.8 0 1 1 8 4.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                <path d="M11.9 3.4v2.5H9.4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+              </PreviewCtlIcon>
+            </span>
+            <span
+              role="button"
+              tabIndex={0}
+              className="hover-preview-ctl"
+              aria-label="크게 보기"
+              title="[⛶ 크게 보기]"
+              onMouseDown={stopPreviewControlEvent}
+              onClick={(event) => {
+                stopPreviewControlEvent(event);
+                onOpenPlayer();
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                stopPreviewControlEvent(event);
+                onOpenPlayer();
+              }}
+            >
+              <PreviewCtlIcon>
+                <path d="M3.2 6.1V3.2H6M10 3.2h2.8V6M12.8 10v2.8H10M6 12.8H3.2V10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+              </PreviewCtlIcon>
             </span>
           </span>
-          <span className="hover-preview-progress" aria-hidden="true">
+          <span
+            className="hover-preview-progress"
+            role="slider"
+            aria-label="미리보기 재생 위치"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(previewProgress)}
+            onMouseDown={stopPreviewControlEvent}
+            onClick={(event) => {
+              stopPreviewControlEvent(event);
+              const rect = event.currentTarget.getBoundingClientRect();
+              const ratio = rect.width > 0 ? (event.clientX - rect.left) / rect.width : 0;
+              const total = durationRef.current || video.duration || 0;
+              if (total > 0) seekPreview(ratio * total);
+            }}
+          >
             <span style={{ width: `${previewProgress}%` }} />
           </span>
         </>
