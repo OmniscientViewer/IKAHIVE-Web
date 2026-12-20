@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import {
   BookmarkMark,
   ClockMark,
   HeartMark,
   MegaphoneMark,
   NewThumbBadge,
-  PlayerInfoPanel,
+  playerHashtags,
   type PlayerHashtag,
   SearchMark,
   ShareMark,
@@ -259,7 +259,6 @@ export function MobileView({
   const [landscape, setLandscape] = useState(false);
   const [pipPos, setPipPos] = useState({ x: 12, y: 12 });
   const pipDragRef = useRef<{ pointerId: number; dx: number; dy: number; moved: boolean } | null>(null);
-  const playerScrollRef = useRef<HTMLDivElement>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !favoritesOnly && !watchLaterOnly && !recentOnly;
@@ -310,10 +309,6 @@ export function MobileView({
     setRegularDetailsOpen(false);
     setShortsDetailsOpen(false);
   }, [playing?.video_id]);
-
-  useEffect(() => {
-    if (regularDetailsOpen) playerScrollRef.current?.scrollTo({ left: 0 });
-  }, [regularDetailsOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -452,15 +447,12 @@ export function MobileView({
     >
       {stickyPlayer && playing ? (
         <div
-          ref={playerScrollRef}
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden bg-black"
               : miniPlayer
                 ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
-                : `fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-y-auto bg-[#11131F] ${
-                  regularDetailsOpen ? "overflow-x-auto" : "overflow-x-hidden"
-                }`
+                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto bg-[#11131F]"
           }
           style={
             cinema
@@ -531,7 +523,7 @@ export function MobileView({
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
                 : miniPlayer
                   ? "h-full w-full"
-                  : "mx-auto flex w-fit max-w-full items-stretch"
+                  : "mx-auto flex w-fit max-w-full items-end"
             }
           >
           <div className={cinema || miniPlayer ? "contents" : "flex shrink-0 flex-col"}>
@@ -681,15 +673,13 @@ export function MobileView({
           </div>
           {!miniPlayer && !cinema ? (
             <div
-              className={`w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-3 pb-4 transition-opacity duration-200 ${
+              className={`w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-2 pb-3 transition-opacity duration-200 ${
                 regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              <PlayerInfoPanel
+              <MobilePlayerInfo
                 video={playing}
-                section={section}
-                slim
-                wrapTags
+                detailsOpen={regularDetailsOpen}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -708,7 +698,7 @@ export function MobileView({
                   </a>
                 }
               />
-              <div className="mt-4">
+              <div className="mt-3">
                 <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
                 <ul className="space-y-2">
                   {playlist.map((video) => (
@@ -741,25 +731,6 @@ export function MobileView({
             </div>
           ) : null}
           </div>
-          {!miniPlayer && !cinema && regularDetailsOpen ? (
-            <aside className="ml-2 flex w-64 shrink-0 flex-col overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
-                <button
-                  type="button"
-                  aria-label="상세 설명 닫기"
-                  title="닫기"
-                  onClick={() => setRegularDetailsOpen(false)}
-                  className="flex h-6 w-6 items-center justify-center rounded-full text-[12px] text-slate-300 transition hover:bg-white/10 hover:text-white"
-                >
-                  ✕
-                </button>
-              </div>
-              <p className="text-xs leading-relaxed break-words whitespace-pre-line text-slate-300">
-                {(playing.description ?? "").trim() || "등록된 상세 설명이 없습니다."}
-              </p>
-            </aside>
-          ) : null}
           </div>
         </div>
       ) : null}
@@ -1392,6 +1363,85 @@ export function MobileView({
         .mobile-shell input[type="search"]::-webkit-search-decoration,
         .mobile-shell input[type="search"]::-webkit-search-cancel-button { display: none; }
       `}</style>
+    </div>
+  );
+}
+
+function MobilePlayerInfo({
+  video,
+  detailsOpen,
+  onGroup,
+  onMember,
+  onChannel,
+  onHashtag,
+  actions,
+}: {
+  video: Video;
+  detailsOpen: boolean;
+  onGroup: (group: "IVE" | "KiiiKiii") => void;
+  onMember: (name: string) => void;
+  onChannel: (channel: string) => void;
+  onHashtag: (tag: PlayerHashtag) => void;
+  actions?: ReactNode;
+}) {
+  const title = splitTitleHashtags(video.title).title || video.title;
+  const description = (video.description ?? "").trim();
+  const tags = playerHashtags(video);
+
+  return (
+    <div className="mobile-player-info relative w-full">
+      <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-2.5 py-1.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="min-w-0 truncate text-[13px] leading-4 font-semibold tracking-tight text-[var(--text)]">
+            {title}
+          </h2>
+          <time className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+        </div>
+        <div className="mt-1 flex flex-wrap items-center">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {tags.map((tag) => {
+              const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
+              return (
+                <button
+                  key={`${tag.kind}-${tag.label}`}
+                  type="button"
+                  data-kind={tag.kind}
+                  onClick={() => {
+                    if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
+                      onGroup(tag.value);
+                      return;
+                    }
+                    if (tag.kind === "member") {
+                      onMember(tag.value);
+                      return;
+                    }
+                    if (tag.kind === "channel") {
+                      onChannel(tag.value);
+                      return;
+                    }
+                    onHashtag(tag);
+                  }}
+                  className="player-keyword-tag rounded-full px-2 py-0.5 text-[11px] font-medium"
+                  style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
+                >
+                  <span className="player-keyword-tag-dot" aria-hidden="true" />
+                  {tag.label}
+                </button>
+              );
+            })}
+          </div>
+          {actions ? <div className="mobile-player-actions ml-4 shrink-0">{actions}</div> : null}
+        </div>
+      </section>
+      {detailsOpen ? (
+        <div className="mt-1.5 rounded-2xl border border-white/10 bg-[#191c2b]/95 px-2.5 py-1.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+          <p className="whitespace-pre-wrap text-[12px] leading-5 text-[var(--text-secondary)]">
+            {description || "등록된 상세 설명이 없습니다."}
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -336,6 +336,18 @@ export function videoChannelName(video: { channel?: string | null }): string | n
   return value ? value : null;
 }
 
+export function isHiddenOwnChannel(name: string | null | undefined): boolean {
+  const value = name?.trim();
+  if (!value) return false;
+  const handle = value.replace(/^@/, "").replace(/[\s_]+/g, "").toLowerCase();
+  return value === "전지적시청자의시점" || handle === "omniscientviewpoint";
+}
+
+export function displayChannelName(video: { channel?: string | null }): string | null {
+  const channel = videoChannelName(video);
+  return channel && !isHiddenOwnChannel(channel) ? channel : null;
+}
+
 const META_CATEGORY_COLORS: Record<string, string> = {
   mv: "#be185d",
   stage: "#1d4ed8",
@@ -381,7 +393,7 @@ export function VideoMetaLine({
   className?: string;
 }) {
   const names = memberNames(video);
-  const channel = videoChannelName(video);
+  const channel = displayChannelName(video);
   const kind = videoCategoryMeta(video, section);
   const dateText = video.date?.trim() ? formatDate(video.date) : "";
   const memberText = names.join(", ");
@@ -464,7 +476,7 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
     push({ label: name, kind: "member", value: name });
   }
 
-  const channel = videoChannelName(video);
+  const channel = displayChannelName(video);
   if (channel) push({ label: channel, kind: "channel", value: channel });
 
   const title = video.title ?? "";
@@ -1151,6 +1163,7 @@ function categoriesFor(contents: ContentVideo[], group: GroupFilter, bucket: Con
   for (const item of contents) {
     if (group !== "all" && item.group !== group) continue;
     if (bucket !== "all" && classifyContent(item) !== bucket) continue;
+    if (isHiddenOwnChannel(item.category)) continue;
     if (ive.includes(item.category) || kiki.includes(item.category) || rest.includes(item.category)) continue;
     if (item.group === "IVE") ive.push(item.category);
     else if (item.group === "KiiiKiii") kiki.push(item.category);
@@ -1264,7 +1277,7 @@ export function buildCategoryShelf(
       if (group !== "all" && video.group !== group) continue;
       if (classifyContent(video) !== bucket) continue;
       const name = video.category?.trim();
-      if (!name) continue;
+      if (!name || isHiddenOwnChannel(name)) continue;
       counts.set(name, (counts.get(name) ?? 0) + 1);
     }
   }
