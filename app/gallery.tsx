@@ -3976,6 +3976,8 @@ export function Gallery({
                 onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
               />
               <div className="console-bar">
+              <div className="console-category-row">
+              <div className="console-category-pills">
               {section === "contents" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
                   {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || contentGroup === "IVE").map((bucket) => (
@@ -3988,21 +3990,6 @@ export function Gallery({
                       className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                     >
                       {bucket.label}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-              {section === "contents" && contentGroup === "IVE" && contentBucket === "past" ? (
-                <div className="content-bucket-bar mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="과거 멤버 재생목록">
-                  {ERA_PLAYLISTS.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      aria-pressed={pastPlaylist === item}
-                      onClick={() => selectPastPlaylist(pastPlaylist === item ? null : item)}
-                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
-                    >
-                      {eraPlaylistLabel(item)}
                     </button>
                   ))}
                 </div>
@@ -4049,6 +4036,55 @@ export function Gallery({
                       className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                     >
                       {bucket.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              </div>
+              <div className="console-search">
+                {searchOpen ? (
+                  <ArchiveSearch
+                    id={section === "contents" ? "content-title-search" : "live-title-search"}
+                    label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
+                    query={query}
+                    inputRef={searchInputRef}
+                    onQuery={setQuery}
+                    onClose={() => {
+                      setQuery("");
+                      setSearchOpen(false);
+                    }}
+                  />
+                ) : null}
+                <button
+                  type="button"
+                  aria-label="검색"
+                  aria-expanded={searchOpen}
+                  aria-pressed={Boolean(query)}
+                  title="검색"
+                  onClick={() => {
+                    if (searchOpen && !query) {
+                      setSearchOpen(false);
+                      return;
+                    }
+                    setSearchOpen((open) => !open);
+                  }}
+                  className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${query || searchOpen ? "is-active" : ""}`}
+                >
+                  <SearchMark className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+              </div>
+              </div>
+              {section === "contents" && contentGroup === "IVE" && contentBucket === "past" ? (
+                <div className="content-bucket-bar mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="과거 멤버 재생목록">
+                  {ERA_PLAYLISTS.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={pastPlaylist === item}
+                      onClick={() => selectPastPlaylist(pastPlaylist === item ? null : item)}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {eraPlaylistLabel(item)}
                     </button>
                   ))}
                 </div>
@@ -4113,11 +4149,11 @@ export function Gallery({
               ) : null}
               <div className="console-rule" aria-hidden="true" />
               <div
-                className="archive-toolbar relative z-50 box-border flex w-full max-w-full flex-wrap items-center gap-2 overflow-visible"
+                className="archive-toolbar relative z-50 box-border grid w-full max-w-full grid-cols-3 items-center gap-2 overflow-visible"
                 role="toolbar"
                 aria-label="정렬, 연도"
               >
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5 justify-self-start">
                   <div ref={yearMenuRef} className="relative z-50 shrink-0">
                     <button
                       type="button"
@@ -4199,8 +4235,7 @@ export function Gallery({
                     </div>
                   ) : null}
                 </div>
-                <div className="ml-auto flex shrink-0 items-center gap-2">
-                  <div className="sort-toggle shrink-0 whitespace-nowrap" role="group" aria-label="정렬">
+                <div className="sort-toggle shrink-0 justify-self-center whitespace-nowrap" role="group" aria-label="정렬">
                     <button
                       type="button"
                       aria-pressed={sort === "newest"}
@@ -4217,37 +4252,8 @@ export function Gallery({
                     >
                       날짜순
                     </button>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="검색"
-                    aria-expanded={searchOpen}
-                    aria-pressed={Boolean(query)}
-                    title="검색"
-                    onClick={() => {
-                      if (searchOpen && !query) {
-                        setSearchOpen(false);
-                        return;
-                      }
-                      setSearchOpen((open) => !open);
-                    }}
-                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${query || searchOpen ? "is-active" : ""}`}
-                  >
-                    <SearchMark className="h-4 w-4" strokeWidth={1.75} />
-                  </button>
-                  {searchOpen ? (
-                    <ArchiveSearch
-                      id={section === "contents" ? "content-title-search" : "live-title-search"}
-                      label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
-                      query={query}
-                      inputRef={searchInputRef}
-                      onQuery={setQuery}
-                      onClose={() => {
-                        setQuery("");
-                        setSearchOpen(false);
-                      }}
-                    />
-                  ) : null}
+                </div>
+                <div className="flex shrink-0 items-center justify-self-end gap-2">
                   <button
                     type="button"
                     aria-label="좋아요"

@@ -289,6 +289,7 @@
   }
 
   .console-bar .content-bucket-bar,
+  .console-bar .console-category-row,
   .console-bar .active-filter-bar,
   .console-bar .archive-toolbar {
     padding: 0.45rem 0.6rem;
@@ -296,6 +297,15 @@
 
   .console-bar .content-bucket-bar {
     min-height: calc(36px + 0.9rem);
+  }
+
+  .console-bar .console-category-row {
+    min-height: calc(36px + 0.9rem);
+  }
+
+  .console-bar .console-category-pills .content-bucket-bar {
+    min-height: 36px;
+    padding: 0;
   }
 
   .console-bar .content-bucket-pill {
@@ -760,6 +770,7 @@
 }
 
 .console-bar .content-bucket-bar,
+.console-bar .console-category-row,
 .console-bar .active-filter-bar,
 .console-bar .archive-toolbar {
   margin-top: 0;
@@ -769,6 +780,38 @@
 .console-bar .content-bucket-bar {
   min-height: calc(36px + 1.4rem);
   box-sizing: border-box;
+}
+
+.console-bar .console-category-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: calc(36px + 1.4rem);
+  box-sizing: border-box;
+}
+
+.console-bar .console-category-pills {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.console-bar .console-category-pills .content-bucket-bar {
+  min-height: 36px;
+  padding: 0;
+}
+
+.console-bar .console-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.console-bar .archive-toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
 }
 
 .console-rule {
