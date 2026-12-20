@@ -5,7 +5,7 @@ import type { AwardsArchive, ChartRankings, MusicArchive } from "./archive-hub";
 import type { GroupFilter, Video } from "./gallery";
 
 function visibleGroup(group: string, selected: GroupFilter) {
-  if (group === "IZ*ONE") return selected === "IVE";
+  if (group !== "IVE" && group !== "KiiiKiii") return false;
   if (selected === "all") return true;
   return group === selected;
 }
@@ -293,7 +293,7 @@ export function AwardsArchiveView({
                       {item.group} · {item.award} · {item.work}
                     </span>
                     <span>
-                      출처 공식 시상식 · {item.group === "IZ*ONE" ? "Off The Record Official" : item.group === "KiiiKiii" ? "Swing Ent. Official" : "STARSHIP Official"}
+                      출처 공식 시상식 · {item.group === "KiiiKiii" ? "Swing Ent. Official" : "STARSHIP Official"}
                     </span>
                   </div>
                 </button>

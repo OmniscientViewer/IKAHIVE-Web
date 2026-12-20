@@ -27,7 +27,6 @@ def album(album_id: str, group: str, title: str, released: str, kind: str, track
 
 IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"]
 KIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"]
-IZONE_MEMBERS = ["안유진", "장원영"]
 
 MUSIC = {
     "albums": [
@@ -214,108 +213,12 @@ MUSIC = {
             ],
             KIII_MEMBERS,
         ),
-        album(
-            "izone-color",
-            "IZ*ONE",
-            "COLOR*IZ",
-            "2018-10-29",
-            "Mini",
-            [
-                track(1, "Colors"),
-                track(2, "O' My!"),
-                track(3, "La Vie en Rose", True),
-                track(4, "Memory"),
-                track(5, "We Together"),
-                track(6, "Suki ni Nacchau Darou?"),
-                track(7, "As We Dream"),
-                track(8, "Pick Me"),
-            ],
-            IZONE_MEMBERS,
-        ),
-        album(
-            "izone-heart",
-            "IZ*ONE",
-            "HEART*IZ",
-            "2019-04-01",
-            "Mini",
-            [
-                track(1, "Hey. Bae. Like it."),
-                track(2, "Violeta", True),
-                track(3, "Highlight"),
-                track(4, "Really Like You"),
-                track(5, "Airplane"),
-                track(6, "Up"),
-                track(7, "Neko ni Naritai"),
-                track(8, "Gokigen Sayonara"),
-            ],
-            IZONE_MEMBERS,
-        ),
-        album(
-            "izone-bloom",
-            "IZ*ONE",
-            "BLOOM*IZ",
-            "2020-02-17",
-            "Studio",
-            [
-                track(1, "Eyes"),
-                track(2, "Fiesta", True),
-                track(3, "Dreamlike"),
-                track(4, "AYAYAYA"),
-                track(5, "So Curious"),
-                track(6, "Spaceship"),
-                track(7, "Destiny"),
-                track(8, "You & I"),
-                track(9, "Daydream"),
-                track(10, "Pink Blusher"),
-                track(11, "Someday"),
-                track(12, "Open Your Eyes"),
-            ],
-            IZONE_MEMBERS,
-        ),
-        album(
-            "izone-oneiric",
-            "IZ*ONE",
-            "Oneiric Diary",
-            "2020-06-15",
-            "Mini",
-            [
-                track(1, "Welcome"),
-                track(2, "Secret Story of the Swan", True),
-                track(3, "Pretty"),
-                track(4, "Merry-Go-Round"),
-                track(5, "Rococo"),
-                track(6, "With*One"),
-            ],
-            IZONE_MEMBERS,
-        ),
-        album(
-            "izone-onereeler",
-            "IZ*ONE",
-            "One-reeler / Act IV",
-            "2020-12-07",
-            "Mini",
-            [
-                track(1, "Mise-en-Scène"),
-                track(2, "Panorama", True),
-                track(3, "Island"),
-                track(4, "Sequence"),
-                track(5, "O Sole Mio"),
-                track(6, "Slow Journey"),
-            ],
-            IZONE_MEMBERS,
-        ),
     ],
     "photos": [],
 }
 
 for item in MUSIC["albums"]:
-    source = (
-        "Off The Record Official"
-        if item["group"] == "IZ*ONE"
-        else "Swing Ent. Official"
-        if item["group"] == "KiiiKiii"
-        else "STARSHIP Official"
-    )
+    source = "Swing Ent. Official" if item["group"] == "KiiiKiii" else "STARSHIP Official"
     MUSIC["photos"].append(
         {
             "id": f"{item['id']}-jacket",
@@ -399,7 +302,6 @@ CHARTS = {
 
 AWARDS = {
     "timeline": [
-        {"date": "2018-10-29", "group": "IZ*ONE", "text": "IZ*ONE debut with COLOR*IZ and La Vie en Rose"},
         {"date": "2021-12-01", "group": "IVE", "text": "IVE debut with ELEVEN"},
         {"date": "2022-08", "group": "IVE", "text": "LOVE DIVE wins Melon Music Awards Song of the Year"},
         {"date": "2025-03-24", "group": "KiiiKiii", "text": "KiiiKiii debut with UNCUT GEM and I Do Me"},
@@ -420,10 +322,6 @@ AWARDS = {
         {"group": "IVE", "song": "ATTITUDE", "wins": 4},
         {"group": "IVE", "song": "XOXZ", "wins": 5},
         {"group": "KiiiKiii", "song": "I Do Me", "wins": 1},
-        {"group": "IZ*ONE", "song": "La Vie en Rose", "wins": 3},
-        {"group": "IZ*ONE", "song": "Violeta", "wins": 7},
-        {"group": "IZ*ONE", "song": "Fiesta", "wins": 4},
-        {"group": "IZ*ONE", "song": "Secret Story of the Swan", "wins": 7},
     ],
     "awards": [
         {"year": 2022, "ceremony": "MAMA", "group": "IVE", "award": "Song of the Year", "work": "LOVE DIVE", "grade": "Daesang", "query": "LOVE DIVE MAMA"},
@@ -452,9 +350,6 @@ AWARDS = {
         {"year": 2026, "ceremony": "Asia Artist Awards", "group": "KiiiKiii", "award": "Best Artist", "work": "KiiiKiii", "grade": "Bonsang", "query": "KiiiKiii AAA 2026"},
         {"year": 2026, "ceremony": "The Fact Music Awards", "group": "KiiiKiii", "award": "Artist of the Year", "work": "KiiiKiii", "grade": "Bonsang", "query": "KiiiKiii TMA"},
         {"year": 2026, "ceremony": "Seoul Music Awards", "group": "KiiiKiii", "award": "Bonsang", "work": "KiiiKiii", "grade": "Bonsang", "query": "KiiiKiii"},
-        {"year": 2018, "ceremony": "Melon Music Awards", "group": "IZ*ONE", "award": "Best New Artist", "work": "IZ*ONE", "grade": "Rookie", "query": "La Vie en Rose"},
-        {"year": 2019, "ceremony": "Golden Disc Awards", "group": "IZ*ONE", "award": "Rookie Artist of the Year", "work": "IZ*ONE", "grade": "Rookie", "query": "IZ*ONE Golden Disc"},
-        {"year": 2020, "ceremony": "Golden Disc Awards", "group": "IZ*ONE", "award": "Best Digital Song", "work": "Fiesta", "grade": "Bonsang", "query": "Fiesta"},
     ],
 }
 

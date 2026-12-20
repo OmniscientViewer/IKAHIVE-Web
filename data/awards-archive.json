@@ -1,11 +1,6 @@
 {
   "timeline": [
     {
-      "date": "2018-10-29",
-      "group": "IZ*ONE",
-      "text": "IZ*ONE debut with COLOR*IZ and La Vie en Rose"
-    },
-    {
       "date": "2021-12-01",
       "group": "IVE",
       "text": "IVE debut with ELEVEN"
@@ -96,26 +91,6 @@
       "group": "KiiiKiii",
       "song": "I Do Me",
       "wins": 1
-    },
-    {
-      "group": "IZ*ONE",
-      "song": "La Vie en Rose",
-      "wins": 3
-    },
-    {
-      "group": "IZ*ONE",
-      "song": "Violeta",
-      "wins": 7
-    },
-    {
-      "group": "IZ*ONE",
-      "song": "Fiesta",
-      "wins": 4
-    },
-    {
-      "group": "IZ*ONE",
-      "song": "Secret Story of the Swan",
-      "wins": 7
     }
   ],
   "awards": [
@@ -352,33 +327,6 @@
       "work": "KiiiKiii",
       "grade": "Bonsang",
       "query": "KiiiKiii"
-    },
-    {
-      "year": 2018,
-      "ceremony": "Melon Music Awards",
-      "group": "IZ*ONE",
-      "award": "Best New Artist",
-      "work": "IZ*ONE",
-      "grade": "Rookie",
-      "query": "La Vie en Rose"
-    },
-    {
-      "year": 2019,
-      "ceremony": "Golden Disc Awards",
-      "group": "IZ*ONE",
-      "award": "Rookie Artist of the Year",
-      "work": "IZ*ONE",
-      "grade": "Rookie",
-      "query": "IZ*ONE Golden Disc"
-    },
-    {
-      "year": 2020,
-      "ceremony": "Golden Disc Awards",
-      "group": "IZ*ONE",
-      "award": "Best Digital Song",
-      "work": "Fiesta",
-      "grade": "Bonsang",
-      "query": "Fiesta"
     }
   ]
 }

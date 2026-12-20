@@ -7,6 +7,30 @@
   },
   "releases": [
     {
+      "version": "v1.12",
+      "title": "Music · Chart & Awards에서 IZ*ONE 항목 제거",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "Music 탭: 앨범·수록곡·콘셉트 포토에서 IZ*ONE 항목을 빼고 IVE와 KiiiKiii 공식 앨범·컨포만 남김"
+            },
+            {
+              "label": "",
+              "text": "Chart & Awards 탭: 시상식·음방 1위·약력에서 IZ*ONE 수상 기록을 빼고 IVE와 KiiiKiii 공식 기록만 남김"
+            },
+            {
+              "label": "",
+              "text": "과거 탭 유지: IVE를 골랐을 때만 열리는 안유진(IZ*ONE) · 장원영(IZ*ONE) 영상 아카이브는 그대로 둠"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "v1.11",
       "title": "삼성 One UI 앱 스타일 개편 및 IKAHIVE 종합 아카이브(6대 탭 · Music 5대 실시간 차트/전 앨범/컨포 · Chart & Awards 역대 시상식/약력/무대 연동) 완성",
       "period": "2026.12.20",

@@ -112,4 +112,4 @@ PC와 모바일의 메인 상단 `IKAHIVE` 제목 로고, 그리고 플레이어
 - 카드와 모달은 One UI 큰 곡률 `rounded-3xl`을 쓴다. 배경 `#11131F`, 로고, 플레이어 비율과 버튼 배치, 영상 종료 시 정지, `익명1·2·3` 댓글, 영상 데이터는 그대로 둔다.
 - `Music`은 Melon, YouTube Music, FLO, Bugs, Spotify의 IVE · KiiiKiii 실시간 순위와 전 앨범·수록곡, 콘셉트 포토를 보여 준다. 차트 JSON은 GitHub Actions가 갱신하고, 수집이 실패하면 직전 정상 순위를 유지한다.
 - `Chart & Awards`는 시상식, 음방 1위, 커리어 약력, 수상·무대 사진을 보여 주고, 카드를 누르면 사이트 플레이어와 YouTube 원본 링크가 함께 열린다.
-- Music · Chart & Awards의 `IZ*ONE` 앨범·사진·수상·약력은 그룹이 `IVE`일 때만 보인다. `전체`나 `KiiiKiii`에서는 숨긴다.
+- Music의 앨범·수록곡·콘셉트 포토와 Chart & Awards의 시상식·음방 1위·약력은 IVE와 KiiiKiii 공식 기록만 둔다. `과거` 탭의 `안유진(IZ*ONE)` · `장원영(IZ*ONE)` 영상 아카이브는 그룹이 `IVE`일 때만 보이는 기존 규칙을 유지한다.
