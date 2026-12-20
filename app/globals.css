@@ -1434,6 +1434,12 @@ select {
   touch-action: manipulation;
 }
 
+.video-card,
+.archive-list-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 280px;
+}
+
 .video-card {
   transition: all 500ms ease;
 }

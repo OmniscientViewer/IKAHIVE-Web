@@ -1517,7 +1517,7 @@ function VideoRow({
 }) {
   const parsed = splitTitleHashtags(video.title);
   return (
-    <div className="flex items-start gap-3 py-3">
+    <div className="archive-list-card flex items-start gap-3 py-3">
       <button type="button" onClick={onPlay} className="flex min-w-0 flex-1 gap-3 text-left">
         <span className={`relative shrink-0 overflow-hidden rounded-lg bg-[#191c2b] ${section === "shorts" ? "h-28 w-16" : "h-16 w-28"}`}>
           <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
@@ -1601,7 +1601,7 @@ function VideoCard({
 }) {
   const parsed = splitTitleHashtags(video.title);
   return (
-    <article>
+    <article className="archive-list-card">
       <button type="button" onClick={onPlay} className="block w-full text-left">
         <span className={`relative block overflow-hidden rounded-lg bg-[#191c2b] ${section === "shorts" ? "aspect-[9/16]" : "aspect-video"}`}>
           <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />

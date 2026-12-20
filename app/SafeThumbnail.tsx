@@ -83,7 +83,7 @@ export function SafeThumbnail({
       ref={imgRef}
       src={current}
       alt={alt}
-      loading={loading ?? "lazy"}
+      loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
       className={className}

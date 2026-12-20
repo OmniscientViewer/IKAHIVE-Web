@@ -712,7 +712,7 @@ export function ThumbnailImage({
   className: string;
   loading?: "lazy" | "eager";
 }) {
-  return <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} className={className} loading={loading} />;
+  return <SafeThumbnail videoId={video.video_id} src={video.thumbnail_url} className={className} loading={loading ?? "lazy"} />;
 }
 
 function NoticeThumb({ notice, className }: { notice: NoticePost; className?: string }) {
@@ -2301,6 +2301,16 @@ export function Gallery({
     const player = youtubeRef.current;
     youtubeRef.current = null;
     embedSeedRef.current = null;
+    const frames = document.querySelectorAll<HTMLIFrameElement>(
+      'iframe[src*="youtube.com"], iframe[src*="youtube-nocookie.com"], #archive-youtube-player iframe',
+    );
+    frames.forEach((frame) => {
+      try {
+        frame.src = "about:blank";
+      } catch {
+        /* iframe already gone */
+      }
+    });
     if (player) {
       try {
         player.stopVideo();
@@ -2313,7 +2323,7 @@ export function Gallery({
         /* player already gone */
       }
     }
-    document.querySelectorAll('iframe[src*="youtube.com"], iframe[src*="youtube-nocookie.com"]').forEach((frame) => {
+    frames.forEach((frame) => {
       frame.remove();
     });
     playerHostRef.current?.replaceChildren();
@@ -2416,6 +2426,7 @@ export function Gallery({
           loop: 0,
           rel: 0,
           playsinline: 1,
+          iv_load_policy: 3,
           modestbranding: 1,
           enablejsapi: 1,
           cc_load_policy: 0,
@@ -2488,6 +2499,7 @@ export function Gallery({
 
     return () => {
       cancelled = true;
+      destroyPlayer();
     };
   }, [playing, isMobileViewport, viewReady, section, playerFrameKey]);
 

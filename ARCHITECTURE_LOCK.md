@@ -34,6 +34,10 @@ PC와 모바일의 메인 상단 `IKAHIVE` 제목 로고, 그리고 플레이어
 - 목록은 처음 40개만 그리고, 스크롤이 하단 감지 지점에 닿을 때만 24개씩 더 그린다.
 - 카드 썸네일은 `loading="lazy"`와 `decoding="async"`를 유지한다.
 - PC `Gallery`와 모바일 `MobileView`는 동적 분할로 불러온다.
+- 루트 헤드 최상단에 YouTube 재생·썸네일 서버(`youtube-nocookie.com`, `youtube.com`, `i.ytimg.com`, `ytimg.com`, `googlevideo.com`)의 `preconnect`와 `dns-prefetch`를 둔다.
+- 플레이어를 닫거나 다른 영상으로 넘길 때 이전 YouTube iframe `src`를 비운 뒤 제거해 백그라운드 스트림과 메모리를 즉시 회수한다.
+- YouTube 임베드에는 `iv_load_policy=3`과 `playsinline=1`을 유지한다.
+- 동영상·쇼츠 카드에는 `content-visibility: auto`와 `contain-intrinsic-size: 280px`를 적용한다.
 
 ## 재생 표준
 
