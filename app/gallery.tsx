@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
-import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
 import type { ReleaseNotesData } from "./release-notes";
@@ -4796,6 +4796,15 @@ export function Gallery({
           </div>
         ) : null}
 
+        {!isHubSection(section) ? (
+          <div className="archive-video-panel">
+            <ArchiveSectionHead
+              tone="video"
+              title={section === "shorts" ? "쇼츠 아카이브" : section === "youtube" ? "Youtube live 아카이브" : section === "berriz" ? "Berriz live 아카이브" : "동영상 아카이브"}
+            />
+          </div>
+        ) : null}
+
         {section === "contents" && contentBucket === "notice" && !bucketExclude ? (
           visibleNotices.length === 0 ? (
             <EmptyArchive
@@ -4823,10 +4832,10 @@ export function Gallery({
                         <ThumbBadge kind="notice" />
                       </span>
                     </div>
-                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                    <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]">
                       {noticeTitle(notice)}
                     </h2>
-                    <p className="mt-0.5 pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                    <p className="mt-0.5 pb-1 text-[13px] tracking-tight text-[#94A3B8] sm:text-[14px]">
                       {notice.group ?? "그룹"} · {formatDate(notice.date)}
                     </p>
                   </button>
@@ -4881,12 +4890,12 @@ export function Gallery({
                           <HashTags tags={parsed.tags} limit={4} />
                         </div>
                       ) : (
-                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px] sm:leading-[1.55rem]">
+                        <h2 className="mt-3.5 line-clamp-2 min-h-[3rem] text-[16px] leading-6 font-bold tracking-tight text-white sm:text-[17px] sm:leading-[1.55rem]">
                           {parsed.title || video.title}
                         </h2>
                       )}
                     </button>
-                    <p className="mt-1.5 flex items-center pb-1 text-[13px] tracking-tight text-[var(--text-muted)] sm:text-[14px]">
+                    <p className="mt-1.5 flex items-center pb-1 text-[13px] tracking-tight text-[#94A3B8] sm:text-[14px]">
                       <VideoMetaLine video={video} section={section} onMember={jumpToBadge} className="min-w-0 flex-1 truncate" />
                       <span className="ml-2 inline-flex shrink-0 items-center gap-1">
                         <button

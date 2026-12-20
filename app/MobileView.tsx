@@ -35,7 +35,7 @@ import {
   type SortOrder,
   type Video,
 } from "./gallery";
-import { AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
 import { ListPager } from "./list-pager";
@@ -1075,7 +1075,11 @@ export function MobileView({
             <p className="mt-3 whitespace-pre-wrap text-[14px] leading-6 text-slate-200">{viewingNotice.text}</p>
           </article>
         ) : showingNotices ? (
-          listNotices.length === 0 ? (
+          <>
+          <div className="archive-video-panel">
+            <ArchiveSectionHead tone="video" title="동영상 아카이브" />
+          </div>
+          {listNotices.length === 0 ? (
             <p className="py-16 text-center text-[13px] text-slate-400">조건에 맞는 공지가 없습니다.</p>
           ) : (
             <ul>
@@ -1106,9 +1110,16 @@ export function MobileView({
                 </li>
               ))}
             </ul>
-          )
+          )}
+          </>
         ) : (
           <>
+        <div className="archive-video-panel">
+          <ArchiveSectionHead
+            tone="video"
+            title={section === "shorts" ? "쇼츠 아카이브" : section === "youtube" ? "Youtube live 아카이브" : section === "berriz" ? "Berriz live 아카이브" : "동영상 아카이브"}
+          />
+        </div>
         {recentOnly ? (
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="text-[12px] text-slate-400">최근 시청 기록</p>
@@ -1692,10 +1703,10 @@ function VideoCard({
           ) : null}
           <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
-        <span className="mt-2 line-clamp-2 text-[14px] font-semibold leading-5 text-[#F8FAFC]">{parsed.title || video.title}</span>
+        <span className="mt-2 line-clamp-2 text-[14px] font-bold leading-5 text-white">{parsed.title || video.title}</span>
       </button>
-      <div className="mt-1 flex items-center text-[11px] text-slate-400">
-        <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-slate-400" />
+      <div className="mt-1 flex items-center text-[11px] text-[#94A3B8]">
+        <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-[#94A3B8]" />
         <span className="ml-2 flex shrink-0 items-center">
           <button
             type="button"
