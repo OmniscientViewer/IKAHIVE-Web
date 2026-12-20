@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from "react";
 import {
   BookmarkMark,
   ClockMark,
@@ -206,7 +206,7 @@ export function MobileView({
   lastUpdated: string | null;
   themeGlow: string;
   playerHostRef: RefObject<HTMLDivElement | null>;
-  loadMoreRef: RefObject<HTMLDivElement | null>;
+  loadMoreRef: Ref<HTMLDivElement>;
   onQuery: (value: string) => void;
   onSort: (value: SortOrder) => void;
   onYear: (value: string) => void;
@@ -717,6 +717,7 @@ export function MobileView({
                           <SafeThumbnail
                             videoId={video.video_id}
                             src={video.thumbnail_url}
+                            loading="lazy"
                             className="h-full w-full object-cover"
                           />
                         </span>
@@ -935,7 +936,7 @@ export function MobileView({
                   <div className="flex items-start gap-3 py-3">
                     <button type="button" onClick={() => onOpenNotice(notice)} className="flex min-w-0 flex-1 gap-3 text-left">
                       <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
-                        <SafeThumbnail src={notice.thumbnail_url} className="h-full w-full object-cover" />
+                        <SafeThumbnail src={notice.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="line-clamp-2 text-[14px] font-semibold leading-5">{noticeTitle(notice)}</span>

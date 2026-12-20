@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
-import { Gallery, type ContentVideo, type SectionTab, type Video } from "./gallery";
+import { type ContentVideo, type SectionTab, type Video } from "./gallery";
+import { GalleryLoader } from "./gallery-loader";
 import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
@@ -129,7 +130,7 @@ export default async function HomePage({
   return (
     <>
       <SyncRefresh />
-      <Gallery
+      <GalleryLoader
         videos={videos}
         contents={contents}
         youtubeLives={youtubeLives}

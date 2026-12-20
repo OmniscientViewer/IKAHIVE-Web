@@ -22,3 +22,15 @@ PC와 모바일의 메인 상단 `IKAHIVE` 제목 로고, 그리고 플레이어
 - `select-none`
 
 클릭·터치 직후에도 회색 잔상이나 그림자 박스가 남지 않아야 한다.
+
+## 보안 표준
+
+- 모든 응답에 Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options(`nosniff`), Referrer-Policy(`strict-origin-when-cross-origin`), Permissions-Policy를 유지한다.
+- 스크립트·프레임·이미지는 사이트 자신과 YouTube(`youtube.com`, `youtube-nocookie.com`, `ytimg.com`, `yt3.ggpht.com`), Google Fonts, Pretendard CDN만 허용한다.
+- 클라이언트 코드에 비밀 키나 `console.log` 디버그 출력을 두지 않는다.
+
+## 성능 표준
+
+- 목록은 처음 40개만 그리고, 스크롤이 하단 감지 지점에 닿을 때만 24개씩 더 그린다.
+- 카드 썸네일은 `loading="lazy"`와 `decoding="async"`를 유지한다.
+- PC `Gallery`와 모바일 `MobileView`는 동적 분할로 불러온다.

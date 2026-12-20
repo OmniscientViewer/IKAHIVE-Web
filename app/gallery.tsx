@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { MobileView } from "./MobileView";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
+
+const MobileView = dynamic(() => import("./MobileView").then((mod) => mod.MobileView), {
+  loading: () => <div className="min-h-[100dvh] bg-[#11131F]" />,
+});
 
 export function detectPhoneView(): boolean {
   if (typeof window === "undefined") return false;
@@ -706,7 +710,13 @@ export function ThumbnailImage({
 }
 
 function NoticeThumb({ notice, className }: { notice: NoticePost; className?: string }) {
-  return <SafeThumbnail src={notice.thumbnail_url} className={className ?? "h-full w-full object-cover"} />;
+  return (
+    <SafeThumbnail
+      src={notice.thumbnail_url}
+      className={className ?? "h-full w-full object-cover"}
+      loading="lazy"
+    />
+  );
 }
 
 function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => void }) {
@@ -1921,7 +1931,10 @@ export function Gallery({
   const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [loadMoreNode, setLoadMoreNode] = useState<HTMLDivElement | null>(null);
+  const attachLoadMore = useCallback((node: HTMLDivElement | null) => {
+    setLoadMoreNode(node);
+  }, []);
   const headerRef = useRef<HTMLElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
   const youtubeRef = useRef<YoutubePlayer | null>(null);
@@ -2669,7 +2682,7 @@ export function Gallery({
   ]);
 
   useEffect(() => {
-    const node = loadMoreRef.current;
+    const node = loadMoreNode;
     if (!node) return;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -2681,23 +2694,7 @@ export function Gallery({
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket, isMobileViewport]);
-
-  useEffect(() => {
-    const total = section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length;
-    if (visibleCount >= total) return;
-    let cancelled = false;
-    const bump = () => {
-      if (!cancelled) setVisibleCount((current) => Math.min(total, current + INITIAL_VISIBLE));
-    };
-    const canIdle = typeof window.requestIdleCallback === "function";
-    const handle = canIdle ? window.requestIdleCallback(bump, { timeout: 500 }) : window.setTimeout(bump, 80);
-    return () => {
-      cancelled = true;
-      if (canIdle) window.cancelIdleCallback(handle);
-      else window.clearTimeout(handle);
-    };
-  }, [visibleCount, filtered.length, visibleNotices.length, section, contentBucket]);
+  }, [loadMoreNode, visibleCount, filtered.length, visibleNotices.length, section, contentBucket, isMobileViewport]);
 
   function saveProgress(videoId: string, time: number, duration: number, clear: boolean) {
     setProgress((current) => {
@@ -3385,7 +3382,7 @@ export function Gallery({
         lastUpdated={lastUpdated}
         themeGlow={themeGlow}
         playerHostRef={playerHostRef}
-        loadMoreRef={loadMoreRef}
+        loadMoreRef={attachLoadMore}
         onQuery={setQuery}
         onSort={setSort}
         onYear={setYear}
@@ -4458,7 +4455,7 @@ export function Gallery({
           </ul>
         )}
         {(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length) > visibleCount ? (
-          <div ref={loadMoreRef} className="h-10" aria-hidden="true" />
+          <div ref={attachLoadMore} className="h-10" aria-hidden="true" />
         ) : null}
       </main>
 
