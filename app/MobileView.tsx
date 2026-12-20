@@ -123,6 +123,8 @@ export function MobileView({
   sort,
   year,
   yearOptions,
+  enabledContentBuckets,
+  enabledShortsBuckets,
   group,
   members,
   contentBucket,
@@ -197,6 +199,8 @@ export function MobileView({
   sort: SortOrder;
   year: string;
   yearOptions: string[];
+  enabledContentBuckets: ContentBucket[];
+  enabledShortsBuckets: ShortsBucket[];
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
@@ -906,7 +910,11 @@ export function MobileView({
             KiiiKiii
           </FilterChip>
           {section === "contents" && pastScopeVisible ? (
-            <FilterChip active={contentBucket === "past"} onClick={() => onBucket(contentBucket === "past" ? "all" : "past")}>
+            <FilterChip
+              active={contentBucket === "past"}
+              disabled={!enabledContentBuckets.includes("past")}
+              onClick={() => onBucket(contentBucket === "past" ? "all" : "past")}
+            >
               과거
             </FilterChip>
           ) : null}
@@ -963,14 +971,6 @@ export function MobileView({
                 </span>
               </button>
             ))}
-            <button
-              type="button"
-              aria-label="필터 초기화"
-              onClick={onReset}
-              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] text-slate-300"
-            >
-              ↺
-            </button>
           </div>
         ) : null}
         {section === "contents" && categoryShelf ? (
@@ -1147,6 +1147,7 @@ export function MobileView({
                   <FilterChip
                     key={bucket.id}
                     active={shortsBucket === bucket.id}
+                    disabled={bucket.id !== "all" && !enabledShortsBuckets.includes(bucket.id)}
                     color={bucket.id === "all" ? undefined : SHORTS_BUCKET_COLORS[bucket.id]}
                     onClick={() => onShortsBucket(bucket.id)}
                   >
@@ -1193,6 +1194,7 @@ export function MobileView({
                   <FilterChip
                     key={bucket.id}
                     active={contentBucket === bucket.id}
+                    disabled={!enabledContentBuckets.includes(bucket.id)}
                     color={BUCKET_COLORS[bucket.id]}
                     onClick={() => onBucket(bucket.id)}
                   >
@@ -1200,7 +1202,12 @@ export function MobileView({
                   </FilterChip>
                 ))}
                 {pastScopeVisible ? (
-                  <FilterChip active={contentBucket === "past"} color={BUCKET_COLORS.past} onClick={() => onBucket("past")}>
+                  <FilterChip
+                    active={contentBucket === "past"}
+                    disabled={!enabledContentBuckets.includes("past")}
+                    color={BUCKET_COLORS.past}
+                    onClick={() => onBucket("past")}
+                  >
                     과거
                   </FilterChip>
                 ) : null}
@@ -1860,11 +1867,13 @@ function FilterSection({ title, children }: { title: string; children: React.Rea
 function FilterChip({
   active,
   color,
+  disabled = false,
   onClick,
   children,
 }: {
   active: boolean;
   color?: string;
+  disabled?: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
@@ -1872,6 +1881,7 @@ function FilterChip({
     <button
       type="button"
       aria-pressed={active}
+      disabled={disabled}
       onClick={onClick}
       className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
         active ? "border-white/75 bg-white/12 text-white shadow-[0_0_20px_rgba(255,255,255,0.32)]" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
