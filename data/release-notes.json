@@ -1,11 +1,27 @@
 {
   "status": {
-    "archive_count": 5675,
-    "updated_at": "2026-12-20T17:09:47+09:00",
+    "archive_count": 6068,
+    "updated_at": "2026-12-20T18:29:08+09:00",
     "auto_sync": "24H Auto-Sync Active",
-    "pending_added": 2
+    "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.2",
+      "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.20",
+              "text": "IVE 6인 전원(안유진·가을·레이·장원영·리즈·이서) 프리데뷔 파묘 · 아이즈원(IZ*ONE) 활동기 · 사후 친목 총망라 아카이브(분류 체계 100% 격리 준수) 완료"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.1",
       "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
