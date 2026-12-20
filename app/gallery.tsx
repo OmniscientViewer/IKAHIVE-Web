@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
-import { NoticeStrip } from "./NoticeBoard";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
@@ -3945,8 +3944,6 @@ export function Gallery({
           </button>
         </div>
       </header>
-
-        {focusMode ? null : <NoticeStrip notices={notices} />}
 
         {focusMode ? null : (
           <div className="relative z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pb-6 backdrop-blur-xl">

@@ -37,7 +37,6 @@ import {
   type Video,
 } from "./gallery";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
-import { NoticeStrip } from "./NoticeBoard";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
 import { ListPager } from "./list-pager";
@@ -921,8 +920,6 @@ export function MobileView({
             ) : null}
           </button>
         </div>
-
-        <NoticeStrip notices={notices} compact />
 
         <div className="flex justify-center overflow-x-auto pb-1">
           <OneUiDock section={section} onSection={onSection} compact />
