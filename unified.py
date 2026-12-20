@@ -13,6 +13,7 @@ from pathlib import Path
 from crosscheck import apply_archive_crosscheck
 from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
+from wonyoung_guard import blocked_wonyoung_record, drop_blocked_wonyoung
 
 ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = ROOT / "catalog.json"
@@ -124,12 +125,18 @@ def build_catalog() -> list[dict]:
         items.append(item)
 
     for record in load_records(CONTENTS_PATH):
+        if blocked_wonyoung_record(record):
+            continue
         item_type = "shorts" if is_short(record) else "contents"
         fallback = "IVE'S WEEK" if record.get("group") == "IVE" else "Kiiiword"
         add(video_item(record, item_type, record.get("category") or fallback))
     for record in load_records(YOUTUBE_LIVES_PATH):
+        if blocked_wonyoung_record(record):
+            continue
         add(video_item(record, "youtube_live", "Youtube live"))
     for record in load_records(VIDEOS_PATH):
+        if blocked_wonyoung_record(record):
+            continue
         add(video_item(record, "berriz_live", "Berriz live"))
     for record in load_records(NOTICES_PATH):
         add(notice_item(record))
@@ -138,6 +145,11 @@ def build_catalog() -> list[dict]:
 
 def rebuild_catalog() -> int:
     apply_archive_crosscheck(write=True)
+    for path in (CONTENTS_PATH, VIDEOS_PATH, YOUTUBE_LIVES_PATH):
+        records = load_records(path)
+        kept, removed = drop_blocked_wonyoung(records)
+        if removed:
+            path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     apply_contents_tags()
     items = build_catalog()
     CATALOG_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

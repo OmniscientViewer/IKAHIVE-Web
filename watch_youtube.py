@@ -38,6 +38,7 @@ from fetch_notices import sync_notices
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag as apply_radar_shorts_flag
 from unified import hq_thumbnail, rebuild_catalog
+from wonyoung_guard import blocked_wonyoung_record
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title, korean_player_request
 
 ROOT = Path(__file__).resolve().parent
@@ -488,6 +489,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     }
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
+    if blocked_wonyoung_record(record):
+        return None
     return "contents", record
 
 
@@ -594,6 +597,9 @@ def main() -> None:
             apply_shorts_flag(record, shorts_ids)
             apply_bucket(record)
         apply_crosscheck(record, contents=destination == "contents")
+        if blocked_wonyoung_record(record):
+            print(f"skip blocked wonyoung: {record['video_id']} {record['title']}", file=sys.stderr)
+            continue
         grouped[destination].append(record)
         print(f"add {destination}: {record['video_id']} {record['title']}")
 
@@ -682,6 +688,10 @@ def scan_appearance_radar(dry_run: bool = False) -> int:
         apply_radar_shorts_flag(record, shorts_ids)
         apply_bucket(record)
         apply_crosscheck(record, contents=True)
+        if blocked_wonyoung_record(record):
+            rejected += 1
+            print(f"radar reject: {record['video_id']} {record['title']}")
+            continue
         added.append(record)
         seen.add(record["video_id"])
         if fingerprint:

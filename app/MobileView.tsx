@@ -1458,7 +1458,7 @@ export function MobileView({
                 onClick={onShareYoutube}
                 className="player-fav-btn"
               >
-                <ShareMark className="h-[17px] w-[17px]" />
+                <ShareMark className="h-4 w-4" />
                 <span className="fav-star-tip">공유</span>
               </button>
               <button

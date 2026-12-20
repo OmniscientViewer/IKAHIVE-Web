@@ -24,6 +24,7 @@ from crosscheck import apply_crosscheck
 from member_detect import extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, refresh_shorts_ids
 from unified import maxres_thumbnail, rebuild_catalog
+from wonyoung_guard import drop_blocked_wonyoung
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title, korean_player_request
 
 OUTPUT_PATH = Path(__file__).with_name("contents.json")
@@ -318,6 +319,7 @@ def main() -> None:
     shorts_ids = refresh_shorts_ids()
     for record in records:
         apply_shorts_flag(record, shorts_ids)
+    records, _removed = drop_blocked_wonyoung(records)
 
     if len(records) > 0:
         OUTPUT_PATH.write_text(

@@ -33,6 +33,7 @@ from era_tags import apply_era_tags
 from member_detect import format_members, merge_members
 from shorts_tabs import probe_shorts_format
 from unified import hq_thumbnail, rebuild_catalog
+from wonyoung_guard import blocked_wonyoung_record
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -234,6 +235,8 @@ def build_short_record(candidate: dict, player: dict | None, probe: dict) -> dic
         record["duration"] = int(candidate["duration"])
     record["shorts_bucket"] = shorts_bucket_for(record)
     apply_era_tags(record)
+    if blocked_wonyoung_record(record):
+        return None
     return record
 
 

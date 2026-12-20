@@ -25,6 +25,7 @@ from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
 from unified import hq_thumbnail, rebuild_catalog
+from wonyoung_guard import blocked_wonyoung_record
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
 
 ROOT = Path(__file__).resolve().parent
@@ -575,6 +576,8 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
     }
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
+    if blocked_wonyoung_record(record):
+        return None
     return record
 
 

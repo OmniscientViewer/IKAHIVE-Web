@@ -9,6 +9,7 @@ from pathlib import Path
 
 from classify_contents import COVER_SHOW, FANCAM_TITLE, ORIGINAL_SERIES_TITLE, TEASER_TITLE
 from era_tags import apply_era_tags
+from wonyoung_guard import drop_blocked_wonyoung
 from member_detect import MEMBER_GROUP, UNIT_ALIASES, format_members, sort_members
 
 ROOT = Path(__file__).resolve().parent
@@ -255,6 +256,10 @@ def apply_archive_crosscheck(write: bool = True) -> dict[str, int]:
                 stats["era_corrected"] += 1
             if any(changed.values()):
                 stats["records_corrected"] += 1
+        records, removed = drop_blocked_wonyoung(records)
+        if removed:
+            stats[f"{path.stem}_wonyoung_blocked"] = removed
+            stats[f"{path.stem}_rows"] = len(records)
         if write:
             _save(path, records)
     return dict(stats)

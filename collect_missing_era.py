@@ -39,6 +39,7 @@ from collect_predebut import (
 from crosscheck import apply_crosscheck
 from era_tags import apply_era_tags, former_member_named, yujin_or_wonyoung_in_title
 from unified import rebuild_catalog
+from wonyoung_guard import blocked_wonyoung_record
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -131,7 +132,6 @@ SEARCHES = (
     "안유진 프리데뷔 CF",
     "장원영 프리데뷔 CF",
     "안유진 비가 와",
-    "장원영 LOVE IT LIVE IT",
     "가을 프리데뷔 공식",
     "레이 프리데뷔 공식",
     "안유진 최예나 챌린지",
@@ -283,6 +283,8 @@ def accept_record(record: dict) -> bool:
         if record.get("bucket") not in {"MV", "Stage", "Concert"}:
             record["bucket"] = "Variety"
     apply_crosscheck(record, contents=True)
+    if blocked_wonyoung_record(record):
+        return False
     return in_scope(record)
 
 

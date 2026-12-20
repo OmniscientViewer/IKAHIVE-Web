@@ -2348,21 +2348,11 @@ export function Gallery({
         }
         return;
       }
-      if (!playing || isTypingTarget(event.target)) return;
-      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !isMobileViewport) {
-        if (sectionRef.current === "shorts") return;
-        event.preventDefault();
-        const current = playingRef.current;
-        if (!current) return;
-        const index = filteredRef.current.findIndex((video) => video.video_id === current.video_id);
-        const next = index >= 0 ? filteredRef.current[index + (event.key === "ArrowLeft" ? -1 : 1)] : null;
-        if (next) playVideo(next);
-        return;
-      }
+      if (!playing || isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return;
       const player = youtubeRef.current;
-      if (!player) return;
       if (event.key === " " || event.code === "Space") {
         event.preventDefault();
+        if (!player) return;
         try {
           if (player.getPlayerState() === 1) player.pauseVideo();
           else player.playVideo();
@@ -2373,10 +2363,11 @@ export function Gallery({
       }
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
+        if (!player) return;
         try {
           const time = player.getCurrentTime();
           const duration = player.getDuration() || playing.duration || 0;
-          const delta = event.key === "ArrowLeft" ? -10 : 10;
+          const delta = event.key === "ArrowLeft" ? -5 : 5;
           const next = Math.max(0, duration ? Math.min(duration, time + delta) : time + delta);
           player.seekTo(next, true);
         } catch {
@@ -4353,7 +4344,7 @@ export function Gallery({
                     onClick={sharePlayingVideo}
                     className="player-fav-btn"
                   >
-                    <ShareMark className="h-[17px] w-[17px]" />
+                    <ShareMark className="h-4 w-4" />
                     <span className="fav-star-tip">공유</span>
                   </button>
                   <button
@@ -4498,7 +4489,7 @@ export function Gallery({
                       onClick={sharePlayingVideo}
                       className="player-fav-btn"
                     >
-                      <ShareMark className="h-[16px] w-[16px]" />
+                      <ShareMark className="h-4 w-4" />
                       <span className="fav-star-tip">링크 복사</span>
                     </button>
                     <button
@@ -5712,15 +5703,13 @@ export function ShareMark({ className = "h-4 w-4" }: { className?: string }) {
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="18" cy="5" r="2.4" />
-      <circle cx="6" cy="12" r="2.4" />
-      <circle cx="18" cy="19" r="2.4" />
-      <path d="M8.2 10.8 15.7 6.4M8.2 13.2l7.5 4.4" />
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
     </svg>
   );
 }

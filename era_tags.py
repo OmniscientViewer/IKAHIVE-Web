@@ -48,7 +48,7 @@ PAST_CONTEXT = re.compile(
 )
 PREDEBUT_MARK = re.compile(r"과거|프리데뷔|데뷔\s*전", re.IGNORECASE)
 IVE_DEBUT = re.compile(r"아이브|\bIVE\b|ELEVEN|SHOW WHAT I HAVE", re.IGNORECASE)
-OLD_BROADCAST = re.compile(r"(?<!\d)(?:19|20|21)(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d)")
+OLD_BROADCAST = re.compile(r"(?<!\d)(?:18|19|20|21)(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d)")
 NAME_PATTERNS = {
     "안유진": re.compile(r"안유진|AN\s*YU\s*JIN|ANYUJIN", re.IGNORECASE),
     "장원영": re.compile(r"장원영|JANG\s*WON\s*YOUNG|JANGWONYOUNG|WONYOUNG", re.IGNORECASE),
@@ -157,7 +157,7 @@ def playlists_for(record: dict) -> list[str]:
     if yujin_wonyoung_past:
         if "안유진" in members:
             playlists.append("안유진(IZ*ONE)")
-        if "장원영" in members:
+        if "장원영" in members and (not date or date >= "2018-06-01"):
             playlists.append("장원영(IZ*ONE)")
     four_past = dated_past or bool(PREDEBUT_MARK.search(blob))
     if four_past:

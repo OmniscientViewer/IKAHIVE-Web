@@ -29,6 +29,7 @@ from collect_external import (
 from member_detect import format_members, merge_members
 from shorts_tabs import apply_shorts_flag, classify_shorts_bucket
 from unified import hq_thumbnail, rebuild_catalog
+from wonyoung_guard import blocked_wonyoung_record
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -86,8 +87,6 @@ SEARCHES = (
     "장원영 직캠 아이즈원",
     "아이즈원 콘서트",
     "IZ*ONE concert",
-    "YDPP LOVE IT LIVE IT",
-    "장원영 LOVE IT LIVE IT",
     "소유 백현 비가 와 MV",
     "태연 This Christmas MV",
     "안유진 최예나",
@@ -106,7 +105,7 @@ CHANNEL_SEARCHES = (
     ("@KBSKpop", ("아이즈원", "IZ*ONE", "안유진", "장원영")),
     ("@MBCkpop", ("아이즈원", "IZ*ONE")),
     ("@SBSKPOP", ("아이즈원", "IZ*ONE")),
-    ("@STARSHIP_official", ("안유진", "장원영", "비가 와", "LOVE IT LIVE IT")),
+    ("@STARSHIP_official", ("안유진", "장원영", "비가 와")),
     ("@smtown", ("This Christmas",)),
     ("@1theK", ("비가 와", "Rain SOYOU")),
     ("@officialIZONE", ("안유진", "장원영", "ENOZI", "CHU", "ARCADE")),
@@ -468,6 +467,8 @@ def build_new_record(candidate: dict, player: dict | None) -> dict | None:
     else:
         record["shorts"] = False
         record.pop("shorts_bucket", None)
+    if blocked_wonyoung_record(record):
+        return None
     return record
 
 

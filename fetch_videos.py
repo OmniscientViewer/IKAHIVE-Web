@@ -17,6 +17,7 @@ import yt_dlp
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
+from wonyoung_guard import blocked_wonyoung_record
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title
 
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
@@ -267,6 +268,8 @@ def main() -> None:
         if info:
             record = build_record(info)
             apply_crosscheck(record, contents=False)
+            if blocked_wonyoung_record(record):
+                continue
             records.append(record)
 
     if len(records) > 0:
