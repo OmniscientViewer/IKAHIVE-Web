@@ -474,8 +474,13 @@ export function PlayerInfoPanel({
       {tags.length > 0 ? (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {tags.map((tag) => {
-            const accent =
-              tag.kind === "group" || tag.kind === "member" ? signatureColor(tag.value) : null;
+            const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
+            const toneClass =
+              tag.kind === "group"
+                ? "border-white/20 bg-white/8 text-white hover:border-white/30 hover:bg-white/12"
+                : tag.kind === "member"
+                  ? "bg-white/5 hover:bg-white/10"
+                  : "border-white/10 bg-slate-800/60 text-slate-300 hover:border-white/25 hover:text-white";
             return (
               <button
                 key={`${tag.kind}-${tag.label}`}
@@ -495,8 +500,8 @@ export function PlayerInfoPanel({
                   }
                   onHashtag(tag);
                 }}
-                className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
-                style={accent ? { color: accent, borderColor: `${accent}66` } : undefined}
+                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${toneClass}`}
+                style={memberAccent ? { color: memberAccent, borderColor: `${memberAccent}66` } : undefined}
               >
                 {tag.label}
               </button>
