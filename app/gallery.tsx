@@ -342,6 +342,16 @@ function memberGroup(name: string): Exclude<GroupFilter, "all"> | null {
   return null;
 }
 
+function videoInGroup(video: { group?: string | null }, group: GroupFilter): boolean {
+  if (group === "all") return true;
+  const value = video.group ?? "";
+  if (value === group) return true;
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .includes(group);
+}
+
 export function formatDuration(seconds: number | null): string | null {
   if (seconds == null || Number.isNaN(seconds)) return null;
   const total = Math.max(0, Math.floor(seconds));
@@ -1905,9 +1915,7 @@ export function Gallery({
     "all";
   const [group, setGroup] = useState<GroupFilter>(officialInitial ? "all" : restoredGroup);
   const [members, setMembers] = useState<string[]>(officialInitial ? [] : restoredMembers);
-  const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(
-    !officialInitial && restoredGroup !== "all" && restoredMembers.length === 0 ? restoredGroup : null,
-  );
+  const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(null);
   const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [bucketExclude, setBucketExclude] = useState(false);
@@ -1918,9 +1926,7 @@ export function Gallery({
   const [berrizBucket, setBerrizBucket] = useState<BerrizLiveBucket>("all");
   const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
   const [contentMembers, setContentMembers] = useState<string[]>(officialInitial ? restoredMembers : []);
-  const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(
-    officialInitial && restoredGroup !== "all" && restoredMembers.length === 0 ? restoredGroup : null,
-  );
+  const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState(initialYear || "all");
   const [query, setQuery] = useState(initialQuery);
   const [channelFilter, setChannelFilter] = useState(initialChannel);
@@ -2025,7 +2031,7 @@ export function Gallery({
     if (section !== "contents" || contentBucket !== "notice" || bucketExclude) return [];
     const needle = query.trim().toLowerCase();
     return notices.filter((notice) => {
-      if (contentGroup !== "all" && notice.group !== contentGroup) return false;
+      if (!videoInGroup(notice, contentGroup)) return false;
       if (year !== "all" && !notice.date?.startsWith(year)) return false;
       if (!needle) return true;
       return `${notice.title} ${notice.text} ${notice.group ?? ""} Notice 공지`.toLowerCase().includes(needle);
@@ -2121,14 +2127,14 @@ export function Gallery({
       if (official) {
         setContentGroup(nextGroup);
         setContentMembers(nextMembers);
-        setContentGroupOnly(nextGroup !== "all" && nextMembers.length === 0 ? nextGroup : null);
+        setContentGroupOnly(null);
         setGroup("all");
         setMembers([]);
         setGroupOnly(null);
       } else {
         setGroup(nextGroup);
         setMembers(nextMembers);
-        setGroupOnly(nextGroup !== "all" && nextMembers.length === 0 ? nextGroup : null);
+        setGroupOnly(null);
         setContentGroup("all");
         setContentMembers([]);
         setContentGroupOnly(null);
@@ -2662,10 +2668,10 @@ export function Gallery({
         if (recentOnly && !recentIds.includes(video.video_id)) return false;
         if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
         if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
-        if (contentGroup !== "all" && video.group !== contentGroup) return false;
-        if (!(contentBucket === "past" && !bucketExclude) && contentGroupOnly && (video.group !== contentGroupOnly || !isGroupLive(video))) return false;
+        if (contentMembers.length > 0) {
+          if (!matchesSelectedMembers(video, contentMembers)) return false;
+        } else if (!videoInGroup(video, contentGroup)) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
-        if (!matchesSelectedMembers(video, contentMembers)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         if (playlistFilter && !(video.playlists ?? []).includes(playlistFilter)) return false;
         if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
@@ -2688,10 +2694,10 @@ export function Gallery({
         const matched = classifyBerrizLive(video) === berrizBucket;
         if (bucketExclude ? matched : !matched) return false;
       }
-      if (group !== "all" && video.group !== group) return false;
-      if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
+      if (members.length > 0) {
+        if (!matchesSelectedMembers(video, members)) return false;
+      } else if (!videoInGroup(video, group)) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
-      if (!matchesSelectedMembers(video, members)) return false;
       if (channelFilter && videoChannelName(video) !== channelFilter) return false;
       return matchesQuery(video, needle);
     });
@@ -2909,12 +2915,12 @@ export function Gallery({
       const liveMembers = contentMembers.filter((name) => !contentGroup || contentGroup === "all" || memberGroup(name) === contentGroup);
       setGroup(contentGroup);
       setMembers(liveMembers);
-      setGroupOnly(contentMembers.length === 0 && contentGroup !== "all" ? contentGroup : null);
+      setGroupOnly(null);
     } else if (!fromOfficial && toOfficial) {
       const officialMembers = members.filter((name) => group === "all" || memberGroup(name) === group);
       setContentGroup(group);
       setContentMembers(officialMembers);
-      setContentGroupOnly(members.length === 0 && group !== "all" ? group : null);
+      setContentGroupOnly(null);
       if (group !== "IVE") {
         setPastPlaylist(null);
         setPlaylistFilter(null);
@@ -2954,7 +2960,7 @@ export function Gallery({
     }
     setContentGroup(next);
     setContentMembers([]);
-    setContentGroupOnly(next === "all" ? null : next);
+    setContentGroupOnly(null);
     setContentCategoryFilter(null);
     setBucketExclude(false);
     if (next !== "IVE") clearPastScope();
@@ -2969,6 +2975,10 @@ export function Gallery({
     setContentGroupOnly(null);
     if (nextGroup) setContentGroup(nextGroup);
     if (nextGroup !== "IVE") clearPastScope();
+    if (nextGroup && contentGroup !== "all" && contentGroup !== nextGroup) {
+      setContentCategoryFilter(null);
+      setPlaylistFilter(null);
+    }
     setContentMembers((current) => {
       const currentGroup = current[0] ? memberGroup(current[0]) : null;
       if (nextGroup && currentGroup && currentGroup !== nextGroup) return [name];
@@ -3107,7 +3117,7 @@ export function Gallery({
     }
     setGroup(next);
     setMembers([]);
-    setGroupOnly(next === "all" ? null : next);
+    setGroupOnly(null);
     closePlayer();
   }
 
@@ -3294,7 +3304,6 @@ export function Gallery({
     isOfficialSection(section)
       ? [
           contentGroup !== "all" ? contentGroup : null,
-          contentGroupOnly ? `${contentGroupOnly} 단체` : null,
           contentMembers.length > 0 ? contentMembers.join(" + ") : null,
           contentBucket !== "all" ? `${bucketExclude ? "-" : ""}${bucketLabel(contentBucket) ?? contentBucket}` : null,
           pastPlaylist,
@@ -3308,7 +3317,6 @@ export function Gallery({
         ]
         : [
             group !== "all" ? group : null,
-            groupOnly ? `${groupOnly} 단체` : null,
             members.length > 0 ? members.join(" + ") : null,
             year !== "all" ? year : null,
             favoritesOnly ? "좋아요" : null,
@@ -3347,7 +3355,6 @@ export function Gallery({
   const officialFilters = isOfficialSection(section);
   const activeGroup = officialFilters ? contentGroup : group;
   const activeMembers = officialFilters ? contentMembers : members;
-  const activeGroupOnly = officialFilters ? contentGroupOnly : groupOnly;
   const activeFilterChips: Array<{ id: string; label: string; onClear: () => void }> = [];
   if (activeGroup !== "all") {
     activeFilterChips.push({
@@ -3358,16 +3365,6 @@ export function Gallery({
           setContentGroup("all");
           clearPastScope();
         } else setGroup("all");
-      },
-    });
-  }
-  if (activeGroupOnly) {
-    activeFilterChips.push({
-      id: "group-only",
-      label: `${activeGroupOnly} 단체`,
-      onClear: () => {
-        if (officialFilters) setContentGroupOnly(null);
-        else setGroupOnly(null);
       },
     });
   }
