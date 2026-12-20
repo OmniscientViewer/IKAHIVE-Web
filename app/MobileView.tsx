@@ -64,19 +64,19 @@ const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" 
   Official: "official",
 };
 const SIGNATURE_COLORS: Record<string, string> = {
-  IVE: "#7DD3FC",
-  KiiiKiii: "#F9A8D4",
-  가을: "#93C5FD",
-  안유진: "#6EE7B7",
-  장원영: "#FCA5A5",
-  레이: "#C4B5FD",
-  리즈: "#FDBA74",
-  이서: "#93C5FD",
-  이솔: "#7DD3FC",
-  지유: "#D8B4FE",
-  수이: "#CBD5E1",
-  하음: "#86EFAC",
-  키야: "#FDA4AF",
+  IVE: "#38BDF8",
+  KiiiKiii: "#F472B6",
+  가을: "#60A5FA",
+  안유진: "#38BDF8",
+  장원영: "#FB7185",
+  레이: "#A3E635",
+  리즈: "#22D3EE",
+  이서: "#C084FC",
+  이솔: "#34D399",
+  지유: "#F472B6",
+  수이: "#FACC15",
+  하음: "#FB923C",
+  키야: "#A78BFA",
 };
 
 const MOBILE_SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
@@ -1874,14 +1874,15 @@ function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-        active ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
+        active ? "border-white/75 bg-white/12 text-white shadow-[0_0_20px_rgba(255,255,255,0.32)]" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
       }`}
       style={
         active && color
           ? {
-              borderColor: color,
+              borderColor: "rgba(255,255,255,0.75)",
               background: `color-mix(in srgb, ${color} 22%, transparent)`,
-              color: "#f8fafc",
+              color: "#FFFFFF",
+              boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.16), 0 0 20px rgba(255,255,255,0.32)",
             }
           : undefined
       }
@@ -1914,10 +1915,10 @@ function TabButton({
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
       className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
-        active ? "text-sky-200" : "text-slate-400"
+        active ? "text-white" : "text-slate-400"
       }`}
     >
-      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]" aria-hidden="true" /> : null}
+      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.45)]" aria-hidden="true" /> : null}
       <TabIcon name={icon} filled={active || filled} />
       {lines ? (
         <span className="leading-tight text-center">
@@ -1968,7 +1969,7 @@ function TabIcon({
   name: "contents" | "shorts" | "live" | "berriz" | "heart" | "bookmark";
   filled?: boolean;
 }) {
-  const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(186,230,253,0.7)]" : ""}`;
+  const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
   if (name === "heart") {
     return <HeartMark filled={filled} className={className} />;
   }

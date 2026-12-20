@@ -285,19 +285,19 @@ function isGroupLive(video: Video): boolean {
 }
 
 const SIGNATURE_COLORS: Record<string, string> = {
-  IVE: "#7DD3FC",
-  KiiiKiii: "#F9A8D4",
-  가을: "#93C5FD",
-  안유진: "#6EE7B7",
-  장원영: "#FCA5A5",
-  레이: "#C4B5FD",
-  리즈: "#FDBA74",
-  이서: "#93C5FD",
-  이솔: "#7DD3FC",
-  지유: "#D8B4FE",
-  수이: "#CBD5E1",
-  하음: "#86EFAC",
-  키야: "#FDA4AF",
+  IVE: "#38BDF8",
+  KiiiKiii: "#F472B6",
+  가을: "#60A5FA",
+  안유진: "#38BDF8",
+  장원영: "#FB7185",
+  레이: "#A3E635",
+  리즈: "#22D3EE",
+  이서: "#C084FC",
+  이솔: "#34D399",
+  지유: "#F472B6",
+  수이: "#FACC15",
+  하음: "#FB923C",
+  키야: "#A78BFA",
 };
 
 const PLATINUM_GLOW = "#B7D4E8";
