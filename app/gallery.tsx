@@ -1264,7 +1264,12 @@ function seriesOwner(contents: ContentVideo[], category: string): "IVE" | "KiiiK
   return owner === "IVE" || owner === "KiiiKiii" ? owner : null;
 }
 
-export type CategoryShelfItem = { name: string; count: number };
+export type CategoryShelfItem = { name: string; count: number; group: "IVE" | "KiiiKiii" | null };
+
+function shelfItemGroup(contents: ContentVideo[], name: string): "IVE" | "KiiiKiii" | null {
+  if (name === "IVE" || name === "KiiiKiii") return name;
+  return seriesOwner(contents, name);
+}
 export type CategoryShelfSection = { title: string; items: CategoryShelfItem[] };
 export type CategoryShelfData = {
   firstTier: CategoryShelfItem[];
@@ -1374,13 +1379,13 @@ export function buildCategoryShelf(
   for (const name of FIRST_TIER_BY_BUCKET[bucket]) {
     const count = counts.get(name);
     if (!count) continue;
-    firstTier.push({ name, count });
+    firstTier.push({ name, count, group: shelfItemGroup(contents, name) });
     if (firstTier.length >= 6) break;
   }
   const firstNames = new Set(firstTier.map((item) => item.name));
   const overflow = [...counts.entries()]
     .filter(([name]) => !firstNames.has(name))
-    .map(([name, count]) => ({ name, count }))
+    .map(([name, count]) => ({ name, count, group: shelfItemGroup(contents, name) }))
     .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name, "ko"));
 
   const sectionMap = new Map<string, CategoryShelfItem[]>();
@@ -1444,15 +1449,15 @@ export function CategoryShelf({
               onSelect(item.name);
               setOpen(false);
             }}
-            className={`glass-pill inline-flex h-8 shrink-0 items-center gap-1.5 px-3 ${
-              active === item.name ? "theme-glow-active" : ""
+            className={`series-shelf-pill inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 transition-all duration-200 active:scale-95 ${
+              active === item.name ? "is-active" : ""
             }`}
           >
-            <span className="text-[11px] text-sky-200/85" aria-hidden="true">
+            <span className="series-shelf-spark text-[11px]" data-group={item.group ?? undefined} aria-hidden="true">
               ✦
             </span>
-            <span className="text-[13px] font-medium text-white/95">{item.name}</span>
-            <span className="text-[11px] tabular-nums text-white/40">{item.count}</span>
+            <span className="text-[13px] font-medium">{item.name}</span>
+            <span className="series-shelf-count text-[11px] tabular-nums">{item.count}</span>
           </button>
         ))}
         {data.overflowCount > 0 ? (
@@ -1460,7 +1465,9 @@ export function CategoryShelf({
             type="button"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="glass-pill ml-auto inline-flex h-8 shrink-0 items-center gap-1 px-3 text-[12px] font-medium text-white/90"
+            className={`series-shelf-pill ml-auto inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-3 text-[12px] font-medium transition-all duration-200 active:scale-95 ${
+              open ? "is-active" : ""
+            }`}
           >
             전체 보기 (+{data.overflowCount}) ▾
           </button>
@@ -1482,12 +1489,15 @@ export function CategoryShelf({
                         onSelect(item.name);
                         setOpen(false);
                       }}
-                      className={`glass-pill inline-flex h-8 items-center gap-1.5 px-3 ${
-                        active === item.name ? "theme-glow-active" : ""
+                      className={`series-shelf-pill inline-flex h-9 items-center gap-1.5 rounded-full px-3 transition-all duration-200 active:scale-95 ${
+                        active === item.name ? "is-active" : ""
                       }`}
                     >
-                      <span className="text-[12px] text-white/95">{item.name}</span>
-                      <span className="text-[11px] tabular-nums text-white/40">{item.count}</span>
+                      <span className="series-shelf-spark text-[11px]" data-group={item.group ?? undefined} aria-hidden="true">
+                        ✦
+                      </span>
+                      <span className="text-[12px] font-medium">{item.name}</span>
+                      <span className="series-shelf-count text-[11px] tabular-nums">{item.count}</span>
                     </button>
                   ))}
                 </div>
