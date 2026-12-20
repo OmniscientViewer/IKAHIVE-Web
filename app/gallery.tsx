@@ -3870,13 +3870,19 @@ export function Gallery({
             </div>
           ) : (
             <div
-              className="cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#11131F] px-4 py-8"
+              className={`cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center bg-[#11131F] px-4 ${
+                section === "shorts" ? "overflow-y-auto py-8" : "overflow-hidden py-3"
+              }`}
               onClick={(event) => {
                 if (event.target === event.currentTarget) closePlayer("back");
               }}
             >
               <div
-                className="w-full max-w-5xl"
+                className={
+                  section === "shorts"
+                    ? "w-full max-w-5xl"
+                    : "cinema-player-stack mx-auto flex max-h-[calc(100dvh-1.5rem)] w-[min(72vw,56rem,calc(62vh*16/9))] flex-col"
+                }
                 onClick={(event) => event.stopPropagation()}
               >
                 <div className="mb-3 flex items-center justify-between">
@@ -3887,7 +3893,11 @@ export function Gallery({
                   className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)]"
                   aria-label="재생 중인 영상"
                 >
-                  <div className="relative aspect-video bg-black">
+                  <div
+                    className={`relative aspect-video bg-black ${
+                      section === "shorts" ? "" : "max-h-[62vh] w-full"
+                    }`}
+                  >
                     {section === "shorts" && !shortsStarted ? (
                       <SafeThumbnail
                         videoId={playing.video_id}
