@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21T02:17:00+09:00",
+  "updated_at": "2026-12-21T02:54:36+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-21T02:16:59+09:00",
+      "updated_at": "2026-12-21T02:54:32+09:00",
       "entries": [
         {
           "rank": 19,
@@ -66,7 +66,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-21T02:17:00+09:00",
+      "updated_at": "2026-12-21T02:54:34+09:00",
       "entries": [
         {
           "rank": 41,
@@ -84,40 +84,43 @@
         {
           "rank": 81,
           "change": "up",
-          "delta": 2,
-          "title": "BANG BANG",
-          "artist": "IVE",
-          "group": "IVE",
-          "previous_rank": 83,
-          "history": [
-            83,
-            81
-          ]
-        },
-        {
-          "rank": 82,
-          "change": "same",
-          "delta": 0,
+          "delta": 1,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "previous_rank": 82,
           "history": [
             82,
+            82,
+            81
+          ]
+        },
+        {
+          "rank": 82,
+          "change": "down",
+          "delta": 1,
+          "title": "BANG BANG",
+          "artist": "IVE",
+          "group": "IVE",
+          "previous_rank": 81,
+          "history": [
+            83,
+            81,
             82
           ]
         },
         {
-          "rank": 94,
-          "change": "same",
-          "delta": 0,
+          "rank": 95,
+          "change": "down",
+          "delta": 1,
           "title": "Pop Off Pop Off",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "previous_rank": 94,
           "history": [
             94,
-            94
+            94,
+            95
           ]
         }
       ]
@@ -126,7 +129,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-21T02:17:00+09:00",
+      "updated_at": "2026-12-21T02:54:34+09:00",
       "entries": [
         {
           "rank": 21,
@@ -173,7 +176,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-21T02:17:00+09:00",
+      "updated_at": "2026-12-21T02:54:35+09:00",
       "entries": [
         {
           "rank": 21,
