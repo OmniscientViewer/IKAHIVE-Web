@@ -13,6 +13,8 @@ import {
   ThumbBadge,
   thumbKindFor,
   VideoMetaLine,
+  CategoryShelf,
+  type CategoryShelfData,
   type ContentBucket,
   type ContentVideo,
   type ShortsBucket,
@@ -111,6 +113,7 @@ export function MobileView({
   contentCategoryFilter,
   channelFilter,
   contentCategories,
+  categoryShelf,
   videos,
   notices,
   visibleCount,
@@ -135,6 +138,7 @@ export function MobileView({
   onBucket,
   onShortsBucket,
   onCategory,
+  onShelfSelect,
   onChannel,
   onHashtag,
   onClearChannel,
@@ -167,6 +171,7 @@ export function MobileView({
   contentCategoryFilter: string | null;
   channelFilter: string;
   contentCategories: string[];
+  categoryShelf: CategoryShelfData | null;
   videos: Video[];
   notices: NoticePost[];
   visibleCount: number;
@@ -191,6 +196,7 @@ export function MobileView({
   onBucket: (bucket: ContentBucket) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
   onCategory: (name: string) => void;
+  onShelfSelect: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
   onClearChannel: () => void;
@@ -314,7 +320,7 @@ export function MobileView({
     const observer = new ResizeObserver(sync);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [section, stickyPlayer, searchOpen, query, activeFilters.length]);
+  }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
 
   useEffect(() => {
     if (query) setSearchOpen(true);
@@ -761,6 +767,19 @@ export function MobileView({
               ↺
             </button>
           </div>
+        ) : null}
+        {section === "contents" && categoryShelf ? (
+          <CategoryShelf
+            data={categoryShelf}
+            active={
+              contentBucket === "notice"
+                ? group === "IVE" || group === "KiiiKiii"
+                  ? group
+                  : null
+                : contentCategoryFilter
+            }
+            onSelect={onShelfSelect}
+          />
         ) : null}
         </div>
       </header>

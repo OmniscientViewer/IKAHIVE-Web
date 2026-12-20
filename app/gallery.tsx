@@ -1042,6 +1042,238 @@ function seriesOwner(contents: ContentVideo[], category: string): "IVE" | "KiiiK
   return owner === "IVE" || owner === "KiiiKiii" ? owner : null;
 }
 
+export type CategoryShelfItem = { name: string; count: number };
+export type CategoryShelfSection = { title: string; items: CategoryShelfItem[] };
+export type CategoryShelfData = {
+  firstTier: CategoryShelfItem[];
+  overflowCount: number;
+  sections: CategoryShelfSection[];
+};
+
+const FIRST_TIER_BY_BUCKET: Record<Exclude<ContentBucket, "all">, string[]> = {
+  mv: ["IVE", "KiiiKiii", "STARSHIP", "MV", "MUSIC VIDEO", "IVE SPECIAL CLIP"],
+  stage: ["IVE STAGE", "KK'stage", "KBS WORLD TV", "Mnet K-POP", "KBS Kpop", "MBCkpop"],
+  cover: ["IVE SPECIAL CLIP", "DIVE INTO IVE", "IVE STAGE", "KiiiPlay", "KBS Kpop", "KBS WORLD TV"],
+  concert: ["IVE STAGE", "IVE", "IVE SPECIAL CLIP", "KK'stage", "Golden Disc", "KCON official"],
+  original: ["IVE SPECIAL CLIP", "IVE ON", "KiiiPoiiint", "1,2,3 IVE", "IVE LOG", "키키팡팡"],
+  variety: ["IVE SPECIAL CLIP", "IVE STAGE", "JTBC Voyage", "샾잉 #ing", "디글 :Diggle", "it's Live"],
+  official: ["IVE", "KiiiKiii", "STARSHIP", "MV", "DANCE ARCHIVE", "KBS Kpop"],
+  notice: ["IVE", "KiiiKiii"],
+};
+
+const OFFICIAL_CHANNEL_NAMES = new Set(["IVE", "KiiiKiii", "STARSHIP", "IVE STAGE", "KK'stage"]);
+const OFFICIAL_SERIES_NAMES = new Set([
+  "IVE ON",
+  "IVE OFF",
+  "IVE LOG",
+  "IVE'S WEEK",
+  "IVE SPECIAL CLIP",
+  "1,2,3 IVE",
+  "DIVE INTO IVE",
+  "Inside IVE",
+  "KiiiPoiiint",
+  "키키팡팡",
+  "Kiiiword",
+  "KiiiDEO",
+  "KiiiPlay",
+  "WhyKiiiKiii",
+  "MV",
+  "MUSIC VIDEO",
+]);
+
+function isBroadcasterName(name: string): boolean {
+  return /KBS|Mnet|MBC|SBS|M2|1theK|JTBC|tvN|멜론|Melon/i.test(name);
+}
+
+function shelfSectionTitle(
+  bucket: Exclude<ContentBucket, "all">,
+  name: string,
+  contents: ContentVideo[],
+): string {
+  if (bucket === "notice" || OFFICIAL_CHANNEL_NAMES.has(name)) {
+    return "공식 채널";
+  }
+  if (bucket === "original") {
+    const owner = seriesOwner(contents, name);
+    if (owner === "KiiiKiii") return "KiiiKiii 공식 시리즈";
+    if (owner === "IVE") return "IVE 공식 시리즈";
+    return OFFICIAL_SERIES_NAMES.has(name) || /IVE|Kiii|키키/i.test(name) ? "IVE 공식 시리즈" : "기타";
+  }
+  if (bucket === "stage") {
+    if (OFFICIAL_SERIES_NAMES.has(name) || /STAGE|stage|KiiiDEO/i.test(name)) return "공식 스테이지";
+    if (isBroadcasterName(name)) return "방송국";
+    return "기타";
+  }
+  if (bucket === "concert") {
+    if (isBroadcasterName(name)) return "방송국";
+    if (/Disc|KCON|AWARD|FesTiiival|festival|가요/i.test(name)) return "시상식 · 페스티벌";
+    return "공식 채널 · 시리즈";
+  }
+  if (bucket === "variety") {
+    if (OFFICIAL_CHANNEL_NAMES.has(name) || OFFICIAL_SERIES_NAMES.has(name)) return "공식 채널 · 시리즈";
+    return "예능 · 방송";
+  }
+  if (bucket === "mv" || bucket === "cover" || bucket === "official") {
+    if (OFFICIAL_SERIES_NAMES.has(name)) return "공식 시리즈";
+    if (isBroadcasterName(name)) return "방송국";
+    return "기타";
+  }
+  return "기타";
+}
+
+export function buildCategoryShelf(
+  contents: ContentVideo[],
+  notices: NoticePost[],
+  group: GroupFilter,
+  bucket: ContentBucket,
+): CategoryShelfData | null {
+  if (bucket === "all") return null;
+  const counts = new Map<string, number>();
+  if (bucket === "notice") {
+    for (const notice of notices) {
+      if (group !== "all" && notice.group !== group) continue;
+      const name = notice.group === "IVE" || notice.group === "KiiiKiii" ? notice.group : null;
+      if (!name) continue;
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+  } else {
+    for (const video of contents) {
+      if (video.shorts) continue;
+      if (group !== "all" && video.group !== group) continue;
+      if (classifyContent(video) !== bucket) continue;
+      const name = video.category?.trim();
+      if (!name) continue;
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+  }
+
+  const firstTier: CategoryShelfItem[] = [];
+  for (const name of FIRST_TIER_BY_BUCKET[bucket]) {
+    const count = counts.get(name);
+    if (!count) continue;
+    firstTier.push({ name, count });
+    if (firstTier.length >= 6) break;
+  }
+  const firstNames = new Set(firstTier.map((item) => item.name));
+  const overflow = [...counts.entries()]
+    .filter(([name]) => !firstNames.has(name))
+    .map(([name, count]) => ({ name, count }))
+    .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name, "ko"));
+
+  const sectionMap = new Map<string, CategoryShelfItem[]>();
+  for (const item of overflow) {
+    const title = shelfSectionTitle(bucket, item.name, contents);
+    const list = sectionMap.get(title) ?? [];
+    list.push(item);
+    sectionMap.set(title, list);
+  }
+
+  return {
+    firstTier,
+    overflowCount: overflow.length,
+    sections: [...sectionMap.entries()].map(([title, items]) => ({ title, items })),
+  };
+}
+
+export function CategoryShelf({
+  data,
+  active,
+  onSelect,
+}: {
+  data: CategoryShelfData;
+  active: string | null;
+  onSelect: (name: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [data]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  if (data.firstTier.length === 0 && data.overflowCount === 0) return null;
+
+  return (
+    <div ref={rootRef} className="relative">
+      <div className="flex w-full items-center gap-2.5 overflow-x-auto">
+        {data.firstTier.map((item) => (
+          <button
+            key={item.name}
+            type="button"
+            aria-pressed={active === item.name}
+            onClick={() => onSelect(item.name)}
+            className={`glass-pill inline-flex h-8 shrink-0 items-center gap-1.5 px-3 ${
+              active === item.name ? "theme-glow-active" : ""
+            }`}
+          >
+            <span className="text-[11px] text-sky-200/85" aria-hidden="true">
+              ✦
+            </span>
+            <span className="text-[13px] font-medium text-white/95">{item.name}</span>
+            <span className="text-[11px] tabular-nums text-white/40">{item.count}</span>
+          </button>
+        ))}
+        {data.overflowCount > 0 ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+            className="glass-pill ml-auto inline-flex h-8 shrink-0 items-center gap-1 px-3 text-[12px] font-medium text-white/90"
+          >
+            전체 보기 (+{data.overflowCount}) ▾
+          </button>
+        ) : null}
+      </div>
+      {open ? (
+        <div className="absolute top-[calc(100%+0.5rem)] right-0 z-50 max-h-[70vh] w-[min(100%,28rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[#181B2C] p-3 shadow-2xl">
+          <div className="flex flex-col gap-2.5">
+            {data.sections.map((section) => (
+              <section key={section.title} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                <p className="mb-2 text-[11px] font-semibold tracking-wide text-white/55">{section.title}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {section.items.map((item) => (
+                    <button
+                      key={item.name}
+                      type="button"
+                      aria-pressed={active === item.name}
+                      onClick={() => {
+                        onSelect(item.name);
+                        setOpen(false);
+                      }}
+                      className={`glass-pill inline-flex h-8 items-center gap-1.5 px-3 ${
+                        active === item.name ? "theme-glow-active" : ""
+                      }`}
+                    >
+                      <span className="text-[12px] text-white/95">{item.name}</span>
+                      <span className="text-[11px] tabular-nums text-white/40">{item.count}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function searchHaystack(video: Video): string {
   const date = video.date ?? "";
   const dotted = date ? formatDate(date) : "";
@@ -1495,16 +1727,13 @@ export function Gallery({
     () => categoriesFor(contents, contentGroup, contentBucket),
     [contents, contentGroup, contentBucket],
   );
-  const originalSeriesGroups = useMemo(() => {
-    if (contentBucket !== "original") return null;
-    const ive: string[] = [];
-    const kiki: string[] = [];
-    for (const name of contentCategories) {
-      if (seriesOwner(contents, name) === "KiiiKiii") kiki.push(name);
-      else ive.push(name);
-    }
-    return { ive, kiki };
-  }, [contentBucket, contentCategories, contents]);
+  const categoryShelf = useMemo(
+    () =>
+      section === "contents" && contentBucket !== "all"
+        ? buildCategoryShelf(officialContents, notices, contentGroup, contentBucket)
+        : null,
+    [section, contentBucket, officialContents, notices, contentGroup],
+  );
 
   const watchPlaylist = useMemo(() => {
     if (!playing) return [];
@@ -2184,6 +2413,14 @@ export function Gallery({
     closePlayer();
   }
 
+  function selectCategoryShelfItem(name: string) {
+    if (contentBucket === "notice" && (name === "IVE" || name === "KiiiKiii")) {
+      selectContentGroup(name);
+      return;
+    }
+    selectContentCategory(name);
+  }
+
   function selectFavorites() {
     setFavoritesOnly((value) => !value);
     setWatchLaterOnly(false);
@@ -2586,6 +2823,7 @@ export function Gallery({
         contentCategoryFilter={contentCategoryFilter}
         channelFilter={channelFilter}
         contentCategories={contentCategories}
+        categoryShelf={categoryShelf}
         videos={filtered}
         notices={visibleNotices}
         visibleCount={visibleCount}
@@ -2610,6 +2848,7 @@ export function Gallery({
         onBucket={selectContentBucket}
         onShortsBucket={selectShortsBucket}
         onCategory={selectContentCategory}
+        onShelfSelect={selectCategoryShelfItem}
         onChannel={jumpToChannel}
         onHashtag={jumpToHashtag}
         onClearChannel={() => setChannelFilter("")}
@@ -2995,76 +3234,18 @@ export function Gallery({
                 </div>
               </div>
               </div>
-              {section === "contents" && contentBucket !== "all" && contentBucket !== "notice" ? (
-                <div className="series-panel glass-panel backdrop-blur-xl">
-                  {contentBucket === "original" && originalSeriesGroups && contentGroup === "all" ? (
-                    <div className="flex flex-col gap-3">
-                      {(
-                        [
-                          ["IVE", originalSeriesGroups.ive],
-                          ["KiiiKiii", originalSeriesGroups.kiki],
-                        ] as const
-                      )
-                        .filter(([, names]) => names.length > 0)
-                        .map(([label, names], index) => (
-                          <div key={label}>
-                            {index > 0 ? <div className="series-rule" aria-hidden="true" /> : null}
-                            <p className="series-group-label">
-                              <span
-                                className={`series-dot ${label === "IVE" ? "is-ive" : "is-kiki"}`}
-                                aria-hidden="true"
-                              />
-                              {label}
-                            </p>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {names.map((name) => (
-                                <Chip
-                                  key={name}
-                                  size="sm"
-                                  seriesGroup={label}
-                                  active={contentCategoryFilter === name}
-                                  onClick={() => selectContentCategory(name)}
-                                >
-                                  {name}
-                                </Chip>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-                  ) : (
-                    <div>
-                      {contentBucket === "original" && (contentGroup === "IVE" || contentGroup === "KiiiKiii") ? (
-                        <p className="series-group-label">
-                          <span
-                            className={`series-dot ${contentGroup === "IVE" ? "is-ive" : "is-kiki"}`}
-                            aria-hidden="true"
-                          />
-                          {contentGroup}
-                        </p>
-                      ) : null}
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {contentCategories.map((name) => (
-                          <Chip
-                            key={name}
-                            size="sm"
-                            seriesGroup={
-                              contentBucket === "original"
-                                ? contentGroup === "IVE" || contentGroup === "KiiiKiii"
-                                  ? contentGroup
-                                  : seriesOwner(contents, name)
-                                : seriesOwner(contents, name)
-                            }
-                            active={contentCategoryFilter === name}
-                            onClick={() => selectContentCategory(name)}
-                          >
-                            {name}
-                          </Chip>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+              {categoryShelf ? (
+                <CategoryShelf
+                  data={categoryShelf}
+                  active={
+                    contentBucket === "notice"
+                      ? contentGroup === "IVE" || contentGroup === "KiiiKiii"
+                        ? contentGroup
+                        : null
+                      : contentCategoryFilter
+                  }
+                  onSelect={selectCategoryShelfItem}
+                />
               ) : null}
             </div>
           </div>
