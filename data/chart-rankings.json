@@ -1,44 +1,68 @@
 {
-  "updated_at": "2026-12-21T00:41:48+09:00",
+  "updated_at": "2026-12-21T01:59:28+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-20T23:00:00+09:00",
+      "updated_at": "2026-12-21T01:59:25+09:00",
       "entries": [
         {
-          "rank": 22,
-          "change": "down",
-          "delta": 1,
+          "rank": 3,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE"
         },
         {
-          "rank": 72,
-          "change": "down",
-          "delta": 3,
+          "rank": 17,
+          "change": "same",
+          "delta": 0,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii"
         },
         {
-          "rank": 79,
-          "change": "down",
-          "delta": 1,
+          "rank": 29,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE"
         },
         {
-          "rank": 98,
-          "change": "up",
-          "delta": 2,
-          "title": "Pop Off Pop Off",
+          "rank": 60,
+          "change": "same",
+          "delta": 0,
+          "title": "▲",
           "artist": "KiiiKiii",
           "group": "KiiiKiii"
+        },
+        {
+          "rank": 63,
+          "change": "same",
+          "delta": 0,
+          "title": "▲",
+          "artist": "IVE",
+          "group": "IVE"
+        },
+        {
+          "rank": 90,
+          "change": "same",
+          "delta": 0,
+          "title": "NEW",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii"
+        },
+        {
+          "rank": 2026,
+          "change": "same",
+          "delta": 0,
+          "title": "KPOP Ranker. All rights reserved. •",
+          "artist": "IVE",
+          "group": "IVE"
         }
       ]
     },
@@ -46,39 +70,47 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-20T23:00:00+09:00",
+      "updated_at": "2026-12-21T01:59:26+09:00",
       "entries": [
         {
-          "rank": 41,
-          "change": "down",
-          "delta": 10,
-          "title": "Looks Can Kill",
-          "artist": "IVE",
-          "group": "IVE"
-        },
-        {
-          "rank": 80,
+          "rank": 2,
           "change": "same",
           "delta": 0,
-          "title": "404 (New Era)",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii"
-        },
-        {
-          "rank": 83,
-          "change": "down",
-          "delta": 2,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE"
         },
         {
+          "rank": 41,
+          "change": "same",
+          "delta": 0,
+          "title": "–",
+          "artist": "IVE",
+          "group": "IVE"
+        },
+        {
+          "rank": 81,
+          "change": "same",
+          "delta": 0,
+          "title": "▲",
+          "artist": "IVE",
+          "group": "IVE"
+        },
+        {
           "rank": 94,
-          "change": "down",
-          "delta": 1,
-          "title": "Pop Off Pop Off",
+          "change": "same",
+          "delta": 0,
+          "title": "–",
           "artist": "KiiiKiii",
           "group": "KiiiKiii"
+        },
+        {
+          "rank": 2026,
+          "change": "same",
+          "delta": 0,
+          "title": "KPOP Ranker. All rights reserved. •",
+          "artist": "IVE",
+          "group": "IVE"
         }
       ]
     },
@@ -86,13 +118,29 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-18T12:00:00+09:00",
+      "updated_at": "2026-12-21T01:59:27+09:00",
       "entries": [
         {
-          "rank": 21,
-          "change": "down",
-          "delta": 1,
+          "rank": 1,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
+          "artist": "IVE",
+          "group": "IVE"
+        },
+        {
+          "rank": 1,
+          "change": "same",
+          "delta": 0,
+          "title": "Pop Off Pop Off",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii"
+        },
+        {
+          "rank": 21,
+          "change": "same",
+          "delta": 0,
+          "title": "▼",
           "artist": "IVE",
           "group": "IVE"
         },
@@ -100,17 +148,25 @@
           "rank": 39,
           "change": "same",
           "delta": 0,
-          "title": "404 (New Era)",
+          "title": "–",
           "artist": "KiiiKiii",
           "group": "KiiiKiii"
         },
         {
           "rank": 53,
-          "change": "down",
-          "delta": 1,
-          "title": "Pop Off Pop Off",
+          "change": "same",
+          "delta": 0,
+          "title": "▼",
           "artist": "KiiiKiii",
           "group": "KiiiKiii"
+        },
+        {
+          "rank": 2026,
+          "change": "same",
+          "delta": 0,
+          "title": "KPOP Ranker. All rights reserved. •",
+          "artist": "IVE",
+          "group": "IVE"
         }
       ]
     },
@@ -118,7 +174,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-21T00:41:48+09:00",
+      "updated_at": "2026-12-21T01:59:27+09:00",
       "entries": []
     },
     {
