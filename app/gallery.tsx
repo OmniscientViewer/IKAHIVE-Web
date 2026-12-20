@@ -2460,9 +2460,9 @@ export function Gallery({
   }, [playing?.video_id]);
 
   useEffect(() => {
-    const setFrameInteractive = (interactive: boolean) => {
+    const setFrameInteractive = (_interactive: boolean) => {
       const frame = playerHostRef.current?.querySelector("iframe");
-      if (frame) frame.style.pointerEvents = interactive ? "" : "none";
+      if (frame) frame.style.pointerEvents = "auto";
     };
     if (!playing || !playerActive || regularDetailsOpen || shortsCommentsOpen) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
