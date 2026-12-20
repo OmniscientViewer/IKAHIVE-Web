@@ -987,7 +987,7 @@ export function MobileView({
                 className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] font-semibold ${
                   item.except
                     ? "border-red-400/70 bg-red-400/15 text-red-100 shadow-[0_0_12px_rgba(248,113,113,0.28)]"
-                    : "border-sky-400/60 bg-sky-500/20 text-white shadow-[0_0_14px_rgba(56,189,248,0.28)]"
+                    : "border-sky-400/35 bg-sky-500/10 text-white shadow-[0_0_12px_rgba(56,189,248,0.18)]"
                 }`}
               >
                 <span className={item.except ? "text-red-300" : "text-sky-400"} aria-hidden="true">
