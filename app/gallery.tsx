@@ -1756,6 +1756,8 @@ export function Gallery({
   );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
+  const [shortsEmbedAutoplay, setShortsEmbedAutoplay] = useState(false);
+  const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
   const shortsPlayRequestedRef = useRef(false);
   const shortsLastTimeRef = useRef(0);
   const listScrollRef = useRef(0);
@@ -2041,9 +2043,30 @@ export function Gallery({
   useEffect(() => {
     setShortsDetailsOpen(false);
     setShortsStarted(false);
+    setShortsEmbedAutoplay(false);
+    setShortsMetaVisible(false);
     shortsPlayRequestedRef.current = false;
     shortsLastTimeRef.current = 0;
   }, [playing?.video_id]);
+
+  useEffect(() => {
+    if (!playing || section !== "shorts" || isMobileViewport || !shortsStarted) {
+      setShortsMetaVisible(false);
+      return;
+    }
+    setShortsMetaVisible(true);
+    let hideTimer = window.setTimeout(() => setShortsMetaVisible(false), 2000);
+    const revealMeta = () => {
+      setShortsMetaVisible(true);
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => setShortsMetaVisible(false), 2000);
+    };
+    window.addEventListener("mousemove", revealMeta);
+    return () => {
+      window.clearTimeout(hideTimer);
+      window.removeEventListener("mousemove", revealMeta);
+    };
+  }, [playing, section, isMobileViewport, shortsStarted]);
 
   useEffect(() => {
     const portraitShortsOpen =
@@ -2179,13 +2202,22 @@ export function Gallery({
       const playerMounted = Boolean(host.querySelector("#archive-youtube-player, iframe"));
       const shortsPlayback = sectionRef.current === "shorts";
       if (youtubeRef.current && playerMounted) {
-        youtubeRef.current.loadVideoById(videoId);
-        if (shortsPlayback) youtubeRef.current.pauseVideo();
-        else youtubeRef.current.playVideo();
-        window.setTimeout(() => {
-          if (!cancelled && youtubeRef.current) resumeIfNeeded(youtubeRef.current);
-        }, 450);
-        return;
+        if (shortsPlayback && shortsPlayRequestedRef.current) {
+          try {
+            youtubeRef.current.destroy();
+          } catch {
+            /* player already gone */
+          }
+          youtubeRef.current = null;
+        } else {
+          youtubeRef.current.loadVideoById(videoId);
+          if (shortsPlayback) youtubeRef.current.pauseVideo();
+          else youtubeRef.current.playVideo();
+          window.setTimeout(() => {
+            if (!cancelled && youtubeRef.current) resumeIfNeeded(youtubeRef.current);
+          }, 450);
+          return;
+        }
       }
       if (youtubeRef.current && !playerMounted) {
         try {
@@ -2207,7 +2239,8 @@ export function Gallery({
         width: "100%",
         height: "100%",
         playerVars: {
-          autoplay: sectionRef.current === "shorts" ? 0 : 1,
+          autoplay:
+            sectionRef.current === "shorts" ? (shortsPlayRequestedRef.current ? 1 : 0) : 1,
           loop: 0,
           rel: 0,
           playsinline: 1,
@@ -2271,7 +2304,7 @@ export function Gallery({
     return () => {
       cancelled = true;
     };
-  }, [playing, isMobileViewport, viewReady, section, playerFrameKey]);
+  }, [playing, isMobileViewport, viewReady, section, playerFrameKey, shortsEmbedAutoplay]);
 
   useEffect(() => {
     if (!playing) return;
@@ -2836,6 +2869,7 @@ export function Gallery({
   function stopPcShortsPlayback() {
     shortsPlayRequestedRef.current = false;
     setShortsStarted(false);
+    setShortsMetaVisible(false);
     try {
       youtubeRef.current?.pauseVideo();
       youtubeRef.current?.seekTo(0, true);
@@ -2847,6 +2881,8 @@ export function Gallery({
   function startShortsPlayback() {
     shortsPlayRequestedRef.current = true;
     setShortsStarted(true);
+    setShortsEmbedAutoplay(true);
+    setShortsMetaVisible(true);
     try {
       youtubeRef.current?.seekTo(0, true);
       youtubeRef.current?.playVideo();
@@ -3525,11 +3561,13 @@ export function Gallery({
               </button>
               <section className="flex items-end justify-center gap-4" aria-label="재생 중인 쇼츠">
                 <div className="shorts-portrait-player relative aspect-[9/16] h-[84vh] max-h-[820px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
-                  <SafeThumbnail
-                    videoId={playing.video_id}
-                    src={playing.thumbnail_url}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
+                  {shortsStarted ? null : (
+                    <SafeThumbnail
+                      videoId={playing.video_id}
+                      src={playing.thumbnail_url}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -3545,12 +3583,22 @@ export function Gallery({
                       <span className="shorts-play-btn">▶</span>
                     </button>
                   )}
-                  <div className="shorts-video-meta pointer-events-none absolute inset-x-0 bottom-0 z-[3] px-3.5 pt-16 pb-3.5">
+                  <div
+                    className={`shorts-video-meta absolute inset-x-0 bottom-0 z-[3] px-3.5 pt-16 pb-3.5 transition-opacity duration-300 ${
+                      shortsStarted && shortsMetaVisible
+                        ? "pointer-events-none opacity-100"
+                        : "pointer-events-none opacity-0"
+                    }`}
+                  >
                     <p className="line-clamp-2 text-[14px] leading-5 font-semibold tracking-tight text-white">
                       {splitTitleHashtags(playing.title).title || playing.title}
                     </p>
                     {playerHashtags(playing).length > 0 ? (
-                      <div className="pointer-events-auto mt-2 flex flex-wrap items-center gap-1.5">
+                      <div
+                        className={`mt-2 flex flex-wrap items-center gap-1.5 ${
+                          shortsStarted && shortsMetaVisible ? "pointer-events-auto" : "pointer-events-none"
+                        }`}
+                      >
                         {playerHashtags(playing).map((tag) => {
                           const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
                           return (
@@ -3683,7 +3731,7 @@ export function Gallery({
               aria-label="재생 중인 영상"
             >
               <div className="relative aspect-video bg-black">
-                {section === "shorts" ? (
+                {section === "shorts" && !shortsStarted ? (
                   <SafeThumbnail
                     videoId={playing.video_id}
                     src={playing.thumbnail_url}
