@@ -1755,6 +1755,9 @@ export function Gallery({
     Boolean(initialContent && isShortVideo(initialContent) && titleLooksLandscape(initialContent.title)),
   );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
+  const [shortsStarted, setShortsStarted] = useState(false);
+  const shortsPlayRequestedRef = useRef(false);
+  const shortsLastTimeRef = useRef(0);
   const listScrollRef = useRef(0);
   const restoreScrollRef = useRef(false);
   const listSnapshotRef = useRef<ListHistoryState>({});
@@ -2006,6 +2009,10 @@ export function Gallery({
       if (!player) return;
       if (event.key === " " || event.code === "Space") {
         event.preventDefault();
+        if (sectionRef.current === "shorts" && !isMobileViewport && !shortsPlayRequestedRef.current) {
+          startShortsPlayback();
+          return;
+        }
         try {
           if (player.getPlayerState() === 1) player.pauseVideo();
           else player.playVideo();
@@ -2033,6 +2040,9 @@ export function Gallery({
 
   useEffect(() => {
     setShortsDetailsOpen(false);
+    setShortsStarted(false);
+    shortsPlayRequestedRef.current = false;
+    shortsLastTimeRef.current = 0;
   }, [playing?.video_id]);
 
   useEffect(() => {
@@ -2198,6 +2208,7 @@ export function Gallery({
         height: "100%",
         playerVars: {
           autoplay: sectionRef.current === "shorts" ? 0 : 1,
+          loop: 0,
           rel: 0,
           playsinline: 1,
           modestbranding: 1,
@@ -2217,15 +2228,30 @@ export function Gallery({
               frame.setAttribute("playsinline", "1");
             }
             if (sectionRef.current !== "shorts") event.target.playVideo();
+            else if (shortsPlayRequestedRef.current) event.target.playVideo();
             resumeIfNeeded(event.target);
           },
           onStateChange: (event) => {
             if (cancelled) return;
+            const pcShorts = sectionRef.current === "shorts" && !isMobileViewport;
             if (event.data === YT.PlayerState.PLAYING && youtubeRef.current) {
+              if (pcShorts && !shortsPlayRequestedRef.current) {
+                try {
+                  youtubeRef.current.pauseVideo();
+                } catch {
+                  /* player already gone */
+                }
+                return;
+              }
+              if (sectionRef.current === "shorts") setShortsStarted(true);
               resumeIfNeeded(youtubeRef.current);
             }
             if (event.data === YT.PlayerState.ENDED) {
               saveProgress(videoId, 0, 0, true);
+              if (pcShorts) {
+                stopPcShortsPlayback();
+                return;
+              }
               const current = playingRef.current;
               const list = playlistRef.current;
               if (!current) return;
@@ -2255,13 +2281,29 @@ export function Gallery({
       try {
         const time = player.getCurrentTime();
         const duration = player.getDuration() || playing.duration || 0;
+        if (
+          sectionRef.current === "shorts" &&
+          !isMobileViewport &&
+          shortsPlayRequestedRef.current &&
+          duration > 0
+        ) {
+          const looped =
+            shortsLastTimeRef.current > Math.max(0.8, duration - 0.9) && time < 0.45;
+          if (player.getPlayerState() === 0 || time >= duration - 0.18 || looped) {
+            saveProgress(playing.video_id, 0, 0, true);
+            stopPcShortsPlayback();
+            shortsLastTimeRef.current = 0;
+            return;
+          }
+          shortsLastTimeRef.current = time;
+        }
         if (time > 1) saveProgress(playing.video_id, time, duration, false);
       } catch {
         /* player not ready */
       }
-    }, 500);
+    }, section === "shorts" && !isMobileViewport ? 200 : 500);
     return () => window.clearInterval(timer);
-  }, [playing]);
+  }, [playing, section, isMobileViewport]);
 
   useEffect(() => {
     if (!playing || typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
@@ -2789,6 +2831,28 @@ export function Gallery({
     }
     setPlaying(video);
     if (opening && !isMobileViewport) window.scrollTo({ top: 0 });
+  }
+
+  function stopPcShortsPlayback() {
+    shortsPlayRequestedRef.current = false;
+    setShortsStarted(false);
+    try {
+      youtubeRef.current?.pauseVideo();
+      youtubeRef.current?.seekTo(0, true);
+    } catch {
+      /* player already gone */
+    }
+  }
+
+  function startShortsPlayback() {
+    shortsPlayRequestedRef.current = true;
+    setShortsStarted(true);
+    try {
+      youtubeRef.current?.seekTo(0, true);
+      youtubeRef.current?.playVideo();
+    } catch {
+      /* player not ready */
+    }
   }
 
   function playAdjacent(step: number) {
@@ -3461,8 +3525,27 @@ export function Gallery({
               </button>
               <section className="flex items-end justify-center gap-4" aria-label="재생 중인 쇼츠">
                 <div className="shorts-portrait-player relative aspect-[9/16] h-[84vh] max-h-[820px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
-                  <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
-                  <div className="shorts-video-meta pointer-events-none absolute inset-x-0 bottom-0 z-[1] px-3.5 pt-16 pb-3.5">
+                  <SafeThumbnail
+                    videoId={playing.video_id}
+                    src={playing.thumbnail_url}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  <div
+                    ref={playerHostRef}
+                    title={playing.title}
+                    className={`relative h-full w-full ${shortsStarted ? "" : "pointer-events-none opacity-0"}`}
+                  />
+                  {shortsStarted ? null : (
+                    <button
+                      type="button"
+                      aria-label="쇼츠 재생"
+                      onClick={startShortsPlayback}
+                      className="absolute inset-0 z-[2] flex items-center justify-center"
+                    >
+                      <span className="shorts-play-btn">▶</span>
+                    </button>
+                  )}
+                  <div className="shorts-video-meta pointer-events-none absolute inset-x-0 bottom-0 z-[3] px-3.5 pt-16 pb-3.5">
                     <p className="line-clamp-2 text-[14px] leading-5 font-semibold tracking-tight text-white">
                       {splitTitleHashtags(playing.title).title || playing.title}
                     </p>
@@ -3502,7 +3585,7 @@ export function Gallery({
                     ) : null}
                   </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-center gap-3 pb-1">
+                <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <button
                     type="button"
                     aria-label="좋아요"
@@ -3513,7 +3596,7 @@ export function Gallery({
                       favoriteSet.has(playing.video_id) ? "is-active" : ""
                     }`}
                   >
-                    <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[18px] w-[18px]" />
+                    <HeartMark filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">좋아요</span>
                   </button>
                   <button
@@ -3526,7 +3609,7 @@ export function Gallery({
                       watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
                     }`}
                   >
-                    <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[18px] w-[18px]" />
+                    <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">나중에 볼 동영상</span>
                   </button>
                   <button
@@ -3546,7 +3629,7 @@ export function Gallery({
                     onClick={sharePlayingVideo}
                     className="player-fav-btn"
                   >
-                    <ShareMark className="h-[18px] w-[18px]" />
+                    <ShareMark className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">공유</span>
                   </button>
                   <a
@@ -3599,8 +3682,31 @@ export function Gallery({
               className="surface-card overflow-hidden rounded-2xl border shadow-[var(--shadow-card)]"
               aria-label="재생 중인 영상"
             >
-              <div className="aspect-video bg-black">
-                <div ref={playerHostRef} title={playing.title} className="h-full w-full" />
+              <div className="relative aspect-video bg-black">
+                {section === "shorts" ? (
+                  <SafeThumbnail
+                    videoId={playing.video_id}
+                    src={playing.thumbnail_url}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : null}
+                <div
+                  ref={playerHostRef}
+                  title={playing.title}
+                  className={`relative h-full w-full ${
+                    section === "shorts" && !shortsStarted ? "pointer-events-none opacity-0" : ""
+                  }`}
+                />
+                {section === "shorts" && !shortsStarted ? (
+                  <button
+                    type="button"
+                    aria-label="쇼츠 재생"
+                    onClick={startShortsPlayback}
+                    className="absolute inset-0 z-[2] flex items-center justify-center"
+                  >
+                    <span className="shorts-play-btn">▶</span>
+                  </button>
+                ) : null}
               </div>
               <div className="space-y-3 px-5 py-4">
                 <div className="flex items-center justify-between gap-2">

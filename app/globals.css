@@ -1429,6 +1429,29 @@ select {
   background: linear-gradient(180deg, transparent 0%, rgb(8 10 18 / 0.18) 28%, rgb(8 10 18 / 0.78) 100%);
 }
 
+.shorts-action-rail .player-fav-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 17px;
+  background: rgb(25 28 43 / 0.72);
+  backdrop-filter: blur(16px);
+}
+
+.shorts-play-btn {
+  display: inline-flex;
+  height: 4rem;
+  width: 4rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 9999px;
+  background: rgb(17 19 31 / 0.55);
+  color: #fff;
+  font-size: 1.35rem;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(16px);
+}
+
 .shorts-details-drawer {
   animation: shorts-drawer-in 220ms ease;
 }
