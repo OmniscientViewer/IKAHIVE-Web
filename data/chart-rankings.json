@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21T03:50:14+09:00",
+  "updated_at": "2026-12-21T04:42:36+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-21T03:50:11+09:00",
+      "updated_at": "2026-12-21T04:42:32+09:00",
       "entries": [
         {
           "rank": 19,
@@ -22,16 +22,17 @@
           ]
         },
         {
-          "rank": 59,
-          "change": "same",
-          "delta": 0,
+          "rank": 60,
+          "change": "down",
+          "delta": 1,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "previous_rank": 59,
           "history": [
             60,
-            59
+            59,
+            60
           ]
         },
         {
@@ -66,16 +67,16 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-21T03:50:12+09:00",
+      "updated_at": "2026-12-21T04:42:33+09:00",
       "entries": [
         {
           "rank": 48,
-          "change": "down",
-          "delta": 7,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
-          "previous_rank": 41,
+          "previous_rank": 48,
           "history": [
             41,
             41,
@@ -130,7 +131,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-21T03:50:13+09:00",
+      "updated_at": "2026-12-21T04:42:35+09:00",
       "entries": [
         {
           "rank": 21,
@@ -177,7 +178,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-21T03:50:13+09:00",
+      "updated_at": "2026-12-21T04:42:36+09:00",
       "entries": [
         {
           "rank": 21,
