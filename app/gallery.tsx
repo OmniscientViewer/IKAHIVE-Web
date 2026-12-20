@@ -50,6 +50,78 @@ const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
   "Behind / Teaser": "behind",
 };
 
+export type YoutubeLiveBucket = "all" | "event" | "behind" | "talk";
+export type BerrizLiveBucket = "all" | "solo" | "unit" | "voice";
+
+export const YOUTUBE_LIVE_BUCKETS: Array<{ id: YoutubeLiveBucket; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "event", label: "Comeback / Event" },
+  { id: "behind", label: "Behind / Stage" },
+  { id: "talk", label: "Talk / Daily" },
+];
+
+export const BERRIZ_LIVE_BUCKETS: Array<{ id: BerrizLiveBucket; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "solo", label: "Solo" },
+  { id: "unit", label: "Unit / Group" },
+  { id: "voice", label: "Voice Only" },
+];
+
+const SMALL_CAPS: Record<string, string> = {
+  ᴀ: "a",
+  ʙ: "b",
+  ᴄ: "c",
+  ᴅ: "d",
+  ᴇ: "e",
+  ꜰ: "f",
+  ɢ: "g",
+  ʜ: "h",
+  ɪ: "i",
+  ᴊ: "j",
+  ᴋ: "k",
+  ʟ: "l",
+  ᴍ: "m",
+  ɴ: "n",
+  ᴏ: "o",
+  ᴘ: "p",
+  ʀ: "r",
+  ꜱ: "s",
+  ᴛ: "t",
+  ᴜ: "u",
+  ᴠ: "v",
+  ᴡ: "w",
+  ʏ: "y",
+  ᴢ: "z",
+};
+
+function liveSearchText(video: Video): string {
+  return `${video.title} ${video.description ?? ""}`
+    .normalize("NFKC")
+    .replace(/[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ]/g, (ch) => SMALL_CAPS[ch] ?? ch)
+    .toLowerCase();
+}
+
+export function classifyYoutubeLive(video: Video): Exclude<YoutubeLiveBucket, "all"> {
+  const text = liveSearchText(video);
+  if (
+    /comeback|showcase|anniversary|debut|listening party|countdown|컴백|쇼케이스|기념|데뷔|앨범|\balbum\b|이벤트|\bevent\b/.test(
+      text,
+    )
+  ) {
+    return "event";
+  }
+  if (/behind|비하인드|\bstage\b|무대|concert|콘서트|\btour\b|투어|rehearsal|리허설/.test(text)) {
+    return "behind";
+  }
+  return "talk";
+}
+
+export function classifyBerrizLive(video: Video): Exclude<BerrizLiveBucket, "all"> {
+  const text = `${video.title} ${video.description ?? ""}`;
+  if (/voice\s*only|보이스\s*온리|voiceonly/i.test(text)) return "voice";
+  return memberNames(video).length <= 1 ? "solo" : "unit";
+}
+
 export type ContentVideo = Video & {
   category: string;
   bucket?: string | null;
@@ -1728,6 +1800,8 @@ export function Gallery({
   const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
+  const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
+  const [berrizBucket, setBerrizBucket] = useState<BerrizLiveBucket>("all");
   const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
   const [contentMembers, setContentMembers] = useState<string[]>(officialInitial ? restoredMembers : []);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(
@@ -2383,6 +2457,8 @@ export function Gallery({
       if (recentOnly && !recentIds.includes(video.video_id)) return false;
       if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
       if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
+      if (section === "youtube" && youtubeBucket !== "all" && classifyYoutubeLive(video) !== youtubeBucket) return false;
+      if (section === "berriz" && berrizBucket !== "all" && classifyBerrizLive(video) !== berrizBucket) return false;
       if (group !== "all" && video.group !== group) return false;
       if (groupOnly && (video.group !== groupOnly || !isGroupLive(video))) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
@@ -2410,6 +2486,8 @@ export function Gallery({
     contentGroupOnly,
     contentBucket,
     shortsBucket,
+    youtubeBucket,
+    berrizBucket,
     contentCategoryFilter,
     year,
     query,
@@ -2519,6 +2597,8 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
@@ -2549,6 +2629,8 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
@@ -2580,6 +2662,8 @@ export function Gallery({
     setYearOpen(false);
     setContentBucket("all");
     setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
     setContentCategoryFilter(null);
     if (!isMobileViewport) closePlayer();
   }
@@ -2632,6 +2716,22 @@ export function Gallery({
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setShortsBucket(next);
+    closePlayer();
+  }
+
+  function selectYoutubeBucket(next: YoutubeLiveBucket) {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setYoutubeBucket(next);
+    closePlayer();
+  }
+
+  function selectBerrizBucket(next: BerrizLiveBucket) {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setBerrizBucket(next);
     closePlayer();
   }
 
@@ -2790,6 +2890,8 @@ export function Gallery({
     setChannelFilter("");
     setContentBucket("all");
     setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
     setContentCategoryFilter(null);
     setQuery(tag.value);
     setSearchOpen(true);
@@ -2928,6 +3030,9 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
     setContentCategoryFilter(null);
     setYear("all");
     setQuery("");
@@ -2981,6 +3086,20 @@ export function Gallery({
         setContentBucket("all");
         setContentCategoryFilter(null);
       },
+    });
+  }
+  if (section === "youtube" && youtubeBucket !== "all") {
+    activeFilterChips.push({
+      id: "youtube-bucket",
+      label: YOUTUBE_LIVE_BUCKETS.find((item) => item.id === youtubeBucket)?.label ?? youtubeBucket,
+      onClear: () => setYoutubeBucket("all"),
+    });
+  }
+  if (section === "berriz" && berrizBucket !== "all") {
+    activeFilterChips.push({
+      id: "berriz-bucket",
+      label: BERRIZ_LIVE_BUCKETS.find((item) => item.id === berrizBucket)?.label ?? berrizBucket,
+      onClear: () => setBerrizBucket("all"),
     });
   }
   if (section === "contents" && contentCategoryFilter) {
@@ -3075,6 +3194,8 @@ export function Gallery({
         members={isOfficialSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
         shortsBucket={shortsBucket}
+        youtubeBucket={youtubeBucket}
+        berrizBucket={berrizBucket}
         contentCategoryFilter={contentCategoryFilter}
         channelFilter={channelFilter}
         contentCategories={contentCategories}
@@ -3102,6 +3223,8 @@ export function Gallery({
         onMember={isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
         onShortsBucket={selectShortsBucket}
+        onYoutubeBucket={selectYoutubeBucket}
+        onBerrizBucket={selectBerrizBucket}
         onCategory={selectContentCategory}
         onShelfSelect={selectCategoryShelfItem}
         onChannel={jumpToChannel}
@@ -3256,7 +3379,7 @@ export function Gallery({
               />
               <div className="console-bar">
               {section === "contents" ? (
-                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="컨텐츠 분류">
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
                   {CONTENT_BUCKETS.map((bucket, index) => (
                     <span key={bucket.id} className="inline-flex items-center gap-1.5">
                       {index === 1 ? (
@@ -3277,7 +3400,7 @@ export function Gallery({
                 </div>
               ) : null}
               {section === "shorts" ? (
-                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible" role="group" aria-label="쇼츠 분류">
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="쇼츠 분류">
                   {SHORTS_BUCKETS.map((bucket) => (
                     <button
                       key={bucket.id}
@@ -3288,6 +3411,48 @@ export function Gallery({
                     >
                       {bucket.label}
                     </button>
+                  ))}
+                </div>
+              ) : null}
+              {section === "youtube" ? (
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="유튜브 라이브 분류">
+                  {YOUTUBE_LIVE_BUCKETS.map((bucket, index) => (
+                    <span key={bucket.id} className="inline-flex items-center gap-1.5">
+                      {index === 1 ? (
+                        <span className="content-bucket-divider" aria-hidden="true">
+                          |
+                        </span>
+                      ) : null}
+                      <button
+                        type="button"
+                        aria-pressed={youtubeBucket === bucket.id}
+                        onClick={() => selectYoutubeBucket(bucket.id)}
+                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              {section === "berriz" ? (
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="베리즈 라이브 분류">
+                  {BERRIZ_LIVE_BUCKETS.map((bucket, index) => (
+                    <span key={bucket.id} className="inline-flex items-center gap-1.5">
+                      {index === 1 ? (
+                        <span className="content-bucket-divider" aria-hidden="true">
+                          |
+                        </span>
+                      ) : null}
+                      <button
+                        type="button"
+                        aria-pressed={berrizBucket === bucket.id}
+                        onClick={() => selectBerrizBucket(bucket.id)}
+                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    </span>
                   ))}
                 </div>
               ) : null}
@@ -3335,9 +3500,7 @@ export function Gallery({
                   </button>
                 </div>
               ) : null}
-              {section === "contents" || activeFilterChips.length > 0 ? (
-                <div className="console-rule" aria-hidden="true" />
-              ) : null}
+              <div className="console-rule" aria-hidden="true" />
               <div
                 className="archive-toolbar relative z-50 box-border flex w-full max-w-full flex-wrap items-center gap-2 overflow-visible"
                 role="toolbar"

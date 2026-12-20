@@ -276,6 +276,10 @@
     padding: 0.45rem 0.6rem;
   }
 
+  .console-bar .content-bucket-bar {
+    min-height: calc(32px + 0.9rem);
+  }
+
   .content-bucket-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -307,11 +311,14 @@
   }
 }
 
-@media (min-width: 768px) {
-  .content-bucket-bar {
-    flex-wrap: wrap;
-    overflow: visible;
-  }
+.content-bucket-bar {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.content-bucket-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .surface-card,
@@ -600,6 +607,11 @@
 .console-bar .archive-toolbar {
   margin-top: 0;
   padding: 0.7rem 0.85rem;
+}
+
+.console-bar .content-bucket-bar {
+  min-height: calc(34px + 1.4rem);
+  box-sizing: border-box;
 }
 
 .console-rule {

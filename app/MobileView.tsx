@@ -20,6 +20,10 @@ import {
   type ContentBucket,
   type ContentVideo,
   type ShortsBucket,
+  type YoutubeLiveBucket,
+  type BerrizLiveBucket,
+  YOUTUBE_LIVE_BUCKETS,
+  BERRIZ_LIVE_BUCKETS,
   type GroupFilter,
   type NoticePost,
   type SectionTab,
@@ -112,6 +116,8 @@ export function MobileView({
   members,
   contentBucket,
   shortsBucket,
+  youtubeBucket,
+  berrizBucket,
   contentCategoryFilter,
   channelFilter,
   contentCategories,
@@ -139,6 +145,8 @@ export function MobileView({
   onMember,
   onBucket,
   onShortsBucket,
+  onYoutubeBucket,
+  onBerrizBucket,
   onCategory,
   onShelfSelect,
   onChannel,
@@ -170,6 +178,8 @@ export function MobileView({
   members: string[];
   contentBucket: ContentBucket;
   shortsBucket: ShortsBucket;
+  youtubeBucket: YoutubeLiveBucket;
+  berrizBucket: BerrizLiveBucket;
   contentCategoryFilter: string | null;
   channelFilter: string;
   contentCategories: string[];
@@ -197,6 +207,8 @@ export function MobileView({
   onMember: (name: string) => void;
   onBucket: (bucket: ContentBucket) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
+  onYoutubeBucket: (bucket: YoutubeLiveBucket) => void;
+  onBerrizBucket: (bucket: BerrizLiveBucket) => void;
   onCategory: (name: string) => void;
   onShelfSelect: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -254,6 +266,20 @@ export function MobileView({
           key: "shorts-bucket",
           label: MOBILE_SHORTS_BUCKETS.find((bucket) => bucket.id === shortsBucket)?.label ?? shortsBucket,
           clear: () => onShortsBucket("all"),
+        }
+      : null,
+    section === "youtube" && youtubeBucket !== "all"
+      ? {
+          key: "youtube-bucket",
+          label: YOUTUBE_LIVE_BUCKETS.find((bucket) => bucket.id === youtubeBucket)?.label ?? youtubeBucket,
+          clear: () => onYoutubeBucket("all"),
+        }
+      : null,
+    section === "berriz" && berrizBucket !== "all"
+      ? {
+          key: "berriz-bucket",
+          label: BERRIZ_LIVE_BUCKETS.find((bucket) => bucket.id === berrizBucket)?.label ?? berrizBucket,
+          clear: () => onBerrizBucket("all"),
         }
       : null,
     contentCategoryFilter
@@ -929,6 +955,34 @@ export function MobileView({
                     active={shortsBucket === bucket.id}
                     color={bucket.id === "all" ? undefined : SHORTS_BUCKET_COLORS[bucket.id]}
                     onClick={() => onShortsBucket(bucket.id)}
+                  >
+                    {bucket.label}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : null}
+
+            {section === "youtube" ? (
+              <FilterSection title="Youtube live">
+                {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
+                  <FilterChip
+                    key={bucket.id}
+                    active={youtubeBucket === bucket.id}
+                    onClick={() => onYoutubeBucket(bucket.id)}
+                  >
+                    {bucket.label}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : null}
+
+            {section === "berriz" ? (
+              <FilterSection title="Berriz live">
+                {BERRIZ_LIVE_BUCKETS.map((bucket) => (
+                  <FilterChip
+                    key={bucket.id}
+                    active={berrizBucket === bucket.id}
+                    onClick={() => onBerrizBucket(bucket.id)}
                   >
                     {bucket.label}
                   </FilterChip>
