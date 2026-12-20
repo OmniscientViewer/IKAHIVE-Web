@@ -865,11 +865,14 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
   );
 }
 
-export function MegaphoneMark({ className = "h-2.5 w-2.5" }: { className?: string }) {
+export function MegaphoneMark({ className = "h-2.5 w-2.5", strokeWidth }: { className?: string; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
       <path
         fill="currentColor"
+        stroke={strokeWidth ? "currentColor" : "none"}
+        strokeWidth={strokeWidth ?? 0}
+        strokeLinejoin="round"
         d="M2.2 6.1h1.7l5.2-2.7c.5-.3 1.1.1 1.1.6v8c0 .5-.6.9-1.1.6L3.9 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7Zm9.3-.4c.8.5 1.3 1.3 1.3 2.3s-.5 1.8-1.3 2.3V5.7ZM4.4 10.4l.7 2.3c.1.4-.1.8-.5.9l-.7.2c-.4.1-.8-.1-.9-.5L2.3 11c.7-.1 1.4-.3 2.1-.6Z"
       />
     </svg>
@@ -3961,23 +3964,17 @@ export function Gallery({
               <div className="console-bar">
               {section === "contents" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
-                  {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || contentGroup === "IVE").map((bucket, index) => (
-                    <span key={bucket.id} className="inline-flex items-center gap-1.5">
-                      {index === 1 ? (
-                        <span className="content-bucket-divider" aria-hidden="true">
-                          |
-                        </span>
-                      ) : null}
-                      <button
-                        type="button"
-                        aria-pressed={contentBucket === bucket.id}
-                        disabled={bucket.id !== "all" && !enabledContentBuckets.has(bucket.id)}
-                        onClick={() => selectContentBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      >
-                        {bucket.label}
-                      </button>
-                    </span>
+                  {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || contentGroup === "IVE").map((bucket) => (
+                    <button
+                      key={bucket.id}
+                      type="button"
+                      aria-pressed={contentBucket === bucket.id}
+                      disabled={bucket.id !== "all" && !enabledContentBuckets.has(bucket.id)}
+                      onClick={() => selectContentBucket(bucket.id)}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {bucket.label}
+                    </button>
                   ))}
                 </div>
               ) : null}
@@ -3989,7 +3986,7 @@ export function Gallery({
                       type="button"
                       aria-pressed={pastPlaylist === item}
                       onClick={() => selectPastPlaylist(pastPlaylist === item ? null : item)}
-                      className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
                     >
                       {eraPlaylistLabel(item)}
                     </button>
@@ -4005,7 +4002,7 @@ export function Gallery({
                         aria-pressed={shortsBucket === bucket.id}
                         disabled={bucket.id !== "all" && !enabledShortsBuckets.has(bucket.id)}
                         onClick={() => selectShortsBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                        className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                     >
                       {bucket.label}
                     </button>
@@ -4014,43 +4011,31 @@ export function Gallery({
               ) : null}
               {section === "youtube" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="유튜브 라이브 분류">
-                  {YOUTUBE_LIVE_BUCKETS.map((bucket, index) => (
-                    <span key={bucket.id} className="inline-flex items-center gap-1.5">
-                      {index === 1 ? (
-                        <span className="content-bucket-divider" aria-hidden="true">
-                          |
-                        </span>
-                      ) : null}
-                      <button
-                        type="button"
-                        aria-pressed={youtubeBucket === bucket.id}
-                        onClick={() => selectYoutubeBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      >
-                        {bucket.label}
-                      </button>
-                    </span>
+                  {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
+                    <button
+                      key={bucket.id}
+                      type="button"
+                      aria-pressed={youtubeBucket === bucket.id}
+                      onClick={() => selectYoutubeBucket(bucket.id)}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {bucket.label}
+                    </button>
                   ))}
                 </div>
               ) : null}
               {section === "berriz" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="베리즈 라이브 분류">
-                  {BERRIZ_LIVE_BUCKETS.map((bucket, index) => (
-                    <span key={bucket.id} className="inline-flex items-center gap-1.5">
-                      {index === 1 ? (
-                        <span className="content-bucket-divider" aria-hidden="true">
-                          |
-                        </span>
-                      ) : null}
-                      <button
-                        type="button"
-                        aria-pressed={berrizBucket === bucket.id}
-                        onClick={() => selectBerrizBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      >
-                        {bucket.label}
-                      </button>
-                    </span>
+                  {BERRIZ_LIVE_BUCKETS.map((bucket) => (
+                    <button
+                      key={bucket.id}
+                      type="button"
+                      aria-pressed={berrizBucket === bucket.id}
+                      onClick={() => selectBerrizBucket(bucket.id)}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {bucket.label}
+                    </button>
                   ))}
                 </div>
               ) : null}
@@ -4114,7 +4099,7 @@ export function Gallery({
                       type="button"
                       aria-expanded={yearOpen}
                       onClick={() => setYearOpen((open) => !open)}
-                      className={`toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${year !== "all" ? "is-active" : ""}`}
+                      className={`toolbar-text h-9 whitespace-nowrap shrink-0 text-xs sm:text-sm ${year !== "all" ? "is-active" : ""}`}
                     >
                       {yearLabel} ▾
                     </button>
@@ -4154,7 +4139,7 @@ export function Gallery({
                         type="button"
                         aria-expanded={playlistOpen}
                         onClick={() => setPlaylistOpen((open) => !open)}
-                        className={`toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${playlistFilter ? "is-active" : ""}`}
+                        className={`toolbar-text h-9 whitespace-nowrap shrink-0 text-xs sm:text-sm ${playlistFilter ? "is-active" : ""}`}
                       >
                         {playlistFilter ? `[${eraPlaylistLabel(playlistFilter)}]` : "재생목록"} ▾
                       </button>
@@ -4196,23 +4181,19 @@ export function Gallery({
                       type="button"
                       aria-pressed={sort === "newest"}
                       onClick={() => setSort("newest")}
-                      className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm md:min-h-0 ${sort === "newest" ? "is-active" : ""}`}
+                      className={`whitespace-nowrap shrink-0 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm transition-all duration-200 active:scale-95 ${sort === "newest" ? "is-active" : ""}`}
                     >
                       최신순
                     </button>
-                    <span aria-hidden="true">|</span>
                     <button
                       type="button"
                       aria-pressed={sort === "oldest"}
                       onClick={() => setSort("oldest")}
-                      className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm md:min-h-0 ${sort === "oldest" ? "is-active" : ""}`}
+                      className={`whitespace-nowrap shrink-0 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm transition-all duration-200 active:scale-95 ${sort === "oldest" ? "is-active" : ""}`}
                     >
                       날짜순
                     </button>
                   </div>
-                  <span className="toolbar-split" aria-hidden="true">
-                    |
-                  </span>
                   <button
                     type="button"
                     aria-label="검색"
@@ -4226,9 +4207,9 @@ export function Gallery({
                       }
                       setSearchOpen((open) => !open);
                     }}
-                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${query || searchOpen ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${query || searchOpen ? "is-active" : ""}`}
                   >
-                    <SearchMark className="h-4 w-4" />
+                    <SearchMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                   {searchOpen ? (
                     <ArchiveSearch
@@ -4249,9 +4230,9 @@ export function Gallery({
                     aria-pressed={favoritesOnly}
                     title="좋아요"
                     onClick={selectFavorites}
-                    className={`icon-tool utility-icon fav-star-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${favoritesOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon fav-star-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${favoritesOnly ? "is-active" : ""}`}
                   >
-                    <HeartMark filled={favoritesOnly} className="h-4 w-4" />
+                    <HeartMark filled={favoritesOnly} className="h-4 w-4" strokeWidth={1.75} />
                     <span className="fav-star-tip">좋아요</span>
                   </button>
                   <button
@@ -4260,9 +4241,9 @@ export function Gallery({
                     aria-pressed={watchLaterOnly}
                     title="나중에 볼 동영상"
                     onClick={selectWatchLater}
-                    className={`icon-tool utility-icon watch-later-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${watchLaterOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon watch-later-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${watchLaterOnly ? "is-active" : ""}`}
                   >
-                    <BookmarkMark filled={watchLaterOnly} className="h-4 w-4" />
+                    <BookmarkMark filled={watchLaterOnly} className="h-4 w-4" strokeWidth={1.75} />
                     <span className="fav-star-tip">나중에 볼 동영상</span>
                   </button>
                   <button
@@ -4271,18 +4252,18 @@ export function Gallery({
                     aria-pressed={recentOnly}
                     title="최근 기록"
                     onClick={selectRecent}
-                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${recentOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${recentOnly ? "is-active" : ""}`}
                   >
-                    <ClockMark />
+                    <ClockMark strokeWidth={1.75} />
                   </button>
                   <button
                     type="button"
                     aria-label="업데이트 내역"
                     title="업데이트 내역"
                     onClick={() => setReleaseNotesOpen(true)}
-                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${releaseNotesOpen ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${releaseNotesOpen ? "is-active" : ""}`}
                   >
-                    <MegaphoneMark className="h-4 w-4" />
+                    <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                   <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
                     총 {formatCount(isHubSection(section) ? (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
@@ -5676,10 +5657,12 @@ export function HeartMark({
   filled = false,
   outlined = false,
   className = "h-5 w-5",
+  strokeWidth = 1.7,
 }: {
   filled?: boolean;
   outlined?: boolean;
   className?: string;
+  strokeWidth?: number;
 }) {
   const showStroke = !filled || outlined;
   return (
@@ -5688,7 +5671,7 @@ export function HeartMark({
       className={className}
       fill={filled ? "currentColor" : "none"}
       stroke={showStroke ? "currentColor" : "none"}
-      strokeWidth={showStroke ? 1.7 : 0}
+      strokeWidth={showStroke ? strokeWidth : 0}
       strokeLinejoin="round"
       aria-hidden="true"
     >
@@ -5853,9 +5836,11 @@ export function CopyLinkToast({ show, mobile = false }: { show: boolean; mobile?
 export function BookmarkMark({
   filled = false,
   className = "h-5 w-5",
+  strokeWidth = 1.7,
 }: {
   filled?: boolean;
   className?: string;
+  strokeWidth?: number;
 }) {
   return (
     <svg
@@ -5863,7 +5848,7 @@ export function BookmarkMark({
       className={className}
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
-      strokeWidth={filled ? 0 : 1.7}
+      strokeWidth={filled ? 0 : strokeWidth}
       strokeLinejoin="round"
       aria-hidden="true"
     >
@@ -5872,18 +5857,18 @@ export function BookmarkMark({
   );
 }
 
-export function ClockMark() {
+export function ClockMark({ strokeWidth = 1.8 }: { strokeWidth?: number }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={strokeWidth} aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
       <path d="M12 8v4.2L15 14" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function SearchMark({ className = "h-5 w-5" }: { className?: string }) {
+export function SearchMark({ className = "h-5 w-5", strokeWidth = 2 }: { className?: string; strokeWidth?: number }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4 4" strokeLinecap="round" />
     </svg>
