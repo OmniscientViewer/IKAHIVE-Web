@@ -6,7 +6,8 @@ import {
   HeartMark,
   MegaphoneMark,
   NewThumbBadge,
-  PlayerMetaTags,
+  PlayerInfoPanel,
+  type PlayerHashtag,
   SearchMark,
   ShareMark,
   ThumbBadge,
@@ -135,6 +136,7 @@ export function MobileView({
   onShortsBucket,
   onCategory,
   onChannel,
+  onHashtag,
   onClearChannel,
   onPlay,
   onClosePlayer,
@@ -190,6 +192,7 @@ export function MobileView({
   onShortsBucket: (bucket: ShortsBucket) => void;
   onCategory: (name: string) => void;
   onChannel: (channel: string) => void;
+  onHashtag: (tag: PlayerHashtag) => void;
   onClearChannel: () => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
@@ -523,16 +526,13 @@ export function MobileView({
           </div>
           {!miniPlayer && !cinema ? (
             <div className="px-3 pt-3 pb-4">
-              <h2 className="text-[16px] leading-6 font-semibold text-white">
-                {splitTitleHashtags(playing.title).title || playing.title}
-              </h2>
-              <PlayerMetaTags
+              <PlayerInfoPanel
                 video={playing}
                 section={section}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
-                className="mt-2"
+                onHashtag={onHashtag}
               />
               <div className="mt-3 flex items-center gap-2">
                 <button

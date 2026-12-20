@@ -350,14 +350,13 @@ export function VideoMetaLine({
 
 export function PlayerMetaTags({
   video,
-  section,
   onGroup,
   onMember,
   onChannel,
   className = "",
 }: {
   video: Video;
-  section: SectionTab;
+  section?: SectionTab;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -365,16 +364,11 @@ export function PlayerMetaTags({
 }) {
   const names = memberNames(video);
   const channel = videoChannelName(video);
-  const kind = videoCategoryMeta(video, section);
   const group = video.group === "IVE" || video.group === "KiiiKiii" ? video.group : null;
   const tagClass =
     "inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10";
   return (
     <div className={`flex min-w-0 flex-wrap items-center gap-1.5 ${className}`}>
-      <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
-        <i className="inline-block h-2 w-2 rounded-full" style={{ background: kind.color }} aria-hidden="true" />
-        {kind.label}
-      </span>
       {group ? (
         <button
           type="button"
@@ -401,8 +395,169 @@ export function PlayerMetaTags({
           {channel}
         </button>
       ) : null}
-      <span className="text-[12px] text-[var(--text-muted)]">{formatDate(video.date)}</span>
     </div>
+  );
+}
+
+export type PlayerHashtag = {
+  label: string;
+  kind: "group" | "member" | "category" | "series";
+  value: string;
+};
+
+const PLAYER_SERIES: Array<{ test: RegExp; label: string; query: string }> = [
+  { test: /1\s*,\s*2\s*,\s*3\s*IVE/i, label: "1_2_3_IVE", query: "1,2,3 IVE" },
+  { test: /(?<![A-Za-z])IVE\s*ON(?![A-Za-z])/i, label: "IVE_ON", query: "IVE ON" },
+  { test: /(?<![A-Za-z])IVE\s*OFF(?![A-Za-z])/i, label: "IVE_OFF", query: "IVE OFF" },
+  { test: /(?<![A-Za-z])IVE\s*LOG(?![A-Za-z])/i, label: "IVE_LOG", query: "IVE LOG" },
+  { test: /알아이브/, label: "알아이브", query: "알아이브" },
+  { test: /앜아이브/, label: "앜아이브", query: "앜아이브" },
+  { test: /IVE-minute/i, label: "IVE_minute", query: "IVE-minute" },
+  { test: /Inside IVE/i, label: "Inside_IVE", query: "Inside IVE" },
+  { test: /DIVE INTO IVE/i, label: "DIVE_INTO_IVE", query: "DIVE INTO IVE" },
+  { test: /IVE'S WEEK/i, label: "IVES_WEEK", query: "IVE'S WEEK" },
+  { test: /키키팡팡/, label: "키키팡팡", query: "키키팡팡" },
+  { test: /KiiiPoiiint/i, label: "KiiiPoiiint", query: "KiiiPoiiint" },
+  { test: /Kiiiword/i, label: "Kiiiword", query: "Kiiiword" },
+  { test: /(?:^|\[)\s*티키타카/, label: "티키타카", query: "티키타카" },
+  { test: /WhyKiiiKiii/i, label: "WhyKiiiKiii", query: "WhyKiiiKiii" },
+  { test: /리무진\s*서비스|leemujin\s*service/i, label: "리무진서비스", query: "리무진" },
+  { test: /롤라팔루자/i, label: "롤라팔루자", query: "롤라팔루자" },
+  { test: /lollapalooza/i, label: "롤라팔루자", query: "Lollapalooza" },
+  { test: /(?:^|[^A-Za-z])MAMA(?:[^A-Za-z]|$)/i, label: "MAMA", query: "MAMA" },
+  { test: /(?:^|[^A-Za-z])MMA(?:[^A-Za-z]|$)/i, label: "MMA", query: "MMA" },
+];
+
+function categoryHashtagLabel(label: string): string {
+  return label
+    .split(/[\s/]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
+export function playerHashtags(video: Video, section: SectionTab): PlayerHashtag[] {
+  const tags: PlayerHashtag[] = [];
+  const seen = new Set<string>();
+  const push = (tag: PlayerHashtag) => {
+    const key = `${tag.kind}:${tag.label}`;
+    if (seen.has(key) || /^\d{4}$/.test(tag.label)) return;
+    seen.add(key);
+    tags.push(tag);
+  };
+
+  if (video.group === "IVE" || video.group === "KiiiKiii") {
+    push({ label: video.group, kind: "group", value: video.group });
+  }
+  for (const name of memberNames(video)) {
+    push({ label: name, kind: "member", value: name });
+  }
+
+  if (section === "contents" && "category" in video && typeof (video as ContentVideo).category === "string") {
+    const bucket = classifyContent(video as ContentVideo);
+    const label = CONTENT_BUCKETS.find((item) => item.id === bucket)?.label;
+    if (label) push({ label: categoryHashtagLabel(label), kind: "category", value: bucket });
+  } else if (section === "shorts" || isShortVideo(video)) {
+    const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
+    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label;
+    if (label) push({ label: categoryHashtagLabel(label), kind: "category", value: bucket });
+  }
+
+  const title = video.title ?? "";
+  for (const series of PLAYER_SERIES) {
+    if (series.test.test(title)) {
+      push({ label: series.label, kind: "series", value: series.query });
+    }
+  }
+  return tags;
+}
+
+function PlayerDescription({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const textRef = useRef<HTMLParagraphElement | null>(null);
+
+  useLayoutEffect(() => {
+    const node = textRef.current;
+    if (!node) return;
+    setOpen(false);
+    setOverflows(node.scrollHeight > node.clientHeight + 1);
+  }, [text]);
+
+  return (
+    <div className="mt-3">
+      <p
+        ref={textRef}
+        className={`whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-3"}`}
+      >
+        {text}
+      </p>
+      {overflows ? (
+        <div className="mt-1.5 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="text-[12px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
+          >
+            {open ? "접기 ▴" : "더보기 ▾"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function PlayerInfoPanel({
+  video,
+  section,
+  onGroup,
+  onMember,
+  onChannel,
+  onHashtag,
+}: {
+  video: Video;
+  section: SectionTab;
+  onGroup: (group: "IVE" | "KiiiKiii") => void;
+  onMember: (name: string) => void;
+  onChannel: (channel: string) => void;
+  onHashtag: (tag: PlayerHashtag) => void;
+}) {
+  const title = splitTitleHashtags(video.title).title || video.title;
+  const description = (video.description ?? "").trim();
+  const tags = playerHashtags(video, section);
+
+  return (
+    <section className="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
+        <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
+          {formatDate(video.date)}
+        </time>
+      </div>
+      <PlayerMetaTags
+        video={video}
+        onGroup={onGroup}
+        onMember={onMember}
+        onChannel={onChannel}
+        className="mt-3"
+      />
+      {description ? <PlayerDescription key={video.video_id} text={description} /> : null}
+      {tags.length > 0 ? (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {tags.map((tag) => (
+            <button
+              key={`${tag.kind}-${tag.label}`}
+              type="button"
+              onClick={() => onHashtag(tag)}
+              className="hash-chip cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
+            >
+              <span aria-hidden="true">#</span>
+              {tag.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -1410,8 +1565,6 @@ export function Gallery({
 
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
-  const playingTitle = playing ? splitTitleHashtags(playing.title) : { title: "", tags: [] as string[] };
-
   useEffect(() => {
     setFavorites(readJson<string[]>(FAVORITES_KEY, []));
     setWatchLater(readJson<string[]>(WATCH_LATER_KEY, []));
@@ -2192,6 +2345,37 @@ export function Gallery({
     closePlayer();
   }
 
+  function jumpToHashtag(tag: PlayerHashtag) {
+    if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
+      jumpToBadge(tag.value);
+      return;
+    }
+    if (tag.kind === "member") {
+      jumpToBadge(tag.value);
+      return;
+    }
+    if (tag.kind === "category") {
+      if (section === "shorts") {
+        selectShortsBucket(tag.value as ShortsBucket);
+        return;
+      }
+      if (section === "contents") {
+        selectContentBucket(tag.value as ContentBucket);
+        return;
+      }
+    }
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setChannelFilter("");
+    setContentBucket("all");
+    setShortsBucket("all");
+    setContentCategoryFilter(null);
+    setQuery(tag.value);
+    setSearchOpen(true);
+    closePlayer();
+  }
+
   function rememberRecent(videoId: string) {
     setRecentIds((current) => {
       const next = [videoId, ...current.filter((id) => id !== videoId)].slice(0, 50);
@@ -2474,6 +2658,7 @@ export function Gallery({
         onShortsBucket={selectShortsBucket}
         onCategory={selectContentCategory}
         onChannel={jumpToChannel}
+        onHashtag={jumpToHashtag}
         onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
@@ -2976,18 +3161,15 @@ export function Gallery({
                     다음 영상 ›
                   </button>
                 </div>
-                {playingTitle.title ? (
-                  <h2 className="text-lg font-semibold tracking-tight text-[var(--text)]">{playingTitle.title}</h2>
-                ) : null}
-                {playingTitle.tags.length > 0 ? <HashTags tags={playingTitle.tags} /> : null}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <PlayerMetaTags
-                    video={playing}
-                    section={section}
-                    onGroup={(name) => jumpToBadge(name)}
-                    onMember={jumpToBadge}
-                    onChannel={jumpToChannel}
-                  />
+                <PlayerInfoPanel
+                  video={playing}
+                  section={section}
+                  onGroup={(name) => jumpToBadge(name)}
+                  onMember={jumpToBadge}
+                  onChannel={jumpToChannel}
+                  onHashtag={jumpToHashtag}
+                />
+                <div className="flex flex-wrap items-center justify-end gap-3">
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
