@@ -21,6 +21,8 @@ import {
   type CategoryShelfData,
   type ContentBucket,
   type ContentVideo,
+  type EraPlaylist,
+  ERA_PLAYLISTS,
   type ShortsBucket,
   type YoutubeLiveBucket,
   type BerrizLiveBucket,
@@ -123,6 +125,7 @@ export function MobileView({
   group,
   members,
   contentBucket,
+  playlistFilter,
   shortsBucket,
   youtubeBucket,
   berrizBucket,
@@ -153,6 +156,7 @@ export function MobileView({
   onGroup,
   onMember,
   onBucket,
+  onPlaylist,
   onShortsBucket,
   onYoutubeBucket,
   onBerrizBucket,
@@ -191,6 +195,7 @@ export function MobileView({
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
+  playlistFilter: EraPlaylist | null;
   shortsBucket: ShortsBucket;
   youtubeBucket: YoutubeLiveBucket;
   berrizBucket: BerrizLiveBucket;
@@ -221,6 +226,7 @@ export function MobileView({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onBucket: (bucket: ContentBucket) => void;
+  onPlaylist: (playlist: EraPlaylist | null) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
   onYoutubeBucket: (bucket: YoutubeLiveBucket) => void;
   onBerrizBucket: (bucket: BerrizLiveBucket) => void;
@@ -286,6 +292,9 @@ export function MobileView({
   const activeFilters = [
     section === "contents" && contentBucket !== "all" && bucketLabel
       ? { key: "bucket", label: bucketLabel, clear: () => onBucket("all") }
+      : null,
+    (section === "contents" || section === "shorts") && playlistFilter
+      ? { key: "playlist", label: `[${playlistFilter}]`, clear: () => onPlaylist(null) }
       : null,
     section === "shorts" && shortsBucket !== "all"
       ? {
@@ -1135,6 +1144,19 @@ export function MobileView({
                     onClick={() => onBucket(bucket.id)}
                   >
                     {bucket.label}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : null}
+
+            {section === "contents" || section === "shorts" ? (
+              <FilterSection title="빠른 재생목록">
+                <FilterChip active={playlistFilter === null} onClick={() => onPlaylist(null)}>
+                  전체
+                </FilterChip>
+                {ERA_PLAYLISTS.map((item) => (
+                  <FilterChip key={item} active={playlistFilter === item} onClick={() => onPlaylist(item)}>
+                    [{item}]
                   </FilterChip>
                 ))}
               </FilterSection>

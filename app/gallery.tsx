@@ -41,7 +41,12 @@ export type Video = {
   shorts_bucket?: string | null;
   url?: string | null;
   channel?: string | null;
+  era_tags?: string[] | null;
+  playlists?: string[] | null;
 };
+
+export const ERA_PLAYLISTS = ["프리데뷔", "프로듀스 48", "IZONE", "IZONE 친목·챌린지"] as const;
+export type EraPlaylist = (typeof ERA_PLAYLISTS)[number];
 
 export type ShortsBucket = "all" | "official" | "stage" | "variety" | "behind";
 
@@ -1449,6 +1454,8 @@ function searchHaystack(video: Video): string {
     compact,
     yymmdd,
     `${video.group ?? ""} 라이브`,
+    ...(video.era_tags ?? []),
+    ...(video.playlists ?? []),
   ]
     .join(" ")
     .toLowerCase();
@@ -1888,6 +1895,7 @@ export function Gallery({
   );
   const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
+  const [playlistFilter, setPlaylistFilter] = useState<EraPlaylist | null>(null);
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
   const [berrizBucket, setBerrizBucket] = useState<BerrizLiveBucket>("all");
@@ -1903,6 +1911,7 @@ export function Gallery({
   const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
+  const [playlistOpen, setPlaylistOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [watchLaterOnly, setWatchLaterOnly] = useState(false);
@@ -1938,6 +1947,7 @@ export function Gallery({
   const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
+  const playlistMenuRef = useRef<HTMLDivElement>(null);
   const [loadMoreNode, setLoadMoreNode] = useState<HTMLDivElement | null>(null);
   const attachLoadMore = useCallback((node: HTMLDivElement | null) => {
     setLoadMoreNode(node);
@@ -2292,6 +2302,9 @@ export function Gallery({
       if (!yearMenuRef.current?.contains(event.target as Node)) {
         setYearOpen(false);
       }
+      if (!playlistMenuRef.current?.contains(event.target as Node)) {
+        setPlaylistOpen(false);
+      }
     }
     window.addEventListener("pointerdown", onPointerDown);
     return () => window.removeEventListener("pointerdown", onPointerDown);
@@ -2598,6 +2611,7 @@ export function Gallery({
         if (year !== "all" && !video.date?.startsWith(year)) return false;
         if (!matchesSelectedMembers(video, contentMembers)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
+        if (playlistFilter && !(video.playlists ?? video.era_tags ?? []).includes(playlistFilter)) return false;
         return matchesQuery(video, needle);
       });
       if (recentOnly) {
@@ -2637,6 +2651,7 @@ export function Gallery({
     contentMembers,
     contentGroupOnly,
     contentBucket,
+    playlistFilter,
     shortsBucket,
     youtubeBucket,
     berrizBucket,
@@ -2665,6 +2680,7 @@ export function Gallery({
     contentMembers,
     contentGroupOnly,
     contentBucket,
+    playlistFilter,
     contentCategoryFilter,
     year,
     query,
@@ -2742,6 +2758,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setPlaylistFilter(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
     setBerrizBucket("all");
@@ -2751,6 +2768,7 @@ export function Gallery({
     setChannelFilter("");
     setSort("newest");
     setYearOpen(false);
+    setPlaylistOpen(false);
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
@@ -3135,6 +3153,7 @@ export function Gallery({
           contentGroupOnly ? `${contentGroupOnly} 단체` : null,
           contentMembers.length > 0 ? contentMembers.join(" + ") : null,
           bucketLabel(contentBucket),
+          playlistFilter ? `[${playlistFilter}]` : null,
           contentCategoryFilter,
           year !== "all" ? year : null,
           favoritesOnly ? "좋아요" : null,
@@ -3163,6 +3182,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(null);
     setContentBucket("all");
+    setPlaylistFilter(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
     setBerrizBucket("all");
@@ -3174,6 +3194,7 @@ export function Gallery({
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
+    setPlaylistOpen(false);
   }
 
   const officialFilters = isOfficialSection(section);
@@ -3219,6 +3240,13 @@ export function Gallery({
         setContentBucket("all");
         setContentCategoryFilter(null);
       },
+    });
+  }
+  if ((section === "contents" || section === "shorts") && playlistFilter) {
+    activeFilterChips.push({
+      id: "playlist",
+      label: `[${playlistFilter}]`,
+      onClear: () => setPlaylistFilter(null),
     });
   }
   if (section === "youtube" && youtubeBucket !== "all") {
@@ -3337,6 +3365,7 @@ export function Gallery({
         group={isOfficialSection(section) ? contentGroup : group}
         members={isOfficialSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
+        playlistFilter={playlistFilter}
         shortsBucket={shortsBucket}
         youtubeBucket={youtubeBucket}
         berrizBucket={berrizBucket}
@@ -3367,6 +3396,7 @@ export function Gallery({
         onGroup={isOfficialSection(section) ? selectContentGroup : selectGroup}
         onMember={isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
+        onPlaylist={setPlaylistFilter}
         onShortsBucket={selectShortsBucket}
         onYoutubeBucket={selectYoutubeBucket}
         onBerrizBucket={selectBerrizBucket}
@@ -3696,6 +3726,47 @@ export function Gallery({
                       </div>
                     ) : null}
                   </div>
+                  {section === "contents" || section === "shorts" ? (
+                    <div ref={playlistMenuRef} className="relative z-50 shrink-0">
+                      <button
+                        type="button"
+                        aria-expanded={playlistOpen}
+                        onClick={() => setPlaylistOpen((open) => !open)}
+                        className={`toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${playlistFilter ? "is-active" : ""}`}
+                      >
+                        {playlistFilter ? `[${playlistFilter}]` : "재생목록"} ▾
+                      </button>
+                      {playlistOpen ? (
+                        <div
+                          className="absolute top-[calc(100%+0.4rem)] left-0 z-50 min-w-[11.5rem] overflow-hidden rounded-xl border border-white/10 bg-[#181B2C] py-1 shadow-2xl"
+                          role="menu"
+                          aria-label="빠른 재생목록"
+                        >
+                          <YearOption
+                            active={playlistFilter === null}
+                            onClick={() => {
+                              setPlaylistFilter(null);
+                              setPlaylistOpen(false);
+                            }}
+                          >
+                            전체
+                          </YearOption>
+                          {ERA_PLAYLISTS.map((item) => (
+                            <YearOption
+                              key={item}
+                              active={playlistFilter === item}
+                              onClick={() => {
+                                setPlaylistFilter(item);
+                                setPlaylistOpen(false);
+                              }}
+                            >
+                              [{item}]
+                            </YearOption>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
                   {filterActive ? (
                     <button type="button" onClick={resetFilters} className="toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0">
                       ↺ 초기화

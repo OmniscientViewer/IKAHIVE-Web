@@ -84,6 +84,8 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "shorts": is_short(record),
         "shorts_bucket": record.get("shorts_bucket") if is_short(record) else None,
         "channel": record.get("channel") or record.get("channelTitle") or None,
+        "era_tags": record.get("era_tags") if isinstance(record.get("era_tags"), list) else None,
+        "playlists": record.get("playlists") if isinstance(record.get("playlists"), list) else None,
     }
 
 

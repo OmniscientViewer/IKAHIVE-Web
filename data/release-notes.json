@@ -1,11 +1,27 @@
 {
   "status": {
-    "archive_count": 6068,
-    "updated_at": "2026-12-20T18:29:08+09:00",
+    "archive_count": 6089,
+    "updated_at": "2026-12-20T19:10:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.3",
+      "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.20",
+              "text": "기존 영상 시대별 키워드·재생목록 일괄 부여 + IVE 6인 전원 프리데뷔 파묘 및 아이즈원 외부 방송·친목 미수집분 신규 통합(총 21건 신규 추가)"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.2",
       "title": "IKAHIVE 주요 업데이트 (2026.12.20)",

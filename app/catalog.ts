@@ -27,6 +27,8 @@ export type CatalogItem = {
   shorts?: boolean;
   shorts_bucket?: string | null;
   channel?: string | null;
+  era_tags?: string[] | null;
+  playlists?: string[] | null;
   post_id?: string;
   text?: string;
   published_text?: string | null;
@@ -74,6 +76,8 @@ function fromVideo(video: Video, type: CatalogItem["type"], category: string | n
     shorts: isShort(video),
     shorts_bucket: isShort(video) ? (video.shorts_bucket ?? null) : null,
     channel: video.channel ?? null,
+    era_tags: video.era_tags ?? null,
+    playlists: video.playlists ?? null,
   };
 }
 
@@ -144,6 +148,8 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       shorts_bucket: item.shorts_bucket ?? null,
       url: item.url,
       channel: item.channel ?? null,
+      era_tags: item.era_tags ?? null,
+      playlists: item.playlists ?? null,
     }));
 }
 
