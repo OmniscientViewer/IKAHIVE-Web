@@ -55,7 +55,7 @@ const MOBILE_BUCKETS: Array<{ id: Exclude<ContentBucket, "all">; label: string }
   { id: "stage", label: "Stage" },
   { id: "cover", label: "Cover" },
   { id: "concert", label: "Concert" },
-  { id: "original", label: "Original contents" },
+  { id: "original", label: "Original Contents" },
   { id: "variety", label: "Variety" },
   { id: "official", label: "Official" },
 ];
@@ -64,6 +64,7 @@ const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" 
   MV: "mv",
   Stage: "stage",
   Concert: "concert",
+  "Original Contents": "original",
   "Original contents": "original",
   Variety: "variety",
   Official: "official",
@@ -86,10 +87,10 @@ const SIGNATURE_COLORS: Record<string, string> = {
 
 const MOBILE_SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
   { id: "all", label: "All" },
-  { id: "official", label: "Official / challenge" },
+  { id: "official", label: "Official / Challenge" },
   { id: "stage", label: "Stage" },
   { id: "variety", label: "Variety" },
-  { id: "behind", label: "Behind / teaser" },
+  { id: "behind", label: "Behind / Teaser" },
 ];
 const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
   "Official / Challenge": "official",
@@ -1146,8 +1147,8 @@ export function MobileView({
           <div className="grid min-w-0 flex-1 grid-cols-6">
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "music"} label="Music" icon="music" onClick={() => handleTab("music")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Awards" icon="awards" onClick={() => handleTab("awards")} />
           </div>
@@ -1188,7 +1189,7 @@ export function MobileView({
             ) : null}
 
             {section === "youtube" ? (
-              <FilterSection title="Youtube live">
+              <FilterSection title="Youtube Live">
                 {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
                   <FilterChip
                     key={bucket.id}
@@ -1202,7 +1203,7 @@ export function MobileView({
             ) : null}
 
             {section === "berriz" ? (
-              <FilterSection title="Berriz live">
+              <FilterSection title="Berriz Live">
                 {BERRIZ_LIVE_BUCKETS.map((bucket) => (
                   <FilterChip
                     key={bucket.id}
@@ -1787,7 +1788,7 @@ function categoryKind(video: Video, section: SectionTab): { label: string; color
   if (section === "berriz") return { label: "Berriz", color: "#be123c" };
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
-    const label = MOBILE_SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / challenge";
+    const label = MOBILE_SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
     return { label, color: SHORTS_BUCKET_COLORS[bucket] ?? "#7e22ce" };
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {

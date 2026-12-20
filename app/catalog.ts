@@ -112,8 +112,8 @@ function mapLegacyCatalog(): CatalogItem[] {
   for (const video of loadArchiveContents()) {
     add(fromVideo(video, isShort(video) ? "shorts" : "contents", video.category));
   }
-  for (const video of loadYoutubeLives()) add(fromVideo(video, "youtube_live", "Youtube live"));
-  for (const video of readStoredVideos()) add(fromVideo(video, "berriz_live", "Berriz live"));
+  for (const video of loadYoutubeLives()) add(fromVideo(video, "youtube_live", "Youtube Live"));
+  for (const video of readStoredVideos()) add(fromVideo(video, "berriz_live", "Berriz Live"));
   for (const notice of loadArchiveNotices()) add(fromNotice(notice));
   return items;
 }

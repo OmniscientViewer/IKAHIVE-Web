@@ -75,10 +75,10 @@ export type ShortsBucket = "all" | "official" | "stage" | "variety" | "behind";
 
 export const SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
   { id: "all", label: "All" },
-  { id: "official", label: "Official / challenge" },
+  { id: "official", label: "Official / Challenge" },
   { id: "stage", label: "Stage" },
   { id: "variety", label: "Variety" },
-  { id: "behind", label: "Behind / teaser" },
+  { id: "behind", label: "Behind / Teaser" },
 ];
 
 export const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
@@ -95,16 +95,16 @@ export type BerrizLiveBucket = "all" | "solo" | "unit" | "voice";
 
 export const YOUTUBE_LIVE_BUCKETS: Array<{ id: YoutubeLiveBucket; label: string }> = [
   { id: "all", label: "All" },
-  { id: "event", label: "Comeback / event" },
-  { id: "behind", label: "Behind / stage" },
-  { id: "talk", label: "Talk / daily" },
+  { id: "event", label: "Comeback / Event" },
+  { id: "behind", label: "Behind / Stage" },
+  { id: "talk", label: "Talk / Daily" },
 ];
 
 export const BERRIZ_LIVE_BUCKETS: Array<{ id: BerrizLiveBucket; label: string }> = [
   { id: "all", label: "All" },
   { id: "solo", label: "Solo" },
-  { id: "unit", label: "Unit / group" },
-  { id: "voice", label: "Voice only" },
+  { id: "unit", label: "Unit / Group" },
+  { id: "voice", label: "Voice Only" },
 ];
 
 const SMALL_CAPS: Record<string, string> = {
@@ -183,8 +183,8 @@ export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "music" 
 
 export function sectionListTitle(section: SectionTab) {
   if (section === "shorts") return "Shorts";
-  if (section === "youtube") return "Youtube live";
-  if (section === "berriz") return "Berriz live";
+  if (section === "youtube") return "Youtube Live";
+  if (section === "berriz") return "Berriz Live";
   return "Contents";
 }
 
@@ -209,7 +209,7 @@ export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "stage", label: "Stage" },
   { id: "cover", label: "Cover" },
   { id: "concert", label: "Concert" },
-  { id: "original", label: "Original contents" },
+  { id: "original", label: "Original Contents" },
   { id: "variety", label: "Variety" },
   { id: "official", label: "Official" },
   { id: "past", label: "과거" },
@@ -220,6 +220,7 @@ const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" 
   MV: "mv",
   Stage: "stage",
   Concert: "concert",
+  "Original Contents": "original",
   "Original contents": "original",
   Variety: "variety",
   Official: "official",
@@ -443,11 +444,11 @@ const META_CATEGORY_COLORS: Record<string, string> = {
 };
 
 export function videoCategoryMeta(video: Video, section: SectionTab): { label: string; color: string } {
-  if (section === "youtube") return { label: "Youtube live", color: META_CATEGORY_COLORS.youtube };
-  if (section === "berriz") return { label: "Berriz live", color: META_CATEGORY_COLORS.berriz };
+  if (section === "youtube") return { label: "Youtube Live", color: META_CATEGORY_COLORS.youtube };
+  if (section === "berriz") return { label: "Berriz Live", color: META_CATEGORY_COLORS.berriz };
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
-    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / challenge";
+    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
     return { label, color: META_CATEGORY_COLORS[`shorts-${bucket}`] ?? META_CATEGORY_COLORS["shorts-official"] };
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
@@ -954,17 +955,17 @@ const THUMB_LABELS: Record<ThumbKind, string> = {
   stage: "Stage",
   cover: "Cover",
   concert: "Concert",
-  original: "Original contents",
+  original: "Original Contents",
   variety: "Variety",
   official: "Official",
   notice: "Notice",
   shorts: "Shorts",
-  "shorts-official": "Official / challenge",
+  "shorts-official": "Official / Challenge",
   "shorts-stage": "Stage",
   "shorts-variety": "Variety",
-  "shorts-behind": "Behind / teaser",
-  youtube: "Youtube live",
-  berriz: "Berriz live",
+  "shorts-behind": "Behind / Teaser",
+  youtube: "Youtube Live",
+  berriz: "Berriz Live",
 };
 
 function ThumbMark({ kind }: { kind: ThumbKind }) {
@@ -1504,7 +1505,7 @@ const BUCKET_SEARCH_ALIASES: Record<string, string[]> = {
   stage: ["Stage", "무대"],
   cover: ["Cover", "커버"],
   concert: ["Concert", "콘서트", "공연"],
-  original: ["Original contents", "오리지널", "자체컨텐츠"],
+  original: ["Original Contents", "Original contents", "오리지널", "자체컨텐츠"],
   variety: ["Variety", "예능"],
   official: ["Official", "공식"],
   notice: ["Notice", "공지"],

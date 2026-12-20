@@ -5,8 +5,8 @@ import type { SectionTab } from "./gallery";
 const TABS: Array<{ id: SectionTab; label: string; from: string; to: string }> = [
   { id: "contents", label: "Contents", from: "#38BDF8", to: "#818CF8" },
   { id: "shorts", label: "Shorts", from: "#FB7185", to: "#F472B6" },
-  { id: "youtube", label: "Youtube live", from: "#F43F5E", to: "#FB923C" },
-  { id: "berriz", label: "Berriz live", from: "#C084FC", to: "#60A5FA" },
+  { id: "youtube", label: "Youtube Live", from: "#F43F5E", to: "#FB923C" },
+  { id: "berriz", label: "Berriz Live", from: "#C084FC", to: "#60A5FA" },
   { id: "music", label: "Music", from: "#34D399", to: "#2DD4BF" },
   { id: "awards", label: "Chart & Awards", from: "#FBBF24", to: "#F59E0B" },
 ];

@@ -370,7 +370,7 @@ function memberAliasList(memberField: string | null): string[] {
 }
 
 export function displayEraTag(tag: string): string {
-  if (tag === "프리데뷔" || tag === "데뷔 전" || tag === "데뷔전" || /^pre-?debut$/i.test(tag)) return "Pre-debut";
+  if (tag === "프리데뷔" || tag === "데뷔 전" || tag === "데뷔전" || /^pre-?debut$/i.test(tag)) return "Pre-Debut";
   return tag;
 }
 
@@ -378,10 +378,10 @@ export function eraPlaylistLabel(playlist: string): string {
   const labels: Record<string, string> = {
     "안유진(IZ*ONE)": "안유진(IZ*ONE)",
     "장원영(IZ*ONE)": "장원영(IZ*ONE)",
-    "가을(데뷔 전)": "가을 · Pre-debut",
-    "레이(데뷔 전)": "레이 · Pre-debut",
-    "리즈(데뷔 전)": "리즈 · Pre-debut",
-    "이서(데뷔 전)": "이서 · Pre-debut",
+    "가을(데뷔 전)": "가을 · Pre-Debut",
+    "레이(데뷔 전)": "레이 · Pre-Debut",
+    "리즈(데뷔 전)": "리즈 · Pre-Debut",
+    "이서(데뷔 전)": "이서 · Pre-Debut",
   };
   return labels[playlist] ?? displayEraTag(playlist);
 }
@@ -432,7 +432,7 @@ export function buildSearchHaystack(
       ? ["IZONE", "아이즈원", "IZ*ONE", "アイズワン"]
       : []),
     ...(eraTags.includes("데뷔 전") || eraTags.includes("프리데뷔") || playlists.some((name) => name.includes("데뷔 전"))
-      ? ["Pre-debut", "프리데뷔", "데뷔 전", "데뷔전"]
+      ? ["Pre-Debut", "Pre-debut", "프리데뷔", "데뷔 전", "데뷔전"]
       : []),
     ...(inPast ? ["과거"] : []),
   ]
