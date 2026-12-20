@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MobileView } from "./MobileView";
+import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import { SafeThumbnail } from "./SafeThumbnail";
 
 export function detectPhoneView(): boolean {
@@ -477,9 +478,9 @@ function NoticeViewer({ notice, onClose }: { notice: NoticePost; onClose: () => 
   );
 }
 
-function MegaphoneMark() {
+export function MegaphoneMark({ className = "h-2.5 w-2.5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" aria-hidden="true">
+    <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
       <path
         fill="currentColor"
         d="M2.2 6.1h1.7l5.2-2.7c.5-.3 1.1.1 1.1.6v8c0 .5-.6.9-1.1.6L3.9 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7Zm9.3-.4c.8.5 1.3 1.3 1.3 2.3s-.5 1.8-1.3 2.3V5.7ZM4.4 10.4l.7 2.3c.1.4-.1.8-.5.9l-.7.2c-.4.1-.8-.1-.9-.5L2.3 11c.7-.1 1.4-.3 2.1-.6Z"
@@ -1239,6 +1240,7 @@ export function Gallery({
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [viewReady, setViewReady] = useState(false);
+  const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -1436,6 +1438,10 @@ export function Gallery({
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (releaseNotesOpen) {
+          setReleaseNotesOpen(false);
+          return;
+        }
         if (yearOpen) {
           setYearOpen(false);
           return;
@@ -1484,7 +1490,7 @@ export function Gallery({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [yearOpen, query, playing, isMobileViewport]);
+  }, [yearOpen, query, playing, isMobileViewport, releaseNotesOpen]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -2342,7 +2348,9 @@ export function Gallery({
         }}
         onCloseNotice={() => setViewingNotice(null)}
         onReset={resetToList}
+        onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
       />
+      <ReleaseNotesModal open={releaseNotesOpen} onClose={() => setReleaseNotesOpen(false)} />
       <CopyLinkToast show={linkCopied} mobile />
       </>
     );
@@ -2636,9 +2644,9 @@ export function Gallery({
                     aria-pressed={favoritesOnly}
                     title="좋아요"
                     onClick={selectFavorites}
-                    className={`icon-tool fav-star-btn min-h-[36px] min-w-[36px] whitespace-nowrap ${favoritesOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon fav-star-btn flex h-8 w-8 items-center justify-center ${favoritesOnly ? "is-active" : ""}`}
                   >
-                    <HeartMark filled={favoritesOnly} />
+                    <HeartMark filled={favoritesOnly} className="h-4 w-4" />
                     <span className="fav-star-tip">좋아요</span>
                   </button>
                   <button
@@ -2647,19 +2655,29 @@ export function Gallery({
                     aria-pressed={watchLaterOnly}
                     title="나중에 볼 동영상"
                     onClick={selectWatchLater}
-                    className={`icon-tool watch-later-btn min-h-[36px] min-w-[36px] whitespace-nowrap ${watchLaterOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon watch-later-btn flex h-8 w-8 items-center justify-center ${watchLaterOnly ? "is-active" : ""}`}
                   >
-                    <BookmarkMark filled={watchLaterOnly} />
+                    <BookmarkMark filled={watchLaterOnly} className="h-4 w-4" />
                     <span className="fav-star-tip">나중에 볼 동영상</span>
                   </button>
                   <button
                     type="button"
                     aria-label="최근 시청 기록"
                     aria-pressed={recentOnly}
+                    title="최근 기록"
                     onClick={selectRecent}
-                    className={`icon-tool min-h-[36px] min-w-[36px] whitespace-nowrap ${recentOnly ? "is-active" : ""}`}
+                    className={`icon-tool utility-icon flex h-8 w-8 items-center justify-center ${recentOnly ? "is-active" : ""}`}
                   >
                     <ClockMark />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="공지(업데이트 노트)"
+                    title="공지(업데이트 노트)"
+                    onClick={() => setReleaseNotesOpen(true)}
+                    className="icon-tool utility-icon flex h-8 w-8 items-center justify-center"
+                  >
+                    <MegaphoneMark className="h-4 w-4" />
                   </button>
                   <p className="shrink-0 whitespace-nowrap text-xs font-medium tracking-tight text-[var(--text-muted)] sm:text-sm" aria-live="polite">
                     총 {formatCount(section === "contents" && contentBucket === "notice" ? visibleNotices.length : filtered.length)}개
@@ -3051,6 +3069,7 @@ export function Gallery({
         </button>
       ) : null}
     </div>
+    <ReleaseNotesModal open={releaseNotesOpen} onClose={() => setReleaseNotesOpen(false)} />
     <CopyLinkToast show={linkCopied} />
     </>
   );
@@ -3439,7 +3458,7 @@ export function BookmarkMark({
 
 function ClockMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
       <path d="M12 8v4.2L15 14" strokeLinecap="round" strokeLinejoin="round" />
     </svg>

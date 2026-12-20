@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   BookmarkMark,
   HeartMark,
+  MegaphoneMark,
   NewThumbBadge,
   SearchMark,
   ShareMark,
@@ -145,6 +146,7 @@ export function MobileView({
   onOpenNotice,
   onCloseNotice,
   onReset,
+  onOpenReleaseNotes,
 }: {
   section: SectionTab;
   query: string;
@@ -195,6 +197,7 @@ export function MobileView({
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
   onReset: () => void;
+  onOpenReleaseNotes: () => void;
 }) {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -593,6 +596,15 @@ export function MobileView({
                 {filterCount}
               </span>
             ) : null}
+          </button>
+          <button
+            type="button"
+            aria-label="공지(업데이트 노트)"
+            title="공지(업데이트 노트)"
+            onClick={onOpenReleaseNotes}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100"
+          >
+            <MegaphoneMark className="h-3.5 w-3.5" />
           </button>
         </div>
 

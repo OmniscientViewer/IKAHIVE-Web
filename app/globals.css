@@ -787,6 +787,13 @@
   color: #f8fafc;
 }
 
+.icon-tool.utility-icon {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
+}
+
 .fav-star-btn,
 .watch-later-btn {
   position: relative;
