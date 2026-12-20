@@ -372,7 +372,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 0.375rem 9999px 9999px 0.375rem;
+  border-radius: 9999px;
   border: 1px solid rgb(255 255 255 / 0.15);
   background: rgb(255 255 255 / 0.05);
   padding: 0.25rem 0.75rem;

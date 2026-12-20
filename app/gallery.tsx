@@ -495,7 +495,7 @@ export function PlayerInfoPanel({
                   }
                   onHashtag(tag);
                 }}
-                className="player-keyword-tag"
+                className="player-keyword-tag rounded-full px-3 py-1 text-xs font-medium"
                 style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
               >
                 <span className="player-keyword-tag-dot" aria-hidden="true" />
