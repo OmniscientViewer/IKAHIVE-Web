@@ -359,16 +359,16 @@ function normalizePlayerTagKey(label: string): string {
 }
 
 const PLAYER_SERIES: Array<{ test: RegExp; label: string; query: string }> = [
-  { test: /1\s*,\s*2\s*,\s*3\s*IVE/i, label: "1_2_3_IVE", query: "1,2,3 IVE" },
-  { test: /(?<![A-Za-z])IVE\s*ON(?![A-Za-z])/i, label: "IVE_ON", query: "IVE ON" },
-  { test: /(?<![A-Za-z])IVE\s*OFF(?![A-Za-z])/i, label: "IVE_OFF", query: "IVE OFF" },
-  { test: /(?<![A-Za-z])IVE\s*LOG(?![A-Za-z])/i, label: "IVE_LOG", query: "IVE LOG" },
+  { test: /1\s*,\s*2\s*,\s*3\s*IVE/i, label: "1,2,3 IVE", query: "1,2,3 IVE" },
+  { test: /(?<![A-Za-z])IVE\s*ON(?![A-Za-z])/i, label: "IVE ON", query: "IVE ON" },
+  { test: /(?<![A-Za-z])IVE\s*OFF(?![A-Za-z])/i, label: "IVE OFF", query: "IVE OFF" },
+  { test: /(?<![A-Za-z])IVE\s*LOG(?![A-Za-z])/i, label: "IVE LOG", query: "IVE LOG" },
   { test: /알아이브/, label: "알아이브", query: "알아이브" },
   { test: /앜아이브/, label: "앜아이브", query: "앜아이브" },
-  { test: /IVE-minute/i, label: "IVE_minute", query: "IVE-minute" },
-  { test: /Inside IVE/i, label: "Inside_IVE", query: "Inside IVE" },
-  { test: /DIVE INTO IVE/i, label: "DIVE_INTO_IVE", query: "DIVE INTO IVE" },
-  { test: /IVE'S WEEK/i, label: "IVES_WEEK", query: "IVE'S WEEK" },
+  { test: /IVE-minute/i, label: "IVE-minute", query: "IVE-minute" },
+  { test: /Inside IVE/i, label: "Inside IVE", query: "Inside IVE" },
+  { test: /DIVE INTO IVE/i, label: "DIVE INTO IVE", query: "DIVE INTO IVE" },
+  { test: /IVE'S WEEK/i, label: "IVE'S WEEK", query: "IVE'S WEEK" },
   { test: /키키팡팡/, label: "키키팡팡", query: "키키팡팡" },
   { test: /KiiiPoiiint/i, label: "KiiiPoiiint", query: "KiiiPoiiint" },
   { test: /Kiiiword/i, label: "Kiiiword", query: "Kiiiword" },
@@ -475,16 +475,11 @@ export function PlayerInfoPanel({
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {tags.map((tag) => {
             const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
-            const toneClass =
-              tag.kind === "group"
-                ? "border-white/20 bg-white/8 text-white hover:border-white/30 hover:bg-white/12"
-                : tag.kind === "member"
-                  ? "bg-white/5 hover:bg-white/10"
-                  : "border-white/10 bg-slate-800/60 text-slate-300 hover:border-white/25 hover:text-white";
             return (
               <button
                 key={`${tag.kind}-${tag.label}`}
                 type="button"
+                data-kind={tag.kind}
                 onClick={() => {
                   if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
                     onGroup(tag.value);
@@ -500,9 +495,10 @@ export function PlayerInfoPanel({
                   }
                   onHashtag(tag);
                 }}
-                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${toneClass}`}
-                style={memberAccent ? { color: memberAccent, borderColor: `${memberAccent}66` } : undefined}
+                className="player-keyword-tag"
+                style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
               >
+                <span className="player-keyword-tag-dot" aria-hidden="true" />
                 {tag.label}
               </button>
             );
