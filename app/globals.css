@@ -1029,6 +1029,15 @@
   background: var(--bg-chip-hover);
 }
 
+.mobile-player-actions {
+  gap: 0.2rem;
+}
+
+.mobile-player-actions .player-fav-btn {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
 .player-fav-btn:active {
   transform: scale(0.95);
 }

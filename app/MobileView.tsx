@@ -244,6 +244,7 @@ export function MobileView({
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
   const [miniPlayer, setMiniPlayer] = useState(false);
+  const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
   const [pipPos, setPipPos] = useState({ x: 12, y: 12 });
@@ -254,6 +255,7 @@ export function MobileView({
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
+  const regularChromeVisible = playerChromeVisible || regularDetailsOpen;
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
   const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
@@ -291,6 +293,10 @@ export function MobileView({
     sort === "oldest" ? { key: "sort", label: "날짜순", clear: () => onSort("newest") } : null,
   ].filter((item): item is { key: string; label: string; clear: () => void } => Boolean(item));
   const filterCount = activeFilters.length;
+
+  useEffect(() => {
+    setRegularDetailsOpen(false);
+  }, [playing?.video_id]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -513,7 +519,7 @@ export function MobileView({
                 }}
               />
             </div>
-            {!miniPlayer && !playerChromeVisible ? (
+            {!miniPlayer && !regularChromeVisible ? (
               <div className="absolute inset-0 z-[5]" aria-hidden="true" />
             ) : null}
             {miniPlayer && !cinema ? (
@@ -538,7 +544,7 @@ export function MobileView({
                   title="팝업 플레이어"
                   onClick={() => setMiniPlayer(true)}
                   className={`absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -555,7 +561,7 @@ export function MobileView({
                     setMiniPlayer(false);
                   }}
                   className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -568,19 +574,20 @@ export function MobileView({
           {!miniPlayer && !cinema ? (
             <div
               className={`mx-auto w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-3 pb-4 transition-opacity duration-200 ${
-                playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
               <PlayerInfoPanel
                 video={playing}
                 section={section}
+                slim
+                detailsOpen={regularDetailsOpen}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
                 actions={
-              <div className="mobile-player-actions flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="mobile-player-actions flex items-center">
                   <button
                     type="button"
                     aria-label="좋아요"
@@ -607,6 +614,17 @@ export function MobileView({
                   </button>
                   <button
                     type="button"
+                    aria-label="상세 설명"
+                    aria-pressed={regularDetailsOpen}
+                    title="상세 설명"
+                    onClick={() => setRegularDetailsOpen((open) => !open)}
+                    className={`player-fav-btn ${regularDetailsOpen ? "is-active" : ""}`}
+                  >
+                    ⋮
+                    <span className="fav-star-tip">상세 설명</span>
+                  </button>
+                  <button
+                    type="button"
                     aria-label="링크 복사"
                     title="링크 복사"
                     onClick={onShareYoutube}
@@ -626,8 +644,6 @@ export function MobileView({
                     <YoutubeLogoMark />
                     <span className="fav-star-tip">YouTube 보기</span>
                   </a>
-                </div>
-                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     aria-label="이전 영상"
@@ -650,7 +666,6 @@ export function MobileView({
                     ›
                     <span className="fav-star-tip">다음 영상</span>
                   </button>
-                </div>
               </div>
                 }
               />

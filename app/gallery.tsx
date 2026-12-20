@@ -519,6 +519,8 @@ export function PlayerInfoPanel({
   onHashtag,
   actions,
   compact = false,
+  slim = false,
+  detailsOpen = false,
 }: {
   video: Video;
   section?: SectionTab;
@@ -528,10 +530,73 @@ export function PlayerInfoPanel({
   onHashtag: (tag: PlayerHashtag) => void;
   actions?: ReactNode;
   compact?: boolean;
+  slim?: boolean;
+  detailsOpen?: boolean;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
   const tags = playerHashtags(video);
+
+  const tagButtons = tags.map((tag) => {
+    const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
+    return (
+      <button
+        key={`${tag.kind}-${tag.label}`}
+        type="button"
+        data-kind={tag.kind}
+        onClick={() => {
+          if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
+            onGroup(tag.value);
+            return;
+          }
+          if (tag.kind === "member") {
+            onMember(tag.value);
+            return;
+          }
+          if (tag.kind === "channel") {
+            onChannel(tag.value);
+            return;
+          }
+          onHashtag(tag);
+        }}
+        className={`player-keyword-tag rounded-full font-medium ${
+          slim ? "px-2 py-0.5 text-[11px]" : "px-3 py-1 text-xs"
+        }`}
+        style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
+      >
+        <span className="player-keyword-tag-dot" aria-hidden="true" />
+        {tag.label}
+      </button>
+    );
+  });
+
+  if (slim) {
+    return (
+      <div className="relative w-full">
+        {detailsOpen ? (
+          <div className="absolute inset-x-0 bottom-[calc(100%+8px)] z-30 max-h-[min(42vh,320px)] overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
+            <p className="whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)]">
+              {description || "등록된 상세 설명이 없습니다."}
+            </p>
+          </div>
+        ) : null}
+        <section className="w-full rounded-2xl border border-white/10 bg-white/5 px-3 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)]">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="min-w-0 truncate text-[14px] leading-5 font-semibold tracking-tight text-[var(--text)] md:text-[15px]">
+              {title}
+            </h2>
+            <time className="shrink-0 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
+              {formatDate(video.date)}
+            </time>
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">{tagButtons}</div>
+            {actions ? <div className="shrink-0">{actions}</div> : null}
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <section
@@ -546,38 +611,7 @@ export function PlayerInfoPanel({
         </time>
       </div>
       {tags.length > 0 ? (
-        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>
-          {tags.map((tag) => {
-            const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
-            return (
-              <button
-                key={`${tag.kind}-${tag.label}`}
-                type="button"
-                data-kind={tag.kind}
-                onClick={() => {
-                  if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
-                    onGroup(tag.value);
-                    return;
-                  }
-                  if (tag.kind === "member") {
-                    onMember(tag.value);
-                    return;
-                  }
-                  if (tag.kind === "channel") {
-                    onChannel(tag.value);
-                    return;
-                  }
-                  onHashtag(tag);
-                }}
-                className="player-keyword-tag rounded-full px-3 py-1 text-xs font-medium"
-                style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
-              >
-                <span className="player-keyword-tag-dot" aria-hidden="true" />
-                {tag.label}
-              </button>
-            );
-          })}
-        </div>
+        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}</div>
       ) : null}
       {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} /> : null}
       {actions ? (
@@ -1841,6 +1875,7 @@ export function Gallery({
     Boolean(initialContent && isShortVideo(initialContent) && titleLooksLandscape(initialContent.title)),
   );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
+  const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsEmbedAutoplay, setShortsEmbedAutoplay] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
@@ -2116,6 +2151,7 @@ export function Gallery({
 
   useEffect(() => {
     setShortsDetailsOpen(false);
+    setRegularDetailsOpen(false);
     setShortsStarted(false);
     setShortsEmbedAutoplay(false);
     setShortsMetaVisible(false);
@@ -2128,7 +2164,7 @@ export function Gallery({
   useEffect(() => {
     const shortsWaiting =
       section === "shorts" && !isMobileViewport && !shortsStarted;
-    if (!playing || !playerActive || shortsWaiting) {
+    if (!playing || !playerActive || shortsWaiting || regularDetailsOpen) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
       setPlayerChromeVisible(true);
       return;
@@ -2165,7 +2201,7 @@ export function Gallery({
       window.removeEventListener("pointermove", revealChrome);
       window.removeEventListener("touchstart", revealChrome);
     };
-  }, [playing, section, isMobileViewport, shortsStarted, playerActive]);
+  }, [playing, section, isMobileViewport, shortsStarted, playerActive, regularDetailsOpen]);
 
   useEffect(() => {
     const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
@@ -4019,14 +4055,14 @@ export function Gallery({
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
-                    compact
+                    slim
+                    detailsOpen={regularDetailsOpen}
                     onGroup={(name) => jumpToBadge(name)}
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
                     actions={
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           aria-label="좋아요"
@@ -4055,6 +4091,17 @@ export function Gallery({
                         </button>
                         <button
                           type="button"
+                          aria-label="상세 설명"
+                          aria-pressed={regularDetailsOpen}
+                          title="상세 설명"
+                          onClick={() => setRegularDetailsOpen((open) => !open)}
+                          className={`player-fav-btn ${regularDetailsOpen ? "is-active" : ""}`}
+                        >
+                          ⋮
+                          <span className="fav-star-tip">상세 설명</span>
+                        </button>
+                        <button
+                          type="button"
                           aria-label="링크 복사"
                           title="링크 복사"
                           onClick={sharePlayingVideo}
@@ -4074,8 +4121,6 @@ export function Gallery({
                           <YoutubeLogoMark />
                           <span className="fav-star-tip">YouTube 보기</span>
                         </a>
-                      </div>
-                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           aria-label="이전 영상"
@@ -4098,7 +4143,6 @@ export function Gallery({
                           ›
                           <span className="fav-star-tip">다음 영상</span>
                         </button>
-                      </div>
                     </div>
                     }
                   />
