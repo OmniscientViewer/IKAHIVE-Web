@@ -597,15 +597,6 @@ export function MobileView({
               </span>
             ) : null}
           </button>
-          <button
-            type="button"
-            aria-label="공지(업데이트 노트)"
-            title="공지(업데이트 노트)"
-            onClick={onOpenReleaseNotes}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100"
-          >
-            <MegaphoneMark className="h-3.5 w-3.5" />
-          </button>
         </div>
 
         <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto px-3">
@@ -760,13 +751,18 @@ export function MobileView({
         }`}
         aria-label="모바일 하단 메뉴"
       >
-        <div className="grid h-14 shrink-0 grid-cols-6">
-          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
-          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
-          <TabButton active={!favoritesOnly && !watchLaterOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
-          <TabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
-          <TabButton active={watchLaterOnly} label="나중에" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
+        <div className="flex h-14 shrink-0 items-stretch">
+          <div className="grid min-w-0 flex-1 grid-cols-4">
+            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "youtube"} label="Youtube live" lines={["Youtube", "live"]} icon="live" onClick={() => handleTab("youtube")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && section === "berriz"} label="Berriz live" lines={["Berriz", "live"]} icon="berriz" onClick={() => handleTab("berriz")} />
+          </div>
+          <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
+            <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
+            <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
+            <UtilityTabButton active={false} label="공지(업데이트 노트)" icon="notice" onClick={onOpenReleaseNotes} />
+          </div>
         </div>
       </nav>
 
@@ -1299,6 +1295,34 @@ function TabButton({
       ) : (
         label
       )}
+    </button>
+  );
+}
+
+function UtilityTabButton({
+  active,
+  label,
+  icon,
+  filled = false,
+  onClick,
+}: {
+  active: boolean;
+  label: string;
+  icon: "heart" | "bookmark" | "notice";
+  filled?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+        active ? (icon === "heart" ? "text-[#f4a8b8]" : icon === "bookmark" ? "text-[#c4b5fd]" : "text-white") : "text-slate-400"
+      }`}
+    >
+      {icon === "notice" ? <MegaphoneMark className="h-4 w-4" /> : <TabIcon name={icon} filled={filled} />}
     </button>
   );
 }

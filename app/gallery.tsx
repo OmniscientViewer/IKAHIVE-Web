@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MobileView } from "./MobileView";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
+import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 
 export function detectPhoneView(): boolean {
@@ -1163,6 +1164,8 @@ export function Gallery({
   contents,
   youtubeLives,
   notices,
+  archiveCount,
+  releaseNotes,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1176,6 +1179,8 @@ export function Gallery({
   contents: ContentVideo[];
   youtubeLives: Video[];
   notices: NoticePost[];
+  archiveCount: number;
+  releaseNotes: ReleaseNotesData;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -2350,7 +2355,13 @@ export function Gallery({
         onReset={resetToList}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
       />
-      <ReleaseNotesModal open={releaseNotesOpen} onClose={() => setReleaseNotesOpen(false)} />
+      <ReleaseNotesModal
+        open={releaseNotesOpen}
+        onClose={() => setReleaseNotesOpen(false)}
+        notes={releaseNotes}
+        archiveCount={archiveCount}
+        lastUpdated={lastUpdated}
+      />
       <CopyLinkToast show={linkCopied} mobile />
       </>
     );
@@ -3069,7 +3080,13 @@ export function Gallery({
         </button>
       ) : null}
     </div>
-    <ReleaseNotesModal open={releaseNotesOpen} onClose={() => setReleaseNotesOpen(false)} />
+    <ReleaseNotesModal
+      open={releaseNotesOpen}
+      onClose={() => setReleaseNotesOpen(false)}
+      notes={releaseNotes}
+      archiveCount={archiveCount}
+      lastUpdated={lastUpdated}
+    />
     <CopyLinkToast show={linkCopied} />
     </>
   );

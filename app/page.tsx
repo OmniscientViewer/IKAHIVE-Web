@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { Gallery, type ContentVideo, type SectionTab, type Video } from "./gallery";
+import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
 
@@ -122,6 +123,7 @@ export default async function HomePage({
   const initialVideoId = videoIdFromParams(params.v);
   const initialTab = tabFromParams(params.tab);
   const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives, ...notices]);
+  const releaseNotes = loadReleaseNotes();
 
   return (
     <>
@@ -131,6 +133,8 @@ export default async function HomePage({
         contents={contents}
         youtubeLives={youtubeLives}
         notices={notices}
+        archiveCount={catalog.length}
+        releaseNotes={releaseNotes}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         initialGroup={groupFromParams(params.group)}
