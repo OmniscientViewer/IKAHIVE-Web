@@ -1,17 +1,37 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 
-const RATES = [1, 1.25, 1.5, 1.75, 2];
+const RATES = [
+  { value: 0.5, label: "0.5x" },
+  { value: 0.75, label: "0.75x" },
+  { value: 1, label: "1.0x (보통)" },
+  { value: 1.25, label: "1.25x" },
+  { value: 1.5, label: "1.5x" },
+  { value: 2, label: "2.0x" },
+];
 
-export function formatPlayerClock(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+const CAPTIONS = [
+  { id: "off", label: "자막 끄기 (Off)" },
+  { id: "ko", label: "한국어" },
+  { id: "en", label: "English" },
+  { id: "ja", label: "日本語" },
+  { id: "zh", label: "中文" },
+  { id: "fr", label: "Français" },
+] as const;
+
+export type CaptionLang = (typeof CAPTIONS)[number]["id"];
+
+export function formatPlayerClock(seconds: number, padMinutes = false): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return padMinutes ? "00:00" : "0:00";
   const total = Math.floor(seconds);
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   const rest = total % 60;
-  if (hours > 0) return `${hours}:${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
-  return `${minutes}:${String(rest).padStart(2, "0")}`;
+  if (hours > 0) {
+    return `${hours}:${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
+  }
+  return `${padMinutes ? String(minutes).padStart(2, "0") : minutes}:${String(rest).padStart(2, "0")}`;
 }
 
 export function PlayerControls({
@@ -23,13 +43,16 @@ export function PlayerControls({
   volume,
   rate,
   fullscreen,
+  caption,
   onTogglePlay,
   onSeek,
   onSkip,
   onToggleMute,
   onVolume,
   onRate,
+  onCaption,
   onToggleFullscreen,
+  onMenuOpenChange,
 }: {
   shorts: boolean;
   playing: boolean;
@@ -39,17 +62,37 @@ export function PlayerControls({
   volume: number;
   rate: number;
   fullscreen: boolean;
+  caption: CaptionLang;
   onTogglePlay: () => void;
   onSeek: (time: number) => void;
   onSkip: (delta: number) => void;
   onToggleMute: () => void;
   onVolume: (volume: number) => void;
   onRate: (rate: number) => void;
+  onCaption: (caption: CaptionLang) => void;
   onToggleFullscreen: () => void;
+  onMenuOpenChange: (open: boolean) => void;
 }) {
   const [preview, setPreview] = useState<{ time: number; x: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [menu, setMenu] = useState<"rate" | "cc" | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const max = duration > 0 ? duration : 0;
   const ratio = max > 0 ? Math.min(Math.max(currentTime / max, 0), 1) : 0;
+  const thumbRatio = preview && max > 0 ? preview.time / max : ratio;
+
+  useEffect(() => {
+    onMenuOpenChange(menu !== null);
+  }, [menu, onMenuOpenChange]);
+
+  useEffect(() => {
+    if (!menu) return;
+    function onPointerDown(event: globalThis.PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setMenu(null);
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [menu]);
 
   function timeFromPointer(event: PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -57,10 +100,17 @@ export function PlayerControls({
     return { time: nextRatio * max, x: nextRatio * rect.width };
   }
 
+  function seekFromPointer(event: PointerEvent<HTMLDivElement>) {
+    if (max <= 0) return;
+    const next = timeFromPointer(event);
+    setPreview(next);
+    onSeek(next.time);
+  }
+
   return (
-    <div className={`ikahive-player-controls${shorts ? " is-shorts" : ""}`}>
+    <div ref={rootRef} className={`ikahive-player-controls${shorts ? " is-shorts" : ""}`}>
       <div
-        className="ikahive-player-timeline"
+        className={`ikahive-player-timeline${dragging ? " is-dragging" : ""}`}
         role="slider"
         aria-label="재생 위치"
         aria-valuemin={0}
@@ -68,22 +118,37 @@ export function PlayerControls({
         aria-valuenow={Math.floor(currentTime)}
         onPointerMove={(event) => {
           if (max <= 0) return;
-          setPreview(timeFromPointer(event));
-        }}
-        onPointerLeave={() => setPreview(null)}
-        onPointerDown={(event) => {
-          if (max <= 0) return;
           const next = timeFromPointer(event);
           setPreview(next);
-          onSeek(next.time);
+          if (dragging) onSeek(next.time);
+        }}
+        onPointerLeave={() => {
+          if (!dragging) setPreview(null);
+        }}
+        onPointerDown={(event) => {
+          if (max <= 0) return;
+          try {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          } catch {
+            /* pointer capture is unavailable for some synthetic events */
+          }
+          setDragging(true);
+          seekFromPointer(event);
+        }}
+        onPointerUp={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+          setDragging(false);
         }}
       >
         <div className="ikahive-player-timeline-track">
           <div className="ikahive-player-timeline-fill" style={{ width: `${ratio * 100}%` }} />
         </div>
+        <div className="ikahive-player-timeline-thumb" style={{ left: `${thumbRatio * 100}%` }} />
         {preview ? (
           <div className="ikahive-player-time-tip" style={{ left: preview.x }}>
-            {formatPlayerClock(preview.time)}
+            {formatPlayerClock(preview.time, true)}
           </div>
         ) : null}
       </div>
@@ -106,37 +171,83 @@ export function PlayerControls({
             <button type="button" className="ikahive-player-btn" aria-label={muted ? "음소거 해제" : "음소거"} onClick={onToggleMute}>
               {muted || volume === 0 ? <MuteIcon /> : <VolumeIcon />}
             </button>
-            {shorts ? null : (
-              <input
-                className="ikahive-player-volume-slider"
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={muted ? 0 : volume}
-                aria-label="볼륨"
-                onChange={(event) => onVolume(Number(event.target.value))}
-              />
-            )}
+            <input
+              className="ikahive-player-volume-slider"
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={muted ? 0 : volume}
+              aria-label="볼륨"
+              onChange={(event) => onVolume(Number(event.target.value))}
+            />
           </div>
           <span className="ikahive-player-time">
             {formatPlayerClock(currentTime)} / {formatPlayerClock(duration)}
           </span>
         </div>
         <div className="ikahive-player-right">
-          {shorts ? null : (
+          <div className="ikahive-player-menu-wrap">
             <button
               type="button"
               className="ikahive-player-rate"
               aria-label="배속"
-              onClick={() => {
-                const index = RATES.findIndex((value) => value === rate);
-                onRate(RATES[(index + 1) % RATES.length] ?? 1);
-              }}
+              aria-expanded={menu === "rate"}
+              onClick={() => setMenu((current) => (current === "rate" ? null : "rate"))}
             >
-              {Number.isInteger(rate) ? `${rate.toFixed(1)}x` : `${rate}x`}
+              {rate.toFixed(rate % 1 === 0 ? 1 : 2)}x
             </button>
-          )}
+            {menu === "rate" ? (
+              <div className="ikahive-player-menu" role="menu" aria-label="배속 메뉴">
+                {RATES.map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    role="menuitem"
+                    className="ikahive-player-menu-item"
+                    onClick={() => {
+                      onRate(item.value);
+                      setMenu(null);
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    {rate === item.value ? <span aria-hidden="true">✓</span> : null}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <div className="ikahive-player-menu-wrap">
+            <button
+              type="button"
+              className={`ikahive-player-btn ikahive-player-cc${caption !== "off" ? " is-on" : ""}`}
+              aria-label="자막"
+              aria-pressed={caption !== "off"}
+              aria-expanded={menu === "cc"}
+              onClick={() => setMenu((current) => (current === "cc" ? null : "cc"))}
+            >
+              CC
+            </button>
+            {menu === "cc" ? (
+              <div className="ikahive-player-menu" role="menu" aria-label="자막 메뉴">
+                {CAPTIONS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="menuitem"
+                    className="ikahive-player-menu-item"
+                    onClick={() => {
+                      onCaption(item.id);
+                      setMenu(null);
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    {caption === item.id ? <span aria-hidden="true">✓</span> : null}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
           <button type="button" className="ikahive-player-btn" aria-label={fullscreen ? "전체화면 종료" : "전체화면"} onClick={onToggleFullscreen}>
             <FullscreenIcon />
           </button>
@@ -165,8 +276,16 @@ function PauseIcon() {
 
 function SkipIcon({ back = false }: { back?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      {back ? <path d="M11 7 6 12l5 5M18 7l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M13 7l5 5-5 5M6 7l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />}
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      {back ? (
+        <path d="M7.2 8.2A6.2 6.2 0 1 0 12 5.8" strokeLinecap="round" />
+      ) : (
+        <path d="M16.8 8.2A6.2 6.2 0 1 1 12 5.8" strokeLinecap="round" />
+      )}
+      {back ? <path d="M7.4 5.2v3.4H4" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M16.6 5.2v3.4H20" strokeLinecap="round" strokeLinejoin="round" />}
+      <text x="12" y="14.2" textAnchor="middle" fill="currentColor" stroke="none" fontSize="7.5" fontWeight="700">
+        5
+      </text>
     </svg>
   );
 }

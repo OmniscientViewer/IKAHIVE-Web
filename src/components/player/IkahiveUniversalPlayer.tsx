@@ -16,7 +16,7 @@ import {
   type MediaPlayerInstance,
 } from "@vidstack/react";
 import "@vidstack/react/player/styles/base.css";
-import { PlayerControls } from "./PlayerControls";
+import { PlayerControls, type CaptionLang } from "./PlayerControls";
 import "./player.css";
 
 export type IkahivePlayerHandle = {
@@ -42,6 +42,34 @@ function requestHdAudio(root: HTMLElement | null) {
   send("setPlaybackQuality", ["hd1080"]);
 }
 
+function setYoutubeCaptions(root: HTMLElement | null, lang: CaptionLang) {
+  const frame = root?.querySelector("iframe");
+  if (!frame?.contentWindow) return;
+  const send = (func: string, args: unknown[] = []) => {
+    frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  };
+  if (lang === "off") {
+    send("unloadModule", ["captions"]);
+    send("unloadModule", ["cc"]);
+    send("setOption", ["captions", "track", {}]);
+    return;
+  }
+  send("loadModule", ["captions"]);
+  send("loadModule", ["cc"]);
+  send("setOption", ["captions", "track", { languageCode: lang }]);
+  send("setOption", ["cc", "track", { languageCode: lang }]);
+  send("setOption", ["captions", "reload", true]);
+}
+
+function splitTitle(title: string) {
+  const index = title.indexOf("||");
+  if (index < 0) return { head: title, tail: "" };
+  return {
+    head: title.slice(0, index).trim(),
+    tail: title.slice(index + 2).trim(),
+  };
+}
+
 export const IkahiveUniversalPlayer = forwardRef<
   IkahivePlayerHandle,
   {
@@ -63,7 +91,10 @@ export const IkahiveUniversalPlayer = forwardRef<
   const rootRef = useRef<HTMLDivElement>(null);
   const hideTimer = useRef<number>(0);
   const clickTimer = useRef<number>(0);
+  const skipTimer = useRef<number>(0);
   const startedRef = useRef(false);
+  const menuOpenRef = useRef(false);
+  const captionRef = useRef<CaptionLang>("off");
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(true);
   const [chromeVisible, setChromeVisible] = useState(true);
@@ -72,19 +103,34 @@ export const IkahiveUniversalPlayer = forwardRef<
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(1);
   const [rate, setRate] = useState(1);
+  const [caption, setCaption] = useState<CaptionLang>("off");
   const [fullscreen, setFullscreen] = useState(false);
+  const [fallbackFullscreen, setFallbackFullscreen] = useState(false);
+  const [skipFlash, setSkipFlash] = useState<"back" | "forward" | null>(null);
 
   const clearHide = () => window.clearTimeout(hideTimer.current);
 
   const hideChromeSoon = useCallback((delay: number) => {
     clearHide();
-    hideTimer.current = window.setTimeout(() => setChromeVisible(false), delay);
+    hideTimer.current = window.setTimeout(() => {
+      if (!menuOpenRef.current) setChromeVisible(false);
+    }, delay);
   }, []);
 
   const revealChrome = useCallback(() => {
     setChromeVisible(true);
-    if (playerRef.current?.state.playing) hideChromeSoon(1800);
+    if (playerRef.current?.state.playing && !menuOpenRef.current) hideChromeSoon(1800);
   }, [hideChromeSoon]);
+
+  const seekBy = useCallback((delta: number) => {
+    const player = playerRef.current;
+    if (!player) return;
+    const next = Math.max(0, Math.min(player.duration || 0, player.currentTime + delta));
+    player.currentTime = next;
+    setSkipFlash(delta < 0 ? "back" : "forward");
+    window.clearTimeout(skipTimer.current);
+    skipTimer.current = window.setTimeout(() => setSkipFlash(null), 600);
+  }, []);
 
   useImperativeHandle(ref, () => ({
     play: () => {
@@ -108,21 +154,27 @@ export const IkahiveUniversalPlayer = forwardRef<
     setChromeVisible(true);
     setCurrentTime(0);
     setDuration(0);
+    captionRef.current = "off";
+    setCaption("off");
+    setSkipFlash(null);
     return () => {
       clearHide();
       window.clearTimeout(clickTimer.current);
+      window.clearTimeout(skipTimer.current);
       const frame = rootRef.current?.querySelector("iframe");
       if (frame) frame.src = "about:blank";
     };
   }, [videoId]);
 
   useEffect(() => {
-    function onFullscreenChange() {
-      setFullscreen(Boolean(document.fullscreenElement));
+    function syncFullscreen() {
+      const active = document.fullscreenElement === rootRef.current || fallbackFullscreen;
+      setFullscreen(active);
     }
-    document.addEventListener("fullscreenchange", onFullscreenChange);
-    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
-  }, []);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    syncFullscreen();
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, [fallbackFullscreen]);
 
   useEffect(() => {
     function isTypingTarget(target: EventTarget | null) {
@@ -142,9 +194,7 @@ export const IkahiveUniversalPlayer = forwardRef<
       }
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
-        const delta = event.key === "ArrowLeft" ? -5 : 5;
-        const next = Math.max(0, Math.min(player.duration || 0, player.currentTime + delta));
-        player.currentTime = next;
+        seekBy(event.key === "ArrowLeft" ? -5 : 5);
         return;
       }
       if (event.key === "m" || event.key === "M") {
@@ -155,13 +205,12 @@ export const IkahiveUniversalPlayer = forwardRef<
       }
       if (event.key === "f" || event.key === "F") {
         event.preventDefault();
-        if (document.fullscreenElement) void player.exitFullscreen();
-        else void player.enterFullscreen();
+        void toggleFullscreen();
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [seekBy, fallbackFullscreen]);
 
   function togglePlay() {
     const player = playerRef.current;
@@ -170,31 +219,65 @@ export const IkahiveUniversalPlayer = forwardRef<
     else void player.pause();
   }
 
-  function toggleFullscreen() {
-    const player = playerRef.current;
-    if (!player) return;
-    if (document.fullscreenElement) void player.exitFullscreen();
-    else void player.enterFullscreen();
+  async function toggleFullscreen() {
+    const root = rootRef.current;
+    if (!root) return;
+    const nativeActive = document.fullscreenElement === root;
+    if (nativeActive || fallbackFullscreen) {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      setFallbackFullscreen(false);
+      setFullscreen(false);
+      return;
+    }
+    const request = root.requestFullscreen?.bind(root);
+    if (request && document.fullscreenEnabled !== false) {
+      try {
+        await request();
+        setFullscreen(true);
+        return;
+      } catch {
+        /* fall through to viewport fallback */
+      }
+    }
+    setFallbackFullscreen(true);
+    setFullscreen(true);
   }
 
   function onSurfaceClick(event: MouseEvent<HTMLDivElement>) {
-    if ((event.target as HTMLElement).closest("button, input, .ikahive-player-timeline")) return;
+    if ((event.target as HTMLElement).closest("button, input, .ikahive-player-timeline, .ikahive-player-menu")) return;
     window.clearTimeout(clickTimer.current);
     clickTimer.current = window.setTimeout(() => togglePlay(), 220);
   }
 
   function onSurfaceDoubleClick(event: MouseEvent<HTMLDivElement>) {
-    if ((event.target as HTMLElement).closest("button, input, .ikahive-player-timeline")) return;
+    if ((event.target as HTMLElement).closest("button, input, .ikahive-player-timeline, .ikahive-player-menu")) return;
     window.clearTimeout(clickTimer.current);
-    toggleFullscreen();
+    const rect = rootRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const left = event.clientX < rect.left + rect.width / 2;
+    seekBy(left ? -5 : 5);
   }
 
-  const watermark = group === "KiiiKiii" || group === "IVE" ? group : "";
+  const handleMenuOpenChange = useCallback(
+    (open: boolean) => {
+      menuOpenRef.current = open;
+      if (open) {
+        setChromeVisible(true);
+        clearHide();
+      } else if (playerRef.current?.state.playing) {
+        hideChromeSoon(1800);
+      }
+    },
+    [hideChromeSoon],
+  );
+
+  const watermark = !shorts && (group === "KiiiKiii" || group === "IVE") ? group : "";
+  const parts = splitTitle(title);
 
   return (
     <div
       ref={rootRef}
-      className={`ikahive-universal-player ${shorts ? "is-shorts" : "is-landscape"}`}
+      className={`ikahive-universal-player ${shorts ? "is-shorts" : "is-landscape"}${fallbackFullscreen ? " is-fallback-fullscreen" : ""}`}
       data-shorts={shorts ? "true" : "false"}
       onMouseMove={revealChrome}
       onClick={onSurfaceClick}
@@ -220,6 +303,7 @@ export const IkahiveUniversalPlayer = forwardRef<
           setChromeVisible(true);
           hideChromeSoon(100);
           requestHdAudio(rootRef.current);
+          setYoutubeCaptions(rootRef.current, captionRef.current);
           onPlay?.();
         }}
         onPause={() => {
@@ -254,6 +338,7 @@ export const IkahiveUniversalPlayer = forwardRef<
           if (!player) return;
           player.volume = 1;
           requestHdAudio(rootRef.current);
+          if (captionRef.current === "off") setYoutubeCaptions(rootRef.current, "off");
           if (!startedRef.current && startAt > 0) {
             player.currentTime = startAt;
             startedRef.current = true;
@@ -283,10 +368,19 @@ export const IkahiveUniversalPlayer = forwardRef<
         </button>
       ) : null}
 
+      {skipFlash ? (
+        <div className={`ikahive-player-skip-flash ${skipFlash === "back" ? "is-back" : "is-forward"}`}>
+          {skipFlash === "back" ? "« 5초" : "5초 »"}
+        </div>
+      ) : null}
+
       <div className={`ikahive-player-top${chromeVisible ? "" : " ikahive-player-chrome-hidden"}`}>
         <div className="flex min-w-0 items-center gap-2">
           <span className="ikahive-player-badge">IKAHIVE PLAYER</span>
-          <span className="ikahive-player-title">{title}</span>
+          <span className="ikahive-player-title">
+            <span className="ikahive-player-title-head">{parts.head}</span>
+            {parts.tail ? <span className="ikahive-player-title-tail"> || {parts.tail}</span> : null}
+          </span>
         </div>
         {watermark ? <span className="ikahive-player-watermark">{watermark}</span> : null}
       </div>
@@ -301,15 +395,12 @@ export const IkahiveUniversalPlayer = forwardRef<
           volume={volume}
           rate={rate}
           fullscreen={fullscreen}
+          caption={caption}
           onTogglePlay={togglePlay}
           onSeek={(time) => {
             if (playerRef.current) playerRef.current.currentTime = time;
           }}
-          onSkip={(delta) => {
-            const player = playerRef.current;
-            if (!player) return;
-            player.currentTime = Math.max(0, Math.min(player.duration || 0, player.currentTime + delta));
-          }}
+          onSkip={seekBy}
           onToggleMute={() => {
             const player = playerRef.current;
             if (!player) return;
@@ -332,7 +423,15 @@ export const IkahiveUniversalPlayer = forwardRef<
             setRate(next);
             if (playerRef.current) playerRef.current.playbackRate = next;
           }}
-          onToggleFullscreen={toggleFullscreen}
+          onCaption={(next) => {
+            captionRef.current = next;
+            setCaption(next);
+            setYoutubeCaptions(rootRef.current, next);
+          }}
+          onToggleFullscreen={() => {
+            void toggleFullscreen();
+          }}
+          onMenuOpenChange={handleMenuOpenChange}
         />
       </div>
     </div>
