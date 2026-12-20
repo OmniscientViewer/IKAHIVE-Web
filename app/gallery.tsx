@@ -6,6 +6,12 @@ import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
+  buildSearchHaystack,
+  eraPlaylistLabel,
+  matchesHaystack,
+  matchesVideoQuery,
+} from "./search";
+import {
   RegularCommentSection,
   ShortsCommentButton,
   ShortsCommentDrawer,
@@ -54,39 +60,42 @@ export const ERA_PLAYLISTS = [
   "이서(데뷔 전)",
 ] as const;
 export type EraPlaylist = (typeof ERA_PLAYLISTS)[number];
+export { eraPlaylistLabel };
 
 export type ShortsBucket = "all" | "official" | "stage" | "variety" | "behind";
 
 export const SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
-  { id: "all", label: "전체" },
-  { id: "official", label: "Official / Challenge" },
+  { id: "all", label: "All" },
+  { id: "official", label: "Official / challenge" },
   { id: "stage", label: "Stage" },
   { id: "variety", label: "Variety" },
-  { id: "behind", label: "Behind / Teaser" },
+  { id: "behind", label: "Behind / teaser" },
 ];
 
-const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
+export const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
   "Official / Challenge": "official",
+  "Official / challenge": "official",
   Stage: "stage",
   Variety: "variety",
   "Behind / Teaser": "behind",
+  "Behind / teaser": "behind",
 };
 
 export type YoutubeLiveBucket = "all" | "event" | "behind" | "talk";
 export type BerrizLiveBucket = "all" | "solo" | "unit" | "voice";
 
 export const YOUTUBE_LIVE_BUCKETS: Array<{ id: YoutubeLiveBucket; label: string }> = [
-  { id: "all", label: "전체" },
-  { id: "event", label: "Comeback / Event" },
-  { id: "behind", label: "Behind / Stage" },
-  { id: "talk", label: "Talk / Daily" },
+  { id: "all", label: "All" },
+  { id: "event", label: "Comeback / event" },
+  { id: "behind", label: "Behind / stage" },
+  { id: "talk", label: "Talk / daily" },
 ];
 
 export const BERRIZ_LIVE_BUCKETS: Array<{ id: BerrizLiveBucket; label: string }> = [
-  { id: "all", label: "전체" },
+  { id: "all", label: "All" },
   { id: "solo", label: "Solo" },
-  { id: "unit", label: "Unit / Group" },
-  { id: "voice", label: "Voice Only" },
+  { id: "unit", label: "Unit / group" },
+  { id: "voice", label: "Voice only" },
 ];
 
 const SMALL_CAPS: Record<string, string> = {
@@ -173,8 +182,6 @@ const FAVORITES_KEY = "archive-favorites";
 const WATCH_LATER_KEY = "archive-watch-later";
 const PROGRESS_KEY = "archive-progress";
 const RECENT_KEY = "archive-recent";
-const CHOSEONG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
-
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
 export type SortOrder = "newest" | "oldest";
 type Tone = "ive" | "kiki";
@@ -183,7 +190,7 @@ type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
 
 export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
-  { id: "all", label: "전체" },
+  { id: "all", label: "All" },
   { id: "mv", label: "MV" },
   { id: "stage", label: "Stage" },
   { id: "cover", label: "Cover" },
@@ -403,7 +410,7 @@ export function videoCategoryMeta(video: Video, section: SectionTab): { label: s
   if (section === "berriz") return { label: "Berriz live", color: META_CATEGORY_COLORS.berriz };
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
-    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
+    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / challenge";
     return { label, color: META_CATEGORY_COLORS[`shorts-${bucket}`] ?? META_CATEGORY_COLORS["shorts-official"] };
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
@@ -519,7 +526,8 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
     }
   }
   for (const tag of video.era_tags ?? []) {
-    push({ label: tag, kind: "series", value: tag });
+    const label = eraPlaylistLabel(tag);
+    push({ label, kind: "series", value: label });
   }
   return tags;
 }
@@ -908,10 +916,10 @@ const THUMB_LABELS: Record<ThumbKind, string> = {
   official: "Official",
   notice: "Notice",
   shorts: "Shorts",
-  "shorts-official": "Official / Challenge",
+  "shorts-official": "Official / challenge",
   "shorts-stage": "Stage",
   "shorts-variety": "Variety",
-  "shorts-behind": "Behind / Teaser",
+  "shorts-behind": "Behind / teaser",
   youtube: "Youtube live",
   berriz: "Berriz live",
 };
@@ -1050,16 +1058,6 @@ export function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
     return classifyContent(video as ContentVideo);
   }
   return "official";
-}
-
-function toChoseong(value: string): string {
-  return [...value]
-    .map((char) => {
-      const code = char.charCodeAt(0) - 0xac00;
-      if (code < 0 || code > 11171) return char;
-      return CHOSEONG[Math.floor(code / 588)] ?? char;
-    })
-    .join("");
 }
 
 function contentCategory(video: Video): string | null {
@@ -1469,12 +1467,7 @@ const BUCKET_SEARCH_ALIASES: Record<string, string[]> = {
   past: ["과거"],
 };
 
-function searchHaystack(video: Video): string {
-  const date = video.date ?? "";
-  const dotted = date ? formatDate(date) : "";
-  const compact = date.replaceAll("-", "");
-  const yymmdd = compact.slice(2);
-  const year = date.slice(0, 4);
+function searchExtras(video: Video): string[] {
   const category = contentCategory(video);
   const bucketId =
     "category" in video && typeof (video as ContentVideo).category === "string"
@@ -1482,74 +1475,13 @@ function searchHaystack(video: Video): string {
       : "";
   const bucket = bucketId ? bucketLabel(bucketId) : "";
   const aliases = bucketId ? (BUCKET_SEARCH_ALIASES[bucketId] ?? []) : [];
-  const eraTags = video.era_tags ?? [];
-  const playlists = video.playlists ?? [];
-  const inPast = playlists.some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
-  return [
-    video.title,
-    video.group ?? "",
-    video.member ?? "",
-    category ?? "",
-    bucket ?? "",
-    ...aliases,
-    date,
-    dotted,
-    compact,
-    yymmdd,
-    year,
-    `${video.group ?? ""} 라이브`,
-    ...eraTags,
-    ...playlists,
-    ...(eraTags.includes("IZ*ONE") || playlists.some((name) => name.includes("IZ*ONE"))
-      ? ["IZONE", "아이즈원", "IZ*ONE"]
-      : []),
-    ...(eraTags.includes("데뷔 전") || playlists.some((name) => name.includes("데뷔 전"))
-      ? ["데뷔 전", "데뷔전", "프리데뷔"]
-      : []),
-    ...(inPast ? ["과거"] : []),
-  ]
-    .join(" | ")
-    .toLowerCase();
-}
-
-function latinQueryPattern(query: string): RegExp | null {
-  if (!/^[\x00-\x7F]+$/.test(query)) return null;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i");
-}
-
-function compactSearchText(value: string): string {
-  return value.toLowerCase().replace(/[\s*·・_\-\[\]()]/g, "");
-}
-
-function searchTokens(query: string): string[] {
-  return query
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-function tokenMatchesHaystack(haystack: string, token: string): boolean {
-  if (/^\d{4}$/.test(token)) {
-    return new RegExp(`(?:^|[^0-9])${token}(?:$|[^0-9])`).test(haystack);
-  }
-  const latin = latinQueryPattern(token);
-  if (latin?.test(haystack) || haystack.includes(token)) return true;
-  const compactHaystack = compactSearchText(haystack);
-  const compactToken = compactSearchText(token);
-  if (compactToken && compactHaystack.includes(compactToken)) return true;
-  return Boolean(compactToken) && compactSearchText(toChoseong(haystack)).includes(compactToken);
-}
-
-function matchesHaystack(haystack: string, query: string): boolean {
-  if (!query) return true;
-  return searchTokens(query).every((token) => tokenMatchesHaystack(haystack, token));
+  const dotted = video.date ? formatDate(video.date) : "";
+  return [category ?? "", bucket ?? "", ...aliases, dotted].filter(Boolean);
 }
 
 function matchesQuery(video: Video, query: string): boolean {
   if (!query) return true;
-  return matchesHaystack(searchHaystack(video), query);
+  return matchesVideoQuery(video, query, searchExtras(video));
 }
 
 function eraPlaylistMember(playlist: string | null): string | null {
@@ -2092,7 +2024,20 @@ export function Gallery({
       if (!videoInGroup(notice, contentGroup)) return false;
       if (year !== "all" && !notice.date?.startsWith(year)) return false;
       if (!needle) return true;
-      return matchesHaystack(`${notice.title} ${notice.text} ${notice.group ?? ""} Notice 공지 ${notice.date ?? ""}`.toLowerCase(), needle);
+      return matchesHaystack(
+        buildSearchHaystack(
+          {
+            video_id: notice.post_id,
+            title: notice.title,
+            member: null,
+            group: notice.group,
+            date: notice.date,
+            description: notice.text,
+          },
+          ["Notice", "공지", "All"],
+        ),
+        needle,
+      );
     });
   }, [section, contentBucket, bucketExclude, notices, contentGroup, year, query]);
   const facetMembers = isOfficialSection(section) ? contentMembers : members;
@@ -3565,7 +3510,7 @@ export function Gallery({
   if ((section === "contents" || section === "shorts") && playlistFilter) {
     activeFilterChips.push({
       id: "playlist",
-      label: `[${playlistFilter}]`,
+      label: `[${eraPlaylistLabel(playlistFilter)}]`,
       onClear: () => setPlaylistFilter(null),
     });
   }
@@ -3924,7 +3869,7 @@ export function Gallery({
                       onClick={() => selectPastPlaylist(pastPlaylist === item ? null : item)}
                       className={`content-bucket-pill glass-pill whitespace-nowrap shrink-0 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
                     >
-                      {item}
+                      {eraPlaylistLabel(item)}
                     </button>
                   ))}
                 </div>
@@ -4089,7 +4034,7 @@ export function Gallery({
                         onClick={() => setPlaylistOpen((open) => !open)}
                         className={`toolbar-text min-h-[36px] whitespace-nowrap shrink-0 text-xs sm:text-sm md:min-h-0 ${playlistFilter ? "is-active" : ""}`}
                       >
-                        {playlistFilter ? `[${playlistFilter}]` : "재생목록"} ▾
+                        {playlistFilter ? `[${eraPlaylistLabel(playlistFilter)}]` : "재생목록"} ▾
                       </button>
                       {playlistOpen ? (
                         <div
@@ -4104,7 +4049,7 @@ export function Gallery({
                               setPlaylistOpen(false);
                             }}
                           >
-                            전체
+                            All
                           </YearOption>
                           {ERA_PLAYLISTS.map((item) => (
                             <YearOption
@@ -4115,7 +4060,7 @@ export function Gallery({
                                 setPlaylistOpen(false);
                               }}
                             >
-                              [{item}]
+                              [{eraPlaylistLabel(item)}]
                             </YearOption>
                           ))}
                         </div>

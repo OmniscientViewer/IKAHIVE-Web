@@ -1,11 +1,35 @@
 {
   "status": {
     "archive_count": 6089,
-    "updated_at": "2026-12-20T19:35:00+09:00",
+    "updated_at": "2026-12-20T22:37:00+09:00",
     "auto_sync": "24H Auto-Sync Active",
     "pending_added": 0
   },
   "releases": [
+    {
+      "version": "v1.7",
+      "title": "표기 통일과 통합 검색",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "영문 태그 표기: Pre-debut와 All · Stage · Cover · Concert · Original contents · Variety · Official · Notice · Live를 첫 글자만 대문자로 통일하고, IZ*ONE과 MV는 원표기를 유지"
+            },
+            {
+              "label": "",
+              "text": "과거 멤버 탭: Gaeul · Pre-debut, Rei · Pre-debut, Liz · Pre-debut, Leeseo · Pre-debut로 표시"
+            },
+            {
+              "label": "",
+              "text": "통합 검색: 한국어·영어·일본어, 초성, 영문 자판 오타, 그룹·멤버·활동곡 동의어, 띄어쓰기 다중 키워드를 한 검색창에서 처리"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "v1.6",
       "title": "주요 업데이트 내역",

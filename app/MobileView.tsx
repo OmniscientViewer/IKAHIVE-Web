@@ -23,6 +23,7 @@ import {
   type ContentVideo,
   type EraPlaylist,
   ERA_PLAYLISTS,
+  eraPlaylistLabel,
   type ShortsBucket,
   type YoutubeLiveBucket,
   type BerrizLiveBucket,
@@ -80,17 +81,19 @@ const SIGNATURE_COLORS: Record<string, string> = {
 };
 
 const MOBILE_SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
-  { id: "all", label: "전체" },
-  { id: "official", label: "Official / Challenge" },
+  { id: "all", label: "All" },
+  { id: "official", label: "Official / challenge" },
   { id: "stage", label: "Stage" },
   { id: "variety", label: "Variety" },
-  { id: "behind", label: "Behind / Teaser" },
+  { id: "behind", label: "Behind / teaser" },
 ];
 const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
   "Official / Challenge": "official",
+  "Official / challenge": "official",
   Stage: "stage",
   Variety: "variety",
   "Behind / Teaser": "behind",
+  "Behind / teaser": "behind",
 };
 const SHORTS_BUCKET_COLORS: Record<Exclude<ShortsBucket, "all">, string> = {
   official: "#7e22ce",
@@ -308,10 +311,10 @@ export function MobileView({
       ? { key: "bucket", label: bucketExclude ? `-${bucketLabel}` : bucketLabel, except: bucketExclude, clear: () => onBucket("all"), toggle: onToggleCategoryExclude }
       : null,
     (section === "contents" || section === "shorts") && playlistFilter
-      ? { key: "playlist", label: `[${playlistFilter}]`, clear: () => onPlaylist(null) }
+      ? { key: "playlist", label: `[${eraPlaylistLabel(playlistFilter)}]`, clear: () => onPlaylist(null) }
       : null,
     section === "contents" && pastPlaylist
-      ? { key: "past-playlist", label: pastPlaylist, clear: () => onPastPlaylist(null) }
+      ? { key: "past-playlist", label: eraPlaylistLabel(pastPlaylist), clear: () => onPastPlaylist(null) }
       : null,
     section === "shorts" && shortsBucket !== "all"
       ? {
@@ -934,7 +937,7 @@ export function MobileView({
           <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
             {ERA_PLAYLISTS.map((item) => (
               <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
-                {item}
+                {eraPlaylistLabel(item)}
               </FilterChip>
             ))}
           </div>
@@ -1188,7 +1191,7 @@ export function MobileView({
             {section === "contents" ? (
               <FilterSection title="8대 카테고리">
                 <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
-                  전체
+                  All
                 </FilterChip>
                 {MOBILE_BUCKETS.map((bucket) => (
                   <FilterChip
@@ -1218,7 +1221,7 @@ export function MobileView({
               <FilterSection title="과거 멤버">
                 {ERA_PLAYLISTS.map((item) => (
                   <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
-                    {item}
+                    {eraPlaylistLabel(item)}
                   </FilterChip>
                 ))}
               </FilterSection>
@@ -1227,11 +1230,11 @@ export function MobileView({
             {(section === "contents" || section === "shorts") && pastScopeVisible ? (
               <FilterSection title="빠른 재생목록">
                 <FilterChip active={playlistFilter === null} onClick={() => onPlaylist(null)}>
-                  전체
+                  All
                 </FilterChip>
                 {ERA_PLAYLISTS.map((item) => (
                   <FilterChip key={item} active={playlistFilter === item} onClick={() => onPlaylist(item)}>
-                    [{item}]
+                    [{eraPlaylistLabel(item)}]
                   </FilterChip>
                 ))}
               </FilterSection>
@@ -1844,7 +1847,7 @@ function categoryKind(video: Video, section: SectionTab): { label: string; color
   if (section === "berriz") return { label: "Berriz", color: "#be123c" };
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
-    const label = MOBILE_SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
+    const label = MOBILE_SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / challenge";
     return { label, color: SHORTS_BUCKET_COLORS[bucket] ?? "#7e22ce" };
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
