@@ -181,6 +181,13 @@ export type NoticePost = {
 
 export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "music" | "awards";
 
+export function sectionListTitle(section: SectionTab) {
+  if (section === "shorts") return "Shorts";
+  if (section === "youtube") return "Youtube live";
+  if (section === "berriz") return "Berriz live";
+  return "Contents";
+}
+
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
 export const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
@@ -4796,7 +4803,7 @@ export function Gallery({
           <div className="archive-video-panel">
             <ArchiveSectionHead
               tone="video"
-              title={section === "shorts" ? "쇼츠 아카이브" : section === "youtube" ? "Youtube live 아카이브" : section === "berriz" ? "Berriz live 아카이브" : "동영상 아카이브"}
+              title={sectionListTitle(section)}
             />
           </div>
         ) : null}

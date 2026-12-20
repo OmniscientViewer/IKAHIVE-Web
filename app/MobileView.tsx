@@ -32,6 +32,7 @@ import {
   type GroupFilter,
   type NoticePost,
   type SectionTab,
+  sectionListTitle,
   type SortOrder,
   type Video,
 } from "./gallery";
@@ -1074,7 +1075,7 @@ export function MobileView({
         ) : showingNotices ? (
           <>
           <div className="archive-video-panel">
-            <ArchiveSectionHead tone="video" title="동영상 아카이브" />
+            <ArchiveSectionHead tone="video" title={sectionListTitle(section)} />
           </div>
           {listNotices.length === 0 ? (
             <p className="py-16 text-center text-[13px] text-slate-400">조건에 맞는 공지가 없습니다.</p>
@@ -1114,7 +1115,7 @@ export function MobileView({
         <div className="archive-video-panel">
           <ArchiveSectionHead
             tone="video"
-            title={section === "shorts" ? "쇼츠 아카이브" : section === "youtube" ? "Youtube live 아카이브" : section === "berriz" ? "Berriz live 아카이브" : "동영상 아카이브"}
+            title={sectionListTitle(section)}
           />
         </div>
         {recentOnly ? (
