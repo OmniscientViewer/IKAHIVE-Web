@@ -5,6 +5,12 @@ import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
+import {
+  RegularCommentSection,
+  ShortsCommentButton,
+  ShortsCommentDrawer,
+  useVideoComments,
+} from "./comments";
 
 const MobileView = dynamic(() => import("./MobileView").then((mod) => mod.MobileView), {
   loading: () => <div className="min-h-[100dvh] bg-[#11131F]" />,
@@ -1908,10 +1914,12 @@ export function Gallery({
   const [playing, setPlaying] = useState<Video | null>(
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
+  const videoComments = useVideoComments(playing?.video_id ?? null);
   const [shortsLandscape, setShortsLandscape] = useState(() =>
     Boolean(initialContent && isShortVideo(initialContent) && titleLooksLandscape(initialContent.title)),
   );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
+  const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
@@ -2188,6 +2196,7 @@ export function Gallery({
 
   useEffect(() => {
     setShortsDetailsOpen(false);
+    setShortsCommentsOpen(false);
     setRegularDetailsOpen(false);
     setShortsStarted(false);
     setShortsMetaVisible(false);
@@ -2204,7 +2213,7 @@ export function Gallery({
       const frame = playerHostRef.current?.querySelector("iframe");
       if (frame) frame.style.pointerEvents = interactive ? "" : "none";
     };
-    if (!playing || !playerActive || regularDetailsOpen) {
+    if (!playing || !playerActive || regularDetailsOpen || shortsCommentsOpen) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
       setPlayerChromeVisible(true);
       setPlayerHoverShield(false);
@@ -2258,7 +2267,7 @@ export function Gallery({
       window.removeEventListener("touchmove", revealChrome);
       setFrameInteractive(true);
     };
-  }, [playing, section, isMobileViewport, playerActive, regularDetailsOpen]);
+  }, [playing, section, isMobileViewport, playerActive, regularDetailsOpen, shortsCommentsOpen]);
 
   useEffect(() => {
     const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
@@ -2366,7 +2375,12 @@ export function Gallery({
     }
 
     loadYoutubeApi().then((YT) => {
-      if (cancelled || !playerHostRef.current) return;
+      const mountPlayer = (attempt = 0) => {
+      if (cancelled) return;
+      if (!playerHostRef.current) {
+        if (attempt < 40) window.setTimeout(() => mountPlayer(attempt + 1), 50);
+        return;
+      }
       const host = playerHostRef.current;
       const playerMounted = Boolean(host.querySelector("#archive-youtube-player, iframe"));
       if (youtubeRef.current && playerMounted) {
@@ -2468,6 +2482,8 @@ export function Gallery({
         },
       });
       if (cancelled) destroyPlayer();
+      };
+      mountPlayer();
     });
 
     return () => {
@@ -3841,7 +3857,13 @@ export function Gallery({
                     aria-label="상세 설명"
                     aria-pressed={shortsDetailsOpen}
                     title="상세 설명"
-                    onClick={() => setShortsDetailsOpen((open) => !open)}
+                    onClick={() =>
+                      setShortsDetailsOpen((open) => {
+                        const next = !open;
+                        if (next) setShortsCommentsOpen(false);
+                        return next;
+                      })
+                    }
                     className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
                   >
                     ⋮
@@ -3859,6 +3881,17 @@ export function Gallery({
                     <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">좋아요</span>
                   </button>
+                  <ShortsCommentButton
+                    count={videoComments.comments.length}
+                    open={shortsCommentsOpen}
+                    onClick={() => {
+                      setShortsCommentsOpen((open) => {
+                        const next = !open;
+                        if (next) setShortsDetailsOpen(false);
+                        return next;
+                      });
+                    }}
+                  />
                   <button
                     type="button"
                     aria-label="링크 복사"
@@ -3905,6 +3938,15 @@ export function Gallery({
                 </div>
                 </div>
                 </div>
+                {shortsCommentsOpen ? (
+                  <ShortsCommentDrawer
+                    comments={videoComments.comments}
+                    sessionId={videoComments.sessionId}
+                    onAdd={videoComments.addComment}
+                    onRemove={videoComments.removeComment}
+                    onClose={() => setShortsCommentsOpen(false)}
+                  />
+                ) : null}
                 {shortsDetailsOpen ? (
                   <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
                     <PlayerInfoPanel
@@ -3924,7 +3966,7 @@ export function Gallery({
               className={
                 section === "shorts"
                   ? "cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#11131F] px-4 py-8"
-                  : `cinema-player-modal fixed inset-0 z-50 flex items-center overflow-x-auto overflow-y-hidden bg-[#11131F] p-4 ${
+                  : `cinema-player-modal fixed inset-0 z-50 flex items-start overflow-x-auto overflow-y-auto bg-[#11131F] p-4 ${
                       regularDetailsOpen ? "justify-start" : "justify-center"
                     }`
               }
@@ -3933,7 +3975,7 @@ export function Gallery({
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack mx-auto flex flex-col"
+                    : "cinema-player-stack mx-auto my-auto flex flex-col"
                 }
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
@@ -4074,6 +4116,15 @@ export function Gallery({
                   />
                 </div>
                 )}
+                {section === "shorts" ? null : (
+                  <RegularCommentSection
+                    className="cinema-player-frame w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px]"
+                    comments={videoComments.comments}
+                    sessionId={videoComments.sessionId}
+                    onAdd={videoComments.addComment}
+                    onRemove={videoComments.removeComment}
+                  />
+                )}
                 </div>
                 {section === "shorts" || !regularDetailsOpen ? null : (
                   <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
@@ -4127,6 +4178,18 @@ export function Gallery({
                       </button>
                       <button
                         type="button"
+                        aria-label="댓글"
+                        aria-pressed={shortsCommentsOpen}
+                        title="댓글"
+                        onClick={() => setShortsCommentsOpen((open) => !open)}
+                        className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
+                          shortsCommentsOpen ? "is-active" : ""
+                        }`}
+                      >
+                        댓글 {videoComments.comments.length > 0 ? videoComments.comments.length : ""}
+                      </button>
+                      <button
+                        type="button"
                         aria-label="나중에 볼 동영상"
                         aria-pressed={watchLaterSet.has(playing.video_id)}
                         title="나중에 볼 동영상"
@@ -4174,6 +4237,14 @@ export function Gallery({
                         다음 영상 ›
                       </button>
                     </div>
+                    {shortsCommentsOpen ? (
+                      <RegularCommentSection
+                        comments={videoComments.comments}
+                        sessionId={videoComments.sessionId}
+                        onAdd={videoComments.addComment}
+                        onRemove={videoComments.removeComment}
+                      />
+                    ) : null}
                     </div>
                   ) : null}
                 </div>

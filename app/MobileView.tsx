@@ -33,6 +33,12 @@ import {
   type Video,
 } from "./gallery";
 import { SafeThumbnail } from "./SafeThumbnail";
+import {
+  MobileShortsCommentPanel,
+  RegularCommentSection,
+  ShortsCommentButton,
+  useVideoComments,
+} from "./comments";
 
 const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
@@ -259,6 +265,8 @@ export function MobileView({
   const [miniPlayer, setMiniPlayer] = useState(false);
   const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
+  const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
+  const videoComments = useVideoComments(playing?.video_id ?? null);
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
   const [pipPos, setPipPos] = useState({ x: 12, y: 12 });
@@ -270,7 +278,7 @@ export function MobileView({
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible || regularDetailsOpen;
-  const shortsChromeVisible = playerChromeVisible || shortsDetailsOpen;
+  const shortsChromeVisible = playerChromeVisible || shortsDetailsOpen || shortsCommentsOpen;
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
   const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
@@ -312,6 +320,7 @@ export function MobileView({
   useEffect(() => {
     setRegularDetailsOpen(false);
     setShortsDetailsOpen(false);
+    setShortsCommentsOpen(false);
   }, [playing?.video_id]);
 
   useEffect(() => {
@@ -701,6 +710,12 @@ export function MobileView({
                     <span className="fav-star-tip">YouTube 보기</span>
                   </a>
                 }
+              />
+              <RegularCommentSection
+                comments={videoComments.comments}
+                sessionId={videoComments.sessionId}
+                onAdd={videoComments.addComment}
+                onRemove={videoComments.removeComment}
               />
               <div className="mt-3">
                 <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
@@ -1228,6 +1243,7 @@ export function MobileView({
             }}
             onClose={onClosePlayer}
           />
+          <div className="flex min-h-0 flex-1 flex-col">
           <section className="relative flex min-h-0 flex-1 items-center justify-center">
             <div
               ref={playerHostRef}
@@ -1260,7 +1276,13 @@ export function MobileView({
                 aria-label="상세 설명"
                 aria-pressed={shortsDetailsOpen}
                 title="상세 설명"
-                onClick={() => setShortsDetailsOpen((open) => !open)}
+                onClick={() =>
+                  setShortsDetailsOpen((open) => {
+                    const next = !open;
+                    if (next) setShortsCommentsOpen(false);
+                    return next;
+                  })
+                }
                 className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
               >
                 ⋮
@@ -1278,6 +1300,17 @@ export function MobileView({
                 <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                 <span className="fav-star-tip">좋아요</span>
               </button>
+              <ShortsCommentButton
+                count={videoComments.comments.length}
+                open={shortsCommentsOpen}
+                onClick={() =>
+                  setShortsCommentsOpen((open) => {
+                    const next = !open;
+                    if (next) setShortsDetailsOpen(false);
+                    return next;
+                  })
+                }
+              />
               <button
                 type="button"
                 aria-label="링크 복사"
@@ -1342,6 +1375,16 @@ export function MobileView({
               </aside>
             ) : null}
           </section>
+          {shortsCommentsOpen ? (
+            <MobileShortsCommentPanel
+              comments={videoComments.comments}
+              sessionId={videoComments.sessionId}
+              onAdd={videoComments.addComment}
+              onRemove={videoComments.removeComment}
+              onClose={() => setShortsCommentsOpen(false)}
+            />
+          ) : null}
+          </div>
         </div>
       ) : null}
 
