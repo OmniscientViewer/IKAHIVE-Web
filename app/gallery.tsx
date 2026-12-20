@@ -1974,6 +1974,8 @@ export function Gallery({
   const playingRef = useRef<Video | null>(playing);
   const resumeRef = useRef<string | null>(null);
   const resumedForRef = useRef<string | null>(null);
+  const previewStartRef = useRef(0);
+  const skipSavedResumeRef = useRef(false);
 
   playingRef.current = playing;
   const sectionRef = useRef(section);
@@ -2522,6 +2524,12 @@ export function Gallery({
 
     function resumeIfNeeded(player: YoutubePlayer, attempt = 0) {
       if (resumedForRef.current === videoId && attempt === 0) return;
+      if (skipSavedResumeRef.current) {
+        const startAt = previewStartRef.current;
+        if (startAt > 0) player.seekTo(startAt, true);
+        resumedForRef.current = videoId;
+        return;
+      }
       const saved = readJson<ProgressMap>(PROGRESS_KEY, {})[videoId];
       if (!saved || saved.time < 5) return;
       const duration = player.getDuration() || saved.duration;
@@ -2578,6 +2586,7 @@ export function Gallery({
       playerNode.style.width = "100%";
       playerNode.style.height = "100%";
       mount.appendChild(playerNode);
+      const previewStart = previewStartRef.current;
       youtubeRef.current = new YT.Player(playerNode, {
         videoId,
         width: "100%",
@@ -2593,6 +2602,7 @@ export function Gallery({
           enablejsapi: 1,
           cc_load_policy: 0,
           fs: isMobileViewport ? 0 : 1,
+          ...(previewStart > 0 ? { start: previewStart } : {}),
         },
         events: {
           onReady: (event) => {
@@ -3370,6 +3380,9 @@ export function Gallery({
   }
 
   function playVideo(video: Video) {
+    const previewStart = takePreviewHandoff(video.video_id);
+    previewStartRef.current = previewStart;
+    skipSavedResumeRef.current = previewStart > 0;
     stopActiveHoverPreview?.();
     const opening = !playingRef.current;
     resumeRef.current = video.video_id;
@@ -4836,6 +4849,10 @@ export function Gallery({
 }
 
 let stopActiveHoverPreview: (() => void) | null = null;
+let previewSessionMuted = true;
+let activePreviewVideoId: string | null = null;
+let activePreviewElapsed = 0;
+let previewHandoff: { videoId: string; start: number } | null = null;
 
 function claimHoverPreview(stop: () => void) {
   if (stopActiveHoverPreview && stopActiveHoverPreview !== stop) {
@@ -4848,23 +4865,66 @@ function releaseHoverPreview(stop: () => void) {
   if (stopActiveHoverPreview === stop) stopActiveHoverPreview = null;
 }
 
-function previewEmbedUrl(videoId: string) {
-  const origin = typeof window === "undefined" ? "" : encodeURIComponent(window.location.origin);
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&loop=0&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=${origin}`;
+function takePreviewHandoff(videoId: string) {
+  if (activePreviewVideoId !== videoId || activePreviewElapsed <= 0) {
+    previewHandoff = null;
+    return 0;
+  }
+  const start = Math.min(20, Math.max(0, Math.floor(activePreviewElapsed)));
+  previewHandoff = { videoId, start };
+  return start;
 }
 
-function postPreviewCommand(iframe: HTMLIFrameElement | null, func: "mute" | "unMute" | "setVolume") {
+function previewEmbedUrl(videoId: string) {
+  const origin = typeof window === "undefined" ? "" : encodeURIComponent(window.location.origin);
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&loop=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin=${origin}`;
+}
+
+function postPreviewCommand(
+  iframe: HTMLIFrameElement | null,
+  func: "mute" | "unMute" | "setVolume" | "loadModule" | "unloadModule" | "setOption",
+  args: unknown[] = [],
+) {
   if (!iframe?.contentWindow) return;
-  const args = func === "setVolume" ? [100] : [];
+  const payloadArgs = func === "setVolume" && args.length === 0 ? [100] : args;
   iframe.contentWindow.postMessage(
-    JSON.stringify({ event: "command", func, args }),
+    JSON.stringify({ event: "command", func, args: payloadArgs }),
     "https://www.youtube-nocookie.com",
   );
+}
+
+function applyPreviewCaptions(iframe: HTMLIFrameElement | null, enabled: boolean) {
+  if (enabled) {
+    postPreviewCommand(iframe, "loadModule", ["captions"]);
+    postPreviewCommand(iframe, "setOption", ["captions", "reload", true]);
+    postPreviewCommand(iframe, "setOption", ["captions", "track", { languageCode: "ko" }]);
+    return;
+  }
+  postPreviewCommand(iframe, "setOption", ["captions", "track", {}]);
+  postPreviewCommand(iframe, "unloadModule", ["captions"]);
+}
+
+function readPreviewMessage(data: unknown): { currentTime?: number } | null {
+  if (!data) return null;
+  try {
+    const parsed = typeof data === "string" ? (JSON.parse(data) as { event?: string; info?: { currentTime?: number } }) : (data as { event?: string; info?: { currentTime?: number } });
+    if (parsed?.event === "infoDelivery" && typeof parsed.info?.currentTime === "number") {
+      return { currentTime: parsed.info.currentTime };
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 function destroyPreviewIframe(iframe: HTMLIFrameElement | null) {
   if (!iframe) return;
   iframe.src = "";
+}
+
+function stopPreviewControlEvent(event: { preventDefault: () => void; stopPropagation: () => void }) {
+  event.preventDefault();
+  event.stopPropagation();
 }
 
 function HoverPreviewThumb({
@@ -4885,10 +4945,16 @@ function HoverPreviewThumb({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const hoverTimerRef = useRef<number | null>(null);
   const stopTimerRef = useRef<number | null>(null);
+  const progressTimerRef = useRef<number | null>(null);
+  const startedAtRef = useRef(0);
+  const currentTimeRef = useRef<number | null>(null);
   const [previewing, setPreviewing] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [captionsOn, setCaptionsOn] = useState(false);
+  const [previewProgress, setPreviewProgress] = useState(0);
   const previewingRef = useRef(false);
   const mutedRef = useRef(true);
+  const captionsRef = useRef(false);
 
   const clearTimers = useCallback(() => {
     if (hoverTimerRef.current != null) {
@@ -4899,6 +4965,17 @@ function HoverPreviewThumb({
       window.clearTimeout(stopTimerRef.current);
       stopTimerRef.current = null;
     }
+    if (progressTimerRef.current != null) {
+      window.clearInterval(progressTimerRef.current);
+      progressTimerRef.current = null;
+    }
+  }, []);
+
+  const syncPreviewClock = useCallback(() => {
+    const wall = startedAtRef.current ? (Date.now() - startedAtRef.current) / 1000 : 0;
+    const elapsed = Math.min(20, Math.max(0, currentTimeRef.current ?? wall));
+    activePreviewElapsed = elapsed;
+    setPreviewProgress((elapsed / 20) * 100);
   }, []);
 
   const stopPreview = useCallback(() => {
@@ -4906,20 +4983,35 @@ function HoverPreviewThumb({
     destroyPreviewIframe(iframeRef.current);
     iframeRef.current = null;
     previewingRef.current = false;
-    mutedRef.current = true;
+    captionsRef.current = false;
+    currentTimeRef.current = null;
+    startedAtRef.current = 0;
+    if (activePreviewVideoId === video.video_id) {
+      activePreviewVideoId = null;
+      activePreviewElapsed = 0;
+    }
     setPreviewing(false);
-    setMuted(true);
+    setCaptionsOn(false);
+    setPreviewProgress(0);
     releaseHoverPreview(stopPreview);
-  }, [clearTimers]);
+  }, [clearTimers, video.video_id]);
 
   const startPreview = useCallback(() => {
     claimHoverPreview(stopPreview);
     previewingRef.current = true;
-    mutedRef.current = true;
-    setMuted(true);
+    mutedRef.current = previewSessionMuted;
+    captionsRef.current = false;
+    currentTimeRef.current = null;
+    startedAtRef.current = Date.now();
+    activePreviewVideoId = video.video_id;
+    activePreviewElapsed = 0;
+    setMuted(previewSessionMuted);
+    setCaptionsOn(false);
+    setPreviewProgress(0);
     setPreviewing(true);
     stopTimerRef.current = window.setTimeout(stopPreview, 20000);
-  }, [stopPreview]);
+    progressTimerRef.current = window.setInterval(syncPreviewClock, 100);
+  }, [stopPreview, syncPreviewClock, video.video_id]);
 
   useEffect(() => {
     return () => {
@@ -4927,7 +5019,24 @@ function HoverPreviewThumb({
     };
   }, [stopPreview]);
 
+  useEffect(() => {
+    if (!previewing) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== "https://www.youtube-nocookie.com" && event.origin !== "https://www.youtube.com") return;
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      const info = readPreviewMessage(event.data);
+      if (!info || info.currentTime == null) return;
+      currentTimeRef.current = info.currentTime;
+      syncPreviewClock();
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+    };
+  }, [previewing, syncPreviewClock]);
+
   const applyMute = useCallback((nextMuted: boolean) => {
+    previewSessionMuted = nextMuted;
     mutedRef.current = nextMuted;
     setMuted(nextMuted);
     const iframe = iframeRef.current;
@@ -4940,13 +5049,29 @@ function HoverPreviewThumb({
     }, 160);
   }, []);
 
+  const applyCaptions = useCallback((nextOn: boolean) => {
+    captionsRef.current = nextOn;
+    setCaptionsOn(nextOn);
+    applyPreviewCaptions(iframeRef.current, nextOn);
+    window.setTimeout(() => {
+      if (!previewingRef.current) return;
+      applyPreviewCaptions(iframeRef.current, captionsRef.current);
+    }, 180);
+  }, []);
+
   const onPreviewLoad = useCallback(() => {
     const iframe = iframeRef.current;
     iframe?.contentWindow?.postMessage(
       JSON.stringify({ event: "listening", id: video.video_id, channel: "widget" }),
       "https://www.youtube-nocookie.com",
     );
-    postPreviewCommand(iframe, "mute");
+    if (mutedRef.current) {
+      postPreviewCommand(iframe, "mute");
+    } else {
+      postPreviewCommand(iframe, "setVolume");
+      postPreviewCommand(iframe, "unMute");
+    }
+    if (captionsRef.current) applyPreviewCaptions(iframe, true);
   }, [video.video_id]);
 
   return (
@@ -4999,29 +5124,50 @@ function HoverPreviewThumb({
       ) : null}
       <WatchProgress ratio={ratio} color={progressColor} />
       {previewing ? (
-        <span
-          role="button"
-          tabIndex={0}
-          className="hover-preview-mute"
-          aria-label={muted ? "미리보기 소리 켜기" : "미리보기 소리 끄기"}
-          onMouseDown={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-          }}
-          onClick={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            applyMute(!mutedRef.current);
-          }}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            event.stopPropagation();
-            applyMute(!mutedRef.current);
-          }}
-        >
-          {muted ? "[🔇]" : "[🔊]"}
-        </span>
+        <>
+          <span className="hover-preview-controls">
+            <span
+              role="button"
+              tabIndex={0}
+              className="hover-preview-ctl"
+              aria-label={muted ? "미리보기 소리 켜기" : "미리보기 소리 끄기"}
+              onMouseDown={stopPreviewControlEvent}
+              onClick={(event) => {
+                stopPreviewControlEvent(event);
+                applyMute(!mutedRef.current);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                stopPreviewControlEvent(event);
+                applyMute(!mutedRef.current);
+              }}
+            >
+              {muted ? "[🔇]" : "[🔊]"}
+            </span>
+            <span
+              role="button"
+              tabIndex={0}
+              className={`hover-preview-ctl ${captionsOn ? "is-on" : ""}`}
+              aria-label={captionsOn ? "미리보기 자막 끄기" : "미리보기 자막 켜기"}
+              aria-pressed={captionsOn}
+              onMouseDown={stopPreviewControlEvent}
+              onClick={(event) => {
+                stopPreviewControlEvent(event);
+                applyCaptions(!captionsRef.current);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                stopPreviewControlEvent(event);
+                applyCaptions(!captionsRef.current);
+              }}
+            >
+              [CC]
+            </span>
+          </span>
+          <span className="hover-preview-progress" aria-hidden="true">
+            <span style={{ width: `${previewProgress}%` }} />
+          </span>
+        </>
       ) : null}
     </div>
   );

@@ -1534,27 +1534,58 @@ select {
   opacity: 0;
 }
 
-.hover-preview-mute {
+.hover-preview-controls {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   z-index: 4;
   display: inline-flex;
   align-items: center;
+  gap: 0.18rem;
+  padding: 0.16rem;
+  border-radius: 9999px;
+  background: rgb(8 10 18 / 0.52);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.hover-preview-ctl {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  min-width: 2.35rem;
-  height: 2.35rem;
-  padding: 0 0.34rem;
+  min-width: 2.15rem;
+  height: 1.7rem;
+  padding: 0 0.28rem;
   border: 0;
   border-radius: 9999px;
-  background: rgb(0 0 0 / 0.55);
+  background: transparent;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   line-height: 1;
   letter-spacing: -0.06em;
-  backdrop-filter: blur(8px);
   cursor: pointer;
   user-select: none;
+}
+
+.hover-preview-ctl.is-on {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.hover-preview-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: 2px;
+  background: rgb(255 255 255 / 0.22);
+  pointer-events: none;
+}
+
+.hover-preview-progress > span {
+  display: block;
+  height: 100%;
+  background: #ff0033;
 }
 
 #archive-youtube-player,
