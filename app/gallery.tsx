@@ -1914,7 +1914,6 @@ export function Gallery({
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
-  const [shortsEmbedAutoplay, setShortsEmbedAutoplay] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
   const [playerChromeVisible, setPlayerChromeVisible] = useState(true);
   const [playerHoverShield, setPlayerHoverShield] = useState(false);
@@ -2162,10 +2161,6 @@ export function Gallery({
       if (!player) return;
       if (event.key === " " || event.code === "Space") {
         event.preventDefault();
-        if (sectionRef.current === "shorts" && !isMobileViewport && !shortsPlayRequestedRef.current) {
-          startShortsPlayback();
-          return;
-        }
         try {
           if (player.getPlayerState() === 1) player.pauseVideo();
           else player.playVideo();
@@ -2195,7 +2190,6 @@ export function Gallery({
     setShortsDetailsOpen(false);
     setRegularDetailsOpen(false);
     setShortsStarted(false);
-    setShortsEmbedAutoplay(false);
     setShortsMetaVisible(false);
     setPlayerChromeVisible(true);
     setPlayerHoverShield(false);
@@ -2206,13 +2200,11 @@ export function Gallery({
   }, [playing?.video_id]);
 
   useEffect(() => {
-    const shortsWaiting =
-      section === "shorts" && !isMobileViewport && !shortsStarted;
     const setFrameInteractive = (interactive: boolean) => {
       const frame = playerHostRef.current?.querySelector("iframe");
       if (frame) frame.style.pointerEvents = interactive ? "" : "none";
     };
-    if (!playing || !playerActive || shortsWaiting || regularDetailsOpen) {
+    if (!playing || !playerActive || regularDetailsOpen) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
       setPlayerChromeVisible(true);
       setPlayerHoverShield(false);
@@ -2266,7 +2258,7 @@ export function Gallery({
       window.removeEventListener("touchmove", revealChrome);
       setFrameInteractive(true);
     };
-  }, [playing, section, isMobileViewport, shortsStarted, playerActive, regularDetailsOpen]);
+  }, [playing, section, isMobileViewport, playerActive, regularDetailsOpen]);
 
   useEffect(() => {
     const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
@@ -2377,24 +2369,13 @@ export function Gallery({
       if (cancelled || !playerHostRef.current) return;
       const host = playerHostRef.current;
       const playerMounted = Boolean(host.querySelector("#archive-youtube-player, iframe"));
-      const shortsPlayback = sectionRef.current === "shorts";
       if (youtubeRef.current && playerMounted) {
-        if (shortsPlayback && shortsPlayRequestedRef.current) {
-          try {
-            youtubeRef.current.destroy();
-          } catch {
-            /* player already gone */
-          }
-          youtubeRef.current = null;
-        } else {
-          youtubeRef.current.loadVideoById(videoId);
-          if (shortsPlayback) youtubeRef.current.pauseVideo();
-          else youtubeRef.current.playVideo();
-          window.setTimeout(() => {
-            if (!cancelled && youtubeRef.current) resumeIfNeeded(youtubeRef.current);
-          }, 450);
-          return;
-        }
+        youtubeRef.current.loadVideoById(videoId);
+        youtubeRef.current.playVideo();
+        window.setTimeout(() => {
+          if (!cancelled && youtubeRef.current) resumeIfNeeded(youtubeRef.current);
+        }, 450);
+        return;
       }
       if (youtubeRef.current && !playerMounted) {
         try {
@@ -2417,8 +2398,7 @@ export function Gallery({
         height: "100%",
         host: "https://www.youtube-nocookie.com",
         playerVars: {
-          autoplay:
-            sectionRef.current === "shorts" ? (shortsPlayRequestedRef.current ? 1 : 0) : 1,
+          autoplay: 1,
           loop: 0,
           rel: 0,
           playsinline: 1,
@@ -2440,8 +2420,7 @@ export function Gallery({
               frame.setAttribute("playsinline", "1");
               frame.style.pointerEvents = playerChromeVisibleRef.current ? "" : "none";
             }
-            if (sectionRef.current !== "shorts") event.target.playVideo();
-            else if (shortsPlayRequestedRef.current) event.target.playVideo();
+            event.target.playVideo();
             resumeIfNeeded(event.target);
             const active = document.activeElement;
             if (active instanceof HTMLElement) active.blur();
@@ -2451,14 +2430,6 @@ export function Gallery({
             if (cancelled) return;
             const pcShorts = sectionRef.current === "shorts" && !isMobileViewport;
             if (event.data === YT.PlayerState.PLAYING && youtubeRef.current) {
-              if (pcShorts && !shortsPlayRequestedRef.current) {
-                try {
-                  youtubeRef.current.pauseVideo();
-                } catch {
-                  /* player already gone */
-                }
-                return;
-              }
               if (sectionRef.current === "shorts") setShortsStarted(true);
               setPlayerActive(true);
               const active = document.activeElement;
@@ -2502,7 +2473,7 @@ export function Gallery({
     return () => {
       cancelled = true;
     };
-  }, [playing, isMobileViewport, viewReady, section, playerFrameKey, shortsEmbedAutoplay]);
+  }, [playing, isMobileViewport, viewReady, section, playerFrameKey]);
 
   useEffect(() => {
     if (!playing) return;
@@ -2512,12 +2483,7 @@ export function Gallery({
       try {
         const time = player.getCurrentTime();
         const duration = player.getDuration() || playing.duration || 0;
-        if (
-          sectionRef.current === "shorts" &&
-          !isMobileViewport &&
-          shortsPlayRequestedRef.current &&
-          duration > 0
-        ) {
+        if (sectionRef.current === "shorts" && !isMobileViewport && duration > 0) {
           const looped =
             shortsLastTimeRef.current > Math.max(0.8, duration - 0.9) && time < 0.45;
           if (player.getPlayerState() === 0 || time >= duration - 0.18 || looped) {
@@ -3093,26 +3059,9 @@ export function Gallery({
     setPlayerChromeVisible(true);
     try {
       youtubeRef.current?.pauseVideo();
-      youtubeRef.current?.seekTo(0, true);
     } catch {
       /* player already gone */
     }
-  }
-
-  function startShortsPlayback() {
-    shortsPlayRequestedRef.current = true;
-    setShortsStarted(true);
-    setShortsEmbedAutoplay(true);
-    setShortsMetaVisible(true);
-    setPlayerChromeVisible(true);
-    try {
-      youtubeRef.current?.seekTo(0, true);
-      youtubeRef.current?.playVideo();
-    } catch {
-      /* player not ready */
-    }
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    playerHostRef.current?.querySelector("iframe")?.blur();
   }
 
   function playAdjacent(step: number) {
@@ -3864,32 +3813,15 @@ export function Gallery({
                   </div>
                 <div className="flex items-end gap-4">
                 <div className="shorts-portrait-player relative aspect-[9/16] h-[76vh] max-h-[720px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
-                  {shortsStarted ? null : (
-                    <SafeThumbnail
-                      videoId={playing.video_id}
-                      src={playing.thumbnail_url}
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  )}
                   <div
                     ref={playerHostRef}
                     title={playing.title}
-                    className={`relative h-full w-full ${shortsStarted ? "" : "pointer-events-none opacity-0"}`}
+                    className="relative h-full w-full"
                     onPointerDown={() => {
                       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                     }}
                   />
-                  {shortsStarted ? null : (
-                    <button
-                      type="button"
-                      aria-label="쇼츠 재생"
-                      onClick={startShortsPlayback}
-                      className="absolute inset-0 z-[2] flex items-center justify-center"
-                    >
-                      <span className="shorts-play-btn">▶</span>
-                    </button>
-                  )}
-                  {shortsStarted && (!playerChromeVisible || playerHoverShield) ? (
+                  {!playerChromeVisible || playerHoverShield ? (
                     <div className="absolute inset-0 z-[4]" aria-hidden="true" />
                   ) : null}
                 </div>
@@ -4024,33 +3956,14 @@ export function Gallery({
                       section === "shorts" ? "" : "w-full overflow-hidden rounded-2xl"
                     }`}
                   >
-                    {section === "shorts" && !shortsStarted ? (
-                      <SafeThumbnail
-                        videoId={playing.video_id}
-                        src={playing.thumbnail_url}
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                    ) : null}
                     <div
                       ref={playerHostRef}
                       title={playing.title}
-                      className={`relative h-full w-full ${
-                        section === "shorts" && !shortsStarted ? "pointer-events-none opacity-0" : ""
-                      }`}
+                      className="relative h-full w-full"
                       onPointerDown={() => {
                         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                       }}
                     />
-                    {section === "shorts" && !shortsStarted ? (
-                      <button
-                        type="button"
-                        aria-label="쇼츠 재생"
-                        onClick={startShortsPlayback}
-                        className="absolute inset-0 z-[2] flex items-center justify-center"
-                      >
-                        <span className="shorts-play-btn">▶</span>
-                      </button>
-                    ) : null}
                     {!playerChromeVisible || playerHoverShield ? (
                       <div className="absolute inset-0 z-[4]" aria-hidden="true" />
                     ) : null}
