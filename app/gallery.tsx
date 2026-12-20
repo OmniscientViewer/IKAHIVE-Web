@@ -4597,11 +4597,7 @@ export function Gallery({
                 )}
                 </div>
                 {section === "shorts" ? null : (
-                <div
-                  className={`cinema-player-frame mt-2.5 w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px] transition-opacity duration-200 ${
-                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
+                <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px] opacity-100">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4658,13 +4654,10 @@ export function Gallery({
                 )}
                 </div>
                 {section === "shorts" ? (
-                <div
-                  className={`mt-3 w-full transition-opacity duration-200 ${
-                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
+                <div className="mt-3 w-full">
                   {section === "shorts" ? (
                     <div className="space-y-3">
+                  <div className="opacity-100">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4673,7 +4666,12 @@ export function Gallery({
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
                   />
-                    <div className="flex flex-wrap items-center gap-2">
+                  </div>
+                    <div
+                      className={`flex flex-wrap items-center gap-2 transition-opacity duration-200 ${
+                        playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                      }`}
+                    >
                       <button
                         type="button"
                         aria-label="좋아요"

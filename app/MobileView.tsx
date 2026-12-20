@@ -741,11 +741,8 @@ export function MobileView({
           ) : null}
           </div>
           {!miniPlayer && !cinema ? (
-            <div
-              className={`w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-2 pb-3 transition-opacity duration-200 ${
-                regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            >
+            <div className="w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-2 pb-3">
+              <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
                 detailsOpen={regularDetailsOpen}
@@ -767,6 +764,12 @@ export function MobileView({
                   </a>
                 }
               />
+              </div>
+              <div
+                className={`transition-opacity duration-200 ${
+                  regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              >
               <RegularCommentSection
                 comments={videoComments.comments}
                 sessionId={videoComments.sessionId}
@@ -803,6 +806,7 @@ export function MobileView({
                     </li>
                   ))}
                 </ul>
+              </div>
               </div>
             </div>
           ) : null}
