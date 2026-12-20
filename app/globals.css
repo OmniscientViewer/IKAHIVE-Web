@@ -1530,9 +1530,9 @@ select {
 }
 
 .shorts-action-rail .player-fav-btn {
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 17px;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 16px;
   background: rgb(25 28 43 / 0.72);
   backdrop-filter: blur(16px);
 }

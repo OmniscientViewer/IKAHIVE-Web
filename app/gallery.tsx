@@ -2054,7 +2054,6 @@ export function Gallery({
           setSearchOpen(false);
           return;
         }
-        if (playing && sectionRef.current === "shorts") closePlayer("back");
         return;
       }
       if (!playing || isTypingTarget(event.target)) return;
@@ -3687,7 +3686,7 @@ export function Gallery({
                     <PlayerCloseButton onClick={() => closePlayer("back")} />
                   </div>
                 <div className="flex items-end gap-4">
-                <div className="shorts-portrait-player relative aspect-[9/16] h-[84vh] max-h-[820px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
+                <div className="shorts-portrait-player relative aspect-[9/16] h-[76vh] max-h-[740px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
                   {shortsStarted ? null : (
                     <SafeThumbnail
                       videoId={playing.video_id}
@@ -3812,9 +3811,10 @@ export function Gallery({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="유튜브에서 직접 보기"
-                    className="player-fav-btn"
+                    className="youtube-logo-btn player-fav-btn"
                   >
-                    ▶
+                    <YoutubeLogoMark />
+                    <span className="fav-star-tip">YouTube 보기</span>
                   </a>
                   <button
                     type="button"
@@ -3840,7 +3840,7 @@ export function Gallery({
                 </div>
                 </div>
                 {shortsDetailsOpen ? (
-                  <div className="shorts-details-drawer ml-1 h-[84vh] max-h-[820px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
+                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[740px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
                     <PlayerInfoPanel
                       video={playing}
                       section={section}
