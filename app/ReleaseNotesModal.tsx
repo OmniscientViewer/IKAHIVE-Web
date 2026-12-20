@@ -93,7 +93,7 @@ export function ReleaseNotesModal({
                   <h3 className="text-[12px] font-semibold tracking-[0.08em] text-sky-100">{section.heading}</h3>
                   <ul className="mt-2 space-y-2">
                     {section.items.map((item) => (
-                      <li key={`${section.heading}-${item.label}`}>
+                      <li key={`${section.heading}-${item.label}-${item.text}`}>
                         <strong className="font-semibold text-[var(--text)]">{item.label}:</strong> {item.text}
                       </li>
                     ))}

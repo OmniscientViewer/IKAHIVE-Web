@@ -10,17 +10,18 @@ ROOT = Path(__file__).resolve().parent
 NOTES_PATH = ROOT / "data" / "release-notes.json"
 CATALOG_PATH = ROOT / "catalog.json"
 KST = timezone(timedelta(hours=9))
+MAJOR_ADD_THRESHOLD = 20
 
 DISCLAIMER_KO = (
     "IKAHIVE는 IVE와 KiiiKiii의 공식 활동 기록을 체계적으로 보존하고 팬들과 함께 나누기 위해 운영되는 "
-    "Non-Profit Fan Page입니다. 사이트 내 모든 영상 및 미디어의 저작권은 각 소속사(STARSHIP Entertainment), "
+    "Non-Profit Fan Page입니다. 사이트 내 모든 영상 및 미디어의 저작권은 STARSHIP Entertainment, "
     "방송국 및 원저작자에게 있습니다."
 )
 
 DISCLAIMER = (
     "IKAHIVE is a Non-Profit Fan Page created solely for archiving and celebrating "
     "the official activities of IVE and KiiiKiii. All copyrights and media rights "
-    "belong to their respective agencies, broadcasters, and official creators."
+    "belong to STARSHIP Entertainment, broadcasters, and official creators."
 )
 
 SEED_RELEASE = {
@@ -85,12 +86,33 @@ def _load_notes() -> dict:
     return {}
 
 
+def _existing_texts(notes: dict) -> set[str]:
+    texts: set[str] = set()
+    for release in notes.get("releases", []):
+        if not isinstance(release, dict):
+            continue
+        for section in release.get("sections", []):
+            if not isinstance(section, dict):
+                continue
+            for item in section.get("items", []):
+                if isinstance(item, dict) and isinstance(item.get("text"), str):
+                    texts.add(item["text"].strip())
+    return texts
+
+
+def _has_auto_release_for_day(notes: dict, day: str) -> bool:
+    for release in notes.get("releases", []):
+        if isinstance(release, dict) and release.get("version") == "auto" and release.get("period") == day:
+            return True
+    return False
+
+
 def _ensure_seed(notes: dict) -> dict:
     releases = notes.get("releases")
     if not isinstance(releases, list):
         releases = []
     if not any(isinstance(item, dict) and item.get("version") == "v1.0" for item in releases):
-        releases.insert(0, SEED_RELEASE)
+        releases.append(SEED_RELEASE)
     notes["releases"] = releases
     notes["disclaimer_ko"] = DISCLAIMER_KO
     notes["disclaimer"] = DISCLAIMER
@@ -98,46 +120,59 @@ def _ensure_seed(notes: dict) -> dict:
     if not isinstance(status, dict):
         status = {}
     status.setdefault("auto_sync", "24H Auto-Sync Active")
+    status.setdefault("pending_added", 0)
     notes["status"] = status
     return notes
 
 
+def _append_major_collection(notes: dict, day: str, added: int, count: int) -> bool:
+    text = f"신규 영상·라이브 {added}편을 자동 수집해 총 아카이빙 {count}편으로 반영."
+    if text in _existing_texts(notes) or _has_auto_release_for_day(notes, day):
+        return False
+    notes["releases"].insert(
+        0,
+        {
+            "version": "auto",
+            "title": f"자동 수집 업데이트 ({day})",
+            "period": day,
+            "sections": [
+                {
+                    "heading": "[Major Updates · 주요 업데이트]",
+                    "items": [{"label": day, "text": text}],
+                }
+            ],
+        },
+    )
+    return True
+
+
 def sync_release_notes(archive_count: int | None = None) -> dict:
     count = _catalog_count() if archive_count is None else archive_count
-    notes = _ensure_seed(_load_notes())
+    loaded = _load_notes()
+    disclaimer_stale = loaded.get("disclaimer_ko") != DISCLAIMER_KO or loaded.get("disclaimer") != DISCLAIMER
+    notes = _ensure_seed(loaded)
     status = notes["status"]
     previous = status.get("archive_count")
     previous_count = previous if isinstance(previous, int) else None
+    pending = status.get("pending_added")
+    pending_added = pending if isinstance(pending, int) and pending > 0 else 0
     changed = previous_count != count
     missing = not NOTES_PATH.exists()
 
-    if changed or missing:
+    if changed or missing or disclaimer_stale:
         stamp = _now_stamp()
-        status["archive_count"] = count
-        status["updated_at"] = stamp
-        status["auto_sync"] = "24H Auto-Sync Active"
         if previous_count is not None and count > previous_count:
-            added = count - previous_count
+            pending_added += count - previous_count
+        status["archive_count"] = count
+        status["updated_at"] = stamp if changed or missing else status.get("updated_at") or stamp
+        status["auto_sync"] = "24H Auto-Sync Active"
+        status["pending_added"] = pending_added
+        if pending_added >= MAJOR_ADD_THRESHOLD:
             day = stamp[:10].replace("-", ".")
-            notes["releases"].insert(
-                0,
-                {
-                    "version": "auto",
-                    "title": f"자동 업데이트 ({day})",
-                    "period": day,
-                    "sections": [
-                        {
-                            "heading": "[Auto Sync · 자동 수집]",
-                            "items": [
-                                {
-                                    "label": day,
-                                    "text": f"신규 {added}편 반영. 총 아카이빙 {count}편.",
-                                }
-                            ],
-                        }
-                    ],
-                },
-            )
+            if _append_major_collection(notes, day, pending_added, count):
+                status["pending_added"] = 0
+        notes["disclaimer_ko"] = DISCLAIMER_KO
+        notes["disclaimer"] = DISCLAIMER
         NOTES_PATH.parent.mkdir(parents=True, exist_ok=True)
         NOTES_PATH.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"release-notes {count}")

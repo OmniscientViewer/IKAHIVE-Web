@@ -6,6 +6,30 @@
   },
   "releases": [
     {
+      "version": "v1.1",
+      "title": "IKAHIVE 주요 업데이트 (2026.12.20)",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.20",
+              "text": "채널명 전수 동기화 — 협업 영상을 포함해 한국 유튜브 원문 채널명을 아카이브 메타에 일괄 반영."
+            },
+            {
+              "label": "2026.12.20",
+              "text": "업데이트 공지 기능 신설 — 공지에서 개발 노트와 자동 수집 현황을 확인할 수 있게 함."
+            },
+            {
+              "label": "2026.12.20",
+              "text": "모바일 플레이어 구조 개편 — 재생 중인 영상을 끊김 없이 플로팅 팝업으로 줄이고, 드래그 이동과 원탭 복원을 지원."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "v1.0",
       "title": "IKAHIVE(아이카이브) 시스템 구축 및 최적화 개발 노트 (2026.12.19 – 2026.12.20)",
       "period": "2026.12.19 – 2026.12.20",
@@ -47,6 +71,6 @@
       ]
     }
   ],
-  "disclaimer_ko": "IKAHIVE는 IVE와 KiiiKiii의 공식 활동 기록을 체계적으로 보존하고 팬들과 함께 나누기 위해 운영되는 Non-Profit Fan Page입니다. 사이트 내 모든 영상 및 미디어의 저작권은 각 소속사(STARSHIP Entertainment), 방송국 및 원저작자에게 있습니다.",
-  "disclaimer": "IKAHIVE is a Non-Profit Fan Page created solely for archiving and celebrating the official activities of IVE and KiiiKiii. All copyrights and media rights belong to their respective agencies, broadcasters, and official creators."
+  "disclaimer_ko": "IKAHIVE는 IVE와 KiiiKiii의 공식 활동 기록을 체계적으로 보존하고 팬들과 함께 나누기 위해 운영되는 Non-Profit Fan Page입니다. 사이트 내 모든 영상 및 미디어의 저작권은 STARSHIP Entertainment, 방송국 및 원저작자에게 있습니다.",
+  "disclaimer": "IKAHIVE is a Non-Profit Fan Page created solely for archiving and celebrating the official activities of IVE and KiiiKiii. All copyrights and media rights belong to STARSHIP Entertainment, broadcasters, and official creators."
 }
