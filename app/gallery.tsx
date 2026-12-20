@@ -2334,6 +2334,27 @@ export function Gallery({
     return () => window.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
+  function lockEmbedPlaybackParams() {
+    const frames = document.querySelectorAll<HTMLIFrameElement>(
+      '#archive-youtube-player iframe, iframe[src*="youtube-nocookie.com/embed"], iframe[src*="youtube.com/embed"]',
+    );
+    frames.forEach((frame) => {
+      const src = frame.getAttribute("src") || "";
+      if (!src || src === "about:blank") return;
+      try {
+        const url = new URL(src, window.location.origin);
+        const needsLock = url.searchParams.has("playlist") || url.searchParams.get("loop") === "1";
+        if (!needsLock) return;
+        url.searchParams.delete("playlist");
+        url.searchParams.set("loop", "0");
+        url.searchParams.set("rel", "0");
+        frame.src = url.toString();
+      } catch {
+        /* ignore malformed embed urls */
+      }
+    });
+  }
+
   function destroyPlayer() {
     const player = youtubeRef.current;
     youtubeRef.current = null;
@@ -2435,6 +2456,7 @@ export function Gallery({
         youtubeRef.current.playVideo();
         window.setTimeout(() => {
           if (!cancelled && youtubeRef.current) resumeIfNeeded(youtubeRef.current);
+          if (!cancelled) lockEmbedPlaybackParams();
         }, 450);
         return;
       }
@@ -2482,6 +2504,7 @@ export function Gallery({
               frame.setAttribute("playsinline", "1");
               frame.style.pointerEvents = playerChromeVisibleRef.current ? "" : "none";
             }
+            lockEmbedPlaybackParams();
             event.target.playVideo();
             resumeIfNeeded(event.target);
             const active = document.activeElement;
@@ -2504,27 +2527,16 @@ export function Gallery({
             }
             if (event.data === YT.PlayerState.ENDED) {
               saveProgress(videoId, 0, 0, true);
-              if (sectionRef.current === "shorts") {
-                if (pcShorts) stopPcShortsPlayback();
-                else {
-                  try {
-                    youtubeRef.current?.pauseVideo();
-                  } catch {
-                    /* player already gone */
-                  }
-                  setPlayerActive(false);
-                }
+              if (sectionRef.current === "shorts" && pcShorts) {
+                stopPcShortsPlayback();
                 return;
               }
-              const current = playingRef.current;
-              const list = playlistRef.current;
-              if (!current) return;
-              const index = list.findIndex((video) => video.video_id === current.video_id);
-              const next = index >= 0 ? list[index + 1] : null;
-              if (next) {
-                rememberRecent(next.video_id);
-                setPlaying(next);
+              try {
+                youtubeRef.current?.pauseVideo();
+              } catch {
+                /* player already gone */
               }
+              setPlayerActive(false);
             }
           },
         },
@@ -2548,12 +2560,20 @@ export function Gallery({
       try {
         const time = player.getCurrentTime();
         const duration = player.getDuration() || playing.duration || 0;
-        if (sectionRef.current === "shorts" && !isMobileViewport && duration > 0) {
+        if (duration > 0) {
           const looped =
             shortsLastTimeRef.current > Math.max(0.8, duration - 0.9) && time < 0.45;
           if (player.getPlayerState() === 0 || time >= duration - 0.18 || looped) {
             saveProgress(playing.video_id, 0, 0, true);
-            stopPcShortsPlayback();
+            if (sectionRef.current === "shorts" && !isMobileViewport) stopPcShortsPlayback();
+            else {
+              try {
+                player.pauseVideo();
+              } catch {
+                /* player already gone */
+              }
+              setPlayerActive(false);
+            }
             shortsLastTimeRef.current = 0;
             return;
           }
@@ -2563,7 +2583,7 @@ export function Gallery({
       } catch {
         /* player not ready */
       }
-    }, section === "shorts" && !isMobileViewport ? 200 : 500);
+    }, 200);
     return () => window.clearInterval(timer);
   }, [playing, section, isMobileViewport]);
 
