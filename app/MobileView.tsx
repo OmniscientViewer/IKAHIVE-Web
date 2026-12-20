@@ -16,6 +16,7 @@ import {
   VideoMetaLine,
   YoutubeLogoMark,
   CategoryShelf,
+  PlayerHomeLogo,
   type CategoryShelfData,
   type ContentBucket,
   type ContentVideo,
@@ -754,7 +755,7 @@ export function MobileView({
               setHomeRefreshKey((key) => key + 1);
               onLogoHome();
             }}
-            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none text-[15px] font-bold tracking-[0.12em] active:scale-95"
+            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none text-[15px] font-bold tracking-[0.12em] shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
             style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
           >
             IKAHIVE
@@ -1652,16 +1653,7 @@ function MobilePlayerHeader({
         className || "w-full"
       }`}
     >
-      <button
-        type="button"
-        aria-label="홈으로 이동"
-        title="홈으로 이동"
-        onClick={onHome}
-        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white"
-      >
-        <span aria-hidden="true">🏠</span>
-        IKAHIVE
-      </button>
+      <PlayerHomeLogo onClick={onHome} />
       <button
         type="button"
         aria-label={closeLabel}

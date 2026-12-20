@@ -1345,14 +1345,17 @@ export function CategoryShelf({
   if (data.firstTier.length === 0 && data.overflowCount === 0) return null;
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef}>
       <div className="flex w-full items-center gap-2.5 overflow-x-auto">
         {data.firstTier.map((item) => (
           <button
             key={item.name}
             type="button"
             aria-pressed={active === item.name}
-            onClick={() => onSelect(item.name)}
+            onClick={() => {
+              onSelect(item.name);
+              setOpen(false);
+            }}
             className={`glass-pill inline-flex h-8 shrink-0 items-center gap-1.5 px-3 ${
               active === item.name ? "theme-glow-active" : ""
             }`}
@@ -1376,7 +1379,7 @@ export function CategoryShelf({
         ) : null}
       </div>
       {open ? (
-        <div className="absolute top-[calc(100%+0.5rem)] right-0 z-50 max-h-[70vh] w-[min(100%,28rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[#181B2C] p-3 shadow-2xl">
+        <div className="mt-2 max-h-[70vh] w-full overflow-y-auto rounded-2xl border border-white/10 bg-[#181B2C] p-3">
           <div className="flex flex-col gap-2.5">
             {data.sections.map((section) => (
               <section key={section.title} className="rounded-xl border border-white/10 bg-white/5 p-3">
@@ -3424,7 +3427,7 @@ export function Gallery({
           <button
             type="button"
             onClick={resetHomeFromLogo}
-            className="site-logo-stage flex w-[min(100%,40rem)] cursor-pointer select-none flex-col items-center overflow-visible active:scale-95"
+            className="site-logo-stage flex w-[min(100%,40rem)] cursor-pointer select-none flex-col items-center overflow-visible shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
             aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
           >
             <svg className="site-logo-orbit" viewBox="0 0 520 200" aria-hidden="true">
@@ -4849,7 +4852,7 @@ export function PlayerHomeLogo({
       aria-label="홈으로 이동"
       title="홈으로 이동"
       onClick={onClick}
-      className={`player-home-logo ${className.includes("absolute") || className.includes("fixed") ? "" : "relative"} ${className}`}
+      className={`player-home-logo select-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] ${className.includes("absolute") || className.includes("fixed") ? "" : "relative"} ${className}`}
     >
       <span className="player-home-logo-word">IKAHIVE</span>
       <span className="fav-star-tip player-home-tip">홈으로 이동</span>
