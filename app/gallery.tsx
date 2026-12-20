@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
+import { ThemeSwitch } from "./ThemeSwitch";
+import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
@@ -2497,14 +2499,7 @@ export function Gallery({
   useEffect(() => {
     const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
     if (!pcPlayerOpen) return;
-    const previousBody = document.body.style.overflow;
-    const previousHtml = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousBody;
-      document.documentElement.style.overflow = previousHtml;
-    };
+    return lockBodyScroll();
   }, [playing, isMobileViewport]);
 
   useEffect(() => {
@@ -3892,6 +3887,9 @@ export function Gallery({
         className="relative z-10 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
         <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10">
+          <div className="absolute top-3 right-4 z-20 sm:right-6 md:top-5">
+            <ThemeSwitch />
+          </div>
           <button
             type="button"
             onClick={resetHomeFromLogo}
@@ -4328,7 +4326,7 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-hidden bg-[#11131F]">
+            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-hidden overscroll-contain bg-[#11131F]">
               <section
                 className="flex items-end justify-center gap-4"
                 aria-label="재생 중인 쇼츠"
@@ -4459,7 +4457,7 @@ export function Gallery({
                   />
                 ) : null}
                 {shortsDetailsOpen ? (
-                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto">
+                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto overscroll-contain">
                     <PlayerInfoPanel
                       video={playing}
                       section={section}
@@ -4476,8 +4474,8 @@ export function Gallery({
             <div
               className={
                 section === "shorts"
-                  ? "cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#11131F] px-4 py-8"
-                  : `cinema-player-modal fixed inset-0 z-50 flex items-start overflow-x-auto overflow-y-auto bg-[#11131F] p-4 ${
+                  ? "cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#11131F] px-4 py-8"
+                  : `cinema-player-modal fixed inset-0 z-50 flex items-start overflow-x-auto overflow-y-auto overscroll-contain bg-[#11131F] p-4 ${
                       regularDetailsOpen ? "justify-start" : "justify-center"
                     }`
               }
@@ -4638,7 +4636,7 @@ export function Gallery({
                 )}
                 </div>
                 {section === "shorts" || !regularDetailsOpen ? null : (
-                  <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
+                  <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
                       <button

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type { ReleaseNotesData } from "./release-notes";
+import { useBodyScrollLock } from "./scroll-lock";
 
 function formatUpdatedAt(value: string | null, fallback: string | null): string {
   const raw = value || fallback;
@@ -32,6 +33,8 @@ export function ReleaseNotesModal({
   archiveCount: number;
   lastUpdated: string | null;
 }) {
+  useBodyScrollLock(open);
+
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
@@ -78,7 +81,7 @@ export function ReleaseNotesModal({
             ✕
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 text-[13px] leading-7 break-keep text-[var(--text-muted)] sm:px-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 text-[13px] leading-7 break-keep text-[var(--text-muted)] sm:px-5">
           <section className="border-b border-white/10 py-4">
             <p className="rounded-xl border border-sky-200/20 bg-sky-300/8 px-3 py-2 text-[12px] leading-7 text-sky-50">
               총 {total.toLocaleString("ko-KR")}편 · 마지막 자동 업데이트 {updatedAt} · {notes.status.auto_sync}

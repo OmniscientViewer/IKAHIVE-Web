@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { ThemeSwitch } from "./ThemeSwitch";
+import { useBodyScrollLock } from "./scroll-lock";
 import {
   BookmarkMark,
   ClockMark,
@@ -452,15 +454,7 @@ export function MobileView({
     searchInputRef.current?.focus();
   }, [searchOpen]);
 
-  useEffect(() => {
-    const lock = Boolean((stickyPlayer && !miniPlayer) || shortsOpen || filterOpen || sheet);
-    if (!lock) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [stickyPlayer, miniPlayer, shortsOpen, filterOpen, sheet]);
+  useBodyScrollLock(Boolean((stickyPlayer && !miniPlayer) || shortsOpen || filterOpen || sheet));
 
   function shareUrl(videoId: string) {
     const url = new URL(window.location.href);
@@ -525,10 +519,10 @@ export function MobileView({
         <div
           className={
             cinema
-              ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden bg-black"
+              ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
               : miniPlayer
                 ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
-                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto bg-[#11131F]"
+                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           style={
             cinema
@@ -922,6 +916,10 @@ export function MobileView({
           </button>
         </div>
 
+        <div className="flex justify-end">
+          <ThemeSwitch compact />
+        </div>
+
         <div className="flex justify-center overflow-x-auto pb-1">
           <OneUiDock section={section} onSection={onSection} compact />
         </div>
@@ -1169,7 +1167,7 @@ export function MobileView({
       {filterOpen ? (
         <div className="fixed inset-0 z-50">
           <button type="button" aria-label="필터 닫기" className="absolute inset-0 bg-black/45" onClick={() => setFilterOpen(false)} />
-          <div className="absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             <div className="mb-3 flex items-center justify-between">
               <p className="text-[15px] font-semibold">필터</p>
@@ -1486,7 +1484,7 @@ export function MobileView({
               </button>
             </div>
             {shortsDetailsOpen ? (
-              <aside className="absolute top-3 right-16 bottom-3 z-10 w-[min(16rem,calc(100vw-6.5rem))] overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
+              <aside className="absolute top-3 right-16 bottom-3 z-10 w-[min(16rem,calc(100vw-6.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
                   <button

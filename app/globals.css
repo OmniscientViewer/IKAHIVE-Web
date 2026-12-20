@@ -2725,6 +2725,7 @@ select {
   flex-direction: column;
   gap: 0.6rem;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid rgb(255 255 255 / 0.12);
   background: rgb(17 19 31 / 0.96);
   padding: 1.1rem;
@@ -3380,3 +3381,338 @@ select {
 .mobile-back-to-top {
   bottom: calc(4.6rem + env(safe-area-inset-bottom));
 }
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  height: 2.25rem;
+  padding: 0.18rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+  background: rgb(24 29 48 / 0.82);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.theme-switch button {
+  height: 1.85rem;
+  padding: 0 0.7rem;
+  border-radius: 9999px;
+  color: rgb(226 232 240 / 0.82);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.theme-switch button.is-active {
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgb(186 230 253 / 0.18);
+}
+
+.theme-switch.is-compact {
+  height: 2rem;
+}
+
+.theme-switch.is-compact button {
+  height: 1.6rem;
+  padding: 0 0.42rem;
+  font-size: 10px;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --card: rgb(255 255 255 / 0.85);
+  --bg-chip: rgb(255 255 255 / 0.85);
+  --bg-chip-hover: #ffffff;
+  --bg-chip-active: #0f172a;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #475569;
+  --text-on-active: #0f172a;
+  --border: rgb(226 232 240 / 0.8);
+  --header: rgb(255 255 255 / 0.85);
+  --header-line: rgb(226 232 240 / 0.8);
+  --search-bg: rgb(255 255 255 / 0.85);
+  --search-btn: rgb(255 255 255 / 0.85);
+  --shadow-card: 0 8px 24px rgb(15 23 42 / 0.06);
+  --shadow-card-hover: 0 10px 28px rgb(15 23 42 / 0.08);
+  --edge-top: rgb(255 255 255 / 0.9);
+}
+
+html:not(.dark),
+html:not(.dark) body {
+  background: linear-gradient(to bottom, #f4f8ff, #f8fafc, #fff5f9);
+  color: #0f172a;
+}
+
+html:not(.dark) .film-grain {
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+}
+
+html:not(.dark) .ambient-glow {
+  background:
+    radial-gradient(ellipse 52% 48% at 24% 2%, rgb(56 189 248 / 0.18), transparent 70%),
+    radial-gradient(ellipse 52% 48% at 76% 2%, rgb(244 114 182 / 0.16), transparent 70%),
+    radial-gradient(ellipse 62% 46% at 50% -4%, rgb(255 255 255 / 0.55), transparent 72%);
+}
+
+html:not(.dark) .site-logo-wordmark,
+html:not(.dark) .mobile-logo-wordmark {
+  background-image: linear-gradient(90deg, #0284c7 0%, #db2777 100%);
+  filter: none;
+}
+
+html:not(.dark) .site-logo-sub {
+  color: #475569;
+}
+
+html:not(.dark) .theme-switch {
+  border-color: rgb(226 232 240 / 0.9);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
+}
+
+html:not(.dark) .theme-switch button {
+  color: #475569;
+}
+
+html:not(.dark) .theme-switch button.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html:not(.dark) .group-card,
+html:not(.dark) .console-bar,
+html:not(.dark) .surface-card,
+html:not(.dark) .glass-panel,
+html:not(.dark) .series-panel,
+html:not(.dark) .hub-card,
+html:not(.dark) .hub-chart,
+html:not(.dark) .hub-album,
+html:not(.dark) .hub-album-card,
+html:not(.dark) .hub-photo,
+html:not(.dark) .hub-award,
+html:not(.dark) .hub-show {
+  border-color: rgb(226 232 240 / 0.8);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
+  backdrop-filter: blur(24px);
+}
+
+html:not(.dark) .group-tile,
+html:not(.dark) .member-pill,
+html:not(.dark) .series-shelf-pill,
+html:not(.dark) .glass-pill,
+html:not(.dark) .mobile-glass-chip,
+html:not(.dark) .content-bucket-pill,
+html:not(.dark) .oneui-tab,
+html:not(.dark) .icon-tool,
+html:not(.dark) .toolbar-text {
+  color: #0f172a;
+}
+
+html:not(.dark) .group-card,
+html:not(.dark) .console-bar,
+html:not(.dark) .series-shelf-pill,
+html:not(.dark) .glass-pill,
+html:not(.dark) .mobile-glass-chip,
+html:not(.dark) .member-pill.glass-pill,
+html:not(.dark) .oneui-tab {
+  border-color: rgb(226 232 240 / 0.8);
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
+}
+
+html:not(.dark) .oneui-tab {
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.92), rgb(248 250 252 / 0.78)),
+    rgb(255 255 255 / 0.85);
+  color: #0f172a;
+}
+
+html:not(.dark) .series-shelf-count,
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-200,
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-white {
+  color: #475569;
+}
+
+html:not(.dark) .text-\[\#f8fafc\],
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) .site-logo-copy {
+  color: #0f172a;
+}
+
+html:not(.dark) .bg-\[\#11131F\],
+html:not(.dark) .bg-\[\#11131f\],
+html:not(.dark) .bg-\[\#191c2b\],
+html:not(.dark) .bg-\[\#181B2C\],
+html:not(.dark) .bg-\[\#181D30\]\/80,
+html:not(.dark) .bg-\[\#181D30\]\/85 {
+  background-color: rgb(255 255 255 / 0.85);
+}
+
+html:not(.dark) .border-white\/10,
+html:not(.dark) .border-white\/5,
+html:not(.dark) .border-white\/15 {
+  border-color: rgb(226 232 240 / 0.8);
+}
+
+html:not(.dark) .bg-white\/5,
+html:not(.dark) .bg-white\/8,
+html:not(.dark) .bg-white\/10 {
+  background-color: rgb(255 255 255 / 0.72);
+}
+
+html:not(.dark) .active-filter-chip {
+  color: #0f172a;
+}
+
+html:not(.dark) .active-filter-clear {
+  color: #475569;
+}
+
+html:not(.dark) .cinema-player-modal,
+html:not(.dark) .shorts-portrait-modal,
+html:not(.dark) .bg-black {
+  --bg: #11131f;
+  --bg-elevated: #191c2b;
+  --card: rgb(25 28 43 / 0.78);
+  --bg-chip: rgb(25 28 43 / 0.82);
+  --text: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #e2e8f0;
+  --border: rgb(199 210 254 / 0.14);
+  background-color: #11131f;
+  color: #f8fafc;
+}
+
+html:not(.dark) .cinema-player-modal [class*="bg-[#191c2b]"],
+html:not(.dark) .shorts-portrait-modal [class*="bg-[#191c2b]"],
+html:not(.dark) .cinema-player-modal [class*="bg-[#11131F]"],
+html:not(.dark) .shorts-portrait-modal [class*="bg-[#11131F]"] {
+  background-color: rgb(25 28 43 / 0.95);
+  color: #f8fafc;
+}
+
+html:not(.dark) .cinema-player-modal .text-white,
+html:not(.dark) .cinema-player-modal .text-slate-100,
+html:not(.dark) .cinema-player-modal .text-slate-200,
+html:not(.dark) .cinema-player-modal .text-slate-300,
+html:not(.dark) .cinema-player-modal .text-slate-400,
+html:not(.dark) .shorts-portrait-modal .text-white,
+html:not(.dark) .shorts-portrait-modal .text-slate-100,
+html:not(.dark) .shorts-portrait-modal .text-slate-200,
+html:not(.dark) .shorts-portrait-modal .text-slate-300,
+html:not(.dark) .shorts-portrait-modal .text-slate-400 {
+  color: #e2e8f0;
+}
+
+html:not(.dark) .cinema-player-modal .text-white,
+html:not(.dark) .cinema-player-modal .text-slate-100,
+html:not(.dark) .cinema-player-modal .text-slate-200,
+html:not(.dark) .cinema-player-modal .text-slate-300,
+html:not(.dark) .shorts-portrait-modal .text-white,
+html:not(.dark) .shorts-portrait-modal .text-slate-100,
+html:not(.dark) .shorts-portrait-modal .text-slate-200,
+html:not(.dark) .shorts-portrait-modal .text-slate-300,
+html:not(.dark) .bg-black .text-white {
+  color: #f8fafc;
+}
+
+html:not(.dark) .content-bucket-pill,
+html:not(.dark) .console-bar .content-bucket-pill.glass-pill {
+  color: #475569;
+  border-color: rgb(226 232 240 / 0.9);
+  background: rgb(255 255 255 / 0.78);
+}
+
+html:not(.dark) .content-bucket-pill:hover,
+html:not(.dark) .console-bar .content-bucket-pill.glass-pill:hover {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+html:not(.dark) .console-bar .content-bucket-pill.is-active,
+html:not(.dark) .console-bar .content-bucket-pill.theme-glow-active,
+html:not(.dark) .console-bar .content-bucket-pill.is-active:hover,
+html:not(.dark) .console-bar .content-bucket-pill.theme-glow-active:hover {
+  border-color: #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+html:not(.dark) .oneui-tab-label {
+  color: #0f172a;
+}
+
+html:not(.dark) .icon-tool,
+html:not(.dark) .toolbar-text,
+html:not(.dark) .console-count,
+html:not(.dark) .console-bar .toolbar-text,
+html:not(.dark) .console-bar .sort-toggle button,
+html:not(.dark) .console-bar .icon-tool {
+  color: #475569;
+}
+
+html:not(.dark) .console-bar .toolbar-text:hover,
+html:not(.dark) .console-bar .toolbar-text.is-active,
+html:not(.dark) .console-bar .sort-toggle button:hover,
+html:not(.dark) .console-bar .sort-toggle button.is-active {
+  color: #0f172a;
+}
+
+html:not(.dark) .console-bar .sort-toggle button.is-active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+html:not(.dark) .console-count {
+  color: #475569;
+  border-color: rgb(226 232 240 / 0.9);
+  background: rgb(255 255 255 / 0.78);
+}
+
+html:not(.dark) .text-sky-50,
+html:not(.dark) .text-sky-100,
+html:not(.dark) .text-sky-200 {
+  color: #0369a1;
+}
+
+html:not(.dark) .cinema-player-modal .text-sky-50,
+html:not(.dark) .cinema-player-modal .text-sky-100,
+html:not(.dark) .cinema-player-modal .text-sky-200,
+html:not(.dark) .shorts-portrait-modal .text-sky-50,
+html:not(.dark) .shorts-portrait-modal .text-sky-100,
+html:not(.dark) .shorts-portrait-modal .text-sky-200 {
+  color: #e0f2fe;
+}
+
+html:not(.dark) .mobile-bottom-nav,
+html:not(.dark) nav[aria-label="모바일 하단 메뉴"] {
+  background: rgb(255 255 255 / 0.92);
+  color: #0f172a;
+  border-color: rgb(226 232 240 / 0.8);
+}
+
+html:not(.dark) .cinema-player-modal h1,
+html:not(.dark) .cinema-player-modal h2,
+html:not(.dark) .cinema-player-modal h3,
+html:not(.dark) .cinema-player-modal p,
+html:not(.dark) .shorts-portrait-modal h1,
+html:not(.dark) .shorts-portrait-modal h2,
+html:not(.dark) .shorts-portrait-modal h3,
+html:not(.dark) .shorts-portrait-modal p {
+  color: #f8fafc;
+}
+
