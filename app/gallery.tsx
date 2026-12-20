@@ -2894,7 +2894,7 @@ export function Gallery({
       <div className="ambient-glow" aria-hidden="true" />
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
+        className="relative z-10 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
         <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10">
           <button
@@ -3253,7 +3253,7 @@ export function Gallery({
 
       <main
         key={homeRefreshKey}
-        className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
+        className={`relative z-10 mx-auto mt-6 box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
           playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
         } ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
