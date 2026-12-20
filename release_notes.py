@@ -111,7 +111,7 @@ def _ensure_seed(notes: dict) -> dict:
     releases = notes.get("releases")
     if not isinstance(releases, list):
         releases = []
-    if not any(isinstance(item, dict) and item.get("version") == "v1.0" for item in releases):
+    if not releases:
         releases.append(SEED_RELEASE)
     notes["releases"] = releases
     notes["disclaimer_ko"] = DISCLAIMER_KO

@@ -51,6 +51,7 @@ export function ReleaseNotesModal({
 
   const releases = [...notes.releases].sort((left, right) => right.period.localeCompare(left.period) || right.version.localeCompare(left.version, undefined, { numeric: true }));
   const latest = releases[0];
+  const latestLabel = latest?.period || latest?.version || "v1.0";
   const total = archiveCount || notes.status.archive_count;
   const updatedAt = formatUpdatedAt(notes.status.updated_at, lastUpdated);
 
@@ -66,7 +67,7 @@ export function ReleaseNotesModal({
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <span className="inline-flex items-center rounded-full border border-sky-200/30 bg-sky-300/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-sky-100">
-              PATCH NOTES {latest?.version ?? "v1.0"}
+              PATCH NOTES {latestLabel}
             </span>
             <h2 id="release-notes-title" className="mt-2 text-[15px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px]">
               업데이트 내역
@@ -90,19 +91,21 @@ export function ReleaseNotesModal({
           <section className="border-b border-white/10 py-4">
             {releases.map((release) => (
               <article key={`${release.version}-${release.period}-${release.title}`} className="mt-6 first:mt-0">
-                <h3 className="text-[13px] font-semibold text-[var(--text)]">
-                  {release.version} · {release.title}
-                </h3>
-                <p className="mt-1 text-[12px] leading-6 text-sky-100">{release.period}</p>
+                <h3 className="text-[13px] font-semibold text-[var(--text)]">📅 {release.period}</h3>
                 {release.sections.map((section) => (
-                  <ul key={`${release.version}-${section.heading}`} className="mt-2 space-y-1.5">
-                    {section.items.map((item) => (
-                      <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-2 leading-7">
-                        <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-sky-200/80" />
-                        <span className="min-w-0 flex-1">{item.text}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div key={`${release.version}-${section.heading || "items"}`} className="mt-2">
+                    {section.heading ? (
+                      <p className="text-[13px] font-semibold leading-7 text-[var(--text)]">{section.heading}</p>
+                    ) : null}
+                    <ul className={`${section.heading ? "mt-1 pl-3" : ""} space-y-1`}>
+                      {section.items.map((item) => (
+                        <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-2 leading-7">
+                          <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-sky-200/80" />
+                          <span className="min-w-0 flex-1">{item.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </article>
             ))}
