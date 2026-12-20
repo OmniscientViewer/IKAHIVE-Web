@@ -2075,6 +2075,14 @@ export function Gallery({
   }, []);
 
   useEffect(() => {
+    if (contentGroup === "IVE") return;
+    if (contentBucket === "past") setContentBucket("all");
+    if (pastPlaylist) setPastPlaylist(null);
+    if (playlistFilter) setPlaylistFilter(null);
+    if (playlistOpen) setPlaylistOpen(false);
+  }, [contentGroup, contentBucket, pastPlaylist, playlistFilter, playlistOpen]);
+
+  useEffect(() => {
     const official = isOfficialSection(section);
     if (!playing && playerHistoryOpen()) return;
     syncArchiveUrl({
@@ -2856,6 +2864,13 @@ export function Gallery({
     if (!isMobileViewport) closePlayer();
   }
 
+  function clearPastScope() {
+    setContentBucket((current) => (current === "past" ? "all" : current));
+    setPastPlaylist(null);
+    setPlaylistFilter(null);
+    setPlaylistOpen(false);
+  }
+
   function selectContentGroup(next: GroupFilter) {
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
@@ -2865,6 +2880,7 @@ export function Gallery({
       setContentMembers([]);
       setContentGroupOnly(null);
       setContentCategoryFilter(null);
+      clearPastScope();
       closePlayer();
       return;
     }
@@ -2872,6 +2888,7 @@ export function Gallery({
     setContentMembers([]);
     setContentGroupOnly(next === "all" ? null : next);
     setContentCategoryFilter(null);
+    if (next !== "IVE") clearPastScope();
     closePlayer();
   }
 
@@ -2882,6 +2899,7 @@ export function Gallery({
     setRecentOnly(false);
     setContentGroupOnly(null);
     if (nextGroup) setContentGroup(nextGroup);
+    if (nextGroup !== "IVE") clearPastScope();
     setContentMembers((current) => {
       const currentGroup = current[0] ? memberGroup(current[0]) : null;
       if (nextGroup && currentGroup && currentGroup !== nextGroup) return [name];
@@ -2891,6 +2909,7 @@ export function Gallery({
   }
 
   function selectContentBucket(next: ContentBucket) {
+    if (next === "past" && contentGroup !== "IVE") return;
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
@@ -3235,8 +3254,10 @@ export function Gallery({
       id: "group",
       label: activeGroup,
       onClear: () => {
-        if (officialFilters) setContentGroup("all");
-        else setGroup("all");
+        if (officialFilters) {
+          setContentGroup("all");
+          clearPastScope();
+        } else setGroup("all");
       },
     });
   }
@@ -3591,7 +3612,7 @@ export function Gallery({
               <div className="console-bar">
               {section === "contents" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
-                  {CONTENT_BUCKETS.map((bucket, index) => (
+                  {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || contentGroup === "IVE").map((bucket, index) => (
                     <span key={bucket.id} className="inline-flex items-center gap-1.5">
                       {index === 1 ? (
                         <span className="content-bucket-divider" aria-hidden="true">
@@ -3610,7 +3631,7 @@ export function Gallery({
                   ))}
                 </div>
               ) : null}
-              {section === "contents" && contentBucket === "past" ? (
+              {section === "contents" && contentGroup === "IVE" && contentBucket === "past" ? (
                 <div className="content-bucket-bar mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="과거 멤버 재생목록">
                   {ERA_PLAYLISTS.map((item) => (
                     <button
@@ -3772,7 +3793,7 @@ export function Gallery({
                       </div>
                     ) : null}
                   </div>
-                  {section === "contents" || section === "shorts" ? (
+                  {(section === "contents" || section === "shorts") && contentGroup === "IVE" ? (
                     <div ref={playlistMenuRef} className="relative z-50 shrink-0">
                       <button
                         type="button"

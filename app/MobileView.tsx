@@ -293,6 +293,7 @@ export function MobileView({
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
   const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
+  const pastScopeVisible = group === "IVE";
   const bucketLabel = contentBucket === "past" ? "과거" : MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
   const activeFilters = [
     section === "contents" && contentBucket !== "all" && bucketLabel
@@ -894,7 +895,7 @@ export function MobileView({
           >
             KiiiKiii
           </FilterChip>
-          {section === "contents" ? (
+          {section === "contents" && pastScopeVisible ? (
             <FilterChip active={contentBucket === "past"} onClick={() => onBucket(contentBucket === "past" ? "all" : "past")}>
               과거
             </FilterChip>
@@ -911,7 +912,7 @@ export function MobileView({
           ))}
         </div>
 
-        {section === "contents" && contentBucket === "past" ? (
+        {section === "contents" && pastScopeVisible && contentBucket === "past" ? (
           <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
             {ERA_PLAYLISTS.map((item) => (
               <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
@@ -1169,13 +1170,15 @@ export function MobileView({
                     {bucket.label}
                   </FilterChip>
                 ))}
-                <FilterChip active={contentBucket === "past"} color={BUCKET_COLORS.past} onClick={() => onBucket("past")}>
-                  과거
-                </FilterChip>
+                {pastScopeVisible ? (
+                  <FilterChip active={contentBucket === "past"} color={BUCKET_COLORS.past} onClick={() => onBucket("past")}>
+                    과거
+                  </FilterChip>
+                ) : null}
               </FilterSection>
             ) : null}
 
-            {section === "contents" && contentBucket === "past" ? (
+            {section === "contents" && pastScopeVisible && contentBucket === "past" ? (
               <FilterSection title="과거 멤버">
                 {ERA_PLAYLISTS.map((item) => (
                   <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
@@ -1185,7 +1188,7 @@ export function MobileView({
               </FilterSection>
             ) : null}
 
-            {section === "contents" || section === "shorts" ? (
+            {(section === "contents" || section === "shorts") && pastScopeVisible ? (
               <FilterSection title="빠른 재생목록">
                 <FilterChip active={playlistFilter === null} onClick={() => onPlaylist(null)}>
                   전체
