@@ -770,24 +770,12 @@ export function MobileView({
               <MobilePlayerInfo
                 video={playing}
                 detailsOpen={regularDetailsOpen}
+                watchLayout
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
                 onSeek={onSeekTimestamp}
-                actions={
-                  <a
-                    href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="유튜브에서 직접 보기"
-                    title="YouTube 보기"
-                    className="youtube-logo-btn player-fav-btn"
-                  >
-                    <YoutubeLogoMark />
-                    <span className="fav-star-tip">YouTube 보기</span>
-                  </a>
-                }
               />
               </div>
               <div
@@ -1520,32 +1508,28 @@ export function MobileView({
                     ✕
                   </button>
                 </div>
-                <h2 className="text-base font-bold text-white">{playing.title}</h2>
-                <time className="mt-1 block text-xs font-semibold text-white/75" dateTime={playing.date ?? undefined}>
-                  {formatDate(playing.date)}
-                </time>
-                <p className="mt-2 whitespace-pre-line text-xs text-white/80">
-                  {(playing.description ?? "").trim() ? (
-                    <DescriptionParser text={(playing.description ?? "").trim()} onSeek={onSeekTimestamp} />
-                  ) : (
-                    "등록된 상세 설명이 없습니다."
-                  )}
-                </p>
+                <MobilePlayerInfo
+                  video={playing}
+                  detailsOpen
+                  onGroup={onGroup}
+                  onMember={onMember}
+                  onChannel={onChannel}
+                  onHashtag={onHashtag}
+                  onSeek={onSeekTimestamp}
+                />
               </aside>
             ) : null}
           </section>
           <div className="px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-            <h2 className="text-base font-bold text-white">{playing.title}</h2>
-            <time className="mt-1 block text-xs font-semibold text-white/75" dateTime={playing.date ?? undefined}>
-              {formatDate(playing.date)}
-            </time>
-            <p className="mt-2 whitespace-pre-line text-xs text-white/80">
-              {(playing.description ?? "").trim() ? (
-                <DescriptionParser text={(playing.description ?? "").trim()} onSeek={onSeekTimestamp} />
-              ) : (
-                "등록된 상세 설명이 없습니다."
-              )}
-            </p>
+            <MobilePlayerInfo
+              video={playing}
+              detailsOpen={shortsDetailsOpen}
+              onGroup={onGroup}
+              onMember={onMember}
+              onChannel={onChannel}
+              onHashtag={onHashtag}
+              onSeek={onSeekTimestamp}
+            />
           </div>
           {shortsCommentsOpen ? (
             <MobileShortsCommentPanel
@@ -1590,6 +1574,7 @@ export function MobileView({
 function MobilePlayerInfo({
   video,
   detailsOpen,
+  watchLayout = false,
   onGroup,
   onMember,
   onChannel,
@@ -1599,6 +1584,7 @@ function MobilePlayerInfo({
 }: {
   video: Video;
   detailsOpen: boolean;
+  watchLayout?: boolean;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -1620,63 +1606,111 @@ function MobilePlayerInfo({
     setOverflows(node.scrollHeight > node.clientHeight + 1);
   }, [description, video.video_id]);
 
+  const tagButtons = tags.map((tag) => {
+    const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
+    return (
+      <button
+        key={`${tag.kind}-${tag.label}`}
+        type="button"
+        data-kind={tag.kind}
+        onClick={() => {
+          if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
+            onGroup(tag.value);
+            return;
+          }
+          if (tag.kind === "member") {
+            onMember(tag.value);
+            return;
+          }
+          if (tag.kind === "channel") {
+            onChannel(tag.value);
+            return;
+          }
+          onHashtag(tag);
+        }}
+        className="player-keyword-tag rounded-full px-2 py-0.5 text-[11px] font-medium"
+        style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
+      >
+        <span className="player-keyword-tag-dot" aria-hidden="true" />
+        {tag.label}
+      </button>
+    );
+  });
+  const youtubeLink = (
+    <a
+      href={`https://www.youtube.com/watch?v=${video.video_id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-xs font-medium text-sky-400 hover:underline"
+    >
+      YouTube 보기
+    </a>
+  );
+  const descriptionBlock = (
+    <>
+      <p
+        ref={textRef}
+        className={`mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm ${open || detailsOpen ? "" : "line-clamp-3"}`}
+      >
+        {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
+      </p>
+      {overflows ? (
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          className="mt-1.5 text-sm font-semibold text-white/90 transition hover:text-white"
+        >
+          {open ? "간략히" : "...더보기"}
+        </button>
+      ) : null}
+    </>
+  );
+
+  if (watchLayout) {
+    const manyTags = tags.length >= 5;
+    return (
+      <div className="mobile-player-info relative w-full">
+        <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5">
+          {manyTags ? (
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+                <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+                  {formatDate(video.date)}
+                </time>
+                <div className="mt-2">{youtubeLink}</div>
+                {descriptionBlock}
+              </div>
+              <aside className="flex w-[7.25rem] shrink-0 flex-col items-stretch gap-1.5">{tagButtons}</aside>
+            </div>
+          ) : (
+            <>
+              <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+              <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+                {formatDate(video.date)}
+              </time>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                {tagButtons}
+                {youtubeLink}
+              </div>
+              {descriptionBlock}
+            </>
+          )}
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="mobile-player-info relative w-full">
-      <h2 className="text-lg font-bold text-white">{title}</h2>
-      <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5 transition hover:bg-white/[0.09]">
-        <time className="block text-xs font-semibold text-white/90" dateTime={video.date ?? undefined}>
+      <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5">
+        <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+        <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        <p
-          ref={textRef}
-          className={`mt-2 whitespace-pre-line text-sm leading-relaxed text-white/80 ${open || detailsOpen ? "" : "line-clamp-3"}`}
-        >
-          {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
-        </p>
-        {overflows ? (
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="mt-1.5 text-sm font-semibold text-white/90 transition hover:text-white"
-          >
-            {open ? "간략히" : "...더보기"}
-          </button>
-        ) : null}
-        <div className="mt-3 flex flex-wrap items-center">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {tags.map((tag) => {
-              const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
-              return (
-                <button
-                  key={`${tag.kind}-${tag.label}`}
-                  type="button"
-                  data-kind={tag.kind}
-                  onClick={() => {
-                    if (tag.kind === "group" && (tag.value === "IVE" || tag.value === "KiiiKiii")) {
-                      onGroup(tag.value);
-                      return;
-                    }
-                    if (tag.kind === "member") {
-                      onMember(tag.value);
-                      return;
-                    }
-                    if (tag.kind === "channel") {
-                      onChannel(tag.value);
-                      return;
-                    }
-                    onHashtag(tag);
-                  }}
-                  className="player-keyword-tag rounded-full px-2 py-0.5 text-[11px] font-medium"
-                  style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
-                >
-                  <span className="player-keyword-tag-dot" aria-hidden="true" />
-                  {tag.label}
-                </button>
-              );
-            })}
-          </div>
-          {actions ? <div className="mobile-player-actions ml-4 shrink-0">{actions}</div> : null}
-        </div>
+        {tags.length > 0 ? <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div> : null}
+        {descriptionBlock}
+        {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}
       </section>
     </div>
   );

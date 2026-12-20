@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 
 export type IkahivePlayerHandle = {
   play: () => void;
@@ -76,11 +76,15 @@ export const IkahiveUniversalPlayer = forwardRef<
 
   const startRef = useRef(Math.max(0, Math.floor(startAt || 0)));
   const startVideoRef = useRef(videoId);
+  const videoIdRef = useRef(videoId);
+  videoIdRef.current = videoId;
+  const [jump, setJump] = useState<{ videoId: string; start: number; nonce: number } | null>(null);
   if (startVideoRef.current !== videoId) {
     startVideoRef.current = videoId;
     startRef.current = Math.max(0, Math.floor(startAt || 0));
   }
-  const start = startRef.current;
+  const activeJump = jump?.videoId === videoId ? jump : null;
+  const start = activeJump ? activeJump.start : startRef.current;
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const params = new URLSearchParams({
     autoplay: "1",
@@ -93,15 +97,16 @@ export const IkahiveUniversalPlayer = forwardRef<
   });
   if (origin) params.set("origin", origin);
   if (start > 0) params.set("start", String(start));
+  if (activeJump) params.set("autoplay", "1");
   const src = `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
 
   useImperativeHandle(ref, () => ({
     play: () => postYoutubeCommand(frameRef.current, "playVideo"),
     pause: () => postYoutubeCommand(frameRef.current, "pauseVideo"),
     seek: (time: number) => {
-      const next = Math.max(0, time);
+      const next = Math.max(0, Math.floor(time));
       timeRef.current = next;
-      postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
+      setJump((prev) => ({ videoId: videoIdRef.current, start: next, nonce: (prev?.nonce ?? 0) + 1 }));
     },
     getCurrentTime: () => timeRef.current,
     getDuration: () => durationRef.current,
@@ -109,7 +114,8 @@ export const IkahiveUniversalPlayer = forwardRef<
   }));
 
   useEffect(() => {
-    timeRef.current = start;
+    setJump(null);
+    timeRef.current = startRef.current;
     durationRef.current = 0;
     pausedRef.current = true;
     lastStateRef.current = -1;
@@ -190,6 +196,7 @@ export const IkahiveUniversalPlayer = forwardRef<
         }
       >
         <iframe
+          key={`${videoId}-${activeJump?.nonce ?? 0}`}
           ref={frameRef}
           className="h-full w-full"
           src={src}

@@ -603,12 +603,12 @@ function PlayerDescription({
   }, [text]);
 
   return (
-    <div className={youtube ? "mt-2" : compact ? "mt-2.5" : "mt-3"}>
+    <div className={youtube ? "mt-2.5 border-t border-white/10 pt-2.5" : compact ? "mt-2.5" : "mt-3"}>
       <p
         ref={textRef}
         className={
           youtube
-            ? `whitespace-pre-line text-sm leading-relaxed text-white/80 ${open ? "" : "line-clamp-3"}`
+            ? `whitespace-pre-line text-xs leading-relaxed text-white/80 md:text-sm ${open ? "" : "line-clamp-3"}`
             : `whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-3"}`
         }
       >
@@ -700,48 +700,74 @@ export function PlayerInfoPanel({
 
   if (variant === "shorts") {
     return (
-      <div className="w-full">
-        <h2 className="text-base font-bold text-white">{video.title}</h2>
-        <time className="mt-1 block text-xs font-semibold text-white/75" dateTime={video.date ?? undefined}>
+      <section className="mt-3 w-full rounded-xl bg-white/[0.06] p-3.5">
+        <h2 className="text-base font-bold leading-snug text-white md:text-lg">{video.title}</h2>
+        <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        <p className="mt-2 whitespace-pre-line text-xs text-white/80">
-          {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
-        </p>
         {tags.length > 0 ? <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div> : null}
-        {actions ? <div className="mt-2">{actions}</div> : null}
-      </div>
+        {description ? (
+          <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
+        ) : (
+          <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed text-white/80 md:text-sm">
+            등록된 상세 설명이 없습니다.
+          </p>
+        )}
+        {actions ? <div className="mt-2.5">{actions}</div> : null}
+      </section>
     );
   }
 
   if (slim || variant === "watch") {
+    const youtubeLink = (
+      <a
+        href={`https://www.youtube.com/watch?v=${video.video_id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs font-medium text-sky-400 hover:underline"
+      >
+        YouTube 보기
+      </a>
+    );
+    const descriptionBlock = description ? (
+      <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
+    ) : (
+      <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm">
+        등록된 상세 설명이 없습니다.
+      </p>
+    );
+    const manyTags = tags.length >= 5;
+
     return (
-      <div className="relative w-full">
-        <h2 className="text-lg font-bold text-white">{title}</h2>
-        <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5 transition hover:bg-white/[0.09]">
-          <time className="block text-xs font-semibold text-white/90" dateTime={video.date ?? undefined}>
-            {formatDate(video.date)}
-          </time>
-          {description ? (
-            <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
-          ) : (
-            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-white/80">등록된 상세 설명이 없습니다.</p>
-          )}
-          <div className={`mt-3 flex items-center ${wrapTags ? "flex-wrap" : "justify-between gap-2"}`}>
-            {wrapTags ? (
-              <div className="flex flex-wrap items-center">
-                <div className="flex flex-wrap items-center gap-2">{tagButtons}</div>
-                {actions ? <div className="ml-4 shrink-0">{actions}</div> : null}
-              </div>
-            ) : (
-              <>
-                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">{tagButtons}</div>
-                {actions ? <div className="shrink-0">{actions}</div> : null}
-              </>
-            )}
+      <section className="mt-3 w-full rounded-xl bg-white/[0.06] p-3.5">
+        {manyTags ? (
+          <div className="flex flex-col gap-3 md:flex-row md:items-start">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+              <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+                {formatDate(video.date)}
+              </time>
+              <div className="mt-2">{youtubeLink}</div>
+              {descriptionBlock}
+            </div>
+            <aside className="flex w-full shrink-0 flex-wrap items-center gap-1.5 md:w-44 md:flex-col md:items-stretch">
+              {tagButtons}
+            </aside>
           </div>
-        </section>
-      </div>
+        ) : (
+          <>
+            <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+            <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+              {formatDate(video.date)}
+            </time>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              {tagButtons}
+              {youtubeLink}
+            </div>
+            {descriptionBlock}
+          </>
+        )}
+      </section>
     );
   }
 
@@ -4119,7 +4145,7 @@ export function Gallery({
               ) : null}
               <div className="console-rule" aria-hidden="true" />
               <div
-                className="archive-toolbar relative z-50 box-border flex w-full max-w-full items-center justify-between gap-2 overflow-visible"
+                className="archive-toolbar relative flex w-full max-w-full items-center justify-between gap-2 overflow-visible z-50"
                 role="toolbar"
                 aria-label="정렬, 연도"
               >
@@ -4205,7 +4231,7 @@ export function Gallery({
                     </div>
                   ) : null}
                 </div>
-                <div className="sort-toggle shrink-0 whitespace-nowrap md:absolute md:left-1/2 md:-translate-x-1/2" role="group" aria-label="정렬">
+                <div className="sort-toggle shrink-0 whitespace-nowrap max-md:mx-auto md:absolute md:left-1/2 md:-translate-x-1/2" role="group" aria-label="정렬">
                     <button
                       type="button"
                       aria-pressed={sort === "newest"}
@@ -4298,19 +4324,19 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-screen items-center justify-center overflow-y-auto overscroll-contain bg-[#11131F]">
+            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-[100dvh] items-center justify-center overflow-hidden bg-[#11131F]">
               <section
-                className="flex items-center justify-center gap-4 py-4"
+                className="flex items-center justify-center gap-3"
                 aria-label="재생 중인 쇼츠"
               >
-                <div className="flex flex-col">
+                <div className="flex w-fit max-w-full flex-col">
                   <div className="mb-3 flex items-center justify-between">
                     <PlayerHomeLogo onClick={resetHomeFromLogo} />
                     <PlayerCloseButton onClick={() => closePlayer("back")} />
                   </div>
-                <div className="flex items-end gap-4">
-                <div className="flex flex-col">
-                <div className="shorts-portrait-player relative aspect-[9/16] h-[min(62dvh,600px)] min-h-[480px] max-h-[600px] overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
+                <div className="flex items-end gap-3">
+                <div className="flex w-fit flex-col">
+                <div className="shorts-portrait-player relative mx-auto aspect-[9/16] h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -4322,7 +4348,7 @@ export function Gallery({
                     {modalPlayer}
                   </div>
                 </div>
-                <div className="mt-3 w-full">
+                <div className="w-0 min-w-full">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}

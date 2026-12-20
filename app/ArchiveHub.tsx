@@ -21,6 +21,19 @@ function resolveHubMember(group: HubGroup, members: string[]) {
   return members.find((name) => (HUB_MEMBERS[group] as readonly string[]).includes(name)) ?? null;
 }
 
+function isOfficialMvForTrack(video: Video, trackTitle: string) {
+  const title = video.title ?? "";
+  const needle = trackTitle.trim().toLowerCase();
+  if (!needle || !title.toLowerCase().includes(needle)) return false;
+  if (/teaser|performance|behind|film|reaction|직캠|fancam|face\s*cam/i.test(title)) return false;
+  const category = "category" in video && typeof video.category === "string" ? video.category.toLowerCase() : "";
+  return category === "mv" || category === "music video" || /\b(mv|m\/v)\b|music video|뮤직비디오|뮤비/i.test(title);
+}
+
+function trackHoverTitle(videos: Video[], trackTitle: string) {
+  return videos.some((video) => isOfficialMvForTrack(video, trackTitle)) ? "Official MV" : "Official Audio";
+}
+
 function matchVideo(videos: Video[], query: string) {
   const needle = query.trim().toLowerCase();
   if (!needle) return null;
@@ -473,10 +486,12 @@ export function MusicArchiveView({
         <section className="hub-card">
           <ArchiveSectionHead tone="music" title="TRACKLIST" />
           <ol className="hub-tracklist">
-            {selected.tracks.map((track) => (
-              <li key={`${selected.id}-${track.no}`}>
-                <div className="hub-track-row">
-                  <button type="button" title="공식 M/V 재생" onClick={() => playQuery(track.title)}>
+            {selected.tracks.map((track) => {
+              const hoverTitle = trackHoverTitle(videos, track.title);
+              return (
+              <li key={`${selected.id}-${track.no}`} title={hoverTitle}>
+                <div className="hub-track-row" title={hoverTitle}>
+                  <button type="button" title={hoverTitle} onClick={() => playQuery(track.title)}>
                     <span className="hub-track-no">{track.no}</span>
                     <HubImg src={selected.cover} fallback={FALLBACK_COVER} alt="" className="hub-track-cover" />
                     <span className="hub-track-copy">
@@ -490,7 +505,8 @@ export function MusicArchiveView({
                   <TrackLinks album={selected} title={track.title} />
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ol>
         </section>
       </div>

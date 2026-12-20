@@ -3,7 +3,7 @@
 import { Fragment, type MouseEvent, type ReactNode } from "react";
 
 const TOKEN_RE =
-  /(https?:\/\/[^\s<>"']+)|(@[A-Za-z0-9._-]+)|(?<!\d)((?:\d{1,2}:)?\d{1,2}:\d{2})(?!\d)/g;
+  /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)|(?<![A-Za-z0-9._%+-])(@[A-Za-z0-9._-]+)|(?<!\d)((?:\d{1,2}:)?\d{1,2}:\d{2})(?!\d)/g;
 
 function timestampToSeconds(value: string) {
   const parts = value.split(":").map((part) => Number(part));
@@ -15,6 +15,10 @@ function timestampToSeconds(value: string) {
 
 function trimUrl(url: string) {
   return url.replace(/[),.;!?]+$/g, "");
+}
+
+function urlHref(url: string) {
+  return url.startsWith("www.") ? `https://${url}` : url;
 }
 
 export function DescriptionParser({
@@ -40,10 +44,10 @@ export function DescriptionParser({
       nodes.push(
         <a
           key={`url-${match.index}`}
-          href={href}
+          href={urlHref(href)}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all text-[#93c5fd] underline decoration-white/20 underline-offset-2 hover:text-white"
+          className="break-all text-sky-400 hover:underline"
           onClick={(event) => event.stopPropagation()}
         >
           {href}
@@ -57,7 +61,7 @@ export function DescriptionParser({
           href={`https://www.youtube.com/${handle}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#93c5fd] underline decoration-white/20 underline-offset-2 hover:text-white"
+          className="text-sky-400 hover:underline"
           onClick={(event) => event.stopPropagation()}
         >
           {handle}
@@ -72,7 +76,7 @@ export function DescriptionParser({
           <button
             key={`stamp-${match.index}`}
             type="button"
-            className="font-medium text-[#93c5fd] underline decoration-white/20 underline-offset-2 hover:text-white"
+            className="font-semibold text-sky-400 hover:underline"
             onClick={(event: MouseEvent<HTMLButtonElement>) => {
               event.preventDefault();
               event.stopPropagation();
