@@ -200,6 +200,7 @@ export function PlayerControls({
               onClick={() => setMenu((current) => (current === "cc" ? null : "cc"))}
             >
               <CcIcon className={iconClass} />
+              {caption !== "off" ? <span className="ikahive-player-cc-bar" aria-hidden="true" /> : null}
             </button>
             {menu === "cc" ? (
               <div className="ikahive-player-menu is-cc" role="menu" aria-label="자막 메뉴">
@@ -290,7 +291,7 @@ function SkipIcon({ className, back = false }: { className: string; back?: boole
         <path d="M16.8 8.2A6.2 6.2 0 1 1 12 5.8" strokeLinecap="round" />
       )}
       {back ? <path d="M7.4 5.2v3.4H4" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M16.6 5.2v3.4H20" strokeLinecap="round" strokeLinejoin="round" />}
-      <text x="12" y="14.2" textAnchor="middle" fill="currentColor" stroke="none" fontSize="7.5" fontWeight="700">
+      <text x="12" y="15.1" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9.5" fontWeight="800">
         5
       </text>
     </svg>

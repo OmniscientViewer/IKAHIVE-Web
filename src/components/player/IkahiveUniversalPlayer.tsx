@@ -137,7 +137,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     onEnded?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, group, shorts = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded },
+  { videoId, title, shorts = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded },
   ref,
 ) {
   const playerRef = useRef<MediaPlayerInstance>(null);
@@ -327,13 +327,12 @@ export const IkahiveUniversalPlayer = forwardRef<
     [hideChromeSoon],
   );
 
-  const watermark = !shorts && (group === "KiiiKiii" || group === "IVE") ? group : "";
   const parts = splitTitle(title);
 
   return (
     <div
       ref={rootRef}
-      className={`ikahive-universal-player ${shorts ? "is-shorts" : "is-landscape"}${fallbackFullscreen ? " is-fallback-fullscreen" : ""}${caption !== "off" ? " has-captions" : ""}`}
+      className={`ikahive-universal-player ${shorts ? "is-shorts" : "is-landscape"}${fallbackFullscreen ? " is-fallback-fullscreen" : ""}${caption !== "off" ? " has-captions" : ""}${chromeVisible ? " chrome-visible" : ""}`}
       data-shorts={shorts ? "true" : "false"}
       onMouseMove={revealChrome}
       onClick={onSurfaceClick}
@@ -362,8 +361,13 @@ export const IkahiveUniversalPlayer = forwardRef<
         onPlay={() => {
           setPlaying(true);
           setPaused(false);
-          setChromeVisible(true);
-          hideChromeSoon(100);
+          if (shorts) {
+            setChromeVisible(false);
+            clearHide();
+          } else {
+            setChromeVisible(true);
+            hideChromeSoon(100);
+          }
           requestHdAudio(rootRef.current);
           setYoutubeCaptions(rootRef.current, captionRef.current);
           if (playerRef.current) {
@@ -455,7 +459,6 @@ export const IkahiveUniversalPlayer = forwardRef<
             {parts.tail ? <span className="ikahive-player-title-tail"> || {parts.tail}</span> : null}
           </span>
         </div>
-        {watermark ? <span className="ikahive-player-watermark">{watermark}</span> : null}
       </div>
 
       <div className={`ikahive-player-bottom${chromeVisible ? "" : " ikahive-player-chrome-hidden"}`}>
