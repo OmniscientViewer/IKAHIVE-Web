@@ -5,8 +5,6 @@ import {
   BookmarkMark,
   HeartMark,
   MegaphoneMark,
-  PlayerCloseButton,
-  PlayerHomeLogo,
   NewThumbBadge,
   PlayerInfoPanel,
   type PlayerHashtag,
@@ -428,10 +426,10 @@ export function MobileView({
         <div
           className={
             cinema
-              ? "fixed inset-0 z-50 flex h-[100dvh] w-screen flex-col bg-black"
+              ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden bg-black"
               : miniPlayer
                 ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
-                : "fixed inset-x-0 top-0 z-40 w-full overflow-y-auto bg-[#11131F] pt-[env(safe-area-inset-top)]"
+                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto bg-[#11131F]"
           }
           style={
             cinema
@@ -481,21 +479,15 @@ export function MobileView({
           }
         >
           {!miniPlayer ? (
-            <div
-              className={`mb-3 flex w-full items-center justify-between ${
-                cinema ? "px-3 pt-[calc(0.5rem+env(safe-area-inset-top))]" : "pt-2"
-              }`}
-            >
-              <PlayerHomeLogo
-                onClick={() => {
-                  setSearchOpen(false);
-                  setFilterOpen(false);
-                  setSheet(null);
-                  onLogoHome();
-                }}
-              />
-              <PlayerCloseButton onClick={onClosePlayer} />
-            </div>
+            <MobilePlayerHeader
+              onHome={() => {
+                setSearchOpen(false);
+                setFilterOpen(false);
+                setSheet(null);
+                onLogoHome();
+              }}
+              onClose={onClosePlayer}
+            />
           ) : null}
           <div
             className={
@@ -1124,18 +1116,17 @@ export function MobileView({
       ) : null}
 
       {shortsOpen && playing ? (
-        <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-black">
-          <div className="mb-3 flex shrink-0 items-center justify-between pt-[calc(0.75rem+env(safe-area-inset-top))]">
-            <PlayerHomeLogo
-              onClick={() => {
-                setSearchOpen(false);
-                setFilterOpen(false);
-                setSheet(null);
-                onLogoHome();
-              }}
-            />
-            <PlayerCloseButton onClick={onClosePlayer} label="쇼츠 닫기" />
-          </div>
+        <div className="fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-x-hidden overflow-hidden bg-black">
+          <MobilePlayerHeader
+            closeLabel="쇼츠 닫기"
+            onHome={() => {
+              setSearchOpen(false);
+              setFilterOpen(false);
+              setSheet(null);
+              onLogoHome();
+            }}
+            onClose={onClosePlayer}
+          />
           <div
             className={`fixed right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-3 z-10 flex items-center justify-between gap-2 transition-opacity duration-200 ${
               playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
@@ -1395,6 +1386,39 @@ function formatDuration(seconds: number | null): string | null {
   const remain = total % 60;
   if (hours > 0) return `${hours}:${String(minutes).padStart(2, "0")}:${String(remain).padStart(2, "0")}`;
   return `${minutes}:${String(remain).padStart(2, "0")}`;
+}
+
+function MobilePlayerHeader({
+  onHome,
+  onClose,
+  closeLabel = "플레이어 닫기",
+}: {
+  onHome: () => void;
+  onClose: () => void;
+  closeLabel?: string;
+}) {
+  return (
+    <div className="box-border flex w-full max-w-full shrink-0 items-center justify-between px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5">
+      <button
+        type="button"
+        aria-label="홈으로 이동"
+        title="홈으로 이동"
+        onClick={onHome}
+        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white"
+      >
+        <span aria-hidden="true">🏠</span>
+        IKAHIVE
+      </button>
+      <button
+        type="button"
+        aria-label={closeLabel}
+        onClick={onClose}
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[13px] text-white"
+      >
+        ✕
+      </button>
+    </div>
+  );
 }
 
 function isShortVideo(video: Video): boolean {
