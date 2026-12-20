@@ -28,6 +28,8 @@ import {
   type BerrizLiveBucket,
   YOUTUBE_LIVE_BUCKETS,
   BERRIZ_LIVE_BUCKETS,
+  logoLetterStyle,
+  logoStarStyle,
   logoTitleStyle,
   type GroupFilter,
   type NoticePost,
@@ -769,7 +771,7 @@ export function MobileView({
                           />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="line-clamp-2 text-[13px] font-bold text-white">
+                          <span className="line-clamp-2 text-[13px] font-bold text-white" style={{ color: "#FFFFFF" }}>
                             {splitTitleHashtags(video.title).title || video.title}
                           </span>
                           <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
@@ -809,9 +811,13 @@ export function MobileView({
             style={logoTitleStyle(group, members)}
             aria-label="IKAHIVE"
           >
-            <span className="mobile-logo-ika">IKA</span>
-            <span className="mobile-logo-hive">HIVE</span>
-            <span className="mobile-logo-starpoint" aria-hidden="true">
+            <span className="mobile-logo-ika" style={logoLetterStyle(group, members)}>
+              IKA
+            </span>
+            <span className="mobile-logo-hive" style={logoLetterStyle(group, members)}>
+              HIVE
+            </span>
+            <span className="mobile-logo-starpoint" style={logoStarStyle(group, members)} aria-hidden="true">
               ✦
             </span>
           </button>
@@ -1025,7 +1031,7 @@ export function MobileView({
                         <SafeThumbnail src={notice.thumbnail_url} loading="lazy" className="h-full w-full object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-[14px] font-semibold leading-5">{noticeTitle(notice)}</span>
+                        <span className="line-clamp-2 text-[14px] font-semibold leading-5" style={{ color: "#FFFFFF" }}>{noticeTitle(notice)}</span>
                         <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-400">
                           <i className="inline-block h-2 w-2 rounded-full" style={{ background: BUCKET_COLORS.notice }} />
                           Notice · {notice.group ?? "그룹"} · {formatDate(notice.date)}
@@ -1299,7 +1305,7 @@ export function MobileView({
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             {sheet.kind === "video" ? (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
+                <p className="mb-3 line-clamp-2 text-[14px] font-semibold" style={{ color: "#FFFFFF" }}>{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
                 <SheetAction
                   label={favoriteSet.has(sheet.video.video_id) ? "좋아요 해제" : "좋아요"}
                   onClick={() => onToggleFavorite(sheet.video.video_id)}
@@ -1320,7 +1326,7 @@ export function MobileView({
               </>
             ) : (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{noticeTitle(sheet.notice)}</p>
+                <p className="mb-3 line-clamp-2 text-[14px] font-semibold" style={{ color: "#FFFFFF" }}>{noticeTitle(sheet.notice)}</p>
                 <SheetAction label="공지 열기" onClick={() => { onOpenNotice(sheet.notice); setSheet(null); }} />
                 {sheet.notice.url ? <SheetAction label="원문 열기" href={sheet.notice.url} /> : null}
               </>
@@ -1632,7 +1638,7 @@ function VideoRow({
           <NewThumbBadge video={video} compact className="absolute top-1 right-1" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[14px] font-bold leading-5 text-white">
+          <span className="line-clamp-2 text-[14px] font-bold leading-5 text-white" style={{ color: "#FFFFFF" }}>
             {parsed.title || video.title}
           </span>
           <VideoMetaLine video={video} section={section} className="mt-1 min-w-0 flex-1 truncate text-[11px] text-slate-400" />
@@ -1710,7 +1716,7 @@ function VideoCard({
           ) : null}
           <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
-        <span className="mt-2 line-clamp-2 text-[14px] font-bold leading-5 text-white">{parsed.title || video.title}</span>
+        <span className="mt-2 line-clamp-2 text-[14px] font-bold leading-5 text-white" style={{ color: "#FFFFFF" }}>{parsed.title || video.title}</span>
       </button>
       <div className="mt-1 flex items-center text-[11px] text-slate-400">
         <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-slate-400" />
@@ -1886,6 +1892,7 @@ function FilterChip({
           ? "border-sky-300/70 bg-gradient-to-r from-sky-500/35 to-rose-400/35 text-white font-bold shadow-[0_0_14px_rgba(125,211,252,0.3)]"
           : "border-white/10 bg-white/5 text-white hover:border-white/25 hover:bg-white/10"
       }`}
+      style={{ color: "#FFFFFF" }}
     >
       {color ? <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} /> : null}
       {children}
@@ -1917,6 +1924,7 @@ function TabButton({
       className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
         active ? "text-white font-bold" : "text-white"
       }`}
+      style={{ color: "#FFFFFF" }}
     >
       {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc,0_0_10px_#fda4af]" aria-hidden="true" /> : null}
       <TabIcon name={icon} filled={active || filled} />

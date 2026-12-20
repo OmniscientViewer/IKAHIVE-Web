@@ -234,7 +234,7 @@
 .site-logo-wordmark,
 .mobile-logo-wordmark {
   --logo-from: #ff4d8d;
-  --logo-via: #bef264;
+  --logo-via: #ffffff;
   --logo-to: #c084fc;
   --logo-glow: #ff4d8d;
   transition: all 300ms ease;
@@ -649,7 +649,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  color: #cbd5e1;
+  color: #ffffff;
   font-size: 11px;
 }
 
@@ -2012,4 +2012,17 @@ select {
 
 .mobile-shorts-comment-panel .comment-drawer-body {
   max-height: 9.5rem;
+}
+
+.segment-tab,
+.content-bucket-pill,
+.series-chip,
+.toolbar-text,
+.sort-toggle button,
+.icon-tool:not(.fav-star-btn):not(.watch-later-btn),
+.group-tile,
+.member-pill,
+.mobile-glass-chip,
+.video-card h2 {
+  color: #ffffff !important;
 }
