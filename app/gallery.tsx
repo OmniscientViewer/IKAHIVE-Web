@@ -1227,6 +1227,7 @@ export function Gallery({
   const [year, setYear] = useState(initialYear || "all");
   const [query, setQuery] = useState(initialQuery);
   const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
+  const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const [sort, setSort] = useState<SortOrder>("newest");
   const [yearOpen, setYearOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
@@ -1897,6 +1898,38 @@ export function Gallery({
     window.scrollTo({ top: 0 });
   }
 
+  function resetHomeFromLogo() {
+    restoreScrollRef.current = false;
+    listScrollRef.current = 0;
+    setSection(DEFAULT_TAB);
+    setGroup("all");
+    setMembers([]);
+    setGroupOnly(null);
+    setContentGroup("all");
+    setContentMembers([]);
+    setContentGroupOnly(null);
+    setContentBucket("all");
+    setShortsBucket("all");
+    setContentCategoryFilter(null);
+    setYear("all");
+    setQuery("");
+    setSearchOpen(false);
+    setSort("newest");
+    setYearOpen(false);
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setVisibleCount(INITIAL_VISIBLE);
+    setViewingNotice(null);
+    setReleaseNotesOpen(false);
+    closePlayer();
+    restoreScrollRef.current = false;
+    listScrollRef.current = 0;
+    resetHomeHistory();
+    window.scrollTo({ top: 0 });
+    setHomeRefreshKey((key) => key + 1);
+  }
+
   function selectSection(next: SectionTab) {
     setSection(next);
     setQuery("");
@@ -2359,6 +2392,7 @@ export function Gallery({
         }}
         onCloseNotice={() => setViewingNotice(null)}
         onReset={resetToList}
+        onLogoHome={resetHomeFromLogo}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
       />
       <ReleaseNotesModal
@@ -2388,8 +2422,8 @@ export function Gallery({
         <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10">
           <button
             type="button"
-            onClick={resetToList}
-            className="site-logo-stage flex w-[min(100%,40rem)] flex-col items-center overflow-visible"
+            onClick={resetHomeFromLogo}
+            className="site-logo-stage flex w-[min(100%,40rem)] cursor-pointer select-none flex-col items-center overflow-visible active:scale-95"
             aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
           >
             <svg className="site-logo-orbit" viewBox="0 0 520 200" aria-hidden="true">
@@ -2799,9 +2833,10 @@ export function Gallery({
         )}
 
       <main
+        key={homeRefreshKey}
         className={`relative z-10 mx-auto box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
           playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
-        }`}
+        } ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
         {viewingNotice ? (
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />

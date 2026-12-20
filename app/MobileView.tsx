@@ -146,6 +146,7 @@ export function MobileView({
   onOpenNotice,
   onCloseNotice,
   onReset,
+  onLogoHome,
   onOpenReleaseNotes,
 }: {
   section: SectionTab;
@@ -197,12 +198,14 @@ export function MobileView({
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
   onReset: () => void;
+  onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
 }) {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(Boolean(query));
+  const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState<SheetTarget>(null);
   const [copied, setCopied] = useState(false);
@@ -614,8 +617,14 @@ export function MobileView({
         <div className="flex h-12 items-center gap-2">
           <button
             type="button"
-            onClick={onReset}
-            className="shrink-0 bg-gradient-to-r from-sky-200 to-fuchsia-200 bg-clip-text text-[15px] font-bold tracking-[0.12em] text-transparent"
+            onClick={() => {
+              setSearchOpen(false);
+              setFilterOpen(false);
+              setSheet(null);
+              setHomeRefreshKey((key) => key + 1);
+              onLogoHome();
+            }}
+            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none text-[15px] font-bold tracking-[0.12em] active:scale-95"
             style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
           >
             IKAHIVE
@@ -741,7 +750,10 @@ export function MobileView({
         </div>
       </header>
 
-      <main className="px-3 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
+      <main
+        key={homeRefreshKey}
+        className={`px-3 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
+      >
         {viewingNotice ? (
           <article className="py-3">
             <button type="button" onClick={onCloseNotice} className="mb-3 text-[13px] text-slate-300">
