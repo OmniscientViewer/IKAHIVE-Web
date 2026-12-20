@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21T05:58:44+09:00",
+  "updated_at": "2026-12-21T06:51:16+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-21T05:58:41+09:00",
+      "updated_at": "2026-12-21T06:51:12+09:00",
       "entries": [
         {
           "rank": 19,
@@ -36,16 +36,17 @@
           ]
         },
         {
-          "rank": 64,
-          "change": "same",
-          "delta": 0,
+          "rank": 63,
+          "change": "up",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "previous_rank": 64,
           "history": [
             63,
-            64
+            64,
+            63
           ]
         },
         {
@@ -67,7 +68,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-21T05:58:42+09:00",
+      "updated_at": "2026-12-21T06:51:13+09:00",
       "entries": [
         {
           "rank": 48,
@@ -85,22 +86,8 @@
         },
         {
           "rank": 81,
-          "change": "same",
-          "delta": 0,
-          "title": "404 (New Era)",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "previous_rank": 81,
-          "history": [
-            82,
-            82,
-            81
-          ]
-        },
-        {
-          "rank": 82,
-          "change": "same",
-          "delta": 0,
+          "change": "up",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -108,17 +95,33 @@
           "history": [
             83,
             81,
-            82
+            82,
+            81
+          ]
+        },
+        {
+          "rank": 83,
+          "change": "down",
+          "delta": 2,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii",
+          "previous_rank": 81,
+          "history": [
+            82,
+            82,
+            81,
+            83
           ]
         },
         {
           "rank": 96,
-          "change": "down",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "Pop Off Pop Off",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
-          "previous_rank": 95,
+          "previous_rank": 96,
           "history": [
             94,
             94,
@@ -132,7 +135,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-21T05:58:43+09:00",
+      "updated_at": "2026-12-21T06:51:15+09:00",
       "entries": [
         {
           "rank": 21,
@@ -179,7 +182,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-21T05:58:44+09:00",
+      "updated_at": "2026-12-21T06:51:16+09:00",
       "entries": [
         {
           "rank": 21,
