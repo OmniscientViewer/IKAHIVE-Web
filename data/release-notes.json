@@ -1,8 +1,9 @@
 {
   "status": {
-    "archive_count": 5673,
-    "updated_at": "2026-12-20T11:51:00+09:00",
-    "auto_sync": "24H Auto-Sync Active"
+    "archive_count": 5675,
+    "updated_at": "2026-12-20T17:09:47+09:00",
+    "auto_sync": "24H Auto-Sync Active",
+    "pending_added": 2
   },
   "releases": [
     {
