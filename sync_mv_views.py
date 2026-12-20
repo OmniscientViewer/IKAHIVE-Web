@@ -109,6 +109,11 @@ def main() -> None:
         current = counts[item["video_id"]]
         old = prev.get(item["video_id"], {})
         previous_count = int(old.get("view_count") or current)
+        history = [int(value) for value in old.get("history", []) if isinstance(value, int)]
+        if not history:
+            history = [previous_count]
+        if history[-1] != current:
+            history.append(current)
         tracks.append(
             {
                 **item,
@@ -116,6 +121,7 @@ def main() -> None:
                 "previous_view_count": previous_count,
                 "delta": current - previous_count,
                 "query": item["title"],
+                "history": history[-12:],
             }
         )
     tracks.sort(key=lambda row: (row["released"], row["title"]), reverse=True)

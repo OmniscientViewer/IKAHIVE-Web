@@ -316,7 +316,16 @@ export function MobileView({
   const shortsChromeVisible = playerChromeVisible || shortsDetailsOpen || shortsCommentsOpen;
   const listVideos = videos.slice(0, visibleCount);
   const listNotices = notices.slice(0, visibleCount);
-  const groupMembers = group === "IVE" ? IVE_MEMBERS : group === "KiiiKiii" ? KIIIKIII_MEMBERS : [];
+  const groupMembers =
+    section === "music" || section === "awards"
+      ? group === "KiiiKiii"
+        ? (["지유", "이솔", "수이", "하음", "키야"] as const)
+        : (["안유진", "가을", "레이", "장원영", "리즈", "이서"] as const)
+      : group === "IVE"
+        ? IVE_MEMBERS
+        : group === "KiiiKiii"
+          ? KIIIKIII_MEMBERS
+          : [];
   const pastScopeVisible = group === "IVE";
   const bucketLabel = contentBucket === "past" ? "과거" : MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
   const activeFilters = [
@@ -912,9 +921,11 @@ export function MobileView({
         </div>
 
         <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
-          <FilterChip active={group === "all" && members.length === 0} onClick={() => onGroup("all")}>
-            전체
-          </FilterChip>
+          {section === "music" || section === "awards" ? null : (
+            <FilterChip active={group === "all" && members.length === 0} onClick={() => onGroup("all")}>
+              전체
+            </FilterChip>
+          )}
           <FilterChip
             active={group === "IVE" && members.length === 0}
             color={signatureColor("IVE")}
@@ -1023,6 +1034,11 @@ export function MobileView({
               members={members}
               query={query}
               onPlay={onPlay}
+              onGroup={(next) => onGroup(next)}
+              onMember={(name) => {
+                if (!name) onGroup(group === "KiiiKiii" ? "KiiiKiii" : "IVE");
+                else onMember(name);
+              }}
             />
           ) : (
             <AwardsArchiveView
@@ -1032,6 +1048,11 @@ export function MobileView({
               members={members}
               query={query}
               onPlay={onPlay}
+              onGroup={(next) => onGroup(next)}
+              onMember={(name) => {
+                if (!name) onGroup(group === "KiiiKiii" ? "KiiiKiii" : "IVE");
+                else onMember(name);
+              }}
             />
           )
         ) : viewingNotice ? (

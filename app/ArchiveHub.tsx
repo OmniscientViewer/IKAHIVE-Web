@@ -1,16 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { AwardsArchive, HubAlbum, MusicArchive, MvViews } from "./archive-hub";
+import type { AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, Video } from "./gallery";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
 const FALLBACK_COVER = FALLBACK_COVERS[0];
+const HUB_MEMBERS = {
+  IVE: ["안유진", "가을", "레이", "장원영", "리즈", "이서"],
+  KiiiKiii: ["지유", "이솔", "수이", "하음", "키야"],
+} as const;
 
-function visibleGroup(group: string, selected: GroupFilter) {
-  if (group !== "IVE" && group !== "KiiiKiii") return false;
-  if (selected === "all") return true;
-  return group === selected;
+type HubGroup = "IVE" | "KiiiKiii";
+
+function resolveHubGroup(group: GroupFilter): HubGroup {
+  return group === "KiiiKiii" ? "KiiiKiii" : "IVE";
+}
+
+function resolveHubMember(group: HubGroup, members: string[]) {
+  return members.find((name) => (HUB_MEMBERS[group] as readonly string[]).includes(name)) ?? null;
 }
 
 function matchVideo(videos: Video[], query: string) {
@@ -37,10 +45,44 @@ function formatViews(value: number) {
   return value.toLocaleString("ko-KR");
 }
 
-function formatDelta(delta: number) {
-  if (delta > 0) return `▲ ${formatViews(delta)}`;
-  if (delta < 0) return `▼ ${formatViews(Math.abs(delta))}`;
-  return "–";
+function formatSigned(value: number) {
+  const abs = formatViews(Math.abs(value));
+  if (value > 0) return `+${abs}`;
+  if (value < 0) return `-${abs}`;
+  return "0";
+}
+
+function formatPercent(delta: number, previous: number) {
+  if (!previous) return "0.00%";
+  const pct = (delta / previous) * 100;
+  const abs = Math.abs(pct).toFixed(2);
+  if (pct > 0) return `+${abs}%`;
+  if (pct < 0) return `-${abs}%`;
+  return "0.00%";
+}
+
+function coverForTrack(archive: MusicArchive, track: MvViewTrack) {
+  const album =
+    archive.albums.find((item) => item.group === track.group && item.title === track.album) ??
+    archive.albums.find((item) => item.group === track.group && item.tracks.some((row) => row.title === track.title));
+  return album?.cover || FALLBACK_COVER;
+}
+
+function sparkPoints(track: MvViewTrack) {
+  const history = (track.history && track.history.length > 1 ? track.history : [track.previous_view_count, track.view_count]).filter(
+    (value) => Number.isFinite(value),
+  );
+  if (history.length < 2) return "0,12 40,12";
+  const min = Math.min(...history);
+  const max = Math.max(...history);
+  const span = Math.max(1, max - min);
+  return history
+    .map((value, index) => {
+      const x = (index / (history.length - 1)) * 40;
+      const y = 14 - ((value - min) / span) * 12;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
 }
 
 function nextCover(failed: string, fallback: string) {
@@ -48,7 +90,7 @@ function nextCover(failed: string, fallback: string) {
   return chain.find((item) => item !== failed) ?? FALLBACK_COVER;
 }
 
-function HubImg({ src, fallback, alt }: { src: string; fallback: string; alt: string }) {
+function HubImg({ src, fallback, alt, className }: { src: string; fallback: string; alt: string; className?: string }) {
   const ref = useRef<HTMLImageElement>(null);
   const [current, setCurrent] = useState(src || fallback || FALLBACK_COVER);
   useEffect(() => {
@@ -68,10 +110,96 @@ function HubImg({ src, fallback, alt }: { src: string; fallback: string; alt: st
       ref={ref}
       src={current || fallback || FALLBACK_COVER}
       alt={alt}
+      className={className}
       loading="lazy"
       decoding="async"
       onError={() => setCurrent((prev) => nextCover(prev, fallback || FALLBACK_COVER))}
     />
+  );
+}
+
+function YoutubePlayMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#FF0000"
+        d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8z"
+      />
+      <path fill="#ffffff" d="M9.75 15.5v-7l6.5 3.5-6.5 3.5z" />
+    </svg>
+  );
+}
+
+function YoutubeOriginLink({ href }: { href: string }) {
+  return (
+    <a
+      className="hub-yt"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="YouTube 원본"
+      title="YouTube 원본"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <YoutubePlayMark />
+    </a>
+  );
+}
+
+function HubScopeBar({
+  group,
+  member,
+  onGroup,
+  onMember,
+}: {
+  group: HubGroup;
+  member: string | null;
+  onGroup: (group: HubGroup) => void;
+  onMember: (member: string | null) => void;
+}) {
+  return (
+    <div className="hub-scope">
+      <div className="hub-scope-groups" role="tablist" aria-label="그룹 전용 메뉴">
+        {(["IVE", "KiiiKiii"] as const).map((name) => (
+          <button
+            key={name}
+            type="button"
+            role="tab"
+            aria-selected={group === name}
+            className={group === name ? "is-active" : ""}
+            onClick={() => onGroup(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="hub-member-tabs" role="tablist" aria-label={`${group} 멤버 메뉴`}>
+        <button type="button" className={!member ? "is-active" : ""} onClick={() => onMember(null)}>
+          전체
+        </button>
+        {HUB_MEMBERS[group].map((name) => (
+          <button key={name} type="button" className={member === name ? "is-active" : ""} onClick={() => onMember(name)}>
+            {name}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DeltaMeta({ track }: { track: MvViewTrack }) {
+  const tone = track.delta > 0 ? "is-up" : track.delta < 0 ? "is-down" : "is-flat";
+  const label =
+    track.delta === 0
+      ? "보합"
+      : `${track.delta > 0 ? "▲" : "▼"} ${formatSigned(track.delta)} / ${formatPercent(track.delta, track.previous_view_count)}`;
+  return (
+    <em className={`hub-delta ${tone}`}>
+      <span>{label}</span>
+      <svg className="hub-spark" viewBox="0 0 40 16" aria-hidden="true">
+        <polyline fill="none" stroke="currentColor" strokeWidth="1.5" points={sparkPoints(track)} />
+      </svg>
+    </em>
   );
 }
 
@@ -117,6 +245,8 @@ export function MusicArchiveView({
   members,
   query,
   onPlay,
+  onGroup,
+  onMember,
 }: {
   archive: MusicArchive;
   views: MvViews;
@@ -125,13 +255,18 @@ export function MusicArchiveView({
   members: string[];
   query: string;
   onPlay: (video: Video) => void;
+  onGroup: (group: HubGroup) => void;
+  onMember: (member: string | null) => void;
 }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [albumId, setAlbumId] = useState<string | null>(null);
-  const [lane, setLane] = useState<"all" | "group" | "collab">("all");
   const [order, setOrder] = useState<"newest" | "oldest">("newest");
   const [photoTab, setPhotoTab] = useState<"all" | "jacket" | "concept" | "activity">("all");
   const [photoMember, setPhotoMember] = useState<string | null>(null);
+  const hubGroup = resolveHubGroup(group);
+  const hubMember = resolveHubMember(hubGroup, members);
+  const scopeKey = `${hubGroup}:${hubMember ?? ""}`;
+  const scopeRef = useRef(scopeKey);
   useEffect(() => {
     const saved = window.sessionStorage.getItem("ikahive-music-album");
     if (saved) setAlbumId(saved);
@@ -140,17 +275,17 @@ export function MusicArchiveView({
     if (albumId) window.sessionStorage.setItem("ikahive-music-album", albumId);
     else window.sessionStorage.removeItem("ikahive-music-album");
   }, [albumId]);
+  useEffect(() => {
+    if (scopeRef.current === scopeKey) return;
+    scopeRef.current = scopeKey;
+    setAlbumId(null);
+  }, [scopeKey]);
 
   const needle = query.trim().toLowerCase();
-  const memberMode = members.length > 0;
   const albums = archive.albums
+    .filter((album) => album.group === hubGroup)
+    .filter((album) => (hubMember ? album.lane === "collab" && album.members.includes(hubMember) : album.lane === "group"))
     .filter((album) => {
-      if (!visibleGroup(album.group, group)) return false;
-      if (memberMode) {
-        if (album.lane !== "collab") return false;
-        if (!members.some((name) => album.members.includes(name))) return false;
-      } else if (lane === "collab" && album.lane !== "collab") return false;
-      else if ((lane === "group" || (lane === "all" && group !== "all")) && album.lane !== "group") return false;
       if (!needle) return true;
       return [album.group, album.title, album.description, ...album.members, ...album.tracks.map((track) => track.title)]
         .join(" ")
@@ -160,11 +295,11 @@ export function MusicArchiveView({
     .sort((a, b) => (order === "newest" ? b.released.localeCompare(a.released) : a.released.localeCompare(b.released)) || a.title.localeCompare(b.title));
 
   const board = views.tracks
-    .filter((track) => visibleGroup(track.group, group))
+    .filter((track) => track.group === hubGroup)
     .filter((track) => !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
     .sort((a, b) => b.released.localeCompare(a.released) || a.title.localeCompare(b.title));
 
-  const selected = archive.albums.find((album) => album.id === albumId) ?? null;
+  const selected = archive.albums.find((album) => album.id === albumId && album.group === hubGroup) ?? null;
   const playQuery = (title: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, title);
     if (video) onPlay(video);
@@ -187,6 +322,7 @@ export function MusicArchiveView({
     const lightbox = lightboxIndex !== null ? albumPhotos[lightboxIndex] ?? null : null;
     return (
       <div className="hub-stack">
+        <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
         <button type="button" className="hub-back" onClick={() => setAlbumId(null)}>
           ← 앨범 목록으로
         </button>
@@ -340,50 +476,43 @@ export function MusicArchiveView({
 
   return (
     <div className="hub-stack">
-      <section className="hub-card">
-        <div className="hub-card-head">
-          <h2>최신곡 MV 조회수</h2>
-          <p>{views.updated_at ? `업데이트 ${views.updated_at.replace("T", " ").slice(0, 16)}` : "조회수 준비 중"}</p>
-        </div>
-        <div className="hub-mv-table" role="table" aria-label="최신곡 MV 조회수">
-          <div className="hub-mv-head" role="row">
-            <span>곡</span>
-            <span>앨범</span>
-            <span>발매일</span>
-            <span>조회수</span>
-            <span>증감</span>
+      <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
+      {!hubMember ? (
+        <section className="hub-card">
+          <div className="hub-card-head">
+            <h2>{hubGroup} 최신곡 MV 조회수</h2>
+            <p>{views.updated_at ? `업데이트 ${views.updated_at.replace("T", " ").slice(0, 16)}` : "조회수 준비 중"}</p>
           </div>
-          {board.map((track) => (
-            <button key={track.id} type="button" className="hub-mv-row" onClick={() => playQuery(track.query, track.video_id)}>
-              <span>
-                {track.group} · {track.title}
-              </span>
-              <span>{track.album}</span>
-              <span>{track.released.replaceAll("-", ".")}</span>
-              <span>{formatViews(track.view_count)}</span>
-              <em>{formatDelta(track.delta)}</em>
-            </button>
-          ))}
-        </div>
-      </section>
+          <div className="hub-mv-table" role="table" aria-label={`${hubGroup} 최신곡 MV 조회수`}>
+            <div className="hub-mv-head" role="row">
+              <span>곡</span>
+              <span>앨범</span>
+              <span>발매일</span>
+              <span>조회수</span>
+              <span>증감</span>
+            </div>
+            {board.map((track) => (
+              <button key={track.id} type="button" className="hub-mv-row" onClick={() => playQuery(track.query, track.video_id)}>
+                <span className="hub-mv-song">
+                  <HubImg src={coverForTrack(archive, track)} fallback={FALLBACK_COVER} alt="" className="hub-mv-cover" />
+                  <span>{track.title}</span>
+                </span>
+                <span>{track.album}</span>
+                <span>{track.released.replaceAll("-", ".")}</span>
+                <span>{formatViews(track.view_count)}</span>
+                <DeltaMeta track={track} />
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="hub-card">
         <div className="hub-card-head">
-          <h2>앨범</h2>
-          <p>{memberMode ? "멤버 참여곡" : "공식 음반"}</p>
+          <h2>{hubMember ? `${hubMember} 참여곡` : `${hubGroup} 앨범`}</h2>
+          <p>{hubMember ? "OST · 솔로 · 피처링" : "공식 음반"}</p>
         </div>
         <div className="hub-member-tabs">
-          {(
-            [
-              ["all", "전체"],
-              ["group", "정규/싱글"],
-              ["collab", "참여(OST·컬래버)"],
-            ] as const
-          ).map(([id, label]) => (
-            <button key={id} type="button" className={lane === id ? "is-active" : ""} onClick={() => setLane(id)}>
-              {label}
-            </button>
-          ))}
           <button type="button" className={order === "newest" ? "is-active" : ""} onClick={() => setOrder("newest")}>
             최신순 ↓
           </button>
@@ -415,6 +544,8 @@ export function AwardsArchiveView({
   members,
   query,
   onPlay,
+  onGroup,
+  onMember,
 }: {
   archive: AwardsArchive;
   videos: Video[];
@@ -422,20 +553,23 @@ export function AwardsArchiveView({
   members: string[];
   query: string;
   onPlay: (video: Video) => void;
+  onGroup: (group: HubGroup) => void;
+  onMember: (member: string | null) => void;
 }) {
   const needle = query.trim().toLowerCase();
-  const memberMode = members.length > 0;
+  const hubGroup = resolveHubGroup(group);
+  const hubMember = resolveHubMember(hubGroup, members);
   const awards = archive.awards
-    .filter((item) => visibleGroup(item.group, group))
-    .filter((item) => (memberMode ? Boolean(item.member && members.includes(item.member)) : !item.member))
+    .filter((item) => item.group === hubGroup)
+    .filter((item) => (hubMember ? item.member === hubMember : !item.member))
     .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""}`.toLowerCase().includes(needle))
     .sort((a, b) => b.date.localeCompare(a.date) || b.year - a.year);
   const shows = archive.shows
-    .filter((item) => visibleGroup(item.group, group) && !memberMode)
+    .filter((item) => item.group === hubGroup && !hubMember)
     .sort((a, b) => b.date.localeCompare(a.date));
   const timeline = archive.timeline
-    .filter((item) => visibleGroup(item.group, group))
-    .filter((item) => (memberMode ? Boolean(item.member && members.includes(item.member)) : true))
+    .filter((item) => item.group === hubGroup)
+    .filter((item) => (hubMember ? item.member === hubMember : !item.member))
     .sort((a, b) => b.date.localeCompare(a.date));
   const playItem = (queryText: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, queryText);
@@ -444,9 +578,10 @@ export function AwardsArchiveView({
 
   return (
     <div className="hub-stack">
+      <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
       <section className="hub-card">
         <div className="hub-card-head">
-          <h2>커리어 약력</h2>
+          <h2>{hubMember ? `${hubMember} 커리어 약력` : `${hubGroup} 커리어 약력`}</h2>
           <p>최신순</p>
         </div>
         <ol className="hub-timeline">
@@ -459,26 +594,31 @@ export function AwardsArchiveView({
           ))}
         </ol>
       </section>
-      {!memberMode ? (
+      {!hubMember ? (
         <section className="hub-card">
           <div className="hub-card-head">
-            <h2>음방 1위</h2>
+            <h2>{hubGroup} 음방 1위</h2>
             <p>최신순</p>
           </div>
-          <div className="hub-show-grid">
+          <div className="hub-award-grid">
             {shows.map((item) => (
-              <article key={`${item.group}-${item.song}`} className="hub-show">
+              <article key={`${item.group}-${item.song}`} className="hub-award-card">
                 <button type="button" onClick={() => playItem(item.query, item.video_id)}>
                   <HubImg src={item.image} fallback={FALLBACK_COVER} alt={item.song} />
-                  <strong>{item.song}</strong>
-                  <span>
-                    {item.group} · {item.wins} wins · {item.date.replaceAll("-", ".")}
-                  </span>
-                  <span>출처 {item.source}</span>
+                  <div className="hub-award-copy">
+                    <strong>{item.song}</strong>
+                    <p className="hub-award-meta">
+                      <span>{item.date.replaceAll("-", ".")}</span>
+                      <span className="hub-sep">|</span>
+                      <span>
+                        {item.group} · {item.wins} wins
+                      </span>
+                      <span className="hub-sep">|</span>
+                      <span>출처: {item.source}</span>
+                    </p>
+                  </div>
                 </button>
-                <a href={item.youtube} target="_blank" rel="noreferrer">
-                  YouTube 원본 ↗
-                </a>
+                <YoutubeOriginLink href={item.youtube} />
               </article>
             ))}
           </div>
@@ -486,28 +626,32 @@ export function AwardsArchiveView({
       ) : null}
       <section className="hub-card">
         <div className="hub-card-head">
-          <h2>{memberMode ? "개인 수상" : "시상식 기록"}</h2>
+          <h2>{hubMember ? `${hubMember} 개인 수상` : `${hubGroup} 시상식 기록`}</h2>
           <p>최신순</p>
         </div>
-        <div className="hub-award-list">
+        <div className="hub-award-grid">
           {awards.map((item) => (
-            <article key={`${item.date}-${item.ceremony}-${item.award}-${item.group}-${item.member ?? "group"}`} className="hub-award">
+            <article key={`${item.date}-${item.ceremony}-${item.award}-${item.group}-${item.member ?? "group"}`} className="hub-award-card">
               <button type="button" onClick={() => playItem(item.query, item.video_id)}>
                 <HubImg src={item.image} fallback={FALLBACK_COVER} alt={item.ceremony} />
-                <div>
-                  <em>{item.grade}</em>
+                <div className="hub-award-copy">
+                  <p className="hub-award-meta">
+                    <em>{item.grade}</em>
+                    <span className="hub-sep">|</span>
+                    <span>{item.date.replaceAll("-", ".")}</span>
+                    <span className="hub-sep">|</span>
+                    <span>
+                      {item.ceremony} · {item.award}
+                    </span>
+                    <span className="hub-sep">|</span>
+                    <span>출처: {item.source}</span>
+                  </p>
                   <strong>
-                    {item.date.replaceAll("-", ".")} {item.ceremony}
+                    {item.member ?? item.group} · {item.work}
                   </strong>
-                  <span>
-                    {item.member ?? item.group} · {item.award} · {item.work}
-                  </span>
-                  <span>출처 {item.source}</span>
                 </div>
               </button>
-              <a href={item.youtube} target="_blank" rel="noreferrer">
-                YouTube 원본 ↗
-              </a>
+              <YoutubeOriginLink href={item.youtube} />
             </article>
           ))}
         </div>

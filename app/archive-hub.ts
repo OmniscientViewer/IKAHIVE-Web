@@ -74,6 +74,7 @@ export type MvViewTrack = {
   previous_view_count: number;
   delta: number;
   query: string;
+  history?: number[];
 };
 export type MvViews = {
   updated_at: string;

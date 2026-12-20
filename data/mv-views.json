@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T00:53:28+09:00",
+  "updated_at": "2026-12-21T01:46:12+09:00",
   "source": "yt-dlp",
   "fallback": false,
   "tracks": [
@@ -10,10 +10,14 @@
       "album": "Looks Can Kill",
       "released": "2026-10-19",
       "video_id": "rsNhWkC4neE",
-      "view_count": 35333615,
+      "view_count": 35343845,
       "previous_view_count": 35333615,
-      "delta": 0,
-      "query": "Looks Can Kill"
+      "delta": 10230,
+      "query": "Looks Can Kill",
+      "history": [
+        35333615,
+        35343845
+      ]
     },
     {
       "id": "kiii-popoff",
@@ -22,10 +26,14 @@
       "album": "WhyKiiiKiii",
       "released": "2026-08-10",
       "video_id": "UsbRoaH6y-Q",
-      "view_count": 17440519,
+      "view_count": 17442828,
       "previous_view_count": 17440519,
-      "delta": 0,
-      "query": "Pop Off Pop Off"
+      "delta": 2309,
+      "query": "Pop Off Pop Off",
+      "history": [
+        17440519,
+        17442828
+      ]
     },
     {
       "id": "ive-blackhole",
@@ -34,10 +42,14 @@
       "album": "REVIVE+",
       "released": "2026-02-23",
       "video_id": "1Lmy7qwmSMc",
-      "view_count": 32712791,
+      "view_count": 32715135,
       "previous_view_count": 32712791,
-      "delta": 0,
-      "query": "BLACKHOLE"
+      "delta": 2344,
+      "query": "BLACKHOLE",
+      "history": [
+        32712791,
+        32715135
+      ]
     },
     {
       "id": "ive-bangbang",
@@ -46,10 +58,14 @@
       "album": "REVIVE+",
       "released": "2026-02-09",
       "video_id": "9qkpcLK422o",
-      "view_count": 78688560,
+      "view_count": 78693830,
       "previous_view_count": 78688560,
-      "delta": 0,
-      "query": "BANG BANG"
+      "delta": 5270,
+      "query": "BANG BANG",
+      "history": [
+        78688560,
+        78693830
+      ]
     },
     {
       "id": "kiii-404",
@@ -58,10 +74,14 @@
       "album": "Delulu Pack",
       "released": "2026-01-26",
       "video_id": "zhHB4dZTChw",
-      "view_count": 30701901,
+      "view_count": 30704670,
       "previous_view_count": 30701901,
-      "delta": 0,
-      "query": "404 (New Era)"
+      "delta": 2769,
+      "query": "404 (New Era)",
+      "history": [
+        30701901,
+        30704670
+      ]
     },
     {
       "id": "ive-xoxz",
@@ -70,10 +90,14 @@
       "album": "IVE SECRET",
       "released": "2025-08-25",
       "video_id": "B1ShLiq3EVc",
-      "view_count": 49536858,
+      "view_count": 49538314,
       "previous_view_count": 49536858,
-      "delta": 0,
-      "query": "XOXZ"
+      "delta": 1456,
+      "query": "XOXZ",
+      "history": [
+        49536858,
+        49538314
+      ]
     },
     {
       "id": "kiii-dancing",
@@ -82,10 +106,14 @@
       "album": "DANCING ALONE",
       "released": "2025-08-06",
       "video_id": "u5wMLWs6LSs",
-      "view_count": 15509628,
+      "view_count": 15510063,
       "previous_view_count": 15509628,
-      "delta": 0,
-      "query": "DANCING ALONE"
+      "delta": 435,
+      "query": "DANCING ALONE",
+      "history": [
+        15509628,
+        15510063
+      ]
     },
     {
       "id": "kiii-btg",
@@ -94,10 +122,14 @@
       "album": "UNCUT GEM",
       "released": "2025-03-24",
       "video_id": "hnCd1RyTaOA",
-      "view_count": 4799628,
+      "view_count": 4799695,
       "previous_view_count": 4799628,
-      "delta": 0,
-      "query": "BTG"
+      "delta": 67,
+      "query": "BTG",
+      "history": [
+        4799628,
+        4799695
+      ]
     },
     {
       "id": "kiii-idome",
@@ -106,10 +138,14 @@
       "album": "UNCUT GEM",
       "released": "2025-02-16",
       "video_id": "hAEfi_SKTEU",
-      "view_count": 22567353,
+      "view_count": 22567840,
       "previous_view_count": 22567353,
-      "delta": 0,
-      "query": "I DO ME"
+      "delta": 487,
+      "query": "I DO ME",
+      "history": [
+        22567353,
+        22567840
+      ]
     },
     {
       "id": "ive-attitude",
@@ -118,10 +154,14 @@
       "album": "IVE EMPATHY",
       "released": "2025-02-03",
       "video_id": "38xYeot-ciM",
-      "view_count": 73714493,
+      "view_count": 73716604,
       "previous_view_count": 73714493,
-      "delta": 0,
-      "query": "ATTITUDE"
+      "delta": 2111,
+      "query": "ATTITUDE",
+      "history": [
+        73714493,
+        73716604
+      ]
     },
     {
       "id": "ive-rebelheart",
@@ -130,10 +170,14 @@
       "album": "IVE EMPATHY",
       "released": "2025-01-13",
       "video_id": "g36q0ZLvygQ",
-      "view_count": 78199434,
+      "view_count": 78201407,
       "previous_view_count": 78199434,
-      "delta": 0,
-      "query": "REBEL HEART"
+      "delta": 1973,
+      "query": "REBEL HEART",
+      "history": [
+        78199434,
+        78201407
+      ]
     },
     {
       "id": "ive-accendio",
@@ -142,10 +186,14 @@
       "album": "IVE SWITCH",
       "released": "2024-05-15",
       "video_id": "PGLx4V680J8",
-      "view_count": 59052822,
+      "view_count": 59053508,
       "previous_view_count": 59052822,
-      "delta": 0,
-      "query": "Accendio"
+      "delta": 686,
+      "query": "Accendio",
+      "history": [
+        59052822,
+        59053508
+      ]
     },
     {
       "id": "ive-heya",
@@ -154,10 +202,14 @@
       "album": "IVE SWITCH",
       "released": "2024-04-29",
       "video_id": "07EzMbVH3QE",
-      "view_count": 108171266,
+      "view_count": 108172127,
       "previous_view_count": 108171266,
-      "delta": 0,
-      "query": "HEYA"
+      "delta": 861,
+      "query": "HEYA",
+      "history": [
+        108171266,
+        108172127
+      ]
     },
     {
       "id": "ive-baddie",
@@ -166,10 +218,14 @@
       "album": "I'VE MINE",
       "released": "2023-10-13",
       "video_id": "Da4P2uT4mVc",
-      "view_count": 70464177,
+      "view_count": 70464588,
       "previous_view_count": 70464177,
-      "delta": 0,
-      "query": "Baddie"
+      "delta": 411,
+      "query": "Baddie",
+      "history": [
+        70464177,
+        70464588
+      ]
     },
     {
       "id": "ive-iam",
@@ -178,10 +234,14 @@
       "album": "I've IVE",
       "released": "2023-04-10",
       "video_id": "6ZUIwj3FgUY",
-      "view_count": 416704928,
+      "view_count": 416709998,
       "previous_view_count": 416704928,
-      "delta": 0,
-      "query": "I AM"
+      "delta": 5070,
+      "query": "I AM",
+      "history": [
+        416704928,
+        416709998
+      ]
     },
     {
       "id": "ive-kitsch",
@@ -190,10 +250,14 @@
       "album": "I've IVE",
       "released": "2023-03-27",
       "video_id": "pG6iaOMV46I",
-      "view_count": 158012589,
+      "view_count": 158013175,
       "previous_view_count": 158012589,
-      "delta": 0,
-      "query": "Kitsch"
+      "delta": 586,
+      "query": "Kitsch",
+      "history": [
+        158012589,
+        158013175
+      ]
     },
     {
       "id": "ive-afterlike",
@@ -202,10 +266,14 @@
       "album": "After LIKE",
       "released": "2022-08-22",
       "video_id": "F0B7HDiY-10",
-      "view_count": 377692907,
+      "view_count": 377696358,
       "previous_view_count": 377692907,
-      "delta": 0,
-      "query": "After LIKE"
+      "delta": 3451,
+      "query": "After LIKE",
+      "history": [
+        377692907,
+        377696358
+      ]
     },
     {
       "id": "ive-lovedive",
@@ -214,10 +282,14 @@
       "album": "LOVE DIVE",
       "released": "2022-04-05",
       "video_id": "Y8JFxS1HlDo",
-      "view_count": 345241756,
+      "view_count": 345243540,
       "previous_view_count": 345241756,
-      "delta": 0,
-      "query": "LOVE DIVE"
+      "delta": 1784,
+      "query": "LOVE DIVE",
+      "history": [
+        345241756,
+        345243540
+      ]
     },
     {
       "id": "ive-eleven",
@@ -226,10 +298,14 @@
       "album": "ELEVEN",
       "released": "2021-12-01",
       "video_id": "--FmExEAsM8",
-      "view_count": 269737488,
+      "view_count": 269738773,
       "previous_view_count": 269737488,
-      "delta": 0,
-      "query": "ELEVEN"
+      "delta": 1285,
+      "query": "ELEVEN",
+      "history": [
+        269737488,
+        269738773
+      ]
     }
   ]
 }

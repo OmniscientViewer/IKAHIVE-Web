@@ -1956,7 +1956,9 @@ export function Gallery({
   const [group, setGroup] = useState<GroupFilter>(officialInitial ? "all" : restoredGroup);
   const [members, setMembers] = useState<string[]>(officialInitial ? [] : restoredMembers);
   const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(null);
-  const [contentGroup, setContentGroup] = useState<GroupFilter>(officialInitial ? restoredGroup : "all");
+  const [contentGroup, setContentGroup] = useState<GroupFilter>(
+    officialInitial ? (restoredGroup === "all" && (initialTab === "music" || initialTab === "awards") ? "IVE" : restoredGroup) : "all",
+  );
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [bucketExclude, setBucketExclude] = useState(false);
   const [playlistFilter, setPlaylistFilter] = useState<EraPlaylist | null>(null);
@@ -3096,6 +3098,10 @@ export function Gallery({
       setPastPlaylist(null);
       setPlaylistFilter(null);
     }
+    if ((next === "music" || next === "awards") && (contentGroup === "all" || group === "all")) {
+      setContentGroup(contentGroup === "KiiiKiii" || group === "KiiiKiii" ? "KiiiKiii" : "IVE");
+      setContentMembers([]);
+    }
     if (!isMobileViewport) closePlayer();
   }
 
@@ -3131,6 +3137,36 @@ export function Gallery({
     setContentCategoryFilter(null);
     setBucketExclude(false);
     if (next !== "IVE") clearPastScope();
+    closePlayer();
+  }
+
+  function selectHubGroup(next: "IVE" | "KiiiKiii") {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setContentGroup(next);
+    setContentMembers([]);
+    setContentGroupOnly(null);
+    setContentCategoryFilter(null);
+    setBucketExclude(false);
+    if (next !== "IVE") clearPastScope();
+    closePlayer();
+  }
+
+  function selectHubMember(name: string | null) {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setContentGroupOnly(null);
+    if (!name) {
+      setContentMembers([]);
+      closePlayer();
+      return;
+    }
+    const nextGroup = memberGroup(name);
+    if (nextGroup === "IVE" || nextGroup === "KiiiKiii") setContentGroup(nextGroup);
+    if (nextGroup !== "IVE") clearPastScope();
+    setContentMembers([name]);
     closePlayer();
   }
 
@@ -3745,8 +3781,8 @@ export function Gallery({
         onSort={setSort}
         onYear={setYear}
         onSection={selectSection}
-        onGroup={isOfficialSection(section) || isHubSection(section) ? selectContentGroup : selectGroup}
-        onMember={isOfficialSection(section) || isHubSection(section) ? selectContentMember : selectMember}
+        onGroup={isHubSection(section) ? (next) => selectHubGroup(next === "KiiiKiii" ? "KiiiKiii" : "IVE") : isOfficialSection(section) ? selectContentGroup : selectGroup}
+        onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
         onToggleCategoryExclude={toggleCategoryExclude}
         onPastPlaylist={selectPastPlaylist}
@@ -3900,8 +3936,8 @@ export function Gallery({
                 group={isOfficialSection(section) || isHubSection(section) ? contentGroup : group}
                 selected={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
                 playing={playing}
-                onGroup={isOfficialSection(section) || isHubSection(section) ? selectContentGroup : selectGroup}
-                onMember={isOfficialSection(section) || isHubSection(section) ? selectContentMember : selectMember}
+                onGroup={isHubSection(section) ? (next) => selectHubGroup(next === "KiiiKiii" ? "KiiiKiii" : "IVE") : isOfficialSection(section) ? selectContentGroup : selectGroup}
+                onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
               />
               <div className="console-bar">
               {section === "contents" ? (
@@ -4709,6 +4745,8 @@ export function Gallery({
               members={contentMembers}
               query={query}
               onPlay={playVideo}
+              onGroup={selectHubGroup}
+              onMember={selectHubMember}
             />
           ) : (
             <AwardsArchiveView
@@ -4718,6 +4756,8 @@ export function Gallery({
               members={contentMembers}
               query={query}
               onPlay={playVideo}
+              onGroup={selectHubGroup}
+              onMember={selectHubMember}
             />
           )
         ) : (
