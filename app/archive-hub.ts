@@ -8,11 +8,14 @@ export type HubAlbum = {
   title: string;
   released: string;
   kind: string;
+  kind_label: string;
+  description: string;
   members: string[];
   tracks: HubTrack[];
 };
 export type HubPhoto = {
   id: string;
+  album_id: string;
   group: "IVE" | "KiiiKiii" | "IZ*ONE";
   album: string;
   version: string;
@@ -20,6 +23,8 @@ export type HubPhoto = {
   source: string;
   keywords: string[];
   query: string;
+  scope: "jacket" | "group" | "member";
+  member: string | null;
 };
 export type ChartEntry = {
   rank: number;

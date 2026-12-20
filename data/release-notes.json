@@ -7,6 +7,30 @@
   },
   "releases": [
     {
+      "version": "v1.13",
+      "title": "Music 탭 최신순 앨범 그리드 및 클릭 시 전수 조사 상세 뷰(수록곡·단체 컨포·멤버별 개인 사진) 구축",
+      "period": "2026.12.20",
+      "sections": [
+        {
+          "heading": "패치 내역",
+          "items": [
+            {
+              "label": "",
+              "text": "Music 기본 화면: IVE와 KiiiKiii 공식 앨범을 최신 발매순 커버 그리드로 먼저 보여 주고, 곡 목록과 사진은 한꺼번에 펼치지 않음"
+            },
+            {
+              "label": "",
+              "text": "앨범 상세: 카드를 누르면 커버·발매일·설명·Melon/Spotify/YouTube Music 링크, 전 수록곡 TITLE 배지, 단체 컨포, 멤버별 개인 사진이 열림"
+            },
+            {
+              "label": "",
+              "text": "수록곡 재생: 트랙을 누르면 사이트 안의 해당 곡 MV·무대·음원 영상이 바로 재생되고, ← 앨범 목록으로 돌아갈 수 있음"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "v1.12",
       "title": "Music · Chart & Awards에서 IZ*ONE 항목 제거",
       "period": "2026.12.20",

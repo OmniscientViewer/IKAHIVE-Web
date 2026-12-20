@@ -2128,6 +2128,7 @@ select {
 .hub-card,
 .hub-chart,
 .hub-album,
+.hub-album-card,
 .hub-photo,
 .hub-award,
 .hub-show,
@@ -2332,4 +2333,114 @@ select {
 .hub-award img {
   width: 5.5rem;
   aspect-ratio: 16 / 9;
+}
+
+.hub-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+
+.hub-album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(17 19 31 / 0.55);
+  padding: 0.55rem;
+  text-align: left;
+}
+
+.hub-album-card img,
+.hub-album-hero img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.1rem;
+}
+
+.hub-album-card strong,
+.hub-album-hero h2 {
+  color: #ffffff;
+}
+
+.hub-album-card span,
+.hub-kicker,
+.hub-album-hero p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.hub-back {
+  align-self: flex-start;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hub-album-hero {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.hub-album-hero h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.hub-tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hub-tracklist li button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: left;
+}
+
+.hub-tracklist li button span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.hub-tracklist em {
+  color: #f8fafc;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.hub-member-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.hub-member-tabs button {
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(26 30 48 / 0.9);
+  padding: 0.35rem 0.75rem;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hub-member-tabs button.is-active {
+  border-color: rgb(255 255 255 / 0.34);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .hub-album-hero {
+    grid-template-columns: 1fr;
+  }
 }

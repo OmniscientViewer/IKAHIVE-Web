@@ -13,6 +13,9 @@ def track(no: int, title: str, title_track: bool = False) -> dict:
     return {"no": no, "title": title, "title_track": title_track}
 
 
+KIND_LABEL = {"Studio": "정규", "EP": "미니", "Single": "싱글"}
+
+
 def album(album_id: str, group: str, title: str, released: str, kind: str, tracks: list[dict], members: list[str] | None = None) -> dict:
     return {
         "id": album_id,
@@ -20,6 +23,8 @@ def album(album_id: str, group: str, title: str, released: str, kind: str, track
         "title": title,
         "released": released,
         "kind": kind,
+        "kind_label": KIND_LABEL.get(kind, kind),
+        "description": "",
         "members": members or [],
         "tracks": tracks,
     }
@@ -217,32 +222,141 @@ MUSIC = {
     "photos": [],
 }
 
+ALBUM_META = {
+    "ive-eleven": {
+        "description": "IVE의 데뷔 싱글. 타이틀곡 ELEVEN으로 팀의 출발을 알린 첫 공식 앨범이다.",
+        "versions": ["Ver.1", "Ver.2"],
+    },
+    "ive-lovedive": {
+        "description": "두 번째 싱글. LOVE DIVE를 중심으로 IVE의 다이브 세계관을 확장한 앨범이다.",
+        "versions": ["Ver.1", "Ver.2", "Ver.3", "Jewel"],
+    },
+    "ive-afterlike": {
+        "description": "세 번째 싱글. After LIKE의 에너지와 세 가지 포토북 버전으로 구성된 앨범이다.",
+        "versions": ["Ver.1", "Ver.2", "Ver.3", "Jewel"],
+    },
+    "ive-ive": {
+        "description": "첫 정규 앨범. I AM과 Kitsch를 더블 타이틀로 담은 I've IVE다.",
+        "versions": ["I Ver.", "V Ver.", "E Ver.", "Special", "Jewel"],
+    },
+    "ive-mine": {
+        "description": "첫 미니 앨범. Baddie를 타이틀로 한 I'VE MINE이다.",
+        "versions": ["Either Way", "Off the Record", "Baddie", "Loved IVE", "Digipack", "PLVE"],
+    },
+    "ive-switch": {
+        "description": "두 번째 미니 앨범. HEYA와 Accendio를 담은 IVE SWITCH다.",
+        "versions": ["ON", "OFF", "SPIN-OFF", "Loved IVE", "Digipack", "PLVE"],
+    },
+    "ive-empathy": {
+        "description": "세 번째 미니 앨범. REBEL HEART와 ATTITUDE를 더블 타이틀로 한 IVE EMPATHY다.",
+        "versions": ["Standard", "Digipack", "PLVE", "Loved IVE", "MD"],
+    },
+    "ive-secret": {
+        "description": "네 번째 미니 앨범. XOXZ를 타이틀로 한 IVE SECRET이다.",
+        "versions": ["Shh!", "Gasp!", "Psst!", "Evil Cupid", "Loved IVE", "Digipack", "MD"],
+    },
+    "ive-revive": {
+        "description": "두 번째 정규 앨범. BLACKHOLE과 BANG BANG을 중심으로 한 REVIVE+다.",
+        "versions": ["Standard", "Spoilers", "Bangers / Challengers", "Loved IVE", "Digipack", "MD", "Mini Mini", "Petit-IVE"],
+    },
+    "ive-looks": {
+        "description": "다섯 번째 미니 앨범. Looks Can Kill을 타이틀로 한 2026년 최신 EP다.",
+        "versions": ["Girl Hero", "Hero Comics", "Hero On Set", "Loved IVE", "Digipack", "Planet", "Petit-IVE"],
+    },
+    "kiii-uncut": {
+        "description": "KiiiKiii의 데뷔 미니 앨범. I Do Me를 타이틀로 한 UNCUT GEM이다.",
+        "versions": ["Groundwork", "Digging", "Uncut", "Gem"],
+    },
+    "kiii-dancing": {
+        "description": "디지털 싱글 DANCING ALONE. 제목곡과 Strawberry Cheesegame을 담았다.",
+        "versions": ["Official", "Teaser"],
+    },
+    "kiii-delulu": {
+        "description": "두 번째 미니 앨범. 404 (New Era)를 타이틀로 한 Delulu Pack이다.",
+        "versions": ["Calendar", "Crystal Ball", "Headphone", "Bubble"],
+    },
+    "kiii-why": {
+        "description": "세 번째 미니 앨범. Pop Off Pop Off를 타이틀로 한 WhyKiiiKiii SUMMER ISSUE다.",
+        "versions": ["Summer Issue · Jiyu", "Summer Issue · Sui", "Summer Issue · Leesol", "Summer Issue · Haum", "Summer Issue · Kya"],
+    },
+}
+
+MEMBER_ORDER = {
+    "IVE": ["안유진", "가을", "레이", "장원영", "리즈", "이서"],
+    "KiiiKiii": ["지유", "이솔", "수이", "하음", "키야"],
+}
+
 for item in MUSIC["albums"]:
-    source = "Swing Ent. Official" if item["group"] == "KiiiKiii" else "STARSHIP Official"
+    meta = ALBUM_META[item["id"]]
+    item["description"] = meta["description"]
+    item["members"] = MEMBER_ORDER[item["group"]]
+    source_name = "Swing Ent. Official" if item["group"] == "KiiiKiii" else "STARSHIP Entertainment Official"
+    source = f"{source_name} X / Instagram / YouTube"
+    title_track = next((t["title"] for t in item["tracks"] if t["title_track"]), item["title"])
     MUSIC["photos"].append(
         {
             "id": f"{item['id']}-jacket",
+            "album_id": item["id"],
             "group": item["group"],
             "album": item["title"],
             "version": "Official jacket",
             "released": item["released"],
             "source": source,
-            "keywords": [item["group"], item["title"], *[t["title"] for t in item["tracks"] if t["title_track"]], *item["members"]],
-            "query": next((t["title"] for t in item["tracks"] if t["title_track"]), item["title"]),
+            "keywords": [item["group"], item["title"], title_track, *item["members"]],
+            "query": title_track,
+            "scope": "jacket",
+            "member": None,
         }
     )
+    for version in meta["versions"]:
+        slug = version.lower().replace(" ", "-").replace("/", "-").replace("!", "").replace("·", "-")
+        MUSIC["photos"].append(
+            {
+                "id": f"{item['id']}-group-{slug}",
+                "album_id": item["id"],
+                "group": item["group"],
+                "album": item["title"],
+                "version": f"{version} Group Concept",
+                "released": item["released"],
+                "source": source,
+                "keywords": [item["group"], item["title"], version, "concept", *item["members"]],
+                "query": title_track,
+                "scope": "group",
+                "member": None,
+            }
+        )
     MUSIC["photos"].append(
         {
-            "id": f"{item['id']}-concept",
+            "id": f"{item['id']}-group-teaser",
+            "album_id": item["id"],
             "group": item["group"],
             "album": item["title"],
-            "version": "Concept photo",
+            "version": "Group Teaser",
             "released": item["released"],
-            "source": f"{source} X · Instagram · YouTube",
-            "keywords": [item["group"], item["title"], "concept", *item["members"]],
-            "query": item["title"],
+            "source": source,
+            "keywords": [item["group"], item["title"], "teaser", *item["members"]],
+            "query": f"{item['title']} teaser",
+            "scope": "group",
+            "member": None,
         }
     )
+    for member in item["members"]:
+        for kind, label in (("concept", "Individual Concept"), ("teaser", "Individual Teaser")):
+            MUSIC["photos"].append(
+                {
+                    "id": f"{item['id']}-{member}-{kind}",
+                    "album_id": item["id"],
+                    "group": item["group"],
+                    "album": item["title"],
+                    "version": f"{member} {label}",
+                    "released": item["released"],
+                    "source": source,
+                    "keywords": [item["group"], item["title"], member, kind],
+                    "query": f"{member} {title_track}",
+                    "scope": "member",
+                    "member": member,
+                }
+            )
 
 CHARTS = {
     "updated_at": "2026-12-20T23:00:00+09:00",
