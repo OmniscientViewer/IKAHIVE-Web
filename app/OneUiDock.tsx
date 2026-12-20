@@ -14,7 +14,7 @@ const TABS: Array<{ id: SectionTab; label: string; from: string; to: string }> =
 function DockIcon({ id, from, to }: { id: SectionTab; from: string; to: string }) {
   const gid = `dock-${id}`;
   return (
-    <svg viewBox="0 0 24 24" className="oneui-dock-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="oneui-dock-icon h-6 w-6" aria-hidden="true">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={from} />
@@ -63,6 +63,7 @@ export function OneUiDock({
           aria-label={tab.label}
           title={tab.label}
           onClick={() => onSection(tab.id)}
+          data-tab={tab.id}
           className={`oneui-tab ${section === tab.id ? "is-active" : ""}`}
         >
           <DockIcon id={tab.id} from={tab.from} to={tab.to} />
