@@ -91,7 +91,7 @@ export function ReleaseNotesModal({
           <section className="border-b border-white/10 py-4">
             {releases.map((release) => (
               <article key={`${release.version}-${release.period}-${release.title}`} className="mt-6 first:mt-0">
-                <h3 className="text-[13px] font-semibold text-[var(--text)]">📅 {release.period}</h3>
+                <h3 className="text-[13px] font-semibold text-[var(--text)]">📅 {release.title || release.period}</h3>
                 {release.sections.map((section) => (
                   <div key={`${release.version}-${section.heading || "items"}`} className="mt-2">
                     {section.heading ? (
