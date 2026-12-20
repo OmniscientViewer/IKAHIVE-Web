@@ -3951,7 +3951,9 @@ export function Gallery({
               className={
                 section === "shorts"
                   ? "cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#11131F] px-4 py-8"
-                  : "cinema-player-modal fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#11131F] p-4"
+                  : `cinema-player-modal fixed inset-0 z-50 flex items-center overflow-x-auto overflow-y-hidden bg-[#11131F] p-4 ${
+                      regularDetailsOpen ? "justify-start" : "justify-center"
+                    }`
               }
             >
               <div
@@ -3965,6 +3967,8 @@ export function Gallery({
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
+                <div className={section === "shorts" ? undefined : "flex flex-row items-stretch"}>
+                <div className={section === "shorts" ? undefined : "flex flex-col"}>
                 <div className={section === "shorts" ? undefined : "flex items-end"}>
                 <section
                   className={`overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)] ${
@@ -4096,12 +4100,48 @@ export function Gallery({
                   </div>
                 )}
                 </div>
+                {section === "shorts" ? null : (
                 <div
-                  className={`${
-                    section === "shorts"
-                      ? "mt-3 w-full"
-                      : "cinema-player-frame mt-2.5 w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px]"
-                  } transition-opacity duration-200 ${
+                  className={`cinema-player-frame mt-2.5 w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px] transition-opacity duration-200 ${
+                    playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                >
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    slim
+                    wrapTags
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                  />
+                </div>
+                )}
+                </div>
+                {section === "shorts" || !regularDetailsOpen ? null : (
+                  <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
+                      <button
+                        type="button"
+                        aria-label="상세 설명 닫기"
+                        title="닫기"
+                        onClick={() => setRegularDetailsOpen(false)}
+                        className="flex h-6 w-6 items-center justify-center rounded-full text-[12px] text-slate-300 transition hover:bg-white/10 hover:text-white"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <p className="text-xs leading-relaxed break-words whitespace-pre-line text-slate-300">
+                      {(playing.description ?? "").trim() || "등록된 상세 설명이 없습니다."}
+                    </p>
+                  </aside>
+                )}
+                </div>
+                {section === "shorts" ? (
+                <div
+                  className={`mt-3 w-full transition-opacity duration-200 ${
                     playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 >
@@ -4179,20 +4219,9 @@ export function Gallery({
                       </button>
                     </div>
                     </div>
-                  ) : (
-                  <PlayerInfoPanel
-                    video={playing}
-                    section={section}
-                    slim
-                    wrapTags
-                    detailsOpen={regularDetailsOpen}
-                    onGroup={(name) => jumpToBadge(name)}
-                    onMember={jumpToBadge}
-                    onChannel={jumpToChannel}
-                    onHashtag={jumpToHashtag}
-                  />
-                  )}
+                  ) : null}
                 </div>
+                ) : null}
               </div>
             </div>
           )

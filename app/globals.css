@@ -1449,7 +1449,7 @@ select {
 
 .cinema-player-stack {
   width: fit-content;
-  max-width: calc(100vw - 2rem);
+  max-width: none;
 }
 
 .cinema-player-frame {
