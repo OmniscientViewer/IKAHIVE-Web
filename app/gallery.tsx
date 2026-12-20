@@ -332,17 +332,17 @@ function isGroupLive(video: Video): boolean {
 const SIGNATURE_COLORS: Record<string, string> = {
   IVE: "#38BDF8",
   KiiiKiii: "#F472B6",
-  가을: "#60A5FA",
-  안유진: "#38BDF8",
-  장원영: "#FB7185",
-  레이: "#A3E635",
-  리즈: "#22D3EE",
-  이서: "#C084FC",
-  이솔: "#34D399",
-  지유: "#F472B6",
+  가을: "#3B82F6",
+  안유진: "#10B981",
+  장원영: "#EF4444",
+  레이: "#C084FC",
+  리즈: "#F97316",
+  이서: "#FACC15",
+  이솔: "#10B981",
+  지유: "#EF4444",
   수이: "#FACC15",
-  하음: "#FB923C",
-  키야: "#A78BFA",
+  하음: "#F97316",
+  키야: "#A855F7",
 };
 
 const PLATINUM_GLOW = "#B7D4E8";
@@ -5472,15 +5472,16 @@ function GroupCard({
 }) {
   const topRow = names.slice(0, 3);
   const bottomRow = names.slice(3);
+  const groupOnly = active && !names.some((name) => selected.includes(name));
   return (
     <section
       className={`group-card flex h-full flex-col overflow-hidden rounded-[28px] ${
         tone === "ive" ? "group-card-ive" : "group-card-kiki"
-      } ${active ? "is-active" : ""}`}
+      }`}
     >
       <button
         type="button"
-        aria-pressed={active}
+        aria-pressed={groupOnly}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
         className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-[var(--text)] md:h-[3.25rem] md:px-4"

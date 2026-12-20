@@ -5,17 +5,17 @@
 :root {
   --sig-ive: #38bdf8;
   --sig-kiki: #f472b6;
-  --sig-gaeul: #60a5fa;
-  --sig-yujin: #38bdf8;
-  --sig-wonyoung: #fb7185;
-  --sig-rei: #a3e635;
-  --sig-liz: #22d3ee;
-  --sig-leeseo: #c084fc;
-  --sig-leesol: #34d399;
-  --sig-jiyu: #f472b6;
+  --sig-gaeul: #3b82f6;
+  --sig-yujin: #10b981;
+  --sig-wonyoung: #ef4444;
+  --sig-rei: #c084fc;
+  --sig-liz: #f97316;
+  --sig-leeseo: #facc15;
+  --sig-leesol: #10b981;
+  --sig-jiyu: #ef4444;
   --sig-sui: #facc15;
-  --sig-haum: #fb923c;
-  --sig-kya: #a78bfa;
+  --sig-haum: #f97316;
+  --sig-kya: #a855f7;
   --theme-glow: #b7d4e8;
   color-scheme: dark;
   --bg: #11131f;
@@ -683,16 +683,6 @@
     inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
-.group-card.is-active {
-  border-color: color-mix(in srgb, var(--card-accent) 62%, rgb(255 255 255 / 0.12));
-  border-top-color: color-mix(in srgb, var(--card-accent) 78%, white);
-  box-shadow:
-    0 20px 25px -5px rgb(0 0 0 / 0.28),
-    0 8px 10px -6px rgb(0 0 0 / 0.22),
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    0 0 28px color-mix(in srgb, var(--card-accent) 32%, transparent);
-}
-
 .group-card-ive {
   --card-accent: #38bdf8;
 }
@@ -875,7 +865,7 @@
     0 0 16px color-mix(in srgb, var(--card-accent) 48%, transparent);
 }
 
-.group-card.is-active .group-dot {
+.group-tile[aria-pressed="true"] .group-dot {
   box-shadow:
     0 0 10px color-mix(in srgb, var(--card-accent) 92%, transparent),
     0 0 22px color-mix(in srgb, var(--card-accent) 62%, transparent);

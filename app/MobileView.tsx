@@ -72,17 +72,17 @@ const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" 
 const SIGNATURE_COLORS: Record<string, string> = {
   IVE: "#38BDF8",
   KiiiKiii: "#F472B6",
-  가을: "#60A5FA",
-  안유진: "#38BDF8",
-  장원영: "#FB7185",
-  레이: "#A3E635",
-  리즈: "#22D3EE",
-  이서: "#C084FC",
-  이솔: "#34D399",
-  지유: "#F472B6",
+  가을: "#3B82F6",
+  안유진: "#10B981",
+  장원영: "#EF4444",
+  레이: "#C084FC",
+  리즈: "#F97316",
+  이서: "#FACC15",
+  이솔: "#10B981",
+  지유: "#EF4444",
   수이: "#FACC15",
-  하음: "#FB923C",
-  키야: "#A78BFA",
+  하음: "#F97316",
+  키야: "#A855F7",
 };
 
 const MOBILE_SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
