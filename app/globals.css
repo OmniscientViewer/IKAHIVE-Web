@@ -3819,13 +3819,6 @@ select {
   width: calc(100% - 24px);
   max-width: 820px;
 }
-@media (orientation: landscape) {
-  .mobile-shell .ikahive-mobile-watch-width {
-    /* Leave room for the header, independent buttons and navigation dock. */
-    max-width: min(820px, max(240px, calc((100vh - 180px) * 16 / 9)));
-    max-width: min(820px, max(240px, calc((100dvh - 180px) * 16 / 9)));
-  }
-}
 .mobile-shell .ikahive-mobile-playback-actions {
   display: flex;
   flex: 0 0 auto;
@@ -3841,10 +3834,12 @@ select {
 .mobile-shell .ikahive-mobile-playback-button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 48px;
+  justify-content: center;
+  position: relative;
+  width: 48px;
+  height: 48px;
   min-width: 48px;
-  padding: 0 6px;
+  padding: 0;
   color: #e2e8f0;
   font-size: 13px;
   font-weight: 500;
@@ -3896,3 +3891,116 @@ select {
 
 .mobile-shell [data-pip-compact] .ikahive-pip-grip > span:last-child { min-width: 0; flex: 1; text-align: left; }
 .mobile-shell [data-ikahive-cinema] { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Stage 3.1: icon-only controls; the accessible names remain on the buttons. */
+.mobile-shell .ikahive-mobile-playback-button > svg { width: 22px; height: 22px; }
+.mobile-shell .ikahive-mobile-playback-button:focus-visible,
+.mobile-shell .ikahive-pip-button:focus-visible,
+.mobile-shell .ikahive-pip-grip:focus-visible {
+  outline: 2px solid #bae6fd;
+  outline-offset: -2px;
+}
+.mobile-shell .ikahive-mobile-playback-button[data-popup-pending] { color: #bae6fd; }
+.mobile-shell .ikahive-popup-pending-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 9px;
+  right: 9px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 2px #11131f;
+}
+.mobile-shell .ikahive-mobile-watch-header { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+.mobile-shell .ikahive-mobile-watch-header > button { min-height: 44px; min-width: 44px; }
+.mobile-shell .ikahive-mobile-watch-header .player-home-logo-word {
+  color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
+  background: none;
+}
+.mobile-shell .ikahive-watch-details .mobile-player-info > section { margin-top: 2px; }
+/* Keep the player, header buttons and independent playback buttons in
+   non-overlapping columns when measured space allows it. */
+.mobile-shell [data-ikahive-watch][data-watch-side] { padding-top: var(--watch-top, 8px); }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-width {
+  width: var(--watch-stage-width);
+  max-width: 100%;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] > .ikahive-mobile-watch-width:not(.ikahive-mobile-watch-header) {
+  position: relative;
+  left: var(--watch-shift, 0px);
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header {
+  position: absolute;
+  z-index: 1;
+  top: var(--watch-top, 8px);
+  left: var(--watch-center, 50%);
+  transform: translateX(-50%);
+  padding: 0;
+  pointer-events: none;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header > button {
+  pointer-events: auto;
+  max-width: var(--watch-rail);
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header > .player-home-logo {
+  padding: 0 6px;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header .player-home-tip { display: none; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-stage {
+  display: grid;
+  grid-template-columns: var(--watch-rail) minmax(0, 1fr) var(--watch-rail);
+  grid-template-rows: minmax(104px, auto);
+  align-items: stretch;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-video-row {
+  grid-area: 1 / 2;
+  align-items: center;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-actions { display: contents; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button {
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: 4px;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button:first-child { grid-column: 1; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button:last-child { grid-column: 3; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-details { padding-top: 8px; }
+/* A short, wide viewport can spend horizontal rather than vertical space
+   on popup chrome. The same iframe stays mounted in its canvas. */
+.mobile-shell [data-ikahive-mini][data-pip-side] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-canvas { grid-area: 1 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-toolbar {
+  grid-area: 1 / 2;
+  grid-template-columns: repeat(2, 48px);
+  grid-template-rows: 56px 48px 48px;
+  justify-content: center;
+  align-content: start;
+  height: 100%;
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip { grid-area: 1 / 1 / 2 / 3; padding: 2px; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:last-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  text-align: center;
+  line-height: 16px;
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(1) { grid-area: 2 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(3) { grid-area: 2 / 2; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(4) { grid-area: 3 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(5) { grid-area: 3 / 2; }
+
+/* Legacy narrow-landscape fallback when there is not room for side rails. */
+@media (orientation: landscape) {
+  .mobile-shell [data-ikahive-watch]:not([data-watch-side]) .ikahive-mobile-watch-width {
+    max-width: min(820px, max(240px, calc((100vh - 160px) * 16 / 9)));
+    max-width: min(820px, max(240px, calc((100dvh - 160px) * 16 / 9)));
+  }
+}

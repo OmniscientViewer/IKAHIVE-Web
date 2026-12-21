@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import { useBodyScrollLock } from "./scroll-lock";
 import {
   PIP_MARGIN, PIP_DOCK, PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_COMPACT_WIDTH,
-  pipSizeKey, validAspect, pipHeight, pipChromeHeight, pipVideoHeight, maxPipWidth, preferredPipRect,
+  pipSizeKey, validAspect, pipHeight, pipChromeHeight, pipVideoHeight, pipWidthFraction, preferredPipRect, regularWatchLayout,
   clampPipRect, resizePip, snapPip, type PipRect, type PipBounds, type PipSizeKey,
 } from "./mobile-pip-layout";
 import {
@@ -565,10 +565,11 @@ export function MobileView({
     node.style.left = `${rect.x}px`;
     node.style.top = `${rect.y}px`;
     node.style.width = `${rect.width}px`;
-    node.style.height = `${pipHeight(rect.width, pipRatio)}px`;
-    node.style.setProperty("--ikahive-mini-video-height", `${pipVideoHeight(rect.width, pipRatio)}px`);
-    node.style.setProperty("--ikahive-mini-chrome-height", `${pipChromeHeight(rect.width)}px`);
-    node.toggleAttribute("data-pip-compact", rect.width < PIP_COMPACT_WIDTH);
+    node.style.height = `${pipHeight(rect.width, pipRatio, rect.layout)}px`;
+    node.style.setProperty("--ikahive-mini-video-height", `${pipVideoHeight(rect.width, pipRatio, rect.layout)}px`);
+    node.style.setProperty("--ikahive-mini-chrome-height", `${pipChromeHeight(rect.width, rect.layout)}px`);
+    node.toggleAttribute("data-pip-side", rect.layout === "side");
+    node.toggleAttribute("data-pip-compact", rect.layout !== "side" && rect.width < PIP_COMPACT_WIDTH);
   }
 
   function schedulePip(rect: PipRect) {
@@ -587,11 +588,11 @@ export function MobileView({
 
   function rememberPip(rect: PipRect) {
     const bounds = currentPipBounds();
-    const max = maxPipWidth(bounds, pipRatio);
-    if (max > 0) preferredPipWidth.current[pipWidthKey] = Math.min(1, rect.width / max);
+    const fraction = pipWidthFraction(rect, bounds, pipRatio);
+    if (fraction !== null) preferredPipWidth.current[pipWidthKey] = fraction;
     pipCornerRef.current = {
       right: rect.x + rect.width / 2 >= (bounds.left + bounds.right) / 2,
-      bottom: rect.y + pipHeight(rect.width, pipRatio) / 2 >= (bounds.top + bounds.bottom) / 2,
+      bottom: rect.y + pipHeight(rect.width, pipRatio, rect.layout) / 2 >= (bounds.top + bounds.bottom) / 2,
     };
     try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ width: preferredPipWidth.current, corner: pipCornerRef.current })); } catch { /* session still works */ }
   }
@@ -637,7 +638,7 @@ export function MobileView({
     const sync = () => {
       const bounds = readPipBounds();
       pipBoundsRef.current = bounds;
-      const rect = preferredPipRect(bounds, pipRatio, preferredPipWidth.current[pipWidthKey], pipCornerRef.current);
+      const rect = preferredPipRect(bounds, pipRatio, preferredPipWidth.current[pipWidthKey], pipCornerRef.current, pipRectRef.current?.layout);
       setMiniFits(Boolean(rect));
       // Keep the requested mode when a split-screen/rotation temporarily makes
       // a 200px YouTube viewport impossible. Restore it once space returns.
@@ -667,9 +668,46 @@ export function MobileView({
       if (node) {
         for (const property of ["left", "top", "width", "height", "transition", "--ikahive-mini-video-height", "--ikahive-mini-chrome-height"]) node.style.removeProperty(property);
         node.removeAttribute("data-pip-compact");
+        node.removeAttribute("data-pip-side");
       }
     };
   }, [miniRequested, miniPlayer, stickyPlayer, cinema, pipRatio, pipWidthKey]);
+
+  useLayoutEffect(() => {
+    if (!stickyPlayer || miniPlayer || cinema) return;
+    const node = pipWindowRef.current;
+    if (!node) return;
+    let frame: number | null = null;
+    const sync = () => {
+      const bounds = readPipBounds();
+      const layout = regularWatchLayout(bounds);
+      node.toggleAttribute("data-watch-side", Boolean(layout));
+      if (!layout) return;
+      // Center within the usable safe-area rectangle, not across a notch.
+      const center = (bounds.left + bounds.right) / 2 - node.getBoundingClientRect().left;
+      node.style.setProperty("--watch-stage-width", `${layout.stageWidth}px`);
+      node.style.setProperty("--watch-rail", `${layout.rail}px`);
+      node.style.setProperty("--watch-center", `${center}px`);
+      node.style.setProperty("--watch-shift", `${center - node.clientWidth / 2}px`);
+      node.style.setProperty("--watch-top", `${Math.max(8, bounds.top - node.getBoundingClientRect().top)}px`);
+    };
+    const requestSync = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => { frame = null; sync(); });
+    };
+    sync();
+    window.addEventListener("resize", requestSync);
+    window.visualViewport?.addEventListener("resize", requestSync);
+    window.visualViewport?.addEventListener("scroll", requestSync);
+    return () => {
+      window.removeEventListener("resize", requestSync);
+      window.visualViewport?.removeEventListener("resize", requestSync);
+      window.visualViewport?.removeEventListener("scroll", requestSync);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      node.removeAttribute("data-watch-side");
+      for (const variable of ["--watch-stage-width", "--watch-rail", "--watch-center", "--watch-shift", "--watch-top"]) node.style.removeProperty(variable);
+    };
+  }, [stickyPlayer, miniPlayer, cinema]);
 
   function startPipGesture(event: PointerEvent<HTMLDivElement>) {
     const target = event.target;
@@ -711,8 +749,9 @@ export function MobileView({
       const width = gesture.rect.width * metrics.distance / gesture.distance;
       const fitted = clampPipRect({ ...gesture.rect, width }, bounds, pipRatio);
       schedulePip(clampPipRect({
+        ...fitted,
         x: metrics.x - (gesture.startX - gesture.rect.x) * fitted.width / gesture.rect.width,
-        y: metrics.y - (gesture.startY - gesture.rect.y) * pipHeight(fitted.width, pipRatio) / pipHeight(gesture.rect.width, pipRatio),
+        y: metrics.y - (gesture.startY - gesture.rect.y) * pipHeight(fitted.width, pipRatio, fitted.layout) / pipHeight(gesture.rect.width, pipRatio, gesture.rect.layout),
         width: fitted.width,
       }, bounds, pipRatio));
       return;
@@ -822,6 +861,7 @@ export function MobileView({
         <div
           ref={pipWindowRef}
           data-ikahive-mini={miniPlayer ? "" : undefined}
+          data-ikahive-watch={!miniPlayer && !cinema ? "" : undefined}
           data-ikahive-cinema={cinema ? "" : undefined}
           data-pip-ratio={miniPlayer ? pipRatio : undefined}
           className={
@@ -844,7 +884,7 @@ export function MobileView({
                 type="button"
                 data-pip-resize=""
                 aria-label="미니 플레이어 크기 조절"
-                title="왼쪽 위 모서리를 끌어 크기 조절"
+                title="손잡이를 끌어 크기 조절"
                 className="ikahive-pip-button cursor-nwse-resize select-none text-slate-200"
                 style={{ touchAction: "none" }}
                 onKeyDown={(event) => {
@@ -883,7 +923,7 @@ export function MobileView({
                   const next = clampPipRect({
                     ...rect,
                     x: pipCornerRef.current.right ? bounds.right - rect.width : bounds.left,
-                    y: pipCornerRef.current.bottom ? bounds.bottom - pipHeight(rect.width, pipRatio) : bounds.top,
+                    y: pipCornerRef.current.bottom ? bounds.bottom - pipHeight(rect.width, pipRatio, rect.layout) : bounds.top,
                   }, bounds, pipRatio);
                   paintPip(next);
                   rememberPip(next);
@@ -918,7 +958,7 @@ export function MobileView({
               className={
                 cinema
                   ? undefined
-                  : "ikahive-mobile-watch-width mx-auto"
+                  : "ikahive-mobile-watch-width ikahive-mobile-watch-header mx-auto"
               }
               onHome={() => {
                 setSearchOpen(false);
@@ -934,7 +974,7 @@ export function MobileView({
               cinema
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
                 : miniPlayer
-                  ? "min-h-0 w-full shrink-0 h-[var(--ikahive-mini-video-height)]"
+                  ? "ikahive-pip-canvas min-h-0 w-full shrink-0 h-[var(--ikahive-mini-video-height)]"
                   : "ikahive-mobile-watch-width mx-auto flex items-end"
             }
           >
@@ -943,13 +983,13 @@ export function MobileView({
             ref={liveReplay ? playerFrameRef : undefined}
             className={
               liveReplay
-                ? `live-replay-stage${cinema ? " flex min-h-0 w-full flex-1 flex-col" : miniPlayer ? " h-full w-full" : ""}`
+                ? `live-replay-stage${!cinema && !miniPlayer ? " ikahive-watch-stage" : ""}${cinema ? " flex min-h-0 w-full flex-1 flex-col" : miniPlayer ? " h-full w-full" : ""}`
                 : cinema || miniPlayer
                   ? "contents"
-                  : undefined
+                  : "ikahive-watch-stage"
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex items-end"}>
+          <div className={cinema || miniPlayer ? "contents" : "ikahive-watch-video-row flex items-end"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
@@ -979,6 +1019,9 @@ export function MobileView({
               <button
                 type="button"
                 aria-label={miniRequested && !miniFits ? "팝업 대기 취소 · 화면이 넓어지면 자동 복원" : "팝업 플레이어"}
+                title={miniRequested && !miniFits ? "팝업 대기 · 누르면 취소" : "팝업 플레이어"}
+                aria-pressed={miniRequested}
+                data-popup-pending={miniRequested && !miniFits ? "" : undefined}
                 onClick={() => {
                   setCinemaMode(false);
                   if (miniRequested && !miniFits) setMiniPlayer(false);
@@ -990,15 +1033,16 @@ export function MobileView({
                   <rect x="3.5" y="5" width="17" height="14" rx="2" />
                   <rect x="11" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none" />
                 </svg>
-                <span>{miniRequested && !miniFits ? "팝업 대기" : "팝업"}</span>
+                {miniRequested && !miniFits ? <span className="ikahive-popup-pending-dot" aria-hidden="true" /> : null}
               </button>
               <button
                 type="button"
                 aria-label={cinema ? "전체화면 종료" : "전체화면"}
+                title={cinema ? "전체화면 종료" : "전체화면"}
+                aria-pressed={cinema}
                 onClick={() => { setMiniPlayer(false); setCinemaMode((value) => !value); }}
                 className="ikahive-mobile-playback-button"
               >
-                <span>{cinema ? "전체화면 종료" : "전체화면"}</span>
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   {cinema ? <path d="M4 8h4V4M20 8h-4V4M4 16h4v4M20 16h-4v4" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />}
                 </svg>
@@ -1007,7 +1051,7 @@ export function MobileView({
           ) : null}
           </div>
           {!miniPlayer && !cinema ? (
-            <div className="w-full pt-2 pb-3">
+            <div className="ikahive-watch-details w-full pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}

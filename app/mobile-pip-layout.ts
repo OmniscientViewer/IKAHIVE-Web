@@ -12,7 +12,9 @@ export const PIP_WIDE = 9 / 16;
 export const PIP_TALL = 16 / 9;
 export const PIP_SQUARE = 1;
 export const PIP_MIN_VIEWPORT = 200;
-export type PipRect = { x: number; y: number; width: number };
+export const PIP_SIDE_WIDTH = 104;
+export type PipLayout = "top" | "side";
+export type PipRect = { x: number; y: number; width: number; layout?: PipLayout };
 export type PipBounds = { left: number; top: number; right: number; bottom: number };
 export type PipSizeKey = "wide" | "square" | "tall";
 
@@ -27,67 +29,107 @@ export function validAspect(width: unknown, height: unknown): number | null {
   return ratio >= 0.35 && ratio <= 2.5 ? ratio : null;
 }
 
-export function pipVideoHeight(width: number, ratio: number) {
-  return Math.max(PIP_MIN_VIEWPORT, (width - PIP_EDGE * 2) * ratio);
+export function pipRailWidth(layout: PipLayout = "top") {
+  return layout === "side" ? PIP_SIDE_WIDTH : 0;
 }
-export function pipChromeHeight(width: number) {
-  return width < PIP_COMPACT_WIDTH ? PIP_COMPACT_CHROME : PIP_CHROME;
+export function pipVideoWidth(width: number, layout: PipLayout = "top") {
+  return Math.max(0, width - PIP_EDGE * 2 - pipRailWidth(layout));
 }
-export function pipHeight(width: number, ratio: number) {
-  return pipVideoHeight(width, ratio) + pipChromeHeight(width) + PIP_EDGE;
+export function pipVideoHeight(width: number, ratio: number, layout: PipLayout = "top") {
+  return Math.max(PIP_MIN_VIEWPORT, pipVideoWidth(width, layout) * ratio);
 }
-function maxWidthForChrome(bounds: PipBounds, ratio: number, chrome: number) {
+export function pipChromeHeight(width: number, layout: PipLayout = "top") {
+  return layout === "side" ? 0 : width < PIP_COMPACT_WIDTH ? PIP_COMPACT_CHROME : PIP_CHROME;
+}
+export function pipHeight(width: number, ratio: number, layout: PipLayout = "top") {
+  return pipVideoHeight(width, ratio, layout) + pipChromeHeight(width, layout) + PIP_EDGE;
+}
+function maxWidthForChrome(bounds: PipBounds, ratio: number, chrome: number, rail = 0) {
   const availableHeight = bounds.bottom - bounds.top - chrome - PIP_EDGE;
   if (availableHeight < PIP_MIN_VIEWPORT) return 0;
-  return Math.max(0, Math.min(bounds.right - bounds.left, availableHeight / ratio + PIP_EDGE * 2));
+  return Math.max(0, Math.min(bounds.right - bounds.left, availableHeight / ratio + PIP_EDGE * 2 + rail));
 }
-export function maxPipWidth(bounds: PipBounds, ratio: number) {
+export function maxPipWidth(bounds: PipBounds, ratio: number, layout: PipLayout = "top") {
+  if (layout === "side") return maxWidthForChrome(bounds, ratio, 0, PIP_SIDE_WIDTH);
   const wide = maxWidthForChrome(bounds, ratio, PIP_CHROME);
   if (wide >= PIP_COMPACT_WIDTH) return wide;
   return Math.min(PIP_COMPACT_WIDTH - 0.01, maxWidthForChrome(bounds, ratio, PIP_COMPACT_CHROME));
 }
 export function clampPipRect(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
-  const maxWidth = maxPipWidth(bounds, ratio);
-  const minWidth = Math.min(PIP_MIN_VIEWPORT + PIP_EDGE * 2, maxWidth);
+  const maxWidth = maxPipWidth(bounds, ratio, rect.layout);
+  const minWidth = Math.min(PIP_MIN_VIEWPORT + PIP_EDGE * 2 + pipRailWidth(rect.layout), maxWidth);
   let width = Math.min(maxWidth, Math.max(minWidth, rect.width));
-  if (width < PIP_COMPACT_WIDTH && maxWidth >= PIP_COMPACT_WIDTH) {
+  if (rect.layout !== "side" && width < PIP_COMPACT_WIDTH && maxWidth >= PIP_COMPACT_WIDTH) {
     const compactMax = Math.min(PIP_COMPACT_WIDTH - 0.01, maxWidthForChrome(bounds, ratio, PIP_COMPACT_CHROME));
-    // Short landscape windows may fit a single-row header but not two rows.
     if (compactMax < minWidth) width = PIP_COMPACT_WIDTH;
     else if (width > compactMax) width = width - compactMax < PIP_COMPACT_WIDTH - width ? compactMax : PIP_COMPACT_WIDTH;
   }
   return {
+    ...rect,
     x: Math.min(Math.max(bounds.left, rect.x), Math.max(bounds.left, bounds.right - width)),
-    y: Math.min(Math.max(bounds.top, rect.y), Math.max(bounds.top, bounds.bottom - pipHeight(width, ratio))),
+    y: Math.min(Math.max(bounds.top, rect.y), Math.max(bounds.top, bounds.bottom - pipHeight(width, ratio, rect.layout))),
     width,
   };
 }
 export function resizePip(rect: PipRect, width: number, bounds: PipBounds, ratio: number): PipRect {
   const fitted = clampPipRect({ ...rect, width }, bounds, ratio);
   return clampPipRect({
-    width: fitted.width,
+    ...fitted,
     x: rect.x + rect.width - fitted.width,
-    y: rect.y + pipHeight(rect.width, ratio) - pipHeight(fitted.width, ratio),
+    y: rect.y + pipHeight(rect.width, ratio, rect.layout) - pipHeight(fitted.width, ratio, fitted.layout),
   }, bounds, ratio);
 }
 export function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
   const right = bounds.right - rect.width;
-  const bottom = bounds.bottom - pipHeight(rect.width, ratio);
+  const bottom = bounds.bottom - pipHeight(rect.width, ratio, rect.layout);
   const x = Math.abs(rect.x - bounds.left) <= Math.abs(rect.x - right) ? bounds.left : right;
   const y = Math.abs(rect.y - bounds.top) <= Math.abs(rect.y - bottom) ? bounds.top : bottom;
   return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
 
-export function preferredPipRect(bounds: PipBounds, ratio: number, fraction: number | null, corner: { right: boolean; bottom: boolean }): PipRect | null {
-  const max = maxPipWidth(bounds, ratio);
-  if (max < PIP_MIN_VIEWPORT + PIP_EDGE * 2) return null;
-  const width = fraction !== null
-    ? max * fraction
-    : Math.min(max, (bounds.right - bounds.left) * (pipSizeKey(ratio) === "wide" ? 0.97 : 0.75), 520);
-  const fitted = clampPipRect({ x: bounds.left, y: bounds.top, width }, bounds, ratio);
-  return clampPipRect({
-    x: corner.right ? bounds.right - fitted.width : bounds.left,
-    y: corner.bottom ? bounds.bottom - pipHeight(fitted.width, ratio) : bounds.top,
-    width: fitted.width,
-  }, bounds, ratio);
+// Keep the remembered video-size fraction independent of toolbar placement.
+export function pipWidthFraction(rect: PipRect, bounds: PipBounds, ratio: number) {
+  const rail = pipRailWidth(rect.layout);
+  const max = maxPipWidth(bounds, ratio, rect.layout) - rail;
+  return max > 0 ? Math.min(1, Math.max(0, (rect.width - rail) / max)) : null;
+}
+
+export function preferredPipRect(bounds: PipBounds, ratio: number, fraction: number | null, corner: { right: boolean; bottom: boolean }, previousLayout: PipLayout = "top"): PipRect | null {
+  function candidate(layout: PipLayout): PipRect | null {
+    const rail = pipRailWidth(layout);
+    const max = maxPipWidth(bounds, ratio, layout);
+    if (max < PIP_MIN_VIEWPORT + PIP_EDGE * 2 + rail) return null;
+    const width = fraction !== null
+      ? (max - rail) * fraction + rail
+      : Math.min(max, (bounds.right - bounds.left - rail) * (pipSizeKey(ratio) === "wide" ? 0.97 : 0.75) + rail, 520 + rail);
+    const fitted = clampPipRect({ x: bounds.left, y: bounds.top, width, layout }, bounds, ratio);
+    return clampPipRect({
+      ...fitted,
+      x: corner.right ? bounds.right - fitted.width : bounds.left,
+      y: corner.bottom ? bounds.bottom - pipHeight(fitted.width, ratio, layout) : bounds.top,
+    }, bounds, ratio);
+  }
+  const top = candidate("top");
+  const wideSpace = bounds.right - bounds.left > (bounds.bottom - bounds.top) * 1.1;
+  // Wide usable space, not device name or the video's aspect, determines
+  // where controls can fit. Retain the current layout around the crossover.
+  const side = wideSpace || !top ? candidate("side") : null;
+  if (!top) return side;
+  if (!side) return top;
+  const renderedArea = (r: PipRect) => {
+    const width = Math.min(pipVideoWidth(r.width, r.layout), pipVideoHeight(r.width, ratio, r.layout) / ratio);
+    return width * width * ratio;
+  };
+  return renderedArea(side) > renderedArea(top) * (previousLayout === "side" ? 0.95 : 1.12) ? side : top;
+}
+
+export const WATCH_SIDE_RAIL = 92;
+// The regular watch view can use the otherwise empty side space. Metadata
+// remains below the same iframe; no orientation locking or player remount.
+export function regularWatchLayout(bounds: PipBounds) {
+  const width = Math.max(0, bounds.right - bounds.left);
+  const height = Math.max(0, bounds.bottom - bounds.top);
+  const videoWidth = Math.floor(Math.min(820, width - WATCH_SIDE_RAIL * 2, height * 16 / 9));
+  if (width <= height * 1.1 || videoWidth < 240 || height < 104) return null;
+  return { videoWidth, stageWidth: videoWidth + WATCH_SIDE_RAIL * 2, rail: WATCH_SIDE_RAIL };
 }

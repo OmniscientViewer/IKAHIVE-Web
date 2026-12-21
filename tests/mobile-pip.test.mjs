@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip, pipVideoWidth, pipWidthFraction, regularWatchLayout, PIP_SIDE_WIDTH } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -67,11 +67,51 @@ test("adaptive geometry never clips controls or video for viable viewports", () 
           assert.ok(r.width>=208);
           assert.ok(r.x>=b.left && r.y>=b.top);
           assert.ok(r.x+r.width<=b.right+1e-7);
-          assert.ok(r.y+pipHeight(r.width,ratio)<=b.bottom+1e-7,`${width}×${height} ratio ${ratio} fraction ${fraction}`);
-          assert.ok(pipVideoHeight(r.width,ratio)>=200);
-          if(fraction===null) assert.ok(r.width<=520);
+          assert.ok(r.y+pipHeight(r.width,ratio,r.layout)<=b.bottom+1e-7,`${width}×${height} ratio ${ratio} fraction ${fraction}`);
+          assert.ok(pipVideoHeight(r.width,ratio,r.layout)>=200);
+          assert.ok(pipVideoWidth(r.width,r.layout)>=200);
+          if(fraction===null) assert.ok(r.width-(r.layout==="side"?PIP_SIDE_WIDTH:0)<=520);
         }
       }
     }
   }
+});
+
+test("short landscape can use side controls when top controls cannot fit", () => {
+  const b={left:8,top:8,right:748,bottom:240};
+  assert.ok(maxPipWidth(b,PIP_WIDE)<208);
+  const r=preferredPipRect(b,PIP_WIDE,null,{right:true,bottom:true});
+  assert.equal(r.layout,"side");
+  assert.ok(pipVideoWidth(r.width,r.layout)>=200);
+  assert.ok(r.y+pipHeight(r.width,PIP_WIDE,r.layout)<=b.bottom+1e-7);
+  const resized=resizePip(r,r.width-24,b,PIP_WIDE);
+  assert.equal(resized.layout,"side");
+  assert.ok(resized.y+pipHeight(resized.width,PIP_WIDE,resized.layout)<=b.bottom+1e-7);
+  assert.equal(snapPip(resized,b,PIP_WIDE).layout,"side");
+});
+test("portrait restores top controls and remembers the video width fraction", () => {
+  const wide={left:8,top:8,right:748,bottom:240};
+  const tall={left:8,top:8,right:382,bottom:772};
+  const corner={right:true,bottom:true};
+  const side=preferredPipRect(wide,PIP_WIDE,0.9,corner);
+  assert.equal(side.layout,"side");
+  const fraction=pipWidthFraction(side,wide,PIP_WIDE);
+  assert.ok(Math.abs(fraction-0.9)<1e-7);
+  const top=preferredPipRect(tall,PIP_WIDE,fraction,corner,"side");
+  assert.equal(top.layout,"top");
+  assert.ok(Math.abs(pipWidthFraction(top,tall,PIP_WIDE)-fraction)<1e-7);
+});
+test("a viewport too short for a 200px video safely suspends popup", () => {
+  assert.equal(preferredPipRect({left:0,top:0,right:900,bottom:203},PIP_WIDE,null,{right:true,bottom:true}),null);
+});
+test("regular wide watch fits its side rails and uses available video height", () => {
+  const b={left:8,top:8,right:748,bottom:240};
+  const layout=regularWatchLayout(b);
+  assert.ok(layout);
+  assert.ok(layout.stageWidth<=b.right-b.left);
+  assert.ok(layout.videoWidth*9/16<=b.bottom-b.top);
+  assert.ok(layout.videoWidth>400);
+  assert.equal(layout.stageWidth-layout.videoWidth,184);
+  assert.equal(regularWatchLayout({left:8,top:8,right:382,bottom:772}),null);
+  assert.equal(regularWatchLayout({left:8,top:8,right:360,bottom:240}),null);
 });
