@@ -499,7 +499,7 @@ export function MobileView({
     // One explicit override is remembered per video; cycle back to automatic.
     const modes = [PIP_WIDE, PIP_TALL, PIP_SQUARE];
     const automatic = pipSizeKey(autoPipRatio);
-    const ordered = modes.filter((ratio) => pipSizeKey(ratio) !== automatic).concat(modes.filter((ratio) => pipSizeKey(ratio) === automatic));
+    const ordered = modes.filter((ratio) => pipSizeKey(ratio) !== automatic);
     const nextRatio = manualPipRatio === undefined ? ordered[0] : ordered[ordered.indexOf(manualPipRatio) + 1];
     const next = { ...manualPipAspects };
     if (nextRatio === undefined) delete next[pipVideoId];
@@ -612,6 +612,7 @@ export function MobileView({
   useLayoutEffect(() => {
     if (!miniPlayer || !stickyPlayer) return;
     const sync = () => {
+      if (pipGestureRef.current !== null) return;
       stopPipAnimation();
       releasePipPointers();
       const node = pipWindowRef.current;
@@ -926,7 +927,7 @@ export function MobileView({
                   : "mx-auto flex w-fit max-w-full items-end"
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex shrink-0 flex-col"}>
+          <div className={cinema || miniPlayer ? "contents" : "flex w-full min-w-0 max-w-full flex-col"}>
           <div
             ref={liveReplay ? playerFrameRef : undefined}
             className={
@@ -937,7 +938,7 @@ export function MobileView({
                   : undefined
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex items-end"}>
+          <div className={cinema || miniPlayer ? "contents" : "flex w-full min-w-0 max-w-full flex-col items-center justify-center"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
@@ -945,7 +946,7 @@ export function MobileView({
                 ? "relative min-h-0 w-full flex-1 bg-black"
                 : miniPlayer
                   ? "relative h-full w-full overflow-hidden rounded-lg bg-black shadow-xl"
-                  : "relative aspect-video w-[88vw] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : "relative aspect-video w-[96vw] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -961,43 +962,44 @@ export function MobileView({
               </div>
             </div>
             {null}
-            {!miniPlayer ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="팝업 플레이어"
-                  title="팝업 플레이어"
-                  onClick={() => setMiniPlayer(true)}
-                  className={`absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="14" rx="2" />
-                    <rect x="11" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
-                  onClick={() => {
-                    setCinemaMode((value) => !value);
-                    setMiniPlayer(false);
-                  }}
-                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
+
           </div>
+          {!miniPlayer ? (
+            <div className="flex w-full shrink-0 items-center justify-center gap-1 rounded-xl bg-[#11131F] p-1">
+              <button
+                type="button"
+                aria-label="팝업 플레이어"
+                title="팝업 플레이어"
+                onClick={() => {
+                  setCinemaMode(false);
+                  setMiniPlayer(true);
+                }}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white active:bg-white/20"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2" />
+                  <rect x="11" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label={cinema ? "전체화면 종료" : "전체화면"}
+                title={cinema ? "전체화면 종료" : "전체화면"}
+                onClick={() => {
+                  setCinemaMode((value) => !value);
+                  setMiniPlayer(false);
+                }}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white active:bg-white/20"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          ) : null}
+
           {!miniPlayer && !cinema ? (
-            <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
+            <div className="cinema-action-rail flex w-full shrink-0 flex-row flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 aria-label="좋아요"
