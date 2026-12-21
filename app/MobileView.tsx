@@ -816,7 +816,7 @@ export function MobileView({
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
               : miniPlayer
-                ? "fixed z-50 flex flex-col rounded-xl bg-[#11131F] px-1 pb-1 shadow-2xl ring-1 ring-white/20"
+                ? "fixed z-50 flex flex-col rounded-xl bg-[#11131F] px-3 pb-3 shadow-2xl ring-1 ring-white/20"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           style={cinema || miniPlayer ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
@@ -915,6 +915,7 @@ export function MobileView({
                 onLogoHome();
               }}
               onClose={onClosePlayer}
+              onMini={() => setMiniPlayer(true)}
             />
           )}
           <div
@@ -963,20 +964,6 @@ export function MobileView({
             {null}
             {!miniPlayer ? (
               <>
-                <button
-                  type="button"
-                  aria-label="팝업 플레이어"
-                  title="팝업 플레이어"
-                  onClick={() => setMiniPlayer(true)}
-                  className={`absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="14" rx="2" />
-                    <rect x="11" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none" />
-                  </svg>
-                </button>
                 <button
                   type="button"
                   aria-label="전체화면"
@@ -1122,9 +1109,9 @@ export function MobileView({
           </div>
           {miniPlayer ? (
             <>
-              <div data-pip-drag="left" className="absolute top-11 bottom-1 left-0 w-1 cursor-grab" style={{ touchAction: "none" }} />
-              <div data-pip-drag="right" className="absolute top-11 bottom-1 right-0 w-1 cursor-grab" style={{ touchAction: "none" }} />
-              <div data-pip-drag="bottom" className="absolute right-0 bottom-0 left-0 h-1 cursor-grab" style={{ touchAction: "none" }} />
+              <div data-pip-drag="left" className="absolute top-11 bottom-3 left-0 w-3 cursor-grab" style={{ touchAction: "none" }} />
+              <div data-pip-drag="right" className="absolute top-11 bottom-3 right-0 w-3 cursor-grab" style={{ touchAction: "none" }} />
+              <div data-pip-drag="bottom" className="absolute right-0 bottom-0 left-0 h-3 cursor-grab" style={{ touchAction: "none" }} />
             </>
           ) : null}
         </div>
@@ -2119,11 +2106,13 @@ function formatDuration(seconds: number | null): string | null {
 function MobilePlayerHeader({
   onHome,
   onClose,
+  onMini,
   closeLabel = "플레이어 닫기",
   className = "",
 }: {
   onHome: () => void;
   onClose: () => void;
+  onMini?: () => void;
   closeLabel?: string;
   className?: string;
 }) {
@@ -2134,6 +2123,7 @@ function MobilePlayerHeader({
       }`}
     >
       <PlayerHomeLogo onClick={onHome} />
+      {onMini ? <button type="button" aria-label="팝업 플레이어" onClick={onMini} className="ml-auto mr-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><rect x="11" y="11.5" width="7.5" height="5.5" rx="1" fill="currentColor" stroke="none"/></svg></button> : null}
       <button
         type="button"
         aria-label={closeLabel}

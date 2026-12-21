@@ -3809,7 +3809,7 @@ export function Gallery({
       // Samsung's browser popup can compete with the in-page mini window.
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
-      nativePipAllowed={!isMobileViewport || isShortsPlayback(playing) || typeof navigator === "undefined" || !/SamsungBrowser/i.test(navigator.userAgent)}
+      nativePipAllowed={!isMobileViewport || isShortsPlayback(playing)}
       mobileInlineSeek={isMobileViewport && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
