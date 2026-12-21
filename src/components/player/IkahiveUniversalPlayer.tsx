@@ -54,6 +54,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     group?: string | null;
     shorts?: boolean;
     nativePipAllowed?: boolean;
+    mobileInlineSeek?: boolean;
     startAt?: number;
     onTimeUpdate?: (time: number, duration: number) => void;
     onPlay?: () => void;
@@ -62,7 +63,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, nativePipAllowed = true, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -118,6 +119,12 @@ export const IkahiveUniversalPlayer = forwardRef<
     seek: (time: number) => {
       const next = Math.max(0, Math.floor(time));
       timeRef.current = next;
+      // Mobile watch/mini mode must not reload a paused or playing iframe.
+      if (mobileInlineSeek) {
+        postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
+        if (pausedRef.current) postYoutubeCommand(frameRef.current, "pauseVideo");
+        return;
+      }
       setJump((prev) => ({ videoId: videoIdRef.current, start: next, nonce: (prev?.nonce ?? 0) + 1 }));
     },
     getCurrentTime: () => timeRef.current,
@@ -141,7 +148,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     if (!frame) return;
 
     const keepInteractive = () => {
-      frame.style.pointerEvents = "auto";
+      if (frame.style.pointerEvents !== "auto") frame.style.pointerEvents = "auto";
     };
     keepInteractive();
     const observer = new MutationObserver(keepInteractive);
