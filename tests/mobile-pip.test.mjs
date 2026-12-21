@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, PIP_COMPACT_WIDTH, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip, pipVideoWidth, pipWidthFraction, regularWatchLayout, PIP_SIDE_WIDTH, automaticPipRatio, nextPipPreset } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, PIP_COMPACT_WIDTH, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip, pipVideoWidth, pipWidthFraction, regularWatchLayout, PIP_SIDE_WIDTH, automaticPipRatio, viewingPipPreset } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -126,10 +126,13 @@ test("automatic wins by default; confirmed formats outrank title guesses", () =>
   assert.equal(automaticPipRatio(4/3, "일반 영상"), 4/3);
   assert.equal(automaticPipRatio(NaN, "일반 영상"), PIP_WIDE);
 });
-test("one-tap size control has two presets and a predictable custom reset", () => {
-  assert.equal(nextPipPreset("standard"), "compact");
-  assert.equal(nextPipPreset("compact"), "standard");
-  assert.equal(nextPipPreset("custom"), "standard");
+test("temporary listening ignores custom size without replacing the normal preference", () => {
+  assert.deepEqual(viewingPipPreset("standard", 0.88, false), {fraction:null,preset:"standard"});
+  assert.deepEqual(viewingPipPreset("custom", 0.88, false), {fraction:0.88,preset:"standard"});
+  for (const normal of ["standard", "custom"]) {
+    assert.deepEqual(viewingPipPreset(normal, 0.88, true), {fraction:null,preset:"compact"});
+  }
+  assert.deepEqual(viewingPipPreset("custom", 0.88, false), {fraction:0.88,preset:"standard"});
 });
 test("typical phone: compact is materially smaller, same ratio and top-right anchor", () => {
   const b={left:8,top:8,right:385,bottom:780};
@@ -184,4 +187,33 @@ test("custom fraction is preserved even when switching a preset across rotation"
   assert.ok(Math.abs(restored.width-custom.width)<1e-7);
   assert.equal(restored.x,portrait.left);
   assert.ok(Math.abs(restored.y+pipHeight(restored.width,PIP_WIDE,restored.layout)-portrait.bottom)<1e-7);
+});
+
+test("maximum portrait popup preserves browsing space, except valid minimum", () => {
+  for(const ratio of [0.35,PIP_WIDE,PIP_SQUARE,4/3,PIP_TALL,2.5]) {
+    const b={left:8,top:8,right:385,bottom:780};
+    const rect=preferredPipRect(b,ratio,1,{right:true,bottom:false});
+    assert.ok(rect);
+    const actual=pipHeight(rect.width,ratio,rect.layout);
+    const minWidth=200+2*PIP_EDGE+(rect.layout==="side"?PIP_SIDE_WIDTH:0);
+    const minHeight=pipHeight(minWidth,ratio,rect.layout);
+    assert.ok(actual<=Math.max((b.bottom-b.top)*0.66,minHeight)+1e-7);
+    const enlarged=resizePip(rect,99999,b,ratio);
+    assert.ok(Math.abs(enlarged.width-rect.width)<1e-7);
+  }
+});
+test("listening layout is visible and restores standard or custom without touching its preferences", () => {
+  const bounds={left:8,top:8,right:385,bottom:780};
+  const corner={right:true,bottom:false};
+  const normal=viewingPipPreset("custom",0.92,false);
+  const before=preferredPipRect(bounds,PIP_WIDE,normal.fraction,corner,"top",normal.preset);
+  const listen=viewingPipPreset("custom",0.92,true);
+  const small=preferredPipRect(bounds,PIP_WIDE,listen.fraction,{right:true,bottom:true},"top",listen.preset);
+  const after=preferredPipRect(bounds,PIP_WIDE,normal.fraction,corner,"top",normal.preset);
+  assert.ok(before && small && after);
+  assert.deepEqual(after,before);
+  assert.ok(small.width<before.width);
+  assert.ok(pipVideoWidth(small.width,small.layout)>=200);
+  assert.ok(pipVideoHeight(small.width,PIP_WIDE,small.layout)>=200);
+  assert.ok(Math.abs(small.y+pipHeight(small.width,PIP_WIDE,small.layout)-bounds.bottom)<1e-7);
 });

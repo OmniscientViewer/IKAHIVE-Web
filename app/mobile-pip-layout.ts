@@ -18,7 +18,7 @@ export type PipLayout = "top" | "side";
 export type PipRect = { x: number; y: number; width: number; layout?: PipLayout };
 export type PipBounds = { left: number; top: number; right: number; bottom: number };
 export type PipSizeKey = "wide" | "square" | "tall";
-export type PipPreset = "standard" | "compact" | "custom";
+export type PipPreset = "standard" | "custom";
 
 export function automaticPipRatio(known: number | undefined, title: string): number {
   if (known !== undefined && Number.isFinite(known) && known >= 0.35 && known <= 2.5) return known;
@@ -27,8 +27,13 @@ export function automaticPipRatio(known: number | undefined, title: string): num
   return PIP_WIDE;
 }
 
-export function nextPipPreset(preset: PipPreset): "standard" | "compact" {
-  return preset === "standard" ? "compact" : "standard";
+// Listening is a temporary, visible compact video layout. It never
+// overwrites the user's regular viewing-size preference.
+export function viewingPipPreset(preset: PipPreset, fraction: number | null, listening: boolean) {
+  return {
+    fraction: !listening && preset === "custom" ? fraction : null,
+    preset: listening ? "compact" as const : "standard" as const,
+  };
 }
 
 
@@ -63,11 +68,23 @@ function maxWidthForChrome(bounds: PipBounds, ratio: number, chrome: number, rai
   if (availableHeight < PIP_MIN_VIEWPORT) return 0;
   return Math.max(0, Math.min(bounds.right - bounds.left, availableHeight / ratio + PIP_EDGE * 2 + rail));
 }
-export function maxPipWidth(bounds: PipBounds, ratio: number, layout: PipLayout = "top") {
+function rawMaxPipWidth(bounds: PipBounds, ratio: number, layout: PipLayout = "top") {
   if (layout === "side") return maxWidthForChrome(bounds, ratio, 0, PIP_SIDE_WIDTH);
   const wide = maxWidthForChrome(bounds, ratio, PIP_CHROME);
   if (wide >= PIP_COMPACT_WIDTH) return wide;
   return Math.min(PIP_COMPACT_WIDTH - 0.01, maxWidthForChrome(bounds, ratio, PIP_COMPACT_CHROME));
+}
+// Ordinary popups must leave room for browsing. In short/landscape viewports,
+// relax the height budget as needed to keep the actual 200x200 player visible.
+// Never pretend a smaller-than-minimum canvas is an audio-only player.
+export function maxPipWidth(bounds: PipBounds, ratio: number, layout: PipLayout = "top") {
+  const hardMax = rawMaxPipWidth(bounds, ratio, layout);
+  const min = PIP_MIN_VIEWPORT + PIP_EDGE * 2 + pipRailWidth(layout);
+  if (hardMax < min) return hardMax;
+  const height = bounds.bottom - bounds.top;
+  const wideSpace = bounds.right - bounds.left > height * 1.1;
+  const capped = rawMaxPipWidth({ ...bounds, bottom: bounds.top + height * (wideSpace ? 0.90 : 0.66) }, ratio, layout);
+  return Math.min(hardMax, Math.max(min, capped));
 }
 export function clampPipRect(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
   const maxWidth = maxPipWidth(bounds, ratio, rect.layout);
@@ -116,7 +133,7 @@ export function preferredPipRect(bounds: PipBounds, ratio: number, fraction: num
     // Standard is sized for watching while browsing. Compact is the smallest
     // practical window, constrained by the embedded player's 200px canvas.
     // Portrait/square footage also gets a height budget so it cannot swallow
-    // the page at the default size. The user's drag size can override it.
+    // the page at the default size. Drag can resize within the browsing budget.
     const usableWidth = bounds.right - bounds.left - rail;
     const usableHeight = bounds.bottom - bounds.top - pipChromeHeight(max, layout) - PIP_EDGE;
     const shape = pipSizeKey(ratio);
