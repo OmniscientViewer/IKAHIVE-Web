@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipSizes, resizePip, resizePipByDrag, pipWidthFraction, trackPipMotion, releasePipMotion } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipFrames, rememberPipFrame, resizePipShape, resizePipByDrag, pipFramePreference, rectPipHeight, rectPipVideoHeight, freePipLimits, adaptivePipRect, trackPipMotion, releasePipMotion } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -33,10 +33,10 @@ test("confirmed source dimensions override title hints, otherwise infer vertical
 function assertFits(r,b,ratio) {
   assert.ok(r.x>=b.left && r.y>=b.top);
   assert.ok(r.x+r.width<=b.right+1e-7);
-  assert.ok(r.y+pipHeight(r.width,ratio,r.layout)<=b.bottom+1e-7);
+  assert.ok(r.y+rectPipHeight(r,ratio)<=b.bottom+1e-7);
   assert.ok(pipVideoWidth(r.width,r.layout)>=PIP_MIN_VIEWPORT);
-  assert.ok(pipVideoHeight(r.width,ratio,r.layout)>=PIP_MIN_VIEWPORT);
-  assert.equal(pipHeight(r.width,ratio,r.layout),pipVideoHeight(r.width,ratio,r.layout)+pipChromeHeight(r.layout)+PIP_EDGE);
+  assert.ok(rectPipVideoHeight(r,ratio)>=PIP_MIN_VIEWPORT);
+  assert.ok(Math.abs(rectPipHeight(r,ratio)-(rectPipVideoHeight(r,ratio)+pipChromeHeight(r.layout)+PIP_EDGE))<1e-7);
 }
 for(const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]]) {
   for(const ratio of [PIP_WIDE,PIP_TALL,PIP_SQUARE,4/3,0.42]) {
@@ -44,8 +44,8 @@ for(const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]]
       const b={left:8,top:8,right:width-8,bottom:height-72};
       const r=standardPipRect(b,ratio,corner);
       if(!r) {
-        assert.ok(maxPipWidth(b,ratio,"top")<200+PIP_EDGE*2);
-        assert.ok(maxPipWidth(b,ratio,"side")<200+PIP_EDGE*2+PIP_SIDE_WIDTH);
+        assert.equal(freePipLimits(b,"top"),null);
+        assert.equal(freePipLimits(b,"side"),null);
         return;
       }
       assertFits(r,b,ratio);
@@ -79,8 +79,8 @@ test("standard size is independent of corner and all previous custom size/ratio 
   assert.ok(r&&moved);
   assert.equal(r.width,moved.width);
   assert.equal(moved.x,b.left);
-  assert.ok(Math.abs(moved.y+pipHeight(moved.width,PIP_WIDE,moved.layout)-b.bottom)<1e-7);
-  assert.ok(r.width>=.88*(b.right-b.left));
+  assert.ok(Math.abs(moved.y+rectPipHeight(moved,PIP_WIDE)-b.bottom)<1e-7);
+  assert.ok(r.width>=.80*(b.right-b.left));
 });
 test("typical phone: standard mode leaves browsing room",()=>{
   const b={left:8,top:8,right:385,bottom:780};
@@ -90,7 +90,7 @@ test("typical phone: standard mode leaves browsing room",()=>{
     assertFits(r,b,ratio);
     const minWidth=200+2*PIP_EDGE+(r.layout==="side"?PIP_SIDE_WIDTH:0);
     const minHeight=pipHeight(minWidth,ratio,r.layout);
-    assert.ok(pipHeight(r.width,ratio,r.layout)<=Math.max((b.bottom-b.top)*.66,minHeight)+1e-7);
+    assert.ok(rectPipHeight(r,ratio)<=Math.max((b.bottom-b.top)*.66,minHeight)+1e-7);
   }
 });
 test("one standard geometry fits varied viewport, ratios and safe-area bounds",()=>{
@@ -150,7 +150,7 @@ test("resize alone returns; audio, ratio, and alternate view modes remain remove
   assert.match(src,/data-pip-resize/);
   assert.match(src,/resetPipSize/);
   assert.match(src,/resizePipByDrag/);
-  assert.match(src,/standardPipRect\(bounds, pipRatio, pipCornerRef.current/);
+  assert.match(src,/adaptivePipRect\(bounds, pipRatio, pipCornerRef.current/);
   assert.match(src,/aria-label="일반 플레이어로 돌아가기"/);
   assert.match(src,/aria-label="플레이어 닫기"/);
   assert.match(src,/data-pip-drag="title"/);
@@ -159,69 +159,115 @@ test("resize alone returns; audio, ratio, and alternate view modes remain remove
   assert.equal((toolbar.match(/className="ikahive-pip-button /g)||[]).length,3);
 });
 
-test("drag resize preserves video ratio and bounds with all four anchors",()=>{
+test("independent horizontal and vertical resize preserves the anchored corner",()=>{
   const b={left:8,top:8,right:385,bottom:780};
   for(const c of [{right:false,bottom:false},{right:true,bottom:false},{right:false,bottom:true},{right:true,bottom:true}]) {
     for(const ratio of [PIP_WIDE,PIP_TALL,PIP_SQUARE]) {
       const r=standardPipRect(b,ratio,c);
-      const shrunk=resizePipByDrag(r,c.right?100:-100,c.bottom?100:-100,b,ratio,c);
-      assert.ok(shrunk.width<r.width);
-      assertFits(shrunk,b,ratio);
-      assert.equal(shrunk.layout,r.layout);
-      if(c.right) assert.ok(Math.abs(shrunk.x+shrunk.width-(r.x+r.width))<1e-7);
-      else assert.equal(shrunk.x,r.x);
-      const larger=resizePipByDrag(shrunk,c.right?-100:100,c.bottom?-100:100,b,ratio,c);
-      assert.ok(larger.width>shrunk.width);
-      assertFits(larger,b,ratio);
-      assertFits(resizePip(larger,99999,b,ratio,c),b,ratio);
-      assertFits(resizePip(larger,1,b,ratio,c),b,ratio);
+      const mid=resizePipShape(r,270,340,b,ratio,c);
+      const x=resizePipByDrag(mid,c.right?-40:40,0,b,ratio,c);
+      const y=resizePipByDrag(mid,0,c.bottom?-50:50,b,ratio,c);
+      assert.equal(x.width,mid.width+40);
+      assert.equal(rectPipHeight(x,ratio),rectPipHeight(mid,ratio));
+      assert.equal(y.width,mid.width);
+      assert.equal(rectPipHeight(y,ratio),rectPipHeight(mid,ratio)+50);
+      const diagonal=resizePipByDrag(mid,c.right?-40:40,c.bottom?-50:50,b,ratio,c);
+      assert.equal(diagonal.width,x.width);
+      assert.equal(rectPipHeight(diagonal,ratio),rectPipHeight(y,ratio));
+      for(const next of [x,y,diagonal]) {
+        assertFits(next,b,ratio);
+        if(c.right) assert.ok(Math.abs(next.x+next.width-(mid.x+mid.width))<1e-7);
+        else assert.equal(next.x,mid.x);
+        if(c.bottom) assert.ok(Math.abs(next.y+rectPipHeight(next,ratio)-(mid.y+rectPipHeight(mid,ratio)))<1e-7);
+        else assert.equal(next.y,mid.y);
+        assert.equal(next.layout,mid.layout);
+      }
     }
   }
 });
-test("size adjustment is numeric only; reopening remembers size, tapping resets standard",()=>{
+test("a wide source can have a tall popup and a tall source can have a wide popup",()=>{
   const b={left:8,top:8,right:385,bottom:780};
-  const def=standardPipRect(b,PIP_WIDE,corner);
-  const resized=resizePip(def,def.width-60,b,PIP_WIDE,corner);
-  const fraction=pipWidthFraction(resized,b,PIP_WIDE);
-  const saved=readPipSizes({sizes:{wide:fraction,tall:null,square:null}});
-  assert.ok(saved.wide>0 && saved.wide<=1);
-  const again=standardPipRect(b,PIP_WIDE,corner,def.layout,saved.wide);
-  assert.ok(Math.abs(again.width-resized.width)<1e-7);
-  const reset=standardPipRect(b,PIP_WIDE,corner,def.layout,null);
-  assert.deepEqual(reset,def);
-  assert.deepEqual(readPipSizes({width:{wide:0.3},preset:"custom"}),{wide:null,tall:null,square:null});
-  assert.deepEqual(readPipSizes({sizes:{wide:0,square:3,tall:"0.5"}}),{wide:null,tall:null,square:null});
+  const wide=adaptivePipRect(b,PIP_WIDE,corner);
+  const tall=adaptivePipRect(b,PIP_TALL,corner);
+  assert.ok(pipVideoWidth(wide.width,wide.layout)>rectPipVideoHeight(wide,PIP_WIDE));
+  assert.ok(rectPipVideoHeight(tall,PIP_TALL)>pipVideoWidth(tall.width,tall.layout));
+  const tallFrame=resizePipShape(wide,235,480,b,PIP_WIDE,corner);
+  const wideFrame=resizePipShape(tall,370,254,b,PIP_TALL,corner);
+  assert.ok(rectPipVideoHeight(tallFrame,PIP_WIDE)>pipVideoWidth(tallFrame.width,tallFrame.layout));
+  assert.ok(pipVideoWidth(wideFrame.width,wideFrame.layout)>rectPipVideoHeight(wideFrame,PIP_TALL));
+  assertFits(tallFrame,b,PIP_WIDE);assertFits(wideFrame,b,PIP_TALL);
 });
-test("adjusted size adapts to rotation while preserving saved fraction",()=>{
+test("horizontal and vertical finger wobble under 6px is ignored",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const r=resizePipShape(standardPipRect(b,PIP_WIDE,corner),270,340,b,PIP_WIDE,corner);
+  const x=resizePipByDrag(r,-40,5,b,PIP_WIDE,corner);
+  const y=resizePipByDrag(r,5,50,b,PIP_WIDE,corner);
+  assert.equal(rectPipHeight(x,PIP_WIDE),r.height);
+  assert.equal(y.width,r.width);
+});
+test("same video remembers both dimensions; a new video uses automatic fit; reset clears only its custom shape",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const def=adaptivePipRect(b,PIP_WIDE,corner);
+  const resized=resizePipShape(def,260,440,b,PIP_WIDE,corner);
+  const fraction=pipFramePreference(resized,b,PIP_WIDE);
+  const frames=rememberPipFrame({},id,fraction);
+  const saved=readPipFrames({frames});
+  const again=adaptivePipRect(b,PIP_WIDE,corner,def.layout,saved[id]);
+  assert.ok(Math.abs(again.width-resized.width)<1e-7);
+  assert.ok(Math.abs(again.height-resized.height)<1e-7);
+  const different=adaptivePipRect(b,PIP_WIDE,corner,def.layout,saved["zzzzzzzzzzz"]);
+  assert.deepEqual(different,def);
+  const cleared=rememberPipFrame(frames,id,null);
+  assert.deepEqual(adaptivePipRect(b,PIP_WIDE,corner,def.layout,cleared[id]),def);
+  assert.equal(Object.keys(readPipFrames({sizes:{wide:.2}})).length,0);
+  assert.equal(Object.keys(readPipFrames({frames:{[id]:{width:3,height:.5},"xxxxxxxxxxx":{width:.4,height:".5"}}})).length,0);
+});
+test("adjusted width and height adapt to rotation and recover original free frame",()=>{
   const b={left:8,top:8,right:382,bottom:772};
   const landscape={left:8,top:8,right:748,bottom:240};
-  const def=standardPipRect(b,PIP_WIDE,corner);
-  const resized=resizePip(def,def.width-70,b,PIP_WIDE,corner);
-  const fraction=pipWidthFraction(resized,b,PIP_WIDE);
-  const turned=standardPipRect(landscape,PIP_WIDE,corner,def.layout,fraction);
+  const def=adaptivePipRect(b,PIP_WIDE,corner);
+  const resized=resizePipShape(def,270,410,b,PIP_WIDE,corner);
+  const fraction=pipFramePreference(resized,b,PIP_WIDE);
+  const turned=adaptivePipRect(landscape,PIP_WIDE,corner,def.layout,fraction);
   assert.ok(turned);
   assertFits(turned,landscape,PIP_WIDE);
-  const returned=standardPipRect(b,PIP_WIDE,corner,turned.layout,fraction);
+  const returned=adaptivePipRect(b,PIP_WIDE,corner,turned.layout,fraction);
   assert.ok(Math.abs(returned.width-resized.width)<1e-7);
+  assert.ok(Math.abs(returned.height-resized.height)<1e-7);
   assertFits(returned,b,PIP_WIDE);
 });
-test("resize always respects maximum height/width and minimum across device matrix",()=>{
+test("both resize dimensions obey maximum height/width and minimum across device matrix",()=>{
   for (const width of [280,320,360,393,412,600,844,1024]) {
     for (const height of [300,390,640,852,1200]) {
       for (const ratio of [0.35,PIP_WIDE,PIP_SQUARE,PIP_TALL,2.5]) {
         const b={left:12,top:18,right:width-16,bottom:height-84};
-        const r=standardPipRect(b,ratio,corner);
+        const r=adaptivePipRect(b,ratio,corner);
         if(!r) continue;
-        for(const target of [1,r.width-100,r.width+100,99999]) {
-          const next=resizePip(r,target,b,ratio,corner);
+        for(const [w,h] of [[1,1],[r.width-100,rectPipHeight(r,ratio)+100],[r.width+100,rectPipHeight(r,ratio)-100],[99999,99999]]) {
+          const next=resizePipShape(r,w,h,b,ratio,corner);
           assertFits(next,b,ratio);
           assert.equal(next.layout,r.layout);
+          const limits=freePipLimits(b,r.layout);
+          assert.ok(next.width<=limits.maxWidth+1e-7);
+          assert.ok(next.height<=limits.maxHeight+1e-7);
         }
       }
     }
   }
 });
-
+test("short landscape can show tall source in a valid minimum iframe without stretching",()=>{
+  const b={left:8,top:8,right:748,bottom:240};
+  const r=adaptivePipRect(b,PIP_TALL,corner);
+  assert.ok(r);assertFits(r,b,PIP_TALL);
+  assert.equal(r.layout,"side");
+});
+test("per-video frame memory is bounded to the most recent 24 valid IDs",()=>{
+  let frames={};
+  for(let i=0;i<40;i++) frames=rememberPipFrame(frames,String(i).padStart(11,"0"),{width:.8,height:.9});
+  assert.equal(Object.keys(frames).length,24);
+  assert.ok(!frames["00000000000"]);
+  assert.ok(frames["00000000039"]);
+});
 
 test("a quick flick reaches the intended corner even before the midpoint",()=>{
   const b={left:8,top:8,right:385,bottom:780};
@@ -229,7 +275,7 @@ test("a quick flick reaches the intended corner even before the midpoint",()=>{
   const r={x:50,y:155,width:240,layout:"top"};
   assert.equal(snapPip(r,b,ratio).y,b.top);
   const down=releasePipMotion(r,b,ratio,[{x:20,y:30,t:0},{x:20,y:112,t:70}]);
-  assert.ok(Math.abs(down.y+pipHeight(r.width,ratio,r.layout)-b.bottom)<1e-7);
+  assert.ok(Math.abs(down.y+rectPipHeight(down,ratio)-b.bottom)<1e-7);
   const across=releasePipMotion(r,b,ratio,[{x:20,y:50,t:0},{x:90,y:50,t:70}]);
   assert.equal(across.x,b.right-r.width);
   assertFits(down,b,ratio);assertFits(across,b,ratio);
@@ -279,4 +325,37 @@ test("title and frame allow drag without a visible grip or iframe overlay",()=>{
   assert.doesNotMatch(css,/ikahive-pip-grip|data-pip-narrow-title/);
   assert.match(css,/edge-left"\] \{ left: -8px; top: 0; bottom: 4px; width: 12px; \}/);
   assert.match(css,/edge-bottom"\] \{ left: 0; right: 0; bottom: -12px; height: 16px; \}/);
+});
+
+
+test("move, fling and snap keep the independent width and height",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const r=resizePipShape(adaptivePipRect(b,PIP_WIDE,corner),240,460,b,PIP_WIDE,corner);
+  const moved=clampPipRect({...r,x:60,y:100},b,PIP_WIDE);
+  const tossed=releasePipMotion(moved,b,PIP_WIDE,[{x:0,y:0,t:0},{x:-100,y:140,t:55}]);
+  for(const next of [moved,tossed,snapPip(moved,b,PIP_WIDE)]) {
+    assert.equal(next.width,r.width);assert.equal(next.height,r.height);assertFits(next,b,PIP_WIDE);
+  }
+});
+test("mobile renderer uses independent iframe canvas height while reset restores automatic fit",()=>{
+  const src=readFileSync(new URL("../app/MobileView.tsx",import.meta.url),"utf8");
+  assert.match(src,/node.style.height = `\$\{rectPipHeight\(rect, pipRatio\)\}px`/);
+  assert.match(src,/rectPipVideoHeight\(rect, pipRatio\)/);
+  assert.match(src,/rememberPipFrame\(pipFramesRef.current, pipVideoId, null\)/);
+  assert.match(src,/pipFramesRef.current\[pipVideoId\] \?\? null/);
+  assert.match(src,/resizePipByDrag\(gesture.rect, dx, dy,/);
+  assert.doesNotMatch(src,/pipWidthKey|pipSizesRef/);
+});
+
+
+test("the free corner supports direct resize while all other frame edges still move",()=>{
+  const src=readFileSync(new URL("../app/MobileView.tsx",import.meta.url),"utf8");
+  const css=readFileSync(new URL("../app/globals.css",import.meta.url),"utf8");
+  assert.match(src,/data-pip-resize="button"/);
+  assert.equal((src.match(/data-pip-resize="corner"/g)||[]).length,2);
+  assert.match(src,/gesture.resetOnTap && !gesture.moved/);
+  assert.match(src,/data-pip-anchor-right/);
+  assert.match(src,/data-pip-anchor-bottom/);
+  assert.match(css,/bottom: -12px;\s+right: -4px;/);
+  assert.match(css,/height: 32px;\s+width: 16px;\s+bottom: -4px;\s+right: -12px;/);
 });

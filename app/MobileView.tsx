@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import { useBodyScrollLock } from "./scroll-lock";
 import {
   PIP_MARGIN, PIP_DOCK,
-  validAspect, automaticPipRatio, readPipCorner, readPipSizes, pipSizeKey, pipWidthFraction, pipHeight, pipChromeHeight, pipVideoHeight, standardPipRect, regularWatchLayout,
-  clampPipRect, snapPip, resizePip, resizePipByDrag, trackPipMotion, releasePipMotion, type PipMotionSample, type PipRect, type PipBounds, type PipCorner, type PipSizes,
+  validAspect, automaticPipRatio, readPipCorner, readPipFrames, pipFramePreference, rememberPipFrame, rectPipHeight, pipChromeHeight, rectPipVideoHeight, adaptivePipRect, regularWatchLayout,
+  clampPipRect, snapPip, resizePipShape, resizePipByDrag, trackPipMotion, releasePipMotion, type PipMotionSample, type PipRect, type PipBounds, type PipCorner, type PipFrames,
 } from "./mobile-pip-layout";
 import {
   BookmarkMark,
@@ -128,8 +128,8 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
 
 // The controls and drag surface remain outside the YouTube iframe.
 const PIP_ASPECT_CACHE = new Map<string, number>();
-const PIP_PREF_KEY = "ikahive-mini-layout-v7";
-const LEGACY_CORNER_KEYS = ["ikahive-mini-corner-v6", "ikahive-mini-layout-v5"];
+const PIP_PREF_KEY = "ikahive-mini-layout-v8";
+const LEGACY_CORNER_KEYS = ["ikahive-mini-layout-v7", "ikahive-mini-corner-v6", "ikahive-mini-layout-v5"];
 type PipGesture = {
   pointerId: number;
   kind: "move" | "resize";
@@ -139,6 +139,7 @@ type PipGesture = {
   rect: PipRect;
   moved: boolean;
   samples: PipMotionSample[];
+  resetOnTap: boolean;
 };
 
 function getPipBounds(safe = { left: 0, top: 0, right: 0, bottom: 0 }): PipBounds {
@@ -356,7 +357,7 @@ export function MobileView({
   const [detectedPipAspect, setDetectedPipAspect] = useState<{ id: string; ratio: number } | null>(null);
   const pipAnimationRef = useRef<number | null>(null);
   const pipCornerRef = useRef({ right: true, bottom: false });
-  const pipSizesRef = useRef<PipSizes>({ wide: null, square: null, tall: null });
+  const pipFramesRef = useRef<PipFrames>({});
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
@@ -367,7 +368,6 @@ export function MobileView({
   const pipVideoId = playing?.video_id ?? "";
   const knownPipRatio = detectedPipAspect?.id === pipVideoId ? detectedPipAspect.ratio : PIP_ASPECT_CACHE.get(pipVideoId);
   const pipRatio = automaticPipRatio(knownPipRatio, playing?.title ?? "");
-  const pipWidthKey = pipSizeKey(pipRatio);
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -467,9 +467,9 @@ export function MobileView({
         try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; }
       };
       const stored = load(PIP_PREF_KEY);
-      const corner = readPipCorner(stored) ?? readPipCorner(load(LEGACY_CORNER_KEYS[0])) ?? readPipCorner(load(LEGACY_CORNER_KEYS[1]));
+      const corner = readPipCorner(stored) ?? readPipCorner(load(LEGACY_CORNER_KEYS[0])) ?? readPipCorner(load(LEGACY_CORNER_KEYS[1])) ?? readPipCorner(load(LEGACY_CORNER_KEYS[2]));
       if (corner) pipCornerRef.current = corner;
-      pipSizesRef.current = readPipSizes(stored);
+      pipFramesRef.current = readPipFrames(stored);
     } catch { /* storage may be unavailable */ }
   }, []);
 
@@ -525,10 +525,12 @@ export function MobileView({
     node.style.left = `${rect.x}px`;
     node.style.top = `${rect.y}px`;
     node.style.width = `${rect.width}px`;
-    node.style.height = `${pipHeight(rect.width, pipRatio, rect.layout)}px`;
-    node.style.setProperty("--ikahive-mini-video-height", `${pipVideoHeight(rect.width, pipRatio, rect.layout)}px`);
+    node.style.height = `${rectPipHeight(rect, pipRatio)}px`;
+    node.style.setProperty("--ikahive-mini-video-height", `${rectPipVideoHeight(rect, pipRatio)}px`);
     node.style.setProperty("--ikahive-mini-chrome-height", `${pipChromeHeight(rect.layout)}px`);
     node.toggleAttribute("data-pip-side", rect.layout === "side");
+    node.toggleAttribute("data-pip-anchor-right", pipCornerRef.current.right);
+    node.toggleAttribute("data-pip-anchor-bottom", pipCornerRef.current.bottom);
   }
 
   function schedulePip(rect: PipRect) {
@@ -546,25 +548,27 @@ export function MobileView({
   }
 
   function savePipPreferences() {
-    try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ corner: pipCornerRef.current, sizes: pipSizesRef.current })); } catch { /* session still works */ }
+    try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ corner: pipCornerRef.current, frames: pipFramesRef.current })); } catch { /* session still works */ }
   }
 
   function rememberPip(rect: PipRect, resized = false) {
     const bounds = currentPipBounds();
     pipCornerRef.current = {
       right: rect.x + rect.width / 2 >= (bounds.left + bounds.right) / 2,
-      bottom: rect.y + pipHeight(rect.width, pipRatio, rect.layout) / 2 >= (bounds.top + bounds.bottom) / 2,
+      bottom: rect.y + rectPipHeight(rect, pipRatio) / 2 >= (bounds.top + bounds.bottom) / 2,
     };
+    pipWindowRef.current?.toggleAttribute("data-pip-anchor-right", pipCornerRef.current.right);
+    pipWindowRef.current?.toggleAttribute("data-pip-anchor-bottom", pipCornerRef.current.bottom);
     if (resized) {
-      const fraction = pipWidthFraction(rect, bounds, pipRatio);
-      if (fraction !== null && fraction > 0) pipSizesRef.current[pipWidthKey] = fraction;
+      const frame = pipFramePreference(rect, bounds, pipRatio);
+      if (frame) pipFramesRef.current = rememberPipFrame(pipFramesRef.current, pipVideoId, frame);
     }
     savePipPreferences();
   }
 
   function resetPipSize() {
-    pipSizesRef.current[pipWidthKey] = null;
-    const next = standardPipRect(currentPipBounds(), pipRatio, pipCornerRef.current, pipRectRef.current?.layout);
+    pipFramesRef.current = rememberPipFrame(pipFramesRef.current, pipVideoId, null);
+    const next = adaptivePipRect(currentPipBounds(), pipRatio, pipCornerRef.current, pipRectRef.current?.layout);
     if (next) {
       const node = pipWindowRef.current;
       if (node) node.style.transition = "none";
@@ -591,7 +595,7 @@ export function MobileView({
     stopPipAnimation();
     const rect = pipRectRef.current;
     if (!rect) return;
-    if (gesture.kind === "resize" && !gesture.moved && event.type === "pointerup") {
+    if (gesture.kind === "resize" && gesture.resetOnTap && !gesture.moved && event.type === "pointerup") {
       resetPipSize();
       return;
     }
@@ -604,7 +608,7 @@ export function MobileView({
       node.style.transition = "left 180ms cubic-bezier(.2,.8,.2,1), top 180ms cubic-bezier(.2,.8,.2,1)";
     }
     paintPip(finalRect);
-    if (gesture.moved) rememberPip(finalRect, gesture.kind === "resize" && Math.abs(finalRect.width - gesture.rect.width) >= 1);
+    if (gesture.moved) rememberPip(finalRect, gesture.kind === "resize" && (Math.abs(finalRect.width - gesture.rect.width) >= 1 || Math.abs(rectPipHeight(finalRect, pipRatio) - rectPipHeight(gesture.rect, pipRatio)) >= 1));
   }
 
   useLayoutEffect(() => {
@@ -613,7 +617,7 @@ export function MobileView({
     const sync = () => {
       const bounds = readPipBounds();
       pipBoundsRef.current = bounds;
-      const rect = standardPipRect(bounds, pipRatio, pipCornerRef.current, pipRectRef.current?.layout, pipSizesRef.current[pipWidthKey]);
+      const rect = adaptivePipRect(bounds, pipRatio, pipCornerRef.current, pipRectRef.current?.layout, pipFramesRef.current[pipVideoId] ?? null);
       setMiniFits(Boolean(rect));
       // Keep the requested mode when a split-screen/rotation temporarily makes
       // a 200px YouTube viewport impossible. Restore it once space returns.
@@ -643,9 +647,11 @@ export function MobileView({
       if (node) {
         for (const property of ["left", "top", "width", "height", "transition", "--ikahive-mini-video-height", "--ikahive-mini-chrome-height"]) node.style.removeProperty(property);
         node.removeAttribute("data-pip-side");
+        node.removeAttribute("data-pip-anchor-right");
+        node.removeAttribute("data-pip-anchor-bottom");
       }
     };
-  }, [miniRequested, miniPlayer, stickyPlayer, pipRatio, pipWidthKey]);
+  }, [miniRequested, miniPlayer, stickyPlayer, pipRatio, pipVideoId]);
 
   useLayoutEffect(() => {
     if (!stickyPlayer || miniPlayer) return;
@@ -704,6 +710,7 @@ export function MobileView({
       startX: event.clientX, startY: event.clientY,
       rect: pipRectRef.current ?? rect, moved: false,
       samples: [{ x: event.clientX, y: event.clientY, t: performance.now() }],
+      resetOnTap: resize?.getAttribute("data-pip-resize") === "button",
     };
   }
 
@@ -834,26 +841,27 @@ export function MobileView({
             <div data-pip-drag="top" className="ikahive-pip-toolbar text-white" style={{ touchAction: "none" }}>
               <button
                 type="button"
-                data-pip-resize=""
-                aria-label="팝업 크기 조절 · 누르면 표준 크기"
-                title="끌어서 크기 조절 · 누르면 표준 크기"
+                data-pip-resize="button"
+                aria-label="팝업 가로·세로 크기 조절 · 누르면 자동 맞춤"
+                title="가로·세로·대각선으로 끌어 크기 조절 · 누르면 자동 맞춤"
                 className="ikahive-pip-button cursor-nwse-resize select-none text-slate-200"
                 style={{ touchAction: "none" }}
                 onClick={(event) => { if (event.detail === 0) resetPipSize(); }}
                 onKeyDown={(event) => {
                   const rect = pipRectRef.current;
                   if (!rect) return;
-                  const delta = event.key === "ArrowRight" || event.key === "ArrowUp" ? 24 : event.key === "ArrowLeft" || event.key === "ArrowDown" ? -24 : 0;
-                  if (!delta) return;
+                  const dx = event.key === "ArrowRight" ? 24 : event.key === "ArrowLeft" ? -24 : 0;
+                  const dy = event.key === "ArrowDown" ? 24 : event.key === "ArrowUp" ? -24 : 0;
+                  if (!dx && !dy) return;
                   event.preventDefault();
                   event.stopPropagation();
-                  const next = resizePip(rect, rect.width + delta, currentPipBounds(), pipRatio, pipCornerRef.current);
+                  const next = resizePipShape(rect, rect.width + dx, rectPipHeight(rect, pipRatio) + dy, currentPipBounds(), pipRatio, pipCornerRef.current);
                   paintPip(next);
-                  if (Math.abs(next.width - rect.width) >= 1) rememberPip(next, true);
+                  if (Math.abs(next.width - rect.width) >= 1 || Math.abs(rectPipHeight(next, pipRatio) - rectPipHeight(rect, pipRatio)) >= 1) rememberPip(next, true);
                 }}
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                  <path d="M5 10V5h5M5 5l7 7m7 2v5h-5m5 0-7-7" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M8 4H4v4m0-4 5 5m7-5h4v4m0-4-5 5M4 16v4h4m-4 0 5-5m7 5h4v-4m0 4-5-5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
               <div
@@ -877,7 +885,7 @@ export function MobileView({
                   const next = clampPipRect({
                     ...rect,
                     x: corner.right ? bounds.right - rect.width : bounds.left,
-                    y: corner.bottom ? bounds.bottom - pipHeight(rect.width, pipRatio, rect.layout) : bounds.top,
+                    y: corner.bottom ? bounds.bottom - rectPipHeight(rect, pipRatio) : bounds.top,
                   }, bounds, pipRatio);
                   paintPip(next);
                   rememberPip(next);
@@ -1043,6 +1051,10 @@ export function MobileView({
               <div data-pip-drag="edge-left" className="ikahive-pip-edge" aria-hidden="true" />
               <div data-pip-drag="edge-right" className="ikahive-pip-edge" aria-hidden="true" />
               <div data-pip-drag="edge-bottom" className="ikahive-pip-edge" aria-hidden="true" />
+              {/* The free corner gets two thin, outwards-facing touch strips.
+                  Its hit area never covers the YouTube canvas or controls. */}
+              <div data-pip-drag="resize-corner" data-pip-resize="corner" className="ikahive-pip-corner ikahive-pip-corner-horizontal" aria-hidden="true" />
+              <div data-pip-drag="resize-corner" data-pip-resize="corner" className="ikahive-pip-corner ikahive-pip-corner-vertical" aria-hidden="true" />
             </>
           ) : null}
         </div>

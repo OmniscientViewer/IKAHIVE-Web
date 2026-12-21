@@ -3893,6 +3893,44 @@ select {
 .mobile-shell [data-pip-drag="edge-left"] { left: -8px; top: 0; bottom: 4px; width: 12px; }
 .mobile-shell [data-pip-drag="edge-right"] { right: -8px; top: 0; bottom: 4px; width: 12px; }
 .mobile-shell [data-pip-drag="edge-bottom"] { left: 0; right: 0; bottom: -12px; height: 16px; }
+/* Free resize corner: opposite the pinned corner, with a short visible L.
+   Its touch strips stay wholly outside the inner video canvas. Other edges
+   still move the popup; the existing toolbar resize button remains usable. */
+.mobile-shell [data-ikahive-mini] .ikahive-pip-corner {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+  user-select: none;
+  cursor: nwse-resize;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell [data-ikahive-mini] .ikahive-pip-corner-horizontal {
+  width: 32px;
+  height: 16px;
+  bottom: -12px;
+  right: -4px;
+  border-top: 0;
+}
+.mobile-shell [data-ikahive-mini] .ikahive-pip-corner-vertical {
+  height: 32px;
+  width: 16px;
+  bottom: -4px;
+  right: -12px;
+}
+.mobile-shell [data-ikahive-mini][data-pip-anchor-right] .ikahive-pip-corner-horizontal { right: auto; left: -4px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-right] .ikahive-pip-corner-vertical { right: auto; left: -12px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-bottom] .ikahive-pip-corner-horizontal { bottom: auto; top: -16px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-bottom] .ikahive-pip-corner-vertical { bottom: auto; top: -4px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-right]:not([data-pip-anchor-bottom]) .ikahive-pip-corner,
+.mobile-shell [data-ikahive-mini][data-pip-anchor-bottom]:not([data-pip-anchor-right]) .ikahive-pip-corner { cursor: nesw-resize; }
+/* A slim hint sits on the actual border, not on top of the picture. */
+.mobile-shell .ikahive-pip-corner::after { content: ""; position: absolute; border-radius: 2px; background: rgb(186 230 253 / .75); pointer-events: none; }
+.mobile-shell .ikahive-pip-corner-horizontal::after { width: 16px; height: 2px; top: 3px; right: 5px; }
+.mobile-shell .ikahive-pip-corner-vertical::after { height: 16px; width: 2px; left: 3px; bottom: 5px; }
+.mobile-shell [data-pip-anchor-right] .ikahive-pip-corner-horizontal::after { right: auto; left: 5px; }
+.mobile-shell [data-pip-anchor-right] .ikahive-pip-corner-vertical::after { left: auto; right: 3px; }
+.mobile-shell [data-pip-anchor-bottom] .ikahive-pip-corner-horizontal::after { top: auto; bottom: 1px; }
+.mobile-shell [data-pip-anchor-bottom] .ikahive-pip-corner-vertical::after { bottom: auto; top: 5px; }
 .mobile-shell [data-ikahive-mini][data-pip-moving] { box-shadow: 0 10px 28px rgb(0 0 0 / .46), 0 0 0 1px rgb(148 163 184 / .45); }
 /* Stage 3.1: icon-only controls; the accessible names remain on the buttons. */
 .mobile-shell .ikahive-mobile-playback-button > svg { width: 22px; height: 22px; }
