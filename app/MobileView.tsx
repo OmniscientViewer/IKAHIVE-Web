@@ -998,7 +998,7 @@ export function MobileView({
           ) : null}
 
           {!miniPlayer && !cinema ? (
-            <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
+            <div className="cinema-action-rail flex w-full shrink-0 flex-row flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 aria-label="좋아요"
