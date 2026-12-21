@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import {
   BookmarkMark,
@@ -1676,7 +1676,6 @@ function MobilePlayerInfo({
   );
 
   if (watchLayout) {
-    const manyTags = tags.length >= 5;
     return (
       <div className="mobile-player-info relative w-full">
         <section
@@ -1684,37 +1683,17 @@ function MobilePlayerInfo({
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
         >
-          {manyTags ? (
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-                <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
-                  {formatDate(video.date)}
-                </time>
-                <div className="mt-2">{youtubeLink}</div>
-                {descriptionBlock}
-              </div>
-              <aside className="flex w-[7.25rem] shrink-0 flex-wrap items-start content-start gap-1.5">
-                {tagButtons.map((tagButton) =>
-                  cloneElement(tagButton, {
-                    className: `${tagButton.props.className} inline-flex w-fit items-center whitespace-nowrap`,
-                  }),
-                )}
-              </aside>
-            </div>
-          ) : (
-            <>
-              <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-              <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
-                {formatDate(video.date)}
-              </time>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                {tagButtons}
-                {youtubeLink}
-              </div>
-              {descriptionBlock}
-            </>
-          )}
+          <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+          <div className="mt-1 flex items-center gap-2">
+            <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+              {formatDate(video.date)}
+            </time>
+            {youtubeLink}
+          </div>
+          {tagButtons.length > 0 ? (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+          ) : null}
+          {descriptionBlock}
         </section>
       </div>
     );
@@ -1732,7 +1711,7 @@ function MobilePlayerInfo({
           {formatDate(video.date)}
         </time>
         {tagButtons.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-2">{tagButtons}</div>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
         ) : null}
         {descriptionBlock}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}

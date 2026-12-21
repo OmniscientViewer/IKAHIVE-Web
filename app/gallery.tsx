@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import {
@@ -716,7 +716,7 @@ export function PlayerInfoPanel({
           {formatDate(video.date)}
         </time>
         {tagButtons.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-2">{tagButtons}</div>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
         ) : null}
         {description ? (
           <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
@@ -752,45 +752,23 @@ export function PlayerInfoPanel({
         등록된 상세 설명이 없습니다.
       </p>
     );
-    const manyTags = tags.length >= 5;
-
     return (
       <section
         className={`mt-3 w-full rounded-xl bg-white/[0.06] p-3.5 ${className ?? ""}`}
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => event.stopPropagation()}
       >
-        {manyTags ? (
-          <div className="flex flex-col gap-3 md:flex-row md:items-start">
-            <div className="min-w-0 flex-1">
-              <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-              <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
-                {formatDate(video.date)}
-              </time>
-              <div className="mt-2">{youtubeLink}</div>
-              {descriptionBlock}
-            </div>
-            <aside className="flex max-md:w-full shrink-0 flex-wrap items-start content-start gap-1.5 md:w-44">
-              {tagButtons.map((tagButton) =>
-                cloneElement(tagButton, {
-                  className: `${tagButton.props.className} inline-flex w-fit items-center whitespace-nowrap`,
-                }),
-              )}
-            </aside>
-          </div>
-        ) : (
-          <>
-            <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-            <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
-              {formatDate(video.date)}
-            </time>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              {tagButtons}
-              {youtubeLink}
-            </div>
-            {descriptionBlock}
-          </>
-        )}
+        <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+        <div className="mt-1 flex items-center gap-2">
+          <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+          {youtubeLink}
+        </div>
+        {tagButtons.length > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+        ) : null}
+        {descriptionBlock}
       </section>
     );
   }
@@ -4360,7 +4338,7 @@ export function Gallery({
                   </div>
                 <div className="flex max-md:flex-col max-md:items-center md:flex-row md:items-center md:justify-center md:gap-4">
                 <div className="flex items-end gap-3 md:contents">
-                <div className="shorts-portrait-player relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:max-h-none md:min-h-0 md:w-[315px] md:shrink-0">
+                <div className="shorts-portrait-player relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0">
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -4468,7 +4446,7 @@ export function Gallery({
                   </button>
                 </div>
                 </div>
-                <div className="w-full max-md:mt-3 md:max-h-[560px] md:w-[340px] md:shrink-0 md:overflow-y-auto md:pr-2">
+                <div className="w-full max-md:mt-3 md:w-[340px] md:max-h-[560px] md:shrink-0 md:overflow-y-auto md:pr-2">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
