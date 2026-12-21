@@ -3805,3 +3805,257 @@ select {
   min-height: 0;
   aspect-ratio: auto;
 }
+
+/* Stage 3: mobile regular-player chrome only. Never overlay the iframe. */
+.mobile-shell .ikahive-pip-safe-area {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.mobile-shell .ikahive-mobile-watch-width {
+  width: calc(100% - 24px);
+  max-width: 820px;
+}
+.mobile-shell .ikahive-mobile-playback-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 4px;
+  padding-left: max(4px, env(safe-area-inset-left, 0px));
+  padding-right: max(4px, env(safe-area-inset-right, 0px));
+  background: #11131F;
+}
+.mobile-shell .ikahive-mobile-playback-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell .ikahive-mobile-playback-button:active,
+.mobile-shell .ikahive-pip-button:active { background: rgb(255 255 255 / 0.08); }
+.mobile-shell .ikahive-pip-toolbar {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px 48px;
+  grid-template-rows: 48px;
+  align-items: center;
+  height: var(--ikahive-mini-chrome-height, 48px);
+  flex-shrink: 0;
+}
+.mobile-shell .ikahive-pip-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  min-width: 0;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell .ikahive-pip-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell .ikahive-pip-title-text { min-width: 0; max-width: 100%; }
+.mobile-shell .ikahive-pip-side-caption { display: none; }
+/* Grab the whole frame, not just a 4px line. The extra touch area extends
+   outwards only; it never covers iframe pixels or toolbar buttons. */
+.mobile-shell [data-ikahive-mini] { overflow: visible; }
+.mobile-shell [data-ikahive-mini] .ikahive-pip-edge {
+  position: absolute;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell [data-pip-drag="edge-top"] { left: 0; right: 0; top: -12px; height: 12px; }
+.mobile-shell [data-pip-drag="edge-left"] { left: -12px; top: 0; bottom: 4px; width: 16px; }
+.mobile-shell [data-pip-drag="edge-right"] { right: -12px; top: 0; bottom: 4px; width: 16px; }
+.mobile-shell [data-pip-drag="edge-bottom"] { left: 0; right: 0; bottom: -16px; height: 20px; }
+/* A touch must originate on site-owned chrome. Only while that contact is
+   captured can a second finger land over the video, without leaving a
+   permanent touch shield over YouTube's controls. */
+.mobile-shell [data-ikahive-mini] .ikahive-pip-touch-surface {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: var(--ikahive-mini-chrome-height, 48px);
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-touch-surface { right: 60px; }
+.mobile-shell [data-ikahive-mini][data-pip-touch-active] .ikahive-pip-touch-surface { display: block; pointer-events: auto; }
+.mobile-shell [data-ikahive-mini][data-pip-pinching] { outline: 1px solid rgb(186 230 253 / .55); }
+/* Free resize corner: opposite the pinned corner, with a short visible L.
+   Its touch strips stay wholly outside the inner video canvas. Other edges
+   still move the popup; the existing toolbar resize button remains usable. */
+.mobile-shell [data-ikahive-mini] .ikahive-pip-corner {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+  user-select: none;
+  cursor: nwse-resize;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell [data-ikahive-mini] .ikahive-pip-corner-horizontal {
+  width: 32px;
+  height: 16px;
+  bottom: -12px;
+  right: -4px;
+  border-top: 0;
+}
+.mobile-shell [data-ikahive-mini] .ikahive-pip-corner-vertical {
+  height: 32px;
+  width: 16px;
+  bottom: -4px;
+  right: -12px;
+}
+.mobile-shell [data-ikahive-mini][data-pip-anchor-right] .ikahive-pip-corner-horizontal { right: auto; left: -4px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-right] .ikahive-pip-corner-vertical { right: auto; left: -12px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-bottom] .ikahive-pip-corner-horizontal { bottom: auto; top: -16px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-bottom] .ikahive-pip-corner-vertical { bottom: auto; top: -4px; }
+.mobile-shell [data-ikahive-mini][data-pip-anchor-right]:not([data-pip-anchor-bottom]) .ikahive-pip-corner,
+.mobile-shell [data-ikahive-mini][data-pip-anchor-bottom]:not([data-pip-anchor-right]) .ikahive-pip-corner { cursor: nesw-resize; }
+/* A slim hint sits on the actual border, not on top of the picture. */
+.mobile-shell .ikahive-pip-corner::after { content: ""; position: absolute; border-radius: 2px; background: rgb(186 230 253 / .75); pointer-events: none; }
+.mobile-shell .ikahive-pip-corner-horizontal::after { width: 16px; height: 2px; top: 3px; right: 5px; }
+.mobile-shell .ikahive-pip-corner-vertical::after { height: 16px; width: 2px; left: 3px; bottom: 5px; }
+.mobile-shell [data-pip-anchor-right] .ikahive-pip-corner-horizontal::after { right: auto; left: 5px; }
+.mobile-shell [data-pip-anchor-right] .ikahive-pip-corner-vertical::after { left: auto; right: 3px; }
+.mobile-shell [data-pip-anchor-bottom] .ikahive-pip-corner-horizontal::after { top: auto; bottom: 1px; }
+.mobile-shell [data-pip-anchor-bottom] .ikahive-pip-corner-vertical::after { bottom: auto; top: 5px; }
+.mobile-shell [data-ikahive-mini][data-pip-moving] { box-shadow: 0 10px 28px rgb(0 0 0 / .46), 0 0 0 1px rgb(148 163 184 / .45); }
+/* Stage 3.1: icon-only controls; the accessible names remain on the buttons. */
+.mobile-shell .ikahive-mobile-playback-button > svg { width: 22px; height: 22px; }
+.mobile-shell .ikahive-mobile-playback-button:focus-visible,
+.mobile-shell .ikahive-pip-button:focus-visible,
+.mobile-shell .ikahive-pip-title:focus-visible {
+  outline: 2px solid #bae6fd;
+  outline-offset: -2px;
+}
+.mobile-shell .ikahive-mobile-playback-button[data-popup-pending] { color: #bae6fd; }
+.mobile-shell .ikahive-popup-pending-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 9px;
+  right: 9px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 2px #11131f;
+}
+.mobile-shell .ikahive-mobile-watch-header { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+.mobile-shell .ikahive-mobile-watch-header > button { min-height: 44px; min-width: 44px; }
+.mobile-shell .ikahive-mobile-watch-header .player-home-logo-word {
+  color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
+  background: none;
+}
+.mobile-shell .ikahive-watch-details .mobile-player-info > section { margin-top: 2px; }
+/* Keep the player, header buttons and independent playback buttons in
+   non-overlapping columns when measured space allows it. */
+.mobile-shell [data-ikahive-watch][data-watch-side] { padding-top: var(--watch-top, 8px); }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-width {
+  width: var(--watch-stage-width);
+  max-width: 100%;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] > .ikahive-mobile-watch-width:not(.ikahive-mobile-watch-header) {
+  position: relative;
+  left: var(--watch-shift, 0px);
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header {
+  position: absolute;
+  z-index: 1;
+  top: var(--watch-top, 8px);
+  left: var(--watch-center, 50%);
+  transform: translateX(-50%);
+  padding: 0;
+  pointer-events: none;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header > button {
+  pointer-events: auto;
+  max-width: var(--watch-rail);
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header > .player-home-logo {
+  padding: 0 6px;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-watch-header .player-home-tip { display: none; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-stage {
+  display: grid;
+  grid-template-columns: var(--watch-rail) minmax(0, 1fr) var(--watch-rail);
+  grid-template-rows: minmax(104px, auto);
+  align-items: stretch;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-video-row {
+  grid-area: 1 / 2;
+  align-items: center;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-actions { display: contents; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button {
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: 4px;
+}
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button:first-child { grid-column: 1; }
+.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-details { padding-top: 8px; }
+/* A short, wide viewport can spend horizontal rather than vertical space
+   on popup chrome. The same iframe stays mounted in its canvas. */
+/* Standard popup: resize, draggable title, restore and close.
+   A short landscape viewport uses one narrow 56px control column. */
+.mobile-shell [data-ikahive-mini][data-pip-side] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-canvas { grid-area: 1 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-toolbar {
+  grid-area: 1 / 2;
+  grid-template-columns: 48px;
+  grid-template-rows: 48px 48px 48px 48px;
+  justify-content: center;
+  align-content: start;
+  height: 100%;
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-title {
+  grid-area: 1 / 1;
+  padding: 4px;
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-title-text { display: none; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-side-caption { display: inline; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(1) { grid-area: 2 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(3) { grid-area: 3 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(4) { grid-area: 4 / 1; }
+
+/* Legacy narrow-landscape fallback when there is not room for side rails. */
+@media (orientation: landscape) {
+  .mobile-shell [data-ikahive-watch]:not([data-watch-side]) .ikahive-mobile-watch-width {
+    max-width: min(820px, max(240px, calc((100vh - 160px) * 16 / 9)));
+    max-width: min(820px, max(240px, calc((100dvh - 160px) * 16 / 9)));
+  }
+}
