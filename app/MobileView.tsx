@@ -418,7 +418,7 @@ export function MobileView({
 
   useEffect(() => {
     if (!miniPlayer) return;
-    const width = 192;
+    const width = 240;
     const height = Math.round((width * 9) / 16);
     setPipPos({
       x: Math.max(8, window.innerWidth - width - 12),
@@ -427,7 +427,7 @@ export function MobileView({
   }, [miniPlayer]);
 
   function clampPip(x: number, y: number) {
-    const width = 192;
+    const width = 240;
     const height = Math.round((width * 9) / 16);
     return {
       x: Math.min(Math.max(8, x), Math.max(8, window.innerWidth - width - 8)),
@@ -536,7 +536,7 @@ export function MobileView({
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
               : miniPlayer
-                ? "fixed z-50 aspect-video w-48 overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
+                ? "fixed z-50 aspect-video w-[240px] overflow-hidden rounded-xl bg-black/70 shadow-2xl ring-1 ring-indigo-300/50 backdrop-blur-md"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           style={
