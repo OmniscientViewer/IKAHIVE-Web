@@ -3791,3 +3791,45 @@ select {
 .mobile-back-to-top {
   bottom: calc(4.6rem + env(safe-area-inset-bottom));
 }
+
+/* IKAHIVE Mobile Player Optimization */
+@media (max-width: 767px) {
+  .cinema-player-stack,
+  .cinema-watch-layout.cinema-player-stack {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .cinema-player-frame,
+  .cinema-watch-layout .cinema-player-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .cinema-player-stack .aspect-video {
+    width: 100% !important;
+    max-height: none !important;
+  }
+
+  .cinema-player-stack .flex:has(> .cinema-action-rail) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .cinema-action-rail {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 12px !important;
+    margin: 8px 0 !important;
+  }
+
+  .cinema-action-rail .player-fav-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
