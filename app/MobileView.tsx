@@ -372,13 +372,13 @@ export function MobileView({
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
-  const stickyPlayer = Boolean(playing && !shortsOpen);
-  const cinema = Boolean(stickyPlayer && (cinemaMode || (landscape && !miniRequested)));
-  const miniPlayer = miniRequested && !cinema;
+  const stickyPlayer = Boolean(playing);
+  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || (landscape && !miniRequested)));
+  const miniPlayer = Boolean(stickyPlayer && miniRequested && !cinema);
   const pipVideoId = playing?.video_id ?? "";
   const knownPipRatio = detectedPipAspect?.id === pipVideoId ? detectedPipAspect.ratio : PIP_ASPECT_CACHE.get(pipVideoId);
   const titleAspect = /(?:세로\s*(?:캠|화면|영상|ver)|vertical|portrait)/i.test(playing?.title ?? "") ? PIP_TALL : PIP_WIDE;
-  const autoPipRatio = knownPipRatio ?? titleAspect;
+  const autoPipRatio = shortsOpen ? PIP_TALL : knownPipRatio ?? titleAspect;
   const manualPipRatio = manualPipAspects[pipVideoId];
   const pipRatio = manualPipRatio ?? (autoPipRatio > 1 ? PIP_TALL : PIP_WIDE);
   const pipWidthKey = pipSizeKey(pipRatio);
@@ -462,19 +462,19 @@ export function MobileView({
       if (y < 24) setHeaderHidden(false);
       else if (y > lastScrollY.current + 8) setHeaderHidden(true);
       else if (y < lastScrollY.current - 8) setHeaderHidden(y >= 24);
-      if (stickyPlayer && !cinema && !miniPlayer && y > 180 && y > lastScrollY.current + 8) setMiniPlayer(true);
+      if (stickyPlayer && !shortsOpen && !cinema && !miniPlayer && y > 180 && y > lastScrollY.current + 8) setMiniPlayer(true);
       lastScrollY.current = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [stickyPlayer, cinema, miniPlayer]);
+  }, [stickyPlayer, cinema, miniPlayer, shortsOpen]);
 
   useEffect(() => {
-    if (!playing || shortsOpen) {
+    if (!playing) {
       setMiniPlayer(false);
       setCinemaMode(false);
     }
-  }, [playing, shortsOpen]);
+  }, [playing]);
 
   useEffect(() => {
     try {
@@ -508,7 +508,7 @@ export function MobileView({
   // Query once per video, also while a manual choice is active. Never reload
   // the iframe or treat an unavailable response as a confirmed landscape video.
   useEffect(() => {
-    if (!stickyPlayer || !pipVideoId) return;
+    if (!stickyPlayer || !pipVideoId || shortsOpen) return;
     const cached = PIP_ASPECT_CACHE.get(pipVideoId);
     if (cached !== undefined) {
       setDetectedPipAspect({ id: pipVideoId, ratio: cached });
@@ -532,7 +532,7 @@ export function MobileView({
       .catch(() => { /* manual ratio toggle remains available */ })
       .finally(() => window.clearTimeout(timeout));
     return () => { controller.abort(); window.clearTimeout(timeout); };
-  }, [stickyPlayer, pipVideoId]);
+  }, [stickyPlayer, pipVideoId, shortsOpen]);
 
   function paintPip(rect: PipRect) {
     pipRectRef.current = rect;
@@ -595,7 +595,10 @@ export function MobileView({
       return;
     }
     releasePipPointers();
-    const finalRect = gesture.moved && gesture.kind === "move" ? snapPip(rect, getPipBounds(), pipRatio) : rect;
+    const bounds = getPipBounds();
+    if (maxPipWidth(bounds, pipRatio) < PIP_MIN_VIEWPORT + PIP_EDGE * 2) { setMiniPlayer(false); return; }
+    const fitted = clampPipRect(rect, bounds, pipRatio);
+    const finalRect = gesture.moved && gesture.kind === "move" ? snapPip(fitted, bounds, pipRatio) : fitted;
     const node = pipWindowRef.current;
     if (node && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       node.style.transition = "left 150ms ease-out, top 150ms ease-out";
@@ -738,7 +741,7 @@ export function MobileView({
     searchInputRef.current?.focus();
   }, [searchOpen]);
 
-  useBodyScrollLock(Boolean((stickyPlayer && !miniPlayer) || shortsOpen || filterOpen || sheet));
+  useBodyScrollLock(Boolean((stickyPlayer && !miniPlayer) || filterOpen || sheet));
 
   function shareUrl(videoId: string) {
     const url = new URL(window.location.href);
@@ -809,9 +812,10 @@ export function MobileView({
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
               : miniPlayer
                 ? "fixed z-50 flex flex-col rounded-xl bg-black shadow-2xl ring-1 ring-white/10"
+                : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
-          style={cinema || miniPlayer ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
+          style={cinema || miniPlayer || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
           onPointerDown={miniPlayer ? startPipGesture : undefined}
           onPointerMove={miniPlayer ? movePipGesture : undefined}
           onPointerUp={miniPlayer ? finishPipGesture : undefined}
@@ -820,7 +824,7 @@ export function MobileView({
         >
           {miniPlayer ? (
             <div data-pip-drag="top" className="flex h-12 shrink-0 items-center justify-end text-white" style={{ touchAction: "none" }}>
-              <button type="button" aria-label={pipDirect ? "영상 조작 모드" : "이동 및 크기 조절 모드"} aria-pressed={pipDirect} onClick={() => setPipDirect(v => !v)} className="h-12 min-w-12 px-2 text-xs font-medium">{pipDirect ? "영상 조작" : "이동"}</button>
+              <button type="button" aria-label={pipDirect ? "영상 조작 모드" : "이동 및 크기 조절 모드"} aria-pressed={pipDirect} onClick={() => setPipDirect(v => !v)} className="flex h-12 w-12 shrink-0 items-center justify-center" title={pipDirect ? "영상 조작 모드" : "이동 및 크기 조절 모드"}><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{pipDirect ? <path d="M9 5v14l11-7z" /> : <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />}</svg></button>
               <button type="button" aria-label={`화면 비율 전환 · ${pipAspectLabel} (가로 / 세로)`} title={`화면 비율: ${pipAspectLabel} · 눌러 전환`} onClick={togglePipAspect} className="flex h-12 w-12 shrink-0 items-center justify-center">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   {pipWidthKey === "tall" ? <rect x="7" y="3" width="10" height="18" rx="2" /> : <rect x="3" y="7" width="18" height="10" rx="2" />}
@@ -842,7 +846,7 @@ export function MobileView({
           ) : (
             <MobilePlayerHeader
               className={
-                cinema
+                cinema || shortsOpen
                   ? undefined
                   : "mx-auto w-[calc(min(88vw,calc((100vh-340px)*16/9),820px)+2.75rem)] max-w-full"
               }
@@ -862,21 +866,21 @@ export function MobileView({
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
                 : miniPlayer
                   ? "min-h-0 w-full shrink-0 h-[var(--ikahive-mini-video-height)]"
-                  : "mx-auto flex w-fit max-w-full items-end"
+                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex shrink-0 flex-col"}>
+          <div className={cinema || miniPlayer || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
           <div
             ref={liveReplay ? playerFrameRef : undefined}
             className={
               liveReplay
                 ? `live-replay-stage${cinema ? " flex min-h-0 w-full flex-1 flex-col" : miniPlayer ? " h-full w-full" : ""}`
-                : cinema || miniPlayer
+                : cinema || miniPlayer || shortsOpen
                   ? "contents"
                   : undefined
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex items-end"}>
+          <div className={cinema || miniPlayer || shortsOpen ? "contents" : "flex items-end"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
@@ -884,7 +888,7 @@ export function MobileView({
                 ? "relative min-h-0 w-full flex-1 bg-black"
                 : miniPlayer
                   ? "relative h-full w-full overflow-hidden rounded-lg bg-black shadow-xl"
-                  : "relative aspect-video w-[88vw] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "relative aspect-video w-[88vw] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -900,7 +904,7 @@ export function MobileView({
               </div>
             </div>
             {miniPlayer && pipDirect ? <div data-pip-drag="surface" aria-hidden="true" className="absolute inset-0 z-10 select-none" style={{ touchAction: "none", WebkitTouchCallout: "none" }} /> : null}
-            {!miniPlayer ? (
+            {!miniPlayer && !shortsOpen ? (
               <>
                 <button
                   type="button"
@@ -921,7 +925,121 @@ export function MobileView({
               </>
             ) : null}
           </div>
-          {!miniPlayer && !cinema ? (
+          {!miniPlayer && shortsOpen ? (<>
+            <div
+              className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
+            >
+              <a
+                href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="유튜브에서 직접 보기"
+                className="youtube-logo-btn player-fav-btn"
+              >
+                <YoutubeLogoMark />
+                <span className="fav-star-tip">YouTube 보기</span>
+              </a>
+              <button
+                type="button"
+                aria-label="상세 설명"
+                aria-pressed={shortsDetailsOpen}
+                title="상세 설명"
+                onClick={() =>
+                  setShortsDetailsOpen((open) => {
+                    const next = !open;
+                    if (next) setShortsCommentsOpen(false);
+                    return next;
+                  })
+                }
+                className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
+              >
+                ⋮
+              </button>
+              <button
+                type="button"
+                aria-label="좋아요"
+                aria-pressed={favoriteSet.has(playing.video_id)}
+                title="좋아요"
+                onClick={() => onToggleFavorite(playing.video_id)}
+                className={`fav-star-btn player-fav-btn ${
+                  favoriteSet.has(playing.video_id) ? "is-active" : ""
+                }`}
+              >
+                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
+                <span className="fav-star-tip">좋아요</span>
+              </button>
+              <ShortsCommentButton
+                count={videoComments.comments.length}
+                open={shortsCommentsOpen}
+                onClick={() =>
+                  setShortsCommentsOpen((open) => {
+                    const next = !open;
+                    if (next) setShortsDetailsOpen(false);
+                    return next;
+                  })
+                }
+              />
+              <button
+                type="button"
+                aria-label="링크 복사"
+                title="공유"
+                onClick={onShareYoutube}
+                className="player-fav-btn"
+              >
+                <ShareMark className="h-4 w-4" />
+                <span className="fav-star-tip">공유</span>
+              </button>
+              <button
+                type="button"
+                aria-label="나중에 볼 동영상"
+                aria-pressed={watchLaterSet.has(playing.video_id)}
+                title="나중에 볼 동영상"
+                onClick={() => onToggleWatchLater(playing.video_id)}
+                className={`watch-later-btn player-fav-btn ${
+                  watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
+                }`}
+              >
+                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
+                <span className="fav-star-tip">나중에 볼 동영상</span>
+              </button>
+              <button
+                type="button"
+                aria-label="이전 영상"
+                title="이전 영상"
+                onClick={onPrevVideo}
+                disabled={!canPlayPrev}
+                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                aria-label="다음 영상"
+                title="다음 영상"
+                onClick={onNextVideo}
+                disabled={!canPlayNext}
+                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                ↓
+              </button>
+            </div>
+          {shortsDetailsOpen ? (
+            <div className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
+              <MobilePlayerInfo
+                video={playing}
+                detailsOpen
+                opaque
+                onGroup={onGroup}
+                onMember={onMember}
+                onChannel={onChannel}
+                onHashtag={onHashtag}
+                onSeek={onSeekTimestamp}
+              />
+            </div>
+          ) : null}
+
+</>) : null}
+          {!miniPlayer && !cinema && !shortsOpen ? (
             <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
               <button
                 type="button"
@@ -984,7 +1102,7 @@ export function MobileView({
           </div>
           {null}
           </div>
-          {!miniPlayer && !cinema ? (
+          {!miniPlayer && !cinema && !shortsOpen ? (
             <div className="w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-2 pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
@@ -1045,6 +1163,9 @@ export function MobileView({
           ) : null}
           </div>
           </div>
+          {!miniPlayer && shortsOpen && shortsCommentsOpen ? (
+            <MobileShortsCommentPanel comments={videoComments.comments} sessionId={videoComments.sessionId} onAdd={videoComments.addComment} onRemove={videoComments.removeComment} onClose={() => setShortsCommentsOpen(false)} />
+          ) : null}
 
         </div>
       ) : null}
@@ -1595,163 +1716,6 @@ export function MobileView({
         </div>
       ) : null}
 
-      {shortsOpen && playing ? (
-        <div className="fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-x-hidden overflow-hidden bg-black">
-          <div className="absolute top-3 left-4 z-50 pt-[env(safe-area-inset-top)]">
-            <PlayerHomeLogo
-              onClick={() => {
-                setSearchOpen(false);
-                setFilterOpen(false);
-                setSheet(null);
-                onLogoHome();
-              }}
-            />
-          </div>
-          <button
-            type="button"
-            aria-label="쇼츠 닫기"
-            onClick={onClosePlayer}
-            className="absolute top-4 right-4 z-[9998] flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/70 text-[18px] font-semibold leading-none text-white"
-          >
-            X
-          </button>
-          <div className="flex min-h-0 flex-1 flex-col">
-          <section className="flex h-full w-full items-center justify-center gap-2 px-2 pt-14">
-            <div
-              ref={playerHostRef}
-              title={playing.title}
-              className={`flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-md:aspect-auto md:h-[560px] md:w-[315px] ${shortsDetailsOpen ? "max-md:h-[min(340px,calc(min(190px,calc((100vw-3.75rem)*0.535))*340/190))] max-md:w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "max-md:h-[470px] max-md:w-[265px]"}`}
-              onPointerDown={() => {
-                if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-              }}
-            >
-              {modalPlayer}
-            </div>
-            <div
-              className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
-            >
-              <a
-                href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="유튜브에서 직접 보기"
-                className="youtube-logo-btn player-fav-btn"
-              >
-                <YoutubeLogoMark />
-                <span className="fav-star-tip">YouTube 보기</span>
-              </a>
-              <button
-                type="button"
-                aria-label="상세 설명"
-                aria-pressed={shortsDetailsOpen}
-                title="상세 설명"
-                onClick={() =>
-                  setShortsDetailsOpen((open) => {
-                    const next = !open;
-                    if (next) setShortsCommentsOpen(false);
-                    return next;
-                  })
-                }
-                className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
-              >
-                ⋮
-              </button>
-              <button
-                type="button"
-                aria-label="좋아요"
-                aria-pressed={favoriteSet.has(playing.video_id)}
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`fav-star-btn player-fav-btn ${
-                  favoriteSet.has(playing.video_id) ? "is-active" : ""
-                }`}
-              >
-                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
-                <span className="fav-star-tip">좋아요</span>
-              </button>
-              <ShortsCommentButton
-                count={videoComments.comments.length}
-                open={shortsCommentsOpen}
-                onClick={() =>
-                  setShortsCommentsOpen((open) => {
-                    const next = !open;
-                    if (next) setShortsDetailsOpen(false);
-                    return next;
-                  })
-                }
-              />
-              <button
-                type="button"
-                aria-label="링크 복사"
-                title="공유"
-                onClick={onShareYoutube}
-                className="player-fav-btn"
-              >
-                <ShareMark className="h-4 w-4" />
-                <span className="fav-star-tip">공유</span>
-              </button>
-              <button
-                type="button"
-                aria-label="나중에 볼 동영상"
-                aria-pressed={watchLaterSet.has(playing.video_id)}
-                title="나중에 볼 동영상"
-                onClick={() => onToggleWatchLater(playing.video_id)}
-                className={`watch-later-btn player-fav-btn ${
-                  watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
-                }`}
-              >
-                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
-                <span className="fav-star-tip">나중에 볼 동영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                title="이전 영상"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                title="다음 영상"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ↓
-              </button>
-            </div>
-          {shortsDetailsOpen ? (
-            <div className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
-              <MobilePlayerInfo
-                video={playing}
-                detailsOpen
-                opaque
-                onGroup={onGroup}
-                onMember={onMember}
-                onChannel={onChannel}
-                onHashtag={onHashtag}
-                onSeek={onSeekTimestamp}
-              />
-            </div>
-          ) : null}
-          </section>
-          {shortsCommentsOpen ? (
-            <MobileShortsCommentPanel
-              comments={videoComments.comments}
-              sessionId={videoComments.sessionId}
-              onAdd={videoComments.addComment}
-              onRemove={videoComments.removeComment}
-              onClose={() => setShortsCommentsOpen(false)}
-            />
-          ) : null}
-          </div>
-        </div>
-      ) : null}
-
       <style>{`
         .mobile-chip-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .mobile-chip-row::-webkit-scrollbar { display: none; }
@@ -2069,7 +2033,7 @@ function MobilePlayerHeader({
 }
 
 function isShortVideo(video: Video): boolean {
-  return video.shorts === true;
+  return video.shorts === true || Boolean(video.url?.includes("/shorts/"));
 }
 
 function noticeTitle(notice: NoticePost): string {
