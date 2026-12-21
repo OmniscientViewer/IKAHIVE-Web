@@ -4486,7 +4486,7 @@ export function Gallery({
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack cinema-watch-layout mx-auto flex min-h-full w-full flex-col justify-center px-4 py-6 lg:grid lg:h-screen lg:max-w-[1440px] lg:grid-cols-12 lg:items-center lg:gap-5 lg:px-6"
+                    : "cinema-player-stack cinema-watch-layout mx-auto flex min-h-full w-full flex-col justify-center px-4 py-6 lg:grid lg:h-screen lg:max-w-[1440px] lg:grid-cols-12 lg:items-start lg:gap-5 lg:px-6"
                 }
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5 lg:col-span-12 lg:mb-0"} flex w-full items-center justify-between`}>
@@ -4633,9 +4633,9 @@ export function Gallery({
                 )}
                 </div>
                 {section === "shorts" ? null : (
-                  <div className="cinema-watch-comments w-full lg:col-span-4 lg:flex lg:h-[80vh] lg:flex-col">
+                  <div className="cinema-watch-comments w-full lg:col-span-4 lg:flex lg:h-fit lg:max-h-[76vh] lg:max-w-[360px] lg:flex-col lg:overflow-hidden">
                     <RegularCommentSection
-                      className="cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] lg:mt-0 lg:h-full lg:w-full lg:max-w-none"
+                      className="cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] lg:mt-0 lg:h-fit lg:max-h-[76vh] lg:w-full lg:max-w-[360px]"
                       comments={videoComments.comments}
                       sessionId={videoComments.sessionId}
                       onAdd={videoComments.addComment}

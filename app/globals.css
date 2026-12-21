@@ -2058,7 +2058,8 @@ select {
   .cinema-watch-comments .regular-comment-section {
     display: flex;
     min-height: 0;
-    flex: 1;
+    height: fit-content;
+    max-height: 76vh;
     flex-direction: column;
     margin-top: 0;
     overflow: hidden;
@@ -2066,7 +2067,6 @@ select {
 
   .cinema-watch-comments .comment-list {
     min-height: 0;
-    flex: 1;
     overflow-y: auto;
   }
 }
