@@ -3889,10 +3889,28 @@ select {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.mobile-shell [data-pip-drag="edge-top"] { left: 0; right: 0; top: -8px; height: 8px; }
-.mobile-shell [data-pip-drag="edge-left"] { left: -8px; top: 0; bottom: 4px; width: 12px; }
-.mobile-shell [data-pip-drag="edge-right"] { right: -8px; top: 0; bottom: 4px; width: 12px; }
-.mobile-shell [data-pip-drag="edge-bottom"] { left: 0; right: 0; bottom: -12px; height: 16px; }
+.mobile-shell [data-pip-drag="edge-top"] { left: 0; right: 0; top: -12px; height: 12px; }
+.mobile-shell [data-pip-drag="edge-left"] { left: -12px; top: 0; bottom: 4px; width: 16px; }
+.mobile-shell [data-pip-drag="edge-right"] { right: -12px; top: 0; bottom: 4px; width: 16px; }
+.mobile-shell [data-pip-drag="edge-bottom"] { left: 0; right: 0; bottom: -16px; height: 20px; }
+/* A touch must originate on site-owned chrome. Only while that contact is
+   captured can a second finger land over the video, without leaving a
+   permanent touch shield over YouTube's controls. */
+.mobile-shell [data-ikahive-mini] .ikahive-pip-touch-surface {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: var(--ikahive-mini-chrome-height, 48px);
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+}
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-touch-surface { right: 60px; }
+.mobile-shell [data-ikahive-mini][data-pip-touch-active] .ikahive-pip-touch-surface { display: block; pointer-events: auto; }
+.mobile-shell [data-ikahive-mini][data-pip-pinching] { outline: 1px solid rgb(186 230 253 / .55); }
 /* Free resize corner: opposite the pinned corner, with a short visible L.
    Its touch strips stay wholly outside the inner video canvas. Other edges
    still move the popup; the existing toolbar resize button remains usable. */

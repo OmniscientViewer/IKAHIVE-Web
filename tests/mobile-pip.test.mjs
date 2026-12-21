@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipFrames, rememberPipFrame, resizePipShape, resizePipByDrag, pipFramePreference, rectPipHeight, rectPipVideoHeight, freePipLimits, adaptivePipRect, trackPipMotion, releasePipMotion } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipFrames, rememberPipFrame, resizePipShape, resizePipByDrag, pipFramePreference, rectPipHeight, rectPipVideoHeight, freePipLimits, adaptivePipRect, trackPipMotion, releasePipMotion, magnetPip, startPipPinch, pinchPip, pipPosition, placePip, readPipPosition } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -269,7 +269,7 @@ test("per-video frame memory is bounded to the most recent 24 valid IDs",()=>{
   assert.ok(frames["00000000039"]);
 });
 
-test("a quick flick reaches the intended corner even before the midpoint",()=>{
+test("a quick flick docks the moved axis without forcing the other axis",()=>{
   const b={left:8,top:8,right:385,bottom:780};
   const ratio=PIP_WIDE;
   const r={x:50,y:155,width:240,layout:"top"};
@@ -278,13 +278,16 @@ test("a quick flick reaches the intended corner even before the midpoint",()=>{
   assert.ok(Math.abs(down.y+rectPipHeight(down,ratio)-b.bottom)<1e-7);
   const across=releasePipMotion(r,b,ratio,[{x:20,y:50,t:0},{x:90,y:50,t:70}]);
   assert.equal(across.x,b.right-r.width);
+  assert.equal(across.y,r.y);
+  assert.equal(down.x,r.x);
   assertFits(down,b,ratio);assertFits(across,b,ratio);
   assert.equal(down.width,r.width);
 });
-test("slow, stale and paused motion use the normal nearest corner",()=>{
+test("slow, stale and paused motion preserve free placement",()=>{
   const b={left:8,top:8,right:385,bottom:780};
   const r={x:50,y:155,width:240,layout:"top"};
-  const nearest=snapPip(r,b,PIP_WIDE);
+  const nearest=magnetPip(r,b,PIP_WIDE);
+  assert.deepEqual(nearest,r);
   assert.deepEqual(releasePipMotion(r,b,PIP_WIDE,[{x:0,y:0,t:0},{x:15,y:20,t:70}]),nearest);
   assert.deepEqual(releasePipMotion(r,b,PIP_WIDE,[{x:0,y:0,t:0},{x:300,y:300,t:150}]),nearest);
   let samples=trackPipMotion([],{x:0,y:0,t:0});
@@ -315,7 +318,7 @@ test("motion sampling stays bounded and handles invalid timestamps",()=>{
   assert.equal(trackPipMotion(samples,{x:NaN,y:0,t:200}),samples);
   assert.deepEqual(trackPipMotion(samples,{x:0,y:0,t:0}),[{x:0,y:0,t:0}]);
 });
-test("title and frame allow drag without a visible grip or iframe overlay",()=>{
+test("title and frame allow drag without a visible grip or permanent iframe overlay",()=>{
   const src=readFileSync(new URL("../app/MobileView.tsx",import.meta.url),"utf8");
   const css=readFileSync(new URL("../app/globals.css",import.meta.url),"utf8");
   for(const edge of ["top","left","right","bottom"]) assert.match(src,new RegExp(`data-pip-drag="edge-${edge}"`));
@@ -323,8 +326,8 @@ test("title and frame allow drag without a visible grip or iframe overlay",()=>{
   assert.match(src,/gesture.kind === "move" && event.type === "pointerup" \? releasePipMotion/);
   assert.doesNotMatch(src,/data-pip-grip|ikahive-pip-grip|data-pip-narrow-title/);
   assert.doesNotMatch(css,/ikahive-pip-grip|data-pip-narrow-title/);
-  assert.match(css,/edge-left"\] \{ left: -8px; top: 0; bottom: 4px; width: 12px; \}/);
-  assert.match(css,/edge-bottom"\] \{ left: 0; right: 0; bottom: -12px; height: 16px; \}/);
+  assert.match(css,/edge-left"\] \{ left: -12px; top: 0; bottom: 4px; width: 16px; \}/);
+  assert.match(css,/edge-bottom"\] \{ left: 0; right: 0; bottom: -16px; height: 20px; \}/);
 });
 
 
@@ -358,4 +361,77 @@ test("the free corner supports direct resize while all other frame edges still m
   assert.match(src,/data-pip-anchor-bottom/);
   assert.match(css,/bottom: -12px;\s+right: -4px;/);
   assert.match(css,/height: 32px;\s+width: 16px;\s+bottom: -4px;\s+right: -12px;/);
+});
+
+
+test("pinch expands and contracts both canvas dimensions around the fingers",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const r={x:60,y:180,width:260,height:342,layout:"top"};
+  const a={x:140,y:305}, c={x:200,y:365};
+  const start=startPipPinch(r,a,c);
+  const expanded=pinchPip(start,{x:125,y:290},{x:215,y:380},b,PIP_WIDE);
+  const contracted=pinchPip(start,{x:151,y:316},{x:189,y:354},b,PIP_WIDE);
+  assert.ok(expanded.width>r.width && expanded.height>r.height);
+  assert.ok(contracted.width<r.width && contracted.height<r.height);
+  assertFits(expanded,b,PIP_WIDE);assertFits(contracted,b,PIP_WIDE);
+  assert.ok(Math.abs(pipVideoWidth(expanded.width,expanded.layout)/rectPipVideoHeight(expanded,PIP_WIDE)-pipVideoWidth(r.width,r.layout)/rectPipVideoHeight(r,PIP_WIDE))<.03);
+});
+test("pinch allows a wide image to grow even when a custom tall frame is at its height cap",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const lim=freePipLimits(b,"top");
+  const r={x:60,y:120,width:220,height:lim.maxHeight,layout:"top"};
+  const start=startPipPinch(r,{x:80,y:200},{x:180,y:300});
+  const expanded=pinchPip(start,{x:30,y:150},{x:230,y:350},b,PIP_WIDE);
+  assert.ok(expanded.width>r.width);assert.equal(expanded.height,r.height);assertFits(expanded,b,PIP_WIDE);
+  const max=pinchPip(start,{x:-1000,y:-1000},{x:1000,y:1000},b,PIP_WIDE);
+  assert.equal(max.width,lim.maxWidth);assert.equal(max.height,lim.maxHeight);
+});
+test("pinch does not inflate empty space after the actual image reaches its limit",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const r={x:8,y:100,width:377,height:300,layout:"top"};
+  const start=startPipPinch(r,{x:130,y:200},{x:230,y:300});
+  const larger=pinchPip(start,{x:80,y:150},{x:280,y:350},b,PIP_WIDE);
+  assert.equal(larger.width,r.width);assert.equal(larger.height,r.height);
+});
+test("pinch obeys safe-area min and max, and simultaneous translation works",()=>{
+  for(const [w,h] of [[320,640],[393,852],[844,390],[800,1100]]) {
+    const b={left:12,top:18,right:w-16,bottom:h-84};
+    for(const ratio of [PIP_WIDE,PIP_TALL,PIP_SQUARE]) {
+      const r=adaptivePipRect(b,ratio,corner);
+      if(!r) continue;
+      const start=startPipPinch(r,{x:100,y:100},{x:200,y:200});
+      for(const [a,c] of [[{x:149,y:149},{x:151,y:151}],[{x:-1000,y:-1000},{x:1000,y:1000}],[{x:130,y:130},{x:230,y:230}]]) {
+        const next=pinchPip(start,a,c,b,ratio);assertFits(next,b,ratio);assert.equal(next.layout,r.layout);
+      }
+    }
+  }
+});
+test("precise move magnets only near edges and remembers intermediate placement across viewport changes",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const r={x:55,y:230,width:260,height:300,layout:"top"};
+  assert.deepEqual(magnetPip(r,b,PIP_WIDE),r);
+  const near=magnetPip({...r,x:16},b,PIP_WIDE);
+  assert.equal(near.x,b.left);assert.equal(near.y,r.y);
+  const position=pipPosition(r,b,PIP_WIDE,{x:1,y:0});
+  assert.deepEqual(readPipPosition({position}),position);
+  const restored=placePip(r,b,PIP_WIDE,position);
+  assert.ok(Math.abs(restored.x-r.x)<1e-7 && Math.abs(restored.y-r.y)<1e-7);
+  const rotated={left:8,top:8,right:748,bottom:240};
+  const frame=adaptivePipRect(rotated,PIP_WIDE,corner);
+  assertFits(placePip(frame,rotated,PIP_WIDE,position),rotated,PIP_WIDE);
+  assert.equal(readPipPosition({position:{x:2,y:0}}),null);
+});
+test("second touch upgrades to pinch; the transparent surface exists only during captured touch",()=>{
+  const src=readFileSync(new URL("../app/MobileView.tsx",import.meta.url),"utf8");
+  const css=readFileSync(new URL("../app/globals.css",import.meta.url),"utf8");
+  assert.match(src,/active.kind = "pinch"/);
+  assert.match(src,/active.resetOnTap = false/);
+  assert.match(src,/gesture.pinchEnded = true/);
+  assert.match(src,/gesture.points.size !== 2/);
+  assert.match(src,/node\.setAttribute\("data-pip-touch-active", ""\)/);
+  assert.match(src,/node\?\.removeAttribute\("data-pip-touch-active"\)/);
+  assert.match(css,/\.ikahive-pip-touch-surface \{\s+display: none;/);
+  assert.match(css,/\[data-pip-touch-active\] \.ikahive-pip-touch-surface \{ display: block; pointer-events: auto; \}/);
+  assert.match(src,/window.addEventListener\("blur", abortGesture\)/);
+  assert.match(src,/document.addEventListener\("visibilitychange", onVisibility\)/);
 });

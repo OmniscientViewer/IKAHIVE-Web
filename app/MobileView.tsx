@@ -5,7 +5,7 @@ import { useBodyScrollLock } from "./scroll-lock";
 import {
   PIP_MARGIN, PIP_DOCK,
   validAspect, automaticPipRatio, readPipCorner, readPipFrames, pipFramePreference, rememberPipFrame, rectPipHeight, pipChromeHeight, rectPipVideoHeight, adaptivePipRect, regularWatchLayout,
-  clampPipRect, snapPip, resizePipShape, resizePipByDrag, trackPipMotion, releasePipMotion, type PipMotionSample, type PipRect, type PipBounds, type PipCorner, type PipFrames,
+  clampPipRect, magnetPip, resizePipShape, resizePipByDrag, trackPipMotion, releasePipMotion, startPipPinch, pinchPip, readPipPosition, pipPosition, placePip, type PipMotionSample, type PipPoint, type PipPinch, type PipPosition, type PipRect, type PipBounds, type PipCorner, type PipFrames,
 } from "./mobile-pip-layout";
 import {
   BookmarkMark,
@@ -132,7 +132,11 @@ const PIP_PREF_KEY = "ikahive-mini-layout-v8";
 const LEGACY_CORNER_KEYS = ["ikahive-mini-layout-v7", "ikahive-mini-corner-v6", "ikahive-mini-layout-v5"];
 type PipGesture = {
   pointerId: number;
-  kind: "move" | "resize";
+  kind: "move" | "resize" | "pinch";
+  pointerType: string;
+  points: Map<number, PipPoint>;
+  pinch?: PipPinch;
+  pinchEnded?: boolean;
   corner: PipCorner;
   startX: number;
   startY: number;
@@ -152,7 +156,7 @@ function getPipBounds(safe = { left: 0, top: 0, right: 0, bottom: 0 }): PipBound
     left: left + PIP_MARGIN + safe.left,
     top: top + PIP_MARGIN + safe.top,
     right: left + width - PIP_MARGIN - safe.right,
-    bottom: top + height - Math.max(PIP_DOCK, 56 + safe.bottom + PIP_MARGIN),
+    bottom: top + height - Math.max(PIP_DOCK, 56 + safe.bottom + 16),
   };
 }
 
@@ -358,6 +362,7 @@ export function MobileView({
   const pipAnimationRef = useRef<number | null>(null);
   const pipCornerRef = useRef({ right: true, bottom: false });
   const pipFramesRef = useRef<PipFrames>({});
+  const pipPositionRef = useRef<PipPosition | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
@@ -470,6 +475,7 @@ export function MobileView({
       const corner = readPipCorner(stored) ?? readPipCorner(load(LEGACY_CORNER_KEYS[0])) ?? readPipCorner(load(LEGACY_CORNER_KEYS[1])) ?? readPipCorner(load(LEGACY_CORNER_KEYS[2]));
       if (corner) pipCornerRef.current = corner;
       pipFramesRef.current = readPipFrames(stored);
+      pipPositionRef.current = readPipPosition(stored);
     } catch { /* storage may be unavailable */ }
   }, []);
 
@@ -548,7 +554,7 @@ export function MobileView({
   }
 
   function savePipPreferences() {
-    try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ corner: pipCornerRef.current, frames: pipFramesRef.current })); } catch { /* session still works */ }
+    try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ corner: pipCornerRef.current, frames: pipFramesRef.current, position: pipPositionRef.current })); } catch { /* session still works */ }
   }
 
   function rememberPip(rect: PipRect, resized = false) {
@@ -557,6 +563,7 @@ export function MobileView({
       right: rect.x + rect.width / 2 >= (bounds.left + bounds.right) / 2,
       bottom: rect.y + rectPipHeight(rect, pipRatio) / 2 >= (bounds.top + bounds.bottom) / 2,
     };
+    pipPositionRef.current = pipPosition(rect, bounds, pipRatio, pipPositionRef.current ?? {x: pipCornerRef.current.right ? 1 : 0, y: pipCornerRef.current.bottom ? 1 : 0});
     pipWindowRef.current?.toggleAttribute("data-pip-anchor-right", pipCornerRef.current.right);
     pipWindowRef.current?.toggleAttribute("data-pip-anchor-bottom", pipCornerRef.current.bottom);
     if (resized) {
@@ -572,25 +579,36 @@ export function MobileView({
     if (next) {
       const node = pipWindowRef.current;
       if (node) node.style.transition = "none";
-      paintPip(next);
+      paintPip(placePip(next, currentPipBounds(), pipRatio, pipPositionRef.current));
     }
     savePipPreferences();
   }
 
   function releasePipPointers() {
     const node = pipWindowRef.current;
-    const pointerId = pipGestureRef.current?.pointerId;
+    const ids = [...(pipGestureRef.current?.points.keys() ?? [])];
     pipGestureRef.current = null;
     node?.removeAttribute("data-pip-moving");
-    if (pointerId !== undefined && node?.hasPointerCapture(pointerId)) node.releasePointerCapture(pointerId);
+    node?.removeAttribute("data-pip-touch-active");
+    node?.removeAttribute("data-pip-pinching");
+    for (const id of ids) {
+      try { if (node?.hasPointerCapture(id)) node.releasePointerCapture(id); } catch { /* a cancelled pointer may already be released */ }
+    }
   }
 
   function finishPipGesture(event: PointerEvent<HTMLDivElement>) {
     const gesture = pipGestureRef.current;
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
-    // The final pointerup coordinate can be newer than the last animation frame.
-    // Cancellations and lost capture never project motion or reset the size.
+    if (!gesture || !gesture.points.has(event.pointerId)) return;
+    // Use the final touch coordinate; cancellation never flings or resets.
     if (event.type === "pointerup") movePipGesture(event);
+    if (gesture.kind === "pinch" && event.type === "pointerup") {
+      gesture.points.delete(event.pointerId);
+      gesture.pinchEnded = true;
+      // Avoid a jump or accidental click when one of the two fingers lifts.
+      // The remaining captured contact is inert until it also lifts.
+      try { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); } catch { /* already released */ }
+      if (gesture.points.size) return;
+    }
     releasePipPointers();
     stopPipAnimation();
     const rect = pipRectRef.current;
@@ -602,13 +620,13 @@ export function MobileView({
     const bounds = currentPipBounds();
     const finalRect = !gesture.moved ? rect
       : gesture.kind === "move" && event.type === "pointerup" ? releasePipMotion(rect, bounds, pipRatio, gesture.samples)
-      : snapPip(rect, bounds, pipRatio);
+      : magnetPip(rect, bounds, pipRatio);
     const node = pipWindowRef.current;
     if (node && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      node.style.transition = "left 180ms cubic-bezier(.2,.8,.2,1), top 180ms cubic-bezier(.2,.8,.2,1)";
+      node.style.transition = "left 160ms cubic-bezier(.2,.8,.2,1), top 160ms cubic-bezier(.2,.8,.2,1)";
     }
     paintPip(finalRect);
-    if (gesture.moved) rememberPip(finalRect, gesture.kind === "resize" && (Math.abs(finalRect.width - gesture.rect.width) >= 1 || Math.abs(rectPipHeight(finalRect, pipRatio) - rectPipHeight(gesture.rect, pipRatio)) >= 1));
+    if (gesture.moved) rememberPip(finalRect, gesture.kind !== "move" && (Math.abs(finalRect.width - gesture.rect.width) >= 1 || Math.abs(rectPipHeight(finalRect, pipRatio) - rectPipHeight(gesture.rect, pipRatio)) >= 1));
   }
 
   useLayoutEffect(() => {
@@ -621,22 +639,36 @@ export function MobileView({
       setMiniFits(Boolean(rect));
       // Keep the requested mode when a split-screen/rotation temporarily makes
       // a 200px YouTube viewport impossible. Restore it once space returns.
-      if (!rect || !miniPlayer) return;
       stopPipAnimation();
       releasePipPointers();
+      if (!rect || !miniPlayer) return;
       const node = pipWindowRef.current;
       if (node) node.style.transition = "none";
-      paintPip(rect);
+      paintPip(placePip(rect, bounds, pipRatio, pipPositionRef.current));
     };
     const requestSync = () => {
       if (viewportFrame !== null) return;
       viewportFrame = window.requestAnimationFrame(() => { viewportFrame = null; sync(); });
     };
     sync();
+    const abortGesture = () => {
+      const gesture = pipGestureRef.current;
+      const rect = pipRectRef.current;
+      stopPipAnimation(); releasePipPointers();
+      if (gesture?.moved && rect) {
+        paintPip(rect);
+        rememberPip(rect, gesture.kind !== "move" && (Math.abs(rect.width-gesture.rect.width)>=1 || Math.abs(rectPipHeight(rect,pipRatio)-rectPipHeight(gesture.rect,pipRatio))>=1));
+      }
+    };
+    const onVisibility = () => { if (document.hidden) abortGesture(); };
+    window.addEventListener("blur", abortGesture);
+    document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", requestSync);
     window.visualViewport?.addEventListener("resize", requestSync);
     window.visualViewport?.addEventListener("scroll", requestSync);
     return () => {
+      window.removeEventListener("blur", abortGesture);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", requestSync);
       window.visualViewport?.removeEventListener("resize", requestSync);
       window.visualViewport?.removeEventListener("scroll", requestSync);
@@ -691,10 +723,31 @@ export function MobileView({
 
   function startPipGesture(event: PointerEvent<HTMLDivElement>) {
     const target = event.target;
-    if (!(target instanceof Element) || event.button !== 0 || pipGestureRef.current) return;
+    if (!(target instanceof Element) || event.button !== 0) return;
+    const active = pipGestureRef.current;
+    const point = {x: event.clientX, y: event.clientY};
+    if (active) {
+      // A second touch on the temporary gesture surface or chrome upgrades
+      // the ongoing drag to a pinch without remounting the player.
+      if (active.pointerType !== "touch" || event.pointerType !== "touch" || active.points.size !== 1 || active.pinchEnded || active.points.has(event.pointerId)) return;
+      const rect = pipRectRef.current;
+      if (!rect) return;
+      event.preventDefault();
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch { return; }
+      const first = active.points.get(active.pointerId);
+      if (!first) { try { event.currentTarget.releasePointerCapture(event.pointerId); } catch {} return; }
+      active.points.set(event.pointerId, point);
+      active.kind = "pinch";
+      active.pinch = startPipPinch(rect, first, point);
+      active.resetOnTap = false;
+      stopPipAnimation();
+      paintPip(rect);
+      pipWindowRef.current?.setAttribute("data-pip-pinching", "");
+      return;
+    }
     const resize = target.closest("[data-pip-resize]");
     const surface = target.closest("[data-pip-drag]");
-    if (!surface || (target.closest("button") && !resize)) return;
+    if (!surface || (target.closest("button") && !resize) || target.closest("[data-pip-touch-surface]")) return;
     const rect = pipRectRef.current;
     if (!rect) return;
     event.preventDefault();
@@ -704,26 +757,39 @@ export function MobileView({
       const visible = node.getBoundingClientRect();
       node.style.transition = "none";
       paintPip({ ...rect, x: visible.left, y: visible.top });
+      if (event.pointerType === "touch") node.setAttribute("data-pip-touch-active", "");
     }
     pipGestureRef.current = {
       pointerId: event.pointerId, kind: resize ? "resize" : "move", corner: { ...pipCornerRef.current },
-      startX: event.clientX, startY: event.clientY,
+      pointerType: event.pointerType, points: new Map([[event.pointerId, point]]),
+      startX: point.x, startY: point.y,
       rect: pipRectRef.current ?? rect, moved: false,
-      samples: [{ x: event.clientX, y: event.clientY, t: performance.now() }],
+      samples: [{ ...point, t: performance.now() }],
       resetOnTap: resize?.getAttribute("data-pip-resize") === "button",
     };
   }
 
   function movePipGesture(event: PointerEvent<HTMLDivElement>) {
     const gesture = pipGestureRef.current;
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    if (!gesture || !gesture.points.has(event.pointerId)) return;
+    gesture.points.set(event.pointerId, {x: event.clientX,y: event.clientY});
+    const bounds = currentPipBounds();
+    if (gesture.kind === "pinch") {
+      if (!gesture.pinch || gesture.pinchEnded || gesture.points.size !== 2) return;
+      const [a,b] = [...gesture.points.values()];
+      const next = pinchPip(gesture.pinch, a, b, bounds, pipRatio);
+      const base = gesture.pinch.rect;
+      if (!gesture.moved && Math.max(Math.abs(next.width-base.width), Math.abs(rectPipHeight(next,pipRatio)-rectPipHeight(base,pipRatio)), Math.abs(next.x-base.x), Math.abs(next.y-base.y)) < 4) return;
+      gesture.moved = true;
+      schedulePip(next);
+      return;
+    }
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
     if (gesture.kind === "move") gesture.samples = trackPipMotion(gesture.samples, { x: event.clientX, y: event.clientY, t: performance.now() });
     if (!gesture.moved && Math.hypot(dx, dy) < 4) return;
     gesture.moved = true;
     if (gesture.kind === "move") pipWindowRef.current?.setAttribute("data-pip-moving", "");
-    const bounds = currentPipBounds();
     if (gesture.kind === "resize") {
       schedulePip(resizePipByDrag(gesture.rect, dx, dy, bounds, pipRatio, gesture.corner));
     } else {
@@ -843,7 +909,7 @@ export function MobileView({
                 type="button"
                 data-pip-resize="button"
                 aria-label="팝업 가로·세로 크기 조절 · 누르면 자동 맞춤"
-                title="가로·세로·대각선으로 끌어 크기 조절 · 누르면 자동 맞춤"
+                title="끌어서 크기 조절 · 두 손가락 벌리기/오므리기 · 누르면 자동 맞춤"
                 className="ikahive-pip-button cursor-nwse-resize select-none text-slate-200"
                 style={{ touchAction: "none" }}
                 onClick={(event) => { if (event.detail === 0) resetPipSize(); }}
@@ -869,7 +935,7 @@ export function MobileView({
                 role="group"
                 tabIndex={0}
                 aria-label={`팝업 이동 영역 · 방향키로 이동 · ${playing.title}`}
-                title="제목 또는 팝업 가장자리를 끌어서 이동"
+                title="잡고 이동 · 두 번째 손가락으로 크기 조절"
                 onKeyDown={(event) => {
                   if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
                   event.preventDefault();
@@ -1047,6 +1113,9 @@ export function MobileView({
           </div>
           {miniPlayer ? (
             <>
+              {/* Disabled normally: a first touch on chrome activates this
+                  temporary surface for a second finger, until all contacts end. */}
+              <div data-pip-touch-surface="" data-pip-drag="touch-surface" className="ikahive-pip-touch-surface" aria-hidden="true" />
               <div data-pip-drag="edge-top" className="ikahive-pip-edge" aria-hidden="true" />
               <div data-pip-drag="edge-left" className="ikahive-pip-edge" aria-hidden="true" />
               <div data-pip-drag="edge-right" className="ikahive-pip-edge" aria-hidden="true" />

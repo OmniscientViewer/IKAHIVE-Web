@@ -136,19 +136,87 @@ export function trackPipMotion(samples: PipMotionSample[], point: PipMotionSampl
   if (last && point.t < last.t) return [point];
   return [...samples.filter(p => point.t - p.t <= 100).slice(-15), point];
 }
+// Precision drags may rest anywhere; only nearby edges attract the popup.
+// A deliberate flick docks the axis that actually moved, not both axes.
+export function magnetPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
+  const fitted = clampPipRect(rect, bounds, ratio);
+  const right = bounds.right - fitted.width;
+  const bottom = bounds.bottom - rectPipHeight(fitted, ratio);
+  const near = (value: number, lo: number, hi: number) => {
+    const a = Math.abs(value - lo), b = Math.abs(value - hi);
+    return Math.min(a, b) <= 20 ? (a <= b ? lo : hi) : value;
+  };
+  return clampPipRect({...fitted, x: near(fitted.x, bounds.left, right), y: near(fitted.y, bounds.top, bottom)}, bounds, ratio);
+}
 export function releasePipMotion(rect: PipRect, bounds: PipBounds, ratio: number, samples: PipMotionSample[]): PipRect {
   const end = samples.at(-1);
   const start = samples[0];
-  if (!end || !start || end.t - start.t < 12 || end.t - start.t > 100) return snapPip(rect, bounds, ratio);
+  if (!end || !start || end.t - start.t < 12 || end.t - start.t > 100) return magnetPip(rect, bounds, ratio);
   const dt = end.t - start.t;
   const vx = (end.x - start.x) / dt;
   const vy = (end.y - start.y) / dt;
-  const project = (speed: number) => Number.isFinite(speed) && Math.abs(speed) >= 0.45 ? Math.max(-210, Math.min(210, speed * 170)) : 0;
-  const x = rect.x + project(vx);
-  const y = rect.y + project(vy);
-  // Project only the destination, never change the size or let the player
-  // leave the viewport. A flick never closes or dismisses the popup.
-  return snapPip({ ...rect, x, y }, bounds, ratio);
+  const dock = (speed: number, current: number, lo: number, hi: number) => Number.isFinite(speed) && Math.abs(speed) >= .45 ? (speed > 0 ? hi : lo) : current;
+  return magnetPip({...rect,
+    x: dock(vx, rect.x, bounds.left, bounds.right - rect.width),
+    y: dock(vy, rect.y, bounds.top, bounds.bottom - rectPipHeight(rect, ratio)),
+  }, bounds, ratio);
+}
+
+export type PipPosition = { x: number; y: number };
+const unit = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1;
+export function readPipPosition(value: unknown): PipPosition | null {
+  if (typeof value !== "object" || value === null || !("position" in value) || typeof value.position !== "object" || value.position === null || !("x" in value.position) || !("y" in value.position)) return null;
+  const {x, y} = value.position;
+  return unit(x) && unit(y) ? {x, y} : null;
+}
+export function pipPosition(rect: PipRect, bounds: PipBounds, ratio: number, previous: PipPosition): PipPosition {
+  const travelX = bounds.right - bounds.left - rect.width;
+  const travelY = bounds.bottom - bounds.top - rectPipHeight(rect, ratio);
+  const fraction = (position: number, travel: number, fallback: number) => travel > 1 ? Math.max(0, Math.min(1, position / travel)) : fallback;
+  return { x: fraction(rect.x - bounds.left, travelX, previous.x), y: fraction(rect.y - bounds.top, travelY, previous.y) };
+}
+export function placePip(rect: PipRect, bounds: PipBounds, ratio: number, position: PipPosition | null): PipRect {
+  if (!position) return rect;
+  return clampPipRect({...rect,
+    x: bounds.left + Math.max(0, bounds.right - bounds.left - rect.width) * position.x,
+    y: bounds.top + Math.max(0, bounds.bottom - bounds.top - rectPipHeight(rect, ratio)) * position.y,
+  }, bounds, ratio);
+}
+
+export type PipPoint = { x: number; y: number };
+export type PipPinch = { rect: PipRect; distance: number; midpoint: PipPoint };
+const midpoint = (a: PipPoint, b: PipPoint): PipPoint => ({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+const separation = (a: PipPoint, b: PipPoint) => Math.hypot(a.x-b.x,a.y-b.y);
+export function startPipPinch(rect: PipRect, a: PipPoint, b: PipPoint): PipPinch {
+  return { rect, distance: Math.max(12, separation(a,b)), midpoint: midpoint(a,b) };
+}
+// Pinch scales the current canvas about the fingers' midpoint. Chrome remains
+// at its accessible fixed size. Independent corner resize still changes shape.
+// If one dimension reaches the 200px minimum, the other can keep shrinking;
+// enlargement stops at the largest visible picture the safe area can fit,
+// avoiding growth of unused black bars when the image itself cannot grow.
+export function pinchPip(pinch: PipPinch, a: PipPoint, b: PipPoint, bounds: PipBounds, ratio: number): PipRect {
+  const {rect} = pinch;
+  const limits = freePipLimits(bounds,rect.layout);
+  if (!limits) return rect;
+  const width = pipVideoWidth(rect.width,rect.layout);
+  const height = rectPipVideoHeight(rect,ratio);
+  const wChrome = rect.width-width, hChrome = rectPipHeight(rect,ratio)-height;
+  const scale = separation(a,b)/pinch.distance;
+  if (!Number.isFinite(scale)) return rect;
+  // Cap enlargement at the largest *actual* picture, not the first frame
+  // edge: for a wide video in a tall frame the limiting width may still grow.
+  const pictureWidth = Math.min(width, height / ratio);
+  const maxPictureWidth = Math.min(limits.maxWidth-wChrome, (limits.maxHeight-hChrome)/ratio);
+  const maxScale = Math.max(1, maxPictureWidth / pictureWidth);
+  const fitted = clampPipRect({...rect,width:wChrome+width*Math.min(scale,maxScale),height:hChrome+height*Math.min(scale,maxScale)},bounds,ratio);
+  const center = midpoint(a,b);
+  const fx = Math.max(0,Math.min(1,(pinch.midpoint.x-rect.x)/rect.width));
+  const fy = Math.max(0,Math.min(1,(pinch.midpoint.y-rect.y)/rectPipHeight(rect,ratio)));
+  return clampPipRect({...fitted,
+    x:rect.x+(center.x-pinch.midpoint.x)-(fitted.width-rect.width)*fx,
+    y:rect.y+(center.y-pinch.midpoint.y)-(rectPipHeight(fitted,ratio)-rectPipHeight(rect,ratio))*fy,
+  },bounds,ratio);
 }
 
 export function resizePipShape(rect: PipRect, width: number, height: number, bounds: PipBounds, ratio: number, corner: PipCorner): PipRect {
