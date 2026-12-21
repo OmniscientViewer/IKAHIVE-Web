@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { cloneElement, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import {
   BookmarkMark,
@@ -17,6 +17,7 @@ import {
   thumbKindFor,
   VideoMetaLine,
   YoutubeLogoMark,
+  YoutubePlayMark,
   CategoryShelf,
   PlayerHomeLogo,
   type CategoryShelfData,
@@ -1641,9 +1642,13 @@ function MobilePlayerInfo({
       href={`https://www.youtube.com/watch?v=${video.video_id}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-xs font-medium text-sky-400 hover:underline"
+      title="YouTube에서 보기"
+      aria-label="YouTube에서 보기"
+      className="inline-flex items-center"
+      onClick={(event) => event.stopPropagation()}
+      onPointerDown={(event) => event.stopPropagation()}
     >
-      YouTube 보기
+      <YoutubePlayMark />
     </a>
   );
   const descriptionBlock = (
@@ -1657,7 +1662,11 @@ function MobilePlayerInfo({
       {overflows ? (
         <button
           type="button"
-          onClick={() => setOpen((value) => !value)}
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpen((value) => !value);
+          }}
+          onPointerDown={(event) => event.stopPropagation()}
           className="mt-1.5 text-sm font-semibold text-white/90 transition hover:text-white"
         >
           {open ? "간략히" : "...더보기"}
@@ -1670,7 +1679,11 @@ function MobilePlayerInfo({
     const manyTags = tags.length >= 5;
     return (
       <div className="mobile-player-info relative w-full">
-        <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5">
+        <section
+          className="mt-3 rounded-xl bg-white/[0.06] p-3.5"
+          onClick={(event) => event.stopPropagation()}
+          onPointerDown={(event) => event.stopPropagation()}
+        >
           {manyTags ? (
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
@@ -1681,7 +1694,13 @@ function MobilePlayerInfo({
                 <div className="mt-2">{youtubeLink}</div>
                 {descriptionBlock}
               </div>
-              <aside className="flex w-[7.25rem] shrink-0 flex-col items-stretch gap-1.5">{tagButtons}</aside>
+              <aside className="flex w-[7.25rem] shrink-0 flex-wrap items-start content-start gap-1.5">
+                {tagButtons.map((tagButton) =>
+                  cloneElement(tagButton, {
+                    className: `${tagButton.props.className} inline-flex w-fit items-center whitespace-nowrap`,
+                  }),
+                )}
+              </aside>
             </div>
           ) : (
             <>
@@ -1703,12 +1722,18 @@ function MobilePlayerInfo({
 
   return (
     <div className="mobile-player-info relative w-full">
-      <section className="mt-3 rounded-xl bg-white/[0.06] p-3.5">
+      <section
+        className="mt-3 rounded-xl bg-white/[0.06] p-3.5"
+        onClick={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
+      >
         <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
         <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        {tags.length > 0 ? <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div> : null}
+        {tagButtons.length > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-2">{tagButtons}</div>
+        ) : null}
         {descriptionBlock}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}
       </section>

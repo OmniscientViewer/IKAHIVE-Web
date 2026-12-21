@@ -21,6 +21,10 @@ function urlHref(url: string) {
   return url.startsWith("www.") ? `https://${url}` : url;
 }
 
+function stopDescriptionEvent(event: { stopPropagation: () => void }) {
+  event.stopPropagation();
+}
+
 export function DescriptionParser({
   text,
   onSeek,
@@ -48,7 +52,9 @@ export function DescriptionParser({
           target="_blank"
           rel="noopener noreferrer"
           className="break-all text-sky-400 hover:underline"
-          onClick={(event) => event.stopPropagation()}
+          onClick={stopDescriptionEvent}
+          onPointerDown={stopDescriptionEvent}
+          onMouseDown={stopDescriptionEvent}
         >
           {href}
         </a>,
@@ -62,7 +68,9 @@ export function DescriptionParser({
           target="_blank"
           rel="noopener noreferrer"
           className="text-sky-400 hover:underline"
-          onClick={(event) => event.stopPropagation()}
+          onClick={stopDescriptionEvent}
+          onPointerDown={stopDescriptionEvent}
+          onMouseDown={stopDescriptionEvent}
         >
           {handle}
         </a>,
@@ -82,6 +90,8 @@ export function DescriptionParser({
               event.stopPropagation();
               onSeek(seconds);
             }}
+            onPointerDown={stopDescriptionEvent}
+            onMouseDown={stopDescriptionEvent}
           >
             {stamp}
           </button>,

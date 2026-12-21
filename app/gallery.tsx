@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { cloneElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import {
@@ -618,7 +618,11 @@ function PlayerDescription({
         <div className={`mt-1.5 flex ${youtube ? "justify-start" : "justify-end"}`}>
           <button
             type="button"
-            onClick={() => setOpen((value) => !value)}
+            onClick={(event) => {
+              event.stopPropagation();
+              setOpen((value) => !value);
+            }}
+            onPointerDown={(event) => event.stopPropagation()}
             className={
               youtube
                 ? "text-sm font-semibold text-white/90 transition hover:text-white"
@@ -646,6 +650,7 @@ export function PlayerInfoPanel({
   wrapTags = false,
   variant,
   onSeek,
+  className,
 }: {
   video: Video;
   section?: SectionTab;
@@ -660,6 +665,7 @@ export function PlayerInfoPanel({
   wrapTags?: boolean;
   variant?: "watch" | "shorts";
   onSeek?: (time: number) => void;
+  className?: string;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
@@ -700,12 +706,18 @@ export function PlayerInfoPanel({
 
   if (variant === "shorts") {
     return (
-      <section className="mt-3 w-full rounded-xl bg-white/[0.06] p-3.5">
+      <section
+        className={`w-full rounded-xl bg-white/[0.06] p-3.5 ${className ?? ""}`}
+        onClick={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
+      >
         <h2 className="text-base font-bold leading-snug text-white md:text-lg">{video.title}</h2>
         <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        {tags.length > 0 ? <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div> : null}
+        {tagButtons.length > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-2">{tagButtons}</div>
+        ) : null}
         {description ? (
           <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
         ) : (
@@ -724,9 +736,13 @@ export function PlayerInfoPanel({
         href={`https://www.youtube.com/watch?v=${video.video_id}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-xs font-medium text-sky-400 hover:underline"
+        title="YouTube에서 보기"
+        aria-label="YouTube에서 보기"
+        className="inline-flex items-center"
+        onClick={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
       >
-        YouTube 보기
+        <YoutubePlayMark />
       </a>
     );
     const descriptionBlock = description ? (
@@ -739,7 +755,11 @@ export function PlayerInfoPanel({
     const manyTags = tags.length >= 5;
 
     return (
-      <section className="mt-3 w-full rounded-xl bg-white/[0.06] p-3.5">
+      <section
+        className={`mt-3 w-full rounded-xl bg-white/[0.06] p-3.5 ${className ?? ""}`}
+        onClick={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
+      >
         {manyTags ? (
           <div className="flex flex-col gap-3 md:flex-row md:items-start">
             <div className="min-w-0 flex-1">
@@ -750,8 +770,12 @@ export function PlayerInfoPanel({
               <div className="mt-2">{youtubeLink}</div>
               {descriptionBlock}
             </div>
-            <aside className="flex w-full shrink-0 flex-wrap items-center gap-1.5 md:w-44 md:flex-col md:items-stretch">
-              {tagButtons}
+            <aside className="flex max-md:w-full shrink-0 flex-wrap items-start content-start gap-1.5 md:w-44">
+              {tagButtons.map((tagButton) =>
+                cloneElement(tagButton, {
+                  className: `${tagButton.props.className} inline-flex w-fit items-center whitespace-nowrap`,
+                }),
+              )}
             </aside>
           </div>
         ) : (
@@ -4324,19 +4348,19 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-[100dvh] items-center justify-center overflow-hidden bg-[#11131F]">
+            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-[100dvh] items-center justify-center overflow-hidden bg-[#11131F] px-4">
               <section
                 className="flex items-center justify-center gap-3"
                 aria-label="재생 중인 쇼츠"
               >
-                <div className="flex w-fit max-w-full flex-col">
+                <div className="flex w-full max-w-[980px] flex-col">
                   <div className="mb-3 flex items-center justify-between">
                     <PlayerHomeLogo onClick={resetHomeFromLogo} />
                     <PlayerCloseButton onClick={() => closePlayer("back")} />
                   </div>
-                <div className="flex items-end gap-3">
-                <div className="flex w-fit flex-col">
-                <div className="shorts-portrait-player relative mx-auto aspect-[9/16] h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)]">
+                <div className="flex max-md:flex-col max-md:items-center md:flex-row md:items-center md:justify-center md:gap-4">
+                <div className="flex items-end gap-3 md:contents">
+                <div className="shorts-portrait-player relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:max-h-none md:min-h-0 md:w-[315px] md:shrink-0">
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -4347,19 +4371,6 @@ export function Gallery({
                   >
                     {modalPlayer}
                   </div>
-                </div>
-                <div className="w-0 min-w-full">
-                  <PlayerInfoPanel
-                    video={playing}
-                    section={section}
-                    variant="shorts"
-                    onGroup={(name) => jumpToBadge(name)}
-                    onMember={jumpToBadge}
-                    onChannel={jumpToChannel}
-                    onHashtag={jumpToHashtag}
-                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
-                  />
-                </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <a
@@ -4457,6 +4468,19 @@ export function Gallery({
                   </button>
                 </div>
                 </div>
+                <div className="w-full max-md:mt-3 md:max-h-[560px] md:w-[340px] md:shrink-0 md:overflow-y-auto md:pr-2">
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    variant="shorts"
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
+                  />
+                </div>
+                </div>
                 </div>
                 {shortsCommentsOpen ? (
                   <ShortsCommentDrawer
@@ -4468,7 +4492,7 @@ export function Gallery({
                   />
                 ) : null}
                 {shortsDetailsOpen ? (
-                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto overscroll-contain">
+                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto overscroll-contain md:hidden">
                     <PlayerInfoPanel
                       video={playing}
                       section={section}
@@ -6018,6 +6042,18 @@ export function YoutubeLogoMark() {
         d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8Z"
       />
       <path fill="#fff" d="M9.75 15.52V8.48L15.82 12 9.75 15.52Z" />
+    </svg>
+  );
+}
+
+export function YoutubePlayMark() {
+  return (
+    <svg viewBox="0 0 28 20" className="h-5 w-auto" aria-hidden="true">
+      <path
+        fill="#FF0000"
+        d="M27.4 3.1A3.5 3.5 0 0 0 24.94.64C22.78 0 14 0 14 0S5.22 0 3.06.64A3.5 3.5 0 0 0 .6 3.1 36.6 36.6 0 0 0 0 10a36.6 36.6 0 0 0 .6 6.9 3.5 3.5 0 0 0 2.46 2.46C5.22 20 14 20 14 20s8.78 0 10.94-.64a3.5 3.5 0 0 0 2.46-2.46A36.6 36.6 0 0 0 28 10a36.6 36.6 0 0 0-.6-6.9Z"
+      />
+      <path fill="#fff" d="M11.2 14.3V5.7L18.6 10l-7.4 4.3Z" />
     </svg>
   );
 }
