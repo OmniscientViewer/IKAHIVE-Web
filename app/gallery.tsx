@@ -2500,8 +2500,10 @@ export function Gallery({
     }
     const releaseFocus = () => {
       const active = document.activeElement;
+      const frame = playerHostRef.current?.querySelector("iframe");
+      if (isMobileViewport && active !== frame) return;
       if (active instanceof HTMLElement) active.blur();
-      playerHostRef.current?.querySelector("iframe")?.blur();
+      frame?.blur();
       window.focus();
     };
     const hideChrome = () => {
@@ -2547,9 +2549,10 @@ export function Gallery({
   }, [playing, section, isMobileViewport, playerActive, shortsCommentsOpen]);
 
   useEffect(() => {
-    if (!playing) return;
+    // MobileView owns its own modal lock; a second lock blocks mini-player browsing.
+    if (!playing || isMobileViewport) return;
     return lockBodyScroll();
-  }, [playing]);
+  }, [playing, isMobileViewport]);
 
   useEffect(() => {
     setLiveReplayPlaying(false);
@@ -3044,9 +3047,14 @@ export function Gallery({
     setPlaylistOpen(false);
   }
 
+  function closePlayerForBrowsing() {
+    if (isMobileViewport && document.querySelector("[data-ikahive-mini]")) return;
+    closePlayer();
+  }
+
   function toggleCategoryExclude() {
     setBucketExclude((current) => !current);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectContentGroup(next: GroupFilter) {
@@ -3059,7 +3067,7 @@ export function Gallery({
       setContentGroupOnly(null);
       setContentCategoryFilter(null);
       clearPastScope();
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     setContentGroup(next);
@@ -3068,7 +3076,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setBucketExclude(false);
     if (next !== "IVE") clearPastScope();
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectHubGroup(next: "IVE" | "KiiiKiii") {
@@ -3081,7 +3089,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setBucketExclude(false);
     if (next !== "IVE") clearPastScope();
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectHubMember(name: string | null) {
@@ -3091,14 +3099,14 @@ export function Gallery({
     setContentGroupOnly(null);
     if (!name) {
       setContentMembers([]);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     const nextGroup = memberGroup(name);
     if (nextGroup === "IVE" || nextGroup === "KiiiKiii") setContentGroup(nextGroup);
     if (nextGroup !== "IVE") clearPastScope();
     setContentMembers([name]);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectContentMember(name: string) {
@@ -3123,7 +3131,7 @@ export function Gallery({
       if (eraPlaylistMember(playlistFilter) && eraPlaylistMember(playlistFilter) !== name) setPlaylistFilter(null);
     }
     setContentMembers(nextMembers);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectPastPlaylist(next: EraPlaylist | null) {
@@ -3132,7 +3140,7 @@ export function Gallery({
     setRecentOnly(false);
     if (!next) {
       setPastPlaylist(null);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     const owner = eraPlaylistMember(next);
@@ -3144,7 +3152,7 @@ export function Gallery({
       setContentMembers([owner]);
     }
     if (playlistFilter && playlistFilter !== next) setPlaylistFilter(null);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectPlaylistFilter(next: EraPlaylist | null) {
@@ -3155,7 +3163,7 @@ export function Gallery({
       setContentMembers([owner]);
     }
     if (next && pastPlaylist && pastPlaylist !== next) setPastPlaylist(null);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectContentBucket(next: ContentBucket) {
@@ -3168,14 +3176,14 @@ export function Gallery({
       setBucketExclude(false);
       setPastPlaylist(null);
       setContentCategoryFilter(null);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     setContentBucket(next);
     setBucketExclude(false);
     if (next !== "past") setPastPlaylist(null);
     setContentCategoryFilter(null);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectShortsBucket(next: ShortsBucket) {
@@ -3185,12 +3193,12 @@ export function Gallery({
     if (next !== "all" && next === shortsBucket) {
       setShortsBucket("all");
       setBucketExclude(false);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     setShortsBucket(next);
     setBucketExclude(false);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectYoutubeBucket(next: YoutubeLiveBucket) {
@@ -3200,12 +3208,12 @@ export function Gallery({
     if (next !== "all" && next === youtubeBucket) {
       setYoutubeBucket("all");
       setBucketExclude(false);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     setYoutubeBucket(next);
     setBucketExclude(false);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectBerrizBucket(next: BerrizLiveBucket) {
@@ -3215,12 +3223,12 @@ export function Gallery({
     if (next !== "all" && next === berrizBucket) {
       setBerrizBucket("all");
       setBucketExclude(false);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     setBerrizBucket(next);
     setBucketExclude(false);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectContentCategory(name: string) {
@@ -3228,7 +3236,7 @@ export function Gallery({
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setContentCategoryFilter((current) => (current === name ? null : name));
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectCategoryShelfItem(name: string) {
@@ -3272,7 +3280,7 @@ export function Gallery({
     setGroup("all");
     setMembers([]);
     setGroupOnly(null);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectGroup(next: GroupFilter) {
@@ -3283,13 +3291,13 @@ export function Gallery({
       setGroup("all");
       setMembers([]);
       setGroupOnly(null);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     setGroup(next);
     setMembers([]);
     setGroupOnly(null);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function selectMember(name: string) {
@@ -3303,7 +3311,7 @@ export function Gallery({
     const nextMembers =
       nextGroup && currentGroup && currentGroup !== nextGroup ? [name] : toggleMemberName(members, name);
     setMembers(nextMembers);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function jumpToBadge(name: string) {
@@ -3321,7 +3329,7 @@ export function Gallery({
       setWatchLaterOnly(false);
       setRecentOnly(false);
       setContentCategoryFilter(name);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     const nextGroup = memberGroup(name);
@@ -3332,7 +3340,7 @@ export function Gallery({
       setGroup(nextGroup);
       setGroupOnly(null);
       setMembers([name]);
-      closePlayer();
+      closePlayerForBrowsing();
       return;
     }
     if (name === "IVE" || name === "KiiiKiii") {
@@ -3345,7 +3353,7 @@ export function Gallery({
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setChannelFilter(name);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function jumpToHashtag(tag: PlayerHashtag) {
@@ -3383,7 +3391,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setQuery(tag.value);
     setSearchOpen(true);
-    closePlayer();
+    closePlayerForBrowsing();
   }
 
   function rememberRecent(videoId: string) {
@@ -3742,6 +3750,7 @@ export function Gallery({
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
       nativePipAllowed={!isMobileViewport || isShortsPlayback(playing) || typeof navigator === "undefined" || !/SamsungBrowser/i.test(navigator.userAgent)}
+      mobileInlineSeek={isMobileViewport && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
         setPlayerActive(true);
