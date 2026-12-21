@@ -1,7 +1,7 @@
 // Height/width, not width/height. Preserve YouTube's 200px minimum viewport
 // while making a larger mini window increase the actual video canvas.
 export const PIP_CHROME = 44;
-export const PIP_EDGE = 4;
+export const PIP_EDGE = 12;
 export const PIP_MARGIN = 8;
 export const PIP_DOCK = 72;
 export const PIP_WIDE = 9 / 16;
