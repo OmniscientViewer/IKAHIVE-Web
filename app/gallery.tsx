@@ -4325,17 +4325,18 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[9999] flex h-[100dvh] items-center justify-center overflow-hidden bg-[#05070A]/95 px-4">
+            <div className="shorts-portrait-modal fixed inset-0 z-[9999] h-screen w-full overflow-hidden bg-[#05070A]">
+              <div className="absolute top-5 left-5 z-10">
+                <PlayerHomeLogo onClick={resetHomeFromLogo} />
+              </div>
+              <div className="absolute top-5 right-5 z-10">
+                <PlayerCloseButton onClick={() => closePlayer("back")} />
+              </div>
               <section
-                className="flex items-center justify-center gap-3"
+                className="flex h-screen w-full items-center justify-center gap-4 max-md:flex-col max-md:px-4"
                 aria-label="재생 중인 쇼츠"
               >
-                <div className="flex w-full max-w-[980px] flex-col">
-                  <div className="mb-3 flex items-center justify-between">
-                    <PlayerHomeLogo onClick={resetHomeFromLogo} />
-                    <PlayerCloseButton onClick={() => closePlayer("back")} />
-                  </div>
-                <div className="flex max-md:flex-col max-md:items-center md:flex-row md:items-center md:justify-center md:gap-4">
+                <div className="flex max-md:w-full max-md:flex-col max-md:items-center md:flex-row md:items-center md:justify-center md:gap-4">
                 <div className="flex items-end gap-3 md:contents">
                 <div className="shorts-portrait-player relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0">
                   <div
@@ -4445,7 +4446,8 @@ export function Gallery({
                   </button>
                 </div>
                 </div>
-                <div className="w-full max-md:mt-3 md:w-[340px] md:max-h-[560px] md:shrink-0 md:overflow-y-auto md:pr-2">
+                {shortsDetailsOpen ? (
+                <div className="w-[360px] h-[560px] shrink-0 overflow-y-auto overscroll-contain max-md:mt-3 max-md:h-auto max-md:w-full max-md:max-h-[40vh]">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4457,7 +4459,7 @@ export function Gallery({
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                 </div>
-                </div>
+                ) : null}
                 </div>
                 {shortsCommentsOpen ? (
                   <ShortsCommentDrawer
@@ -4468,28 +4470,14 @@ export function Gallery({
                     onClose={() => setShortsCommentsOpen(false)}
                   />
                 ) : null}
-                {shortsDetailsOpen ? (
-                  <div className="shorts-details-drawer ml-1 h-[76vh] max-h-[720px] w-[min(22rem,calc(100vw-28rem))] overflow-y-auto overscroll-contain md:hidden">
-                    <PlayerInfoPanel
-                      video={playing}
-                      section={section}
-                      variant="shorts"
-                      onGroup={(name) => jumpToBadge(name)}
-                      onMember={jumpToBadge}
-                      onChannel={jumpToChannel}
-                      onHashtag={jumpToHashtag}
-                      onSeek={(time) => universalPlayerRef.current?.seek(time)}
-                    />
-                  </div>
-                ) : null}
               </section>
             </div>
           ) : (
             <div
               className={
                 section === "shorts"
-                  ? "cinema-player-modal fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#05070A]/95 px-4 py-8"
-                  : `cinema-player-modal fixed inset-0 z-[9999] flex overflow-y-auto overscroll-contain bg-[#05070A]/95 ${
+                  ? "cinema-player-modal fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#05070A] px-4 py-8"
+                  : `cinema-player-modal fixed inset-0 z-[9999] flex overflow-y-auto overscroll-contain bg-[#05070A] ${
                       regularDetailsOpen ? "justify-start" : "justify-center"
                     }`
               }
@@ -4498,15 +4486,15 @@ export function Gallery({
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack mx-auto flex min-h-full flex-col justify-center px-4 py-6"
+                    : "cinema-player-stack cinema-watch-layout mx-auto flex min-h-full w-full flex-col justify-center px-4 py-6 lg:grid lg:h-screen lg:max-w-[1440px] lg:grid-cols-12 lg:items-center lg:gap-5 lg:px-6"
                 }
               >
-                <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
+                <div className={`${section === "shorts" ? "mb-3" : "mb-2.5 lg:col-span-12 lg:mb-0"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
-                <div className={section === "shorts" ? undefined : "flex flex-row items-stretch"}>
-                <div className={section === "shorts" ? undefined : "flex flex-col"}>
+                <div className={section === "shorts" ? undefined : "flex flex-col items-stretch lg:contents"}>
+                <div className={section === "shorts" ? undefined : "flex min-w-0 flex-col lg:col-span-8"}>
                 <div
                   ref={liveReplay ? playerFrameRef : undefined}
                   className={liveReplay ? "live-replay-stage" : undefined}
@@ -4516,14 +4504,14 @@ export function Gallery({
                   className={`overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)] ${
                     section === "shorts"
                       ? ""
-                      : "cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] max-h-[62dvh]"
+                      : "cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] max-h-[62dvh] lg:w-full lg:max-w-none lg:max-h-[60vh]"
                   }`}
                   aria-label="재생 중인 영상"
                 >
                   <div
                     ref={liveReplay ? undefined : playerFrameRef}
                     className={`relative aspect-video bg-black ${
-                      section === "shorts" ? "" : "max-h-[62dvh] w-full overflow-hidden rounded-2xl"
+                      section === "shorts" ? "" : "max-h-[62dvh] w-full overflow-hidden rounded-2xl lg:max-h-[60vh] lg:rounded-xl"
                     }`}
                   >
                     <div
@@ -4615,7 +4603,7 @@ export function Gallery({
                 {null}
                 </div>
                 {section === "shorts" ? null : (
-                <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] opacity-100">
+                <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] opacity-100 lg:mt-3 lg:w-full lg:max-w-none">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4643,18 +4631,20 @@ export function Gallery({
                   />
                 </div>
                 )}
-                {section === "shorts" ? null : (
-                  <RegularCommentSection
-                    className="cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px]"
-                    comments={videoComments.comments}
-                    sessionId={videoComments.sessionId}
-                    onAdd={videoComments.addComment}
-                    onRemove={videoComments.removeComment}
-                  />
-                )}
                 </div>
+                {section === "shorts" ? null : (
+                  <div className="cinema-watch-comments w-full lg:col-span-4 lg:flex lg:h-[80vh] lg:flex-col">
+                    <RegularCommentSection
+                      className="cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] lg:mt-0 lg:h-full lg:w-full lg:max-w-none"
+                      comments={videoComments.comments}
+                      sessionId={videoComments.sessionId}
+                      onAdd={videoComments.addComment}
+                      onRemove={videoComments.removeComment}
+                    />
+                  </div>
+                )}
                 {section === "shorts" || !regularDetailsOpen ? null : (
-                  <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
+                  <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl lg:hidden">
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
                       <button
