@@ -105,6 +105,7 @@ export type AwardsArchive = {
   shows: Array<{
     group: "IVE" | "KiiiKiii";
     song: string;
+    program: string;
     wins: number;
     date: string;
     query: string;

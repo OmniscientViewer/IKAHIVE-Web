@@ -741,7 +741,9 @@ def main() -> None:
     (DATA / "music-archive.json").write_text(json.dumps(MUSIC, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if not (DATA / "chart-rankings.json").exists():
         (DATA / "chart-rankings.json").write_text(json.dumps(CHARTS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (DATA / "awards-archive.json").write_text(json.dumps(AWARDS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    awards_path = DATA / "awards-archive.json"
+    if not awards_path.exists():
+        awards_path.write_text(json.dumps(AWARDS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

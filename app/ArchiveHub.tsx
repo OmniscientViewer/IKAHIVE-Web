@@ -59,10 +59,15 @@ function compareHubDates(left: string, right: string, sort: SortOrder) {
   return sort === "oldest" ? delta : -delta;
 }
 
-function awardArtistSongLabel(artist: string, song: string | null | undefined) {
-  const work = (song ?? "").trim();
-  if (!work || work === artist) return artist;
-  return `${artist} · ${work}`;
+function ceremonyAwardLabel(item: { year: number; ceremony: string; award: string; work: string; group: string; member: string | null }) {
+  const artist = item.member ?? item.group;
+  const work = (item.work ?? "").trim();
+  const song = work && work !== artist && work !== item.group ? ` (${work})` : "";
+  return `[${item.ceremony} ${item.year}] ${item.award}${song}`;
+}
+
+function musicShowWinLabel(program: string, song: string) {
+  return `[${program}] 1위 — ${song}`;
 }
 
 export function getWinVideoTypeTooltip(item: WinVideoTooltipSource) {
@@ -713,20 +718,22 @@ export function AwardsArchiveView({
     return [...archive.awards]
       .filter((item) => item.group === hubGroup)
       .filter((item) => (hubMember ? item.member === hubMember : !item.member))
-      .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""}`.toLowerCase().includes(needle))
+      .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""} ${ceremonyAwardLabel(item)}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort) || (sort === "oldest" ? a.year - b.year : b.year - a.year));
   }, [archive.awards, hubGroup, hubMember, needle, sort]);
   const shows = useMemo(() => {
     return [...archive.shows]
       .filter((item) => item.group === hubGroup && !hubMember)
+      .filter((item) => !needle || `${item.program} ${item.song} ${item.group} ${musicShowWinLabel(item.program, item.song)}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort));
-  }, [archive.shows, hubGroup, hubMember, sort]);
+  }, [archive.shows, hubGroup, hubMember, needle, sort]);
   const timeline = useMemo(() => {
     return [...archive.timeline]
       .filter((item) => item.group === hubGroup)
       .filter((item) => (hubMember ? item.member === hubMember : !item.member))
+      .filter((item) => !needle || `${item.group} ${item.member ?? ""} ${item.text}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort));
-  }, [archive.timeline, hubGroup, hubMember, sort]);
+  }, [archive.timeline, hubGroup, hubMember, needle, sort]);
   const playItem = (queryText: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, queryText);
     if (video) onPlay(video);
@@ -785,7 +792,7 @@ export function AwardsArchiveView({
       ) : null}
       {showMusicShows ? (
         <section className="hub-card">
-          <ArchiveSectionHead tone="award" title={`${hubGroup} 음방 1위`} meta={sortMeta} />
+          <ArchiveSectionHead tone="award" title="음악방송 1위 기록" meta={sortMeta} />
           <div className="hub-award-grid">
             {shows.map((item) => {
               const video =
@@ -799,26 +806,24 @@ export function AwardsArchiveView({
                 source: item.source,
               });
               return (
-              <article key={`${item.group}-${item.song}`} className="hub-award-card">
+              <article key={`${item.date}-${item.group}-${item.program}-${item.song}`} className="hub-award-card">
                 <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
                   <span className="hub-award-trophy" aria-hidden="true">
                     <AwardMark />
                   </span>
                   <div className="hub-award-copy">
-                    <strong>{item.song}</strong>
+                    <strong>{musicShowWinLabel(item.program, item.song)}</strong>
                     <p className="hub-award-meta">
                       <span className="hub-award-date">{item.date.replaceAll("-", ".")}</span>
                       <span className="hub-sep">|</span>
-                      <span>
-                        {item.group} · {item.wins} wins
-                      </span>
+                      <span>{item.group}</span>
                       <span className="hub-sep">|</span>
                       <span>출처: {item.source}</span>
                     </p>
                   </div>
                 </button>
                 <YoutubePlayButton
-                  label={`${item.song} 무대 영상 재생`}
+                  label={`${item.program} ${item.song} 1위 무대 영상 재생`}
                   title={hoverTitle}
                   onPlay={() => playItem(item.query, item.video_id)}
                 />
@@ -857,15 +862,11 @@ export function AwardsArchiveView({
                     <span className="hub-sep">|</span>
                     <span className="hub-award-date">{item.date.replaceAll("-", ".")}</span>
                     <span className="hub-sep">|</span>
-                    <span>
-                      {item.ceremony} · {item.award}
-                    </span>
+                    <span>{item.member ?? item.group}</span>
                     <span className="hub-sep">|</span>
                     <span>출처: {item.source}</span>
                   </p>
-                  <strong>
-                    {awardArtistSongLabel(item.member ?? item.group, item.work)}
-                  </strong>
+                  <strong>{ceremonyAwardLabel(item)}</strong>
                 </div>
               </button>
               <YoutubePlayButton
