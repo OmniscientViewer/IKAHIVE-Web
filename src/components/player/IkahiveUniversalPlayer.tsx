@@ -53,6 +53,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     title: string;
     group?: string | null;
     shorts?: boolean;
+    nativePipAllowed?: boolean;
     startAt?: number;
     onTimeUpdate?: (time: number, duration: number) => void;
     onPlay?: () => void;
@@ -61,7 +62,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, nativePipAllowed = true, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -227,7 +228,7 @@ export const IkahiveUniversalPlayer = forwardRef<
           className={shorts ? "shorts-embed-frame" : "h-full w-full"}
           src={src}
           title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          allow={`accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; ${nativePipAllowed ? "picture-in-picture" : "picture-in-picture 'none'"}; web-share; fullscreen`}
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
