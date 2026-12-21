@@ -926,7 +926,7 @@ export function MobileView({
                   : "mx-auto flex w-fit max-w-full items-end"
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex shrink-0 flex-col"}>
+          <div className={cinema || miniPlayer ? "contents" : "flex w-full min-w-0 max-w-full flex-col"}>
           <div
             ref={liveReplay ? playerFrameRef : undefined}
             className={
@@ -937,7 +937,7 @@ export function MobileView({
                   : undefined
             }
           >
-          <div className={cinema || miniPlayer ? "contents" : "flex flex-wrap items-end justify-center"}>
+          <div className={cinema || miniPlayer ? "contents" : "flex w-full min-w-0 max-w-full flex-col items-center justify-center"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
