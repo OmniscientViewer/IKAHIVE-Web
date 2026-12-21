@@ -1,7 +1,7 @@
 // Height/width, not width/height. Preserve YouTube's 200px minimum viewport
 // while making a larger mini window increase the actual video canvas.
-export const PIP_CHROME = 44;
-export const PIP_EDGE = 12;
+export const PIP_CHROME = 48;
+export const PIP_EDGE = 0;
 export const PIP_MARGIN = 8;
 export const PIP_DOCK = 72;
 export const PIP_WIDE = 9 / 16;
@@ -10,10 +10,10 @@ export const PIP_SQUARE = 1;
 export const PIP_MIN_VIEWPORT = 200;
 export type PipRect = { x: number; y: number; width: number };
 export type PipBounds = { left: number; top: number; right: number; bottom: number };
-export type PipSizeKey = "wide" | "square" | "tall";
+export type PipSizeKey = "wide" | "tall";
 
 export function pipSizeKey(ratio: number): PipSizeKey {
-  return ratio > 1.12 ? "tall" : ratio < 0.89 ? "wide" : "square";
+  return ratio > 1 ? "tall" : "wide";
 }
 
 export function validAspect(width: unknown, height: unknown): number | null {
@@ -55,7 +55,7 @@ export function resizePip(rect: PipRect, width: number, bounds: PipBounds, ratio
 export function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
   const right = bounds.right - rect.width;
   const bottom = bounds.bottom - pipHeight(rect.width, ratio);
-  const x = Math.abs(rect.x - bounds.left) <= Math.abs(rect.x - right) ? bounds.left : right;
-  const y = Math.abs(rect.y - bounds.top) <= Math.abs(rect.y - bottom) ? bounds.top : bottom;
+  const x = Math.abs(rect.x - bounds.left) <= 20 ? bounds.left : Math.abs(rect.x - right) <= 20 ? right : rect.x;
+  const y = Math.abs(rect.y - bounds.top) <= 20 ? bounds.top : Math.abs(rect.y - bottom) <= 20 ? bottom : rect.y;
   return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
