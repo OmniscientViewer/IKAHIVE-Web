@@ -2038,37 +2038,27 @@ select {
   max-height: 62dvh;
 }
 
-@media (min-width: 1024px) {
-  .cinema-watch-layout.cinema-player-stack {
-    width: 100%;
-    max-width: 1440px;
-    margin-left: auto;
-    margin-right: auto;
-  }
+.cinema-watch-layout.cinema-player-stack {
+  width: 100%;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-  .cinema-watch-layout .cinema-player-frame {
-    width: 100%;
-    max-width: none;
-  }
+.cinema-watch-layout .cinema-player-frame {
+  width: 100%;
+  max-width: none;
+}
 
-  .cinema-watch-layout .aspect-video {
-    max-height: 60vh;
-  }
+.cinema-watch-layout .aspect-video {
+  max-height: 54vh;
+}
 
-  .cinema-watch-comments .regular-comment-section {
-    display: flex;
-    min-height: 0;
-    height: fit-content;
-    max-height: 76vh;
-    flex-direction: column;
-    margin-top: 0;
-    overflow: hidden;
-  }
-
-  .cinema-watch-comments .comment-list {
-    min-height: 0;
-    overflow-y: auto;
-  }
+.cinema-watch-comments .regular-comment-section {
+  margin-top: 0;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.04);
+  padding: 1rem;
 }
 
 .player-fav-btn:hover .fav-star-tip,

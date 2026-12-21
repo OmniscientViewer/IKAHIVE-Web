@@ -4477,41 +4477,38 @@ export function Gallery({
               className={
                 section === "shorts"
                   ? "cinema-player-modal fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#05070A] px-4 py-8"
-                  : `cinema-player-modal fixed inset-0 z-[9999] flex overflow-y-auto overscroll-contain bg-[#05070A] ${
-                      regularDetailsOpen ? "justify-start" : "justify-center"
-                    }`
+                  : "cinema-player-modal fixed inset-0 z-[9999] overflow-y-auto overscroll-contain bg-[#05070A] py-6 px-4"
               }
             >
               <div
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack cinema-watch-layout mx-auto flex min-h-full w-full flex-col justify-center px-4 py-6 lg:grid lg:h-screen lg:max-w-[1440px] lg:grid-cols-12 lg:items-start lg:gap-5 lg:px-6"
+                    : "cinema-player-stack cinema-watch-layout mx-auto flex w-full max-w-[960px] flex-col"
                 }
               >
-                <div className={`${section === "shorts" ? "mb-3" : "mb-2.5 lg:col-span-12 lg:mb-0"} flex w-full items-center justify-between`}>
+                <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
-                <div className={section === "shorts" ? undefined : "flex flex-col items-stretch lg:contents"}>
-                <div className={section === "shorts" ? undefined : "flex min-w-0 flex-col lg:col-span-8"}>
+                <div className={section === "shorts" ? undefined : "grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3.5"}>
                 <div
                   ref={liveReplay ? playerFrameRef : undefined}
-                  className={liveReplay ? "live-replay-stage" : undefined}
+                  className={liveReplay ? "live-replay-stage" : section === "shorts" ? undefined : "col-start-1 row-start-1 min-w-0"}
                 >
-                <div className={section === "shorts" ? undefined : "flex items-end"}>
+                <div className={section === "shorts" ? undefined : "w-full"}>
                 <section
                   className={`overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)] ${
                     section === "shorts"
                       ? ""
-                      : "cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] max-h-[62dvh] lg:w-full lg:max-w-none lg:max-h-[60vh]"
+                      : "cinema-player-frame aspect-video w-full max-h-[54vh] overflow-hidden rounded-xl"
                   }`}
                   aria-label="재생 중인 영상"
                 >
                   <div
                     ref={liveReplay ? undefined : playerFrameRef}
                     className={`relative aspect-video bg-black ${
-                      section === "shorts" ? "" : "max-h-[62dvh] w-full overflow-hidden rounded-2xl lg:max-h-[60vh] lg:rounded-xl"
+                      section === "shorts" ? "" : "aspect-video max-h-[54vh] w-full overflow-hidden rounded-xl"
                     }`}
                   >
                     <div
@@ -4526,8 +4523,51 @@ export function Gallery({
                     </div>
                   </div>
                 </section>
+                </div>
+                {null}
+                </div>
                 {section === "shorts" ? null : (
-                  <div className="cinema-action-rail ml-3.5 flex shrink-0 flex-col items-center justify-end gap-2.5">
+                <div className="cinema-player-frame col-start-1 row-start-2 w-full opacity-100">
+                  <PlayerInfoPanel
+                    video={playing}
+                    section={section}
+                    slim
+                    variant="watch"
+                    wrapTags
+                    onGroup={(name) => jumpToBadge(name)}
+                    onMember={jumpToBadge}
+                    onChannel={jumpToChannel}
+                    onHashtag={jumpToHashtag}
+                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
+                    actions={
+                      <a
+                        href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="유튜브에서 직접 보기"
+                        title="YouTube 보기"
+                        className="youtube-logo-btn player-fav-btn"
+                      >
+                        <YoutubeLogoMark />
+                        <span className="fav-star-tip">YouTube 보기</span>
+                      </a>
+                    }
+                  />
+                </div>
+                )}
+                {section === "shorts" ? null : (
+                  <div className="cinema-watch-comments cinema-player-frame col-start-1 row-start-3 mt-3 w-full">
+                    <RegularCommentSection
+                      className="w-full rounded-xl bg-white/[0.04] p-4"
+                      comments={videoComments.comments}
+                      sessionId={videoComments.sessionId}
+                      onAdd={videoComments.addComment}
+                      onRemove={videoComments.removeComment}
+                    />
+                  </div>
+                )}
+                {section === "shorts" ? null : (
+                  <div className="cinema-action-rail col-start-2 row-start-1 flex shrink-0 flex-col items-center justify-end gap-2.5 self-end">
                     <button
                       type="button"
                       aria-label="상세 설명"
@@ -4597,50 +4637,6 @@ export function Gallery({
                       ›
                       <span className="fav-star-tip">다음 영상</span>
                     </button>
-                  </div>
-                )}
-                </div>
-                {null}
-                </div>
-                {section === "shorts" ? null : (
-                <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] opacity-100 lg:mt-3 lg:w-full lg:max-w-none">
-                  <PlayerInfoPanel
-                    video={playing}
-                    section={section}
-                    slim
-                    variant="watch"
-                    wrapTags
-                    onGroup={(name) => jumpToBadge(name)}
-                    onMember={jumpToBadge}
-                    onChannel={jumpToChannel}
-                    onHashtag={jumpToHashtag}
-                    onSeek={(time) => universalPlayerRef.current?.seek(time)}
-                    actions={
-                      <a
-                        href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="유튜브에서 직접 보기"
-                        title="YouTube 보기"
-                        className="youtube-logo-btn player-fav-btn"
-                      >
-                        <YoutubeLogoMark />
-                        <span className="fav-star-tip">YouTube 보기</span>
-                      </a>
-                    }
-                  />
-                </div>
-                )}
-                </div>
-                {section === "shorts" ? null : (
-                  <div className="cinema-watch-comments w-full lg:col-span-4 lg:flex lg:h-fit lg:max-h-[76vh] lg:max-w-[360px] lg:flex-col lg:overflow-hidden">
-                    <RegularCommentSection
-                      className="cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] lg:mt-0 lg:h-fit lg:max-h-[76vh] lg:w-full lg:max-w-[360px]"
-                      comments={videoComments.comments}
-                      sessionId={videoComments.sessionId}
-                      onAdd={videoComments.addComment}
-                      onRemove={videoComments.removeComment}
-                    />
                   </div>
                 )}
                 {section === "shorts" || !regularDetailsOpen ? null : (
