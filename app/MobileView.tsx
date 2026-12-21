@@ -124,12 +124,26 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
 // The chrome sits outside the cross-origin video. Its height is included in
 // placement/size calculations so neither controls nor the video leave the viewport.
 const PIP_CHROME = 44;
+const PIP_EDGE = 8;
 const PIP_MARGIN = 8;
 const PIP_DOCK = 72;
+const PIP_WIDE = 9 / 16;
+const PIP_TALL = 16 / 9;
 const PIP_MIN_WIDTH = 240;
+const PIP_TALL_MIN_WIDTH = 216;
+const PIP_ASPECT_CACHE = new Map<string, number>();
 type PipRect = { x: number; y: number; width: number };
 type PipBounds = { left: number; top: number; right: number; bottom: number };
-type PipGesture = { pointerId: number; kind: "move" | "resize"; startX: number; startY: number; rect: PipRect };
+type PipPoint = { x: number; y: number };
+type PipGesture = {
+  pointerId: number;
+  kind: "move" | "resize" | "pinch";
+  startX: number;
+  startY: number;
+  rect: PipRect;
+  distance?: number;
+  moved: boolean;
+};
 
 function getPipBounds(): PipBounds {
   const viewport = window.visualViewport;
@@ -145,29 +159,50 @@ function getPipBounds(): PipBounds {
   };
 }
 
-function pipHeight(width: number) {
-  return width * 9 / 16 + PIP_CHROME;
+function pipHeight(width: number, ratio: number) {
+  return Math.max(1, width - PIP_EDGE * 2) * ratio + PIP_CHROME + PIP_EDGE;
 }
 
-function clampPipRect(rect: PipRect, bounds: PipBounds): PipRect {
-  const maxWidth = Math.max(1, Math.min(bounds.right - bounds.left, (bounds.bottom - bounds.top - PIP_CHROME) * 16 / 9));
-  const minWidth = Math.min(PIP_MIN_WIDTH, maxWidth);
+function maxPipWidth(bounds: PipBounds, ratio: number) {
+  return Math.max(1, Math.min(bounds.right - bounds.left, (bounds.bottom - bounds.top - PIP_CHROME - PIP_EDGE) / ratio + PIP_EDGE * 2));
+}
+
+function clampPipRect(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
+  const maxWidth = maxPipWidth(bounds, ratio);
+  const minWidth = Math.min(ratio > 1 ? PIP_TALL_MIN_WIDTH : PIP_MIN_WIDTH, maxWidth);
   const width = Math.min(maxWidth, Math.max(minWidth, rect.width));
   return {
     x: Math.min(Math.max(bounds.left, rect.x), Math.max(bounds.left, bounds.right - width)),
-    y: Math.min(Math.max(bounds.top, rect.y), Math.max(bounds.top, bounds.bottom - pipHeight(width))),
+    y: Math.min(Math.max(bounds.top, rect.y), Math.max(bounds.top, bounds.bottom - pipHeight(width, ratio))),
     width,
   };
 }
 
-function resizePip(rect: PipRect, width: number, bounds: PipBounds): PipRect {
-  const fitted = clampPipRect({ ...rect, width }, bounds);
-  // Keep the opposite (bottom-right) corner stationary while pulling the top-left grip.
+function resizePip(rect: PipRect, width: number, bounds: PipBounds, ratio: number): PipRect {
+  const fitted = clampPipRect({ ...rect, width }, bounds, ratio);
   return clampPipRect({
     width: fitted.width,
     x: rect.x + rect.width - fitted.width,
-    y: rect.y + pipHeight(rect.width) - pipHeight(fitted.width),
-  }, bounds);
+    y: rect.y + pipHeight(rect.width, ratio) - pipHeight(fitted.width, ratio),
+  }, bounds, ratio);
+}
+
+function pinchMetrics(points: Map<number, PipPoint>) {
+  const [a, b] = Array.from(points.values());
+  if (!a || !b) return null;
+  return {
+    x: (a.x + b.x) / 2,
+    y: (a.y + b.y) / 2,
+    distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+  };
+}
+
+function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
+  const right = bounds.right - rect.width;
+  const bottom = bounds.bottom - pipHeight(rect.width, ratio);
+  const x = Math.abs(rect.x - bounds.left) < 24 ? bounds.left : Math.abs(rect.x - right) < 24 ? right : rect.x;
+  const y = Math.abs(rect.y - bounds.top) < 24 ? bounds.top : Math.abs(rect.y - bottom) < 24 ? bottom : rect.y;
+  return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
 
 type SheetTarget =
@@ -367,8 +402,13 @@ export function MobileView({
   const pipWindowRef = useRef<HTMLDivElement>(null);
   const pipRectRef = useRef<PipRect | null>(null);
   const pipGestureRef = useRef<PipGesture | null>(null);
+  const pipPointsRef = useRef(new Map<number, PipPoint>());
+  const pipChromeTimer = useRef<number | null>(null);
+  const [pipChromeVisible, setPipChromeVisible] = useState(true);
+  const [detectedPipAspect, setDetectedPipAspect] = useState<{ id: string; ratio: number } | null>(null);
+  const [manualPipAspects, setManualPipAspects] = useState<Record<string, number>>({});
   const pipAnimationRef = useRef<number | null>(null);
-  const preferredPipWidth = useRef<number | null>(null);
+  const preferredPipWidth = useRef<{ wide: number | null; tall: number | null }>({ wide: null, tall: null });
   const preferredPipRect = useRef<PipRect | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
@@ -377,6 +417,9 @@ export function MobileView({
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
   const miniPlayer = miniRequested && !cinema;
+  const pipVideoId = playing?.video_id ?? "";
+  const pipRatio = manualPipAspects[pipVideoId] ?? (detectedPipAspect?.id === pipVideoId ? detectedPipAspect.ratio : PIP_WIDE);
+  const pipWidthKey = pipRatio > 1 ? "tall" : "wide";
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -470,8 +513,67 @@ export function MobileView({
     }
   }, [playing, shortsOpen]);
 
-  // Update only the floating window during gestures; do not re-render the list or
-  // change the YouTube iframe URL/key. Playback and paused state remain untouched.
+  useEffect(() => {
+    try {
+      const stored: unknown = JSON.parse(localStorage.getItem("ikahive-mini-aspects-v3") ?? "{}");
+      if (!stored || typeof stored !== "object") return;
+      const entries = Object.entries(stored).filter(([id, ratio]) => /^[\w-]{11}$/.test(id) && (ratio === PIP_WIDE || ratio === PIP_TALL));
+      setManualPipAspects(Object.fromEntries(entries.slice(-200)));
+    } catch { /* storage may be unavailable */ }
+  }, []);
+
+  function togglePipAspect() {
+    const next = { ...manualPipAspects };
+    delete next[pipVideoId];
+    next[pipVideoId] = pipRatio > 1 ? PIP_WIDE : PIP_TALL;
+    const bounded = Object.fromEntries(Object.entries(next).slice(-200));
+    setManualPipAspects(bounded);
+    try { localStorage.setItem("ikahive-mini-aspects-v3", JSON.stringify(bounded)); } catch { /* session still works */ }
+    revealPipChrome();
+  }
+
+  // Probe the original dimensions only when a regular video is minimized.
+  // No cropping, iframe overlays, URL changes or remounts: YouTube owns playback.
+  useEffect(() => {
+    if (!miniPlayer || !stickyPlayer || !pipVideoId || manualPipAspects[pipVideoId] !== undefined) return;
+    const cached = PIP_ASPECT_CACHE.get(pipVideoId);
+    if (cached !== undefined) {
+      setDetectedPipAspect({ id: pipVideoId, ratio: cached });
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 6500);
+    void fetch(`/api/shorts-aspect?v=${encodeURIComponent(pipVideoId)}`, { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data: { width?: number; height?: number } | null) => {
+        if (controller.signal.aborted || !data?.width || !data.height) return;
+        const ratio = Math.max(0.5, Math.min(2, data.height / data.width));
+        if (!Number.isFinite(ratio)) return;
+        PIP_ASPECT_CACHE.set(pipVideoId, ratio);
+        setDetectedPipAspect({ id: pipVideoId, ratio });
+      })
+      .catch(() => { /* manual ratio toggle remains available */ })
+      .finally(() => window.clearTimeout(timeout));
+    return () => { controller.abort(); window.clearTimeout(timeout); };
+  }, [miniPlayer, stickyPlayer, pipVideoId, manualPipAspects]);
+
+  function revealPipChrome() {
+    if (pipChromeTimer.current !== null) window.clearTimeout(pipChromeTimer.current);
+    setPipChromeVisible(true);
+    pipChromeTimer.current = window.setTimeout(() => {
+      pipChromeTimer.current = null;
+      if (!pipGestureRef.current && !(pipWindowRef.current?.contains(document.activeElement) && document.activeElement?.matches(":focus-visible"))) setPipChromeVisible(false);
+    }, 4500);
+  }
+
+  useEffect(() => {
+    if (miniPlayer && stickyPlayer) revealPipChrome();
+    return () => {
+      if (pipChromeTimer.current !== null) window.clearTimeout(pipChromeTimer.current);
+      pipChromeTimer.current = null;
+    };
+  }, [miniPlayer, stickyPlayer, pipVideoId]);
+
   function paintPip(rect: PipRect) {
     pipRectRef.current = rect;
     const node = pipWindowRef.current;
@@ -479,7 +581,7 @@ export function MobileView({
     node.style.left = `${rect.x}px`;
     node.style.top = `${rect.y}px`;
     node.style.width = `${rect.width}px`;
-    node.style.height = `${pipHeight(rect.width)}px`;
+    node.style.height = `${pipHeight(rect.width, pipRatio)}px`;
   }
 
   function schedulePip(rect: PipRect) {
@@ -491,47 +593,67 @@ export function MobileView({
     });
   }
 
-  function finishPipGesture(event: PointerEvent<HTMLDivElement>) {
-    const gesture = pipGestureRef.current;
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
+  function stopPipAnimation() {
+    if (pipAnimationRef.current !== null) window.cancelAnimationFrame(pipAnimationRef.current);
+    pipAnimationRef.current = null;
+  }
+
+  function rememberPip(rect: PipRect) {
+    preferredPipRect.current = rect;
+    preferredPipWidth.current[pipWidthKey] = rect.width;
+  }
+
+  function releasePipPointers() {
+    const node = pipWindowRef.current;
+    const ids = [...pipPointsRef.current.keys()];
+    pipPointsRef.current.clear();
     pipGestureRef.current = null;
-    if (pipAnimationRef.current !== null) {
-      window.cancelAnimationFrame(pipAnimationRef.current);
-      pipAnimationRef.current = null;
+    for (const id of ids) {
+      if (node?.hasPointerCapture(id)) node.releasePointerCapture(id);
     }
+  }
+
+  function finishPipGesture(event: PointerEvent<HTMLDivElement>) {
+    if (!pipPointsRef.current.has(event.pointerId)) return;
+    const gesture = pipGestureRef.current;
+    pipPointsRef.current.delete(event.pointerId);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    stopPipAnimation();
     const rect = pipRectRef.current;
-    if (rect) {
-      paintPip(rect);
-      preferredPipRect.current = rect;
-      if (gesture.kind === "resize") preferredPipWidth.current = rect.width;
+    if (!rect || !gesture) { releasePipPointers(); return; }
+    paintPip(rect);
+    if (event.type === "pointerup" && pipPointsRef.current.size === 1) {
+      const [[id, point]] = [...pipPointsRef.current.entries()];
+      pipGestureRef.current = { pointerId: id, kind: "move", startX: point.x, startY: point.y, rect, moved: true };
+      return;
     }
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
+    releasePipPointers();
+    const finalRect = gesture.moved ? snapPip(rect, getPipBounds(), pipRatio) : rect;
+    const node = pipWindowRef.current;
+    if (node && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.style.transition = "left 150ms ease-out, top 150ms ease-out";
     }
+    paintPip(finalRect);
+    if (gesture.moved) rememberPip(finalRect);
+    revealPipChrome();
   }
 
   useLayoutEffect(() => {
     if (!miniPlayer || !stickyPlayer) return;
     const sync = () => {
-      const active = pipGestureRef.current;
-      if (active) {
-        const node = pipWindowRef.current;
-        pipGestureRef.current = null;
-        const rect = pipRectRef.current;
-        if (rect) {
-          preferredPipRect.current = rect;
-          if (active.kind === "resize") preferredPipWidth.current = rect.width;
-        }
-        if (node?.hasPointerCapture(active.pointerId)) node.releasePointerCapture(active.pointerId);
-      }
+      stopPipAnimation();
+      releasePipPointers();
+      const node = pipWindowRef.current;
+      if (node) node.style.transition = "none";
       const bounds = getPipBounds();
-      const width = preferredPipWidth.current ?? Math.min(400, (bounds.right - bounds.left) * 0.94);
+      const width = preferredPipWidth.current[pipWidthKey] ??
+        Math.min(pipRatio > 1 ? 280 : 400, (bounds.right - bounds.left) * (pipRatio > 1 ? 0.66 : 0.94));
       const old = preferredPipRect.current;
       const current = clampPipRect({
         x: old?.x ?? bounds.right - width,
-        y: old?.y ?? bounds.bottom - pipHeight(width),
+        y: old?.y ?? bounds.bottom - pipHeight(width, pipRatio),
         width,
-      }, bounds);
+      }, bounds, pipRatio);
       paintPip(current);
     };
     sync();
@@ -542,51 +664,71 @@ export function MobileView({
       window.removeEventListener("resize", sync);
       window.visualViewport?.removeEventListener("resize", sync);
       window.visualViewport?.removeEventListener("scroll", sync);
-      pipGestureRef.current = null;
-      if (pipAnimationRef.current !== null) {
-        window.cancelAnimationFrame(pipAnimationRef.current);
-        pipAnimationRef.current = null;
-      }
-      // Remove imperative mini-window styles before returning to normal/cinema.
+      stopPipAnimation();
+      releasePipPointers();
       const node = pipWindowRef.current;
       if (node) {
-        node.style.removeProperty("left");
-        node.style.removeProperty("top");
-        node.style.removeProperty("width");
-        node.style.removeProperty("height");
+        for (const property of ["left", "top", "width", "height", "transition"]) node.style.removeProperty(property);
       }
     };
-  }, [miniPlayer, stickyPlayer]);
+  }, [miniPlayer, stickyPlayer, pipRatio]);
 
   function startPipGesture(event: PointerEvent<HTMLDivElement>) {
-    if (!event.isPrimary || event.button !== 0 || pipGestureRef.current) return;
     const target = event.target;
-    if (!(target instanceof Element)) return;
-    const kind = target.closest("[data-pip-resize]") ? "resize" : target.closest("[data-pip-drag]") ? "move" : null;
+    if (!(target instanceof Element) || event.button !== 0 || pipPointsRef.current.size >= 2) return;
+    const active = pipGestureRef.current;
+    const grip = target.closest("[data-pip-resize], [data-pip-drag]");
+    const kind = target.closest("[data-pip-resize]") ? "resize" : "move";
+    if (!grip || (!active && target.closest("button") && !target.closest("[data-pip-resize], [data-pip-grip]"))) return;
     const rect = pipRectRef.current;
-    if (!kind || !rect) return;
+    if (!rect) return;
     event.preventDefault();
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      return;
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { return; }
+    const node = pipWindowRef.current;
+    if (node) {
+      // If a snap animation is still running, start from its actual position.
+      const visible = node.getBoundingClientRect();
+      node.style.transition = "none";
+      if (!active) paintPip({ ...rect, x: visible.left, y: visible.top });
     }
-    pipGestureRef.current = { pointerId: event.pointerId, kind, startX: event.clientX, startY: event.clientY, rect };
+    pipPointsRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const current = pipRectRef.current ?? rect;
+    const metrics = pinchMetrics(pipPointsRef.current);
+    if (metrics) {
+      pipGestureRef.current = { pointerId: event.pointerId, kind: "pinch", startX: metrics.x, startY: metrics.y, distance: metrics.distance, rect: current, moved: true };
+    } else {
+      pipGestureRef.current = { pointerId: event.pointerId, kind, startX: event.clientX, startY: event.clientY, rect: current, moved: false };
+    }
+    revealPipChrome();
   }
 
   function movePipGesture(event: PointerEvent<HTMLDivElement>) {
     const gesture = pipGestureRef.current;
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    if (!gesture || !pipPointsRef.current.has(event.pointerId)) return;
+    pipPointsRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const bounds = getPipBounds();
+    if (gesture.kind === "pinch") {
+      const metrics = pinchMetrics(pipPointsRef.current);
+      if (!metrics || !gesture.distance) return;
+      const width = gesture.rect.width * metrics.distance / gesture.distance;
+      const fitted = clampPipRect({ ...gesture.rect, width }, bounds, pipRatio);
+      schedulePip(clampPipRect({
+        x: gesture.rect.x + metrics.x - gesture.startX + (gesture.rect.width - fitted.width) / 2,
+        y: gesture.rect.y + metrics.y - gesture.startY + (pipHeight(gesture.rect.width, pipRatio) - pipHeight(fitted.width, pipRatio)) / 2,
+        width: fitted.width,
+      }, bounds, pipRatio));
+      return;
+    }
+    if (gesture.pointerId !== event.pointerId) return;
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
-    const bounds = getPipBounds();
+    if (!gesture.moved && Math.hypot(dx, dy) < 4) return;
+    gesture.moved = true;
     if (gesture.kind === "move") {
-      schedulePip(clampPipRect({ ...gesture.rect, x: gesture.rect.x + dx, y: gesture.rect.y + dy }, bounds));
+      schedulePip(clampPipRect({ ...gesture.rect, x: gesture.rect.x + dx, y: gesture.rect.y + dy }, bounds, pipRatio));
     } else {
-      // Project diagonal motion onto the 16:9 video aspect ratio.
-      const scale = 9 / 16;
-      const delta = (dx + dy * scale) / (1 + scale * scale);
-      schedulePip(resizePip(gesture.rect, gesture.rect.width - delta, bounds));
+      const delta = (dx + dy * pipRatio) / (1 + pipRatio * pipRatio);
+      schedulePip(resizePip(gesture.rect, gesture.rect.width - delta, bounds, pipRatio));
     }
   }
 
@@ -689,11 +831,12 @@ export function MobileView({
         <div
           ref={pipWindowRef}
           data-ikahive-mini={miniPlayer ? "" : undefined}
+          data-pip-ratio={miniPlayer ? pipRatio : undefined}
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
               : miniPlayer
-                ? "fixed z-50 flex flex-col overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-indigo-300/50"
+                ? "fixed z-50 flex flex-col overflow-hidden rounded-xl bg-[#11131F] px-2 pb-2 shadow-2xl ring-1 ring-indigo-300/50"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           style={cinema || miniPlayer ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
@@ -704,24 +847,16 @@ export function MobileView({
           onLostPointerCapture={miniPlayer ? finishPipGesture : undefined}
         >
           {miniPlayer ? (
-            <div className="flex h-11 shrink-0 items-center border-b border-white/10 bg-[#11131F] text-white" style={{ touchAction: "none" }}>
+            <div data-pip-drag="top" className="flex h-11 shrink-0 items-center text-white" style={{ touchAction: "none" }}>
               <button
                 type="button"
                 data-pip-resize=""
                 aria-label="미니 플레이어 크기 조절"
                 title="왼쪽 위 모서리를 끌어 크기 조절"
-                className="flex h-11 w-11 shrink-0 cursor-nwse-resize select-none items-center justify-center text-slate-200"
+                tabIndex={pipChromeVisible ? 0 : -1}
+                aria-hidden={!pipChromeVisible}
+                className={`flex h-11 w-9 shrink-0 cursor-nwse-resize select-none items-center justify-center text-slate-200 transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}
                 style={{ touchAction: "none" }}
-                onClick={(event) => {
-                  if (event.detail !== 0) return;
-                  const rect = pipRectRef.current;
-                  if (!rect) return;
-                  const bounds = getPipBounds();
-                  const next = resizePip(rect, rect.width >= bounds.right - bounds.left - 30 ? PIP_MIN_WIDTH : rect.width + 48, bounds);
-                  paintPip(next);
-                  preferredPipRect.current = next;
-                  preferredPipWidth.current = next.width;
-                }}
                 onKeyDown={(event) => {
                   const rect = pipRectRef.current;
                   if (!rect) return;
@@ -729,26 +864,39 @@ export function MobileView({
                   if (!delta) return;
                   event.preventDefault();
                   event.stopPropagation();
-                  const next = resizePip(rect, rect.width + delta, getPipBounds());
+                  const next = resizePip(rect, rect.width + delta, getPipBounds(), pipRatio);
                   paintPip(next);
-                  preferredPipRect.current = next;
-                  preferredPipWidth.current = next.width;
+                  rememberPip(next);
+                  revealPipChrome();
                 }}
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="M4 11V4h7M4 4l16 16M13 20h7v-7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <div data-pip-drag="" className="flex h-full min-w-0 flex-1 touch-none select-none cursor-grab flex-col items-center justify-center gap-1 active:cursor-grabbing" title="상단을 잡고 이동">
-                <span className="h-1 w-11 rounded-full bg-slate-400" />
-                <span className="max-w-full truncate px-2 text-[10px] text-slate-300">{playing.title}</span>
-              </div>
-              <button type="button" aria-label="플레이어 확대" title="일반 플레이어" onClick={() => setMiniPlayer(false)} className="flex h-11 w-11 shrink-0 items-center justify-center text-white">
+              <button
+                type="button"
+                data-pip-grip=""
+                aria-label="미니 플레이어 조작 버튼 표시 및 이동"
+                title="상단을 잡고 이동 · 두 손가락 크기 조절"
+                onClick={revealPipChrome}
+                className="flex h-full min-w-0 flex-1 cursor-grab flex-col items-center justify-center gap-1 select-none active:cursor-grabbing"
+                style={{ touchAction: "none" }}
+              >
+                <span className="h-1 w-10 max-w-full rounded-full bg-slate-400" />
+                <span className={`max-w-full truncate px-1 text-[10px] text-slate-300 transition-opacity duration-200 ${pipChromeVisible ? "" : "opacity-0"}`}>{playing.title}</span>
+              </button>
+              <button type="button" aria-label="화면 비율 전환" title={pipRatio > 1 ? "가로 화면으로" : "세로 화면으로"} onClick={togglePipAspect} tabIndex={pipChromeVisible ? 0 : -1} aria-hidden={!pipChromeVisible} className={`flex h-11 w-9 shrink-0 items-center justify-center transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}>
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  {pipRatio > 1 ? <rect x="7" y="3" width="10" height="18" rx="2" /> : <rect x="3" y="7" width="18" height="10" rx="2" />}
+                </svg>
+              </button>
+              <button type="button" aria-label="플레이어 확대" title="일반 플레이어" onClick={() => setMiniPlayer(false)} tabIndex={pipChromeVisible ? 0 : -1} aria-hidden={!pipChromeVisible} className={`flex h-11 w-9 shrink-0 items-center justify-center text-white transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}>
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} className="flex h-11 w-11 shrink-0 items-center justify-center text-white">
+              <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} tabIndex={pipChromeVisible ? 0 : -1} aria-hidden={!pipChromeVisible} className={`flex h-11 w-9 shrink-0 items-center justify-center text-white transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}>
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
                 </svg>
@@ -973,6 +1121,13 @@ export function MobileView({
           ) : null}
           </div>
           </div>
+          {miniPlayer ? (
+            <>
+              <div data-pip-drag="left" className="absolute top-11 bottom-2 left-0 w-2 cursor-grab" style={{ touchAction: "none" }} />
+              <div data-pip-drag="right" className="absolute top-11 bottom-2 right-0 w-2 cursor-grab" style={{ touchAction: "none" }} />
+              <div data-pip-drag="bottom" className="absolute right-0 bottom-0 left-0 h-2 cursor-grab" style={{ touchAction: "none" }} />
+            </>
+          ) : null}
         </div>
       ) : null}
 
