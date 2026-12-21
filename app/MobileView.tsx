@@ -20,6 +20,13 @@ import {
   YoutubePlayMark,
   CategoryShelf,
   PlayerHomeLogo,
+  GroupMemberPanel,
+  CONTENT_BUCKETS,
+  SHORTS_BUCKETS,
+  TrashMark,
+  recentDayKey,
+  recentDayLabel,
+  type RecentAtMap,
   type CategoryShelfData,
   type ContentBucket,
   type ContentVideo,
@@ -200,6 +207,7 @@ export function MobileView({
   onRecent,
   onClearRecent,
   onRemoveRecent,
+  recentAt,
   onShareYoutube,
   onOpenNotice,
   onCloseNotice,
@@ -286,6 +294,7 @@ export function MobileView({
   onRecent: () => void;
   onClearRecent: () => void;
   onRemoveRecent: (videoId: string) => void;
+  recentAt: RecentAtMap;
   onShareYoutube: () => void;
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
@@ -302,6 +311,8 @@ export function MobileView({
   const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(Boolean(query));
+  const [yearOpen, setYearOpen] = useState(false);
+  const [playlistOpen, setPlaylistOpen] = useState(false);
   const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState<SheetTarget>(null);
@@ -506,6 +517,8 @@ export function MobileView({
       className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
+      <div className="film-grain" aria-hidden="true" />
+      <div className="ambient-glow" aria-hidden="true" />
       {stickyPlayer && playing ? (
         <div
           className={
@@ -520,7 +533,7 @@ export function MobileView({
               className={
                 cinema || shortsOpen
                   ? undefined
-                  : "mx-auto w-[calc(min(88vw,calc((100vh-340px)*16/9),820px)+2.75rem)] max-w-full"
+                  : "mobile-watch-copy mx-auto max-w-full"
               }
               onHome={() => {
                 setSearchOpen(false);
@@ -554,7 +567,7 @@ export function MobileView({
             className={
               cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
-                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "relative aspect-video w-[88vw] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -767,7 +780,7 @@ export function MobileView({
           {null}
           </div>
           {!cinema && !shortsOpen ? (
-            <div className="w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] pt-2 pb-3">
+            <div className="mobile-watch-frame pt-2 pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
@@ -842,8 +855,8 @@ export function MobileView({
           stickyPlayer ? "hidden" : "top-0"
         } ${headerHidden && (!stickyPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="flex flex-col gap-6 px-4 pt-3 pb-6">
-        <div className="flex h-12 items-center gap-2">
+        <div className="mobile-chrome flex flex-col gap-2 px-3 pt-1.5 pb-2">
+        <div className="flex min-h-11 items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => {
@@ -853,135 +866,229 @@ export function MobileView({
               setHomeRefreshKey((key) => key + 1);
               onLogoHome();
             }}
-            className="mobile-logo-wordmark shrink-0 cursor-pointer select-none text-[15px] font-bold tracking-[0.12em] shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
-            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+            className="site-logo-stage mobile-logo-stage flex min-w-0 cursor-pointer select-none flex-col items-start overflow-visible shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
+            aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
           >
-            IKAHIVE
-          </button>
-          {searchOpen ? (
-            <>
-              <label className="sr-only" htmlFor="mobile-archive-search">
-                제목, 멤버, 시리즈 검색
-              </label>
-              <div className="flex h-9 min-w-0 max-w-xs flex-1 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
-                <SearchMark className="mr-1.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-                <input
-                  ref={searchInputRef}
-                  id="mobile-archive-search"
-                  type="search"
-                  value={query}
-                  placeholder=""
-                  onChange={(event) => onQuery(event.target.value)}
-                  className="h-full min-w-0 flex-1 bg-transparent text-base text-[#f8fafc] outline-none placeholder:text-slate-400"
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    aria-label="검색어 지우기"
-                    onClick={() => onQuery("")}
-                    className="ml-1 flex h-6 w-6 items-center justify-center rounded-full text-[11px] text-slate-300"
-                  >
-                    ✕
-                  </button>
-                ) : null}
-              </div>
-            </>
-          ) : (
-            <div className="min-w-0 flex-1" />
-          )}
-          <button
-            type="button"
-            aria-label={searchOpen ? "검색 닫기" : "검색"}
-            aria-expanded={searchOpen}
-            onClick={() => {
-              if (searchOpen && !query) {
-                setSearchOpen(false);
-                return;
-              }
-              if (searchOpen && query) {
-                onQuery("");
-                setSearchOpen(false);
-                return;
-              }
-              setSearchOpen(true);
-            }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
-          >
-            <SearchMark className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="최근 시청 기록"
-            aria-pressed={recentOnly}
-            title="최근 기록"
-            onClick={() => handleTab("recent")}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-              recentOnly
-                ? "border-white/25 bg-white/12 text-white"
-                : "border-white/10 bg-white/5 text-slate-100 hover:border-white/25 hover:bg-white/10"
-            }`}
-          >
-            <ClockMark />
-          </button>
-          <button
-            type="button"
-            aria-label="필터"
-            onClick={() => setFilterOpen(true)}
-            className="relative flex h-8 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-white/25 hover:bg-white/10"
-          >
-            필터
-            {filterCount > 0 ? (
-              <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sky-300 px-1 text-[10px] font-bold text-[#11131F]">
-                {filterCount}
+            <svg className="site-logo-orbit" viewBox="0 0 520 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="mobile-logo-orbit-silver" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#e2e8f0" stopOpacity="0.08" />
+                  <stop offset="28%" stopColor="#f8fafc" stopOpacity="0.72" />
+                  <stop offset="72%" stopColor="#e2e8f0" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.06" />
+                </linearGradient>
+              </defs>
+              <path d="M46 118 C22 86, 28 38, 78 22" fill="none" stroke="url(#mobile-logo-orbit-silver)" strokeWidth="1.15" strokeLinecap="round" />
+              <path d="M92 176 C188 194, 332 192, 428 168" fill="none" stroke="url(#mobile-logo-orbit-silver)" strokeWidth="0.9" strokeLinecap="round" opacity="0.55" />
+            </svg>
+            <svg className="site-logo-starlight" viewBox="0 0 520 200" aria-hidden="true">
+              <g className="site-logo-star site-logo-star-a" transform="translate(28 18)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+              <g className="site-logo-star site-logo-star-b" transform="translate(478 16) scale(0.78)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+              <g className="site-logo-star site-logo-star-c" transform="translate(496 78) scale(0.62)">
+                <path d="M6 0 L7.15 4.85 L12 6 L7.15 7.15 L6 12 L4.85 7.15 L0 6 L4.85 4.85 Z" />
+              </g>
+            </svg>
+            <span className="site-logo-copy relative z-[1] flex flex-col items-center">
+              <span className="site-logo-wordmark mobile-logo-wordmark" style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 700, letterSpacing: "0.10em" }}>
+                IKAHIVE
               </span>
-            ) : null}
+              <span className="site-logo-sub mt-0.5 whitespace-nowrap" style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 500, letterSpacing: "0.08em" }}>
+                IVE · KiiiKiii Archiving
+              </span>
+            </span>
           </button>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              aria-label={searchOpen ? "검색 닫기" : "검색"}
+              aria-expanded={searchOpen}
+              onClick={() => {
+                if (searchOpen && !query) {
+                  setSearchOpen(false);
+                  return;
+                }
+                if (searchOpen && query) {
+                  onQuery("");
+                  setSearchOpen(false);
+                  return;
+                }
+                setSearchOpen(true);
+              }}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]"
+            >
+              <SearchMark className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="최근 시청 기록"
+              aria-pressed={recentOnly}
+              title="최근 기록"
+              onClick={() => handleTab("recent")}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] ${
+                recentOnly ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-100"
+              }`}
+            >
+              <ClockMark />
+            </button>
+            <button
+              type="button"
+              aria-label="필터"
+              onClick={() => setFilterOpen(true)}
+              className="relative flex h-10 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100"
+            >
+              필터
+              {filterCount > 0 ? (
+                <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sky-300 px-1 text-[10px] font-bold text-[#11131F]">
+                  {filterCount}
+                </span>
+              ) : null}
+            </button>
+          </div>
         </div>
+        {searchOpen ? (
+          <div className="flex h-10 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
+            <label className="sr-only" htmlFor="mobile-archive-search">
+              제목, 멤버, 시리즈 검색
+            </label>
+            <SearchMark className="mr-1.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <input
+              ref={searchInputRef}
+              id="mobile-archive-search"
+              type="search"
+              value={query}
+              placeholder=""
+              onChange={(event) => onQuery(event.target.value)}
+              className="h-full min-w-0 flex-1 bg-transparent text-base text-[#f8fafc] outline-none placeholder:text-slate-400"
+            />
+            {query ? (
+              <button type="button" aria-label="검색어 지우기" onClick={() => onQuery("")} className="ml-1 flex h-8 w-8 items-center justify-center rounded-full text-[11px] text-slate-300">
+                ✕
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
-        <div className="flex justify-center overflow-x-auto pb-1">
+        <div className="flex justify-center overflow-x-auto">
           <OneUiDock section={section} onSection={onSection} compact />
         </div>
 
-        <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
-          {section === "music" || section === "awards" ? null : (
-            <FilterChip active={group === "all" && members.length === 0} onClick={() => onGroup("all")}>
-              전체
-            </FilterChip>
-          )}
-          <FilterChip
-            active={group === "IVE" && members.length === 0}
-            tone="ive"
-            onClick={() => onGroup("IVE")}
-          >
-            IVE
-          </FilterChip>
-          <FilterChip
-            active={group === "KiiiKiii" && members.length === 0}
-            tone="kiki"
-            onClick={() => onGroup("KiiiKiii")}
-          >
-            KiiiKiii
-          </FilterChip>
-          {section === "contents" && pastScopeVisible ? (
-            <FilterChip
-              active={contentBucket === "past"}
-              disabled={!enabledContentBuckets.includes("past")}
-              onClick={() => onBucket(contentBucket === "past" ? "all" : "past")}
-            >
-              과거
-            </FilterChip>
-          ) : null}
-          {groupMembers.map((name) => (
-            <FilterChip
-              key={name}
-              active={members.includes(name)}
-              color={signatureColor(name)}
-              onClick={() => onMember(name)}
-            >
-              {name}
-            </FilterChip>
-          ))}
-        </div>
+        <GroupMemberPanel
+          layout="split"
+          group={group}
+          selected={members}
+          playing={playing}
+          onGroup={onGroup}
+          onMember={onMember}
+        />
+
+        {section === "music" || section === "awards" ? null : (
+          <div className="console-bar mobile-console">
+            <div className="console-category-row">
+              <div className="console-category-pills">
+                {section === "contents" ? (
+                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
+                    {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || group === "IVE").map((bucket) => (
+                      <button
+                        key={bucket.id}
+                        type="button"
+                        aria-pressed={contentBucket === bucket.id}
+                        disabled={bucket.id !== "all" && !enabledContentBuckets.includes(bucket.id)}
+                        onClick={() => onBucket(bucket.id)}
+                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                {section === "shorts" ? (
+                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="쇼츠 분류">
+                    {SHORTS_BUCKETS.map((bucket) => (
+                      <button
+                        key={bucket.id}
+                        type="button"
+                        aria-pressed={shortsBucket === bucket.id}
+                        disabled={bucket.id !== "all" && !enabledShortsBuckets.includes(bucket.id)}
+                        onClick={() => onShortsBucket(bucket.id)}
+                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                {section === "youtube" ? (
+                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="유튜브 라이브 분류">
+                    {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
+                      <button
+                        key={bucket.id}
+                        type="button"
+                        aria-pressed={youtubeBucket === bucket.id}
+                        onClick={() => onYoutubeBucket(bucket.id)}
+                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                {section === "berriz" ? (
+                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="베리즈 라이브 분류">
+                    {BERRIZ_LIVE_BUCKETS.map((bucket) => (
+                      <button
+                        key={bucket.id}
+                        type="button"
+                        aria-pressed={berrizBucket === bucket.id}
+                        onClick={() => onBerrizBucket(bucket.id)}
+                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {bucket.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            <div className="archive-toolbar relative flex w-full items-center justify-between gap-2">
+              <div className="relative shrink-0">
+                <button type="button" aria-expanded={yearOpen} onClick={() => setYearOpen((open) => !open)} className={`toolbar-text h-10 whitespace-nowrap text-xs ${year !== "all" ? "is-active" : ""}`}>
+                  {year === "all" ? "연도" : year} ▾
+                </button>
+                {yearOpen ? (
+                  <div className="absolute top-[calc(100%+0.35rem)] left-0 z-50 max-h-56 min-w-[8.5rem] overflow-y-auto rounded-xl border border-white/10 bg-[#181B2C] py-1 shadow-2xl" role="menu" aria-label="연도 선택">
+                    <button type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onYear("all"); setYearOpen(false); }}>전체 연도</button>
+                    {yearOptions.map((item) => (
+                      <button key={item} type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onYear(item); setYearOpen(false); }}>{item}</button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+              {(section === "contents" || section === "shorts") && group === "IVE" ? (
+                <div className="relative shrink-0">
+                  <button type="button" aria-expanded={playlistOpen} onClick={() => setPlaylistOpen((open) => !open)} className={`toolbar-text h-10 whitespace-nowrap text-xs ${playlistFilter ? "is-active" : ""}`}>
+                    {playlistFilter ? `[${eraPlaylistLabel(playlistFilter)}]` : "재생목록"} ▾
+                  </button>
+                  {playlistOpen ? (
+                    <div className="absolute top-[calc(100%+0.35rem)] left-0 z-50 max-h-56 min-w-[11.5rem] overflow-y-auto rounded-xl border border-white/10 bg-[#181B2C] py-1 shadow-2xl" role="menu" aria-label="빠른 재생목록">
+                      <button type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(null); setPlaylistOpen(false); }}>All</button>
+                      {ERA_PLAYLISTS.map((item) => (
+                        <button key={item} type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(item); setPlaylistOpen(false); }}>[{eraPlaylistLabel(item)}]</button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              <div className="sort-toggle shrink-0" role="group" aria-label="정렬">
+                <button type="button" aria-pressed={sort === "newest"} onClick={() => onSort("newest")} className={`h-10 rounded-full border border-white/10 bg-white/5 px-3 text-xs ${sort === "newest" ? "is-active" : ""}`}>최신순</button>
+                <button type="button" aria-pressed={sort === "oldest"} onClick={() => onSort("oldest")} className={`h-10 rounded-full border border-white/10 bg-white/5 px-3 text-xs ${sort === "oldest" ? "is-active" : ""}`}>날짜순</button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {section === "contents" && pastScopeVisible && contentBucket === "past" ? (
           <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
@@ -1095,14 +1202,17 @@ export function MobileView({
           />
         </div>
         {recentOnly ? (
-          <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[12px] text-slate-400">최근 시청 기록</p>
             <button
               type="button"
+              aria-label="전체 기록 비우기"
+              title="전체 기록 비우기"
               onClick={onClearRecent}
-              className="text-[13px] font-medium text-slate-400"
+              disabled={listVideos.length === 0}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 disabled:opacity-35"
             >
-              기록 비우기
+              <TrashMark />
             </button>
           </div>
         ) : null}
@@ -1116,8 +1226,39 @@ export function MobileView({
                   ? "최근 시청한 영상이 없습니다."
                   : "조건에 맞는 영상이 없습니다."}
           </p>
+        ) : recentOnly ? (
+          <div className="recent-history">
+            {listVideos.reduce<Array<{ key: string; label: string; videos: Video[] }>>((groups, video, index) => {
+              const key = recentDayKey(recentAt[video.video_id]);
+              const previous = index > 0 ? recentDayKey(recentAt[listVideos[index - 1].video_id]) : "";
+              if (key !== previous) groups.push({ key: `${key}-${video.video_id}`, label: recentDayLabel(key, today), videos: [video] });
+              else groups[groups.length - 1]?.videos.push(video);
+              return groups;
+            }, []).map((group) => (
+              <section key={group.key} className="recent-history-group">
+                <h3 className="recent-history-day">{group.label}</h3>
+                <ul className={section === "shorts" ? "mobile-video-grid is-shorts grid grid-cols-2 gap-3" : "mobile-video-grid grid grid-cols-1 gap-3"}>
+                  {group.videos.map((video) => (
+                    <li key={video.video_id}>
+                      <VideoCard
+                        video={video}
+                        section={section}
+                        favorite={favoriteSet.has(video.video_id)}
+                        watchLater={watchLaterSet.has(video.video_id)}
+                        onPlay={() => openVideo(video)}
+                        onMore={() => setSheet({ kind: "video", video })}
+                        onToggleFavorite={() => onToggleFavorite(video.video_id)}
+                        onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
+                        onRemoveRecent={() => onRemoveRecent(video.video_id)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         ) : (
-          <ul className={section === "shorts" ? "grid grid-cols-2 gap-3 md:grid-cols-4" : "grid grid-cols-1 gap-4 md:grid-cols-2"}>
+          <ul className={section === "shorts" ? "mobile-video-grid is-shorts grid grid-cols-2 gap-3" : "mobile-video-grid grid grid-cols-1 gap-3"}>
             {listVideos.map((video) => (
               <li key={video.video_id}>
                 <VideoCard

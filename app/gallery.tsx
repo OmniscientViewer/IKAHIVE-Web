@@ -203,6 +203,44 @@ const FAVORITES_KEY = "archive-favorites";
 const WATCH_LATER_KEY = "archive-watch-later";
 const PROGRESS_KEY = "archive-progress";
 const RECENT_KEY = "archive-recent";
+const RECENT_AT_KEY = "archive-recent-at";
+export type RecentAtMap = Record<string, number>;
+
+export function recentDayKey(timestamp: number | undefined): string {
+  if (!timestamp) return "earlier";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(timestamp));
+}
+
+function shiftSeoulDay(day: string, delta: number): string {
+  const date = new Date(`${day}T12:00:00+09:00`);
+  date.setTime(date.getTime() + delta * 86400000);
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+export function recentDayLabel(key: string, today: string): string {
+  if (key === "earlier") return "이전 기록";
+  if (key === today) return "오늘";
+  if (key === shiftSeoulDay(today, -1)) return "어제";
+  return key.replaceAll("-", ".");
+}
+
+function pruneRecentAt(ids: string[], stamps: RecentAtMap): RecentAtMap {
+  const next: RecentAtMap = {};
+  for (const id of ids) {
+    if (typeof stamps[id] === "number") next[id] = stamps[id];
+  }
+  return next;
+}
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
 export type SortOrder = "newest" | "oldest";
 type Tone = "ive" | "kiki";
@@ -2089,6 +2127,8 @@ export function Gallery({
   const [favorites, setFavorites] = useState<string[]>([]);
   const [watchLater, setWatchLater] = useState<string[]>([]);
   const [recentIds, setRecentIds] = useState<string[]>([]);
+  const [recentAt, setRecentAt] = useState<RecentAtMap>({});
+  const [recentClearOpen, setRecentClearOpen] = useState(false);
   const [progress, setProgress] = useState<ProgressMap>({});
   const [playing, setPlaying] = useState<Video | null>(
     () => initialBerriz ?? initialYoutube ?? initialContent,
@@ -2332,9 +2372,14 @@ export function Gallery({
     setWatchLater(readJson<string[]>(WATCH_LATER_KEY, []));
     setRecentIds(() => {
       const stored = readJson<string[]>(RECENT_KEY, []);
-      if (!initialVideoId) return stored;
-      const next = [initialVideoId, ...stored.filter((id) => id !== initialVideoId)].slice(0, 50);
-      writeJson(RECENT_KEY, next);
+      const storedAt = readJson<RecentAtMap>(RECENT_AT_KEY, {});
+      const next = initialVideoId
+        ? [initialVideoId, ...stored.filter((id) => id !== initialVideoId)].slice(0, 50)
+        : stored.slice(0, 50);
+      const stamps = pruneRecentAt(next, initialVideoId ? { ...storedAt, [initialVideoId]: Date.now() } : storedAt);
+      if (initialVideoId) writeJson(RECENT_KEY, next);
+      writeJson(RECENT_AT_KEY, stamps);
+      setRecentAt(stamps);
       return next;
     });
     setProgress(readJson<ProgressMap>(PROGRESS_KEY, {}));
@@ -3455,9 +3500,15 @@ export function Gallery({
   }
 
   function rememberRecent(videoId: string) {
+    const seenAt = Date.now();
     setRecentIds((current) => {
       const next = [videoId, ...current.filter((id) => id !== videoId)].slice(0, 50);
       writeJson(RECENT_KEY, next);
+      setRecentAt((stamps) => {
+        const updated = pruneRecentAt(next, { ...stamps, [videoId]: seenAt });
+        writeJson(RECENT_AT_KEY, updated);
+        return updated;
+      });
       return next;
     });
   }
@@ -3745,17 +3796,29 @@ export function Gallery({
   }
 
   function clearRecentHistory() {
-    if (!window.confirm("최근 시청 기록을 비울까요?")) return;
+    if (recentIds.length === 0) return;
+    setRecentClearOpen(true);
+  }
+
+  function confirmClearRecent() {
     const clearedIds = recentIds;
     setRecentIds([]);
+    setRecentAt({});
     writeJson(RECENT_KEY, []);
+    writeJson(RECENT_AT_KEY, {});
     clearProgressFor(clearedIds);
+    setRecentClearOpen(false);
   }
 
   function removeRecentHistory(videoId: string) {
     setRecentIds((current) => {
       const next = current.filter((id) => id !== videoId);
       writeJson(RECENT_KEY, next);
+      setRecentAt((stamps) => {
+        const updated = pruneRecentAt(next, stamps);
+        writeJson(RECENT_AT_KEY, updated);
+        return updated;
+      });
       return next;
     });
     clearProgressFor([videoId]);
@@ -3913,6 +3976,7 @@ export function Gallery({
         onRecent={selectRecent}
         onClearRecent={clearRecentHistory}
         onRemoveRecent={removeRecentHistory}
+        recentAt={recentAt}
         onShareYoutube={sharePlayingVideo}
         onOpenNotice={(notice) => {
           setPlaying(null);
@@ -3937,6 +4001,11 @@ export function Gallery({
         lastUpdated={lastUpdated}
       />
       <CopyLinkToast show={linkCopied} mobile />
+      <RecentClearDialog
+        open={recentClearOpen}
+        onCancel={() => setRecentClearOpen(false)}
+        onConfirm={confirmClearRecent}
+      />
       </>
     );
   }
@@ -4870,10 +4939,21 @@ export function Gallery({
                 </p>
               ) : null}
             </div>
-            {recentOnly || favoritesOnly || watchLaterOnly ? (
+            {recentOnly ? (
               <button
                 type="button"
-                onClick={recentOnly ? clearRecentHistory : favoritesOnly ? clearFavoriteHistory : clearWatchLaterHistory}
+                aria-label="전체 기록 비우기"
+                title="전체 기록 비우기"
+                onClick={clearRecentHistory}
+                disabled={recentIds.length === 0}
+                className="icon-tool utility-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 text-[var(--text-muted)] transition-all hover:border-white/25 hover:bg-white/15 hover:text-[var(--text)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <TrashMark />
+              </button>
+            ) : favoritesOnly || watchLaterOnly ? (
+              <button
+                type="button"
+                onClick={favoritesOnly ? clearFavoriteHistory : clearWatchLaterHistory}
                 className="shrink-0 text-[13px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
               >
                 기록 비우기
@@ -4907,7 +4987,25 @@ export function Gallery({
                 : "grid grid-cols-1 gap-6 md:grid-cols-2"
             }
           >
-            {pagedVideos.map((video) => {
+            {(recentOnly
+              ? pagedVideos.flatMap((video, index) => {
+                  const key = recentDayKey(recentAt[video.video_id]);
+                  const previous = index > 0 ? recentDayKey(recentAt[pagedVideos[index - 1].video_id]) : "";
+                  const rows: Array<{ kind: "day"; key: string; label: string } | { kind: "video"; video: Video }> = [];
+                  if (key !== previous) rows.push({ kind: "day", key: `${key}-${video.video_id}`, label: recentDayLabel(key, today) });
+                  rows.push({ kind: "video", video });
+                  return rows;
+                })
+              : pagedVideos.map((video) => ({ kind: "video" as const, video }))
+            ).map((row) => {
+              if (row.kind === "day") {
+                return (
+                  <li key={row.key} className="recent-history-day col-span-full">
+                    {row.label}
+                  </li>
+                );
+              }
+              const video = row.video;
               const duration = formatDuration(video.duration);
               const saved = progress[video.video_id];
               const ratio =
@@ -5026,6 +5124,11 @@ export function Gallery({
       lastUpdated={lastUpdated}
     />
     <CopyLinkToast show={linkCopied} />
+    <RecentClearDialog
+      open={recentClearOpen}
+      onCancel={() => setRecentClearOpen(false)}
+      onConfirm={confirmClearRecent}
+    />
     </>
   );
 }
@@ -5505,21 +5608,23 @@ function MemberPill({
   );
 }
 
-function GroupMemberPanel({
+export function GroupMemberPanel({
   group,
   selected,
   playing,
   onGroup,
   onMember,
+  layout = "responsive",
 }: {
   group: GroupFilter;
   selected: string[];
   playing: Video | null;
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
+  layout?: "responsive" | "split";
 }) {
   return (
-    <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
+    <div className={layout === "split" ? "mobile-group-panels grid grid-cols-2 gap-2" : "grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4"}>
       <GroupCard
         title="IVE"
         tone="ive"
@@ -5969,6 +6074,76 @@ export function BookmarkMark({
     >
       <path d="M7 3.75h10A1.25 1.25 0 0 1 18.25 5v15.1L12 16.4 5.75 20.1V5A1.25 1.25 0 0 1 7 3.75Z" />
     </svg>
+  );
+}
+
+export function TrashMark({ className = "h-4 w-4", strokeWidth = 1.75 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} aria-hidden="true">
+      <path d="M4.5 7h15" strokeLinecap="round" />
+      <path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7" strokeLinecap="round" />
+      <path d="M7.2 7.2 8 19.1a1.2 1.2 0 0 0 1.2 1.1h5.6a1.2 1.2 0 0 0 1.2-1.1l.8-11.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10.2 10.5v6.2M13.8 10.5v6.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function RecentClearDialog({
+  open,
+  onCancel,
+  onConfirm,
+}: {
+  open: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    return lockBodyScroll();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onCancel();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onCancel]);
+
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-[10000] flex items-end justify-center bg-black/55 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:items-center" role="presentation">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="recent-clear-title"
+        className="w-full max-w-sm rounded-[28px] border border-white/10 border-t-white/15 bg-[#181D30]/95 p-5 shadow-2xl backdrop-blur-2xl"
+      >
+        <h2 id="recent-clear-title" className="text-[16px] font-bold text-white">
+          시청 기록을 모두 삭제할까요?
+        </h2>
+        <p className="mt-2 text-[13px] leading-5 text-[#94A3B8]">
+          최근 기록만 비웁니다. 좋아요, 나중에 볼 동영상, 재생목록과 영상 데이터는 그대로 남습니다.
+        </p>
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="h-10 rounded-full border border-white/10 bg-white/5 px-4 text-[13px] font-semibold text-slate-200"
+          >
+            취소
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="h-10 rounded-full border border-pink-400/35 bg-pink-500/10 px-4 text-[13px] font-bold text-white shadow-[0_0_12px_rgba(244,114,182,0.18)]"
+          >
+            삭제
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
