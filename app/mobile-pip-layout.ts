@@ -1,5 +1,5 @@
 // Height/width, not width/height. One standard popup adapts to the
-// video and viewport. Restore and close stay outside the visible iframe.
+// video and viewport. Resize, restore and close stay outside the visible iframe.
 // Preserve YouTube's existing 200px minimum viewport.
 export const PIP_CHROME = 48;
 export const PIP_EDGE = 4;
@@ -30,7 +30,8 @@ export function automaticPipRatio(known: number | undefined, title: string): num
   return PIP_WIDE;
 }
 
-function pipSizeKey(ratio: number): "wide" | "square" | "tall" {
+export type PipSizeKey = "wide" | "square" | "tall";
+export function pipSizeKey(ratio: number): PipSizeKey {
   return ratio > 1.12 ? "tall" : ratio < 0.89 ? "wide" : "square";
 }
 
@@ -95,9 +96,42 @@ export function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRec
   return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
 
-// No stored width, manual ratio or viewing-mode arguments: corner is the only
-// user preference. The same viewport and video ratio always produce one size.
-export function standardPipRect(bounds: PipBounds, ratio: number, corner: { right: boolean; bottom: boolean }, previousLayout: PipLayout = "top"): PipRect | null {
+// A resize is a numeric preference within the same standard popup, never a
+// separate viewing mode. Ignore legacy width preferences unless explicitly
+// saved by this version.
+export type PipSizes = Record<PipSizeKey, number | null>;
+export function readPipSizes(value: unknown): PipSizes {
+  const sizes: PipSizes = { wide: null, square: null, tall: null };
+  if (typeof value !== "object" || value === null || !("sizes" in value)) return sizes;
+  const stored = value.sizes;
+  if (typeof stored !== "object" || stored === null) return sizes;
+  for (const key of ["wide", "square", "tall"] as const) {
+    const fraction = (stored as Record<string, unknown>)[key];
+    if (typeof fraction === "number" && Number.isFinite(fraction) && fraction > 0 && fraction <= 1) sizes[key] = fraction;
+  }
+  return sizes;
+}
+export function pipWidthFraction(rect: PipRect, bounds: PipBounds, ratio: number): number | null {
+  const rail = pipRailWidth(rect.layout);
+  const max = maxPipWidth(bounds, ratio, rect.layout) - rail;
+  return max > 0 ? Math.min(1, Math.max(0, (rect.width - rail) / max)) : null;
+}
+export function resizePip(rect: PipRect, width: number, bounds: PipBounds, ratio: number, corner: PipCorner): PipRect {
+  const fitted = clampPipRect({ ...rect, width }, bounds, ratio);
+  return clampPipRect({
+    ...fitted,
+    x: corner.right ? rect.x + rect.width - fitted.width : rect.x,
+    y: corner.bottom ? rect.y + pipHeight(rect.width, ratio, rect.layout) - pipHeight(fitted.width, ratio, fitted.layout) : rect.y,
+  }, bounds, ratio);
+}
+export function resizePipByDrag(rect: PipRect, dx: number, dy: number, bounds: PipBounds, ratio: number, corner: PipCorner): PipRect {
+  const delta = ((corner.right ? -dx : dx) + (corner.bottom ? -dy : dy) * ratio) / (1 + ratio * ratio);
+  return resizePip(rect, rect.width + delta, bounds, ratio, corner);
+}
+
+// Auto aspect and default standard geometry remain unchanged. Explicit size
+// adjustment is proportionally restored after rotation and repeated opening.
+export function standardPipRect(bounds: PipBounds, ratio: number, corner: PipCorner, previousLayout: PipLayout = "top", fraction: number | null = null): PipRect | null {
   function candidate(layout: PipLayout): PipRect | null {
     const rail = pipRailWidth(layout);
     const max = maxPipWidth(bounds, ratio, layout);
@@ -108,7 +142,9 @@ export function standardPipRect(bounds: PipBounds, ratio: number, corner: { righ
     const widthShare = shape === "wide" ? 0.92 : 0.75;
     const heightShare = shape === "wide" ? 1 : 0.76;
     const target = Math.min(usableWidth * widthShare, usableHeight * heightShare / ratio + PIP_EDGE * 2, 520) + rail;
-    const fitted = clampPipRect({ x: bounds.left, y: bounds.top, width: Math.min(max, target), layout }, bounds, ratio);
+    const width = typeof fraction === "number" && Number.isFinite(fraction) && fraction > 0 && fraction <= 1
+      ? (max - rail) * fraction + rail : Math.min(max, target);
+    const fitted = clampPipRect({ x: bounds.left, y: bounds.top, width, layout }, bounds, ratio);
     return clampPipRect({
       ...fitted,
       x: corner.right ? bounds.right - fitted.width : bounds.left,

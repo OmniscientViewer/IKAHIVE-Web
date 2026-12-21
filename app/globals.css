@@ -3851,7 +3851,7 @@ select {
 .mobile-shell .ikahive-pip-button:active { background: rgb(255 255 255 / 0.08); }
 .mobile-shell .ikahive-pip-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 48px 48px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px 48px;
   grid-template-rows: 48px;
   align-items: center;
   height: var(--ikahive-mini-chrome-height, 48px);
@@ -3953,7 +3953,7 @@ select {
 .mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-details { padding-top: 8px; }
 /* A short, wide viewport can spend horizontal rather than vertical space
    on popup chrome. The same iframe stays mounted in its canvas. */
-/* Standard popup: only the title/move grip, restore and close.
+/* Standard popup: size grip, title/move grip, restore and close.
    A short landscape viewport uses one narrow 56px control column. */
 .mobile-shell [data-ikahive-mini][data-pip-side] {
   display: grid;
@@ -3964,7 +3964,7 @@ select {
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-toolbar {
   grid-area: 1 / 2;
   grid-template-columns: 48px;
-  grid-template-rows: 56px 48px 48px;
+  grid-template-rows: 48px 48px 48px 48px;
   justify-content: center;
   align-content: start;
   height: 100%;
@@ -3975,8 +3975,13 @@ select {
 }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:last-child { display: none; }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:first-child { max-width: 32px; }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(2) { grid-area: 2 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(1) { grid-area: 2 / 1; }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(3) { grid-area: 3 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(4) { grid-area: 4 / 1; }
+/* In a narrow manually resized popup, keep the full 48px move target
+   and three 48px controls rather than wrapping or overlaying the video. */
+.mobile-shell [data-pip-narrow-title] .ikahive-pip-grip > span:last-child { display: none; }
+.mobile-shell [data-pip-narrow-title] .ikahive-pip-grip > span:first-child { max-width: 32px; }
 
 /* Legacy narrow-landscape fallback when there is not room for side rails. */
 @media (orientation: landscape) {

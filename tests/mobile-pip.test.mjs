@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipSizes, resizePip, resizePipByDrag, pipWidthFraction } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -59,12 +59,12 @@ for(const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]]
     });
   }
 }
-test("top toolbar is one 48px row at all valid widths; side rail is only 56px",()=>{
+test("three controls and grip fit the one-row toolbar and 56px side rail",()=>{
   assert.equal(pipChromeHeight("top"),PIP_CHROME);
   assert.equal(PIP_CHROME,48);
   assert.equal(pipChromeHeight("side"),0);
   assert.equal(PIP_SIDE_WIDTH,56);
-  assert.ok(48*2<PIP_MIN_VIEWPORT);
+  assert.ok(48*4<=PIP_MIN_VIEWPORT);
 });
 test("standard size is independent of corner and all previous custom size/ratio data",()=>{
   const old={width:{wide:.2,tall:1,square:.9},preset:"custom",manualRatio:1,corner:{right:false,bottom:true}};
@@ -144,13 +144,79 @@ test("regular watch landscape remains unchanged",()=>{
   assert.equal(regularWatchLayout({left:8,top:8,right:382,bottom:772}),null);
   assert.equal(regularWatchLayout({left:8,top:8,right:360,bottom:240}),null);
 });
-test("removed options no longer exist in mobile popup; restore and close remain",()=>{
+test("resize alone returns; audio, ratio, and alternate view modes remain removed",()=>{
   const src=readFileSync(new URL("../app/MobileView.tsx",import.meta.url),"utf8");
-  assert.doesNotMatch(src,/data-pip-resize|listeningMode|manualPipAspects|viewingPipPreset|resizePip\(|cinemaMode|className="ikahive-pip-settings"|PIP_ASPECT_PREF_KEY|pipPointsRef/);
+  assert.doesNotMatch(src,/listeningMode|manualPipAspects|viewingPipPreset|cinemaMode|className="ikahive-pip-settings"|PIP_ASPECT_PREF_KEY|pipPointsRef/);
+  assert.match(src,/data-pip-resize/);
+  assert.match(src,/resetPipSize/);
+  assert.match(src,/resizePipByDrag/);
   assert.match(src,/standardPipRect\(bounds, pipRatio, pipCornerRef.current/);
   assert.match(src,/aria-label="일반 플레이어로 돌아가기"/);
   assert.match(src,/aria-label="플레이어 닫기"/);
   assert.match(src,/data-pip-grip/);
   const toolbar=src.slice(src.indexOf('className="ikahive-pip-toolbar'),src.indexOf('<MobilePlayerHeader',src.indexOf('className="ikahive-pip-toolbar')));
-  assert.equal((toolbar.match(/className="ikahive-pip-button /g)||[]).length,2);
+  assert.equal((toolbar.match(/className="ikahive-pip-button /g)||[]).length,3);
+});
+
+test("drag resize preserves video ratio and bounds with all four anchors",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  for(const c of [{right:false,bottom:false},{right:true,bottom:false},{right:false,bottom:true},{right:true,bottom:true}]) {
+    for(const ratio of [PIP_WIDE,PIP_TALL,PIP_SQUARE]) {
+      const r=standardPipRect(b,ratio,c);
+      const shrunk=resizePipByDrag(r,c.right?100:-100,c.bottom?100:-100,b,ratio,c);
+      assert.ok(shrunk.width<r.width);
+      assertFits(shrunk,b,ratio);
+      assert.equal(shrunk.layout,r.layout);
+      if(c.right) assert.ok(Math.abs(shrunk.x+shrunk.width-(r.x+r.width))<1e-7);
+      else assert.equal(shrunk.x,r.x);
+      const larger=resizePipByDrag(shrunk,c.right?-100:100,c.bottom?-100:100,b,ratio,c);
+      assert.ok(larger.width>shrunk.width);
+      assertFits(larger,b,ratio);
+      assertFits(resizePip(larger,99999,b,ratio,c),b,ratio);
+      assertFits(resizePip(larger,1,b,ratio,c),b,ratio);
+    }
+  }
+});
+test("size adjustment is numeric only; reopening remembers size, tapping resets standard",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const def=standardPipRect(b,PIP_WIDE,corner);
+  const resized=resizePip(def,def.width-60,b,PIP_WIDE,corner);
+  const fraction=pipWidthFraction(resized,b,PIP_WIDE);
+  const saved=readPipSizes({sizes:{wide:fraction,tall:null,square:null}});
+  assert.ok(saved.wide>0 && saved.wide<=1);
+  const again=standardPipRect(b,PIP_WIDE,corner,def.layout,saved.wide);
+  assert.ok(Math.abs(again.width-resized.width)<1e-7);
+  const reset=standardPipRect(b,PIP_WIDE,corner,def.layout,null);
+  assert.deepEqual(reset,def);
+  assert.deepEqual(readPipSizes({width:{wide:0.3},preset:"custom"}),{wide:null,tall:null,square:null});
+  assert.deepEqual(readPipSizes({sizes:{wide:0,square:3,tall:"0.5"}}),{wide:null,tall:null,square:null});
+});
+test("adjusted size adapts to rotation while preserving saved fraction",()=>{
+  const b={left:8,top:8,right:382,bottom:772};
+  const landscape={left:8,top:8,right:748,bottom:240};
+  const def=standardPipRect(b,PIP_WIDE,corner);
+  const resized=resizePip(def,def.width-70,b,PIP_WIDE,corner);
+  const fraction=pipWidthFraction(resized,b,PIP_WIDE);
+  const turned=standardPipRect(landscape,PIP_WIDE,corner,def.layout,fraction);
+  assert.ok(turned);
+  assertFits(turned,landscape,PIP_WIDE);
+  const returned=standardPipRect(b,PIP_WIDE,corner,turned.layout,fraction);
+  assert.ok(Math.abs(returned.width-resized.width)<1e-7);
+  assertFits(returned,b,PIP_WIDE);
+});
+test("resize always respects maximum height/width and minimum across device matrix",()=>{
+  for (const width of [280,320,360,393,412,600,844,1024]) {
+    for (const height of [300,390,640,852,1200]) {
+      for (const ratio of [0.35,PIP_WIDE,PIP_SQUARE,PIP_TALL,2.5]) {
+        const b={left:12,top:18,right:width-16,bottom:height-84};
+        const r=standardPipRect(b,ratio,corner);
+        if(!r) continue;
+        for(const target of [1,r.width-100,r.width+100,99999]) {
+          const next=resizePip(r,target,b,ratio,corner);
+          assertFits(next,b,ratio);
+          assert.equal(next.layout,r.layout);
+        }
+      }
+    }
+  }
 });
