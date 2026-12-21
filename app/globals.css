@@ -3299,6 +3299,28 @@ select {
   color: #fff;
 }
 
+.hub-award-year {
+  margin: 0 0 0.9rem;
+  border: 1px solid rgb(245 158 11 / 0.35);
+  border-radius: 0.9rem;
+  background: rgb(245 158 11 / 0.1);
+  padding: 0.55rem 0.8rem;
+  color: #f8e7c1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hub-award-year-block + .hub-award-year-block {
+  margin-top: 1rem;
+}
+
+.hub-award-subtitle {
+  margin: 0.15rem 0 0.6rem;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .hub-award-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
