@@ -102,6 +102,19 @@ function musicShowWinLabel(program: string, song: string) {
   return `[${program}] 1위 — ${song}`;
 }
 
+function awardGradeLabel(grade: string) {
+  if (grade === "Daesang") return "대상";
+  if (grade === "Bonsang") return "본상";
+  if (grade === "Rookie") return "신인상";
+  return grade;
+}
+
+function groupedAwardGradeLabel(items: AwardItem[]) {
+  if (items.some((item) => item.grade === "Daesang")) return "대상";
+  if (items.some((item) => item.grade === "Bonsang")) return "본상";
+  return awardGradeLabel(items[0]?.grade ?? "");
+}
+
 export function getWinVideoTypeTooltip(item: WinVideoTooltipSource) {
   const title = item.title ?? item.song ?? "";
   const channel = item.channel ?? item.source ?? "";
@@ -870,11 +883,10 @@ export function AwardsArchiveView({
                           <strong>{musicShowWinLabel(item.program, item.song)}</strong>
                           <p className="hub-award-meta">
                             <span className="hub-award-date">{item.date.replaceAll("-", ".")}</span>
-                            <span className="hub-sep">|</span>
+                            <span className="hub-sep">·</span>
                             <span>{item.group}</span>
-                            <span className="hub-sep">|</span>
-                            <span>출처: {item.source}</span>
                           </p>
+                          <p className="hub-award-source">출처: {item.source}</p>
                         </div>
                       </button>
                       <YoutubePlayButton
@@ -913,16 +925,15 @@ export function AwardsArchiveView({
                           <AwardMark />
                         </span>
                         <div className="hub-award-copy">
-                          <p className="hub-award-meta">
-                            <em>{item.grade}</em>
-                            <span className="hub-sep">|</span>
-                            <span className="hub-award-date">{item.date.replaceAll("-", ".")}</span>
-                            <span className="hub-sep">|</span>
-                            <span>{item.member ?? item.group}</span>
-                            <span className="hub-sep">|</span>
-                            <span>출처: {item.source}</span>
-                          </p>
                           <strong>{groupedCeremonyLabel(items)}</strong>
+                          <p className="hub-award-meta">
+                            <span>{groupedAwardGradeLabel(items)}</span>
+                            <span className="hub-sep">·</span>
+                            <span className="hub-award-date">{item.date.replaceAll("-", ".")}</span>
+                            <span className="hub-sep">·</span>
+                            <span>{item.member ?? item.group}</span>
+                          </p>
+                          <p className="hub-award-source">출처: {item.source}</p>
                         </div>
                       </button>
                       <YoutubePlayButton

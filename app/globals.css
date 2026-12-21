@@ -3399,6 +3399,13 @@ select {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
+  color: #f59e0b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hub-award-source {
+  margin: 0;
   color: #94a3b8;
   font-size: 12px;
   line-height: 1.45;
