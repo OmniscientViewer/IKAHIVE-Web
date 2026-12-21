@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -29,7 +29,7 @@ for (const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]
       assert.ok(r.x+r.width<=b.right+1e-7);
       assert.ok(r.width-PIP_EDGE*2>=200);
       assert.ok(pipVideoHeight(r.width,ratio)>=200);
-      assert.equal(pipHeight(r.width,ratio),pipVideoHeight(r.width,ratio)+PIP_CHROME+PIP_EDGE);
+      assert.equal(pipHeight(r.width,ratio),pipVideoHeight(r.width,ratio)+pipChromeHeight(r.width)+PIP_EDGE);
       const smaller=resizePip(r,220,b,ratio);
       assert.ok(smaller.width<=r.width);
       const snapped=snapPip(smaller,b,ratio);
@@ -40,4 +40,38 @@ for (const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]
 }
 test("portrait window changes actual video height proportionally", () => {
   assert.equal(pipVideoHeight(308,PIP_TALL)/pipVideoHeight(248,PIP_TALL),300/240);
+});
+
+// Stage 3: compact title row, split-screen fallback, fold/flip/phone resize.
+test("toolbar grows only for narrow popups", () => {
+  assert.equal(pipChromeHeight(299),PIP_COMPACT_CHROME);
+  assert.equal(pipChromeHeight(300),PIP_CHROME);
+});
+test("tiny viewport suspends popup, then restores remembered corner", () => {
+  const corner={right:true,bottom:true};
+  assert.equal(preferredPipRect({left:8,top:8,right:310,bottom:220},PIP_WIDE,0.8,corner),null);
+  const b={left:8,top:8,right:382,bottom:772};
+  const rect=preferredPipRect(b,PIP_WIDE,0.8,corner);
+  assert.ok(rect);
+  assert.equal(rect.x+rect.width,b.right);
+  assert.ok(Math.abs(rect.y+pipHeight(rect.width,PIP_WIDE)-b.bottom)<1e-7);
+});
+test("adaptive geometry never clips controls or video for viable viewports", () => {
+  for(const width of [280,320,344,360,393,412,480,600,768,840,1024,1280]) {
+    for(const height of [300,320,350,390,430,640,852,900,1200]) {
+      for(const ratio of [0.35,PIP_WIDE,0.89,PIP_SQUARE,4/3,PIP_TALL,2.5]) {
+        const b={left:12,top:18,right:width-16,bottom:height-84};
+        for(const fraction of [null,0.1,0.5,0.8,1]) {
+          const r=preferredPipRect(b,ratio,fraction,{right:true,bottom:true});
+          if(!r) continue;
+          assert.ok(r.width>=208);
+          assert.ok(r.x>=b.left && r.y>=b.top);
+          assert.ok(r.x+r.width<=b.right+1e-7);
+          assert.ok(r.y+pipHeight(r.width,ratio)<=b.bottom+1e-7,`${width}×${height} ratio ${ratio} fraction ${fraction}`);
+          assert.ok(pipVideoHeight(r.width,ratio)>=200);
+          if(fraction===null) assert.ok(r.width<=520);
+        }
+      }
+    }
+  }
 });
