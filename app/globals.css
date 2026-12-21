@@ -3851,7 +3851,7 @@ select {
 .mobile-shell .ikahive-pip-button:active { background: rgb(255 255 255 / 0.08); }
 .mobile-shell .ikahive-pip-toolbar {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 48px 48px 48px;
+  grid-template-columns: minmax(0, 1fr) 48px 48px;
   grid-template-rows: 48px;
   align-items: center;
   height: var(--ikahive-mini-chrome-height, 48px);
@@ -3875,22 +3875,8 @@ select {
   min-width: 0;
   height: 100%;
   gap: 3px;
+  padding: 0 8px;
 }
-.mobile-shell [data-pip-compact] .ikahive-pip-toolbar {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: 28px 44px;
-}
-.mobile-shell [data-pip-compact] .ikahive-pip-grip {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  flex-direction: row;
-  padding: 0 6px;
-}
-.mobile-shell [data-pip-compact] .ikahive-pip-grip > span:first-child { width: 18px; flex-shrink: 0; }
-.mobile-shell [data-pip-compact] .ikahive-pip-button { grid-row: 2; height: 44px; }
-
-.mobile-shell [data-pip-compact] .ikahive-pip-grip > span:last-child { min-width: 0; flex: 1; text-align: left; }
-
 /* Stage 3.1: icon-only controls; the accessible names remain on the buttons. */
 .mobile-shell .ikahive-mobile-playback-button > svg { width: 22px; height: 22px; }
 .mobile-shell .ikahive-mobile-playback-button:focus-visible,
@@ -3964,37 +3950,33 @@ select {
   margin-bottom: 4px;
 }
 .mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button:first-child { grid-column: 1; }
-.mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-mobile-playback-button:last-child { grid-column: 3; }
 .mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-details { padding-top: 8px; }
 /* A short, wide viewport can spend horizontal rather than vertical space
    on popup chrome. The same iframe stays mounted in its canvas. */
+/* Standard popup: only the title/move grip, restore and close.
+   A short landscape viewport uses one narrow 56px control column. */
 .mobile-shell [data-ikahive-mini][data-pip-side] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
+  grid-template-columns: minmax(0, 1fr) 56px;
   grid-template-rows: minmax(0, 1fr);
 }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-canvas { grid-area: 1 / 1; }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-toolbar {
   grid-area: 1 / 2;
-  grid-template-columns: repeat(2, 48px);
+  grid-template-columns: 48px;
   grid-template-rows: 56px 48px 48px;
   justify-content: center;
   align-content: start;
   height: 100%;
 }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip { grid-area: 1 / 1 / 2 / 3; padding: 2px; }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:last-child {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  white-space: normal;
-  text-align: center;
-  line-height: 16px;
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip {
+  grid-area: 1 / 1;
+  padding: 4px;
 }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(1) { grid-area: 2 / 1; }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(3) { grid-area: 2 / 2; }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(4) { grid-area: 3 / 1; }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(5) { grid-area: 3 / 2; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:last-child { display: none; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:first-child { max-width: 32px; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(2) { grid-area: 2 / 1; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(3) { grid-area: 3 / 1; }
 
 /* Legacy narrow-landscape fallback when there is not room for side rails. */
 @media (orientation: landscape) {
@@ -4002,131 +3984,4 @@ select {
     max-width: min(820px, max(240px, calc((100vh - 160px) * 16 / 9)));
     max-width: min(820px, max(240px, calc((100dvh - 160px) * 16 / 9)));
   }
-}
-
-
-/* Stage 3.2 — manual aspect choices live in the regular watch details,
-   never over YouTube controls. Keep the popup toolbar's four slots. */
-.mobile-shell .ikahive-pip-settings {
-  margin: 8px 0 12px;
-  border: 1px solid rgb(255 255 255 / 0.09);
-  border-radius: 12px;
-  background: #181d30;
-}
-.mobile-shell .ikahive-pip-settings > summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  list-style: none;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-}
-.mobile-shell .ikahive-pip-settings > summary::-webkit-details-marker { display: none; }
-.mobile-shell .ikahive-pip-settings > summary::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-right: 1.5px solid #cbd5e1;
-  border-bottom: 1.5px solid #cbd5e1;
-  transform: rotate(45deg);
-  margin-left: 3px;
-}
-.mobile-shell .ikahive-pip-settings[open] > summary::after { transform: rotate(225deg); }
-.mobile-shell .ikahive-pip-settings-state {
-  margin-left: auto;
-  font-size: 12px;
-  color: #bae6fd;
-}
-.mobile-shell .ikahive-pip-settings-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  padding: 0 10px;
-}
-.mobile-shell .ikahive-pip-settings-options button {
-  min-height: 44px;
-  padding: 4px;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 9px;
-  color: #e2e8f0;
-  font-size: 13px;
-}
-.mobile-shell .ikahive-pip-settings-options button[aria-pressed="true"] {
-  border-color: #7dd3fc;
-  background: rgb(56 189 248 / 0.14);
-  color: #e0f2fe;
-}
-.mobile-shell .ikahive-pip-settings > p {
-  padding: 8px 12px 12px;
-  color: #cbd5e1;
-  font-size: 12px;
-  line-height: 1.45;
-}
-.mobile-shell .ikahive-pip-settings summary:focus-visible,
-.mobile-shell .ikahive-pip-settings-options button:focus-visible {
-  outline: 2px solid #bae6fd;
-  outline-offset: -2px;
-}
-
-/* At 248–299px, four 48px controls plus a 48px grip still fit.
-   Hide only the visual title (the grip keeps its accessible video title).
-   This prevents the compact landscape popup from growing taller. */
-.mobile-shell [data-pip-tight] .ikahive-pip-grip > span:last-child { display: none; }
-.mobile-shell [data-pip-tight] .ikahive-pip-grip > span:first-child { max-width: 32px; }
-
-/* Stage 3.3: the headphones action selects a visible compact video.
-   Highlight is limited to the independent toolbar, not the embedded player. */
-.mobile-shell .ikahive-listening-button[aria-pressed="true"] {
-  color: #a7f3d0;
-  background: rgb(52 211 153 / 0.13);
-}
-.mobile-shell .ikahive-listening-settings {
-  border-top: 1px solid rgb(255 255 255 / 0.08);
-  padding: 10px 12px 12px;
-}
-.mobile-shell .ikahive-listening-start {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: rgb(52 211 153 / 0.13);
-  color: #a7f3d0;
-  font-size: 13px;
-  font-weight: 600;
-}
-.mobile-shell .ikahive-listening-settings > p {
-  margin-top: 6px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #cbd5e1;
-}
-.mobile-shell .ikahive-listening-settings .ikahive-listening-platform-label {
-  margin-top: 12px;
-  color: #e2e8f0;
-  font-weight: 600;
-}
-.mobile-shell .ikahive-listening-platforms {
-  margin-top: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.mobile-shell .ikahive-listening-platforms a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: 9px;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  color: #e2e8f0;
-  font-size: 12px;
-}
-.mobile-shell .ikahive-listening-settings :is(button, a):focus-visible {
-  outline: 2px solid #a7f3d0;
-  outline-offset: -2px;
 }
