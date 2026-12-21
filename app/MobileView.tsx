@@ -549,7 +549,7 @@ export function MobileView({
           onPointerDown={
             miniPlayer && !cinema
               ? (event) => {
-                  if (!(event.target as HTMLElement).closest('[aria-label="플레이어 확대 및 이동"]')) return;
+                  if (!(event.target as HTMLElement).closest('[data-pip-drag]')) return;
                   pipDragRef.current = {
                     pointerId: event.pointerId,
                     dx: event.clientX - pipPos.x,
@@ -581,7 +581,7 @@ export function MobileView({
                   const drag = pipDragRef.current;
                   if (!drag || drag.pointerId !== event.pointerId) return;
                   pipDragRef.current = null;
-                  if (!drag.moved) setMiniPlayer(false);
+                  /* Drag only */
                 }
               : undefined
           }
@@ -648,7 +648,7 @@ export function MobileView({
             {null}
             {miniPlayer && !cinema ? (
               <>
-                <button type="button" aria-label="플레이어 확대 및 이동" onClick={() => setMiniPlayer(false)} onPointerDown={(event) => event.stopPropagation()} className="absolute top-1 left-1 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white">⤢</button>
+                <button type="button" data-pip-drag="" aria-label="플레이어 이동" className="absolute top-1 left-10 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white">✥</button><button type="button" aria-label="플레이어 확대" onClick={() => setMiniPlayer(false)} onPointerDown={(event) => event.stopPropagation()} className="absolute top-1 left-1 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white">⤢</button>
                 <button
                   type="button"
                   data-pip-close=""
