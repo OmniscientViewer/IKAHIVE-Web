@@ -2450,6 +2450,31 @@ export function Gallery({
       return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
     }
 
+    function modalFrame() {
+      return playerHostRef.current?.querySelector("iframe") ?? null;
+    }
+
+    function seekModalBy(delta: number) {
+      const player = universalPlayerRef.current;
+      const frame = modalFrame();
+      if (!player || !frame) return;
+      const time = player.getCurrentTime();
+      const duration = player.getDuration() || playing?.duration || 0;
+      const next = Math.max(0, duration > 0 ? Math.min(duration, time + delta) : time + delta);
+      frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+      postPreviewCommand(frame, "seekTo", [next, true]);
+    }
+
+    function reclaimPlayerKeyboard() {
+      if (isMobileViewport) return;
+      const active = document.activeElement;
+      if (!(active instanceof HTMLIFrameElement)) return;
+      const src = active.getAttribute("src") || "";
+      if (!src.includes("youtube")) return;
+      active.blur();
+      window.focus();
+    }
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         if (releaseNotesOpen) {
@@ -2466,10 +2491,45 @@ export function Gallery({
         }
         return;
       }
-      if (!playing || isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return;
+      if (isMobileViewport) return;
+      if (isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        const delta = event.key === "ArrowLeft" ? -5 : 5;
+        if (playing) {
+          event.preventDefault();
+          event.stopPropagation();
+          seekModalBy(delta);
+          return;
+        }
+        if (seekActiveHoverPreview) {
+          event.preventDefault();
+          event.stopPropagation();
+          seekActiveHoverPreview(delta);
+        }
+        return;
+      }
+      if (!playing) return;
+      if (event.key === " " || event.code === "Space") {
+        event.preventDefault();
+        const player = universalPlayerRef.current;
+        if (!player) return;
+        if (player.isPaused()) player.play();
+        else player.pause();
+      }
     }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    function onPointerUp() {
+      window.setTimeout(reclaimPlayerKeyboard, 0);
+    }
+
+    window.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("pointerup", onPointerUp, true);
+    window.addEventListener("blur", reclaimPlayerKeyboard);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("pointerup", onPointerUp, true);
+      window.removeEventListener("blur", reclaimPlayerKeyboard);
+    };
   }, [yearOpen, query, playing, isMobileViewport, releaseNotesOpen, searchOpen]);
 
   useEffect(() => {
@@ -4971,6 +5031,7 @@ export function Gallery({
 }
 
 let stopActiveHoverPreview: (() => void) | null = null;
+let seekActiveHoverPreview: ((delta: number) => void) | null = null;
 let previewSessionMuted = true;
 let activePreviewVideoId: string | null = null;
 let activePreviewElapsed = 0;
@@ -5188,6 +5249,21 @@ function HoverPreviewThumb({
     },
     [syncPreviewClock, video.duration],
   );
+
+  useEffect(() => {
+    if (!previewing) {
+      seekActiveHoverPreview = null;
+      return;
+    }
+    const seekBy = (delta: number) => {
+      const time = currentTimeRef.current ?? activePreviewElapsed;
+      seekPreview(time + delta);
+    };
+    seekActiveHoverPreview = seekBy;
+    return () => {
+      if (seekActiveHoverPreview === seekBy) seekActiveHoverPreview = null;
+    };
+  }, [previewing, seekPreview]);
 
   useEffect(() => {
     if (!previewing) return;
