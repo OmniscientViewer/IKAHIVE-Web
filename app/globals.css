@@ -3867,21 +3867,38 @@ select {
   border-radius: 8px;
   -webkit-tap-highlight-color: transparent;
 }
-.mobile-shell .ikahive-pip-grip {
+.mobile-shell .ikahive-pip-title {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-width: 0;
   height: 100%;
-  gap: 3px;
-  padding: 0 8px;
+  padding: 0 4px;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
+.mobile-shell .ikahive-pip-title-text { min-width: 0; max-width: 100%; }
+.mobile-shell .ikahive-pip-side-caption { display: none; }
+/* Grab the whole frame, not just a 4px line. The extra touch area extends
+   outwards only; it never covers iframe pixels or toolbar buttons. */
+.mobile-shell [data-ikahive-mini] { overflow: visible; }
+.mobile-shell [data-ikahive-mini] .ikahive-pip-edge {
+  position: absolute;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-shell [data-pip-drag="edge-top"] { left: 0; right: 0; top: -8px; height: 8px; }
+.mobile-shell [data-pip-drag="edge-left"] { left: -8px; top: 0; bottom: 4px; width: 12px; }
+.mobile-shell [data-pip-drag="edge-right"] { right: -8px; top: 0; bottom: 4px; width: 12px; }
+.mobile-shell [data-pip-drag="edge-bottom"] { left: 0; right: 0; bottom: -12px; height: 16px; }
+.mobile-shell [data-ikahive-mini][data-pip-moving] { box-shadow: 0 10px 28px rgb(0 0 0 / .46), 0 0 0 1px rgb(148 163 184 / .45); }
 /* Stage 3.1: icon-only controls; the accessible names remain on the buttons. */
 .mobile-shell .ikahive-mobile-playback-button > svg { width: 22px; height: 22px; }
 .mobile-shell .ikahive-mobile-playback-button:focus-visible,
 .mobile-shell .ikahive-pip-button:focus-visible,
-.mobile-shell .ikahive-pip-grip:focus-visible {
+.mobile-shell .ikahive-pip-title:focus-visible {
   outline: 2px solid #bae6fd;
   outline-offset: -2px;
 }
@@ -3953,7 +3970,7 @@ select {
 .mobile-shell [data-ikahive-watch][data-watch-side] .ikahive-watch-details { padding-top: 8px; }
 /* A short, wide viewport can spend horizontal rather than vertical space
    on popup chrome. The same iframe stays mounted in its canvas. */
-/* Standard popup: size grip, title/move grip, restore and close.
+/* Standard popup: resize, draggable title, restore and close.
    A short landscape viewport uses one narrow 56px control column. */
 .mobile-shell [data-ikahive-mini][data-pip-side] {
   display: grid;
@@ -3969,19 +3986,15 @@ select {
   align-content: start;
   height: 100%;
 }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip {
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-title {
   grid-area: 1 / 1;
   padding: 4px;
 }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:last-child { display: none; }
-.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-grip > span:first-child { max-width: 32px; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-title-text { display: none; }
+.mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-side-caption { display: inline; }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(1) { grid-area: 2 / 1; }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(3) { grid-area: 3 / 1; }
 .mobile-shell [data-ikahive-mini][data-pip-side] .ikahive-pip-button:nth-child(4) { grid-area: 4 / 1; }
-/* In a narrow manually resized popup, keep the full 48px move target
-   and three 48px controls rather than wrapping or overlaying the video. */
-.mobile-shell [data-pip-narrow-title] .ikahive-pip-grip > span:last-child { display: none; }
-.mobile-shell [data-pip-narrow-title] .ikahive-pip-grip > span:first-child { max-width: 32px; }
 
 /* Legacy narrow-landscape fallback when there is not room for side rails. */
 @media (orientation: landscape) {

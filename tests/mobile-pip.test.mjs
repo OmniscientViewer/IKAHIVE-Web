@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipSizes, resizePip, resizePipByDrag, pipWidthFraction } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_SIDE_WIDTH, PIP_MIN_VIEWPORT, pipChromeHeight, standardPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, snapPip, pipVideoWidth, regularWatchLayout, automaticPipRatio, readPipCorner, readPipSizes, resizePip, resizePipByDrag, pipWidthFraction, trackPipMotion, releasePipMotion } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -59,7 +59,7 @@ for(const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]]
     });
   }
 }
-test("three controls and grip fit the one-row toolbar and 56px side rail",()=>{
+test("three controls and draggable title fit the one-row toolbar and 56px side rail",()=>{
   assert.equal(pipChromeHeight("top"),PIP_CHROME);
   assert.equal(PIP_CHROME,48);
   assert.equal(pipChromeHeight("side"),0);
@@ -153,7 +153,8 @@ test("resize alone returns; audio, ratio, and alternate view modes remain remove
   assert.match(src,/standardPipRect\(bounds, pipRatio, pipCornerRef.current/);
   assert.match(src,/aria-label="일반 플레이어로 돌아가기"/);
   assert.match(src,/aria-label="플레이어 닫기"/);
-  assert.match(src,/data-pip-grip/);
+  assert.match(src,/data-pip-drag="title"/);
+  assert.doesNotMatch(src,/data-pip-grip|ikahive-pip-grip/);
   const toolbar=src.slice(src.indexOf('className="ikahive-pip-toolbar'),src.indexOf('<MobilePlayerHeader',src.indexOf('className="ikahive-pip-toolbar')));
   assert.equal((toolbar.match(/className="ikahive-pip-button /g)||[]).length,3);
 });
@@ -219,4 +220,63 @@ test("resize always respects maximum height/width and minimum across device matr
       }
     }
   }
+});
+
+
+test("a quick flick reaches the intended corner even before the midpoint",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const ratio=PIP_WIDE;
+  const r={x:50,y:155,width:240,layout:"top"};
+  assert.equal(snapPip(r,b,ratio).y,b.top);
+  const down=releasePipMotion(r,b,ratio,[{x:20,y:30,t:0},{x:20,y:112,t:70}]);
+  assert.ok(Math.abs(down.y+pipHeight(r.width,ratio,r.layout)-b.bottom)<1e-7);
+  const across=releasePipMotion(r,b,ratio,[{x:20,y:50,t:0},{x:90,y:50,t:70}]);
+  assert.equal(across.x,b.right-r.width);
+  assertFits(down,b,ratio);assertFits(across,b,ratio);
+  assert.equal(down.width,r.width);
+});
+test("slow, stale and paused motion use the normal nearest corner",()=>{
+  const b={left:8,top:8,right:385,bottom:780};
+  const r={x:50,y:155,width:240,layout:"top"};
+  const nearest=snapPip(r,b,PIP_WIDE);
+  assert.deepEqual(releasePipMotion(r,b,PIP_WIDE,[{x:0,y:0,t:0},{x:15,y:20,t:70}]),nearest);
+  assert.deepEqual(releasePipMotion(r,b,PIP_WIDE,[{x:0,y:0,t:0},{x:300,y:300,t:150}]),nearest);
+  let samples=trackPipMotion([],{x:0,y:0,t:0});
+  samples=trackPipMotion(samples,{x:0,y:90,t:50});
+  samples=trackPipMotion(samples,{x:0,y:90,t:180});
+  assert.equal(samples.length,1);
+  assert.deepEqual(releasePipMotion(r,b,PIP_WIDE,samples),nearest);
+});
+test("flick always remains in the safe area and retains adjusted size",()=>{
+  for(const [w,h] of [[320,640],[393,852],[844,390],[800,1100]]) {
+    const b={left:12,top:18,right:w-16,bottom:h-84};
+    for(const ratio of [PIP_WIDE,PIP_TALL,PIP_SQUARE]) {
+      const r=standardPipRect(b,ratio,corner);
+      if(!r) continue;
+      const mid=clampPipRect({...r,x:150,y:180},b,ratio);
+      for(const [x,y] of [[-900,-900],[900,900],[-900,900],[900,-900]]) {
+        const result=releasePipMotion(mid,b,ratio,[{x:0,y:0,t:0},{x,y,t:20}]);
+        assertFits(result,b,ratio);assert.equal(result.width,mid.width);assert.equal(result.layout,mid.layout);
+      }
+    }
+  }
+});
+test("motion sampling stays bounded and handles invalid timestamps",()=>{
+  let samples=[];
+  for(let t=0;t<200;t++) samples=trackPipMotion(samples,{x:t,y:0,t});
+  assert.ok(samples.length<=16);
+  assert.equal(samples.at(-1).t,199);
+  assert.equal(trackPipMotion(samples,{x:NaN,y:0,t:200}),samples);
+  assert.deepEqual(trackPipMotion(samples,{x:0,y:0,t:0}),[{x:0,y:0,t:0}]);
+});
+test("title and frame allow drag without a visible grip or iframe overlay",()=>{
+  const src=readFileSync(new URL("../app/MobileView.tsx",import.meta.url),"utf8");
+  const css=readFileSync(new URL("../app/globals.css",import.meta.url),"utf8");
+  for(const edge of ["top","left","right","bottom"]) assert.match(src,new RegExp(`data-pip-drag="edge-${edge}"`));
+  assert.match(src,/target\.closest\("button"\) && !resize/);
+  assert.match(src,/gesture.kind === "move" && event.type === "pointerup" \? releasePipMotion/);
+  assert.doesNotMatch(src,/data-pip-grip|ikahive-pip-grip|data-pip-narrow-title/);
+  assert.doesNotMatch(css,/ikahive-pip-grip|data-pip-narrow-title/);
+  assert.match(css,/edge-left"\] \{ left: -8px; top: 0; bottom: 4px; width: 12px; \}/);
+  assert.match(css,/edge-bottom"\] \{ left: 0; right: 0; bottom: -12px; height: 16px; \}/);
 });

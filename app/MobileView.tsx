@@ -5,7 +5,7 @@ import { useBodyScrollLock } from "./scroll-lock";
 import {
   PIP_MARGIN, PIP_DOCK,
   validAspect, automaticPipRatio, readPipCorner, readPipSizes, pipSizeKey, pipWidthFraction, pipHeight, pipChromeHeight, pipVideoHeight, standardPipRect, regularWatchLayout,
-  clampPipRect, snapPip, resizePip, resizePipByDrag, type PipRect, type PipBounds, type PipCorner, type PipSizes,
+  clampPipRect, snapPip, resizePip, resizePipByDrag, trackPipMotion, releasePipMotion, type PipMotionSample, type PipRect, type PipBounds, type PipCorner, type PipSizes,
 } from "./mobile-pip-layout";
 import {
   BookmarkMark,
@@ -138,6 +138,7 @@ type PipGesture = {
   startY: number;
   rect: PipRect;
   moved: boolean;
+  samples: PipMotionSample[];
 };
 
 function getPipBounds(safe = { left: 0, top: 0, right: 0, bottom: 0 }): PipBounds {
@@ -528,7 +529,6 @@ export function MobileView({
     node.style.setProperty("--ikahive-mini-video-height", `${pipVideoHeight(rect.width, pipRatio, rect.layout)}px`);
     node.style.setProperty("--ikahive-mini-chrome-height", `${pipChromeHeight(rect.layout)}px`);
     node.toggleAttribute("data-pip-side", rect.layout === "side");
-    node.toggleAttribute("data-pip-narrow-title", rect.layout !== "side" && rect.width < 260);
   }
 
   function schedulePip(rect: PipRect) {
@@ -577,12 +577,16 @@ export function MobileView({
     const node = pipWindowRef.current;
     const pointerId = pipGestureRef.current?.pointerId;
     pipGestureRef.current = null;
+    node?.removeAttribute("data-pip-moving");
     if (pointerId !== undefined && node?.hasPointerCapture(pointerId)) node.releasePointerCapture(pointerId);
   }
 
   function finishPipGesture(event: PointerEvent<HTMLDivElement>) {
     const gesture = pipGestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
+    // The final pointerup coordinate can be newer than the last animation frame.
+    // Cancellations and lost capture never project motion or reset the size.
+    if (event.type === "pointerup") movePipGesture(event);
     releasePipPointers();
     stopPipAnimation();
     const rect = pipRectRef.current;
@@ -591,10 +595,13 @@ export function MobileView({
       resetPipSize();
       return;
     }
-    const finalRect = gesture.moved ? snapPip(rect, currentPipBounds(), pipRatio) : rect;
+    const bounds = currentPipBounds();
+    const finalRect = !gesture.moved ? rect
+      : gesture.kind === "move" && event.type === "pointerup" ? releasePipMotion(rect, bounds, pipRatio, gesture.samples)
+      : snapPip(rect, bounds, pipRatio);
     const node = pipWindowRef.current;
     if (node && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      node.style.transition = "left 150ms ease-out, top 150ms ease-out";
+      node.style.transition = "left 180ms cubic-bezier(.2,.8,.2,1), top 180ms cubic-bezier(.2,.8,.2,1)";
     }
     paintPip(finalRect);
     if (gesture.moved) rememberPip(finalRect, gesture.kind === "resize" && Math.abs(finalRect.width - gesture.rect.width) >= 1);
@@ -636,7 +643,6 @@ export function MobileView({
       if (node) {
         for (const property of ["left", "top", "width", "height", "transition", "--ikahive-mini-video-height", "--ikahive-mini-chrome-height"]) node.style.removeProperty(property);
         node.removeAttribute("data-pip-side");
-        node.removeAttribute("data-pip-narrow-title");
       }
     };
   }, [miniRequested, miniPlayer, stickyPlayer, pipRatio, pipWidthKey]);
@@ -681,8 +687,8 @@ export function MobileView({
     const target = event.target;
     if (!(target instanceof Element) || event.button !== 0 || pipGestureRef.current) return;
     const resize = target.closest("[data-pip-resize]");
-    const grip = target.closest("[data-pip-drag]");
-    if (!grip || (target.closest("button") && !resize && !target.closest("[data-pip-grip]"))) return;
+    const surface = target.closest("[data-pip-drag]");
+    if (!surface || (target.closest("button") && !resize)) return;
     const rect = pipRectRef.current;
     if (!rect) return;
     event.preventDefault();
@@ -697,6 +703,7 @@ export function MobileView({
       pointerId: event.pointerId, kind: resize ? "resize" : "move", corner: { ...pipCornerRef.current },
       startX: event.clientX, startY: event.clientY,
       rect: pipRectRef.current ?? rect, moved: false,
+      samples: [{ x: event.clientX, y: event.clientY, t: performance.now() }],
     };
   }
 
@@ -705,8 +712,10 @@ export function MobileView({
     if (!gesture || gesture.pointerId !== event.pointerId) return;
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
+    if (gesture.kind === "move") gesture.samples = trackPipMotion(gesture.samples, { x: event.clientX, y: event.clientY, t: performance.now() });
     if (!gesture.moved && Math.hypot(dx, dy) < 4) return;
     gesture.moved = true;
+    if (gesture.kind === "move") pipWindowRef.current?.setAttribute("data-pip-moving", "");
     const bounds = currentPipBounds();
     if (gesture.kind === "resize") {
       schedulePip(resizePipByDrag(gesture.rect, dx, dy, bounds, pipRatio, gesture.corner));
@@ -847,11 +856,12 @@ export function MobileView({
                   <path d="M5 10V5h5M5 5l7 7m7 2v5h-5m5 0-7-7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <button
-                type="button"
-                data-pip-grip=""
-                aria-label={`미니 플레이어 이동 · ${playing.title}`}
-                title="손잡이를 잡고 팝업 이동"
+              <div
+                data-pip-drag="title"
+                role="group"
+                tabIndex={0}
+                aria-label={`팝업 이동 영역 · 방향키로 이동 · ${playing.title}`}
+                title="제목 또는 팝업 가장자리를 끌어서 이동"
                 onKeyDown={(event) => {
                   if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
                   event.preventDefault();
@@ -873,12 +883,11 @@ export function MobileView({
                   rememberPip(next);
 
                 }}
-                className="ikahive-pip-grip cursor-grab select-none active:cursor-grabbing"
-                style={{ touchAction: "none" }}
+                className="ikahive-pip-title cursor-grab select-none active:cursor-grabbing"
               >
-                <span className="h-1 w-10 max-w-full rounded-full bg-slate-400 shadow-sm" />
-                <span className="max-w-full truncate px-1 text-sm font-medium text-slate-100">{playing.title}</span>
-              </button>
+                <span className="ikahive-pip-title-text truncate text-sm font-medium text-slate-100">{playing.title}</span>
+                <span className="ikahive-pip-side-caption text-xs text-slate-300" aria-hidden="true">이동</span>
+              </div>
               <button type="button" aria-label="일반 플레이어로 돌아가기" title="일반 플레이어" onClick={() => setMiniPlayer(false)} className="ikahive-pip-button text-white">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -1030,9 +1039,10 @@ export function MobileView({
           </div>
           {miniPlayer ? (
             <>
-              <div data-pip-drag="left" className="absolute top-[var(--ikahive-mini-chrome-height)] bottom-1 left-0 w-1 cursor-grab" style={{ touchAction: "none" }} />
-              <div data-pip-drag="right" className="absolute top-[var(--ikahive-mini-chrome-height)] bottom-1 right-0 w-1 cursor-grab" style={{ touchAction: "none" }} />
-              <div data-pip-drag="bottom" className="absolute right-0 bottom-0 left-0 h-1 cursor-grab" style={{ touchAction: "none" }} />
+              <div data-pip-drag="edge-top" className="ikahive-pip-edge" aria-hidden="true" />
+              <div data-pip-drag="edge-left" className="ikahive-pip-edge" aria-hidden="true" />
+              <div data-pip-drag="edge-right" className="ikahive-pip-edge" aria-hidden="true" />
+              <div data-pip-drag="edge-bottom" className="ikahive-pip-edge" aria-hidden="true" />
             </>
           ) : null}
         </div>

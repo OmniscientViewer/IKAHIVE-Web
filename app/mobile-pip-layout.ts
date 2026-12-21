@@ -96,6 +96,30 @@ export function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRec
   return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
 
+// Direct drag: only recent motion influences the corner chosen at release.
+// A stationary pause, slow precision drag or cancelled gesture does not fling.
+export type PipMotionSample = { x: number; y: number; t: number };
+export function trackPipMotion(samples: PipMotionSample[], point: PipMotionSample): PipMotionSample[] {
+  if (![point.x, point.y, point.t].every(Number.isFinite)) return samples;
+  const last = samples.at(-1);
+  if (last && point.t < last.t) return [point];
+  return [...samples.filter(p => point.t - p.t <= 100).slice(-15), point];
+}
+export function releasePipMotion(rect: PipRect, bounds: PipBounds, ratio: number, samples: PipMotionSample[]): PipRect {
+  const end = samples.at(-1);
+  const start = samples[0];
+  if (!end || !start || end.t - start.t < 12 || end.t - start.t > 100) return snapPip(rect, bounds, ratio);
+  const dt = end.t - start.t;
+  const vx = (end.x - start.x) / dt;
+  const vy = (end.y - start.y) / dt;
+  const project = (speed: number) => Number.isFinite(speed) && Math.abs(speed) >= 0.45 ? Math.max(-210, Math.min(210, speed * 170)) : 0;
+  const x = rect.x + project(vx);
+  const y = rect.y + project(vy);
+  // Project only the destination, never change the size or let the player
+  // leave the viewport. A flick never closes or dismisses the popup.
+  return snapPip({ ...rect, x, y }, bounds, ratio);
+}
+
 // A resize is a numeric preference within the same standard popup, never a
 // separate viewing mode. Ignore legacy width preferences unless explicitly
 // saved by this version.
