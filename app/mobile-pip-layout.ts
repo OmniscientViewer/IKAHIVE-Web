@@ -1,10 +1,11 @@
 // Height/width, not width/height. Preserve YouTube's 200px minimum viewport
 // while making a larger mini window increase the actual video canvas.
-// The controls stay outside the iframe. Compact windows get a separate title
-// row rather than shrinking text or squeezing the four touch targets together.
+// The controls stay outside the iframe. Narrow windows keep four full-size
+// controls and a dedicated drag grip; the title uses a second row only when necessary.
 export const PIP_CHROME = 48;
 export const PIP_COMPACT_CHROME = 72;
-export const PIP_COMPACT_WIDTH = 300;
+export const PIP_COMPACT_WIDTH = 248;
+export const PIP_FULL_TITLE_WIDTH = 300;
 export const PIP_EDGE = 4;
 export const PIP_MARGIN = 8;
 export const PIP_DOCK = 72;
@@ -17,6 +18,19 @@ export type PipLayout = "top" | "side";
 export type PipRect = { x: number; y: number; width: number; layout?: PipLayout };
 export type PipBounds = { left: number; top: number; right: number; bottom: number };
 export type PipSizeKey = "wide" | "square" | "tall";
+export type PipPreset = "standard" | "compact" | "custom";
+
+export function automaticPipRatio(known: number | undefined, title: string): number {
+  if (known !== undefined && Number.isFinite(known) && known >= 0.35 && known <= 2.5) return known;
+  if (/(?:세로\s*(?:캠|화면|영상|형|ver)|\bvertical\b|\bportrait\b)/i.test(title)) return PIP_TALL;
+  if (/(?:정사각형|\bsquare\s*(?:video|ver\.?))/i.test(title)) return PIP_SQUARE;
+  return PIP_WIDE;
+}
+
+export function nextPipPreset(preset: PipPreset): "standard" | "compact" {
+  return preset === "standard" ? "compact" : "standard";
+}
+
 
 export function pipSizeKey(ratio: number): PipSizeKey {
   return ratio > 1.12 ? "tall" : ratio < 0.89 ? "wide" : "square";
@@ -94,14 +108,27 @@ export function pipWidthFraction(rect: PipRect, bounds: PipBounds, ratio: number
   return max > 0 ? Math.min(1, Math.max(0, (rect.width - rail) / max)) : null;
 }
 
-export function preferredPipRect(bounds: PipBounds, ratio: number, fraction: number | null, corner: { right: boolean; bottom: boolean }, previousLayout: PipLayout = "top"): PipRect | null {
+export function preferredPipRect(bounds: PipBounds, ratio: number, fraction: number | null, corner: { right: boolean; bottom: boolean }, previousLayout: PipLayout = "top", preset: "standard" | "compact" = "standard"): PipRect | null {
   function candidate(layout: PipLayout): PipRect | null {
     const rail = pipRailWidth(layout);
     const max = maxPipWidth(bounds, ratio, layout);
     if (max < PIP_MIN_VIEWPORT + PIP_EDGE * 2 + rail) return null;
-    const width = fraction !== null
-      ? (max - rail) * fraction + rail
-      : Math.min(max, (bounds.right - bounds.left - rail) * (pipSizeKey(ratio) === "wide" ? 0.97 : 0.75) + rail, 520 + rail);
+    // Standard is sized for watching while browsing. Compact is the smallest
+    // practical window, constrained by the embedded player's 200px canvas.
+    // Portrait/square footage also gets a height budget so it cannot swallow
+    // the page at the default size. The user's drag size can override it.
+    const usableWidth = bounds.right - bounds.left - rail;
+    const usableHeight = bounds.bottom - bounds.top - pipChromeHeight(max, layout) - PIP_EDGE;
+    const shape = pipSizeKey(ratio);
+    const widthShare = preset === "compact" ? 0.55 : shape === "wide" ? 0.92 : 0.75;
+    const heightShare = preset === "compact" ? 0.45 : shape === "wide" ? 1 : 0.76;
+    let target = Math.min(usableWidth * widthShare, usableHeight * heightShare / ratio + PIP_EDGE * 2, preset === "compact" ? 300 : 520) + rail;
+    // Do not make a wide compact popup taller merely to accommodate a
+    // second toolbar row. Prefer the smallest single-row width when it fits.
+    if (preset === "compact" && shape === "wide" && layout === "top" && max >= PIP_COMPACT_WIDTH) {
+      target = Math.max(PIP_COMPACT_WIDTH, target);
+    }
+    const width = fraction !== null ? (max - rail) * fraction + rail : Math.min(max, target);
     const fitted = clampPipRect({ x: bounds.left, y: bounds.top, width, layout }, bounds, ratio);
     return clampPipRect({
       ...fitted,

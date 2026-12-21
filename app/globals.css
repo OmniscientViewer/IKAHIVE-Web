@@ -4004,3 +4004,76 @@ select {
     max-width: min(820px, max(240px, calc((100dvh - 160px) * 16 / 9)));
   }
 }
+
+
+/* Stage 3.2 — manual aspect choices live in the regular watch details,
+   never over YouTube controls. Keep the popup toolbar's four slots. */
+.mobile-shell .ikahive-pip-settings {
+  margin: 8px 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 12px;
+  background: #181d30;
+}
+.mobile-shell .ikahive-pip-settings > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mobile-shell .ikahive-pip-settings > summary::-webkit-details-marker { display: none; }
+.mobile-shell .ikahive-pip-settings > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid #cbd5e1;
+  transform: rotate(45deg);
+  margin-left: 3px;
+}
+.mobile-shell .ikahive-pip-settings[open] > summary::after { transform: rotate(225deg); }
+.mobile-shell .ikahive-pip-settings-state {
+  margin-left: auto;
+  font-size: 12px;
+  color: #bae6fd;
+}
+.mobile-shell .ikahive-pip-settings-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 10px;
+}
+.mobile-shell .ikahive-pip-settings-options button {
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+.mobile-shell .ikahive-pip-settings-options button[aria-pressed="true"] {
+  border-color: #7dd3fc;
+  background: rgb(56 189 248 / 0.14);
+  color: #e0f2fe;
+}
+.mobile-shell .ikahive-pip-settings > p {
+  padding: 8px 12px 12px;
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.mobile-shell .ikahive-pip-settings summary:focus-visible,
+.mobile-shell .ikahive-pip-settings-options button:focus-visible {
+  outline: 2px solid #bae6fd;
+  outline-offset: -2px;
+}
+
+/* At 248–299px, four 48px controls plus a 48px grip still fit.
+   Hide only the visual title (the grip keeps its accessible video title).
+   This prevents the compact landscape popup from growing taller. */
+.mobile-shell [data-pip-tight] .ikahive-pip-grip > span:last-child { display: none; }
+.mobile-shell [data-pip-tight] .ikahive-pip-grip > span:first-child { max-width: 32px; }

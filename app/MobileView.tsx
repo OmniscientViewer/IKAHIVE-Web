@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import {
-  PIP_MARGIN, PIP_DOCK, PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_COMPACT_WIDTH,
-  pipSizeKey, validAspect, pipHeight, pipChromeHeight, pipVideoHeight, pipWidthFraction, preferredPipRect, regularWatchLayout,
-  clampPipRect, resizePip, snapPip, type PipRect, type PipBounds, type PipSizeKey,
+  PIP_MARGIN, PIP_DOCK, PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_COMPACT_WIDTH, PIP_FULL_TITLE_WIDTH,
+  pipSizeKey, validAspect, automaticPipRatio, nextPipPreset, pipHeight, pipChromeHeight, pipVideoHeight, pipWidthFraction, preferredPipRect, regularWatchLayout,
+  clampPipRect, resizePip, snapPip, type PipRect, type PipBounds, type PipSizeKey, type PipPreset,
 } from "./mobile-pip-layout";
 import {
   BookmarkMark,
@@ -129,6 +129,9 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
 // The controls and drag surface remain outside the YouTube iframe.
 const PIP_ASPECT_CACHE = new Map<string, number>();
 const PIP_PREF_KEY = "ikahive-mini-layout-v5";
+// Do not carry over accidental manual selections from the previous cycle UI.
+// Explicit choices made in the advanced settings persist per video.
+const PIP_ASPECT_PREF_KEY = "ikahive-mini-aspects-v4";
 type PipPoint = { x: number; y: number };
 type PipGesture = {
   pointerId: number;
@@ -138,6 +141,7 @@ type PipGesture = {
   rect: PipRect;
   distance?: number;
   moved: boolean;
+  resized?: boolean;
 };
 
 function getPipBounds(safe = { left: 0, top: 0, right: 0, bottom: 0 }): PipBounds {
@@ -357,6 +361,7 @@ export function MobileView({
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
   const [cinemaMode, setCinemaMode] = useState(false);
+  const cinemaReturnToMini = useRef(false);
   const [miniFits, setMiniFits] = useState(true);
   const pipSafeAreaRef = useRef<HTMLDivElement>(null);
   const pipBoundsRef = useRef<PipBounds | null>(null);
@@ -366,9 +371,10 @@ export function MobileView({
   const pipPointsRef = useRef(new Map<number, PipPoint>());
   const [detectedPipAspect, setDetectedPipAspect] = useState<{ id: string; ratio: number } | null>(null);
   const [manualPipAspects, setManualPipAspects] = useState<Record<string, number>>({});
+  const [pipPreset, setPipPreset] = useState<PipPreset>("standard");
   const pipAnimationRef = useRef<number | null>(null);
   const preferredPipWidth = useRef<Record<PipSizeKey, number | null>>({ wide: null, square: null, tall: null });
-  const pipCornerRef = useRef({ right: true, bottom: true });
+  const pipCornerRef = useRef({ right: true, bottom: false });
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
@@ -379,12 +385,11 @@ export function MobileView({
   const miniPlayer = Boolean(stickyPlayer && miniRequested && miniFits && !cinema);
   const pipVideoId = playing?.video_id ?? "";
   const knownPipRatio = detectedPipAspect?.id === pipVideoId ? detectedPipAspect.ratio : PIP_ASPECT_CACHE.get(pipVideoId);
-  const titleAspect = /(?:세로\s*(?:캠|화면|영상|ver)|vertical|portrait)/i.test(playing?.title ?? "") ? PIP_TALL : PIP_WIDE;
-  const autoPipRatio = knownPipRatio ?? titleAspect;
+  const autoPipRatio = automaticPipRatio(knownPipRatio, playing?.title ?? "");
   const manualPipRatio = manualPipAspects[pipVideoId];
   const pipRatio = manualPipRatio ?? autoPipRatio;
   const pipWidthKey = pipSizeKey(pipRatio);
-  const pipAspectLabel = manualPipRatio === undefined ? (knownPipRatio === undefined ? "자동 · 추정" : "자동") : "수동";
+  const pipAspectLabel = manualPipRatio === undefined ? (knownPipRatio === undefined ? "자동 맞춤 · 추정" : "자동 맞춤") : "수동 맞춤";
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -476,12 +481,13 @@ export function MobileView({
       setMiniPlayer(false);
       setMiniFits(true);
       setCinemaMode(false);
+      cinemaReturnToMini.current = false;
     }
   }, [playing, shortsOpen]);
 
   useEffect(() => {
     try {
-      const stored: unknown = JSON.parse(localStorage.getItem("ikahive-mini-aspects-v3") ?? "{}");
+      const stored: unknown = JSON.parse(localStorage.getItem(PIP_ASPECT_PREF_KEY) ?? "{}");
       if (!stored || typeof stored !== "object") return;
       const entries = Object.entries(stored).filter(([id, ratio]) => /^[\w-]{11}$/.test(id) && (ratio === PIP_WIDE || ratio === PIP_TALL || ratio === PIP_SQUARE));
       setManualPipAspects(Object.fromEntries(entries.slice(-200)));
@@ -496,21 +502,32 @@ export function MobileView({
         if (typeof fraction === "number" && Number.isFinite(fraction) && fraction > 0 && fraction <= 1) preferredPipWidth.current[key] = fraction;
       }
       if (typeof stored.corner?.right === "boolean" && typeof stored.corner?.bottom === "boolean") pipCornerRef.current = stored.corner;
+      if (stored.preset === "standard" || stored.preset === "compact" || stored.preset === "custom") {
+        setPipPreset(stored.preset);
+      } else if (Object.values(preferredPipWidth.current).some((fraction) => fraction !== null)) {
+        setPipPreset("custom");
+      }
     } catch { /* storage may be unavailable */ }
   }, []);
 
-  function togglePipAspect() {
-    // One explicit override is remembered per video; cycle back to automatic.
-    const modes = [PIP_WIDE, PIP_TALL, PIP_SQUARE];
-    const automatic = pipSizeKey(autoPipRatio);
-    const ordered = modes.filter((ratio) => pipSizeKey(ratio) !== automatic).concat(modes.filter((ratio) => pipSizeKey(ratio) === automatic));
-    const nextRatio = manualPipRatio === undefined ? ordered[0] : ordered[ordered.indexOf(manualPipRatio) + 1];
+  function selectPipAspect(nextRatio: number | undefined) {
+    if (!pipVideoId) return;
     const next = { ...manualPipAspects };
     if (nextRatio === undefined) delete next[pipVideoId];
     else next[pipVideoId] = nextRatio;
     const bounded = Object.fromEntries(Object.entries(next).slice(-200));
     setManualPipAspects(bounded);
-    try { localStorage.setItem("ikahive-mini-aspects-v3", JSON.stringify(bounded)); } catch { /* session still works */ }
+    try { localStorage.setItem(PIP_ASPECT_PREF_KEY, JSON.stringify(bounded)); } catch { /* session still works */ }
+  }
+
+  function savePipPreferences(preset: PipPreset) {
+    try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ width: preferredPipWidth.current, corner: pipCornerRef.current, preset })); } catch { /* session still works */ }
+  }
+
+  function togglePipSize() {
+    const next = nextPipPreset(pipPreset);
+    setPipPreset(next);
+    savePipPreferences(next);
   }
 
   // Query once per video, also while a manual choice is active. Never reload
@@ -537,7 +554,7 @@ export function MobileView({
         PIP_ASPECT_CACHE.set(pipVideoId, ratio);
         setDetectedPipAspect({ id: pipVideoId, ratio });
       })
-      .catch(() => { /* manual ratio toggle remains available */ })
+      .catch(() => { /* use the safe title/default fallback; manual settings remain available */ })
       .finally(() => window.clearTimeout(timeout));
     return () => { controller.abort(); window.clearTimeout(timeout); };
   }, [stickyPlayer, pipVideoId]);
@@ -570,6 +587,7 @@ export function MobileView({
     node.style.setProperty("--ikahive-mini-chrome-height", `${pipChromeHeight(rect.width, rect.layout)}px`);
     node.toggleAttribute("data-pip-side", rect.layout === "side");
     node.toggleAttribute("data-pip-compact", rect.layout !== "side" && rect.width < PIP_COMPACT_WIDTH);
+    node.toggleAttribute("data-pip-tight", rect.layout !== "side" && rect.width >= PIP_COMPACT_WIDTH && rect.width < PIP_FULL_TITLE_WIDTH);
   }
 
   function schedulePip(rect: PipRect) {
@@ -586,15 +604,18 @@ export function MobileView({
     pipAnimationRef.current = null;
   }
 
-  function rememberPip(rect: PipRect) {
+  function rememberPip(rect: PipRect, resized = false) {
     const bounds = currentPipBounds();
     const fraction = pipWidthFraction(rect, bounds, pipRatio);
-    if (fraction !== null) preferredPipWidth.current[pipWidthKey] = fraction;
+    if (resized && fraction !== null) {
+      preferredPipWidth.current[pipWidthKey] = fraction;
+      setPipPreset("custom");
+    }
     pipCornerRef.current = {
       right: rect.x + rect.width / 2 >= (bounds.left + bounds.right) / 2,
       bottom: rect.y + pipHeight(rect.width, pipRatio, rect.layout) / 2 >= (bounds.top + bounds.bottom) / 2,
     };
-    try { localStorage.setItem(PIP_PREF_KEY, JSON.stringify({ width: preferredPipWidth.current, corner: pipCornerRef.current })); } catch { /* session still works */ }
+    savePipPreferences(resized ? "custom" : pipPreset);
   }
 
   function releasePipPointers() {
@@ -616,9 +637,14 @@ export function MobileView({
     const rect = pipRectRef.current;
     if (!rect || !gesture) { releasePipPointers(); return; }
     paintPip(rect);
+    if (event.type === "pointerup" && gesture.kind === "resize" && !gesture.moved && !gesture.resized && pipPointsRef.current.size === 0) {
+      releasePipPointers();
+      togglePipSize();
+      return;
+    }
     if (event.type === "pointerup" && pipPointsRef.current.size === 1) {
       const [[id, point]] = [...pipPointsRef.current.entries()];
-      pipGestureRef.current = { pointerId: id, kind: "move", startX: point.x, startY: point.y, rect, moved: true };
+      pipGestureRef.current = { pointerId: id, kind: "move", startX: point.x, startY: point.y, rect, moved: true, resized: gesture.resized };
       return;
     }
     releasePipPointers();
@@ -628,7 +654,7 @@ export function MobileView({
       node.style.transition = "left 150ms ease-out, top 150ms ease-out";
     }
     paintPip(finalRect);
-    if (gesture.moved) rememberPip(finalRect);
+    if (gesture.moved) rememberPip(finalRect, Boolean(gesture.resized));
 
   }
 
@@ -638,7 +664,12 @@ export function MobileView({
     const sync = () => {
       const bounds = readPipBounds();
       pipBoundsRef.current = bounds;
-      const rect = preferredPipRect(bounds, pipRatio, preferredPipWidth.current[pipWidthKey], pipCornerRef.current, pipRectRef.current?.layout);
+      const rect = preferredPipRect(
+        bounds, pipRatio,
+        pipPreset === "custom" ? preferredPipWidth.current[pipWidthKey] : null,
+        pipCornerRef.current, pipRectRef.current?.layout,
+        pipPreset === "compact" ? "compact" : "standard",
+      );
       setMiniFits(Boolean(rect));
       // Keep the requested mode when a split-screen/rotation temporarily makes
       // a 200px YouTube viewport impossible. Restore it once space returns.
@@ -668,10 +699,11 @@ export function MobileView({
       if (node) {
         for (const property of ["left", "top", "width", "height", "transition", "--ikahive-mini-video-height", "--ikahive-mini-chrome-height"]) node.style.removeProperty(property);
         node.removeAttribute("data-pip-compact");
+        node.removeAttribute("data-pip-tight");
         node.removeAttribute("data-pip-side");
       }
     };
-  }, [miniRequested, miniPlayer, stickyPlayer, cinema, pipRatio, pipWidthKey]);
+  }, [miniRequested, miniPlayer, stickyPlayer, cinema, pipRatio, pipWidthKey, pipPreset]);
 
   useLayoutEffect(() => {
     if (!stickyPlayer || miniPlayer || cinema) return;
@@ -731,7 +763,7 @@ export function MobileView({
     const current = pipRectRef.current ?? rect;
     const metrics = pinchMetrics(pipPointsRef.current);
     if (metrics) {
-      pipGestureRef.current = { pointerId: event.pointerId, kind: "pinch", startX: metrics.x, startY: metrics.y, distance: metrics.distance, rect: current, moved: true };
+      pipGestureRef.current = { pointerId: event.pointerId, kind: "pinch", startX: metrics.x, startY: metrics.y, distance: metrics.distance, rect: current, moved: true, resized: active?.resized };
     } else {
       pipGestureRef.current = { pointerId: event.pointerId, kind, startX: event.clientX, startY: event.clientY, rect: current, moved: false };
     }
@@ -748,6 +780,7 @@ export function MobileView({
       if (!metrics || !gesture.distance) return;
       const width = gesture.rect.width * metrics.distance / gesture.distance;
       const fitted = clampPipRect({ ...gesture.rect, width }, bounds, pipRatio);
+      if (Math.abs(fitted.width - gesture.rect.width) >= 1) gesture.resized = true;
       schedulePip(clampPipRect({
         ...fitted,
         x: metrics.x - (gesture.startX - gesture.rect.x) * fitted.width / gesture.rect.width,
@@ -765,7 +798,9 @@ export function MobileView({
       schedulePip(clampPipRect({ ...gesture.rect, x: gesture.rect.x + dx, y: gesture.rect.y + dy }, bounds, pipRatio));
     } else {
       const delta = (dx + dy * pipRatio) / (1 + pipRatio * pipRatio);
-      schedulePip(resizePip(gesture.rect, gesture.rect.width - delta, bounds, pipRatio));
+      const next = resizePip(gesture.rect, gesture.rect.width - delta, bounds, pipRatio);
+      if (Math.abs(next.width - gesture.rect.width) >= 1) gesture.resized = true;
+      schedulePip(next);
     }
   }
 
@@ -883,10 +918,11 @@ export function MobileView({
               <button
                 type="button"
                 data-pip-resize=""
-                aria-label="미니 플레이어 크기 조절"
-                title="손잡이를 끌어 크기 조절"
+                aria-label={pipPreset === "standard" ? "팝업 작게 보기" : "팝업 표준 크기"}
+                title={pipPreset === "standard" ? "작게 보기 · 길이를 직접 조절하려면 끌기" : "표준 크기 · 길이를 직접 조절하려면 끌기"}
                 className="ikahive-pip-button cursor-nwse-resize select-none text-slate-200"
                 style={{ touchAction: "none" }}
+                onClick={(event) => { if (event.detail === 0) togglePipSize(); }}
                 onKeyDown={(event) => {
                   const rect = pipRectRef.current;
                   if (!rect) return;
@@ -896,12 +932,11 @@ export function MobileView({
                   event.stopPropagation();
                   const next = resizePip(rect, rect.width + delta, currentPipBounds(), pipRatio);
                   paintPip(next);
-                  rememberPip(next);
-
+                  if (Math.abs(next.width - rect.width) >= 1) rememberPip(next, true);
                 }}
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                  <path d="M5 10V5h5M5 5l7 7m7 2v5h-5m5 0-7-7" strokeLinecap="round" strokeLinejoin="round" />
+                  {pipPreset === "standard" ? <path d="M4 9h5V4M4 4l5 5m6 11v-5h5m-5 0 5 5" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M5 10V5h5M5 5l7 7m7 2v5h-5m5 0-7-7" strokeLinecap="round" strokeLinejoin="round" />}
                 </svg>
               </button>
               <button
@@ -935,13 +970,12 @@ export function MobileView({
                 <span className="h-1 w-10 max-w-full rounded-full bg-slate-400 shadow-sm" />
                 <span className="max-w-full truncate px-1 text-sm font-medium text-slate-100">{playing.title}</span>
               </button>
-              <button type="button" aria-label={`화면 비율 전환 · ${pipAspectLabel} (가로 / 세로 / 정사각형 / 자동)`} title={`화면 비율: ${pipAspectLabel} · 눌러 전환`} onClick={togglePipAspect} className="ikahive-pip-button">
+              <button type="button" aria-label="전체화면" title="전체화면" onClick={() => { cinemaReturnToMini.current = true; setMiniPlayer(false); setCinemaMode(true); }} className="ikahive-pip-button">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                  {pipWidthKey === "tall" ? <rect x="7" y="3" width="10" height="18" rx="2" /> : pipWidthKey === "square" ? <rect x="5" y="5" width="14" height="14" rx="2" /> : <rect x="3" y="7" width="18" height="10" rx="2" />}
-                  {manualPipRatio === undefined ? <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" /> : null}
+                  <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <button type="button" aria-label="플레이어 확대" title="일반 플레이어" onClick={() => setMiniPlayer(false)} className="ikahive-pip-button text-white">
+              <button type="button" aria-label="일반 플레이어로 돌아가기" title="일반 플레이어" onClick={() => setMiniPlayer(false)} className="ikahive-pip-button text-white">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <rect x="4" y="4" width="16" height="16" rx="2" />
                   <path d="M9 15l6-6m-5 0h5v5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1023,6 +1057,7 @@ export function MobileView({
                 aria-pressed={miniRequested}
                 data-popup-pending={miniRequested && !miniFits ? "" : undefined}
                 onClick={() => {
+                  cinemaReturnToMini.current = false;
                   setCinemaMode(false);
                   if (miniRequested && !miniFits) setMiniPlayer(false);
                   else setMiniPlayer(true);
@@ -1040,7 +1075,17 @@ export function MobileView({
                 aria-label={cinema ? "전체화면 종료" : "전체화면"}
                 title={cinema ? "전체화면 종료" : "전체화면"}
                 aria-pressed={cinema}
-                onClick={() => { setMiniPlayer(false); setCinemaMode((value) => !value); }}
+                onClick={() => {
+                  if (cinema) {
+                    setCinemaMode(false);
+                    setMiniPlayer(cinemaReturnToMini.current);
+                    cinemaReturnToMini.current = false;
+                  } else {
+                    cinemaReturnToMini.current = false;
+                    setMiniPlayer(false);
+                    setCinemaMode(true);
+                  }
+                }}
                 className="ikahive-mobile-playback-button"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -1064,6 +1109,25 @@ export function MobileView({
                 onSeek={onSeekTimestamp}
               />
               </div>
+              <details key={pipVideoId} className="ikahive-pip-settings">
+                <summary>
+                  <span>팝업 설정</span>
+                  <span className="ikahive-pip-settings-state">{pipAspectLabel}</span>
+                </summary>
+                <div className="ikahive-pip-settings-options" role="group" aria-label="이 영상의 팝업 비율">
+                  {([
+                    [undefined, "자동 맞춤"],
+                    [PIP_WIDE, "가로 16:9"],
+                    [PIP_TALL, "세로 9:16"],
+                    [PIP_SQUARE, "정사각형 1:1"],
+                  ] as const).map(([ratio, label]) => (
+                    <button key={label} type="button" aria-pressed={manualPipRatio === ratio} onClick={() => selectPipAspect(ratio)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p>자동 맞춤을 권장합니다. 영상 비율이 맞지 않을 때만 변경하세요. 이 영상에만 적용됩니다.</p>
+              </details>
               <div
                 className={`transition-opacity duration-200 ${
                   regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"

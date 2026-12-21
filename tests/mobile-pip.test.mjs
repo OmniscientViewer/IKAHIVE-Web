@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip, pipVideoWidth, pipWidthFraction, regularWatchLayout, PIP_SIDE_WIDTH } from "../app/mobile-pip-layout.ts";
+import { PIP_WIDE, PIP_TALL, PIP_SQUARE, PIP_EDGE, PIP_CHROME, PIP_COMPACT_CHROME, PIP_COMPACT_WIDTH, pipChromeHeight, preferredPipRect, validAspect, pipHeight, pipVideoHeight, clampPipRect, maxPipWidth, resizePip, snapPip, pipVideoWidth, pipWidthFraction, regularWatchLayout, PIP_SIDE_WIDTH, automaticPipRatio, nextPipPreset } from "../app/mobile-pip-layout.ts";
 import { parseMobileAspect } from "../app/api/mobile-aspect/aspect.ts";
 
 const id = "abcdefghijk";
@@ -44,8 +44,8 @@ test("portrait window changes actual video height proportionally", () => {
 
 // Stage 3: compact title row, split-screen fallback, fold/flip/phone resize.
 test("toolbar grows only for narrow popups", () => {
-  assert.equal(pipChromeHeight(299),PIP_COMPACT_CHROME);
-  assert.equal(pipChromeHeight(300),PIP_CHROME);
+  assert.equal(pipChromeHeight(PIP_COMPACT_WIDTH-1),PIP_COMPACT_CHROME);
+  assert.equal(pipChromeHeight(PIP_COMPACT_WIDTH),PIP_CHROME);
 });
 test("tiny viewport suspends popup, then restores remembered corner", () => {
   const corner={right:true,bottom:true};
@@ -114,4 +114,74 @@ test("regular wide watch fits its side rails and uses available video height", (
   assert.equal(layout.stageWidth-layout.videoWidth,184);
   assert.equal(regularWatchLayout({left:8,top:8,right:382,bottom:772}),null);
   assert.equal(regularWatchLayout({left:8,top:8,right:360,bottom:240}),null);
+});
+
+test("automatic wins by default; confirmed formats outrank title guesses", () => {
+  assert.equal(automaticPipRatio(undefined, "일반 Berriz Live"), PIP_WIDE);
+  assert.equal(automaticPipRatio(undefined, "세로형 직캠"), PIP_TALL);
+  assert.equal(automaticPipRatio(undefined, "vertical video"), PIP_TALL);
+  assert.equal(automaticPipRatio(undefined, "정사각형 영상"), PIP_SQUARE);
+  assert.equal(automaticPipRatio(PIP_WIDE, "세로형 직캠"), PIP_WIDE);
+  assert.equal(automaticPipRatio(PIP_TALL, "일반 영상"), PIP_TALL);
+  assert.equal(automaticPipRatio(4/3, "일반 영상"), 4/3);
+  assert.equal(automaticPipRatio(NaN, "일반 영상"), PIP_WIDE);
+});
+test("one-tap size control has two presets and a predictable custom reset", () => {
+  assert.equal(nextPipPreset("standard"), "compact");
+  assert.equal(nextPipPreset("compact"), "standard");
+  assert.equal(nextPipPreset("custom"), "standard");
+});
+test("typical phone: compact is materially smaller, same ratio and top-right anchor", () => {
+  const b={left:8,top:8,right:385,bottom:780};
+  for (const ratio of [PIP_WIDE, PIP_TALL, PIP_SQUARE, 4/3]) {
+    const corner={right:true,bottom:false};
+    const standard=preferredPipRect(b,ratio,null,corner,"top","standard");
+    const compact=preferredPipRect(b,ratio,null,corner,"top","compact");
+    assert.ok(standard && compact);
+    assert.ok(pipVideoWidth(compact.width,compact.layout)<pipVideoWidth(standard.width,standard.layout));
+    assert.ok(pipHeight(compact.width,ratio,compact.layout)<=pipHeight(standard.width,ratio,standard.layout));
+    for (const r of [standard,compact]) {
+      assert.equal(r.x+r.width,b.right);
+      assert.equal(r.y,b.top);
+      assert.ok(pipVideoHeight(r.width,ratio,r.layout)>=200);
+      assert.ok(r.y+pipHeight(r.width,ratio,r.layout)<=b.bottom+1e-7);
+    }
+  }
+});
+test("default portrait budget reserves browsing space when the minimum allows", () => {
+  const b={left:8,top:8,right:385,bottom:780};
+  const r=preferredPipRect(b,PIP_TALL,null,{right:true,bottom:false});
+  assert.ok(r);
+  assert.ok(pipHeight(r.width,PIP_TALL,r.layout)<(b.bottom-b.top)*0.8);
+});
+test("both size presets fit across rotation, split-screen and safe-area bounds", () => {
+  for(const width of [280,320,360,393,412,480,600,768,840,1024,1280]) {
+    for(const height of [260,300,320,350,390,430,640,852,900,1200]) {
+      for(const ratio of [0.35,PIP_WIDE,PIP_SQUARE,4/3,PIP_TALL,2.5]) {
+        const b={left:12,top:18,right:width-16,bottom:height-84};
+        for(const corner of [{right:true,bottom:false},{right:false,bottom:true}]) {
+          for (const preset of ["standard","compact"]) {
+            const r=preferredPipRect(b,ratio,null,corner,"top",preset);
+            if(!r) continue;
+            assert.ok(r.x>=b.left && r.y>=b.top);
+            assert.ok(r.x+r.width<=b.right+1e-7);
+            assert.ok(r.y+pipHeight(r.width,ratio,r.layout)<=b.bottom+1e-7);
+            assert.ok(pipVideoHeight(r.width,ratio,r.layout)>=200);
+            assert.ok(pipVideoWidth(r.width,r.layout)>=200);
+          }
+        }
+      }
+    }
+  }
+});
+test("custom fraction is preserved even when switching a preset across rotation", () => {
+  const corner={right:false,bottom:true};
+  const portrait={left:8,top:8,right:382,bottom:772};
+  const landscape={left:8,top:8,right:748,bottom:240};
+  const custom=preferredPipRect(portrait,PIP_WIDE,0.86,corner,"top");
+  const rotated=preferredPipRect(landscape,PIP_WIDE,pipWidthFraction(custom,portrait,PIP_WIDE),corner,custom.layout);
+  const restored=preferredPipRect(portrait,PIP_WIDE,pipWidthFraction(rotated,landscape,PIP_WIDE),corner,rotated.layout);
+  assert.ok(Math.abs(restored.width-custom.width)<1e-7);
+  assert.equal(restored.x,portrait.left);
+  assert.ok(Math.abs(restored.y+pipHeight(restored.width,PIP_WIDE,restored.layout)-portrait.bottom)<1e-7);
 });
