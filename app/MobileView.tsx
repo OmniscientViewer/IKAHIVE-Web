@@ -123,6 +123,7 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
 
 // The chrome sits outside the cross-origin video. Its height is included in
 // placement/size calculations so neither controls nor the video leave the viewport.
+// IKAHIVE V4.1: mini controls remain visible; no auto-hide timer.
 const PIP_CHROME = 36;
 const PIP_EDGE = 10;
 const PIP_MARGIN = 8;
@@ -402,8 +403,6 @@ export function MobileView({
   const pipRectRef = useRef<PipRect | null>(null);
   const pipGestureRef = useRef<PipGesture | null>(null);
   const pipPointsRef = useRef(new Map<number, PipPoint>());
-  const pipChromeTimer = useRef<number | null>(null);
-  const [pipChromeVisible, setPipChromeVisible] = useState(true);
   const [detectedPipAspect, setDetectedPipAspect] = useState<{ id: string; ratio: number } | null>(null);
   const [manualPipAspects, setManualPipAspects] = useState<Record<string, number>>({});
   const pipAnimationRef = useRef<number | null>(null);
@@ -534,7 +533,7 @@ export function MobileView({
     const bounded = Object.fromEntries(Object.entries(next).slice(-200));
     setManualPipAspects(bounded);
     try { localStorage.setItem("ikahive-mini-aspects-v3", JSON.stringify(bounded)); } catch { /* session still works */ }
-    revealPipChrome();
+
   }
 
   // Start the existing best-effort aspect lookup as soon as playback opens.
@@ -565,23 +564,6 @@ export function MobileView({
       .finally(() => window.clearTimeout(timeout));
     return () => { controller.abort(); window.clearTimeout(timeout); };
   }, [stickyPlayer, pipVideoId, manualPipAspects]);
-
-  function revealPipChrome() {
-    if (pipChromeTimer.current !== null) window.clearTimeout(pipChromeTimer.current);
-    setPipChromeVisible(true);
-    pipChromeTimer.current = window.setTimeout(() => {
-      pipChromeTimer.current = null;
-      if (!pipGestureRef.current && !(pipWindowRef.current?.contains(document.activeElement) && document.activeElement?.matches(":focus-visible"))) setPipChromeVisible(false);
-    }, 1500);
-  }
-
-  useEffect(() => {
-    if (miniPlayer && stickyPlayer) revealPipChrome();
-    return () => {
-      if (pipChromeTimer.current !== null) window.clearTimeout(pipChromeTimer.current);
-      pipChromeTimer.current = null;
-    };
-  }, [miniPlayer, stickyPlayer, pipVideoId]);
 
   function paintPip(rect: PipRect) {
     pipRectRef.current = rect;
@@ -648,7 +630,7 @@ export function MobileView({
     }
     paintPip(finalRect);
     if (gesture.moved) rememberPip(finalRect);
-    revealPipChrome();
+
   }
 
   useLayoutEffect(() => {
@@ -718,7 +700,7 @@ export function MobileView({
     } else {
       pipGestureRef.current = { pointerId: event.pointerId, kind, startX: event.clientX, startY: event.clientY, rect: current, moved: false };
     }
-    revealPipChrome();
+
   }
 
   function movePipGesture(event: PointerEvent<HTMLDivElement>) {
@@ -855,7 +837,7 @@ export function MobileView({
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
               : miniPlayer
-                ? `fixed z-50 flex flex-col rounded-xl px-[10px] pb-[10px] ${pipChromeVisible ? "bg-[#11131F] shadow-2xl ring-1 ring-white/20" : "bg-transparent"}`
+                ? "fixed z-50 flex flex-col rounded-xl bg-[#11131F] px-[10px] pb-[10px] shadow-2xl ring-1 ring-white/20"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           style={cinema || miniPlayer ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
@@ -864,8 +846,6 @@ export function MobileView({
           onPointerUp={miniPlayer ? finishPipGesture : undefined}
           onPointerCancel={miniPlayer ? finishPipGesture : undefined}
           onLostPointerCapture={miniPlayer ? finishPipGesture : undefined}
-          onFocusCapture={miniPlayer ? revealPipChrome : undefined}
-          onBlurCapture={miniPlayer ? revealPipChrome : undefined}
         >
           {miniPlayer ? (
             <div data-pip-drag="top" className="flex h-9 shrink-0 items-center text-white" style={{ touchAction: "none" }}>
@@ -874,9 +854,7 @@ export function MobileView({
                 data-pip-resize=""
                 aria-label="미니 플레이어 크기 조절"
                 title="왼쪽 위 모서리를 끌어 크기 조절"
-                tabIndex={pipChromeVisible ? 0 : -1}
-                aria-hidden={!pipChromeVisible}
-                className={`flex h-9 w-9 shrink-0 cursor-nwse-resize select-none items-center justify-center text-slate-200 transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}
+                className="flex h-9 w-9 shrink-0 cursor-nwse-resize select-none items-center justify-center text-slate-200"
                 style={{ touchAction: "none" }}
                 onKeyDown={(event) => {
                   const rect = pipRectRef.current;
@@ -888,7 +866,7 @@ export function MobileView({
                   const next = resizePip(rect, rect.width + delta, getPipBounds(), pipRatio);
                   paintPip(next);
                   rememberPip(next);
-                  revealPipChrome();
+
                 }}
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -898,9 +876,8 @@ export function MobileView({
               <button
                 type="button"
                 data-pip-grip=""
-                aria-label="미니 플레이어 조작 버튼 표시 및 이동"
+                aria-label="미니 플레이어 이동"
                 title="테두리 또는 손잡이를 잡고 이동 · 두 손가락으로 크기 조절"
-                onClick={revealPipChrome}
                 onKeyDown={(event) => {
                   if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
                   event.preventDefault();
@@ -919,26 +896,26 @@ export function MobileView({
                   }, bounds, pipRatio);
                   paintPip(next);
                   rememberPip(next);
-                  revealPipChrome();
+
                 }}
                 className="flex h-full min-w-0 flex-1 cursor-grab flex-col items-center justify-center gap-1 select-none active:cursor-grabbing"
                 style={{ touchAction: "none" }}
               >
                 <span className="h-1 w-10 max-w-full rounded-full bg-slate-400 shadow-sm" />
-                <span className={`max-w-full truncate px-1 text-[10px] text-slate-300 transition-opacity duration-200 ${pipChromeVisible ? "" : "opacity-0"}`}>{playing.title}</span>
+                <span className="max-w-full truncate px-1 text-[10px] text-slate-300">{playing.title}</span>
               </button>
-              <button type="button" aria-label="화면 비율 전환 (자동 / 가로 / 세로)" title={nextPipRatio === undefined ? "자동 비율로" : nextPipRatio === PIP_TALL ? "세로 화면으로" : "가로 화면으로"} onClick={togglePipAspect} tabIndex={pipChromeVisible ? 0 : -1} aria-hidden={!pipChromeVisible} className={`flex h-9 w-9 shrink-0 items-center justify-center transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}>
+              <button type="button" aria-label="화면 비율 전환 (자동 / 가로 / 세로)" title={nextPipRatio === undefined ? "자동 비율로" : nextPipRatio === PIP_TALL ? "세로 화면으로" : "가로 화면으로"} onClick={togglePipAspect} className="flex h-9 w-9 shrink-0 items-center justify-center">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   {pipRatio > 1 ? <rect x="7" y="3" width="10" height="18" rx="2" /> : <rect x="3" y="7" width="18" height="10" rx="2" />}
                   {manualPipRatio === undefined ? <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" /> : null}
                 </svg>
               </button>
-              <button type="button" aria-label="플레이어 확대" title="일반 플레이어" onClick={() => setMiniPlayer(false)} tabIndex={pipChromeVisible ? 0 : -1} aria-hidden={!pipChromeVisible} className={`flex h-9 w-9 shrink-0 items-center justify-center text-white transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}>
+              <button type="button" aria-label="플레이어 확대" title="일반 플레이어" onClick={() => setMiniPlayer(false)} className="flex h-9 w-9 shrink-0 items-center justify-center text-white">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} tabIndex={pipChromeVisible ? 0 : -1} aria-hidden={!pipChromeVisible} className={`flex h-9 w-9 shrink-0 items-center justify-center text-white transition-opacity duration-200 ${pipChromeVisible ? "" : "pointer-events-none opacity-0"}`}>
+              <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} className="flex h-9 w-9 shrink-0 items-center justify-center text-white">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
                 </svg>
