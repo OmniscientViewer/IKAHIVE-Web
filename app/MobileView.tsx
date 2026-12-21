@@ -310,7 +310,6 @@ export function MobileView({
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
   const [miniPlayer, setMiniPlayer] = useState(false);
-  const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
@@ -324,7 +323,7 @@ export function MobileView({
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
-  const regularChromeVisible = playerChromeVisible || regularDetailsOpen;
+  const regularChromeVisible = playerChromeVisible;
   const shortsChromeVisible = playerChromeVisible || shortsDetailsOpen || shortsCommentsOpen;
   const listVideos = videos;
   const listNotices = notices;
@@ -394,7 +393,6 @@ export function MobileView({
   const filterCount = activeFilters.length;
 
   useEffect(() => {
-    setRegularDetailsOpen(false);
     setShortsDetailsOpen(false);
     setShortsCommentsOpen(false);
   }, [playing?.video_id]);
@@ -695,17 +693,6 @@ export function MobileView({
             <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
               <button
                 type="button"
-                aria-label="상세 설명"
-                aria-pressed={regularDetailsOpen}
-                title="상세 설명"
-                onClick={() => setRegularDetailsOpen((open) => !open)}
-                className={`player-fav-btn ${regularDetailsOpen ? "is-active" : ""}`}
-              >
-                ⋮
-                <span className="fav-star-tip">상세 설명</span>
-              </button>
-              <button
-                type="button"
                 aria-label="좋아요"
                 title="좋아요"
                 onClick={() => onToggleFavorite(playing.video_id)}
@@ -770,7 +757,7 @@ export function MobileView({
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
-                detailsOpen={regularDetailsOpen}
+                detailsOpen={false}
                 watchLayout
                 onGroup={onGroup}
                 onMember={onMember}

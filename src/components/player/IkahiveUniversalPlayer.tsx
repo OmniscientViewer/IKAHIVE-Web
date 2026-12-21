@@ -26,6 +26,13 @@ function postYoutubeCommand(frame: HTMLIFrameElement | null, func: string, args:
   frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
 }
 
+function formatClock(seconds: number) {
+  const total = Math.max(0, Math.floor(seconds || 0));
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
 function parseYoutubeMessage(data: unknown): YoutubeMessage | null {
   if (!data) return null;
   if (typeof data === "string") {
@@ -79,6 +86,9 @@ export const IkahiveUniversalPlayer = forwardRef<
   const videoIdRef = useRef(videoId);
   videoIdRef.current = videoId;
   const [jump, setJump] = useState<{ videoId: string; start: number; nonce: number } | null>(null);
+  const [shortsPaused, setShortsPaused] = useState(true);
+  const [shortsTime, setShortsTime] = useState(0);
+  const [shortsDuration, setShortsDuration] = useState(0);
   if (startVideoRef.current !== videoId) {
     startVideoRef.current = videoId;
     startRef.current = Math.max(0, Math.floor(startAt || 0));
@@ -94,6 +104,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     enablejsapi: "1",
     iv_load_policy: "3",
     cc_load_policy: "0",
+    ...(shorts ? { controls: "0" } : {}),
   });
   if (origin) params.set("origin", origin);
   if (start > 0) params.set("start", String(start));
@@ -119,6 +130,9 @@ export const IkahiveUniversalPlayer = forwardRef<
     durationRef.current = 0;
     pausedRef.current = true;
     lastStateRef.current = -1;
+    setShortsPaused(true);
+    setShortsTime(startRef.current);
+    setShortsDuration(0);
   }, [videoId]);
 
   useEffect(() => {
@@ -149,8 +163,14 @@ export const IkahiveUniversalPlayer = forwardRef<
         state = payload.info;
       }
       if (payload.event === "infoDelivery" && payload.info && typeof payload.info === "object") {
-        if (typeof payload.info.currentTime === "number") timeRef.current = payload.info.currentTime;
-        if (typeof payload.info.duration === "number") durationRef.current = payload.info.duration;
+        if (typeof payload.info.currentTime === "number") {
+          timeRef.current = payload.info.currentTime;
+          setShortsTime(payload.info.currentTime);
+        }
+        if (typeof payload.info.duration === "number") {
+          durationRef.current = payload.info.duration;
+          setShortsDuration(payload.info.duration);
+        }
         if (typeof payload.info.playerState === "number") state = payload.info.playerState;
         onTimeUpdateRef.current?.(timeRef.current, durationRef.current);
       }
@@ -160,13 +180,16 @@ export const IkahiveUniversalPlayer = forwardRef<
         lastStateRef.current = state;
         if (state === 1) {
           pausedRef.current = false;
+          setShortsPaused(false);
           onPlayRef.current?.();
           if (previous === 0) onRestartRef.current?.();
         } else if (state === 2) {
           pausedRef.current = true;
+          setShortsPaused(true);
           onPauseRef.current?.();
         } else if (state === 0) {
           pausedRef.current = true;
+          setShortsPaused(true);
           onEndedRef.current?.();
         }
       }
@@ -180,11 +203,14 @@ export const IkahiveUniversalPlayer = forwardRef<
     };
   }, [videoId, src]);
 
+  const shortsProgress = shortsDuration > 0 ? Math.min(100, (shortsTime / shortsDuration) * 100) : 0;
+  const shortsOverlayVisible = shortsPaused;
+
   return (
     <div
-      className={`ikahive-universal-player relative overflow-hidden bg-black ${
+      className={`ikahive-universal-player group relative overflow-hidden bg-black ${
         shorts
-          ? "flex h-full w-full items-center justify-center [container-type:size]"
+          ? "is-shorts flex h-full w-full items-center justify-center [container-type:size]"
           : "aspect-video h-full w-full"
       }`}
     >
@@ -198,13 +224,64 @@ export const IkahiveUniversalPlayer = forwardRef<
         <iframe
           key={`${videoId}-${activeJump?.nonce ?? 0}`}
           ref={frameRef}
-          className="h-full w-full"
+          className={shorts ? "shorts-embed-frame" : "h-full w-full"}
           src={src}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
+        {shorts ? (
+          <div
+            className={`shorts-status-overlay pointer-events-none absolute inset-0 z-10 transition-opacity duration-200 ${
+              shortsOverlayVisible
+                ? "opacity-100"
+                : "opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+            }`}
+          >
+            <div
+              className={`absolute top-0 right-0 left-0 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent px-3 py-2.5 ${
+                shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
+              }`}
+            >
+              <button
+                type="button"
+                aria-label={shortsPaused ? "재생" : "일시정지"}
+                title={shortsPaused ? "재생" : "일시정지"}
+                onClick={() => {
+                  if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
+                  else postYoutubeCommand(frameRef.current, "pauseVideo");
+                }}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white"
+              >
+                {shortsPaused ? "▶" : "❚❚"}
+              </button>
+              <span className="text-[11px] font-medium text-white/85">
+                {formatClock(shortsTime)} / {formatClock(shortsDuration)}
+              </span>
+            </div>
+            <button
+              type="button"
+              aria-label="재생 위치"
+              className={`absolute right-0 bottom-0 left-0 h-3 ${
+                shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
+              }`}
+              onClick={(event) => {
+                if (shortsDuration <= 0) return;
+                const rect = event.currentTarget.getBoundingClientRect();
+                const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+                const next = ratio * shortsDuration;
+                timeRef.current = next;
+                setShortsTime(next);
+                postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
+              }}
+            >
+              <span className="absolute right-0 bottom-0 left-0 h-1 bg-white/25">
+                <span className="block h-full bg-white" style={{ width: `${shortsProgress}%` }} />
+              </span>
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );

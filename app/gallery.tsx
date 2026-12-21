@@ -2099,7 +2099,6 @@ export function Gallery({
   );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
-  const [regularDetailsOpen, setRegularDetailsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
   const [playerChromeVisible, setPlayerChromeVisible] = useState(true);
@@ -2476,7 +2475,6 @@ export function Gallery({
   useEffect(() => {
     setShortsDetailsOpen(false);
     setShortsCommentsOpen(false);
-    setRegularDetailsOpen(false);
     setShortsStarted(false);
     setShortsMetaVisible(false);
     setPlayerChromeVisible(true);
@@ -2492,7 +2490,7 @@ export function Gallery({
       const frame = playerHostRef.current?.querySelector("iframe");
       if (frame) frame.style.pointerEvents = "auto";
     };
-    if (!playing || !playerActive || regularDetailsOpen || shortsCommentsOpen) {
+    if (!playing || !playerActive || shortsCommentsOpen) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
       setPlayerChromeVisible(true);
       setPlayerHoverShield(false);
@@ -2546,7 +2544,7 @@ export function Gallery({
       window.removeEventListener("touchmove", revealChrome);
       setFrameInteractive(true);
     };
-  }, [playing, section, isMobileViewport, playerActive, regularDetailsOpen, shortsCommentsOpen]);
+  }, [playing, section, isMobileViewport, playerActive, shortsCommentsOpen]);
 
   useEffect(() => {
     if (!playing) return;
@@ -4338,7 +4336,7 @@ export function Gallery({
               >
                 <div className="flex max-md:w-full max-md:flex-col max-md:items-center md:flex-row md:items-center md:justify-center md:gap-4">
                 <div className="flex items-end gap-3 md:contents">
-                <div className="shorts-portrait-player relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0">
+                <div className="shorts-portrait-player group relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0">
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -4570,17 +4568,6 @@ export function Gallery({
                   <div className="cinema-action-rail col-start-2 row-start-1 flex shrink-0 flex-col items-center justify-end gap-2.5 self-end">
                     <button
                       type="button"
-                      aria-label="상세 설명"
-                      aria-pressed={regularDetailsOpen}
-                      title="상세 설명"
-                      onClick={() => setRegularDetailsOpen((open) => !open)}
-                      className={`player-fav-btn ${regularDetailsOpen ? "is-active" : ""}`}
-                    >
-                      ⋮
-                      <span className="fav-star-tip">상세 설명</span>
-                    </button>
-                    <button
-                      type="button"
                       aria-label="좋아요"
                       aria-pressed={favoriteSet.has(playing.video_id)}
                       title="좋아요"
@@ -4638,32 +4625,6 @@ export function Gallery({
                       <span className="fav-star-tip">다음 영상</span>
                     </button>
                   </div>
-                )}
-                {section === "shorts" || !regularDetailsOpen ? null : (
-                  <aside className="ml-3 flex h-full max-h-[520px] w-72 shrink-0 flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl lg:hidden">
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
-                      <button
-                        type="button"
-                        aria-label="상세 설명 닫기"
-                        title="닫기"
-                        onClick={() => setRegularDetailsOpen(false)}
-                        className="flex h-6 w-6 items-center justify-center rounded-full text-[12px] text-slate-300 transition hover:bg-white/10 hover:text-white"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                    <p className="text-xs leading-relaxed break-words whitespace-pre-line text-slate-300">
-                      {(playing.description ?? "").trim() ? (
-                        <DescriptionParser
-                          text={(playing.description ?? "").trim()}
-                          onSeek={(time) => universalPlayerRef.current?.seek(time)}
-                        />
-                      ) : (
-                        "등록된 상세 설명이 없습니다."
-                      )}
-                    </p>
-                  </aside>
                 )}
                 </div>
                 {section === "shorts" ? (

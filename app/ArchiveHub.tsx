@@ -61,9 +61,11 @@ export function getWinVideoTypeTooltip(item: WinVideoTooltipSource) {
 type AwardVideoTooltipSource = {
   title?: string | null;
   description?: string | null;
+  channel?: string | null;
   ceremony?: string;
   award?: string;
   work?: string;
+  source?: string;
 };
 
 const AWARD_ACCEPTANCE_PATTERN = /수상|소감|대상|본상|신인상|acceptance|speech|winner|trophy/i;
@@ -73,7 +75,8 @@ const AWARD_FANCAM_BEHIND_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam|비
 export function getAwardVideoTypeTooltip(item: AwardVideoTooltipSource) {
   const title = item.title ?? `${item.ceremony ?? ""} ${item.award ?? ""} ${item.work ?? ""}`;
   const description = item.description ?? "";
-  const haystack = `${title}\n${description}`;
+  const channel = item.channel ?? item.source ?? "";
+  const haystack = `${title}\n${description}\n${channel}`;
   if (AWARD_ACCEPTANCE_PATTERN.test(haystack)) return "Award Acceptance";
   if (AWARD_RED_CARPET_PATTERN.test(haystack)) return "Red Carpet";
   if (AWARD_FANCAM_BEHIND_PATTERN.test(haystack)) return "Award Fancam & Behind";
@@ -676,6 +679,7 @@ export function AwardsArchiveView({
   const needle = query.trim().toLowerCase();
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
+  const [awardFilter, setAwardFilter] = useState<"all" | "ceremony" | "show">("all");
   const awards = archive.awards
     .filter((item) => item.group === hubGroup)
     .filter((item) => (hubMember ? item.member === hubMember : !item.member))
@@ -692,12 +696,47 @@ export function AwardsArchiveView({
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, queryText);
     if (video) onPlay(video);
   };
+  const ceremonyCount = awards.length;
+  const showWinCount = shows.reduce((sum, item) => sum + (item.wins || 0), 0);
+  const trophyTotal = ceremonyCount + showWinCount;
+  const showTimeline = awardFilter === "all";
+  const showCeremonies = awardFilter !== "show";
+  const showMusicShows = awardFilter !== "ceremony" && !hubMember;
 
   return (
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
       <section className="hub-card">
-        <ArchiveSectionHead tone="award" title={hubMember ? `${hubMember} 커리어 약력` : `${hubGroup} 커리어 약력`} meta="최신순" />
+        <div className="hub-award-summary">
+          <ArchiveSectionHead tone="award" title="역대 수상 기록" meta="최신순" />
+          <p className="hub-award-badge">
+            통산 총 {trophyTotal}관왕 (시상식 {ceremonyCount} · 음방 1위 {showWinCount})
+          </p>
+          <div className="hub-award-filters" role="tablist" aria-label="역대 수상 기록 필터">
+            {(
+              [
+                ["all", "전체"],
+                ["ceremony", "시상식 수상"],
+                ["show", "음악방송 1위"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={awardFilter === id}
+                className={awardFilter === id ? "is-active" : ""}
+                onClick={() => setAwardFilter(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      {showTimeline ? (
+      <section className="hub-card">
+        <ArchiveSectionHead tone="award" title="역대 수상 기록" meta="최신순" />
         <ol className="hub-timeline">
           {timeline.map((item) => (
             <li key={`${item.date}-${item.text}`}>
@@ -708,7 +747,8 @@ export function AwardsArchiveView({
           ))}
         </ol>
       </section>
-      {!hubMember ? (
+      ) : null}
+      {showMusicShows ? (
         <section className="hub-card">
           <ArchiveSectionHead tone="award" title={`${hubGroup} 음방 1위`} meta="최신순" />
           <div className="hub-award-grid">
@@ -753,8 +793,9 @@ export function AwardsArchiveView({
           </div>
         </section>
       ) : null}
+      {showCeremonies ? (
       <section className="hub-card">
-        <ArchiveSectionHead tone="award" title={hubMember ? `${hubMember} 개인 수상` : `${hubGroup} 시상식 기록`} meta="최신순" />
+        <ArchiveSectionHead tone="award" title="역대 수상 기록" meta="최신순" />
         <div className="hub-award-grid">
           {awards.map((item) => {
             const video =
@@ -763,9 +804,11 @@ export function AwardsArchiveView({
             const hoverTitle = getAwardVideoTypeTooltip({
               title: video?.title ?? `${item.ceremony} ${item.award} ${item.work}`,
               description: video?.description ?? "",
+              channel: video?.channel ?? item.source,
               ceremony: item.ceremony,
               award: item.award,
               work: item.work,
+              source: item.source,
             });
             return (
             <article key={`${item.date}-${item.ceremony}-${item.award}-${item.group}-${item.member ?? "group"}`} className="hub-award-card">
@@ -800,6 +843,7 @@ export function AwardsArchiveView({
           })}
         </div>
       </section>
+      ) : null}
     </div>
   );
 }

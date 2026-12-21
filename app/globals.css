@@ -1921,6 +1921,15 @@ select {
   height: 100%;
 }
 
+.ikahive-universal-player.is-shorts .shorts-embed-frame {
+  position: absolute;
+  top: -56px;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 152px);
+}
+
 .live-replay-crop {
   position: relative;
   height: 100%;
@@ -3208,6 +3217,51 @@ select {
   width: 2.5rem;
   height: 1rem;
   flex: none;
+}
+
+.hub-award-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hub-award-summary .hub-card-head {
+  margin-bottom: 0;
+}
+
+.hub-award-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 9999px;
+  background: rgb(17 19 31 / 0.82);
+  padding: 0.35rem 0.75rem;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hub-award-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.hub-award-filters button {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.04);
+  padding: 0.35rem 0.8rem;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hub-award-filters button.is-active {
+  border-color: rgb(245 158 11 / 0.45);
+  background: rgb(245 158 11 / 0.14);
+  color: #fff;
 }
 
 .hub-award-grid {
