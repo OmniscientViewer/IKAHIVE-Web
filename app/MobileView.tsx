@@ -499,7 +499,7 @@ export function MobileView({
     // One explicit override is remembered per video; cycle back to automatic.
     const modes = [PIP_WIDE, PIP_TALL, PIP_SQUARE];
     const automatic = pipSizeKey(autoPipRatio);
-    const ordered = modes.filter((ratio) => pipSizeKey(ratio) !== automatic).concat(modes.filter((ratio) => pipSizeKey(ratio) === automatic));
+    const ordered = modes.filter((ratio) => pipSizeKey(ratio) !== automatic);
     const nextRatio = manualPipRatio === undefined ? ordered[0] : ordered[ordered.indexOf(manualPipRatio) + 1];
     const next = { ...manualPipAspects };
     if (nextRatio === undefined) delete next[pipVideoId];
