@@ -59,6 +59,12 @@ function compareHubDates(left: string, right: string, sort: SortOrder) {
   return sort === "oldest" ? delta : -delta;
 }
 
+function awardArtistSongLabel(artist: string, song: string | null | undefined) {
+  const work = (song ?? "").trim();
+  if (!work || work === artist) return artist;
+  return `${artist} · ${work}`;
+}
+
 export function getWinVideoTypeTooltip(item: WinVideoTooltipSource) {
   const title = item.title ?? item.song ?? "";
   const channel = item.channel ?? item.source ?? "";
@@ -857,7 +863,7 @@ export function AwardsArchiveView({
                     <span>출처: {item.source}</span>
                   </p>
                   <strong>
-                    {item.member ?? item.group} · {item.work}
+                    {awardArtistSongLabel(item.member ?? item.group, item.work)}
                   </strong>
                 </div>
               </button>
