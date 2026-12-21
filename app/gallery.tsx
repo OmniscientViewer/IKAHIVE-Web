@@ -707,7 +707,7 @@ export function PlayerInfoPanel({
   if (variant === "shorts") {
     return (
       <section
-        className={`w-full rounded-xl bg-white/[0.06] p-3.5 ${className ?? ""}`}
+        className={`w-full rounded-xl bg-white/[0.06] p-3.5 pb-3.5 ${className ?? ""}`}
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => event.stopPropagation()}
       >
@@ -754,7 +754,7 @@ export function PlayerInfoPanel({
     );
     return (
       <section
-        className={`mt-3 w-full rounded-xl bg-white/[0.06] p-3.5 ${className ?? ""}`}
+        className={`mt-3 w-full rounded-xl bg-white/[0.06] p-3.5 pb-3.5 ${className ?? ""}`}
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => event.stopPropagation()}
       >
@@ -2549,10 +2549,9 @@ export function Gallery({
   }, [playing, section, isMobileViewport, playerActive, regularDetailsOpen, shortsCommentsOpen]);
 
   useEffect(() => {
-    const pcPlayerOpen = Boolean(playing) && !isMobileViewport;
-    if (!pcPlayerOpen) return;
+    if (!playing) return;
     return lockBodyScroll();
-  }, [playing, isMobileViewport]);
+  }, [playing]);
 
   useEffect(() => {
     setLiveReplayPlaying(false);
@@ -3874,7 +3873,7 @@ export function Gallery({
   return (
     <>
     <div
-      className="relative box-border flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-clip bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
+      className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
@@ -4318,15 +4317,15 @@ export function Gallery({
 
       <main
         key={homeRefreshKey}
-        className={`relative z-10 mx-auto mt-6 box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
-          playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"
-        } ${homeRefreshKey ? "home-refresh-in" : ""}`}
+        className={`relative mx-auto mt-6 box-border w-full max-w-full flex-1 px-4 pt-0 pb-6 sm:px-6 ${
+          playing ? "z-[9999]" : "z-10"
+        } ${playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"} ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
         {viewingNotice ? (
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[60] flex h-[100dvh] items-center justify-center overflow-hidden bg-[#11131F] px-4">
+            <div className="shorts-portrait-modal fixed inset-0 z-[9999] flex h-[100dvh] items-center justify-center overflow-hidden bg-[#05070A]/95 px-4">
               <section
                 className="flex items-center justify-center gap-3"
                 aria-label="재생 중인 쇼츠"
@@ -4489,8 +4488,8 @@ export function Gallery({
             <div
               className={
                 section === "shorts"
-                  ? "cinema-player-modal fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#11131F] px-4 py-8"
-                  : `cinema-player-modal fixed inset-0 z-50 flex items-start overflow-x-auto overflow-y-auto overscroll-contain bg-[#11131F] p-4 ${
+                  ? "cinema-player-modal fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#05070A]/95 px-4 py-8"
+                  : `cinema-player-modal fixed inset-0 z-[9999] flex overflow-y-auto overscroll-contain bg-[#05070A]/95 ${
                       regularDetailsOpen ? "justify-start" : "justify-center"
                     }`
               }
@@ -4499,7 +4498,7 @@ export function Gallery({
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack mx-auto my-auto flex flex-col"
+                    : "cinema-player-stack mx-auto flex min-h-full flex-col justify-center px-4 py-6"
                 }
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
@@ -4517,14 +4516,14 @@ export function Gallery({
                   className={`overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[var(--shadow-card)] ${
                     section === "shorts"
                       ? ""
-                      : "cinema-player-frame w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px]"
+                      : "cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] max-h-[62dvh]"
                   }`}
                   aria-label="재생 중인 영상"
                 >
                   <div
                     ref={liveReplay ? undefined : playerFrameRef}
                     className={`relative aspect-video bg-black ${
-                      section === "shorts" ? "" : "w-full overflow-hidden rounded-2xl"
+                      section === "shorts" ? "" : "max-h-[62dvh] w-full overflow-hidden rounded-2xl"
                     }`}
                   >
                     <div
@@ -4616,7 +4615,7 @@ export function Gallery({
                 {null}
                 </div>
                 {section === "shorts" ? null : (
-                <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px] opacity-100">
+                <div className="cinema-player-frame mt-2.5 w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px] opacity-100">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4646,7 +4645,7 @@ export function Gallery({
                 )}
                 {section === "shorts" ? null : (
                   <RegularCommentSection
-                    className="cinema-player-frame w-[min(84vw,calc((100vh-165px)*16/9))] max-w-[1060px]"
+                    className="cinema-player-frame w-[min(84vw,calc(62dvh*16/9))] max-w-[1060px]"
                     comments={videoComments.comments}
                     sessionId={videoComments.sessionId}
                     onAdd={videoComments.addComment}

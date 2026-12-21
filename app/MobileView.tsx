@@ -1679,7 +1679,7 @@ function MobilePlayerInfo({
     return (
       <div className="mobile-player-info relative w-full">
         <section
-          className="mt-3 rounded-xl bg-white/[0.06] p-3.5"
+          className="mt-3 rounded-xl bg-white/[0.06] p-3.5 pb-3.5"
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
         >
@@ -1702,7 +1702,7 @@ function MobilePlayerInfo({
   return (
     <div className="mobile-player-info relative w-full">
       <section
-        className="mt-3 rounded-xl bg-white/[0.06] p-3.5"
+        className="mt-3 rounded-xl bg-white/[0.06] p-3.5 pb-3.5"
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => event.stopPropagation()}
       >

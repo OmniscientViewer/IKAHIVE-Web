@@ -2030,12 +2030,12 @@ select {
 }
 
 .cinema-player-frame {
-  width: min(84vw, calc((100vh - 165px) * 16 / 9), 1060px);
+  width: min(84vw, calc(62dvh * 16 / 9), 1060px);
 }
 
 .cinema-player-stack .aspect-video {
   width: 100%;
-  max-height: none;
+  max-height: 62dvh;
 }
 
 .player-fav-btn:hover .fav-star-tip,

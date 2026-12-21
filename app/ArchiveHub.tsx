@@ -42,21 +42,42 @@ type WinVideoTooltipSource = {
   source?: string;
 };
 
-const WIN_ENCORE_PATTERN = /앵콜|encore(?:\s*cam)?|1위\s*앵콜|1위\s*직캠|winner/i;
+const WIN_ENCORE_PATTERN = /앵콜|encore|1위\s*앵콜|winner|1st\s*place|수상/i;
+const WIN_FANCAM_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam|입덕직캠|얼빡직캠/i;
 const WIN_MV_PATTERN = /\b(?:mv|m\/v)\b|music video|official video|뮤비/i;
-const WIN_MV_EXCLUDE_PATTERN = /티저|메이킹|teaser|making/i;
-const WIN_MUSIC_SHOW_PATTERN =
-  /인기가요|뮤직뱅크|음악중심|엠카운트다운|더쇼|쇼챔피언|inkigayo|music\s*bank|music\s*core|m\s*countdown|the\s*show|show\s*champion|sbskpop|kbs\s*kpop|mnet|mbckpop|the\s*k-?pop/i;
+const WIN_MV_EXCLUDE_PATTERN = /teaser|behind/i;
 
 export function getWinVideoTypeTooltip(item: WinVideoTooltipSource) {
   const title = item.title ?? item.song ?? "";
   const channel = item.channel ?? item.source ?? "";
   const description = item.description ?? "";
-  const titleAndDescription = `${title}\n${description}`;
-  if (WIN_ENCORE_PATTERN.test(titleAndDescription)) return "1st Place Encore";
-  if (WIN_MV_PATTERN.test(title) && !WIN_MV_EXCLUDE_PATTERN.test(title)) return "Official MV";
-  if (WIN_MUSIC_SHOW_PATTERN.test(`${title}\n${channel}\n${description}`)) return "Music Show Stage";
+  const haystack = `${title}\n${description}\n${channel}`;
+  if (WIN_ENCORE_PATTERN.test(haystack)) return "1st Place Encore";
+  if (WIN_FANCAM_PATTERN.test(haystack)) return "Stage Fancam";
+  if (WIN_MV_PATTERN.test(haystack) && !WIN_MV_EXCLUDE_PATTERN.test(haystack)) return "Official MV";
   return "Music Show Stage";
+}
+
+type AwardVideoTooltipSource = {
+  title?: string | null;
+  description?: string | null;
+  ceremony?: string;
+  award?: string;
+  work?: string;
+};
+
+const AWARD_ACCEPTANCE_PATTERN = /수상|소감|대상|본상|신인상|acceptance|speech|winner|trophy/i;
+const AWARD_RED_CARPET_PATTERN = /레드카펫|red\s*carpet|포토월|photowall|포토타임/i;
+const AWARD_FANCAM_BEHIND_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam|비하인드|behind|ive\s*on/i;
+
+export function getAwardVideoTypeTooltip(item: AwardVideoTooltipSource) {
+  const title = item.title ?? `${item.ceremony ?? ""} ${item.award ?? ""} ${item.work ?? ""}`;
+  const description = item.description ?? "";
+  const haystack = `${title}\n${description}`;
+  if (AWARD_ACCEPTANCE_PATTERN.test(haystack)) return "Award Acceptance";
+  if (AWARD_RED_CARPET_PATTERN.test(haystack)) return "Red Carpet";
+  if (AWARD_FANCAM_BEHIND_PATTERN.test(haystack)) return "Award Fancam & Behind";
+  return "Award Show Stage";
 }
 
 function matchVideo(videos: Video[], query: string) {
@@ -280,13 +301,21 @@ function PlatformIconLinks({ query }: { query: string }) {
   );
 }
 
-function YoutubePlayButton({ label, onPlay }: { label: string; onPlay: () => void }) {
+function YoutubePlayButton({
+  label,
+  title,
+  onPlay,
+}: {
+  label: string;
+  title?: string;
+  onPlay: () => void;
+}) {
   return (
     <button
       type="button"
       className="hub-yt"
       aria-label={label}
-      title="공식 무대 영상 재생"
+      title={title ?? "공식 무대 영상 재생"}
       onClick={(event) => {
         event.stopPropagation();
         onPlay();
@@ -713,7 +742,11 @@ export function AwardsArchiveView({
                     </p>
                   </div>
                 </button>
-                <YoutubePlayButton label={`${item.song} 무대 영상 재생`} onPlay={() => playItem(item.query, item.video_id)} />
+                <YoutubePlayButton
+                  label={`${item.song} 무대 영상 재생`}
+                  title={hoverTitle}
+                  onPlay={() => playItem(item.query, item.video_id)}
+                />
               </article>
               );
             })}
@@ -723,9 +756,20 @@ export function AwardsArchiveView({
       <section className="hub-card">
         <ArchiveSectionHead tone="award" title={hubMember ? `${hubMember} 개인 수상` : `${hubGroup} 시상식 기록`} meta="최신순" />
         <div className="hub-award-grid">
-          {awards.map((item) => (
+          {awards.map((item) => {
+            const video =
+              (item.video_id ? videos.find((entry) => entry.video_id === item.video_id) : null) ??
+              matchVideo(videos, item.query);
+            const hoverTitle = getAwardVideoTypeTooltip({
+              title: video?.title ?? `${item.ceremony} ${item.award} ${item.work}`,
+              description: video?.description ?? "",
+              ceremony: item.ceremony,
+              award: item.award,
+              work: item.work,
+            });
+            return (
             <article key={`${item.date}-${item.ceremony}-${item.award}-${item.group}-${item.member ?? "group"}`} className="hub-award-card">
-              <button type="button" onClick={() => playItem(item.query, item.video_id)}>
+              <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
                 <span className="hub-award-trophy" aria-hidden="true">
                   <AwardMark />
                 </span>
@@ -748,10 +792,12 @@ export function AwardsArchiveView({
               </button>
               <YoutubePlayButton
                 label={`${item.ceremony} ${item.award} 무대 영상 재생`}
+                title={hoverTitle}
                 onPlay={() => playItem(item.query, item.video_id)}
               />
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>
