@@ -4334,7 +4334,7 @@ export function Gallery({
                 className="flex h-screen w-full items-center justify-center gap-4 max-md:flex-col max-md:px-4"
                 aria-label="재생 중인 쇼츠"
               >
-                <div className="flex max-md:w-full max-md:flex-col max-md:items-center md:flex-row md:items-center md:justify-center md:gap-4">
+                <div className="flex max-md:w-full max-md:flex-col items-center justify-center md:flex-row md:gap-4">
                 <div className="flex items-end gap-3 md:contents">
                 <div className="shorts-portrait-player group relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0">
                   <div
@@ -4445,7 +4445,7 @@ export function Gallery({
                 </div>
                 </div>
                 {shortsDetailsOpen ? (
-                <div className="w-[360px] h-[560px] shrink-0 overflow-y-auto overscroll-contain max-md:mt-3 max-md:h-auto max-md:w-full max-md:max-h-[40vh]">
+                <div className="h-fit max-h-[560px] w-[360px] shrink-0 overflow-y-auto overscroll-contain max-md:mt-3 max-md:w-full max-md:max-h-[40vh]">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4750,9 +4750,11 @@ export function Gallery({
               group={contentGroup}
               members={contentMembers}
               query={query}
+              sort={sort}
               onPlay={playVideo}
               onGroup={selectHubGroup}
               onMember={selectHubMember}
+              onSort={setSort}
             />
           ) : (
             <AwardsArchiveView
@@ -4761,6 +4763,7 @@ export function Gallery({
               group={contentGroup}
               members={contentMembers}
               query={query}
+              sort={sort}
               onPlay={playVideo}
               onGroup={selectHubGroup}
               onMember={selectHubMember}

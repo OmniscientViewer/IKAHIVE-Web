@@ -233,29 +233,36 @@ export const IkahiveUniversalPlayer = forwardRef<
         />
         {shorts ? (
           <div
-            className={`shorts-status-overlay pointer-events-none absolute inset-0 z-10 transition-opacity duration-200 ${
+            className={`shorts-status-overlay absolute inset-0 z-10 transition-opacity duration-200 ${
               shortsOverlayVisible
-                ? "opacity-100"
-                : "opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
             }`}
+            onClick={() => {
+              if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
+              else postYoutubeCommand(frameRef.current, "pauseVideo");
+            }}
           >
-            <div
-              className={`absolute top-0 right-0 left-0 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent px-3 py-2.5 ${
+            <button
+              type="button"
+              aria-label={shortsPaused ? "재생" : "일시정지"}
+              title={shortsPaused ? "재생" : "일시정지"}
+              onClick={(event) => {
+                event.stopPropagation();
+                if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
+                else postYoutubeCommand(frameRef.current, "pauseVideo");
+              }}
+              className={`absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-lg text-white ${
                 shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
               }`}
             >
-              <button
-                type="button"
-                aria-label={shortsPaused ? "재생" : "일시정지"}
-                title={shortsPaused ? "재생" : "일시정지"}
-                onClick={() => {
-                  if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
-                  else postYoutubeCommand(frameRef.current, "pauseVideo");
-                }}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white"
-              >
-                {shortsPaused ? "▶" : "❚❚"}
-              </button>
+              {shortsPaused ? "▶" : "❚❚"}
+            </button>
+            <div
+              className={`absolute right-3 bottom-2 left-3 ${
+                shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
+              }`}
+            >
               <span className="text-[11px] font-medium text-white/85">
                 {formatClock(shortsTime)} / {formatClock(shortsDuration)}
               </span>
@@ -263,10 +270,11 @@ export const IkahiveUniversalPlayer = forwardRef<
             <button
               type="button"
               aria-label="재생 위치"
-              className={`absolute right-0 bottom-0 left-0 h-3 ${
+              className={`absolute inset-x-0 bottom-0 h-3 ${
                 shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
               }`}
               onClick={(event) => {
+                event.stopPropagation();
                 if (shortsDuration <= 0) return;
                 const rect = event.currentTarget.getBoundingClientRect();
                 const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
@@ -276,7 +284,7 @@ export const IkahiveUniversalPlayer = forwardRef<
                 postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
               }}
             >
-              <span className="absolute right-0 bottom-0 left-0 h-1 bg-white/25">
+              <span className="absolute inset-x-0 bottom-0 h-1 bg-white/25">
                 <span className="block h-full bg-white" style={{ width: `${shortsProgress}%` }} />
               </span>
             </button>

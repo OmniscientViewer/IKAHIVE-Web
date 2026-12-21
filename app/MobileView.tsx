@@ -1043,12 +1043,14 @@ export function MobileView({
               group={group}
               members={members}
               query={query}
+              sort={sort}
               onPlay={onPlay}
               onGroup={(next) => onGroup(next)}
               onMember={(name) => {
                 if (!name) onGroup(group === "KiiiKiii" ? "KiiiKiii" : "IVE");
                 else onMember(name);
               }}
+              onSort={onSort}
             />
           ) : (
             <AwardsArchiveView
@@ -1057,6 +1059,7 @@ export function MobileView({
               group={group}
               members={members}
               query={query}
+              sort={sort}
               onPlay={onPlay}
               onGroup={(next) => onGroup(next)}
               onMember={(name) => {
@@ -1483,7 +1486,7 @@ export function MobileView({
               </button>
             </div>
             {shortsDetailsOpen ? (
-              <aside className="absolute top-3 right-16 bottom-3 z-10 w-[min(16rem,calc(100vw-6.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
+              <aside className="absolute top-1/2 right-16 z-10 h-fit max-h-[560px] w-[min(16rem,calc(100vw-6.5rem))] -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
                   <button

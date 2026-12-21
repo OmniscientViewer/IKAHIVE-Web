@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
-import type { GroupFilter, Video } from "./gallery";
+import type { GroupFilter, SortOrder, Video } from "./gallery";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
 const FALLBACK_COVER = FALLBACK_COVERS[0];
@@ -42,20 +42,32 @@ type WinVideoTooltipSource = {
   source?: string;
 };
 
-const WIN_ENCORE_PATTERN = /앵콜|encore|1위\s*앵콜|winner|1st\s*place|수상/i;
-const WIN_FANCAM_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam|입덕직캠|얼빡직캠/i;
+const WIN_ENCORE_PATTERN = /앵콜|encore|1위\s*앵콜|winner|수상/i;
+const WIN_FANCAM_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam/i;
 const WIN_MV_PATTERN = /\b(?:mv|m\/v)\b|music video|official video|뮤비/i;
 const WIN_MV_EXCLUDE_PATTERN = /teaser|behind/i;
+
+function dateStamp(value: string) {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length >= 8) return Number(digits.slice(0, 8));
+  const parsed = Date.parse(value);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function compareHubDates(left: string, right: string, sort: SortOrder) {
+  const delta = dateStamp(left) - dateStamp(right);
+  return sort === "oldest" ? delta : -delta;
+}
 
 export function getWinVideoTypeTooltip(item: WinVideoTooltipSource) {
   const title = item.title ?? item.song ?? "";
   const channel = item.channel ?? item.source ?? "";
   const description = item.description ?? "";
   const haystack = `${title}\n${description}\n${channel}`;
-  if (WIN_ENCORE_PATTERN.test(haystack)) return "1st Place Encore";
-  if (WIN_FANCAM_PATTERN.test(haystack)) return "Stage Fancam";
+  if (WIN_ENCORE_PATTERN.test(haystack)) return "1위 앵콜 무대";
+  if (WIN_FANCAM_PATTERN.test(haystack)) return "무대 직캠";
   if (WIN_MV_PATTERN.test(haystack) && !WIN_MV_EXCLUDE_PATTERN.test(haystack)) return "Official MV";
-  return "Music Show Stage";
+  return "음방 본방송 무대";
 }
 
 type AwardVideoTooltipSource = {
@@ -68,19 +80,19 @@ type AwardVideoTooltipSource = {
   source?: string;
 };
 
-const AWARD_ACCEPTANCE_PATTERN = /수상|소감|대상|본상|신인상|acceptance|speech|winner|trophy/i;
-const AWARD_RED_CARPET_PATTERN = /레드카펫|red\s*carpet|포토월|photowall|포토타임/i;
-const AWARD_FANCAM_BEHIND_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam|비하인드|behind|ive\s*on/i;
+const AWARD_ACCEPTANCE_PATTERN = /수상|소감|대상|본상|신인상|acceptance|speech/i;
+const AWARD_RED_CARPET_PATTERN = /레드카펫|red\s*carpet|포토월/i;
+const AWARD_FANCAM_BEHIND_PATTERN = /직캠|fancam|비하인드|behind|ive\s*on/i;
 
 export function getAwardVideoTypeTooltip(item: AwardVideoTooltipSource) {
   const title = item.title ?? `${item.ceremony ?? ""} ${item.award ?? ""} ${item.work ?? ""}`;
   const description = item.description ?? "";
   const channel = item.channel ?? item.source ?? "";
   const haystack = `${title}\n${description}\n${channel}`;
-  if (AWARD_ACCEPTANCE_PATTERN.test(haystack)) return "Award Acceptance";
-  if (AWARD_RED_CARPET_PATTERN.test(haystack)) return "Red Carpet";
-  if (AWARD_FANCAM_BEHIND_PATTERN.test(haystack)) return "Award Fancam & Behind";
-  return "Award Show Stage";
+  if (AWARD_ACCEPTANCE_PATTERN.test(haystack)) return "시상식 수상 소감";
+  if (AWARD_RED_CARPET_PATTERN.test(haystack)) return "시상식 레드카펫";
+  if (AWARD_FANCAM_BEHIND_PATTERN.test(haystack)) return "시상식 직캠 · 비하인드";
+  return "시상식 축하 무대";
 }
 
 function matchVideo(videos: Video[], query: string) {
@@ -419,9 +431,11 @@ export function MusicArchiveView({
   group,
   members,
   query,
+  sort,
   onPlay,
   onGroup,
   onMember,
+  onSort,
 }: {
   archive: MusicArchive;
   views: MvViews;
@@ -429,12 +443,13 @@ export function MusicArchiveView({
   group: GroupFilter;
   members: string[];
   query: string;
+  sort: SortOrder;
   onPlay: (video: Video) => void;
   onGroup: (group: HubGroup) => void;
   onMember: (member: string | null) => void;
+  onSort: (sort: SortOrder) => void;
 }) {
   const [albumId, setAlbumId] = useState<string | null>(null);
-  const [order, setOrder] = useState<"newest" | "oldest">("newest");
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
   const scopeKey = `${hubGroup}:${hubMember ?? ""}`;
@@ -454,22 +469,26 @@ export function MusicArchiveView({
   }, [scopeKey]);
 
   const needle = query.trim().toLowerCase();
-  const albums = archive.albums
-    .filter((album) => album.group === hubGroup)
-    .filter((album) => (hubMember ? album.lane === "collab" && album.members.includes(hubMember) : album.lane === "group"))
-    .filter((album) => {
-      if (!needle) return true;
-      return [album.group, album.title, album.description, ...album.members, ...album.tracks.map((track) => track.title)]
-        .join(" ")
-        .toLowerCase()
-        .includes(needle);
-    })
-    .sort((a, b) => (order === "newest" ? b.released.localeCompare(a.released) : a.released.localeCompare(b.released)) || a.title.localeCompare(b.title));
+  const albums = useMemo(() => {
+    return [...archive.albums]
+      .filter((album) => album.group === hubGroup)
+      .filter((album) => (hubMember ? album.lane === "collab" && album.members.includes(hubMember) : album.lane === "group"))
+      .filter((album) => {
+        if (!needle) return true;
+        return [album.group, album.title, album.description, ...album.members, ...album.tracks.map((track) => track.title)]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle);
+      })
+      .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
+  }, [archive.albums, hubGroup, hubMember, needle, sort]);
 
-  const board = views.tracks
-    .filter((track) => track.group === hubGroup)
-    .filter((track) => !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
-    .sort((a, b) => b.released.localeCompare(a.released) || a.title.localeCompare(b.title));
+  const board = useMemo(() => {
+    return [...views.tracks]
+      .filter((track) => track.group === hubGroup)
+      .filter((track) => !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
+      .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
+  }, [views.tracks, hubGroup, needle, sort]);
 
   const selected = archive.albums.find((album) => album.id === albumId && album.group === hubGroup) ?? null;
   const playQuery = (title: string, videoId?: string | null) => {
@@ -632,10 +651,10 @@ export function MusicArchiveView({
           meta={hubMember ? "OST · 솔로 · 피처링" : "공식 음반"}
         />
         <div className="hub-member-tabs">
-          <button type="button" className={order === "newest" ? "is-active" : ""} onClick={() => setOrder("newest")}>
+          <button type="button" className={sort === "newest" ? "is-active" : ""} onClick={() => onSort("newest")}>
             최신순 ↓
           </button>
-          <button type="button" className={order === "oldest" ? "is-active" : ""} onClick={() => setOrder("oldest")}>
+          <button type="button" className={sort === "oldest" ? "is-active" : ""} onClick={() => onSort("oldest")}>
             발매일순 ↑
           </button>
         </div>
@@ -663,6 +682,7 @@ export function AwardsArchiveView({
   group,
   members,
   query,
+  sort,
   onPlay,
   onGroup,
   onMember,
@@ -672,6 +692,7 @@ export function AwardsArchiveView({
   group: GroupFilter;
   members: string[];
   query: string;
+  sort: SortOrder;
   onPlay: (video: Video) => void;
   onGroup: (group: HubGroup) => void;
   onMember: (member: string | null) => void;
@@ -680,18 +701,25 @@ export function AwardsArchiveView({
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
   const [awardFilter, setAwardFilter] = useState<"all" | "ceremony" | "show">("all");
-  const awards = archive.awards
-    .filter((item) => item.group === hubGroup)
-    .filter((item) => (hubMember ? item.member === hubMember : !item.member))
-    .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""}`.toLowerCase().includes(needle))
-    .sort((a, b) => b.date.localeCompare(a.date) || b.year - a.year);
-  const shows = archive.shows
-    .filter((item) => item.group === hubGroup && !hubMember)
-    .sort((a, b) => b.date.localeCompare(a.date));
-  const timeline = archive.timeline
-    .filter((item) => item.group === hubGroup)
-    .filter((item) => (hubMember ? item.member === hubMember : !item.member))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const sortMeta = sort === "oldest" ? "날짜순" : "최신순";
+  const awards = useMemo(() => {
+    return [...archive.awards]
+      .filter((item) => item.group === hubGroup)
+      .filter((item) => (hubMember ? item.member === hubMember : !item.member))
+      .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""}`.toLowerCase().includes(needle))
+      .sort((a, b) => compareHubDates(a.date, b.date, sort) || (sort === "oldest" ? a.year - b.year : b.year - a.year));
+  }, [archive.awards, hubGroup, hubMember, needle, sort]);
+  const shows = useMemo(() => {
+    return [...archive.shows]
+      .filter((item) => item.group === hubGroup && !hubMember)
+      .sort((a, b) => compareHubDates(a.date, b.date, sort));
+  }, [archive.shows, hubGroup, hubMember, sort]);
+  const timeline = useMemo(() => {
+    return [...archive.timeline]
+      .filter((item) => item.group === hubGroup)
+      .filter((item) => (hubMember ? item.member === hubMember : !item.member))
+      .sort((a, b) => compareHubDates(a.date, b.date, sort));
+  }, [archive.timeline, hubGroup, hubMember, sort]);
   const playItem = (queryText: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, queryText);
     if (video) onPlay(video);
@@ -708,7 +736,7 @@ export function AwardsArchiveView({
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
       <section className="hub-card">
         <div className="hub-award-summary">
-          <ArchiveSectionHead tone="award" title="역대 수상 기록" meta="최신순" />
+          <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />
           <p className="hub-award-badge">
             통산 총 {trophyTotal}관왕 (시상식 {ceremonyCount} · 음방 1위 {showWinCount})
           </p>
@@ -736,7 +764,7 @@ export function AwardsArchiveView({
       </section>
       {showTimeline ? (
       <section className="hub-card">
-        <ArchiveSectionHead tone="award" title="역대 수상 기록" meta="최신순" />
+        <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />
         <ol className="hub-timeline">
           {timeline.map((item) => (
             <li key={`${item.date}-${item.text}`}>
@@ -750,7 +778,7 @@ export function AwardsArchiveView({
       ) : null}
       {showMusicShows ? (
         <section className="hub-card">
-          <ArchiveSectionHead tone="award" title={`${hubGroup} 음방 1위`} meta="최신순" />
+          <ArchiveSectionHead tone="award" title={`${hubGroup} 음방 1위`} meta={sortMeta} />
           <div className="hub-award-grid">
             {shows.map((item) => {
               const video =
@@ -795,7 +823,7 @@ export function AwardsArchiveView({
       ) : null}
       {showCeremonies ? (
       <section className="hub-card">
-        <ArchiveSectionHead tone="award" title="역대 수상 기록" meta="최신순" />
+        <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />
         <div className="hub-award-grid">
           {awards.map((item) => {
             const video =
