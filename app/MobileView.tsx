@@ -401,7 +401,7 @@ export function MobileView({
       const y = window.scrollY;
       if (y < 24) setHeaderHidden(false);
       else if (y > lastScrollY.current + 8) setHeaderHidden(true);
-      else if (y < lastScrollY.current - 8) setHeaderHidden(false);
+      else if (y < lastScrollY.current - 8) setHeaderHidden(y >= 24);
       if (stickyPlayer && !cinema && y > 180) setMiniPlayer(true);
       lastScrollY.current = y;
     };
@@ -446,11 +446,18 @@ export function MobileView({
   useEffect(() => {
     const node = headerRef.current;
     if (!node) return;
-    const sync = () => setHeaderHeight(node.getBoundingClientRect().height);
+    const sync = () => {
+      const height = node.getBoundingClientRect().height;
+      setHeaderHeight(height);
+      document.documentElement.style.scrollPaddingTop = `${height}px`;
+    };
     sync();
     const observer = new ResizeObserver(sync);
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.scrollPaddingTop = "";
+    };
   }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
 
   useEffect(() => {
@@ -823,7 +830,7 @@ export function MobileView({
           stickyPlayer && !miniPlayer ? "hidden" : "top-0"
         } ${headerHidden && (!stickyPlayer || miniPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="flex flex-col gap-6 px-3 pt-3 pb-6">
+        <div className="flex flex-col gap-6 px-4 pt-3 pb-6">
         <div className="flex h-12 items-center gap-2">
           <button
             type="button"
@@ -1031,7 +1038,7 @@ export function MobileView({
 
       <main
         key={homeRefreshKey}
-        className={`px-3 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
+        className={`px-4 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
         {section === "music" || section === "awards" ? (
           section === "music" ? (

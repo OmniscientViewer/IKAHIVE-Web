@@ -34,6 +34,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: {
+    position: "bottom-left",
+  },
   async headers() {
     return [
       {
