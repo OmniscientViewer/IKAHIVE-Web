@@ -2055,6 +2055,13 @@ select {
   overflow: hidden;
 }
 
+@media (max-width: 767px) {
+  .shorts-side-details section {
+    padding: 0;
+    background: transparent;
+  }
+}
+
 .cinema-player-stack {
   width: fit-content;
   max-width: none;
@@ -2939,6 +2946,11 @@ select {
   font-size: 13px;
 }
 
+.hub-timeline li p {
+  min-width: 0;
+  line-height: 1.45;
+}
+
 .hub-award {
   display: flex;
   align-items: center;
@@ -3319,6 +3331,13 @@ select {
   color: #e2e8f0;
   font-size: 13px;
   font-weight: 700;
+}
+
+.hub-award-subtitle.is-show-split {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  padding-top: 1.5rem;
 }
 
 .hub-award-grid {

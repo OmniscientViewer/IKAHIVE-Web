@@ -324,7 +324,6 @@ export function MobileView({
   const stickyPlayer = Boolean(playing && !shortsOpen);
   const cinema = Boolean(stickyPlayer && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible;
-  const shortsChromeVisible = playerChromeVisible || shortsDetailsOpen || shortsCommentsOpen;
   const listVideos = videos;
   const listNotices = notices;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -1364,22 +1363,30 @@ export function MobileView({
 
       {shortsOpen && playing ? (
         <div className="fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-x-hidden overflow-hidden bg-black">
-          <MobilePlayerHeader
-            closeLabel="쇼츠 닫기"
-            onHome={() => {
-              setSearchOpen(false);
-              setFilterOpen(false);
-              setSheet(null);
-              onLogoHome();
-            }}
-            onClose={onClosePlayer}
-          />
+          <div className="absolute top-3 left-4 z-50 pt-[env(safe-area-inset-top)]">
+            <PlayerHomeLogo
+              onClick={() => {
+                setSearchOpen(false);
+                setFilterOpen(false);
+                setSheet(null);
+                onLogoHome();
+              }}
+            />
+          </div>
+          <button
+            type="button"
+            aria-label="쇼츠 닫기"
+            onClick={onClosePlayer}
+            className="absolute top-4 right-4 z-[9998] flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/70 text-[18px] font-semibold leading-none text-white"
+          >
+            X
+          </button>
           <div className="flex min-h-0 flex-1 flex-col">
-          <section className="relative flex min-h-0 flex-1 items-center justify-center">
+          <section className="flex h-full w-full items-center justify-center gap-2 px-2 pt-14">
             <div
               ref={playerHostRef}
               title={playing.title}
-              className="flex h-full w-full items-center justify-center"
+              className={`flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-md:aspect-auto md:h-[560px] md:w-[315px] ${shortsDetailsOpen ? "max-md:h-[min(340px,calc(min(190px,calc((100vw-3.75rem)*0.535))*340/190))] max-md:w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "max-md:h-[470px] max-md:w-[265px]"}`}
               onPointerDown={() => {
                 if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
               }}
@@ -1387,9 +1394,7 @@ export function MobileView({
               {modalPlayer}
             </div>
             <div
-              className={`shorts-action-rail absolute right-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-2.5 transition-opacity duration-200 ${
-                shortsChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
+              className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
               <a
                 href={`https://www.youtube.com/watch?v=${playing.video_id}`}
@@ -1485,43 +1490,21 @@ export function MobileView({
                 ↓
               </button>
             </div>
-            {shortsDetailsOpen ? (
-              <aside className="absolute top-1/2 right-16 z-10 h-fit max-h-[560px] w-[min(16rem,calc(100vw-6.5rem))] -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#191c2b]/95 p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] backdrop-blur-xl">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <p className="text-[12px] font-semibold tracking-tight text-[var(--text)]">상세 설명</p>
-                  <button
-                    type="button"
-                    aria-label="상세 설명 닫기"
-                    title="닫기"
-                    onClick={() => setShortsDetailsOpen(false)}
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-[12px] text-slate-300 transition hover:bg-white/10 hover:text-white"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <MobilePlayerInfo
-                  video={playing}
-                  detailsOpen
-                  onGroup={onGroup}
-                  onMember={onMember}
-                  onChannel={onChannel}
-                  onHashtag={onHashtag}
-                  onSeek={onSeekTimestamp}
-                />
-              </aside>
-            ) : null}
+          {shortsDetailsOpen ? (
+            <div className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
+              <MobilePlayerInfo
+                video={playing}
+                detailsOpen
+                opaque
+                onGroup={onGroup}
+                onMember={onMember}
+                onChannel={onChannel}
+                onHashtag={onHashtag}
+                onSeek={onSeekTimestamp}
+              />
+            </div>
+          ) : null}
           </section>
-          <div className="px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-            <MobilePlayerInfo
-              video={playing}
-              detailsOpen={shortsDetailsOpen}
-              onGroup={onGroup}
-              onMember={onMember}
-              onChannel={onChannel}
-              onHashtag={onHashtag}
-              onSeek={onSeekTimestamp}
-            />
-          </div>
           {shortsCommentsOpen ? (
             <MobileShortsCommentPanel
               comments={videoComments.comments}
@@ -1554,6 +1537,7 @@ export function MobileView({
           filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55));
           text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
         }
+        .shorts-side-details .mobile-player-info > section { margin-top: 0; padding: 0; background: transparent; }
         .mobile-shell svg { pointer-events: none; }
         .mobile-shell input[type="search"]::-webkit-search-decoration,
         .mobile-shell input[type="search"]::-webkit-search-cancel-button { display: none; }
@@ -1566,6 +1550,7 @@ function MobilePlayerInfo({
   video,
   detailsOpen,
   watchLayout = false,
+  opaque = false,
   onGroup,
   onMember,
   onChannel,
@@ -1576,6 +1561,7 @@ function MobilePlayerInfo({
   video: Video;
   detailsOpen: boolean;
   watchLayout?: boolean;
+  opaque?: boolean;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -1692,7 +1678,7 @@ function MobilePlayerInfo({
   return (
     <div className="mobile-player-info relative w-full">
       <section
-        className="mt-3 rounded-xl bg-white/[0.06] p-3.5 pb-3.5"
+        className={`mt-3 rounded-xl p-3.5 pb-3.5 ${opaque ? "bg-[#0E1218]" : "bg-white/[0.06]"}`}
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => event.stopPropagation()}
       >

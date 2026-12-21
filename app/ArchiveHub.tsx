@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
+import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, SortOrder, Video } from "./gallery";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
@@ -64,6 +64,34 @@ function ceremonyAwardLabel(item: { year: number; ceremony: string; award: strin
   const work = (item.work ?? "").trim();
   const song = work && work !== artist && work !== item.group ? ` (${work})` : "";
   return `[${item.ceremony}] ${item.award}${song}`;
+}
+
+function ceremonyAwardPart(item: { award: string; work: string; group: string; member: string | null }) {
+  const artist = item.member ?? item.group;
+  const work = (item.work ?? "").trim();
+  const song = work && work !== artist && work !== item.group ? ` (${work})` : "";
+  return `${item.award}${song}`;
+}
+
+function groupedCeremonyLabel(items: AwardItem[]) {
+  if (items.length <= 1) return ceremonyAwardLabel(items[0]);
+  return `[${items[0].ceremony}] ${items.length}관왕 — ${items.map(ceremonyAwardPart).join(" · ")}`;
+}
+
+function groupCeremonyAwards(items: AwardItem[]) {
+  const groups: AwardItem[][] = [];
+  const indexByKey = new Map<string, number>();
+  for (const item of items) {
+    const key = `${item.date}|${item.ceremony}|${item.group}|${item.member ?? ""}`;
+    const existing = indexByKey.get(key);
+    if (existing == null) {
+      indexByKey.set(key, groups.length);
+      groups.push([item]);
+    } else {
+      groups[existing].push(item);
+    }
+  }
+  return groups;
 }
 
 function awardYear(date: string) {
@@ -755,6 +783,7 @@ export function AwardsArchiveView({
         return {
           year,
           awards: yearAwards,
+          awardGroups: groupCeremonyAwards(yearAwards),
           shows: yearShows,
           ceremonyCount: yearCeremonyCount,
           showWinCount: yearShowCount,
@@ -803,19 +832,22 @@ export function AwardsArchiveView({
             <>
               <p className="hub-award-subtitle">시상식 수상 기록</p>
               <ol className="hub-timeline">
-                {groupYear.awards.map((item) => (
-                  <li key={`${item.date}-${item.ceremony}-${item.award}-${item.member ?? "group"}`}>
-                    <span>{item.date.replaceAll("-", ".")}</span>
-                    <strong>{item.member ?? item.group}</strong>
-                    <p>{ceremonyAwardLabel(item)}</p>
-                  </li>
-                ))}
+                {groupYear.awardGroups.map((items) => {
+                  const item = items[0];
+                  return (
+                    <li key={`${item.date}-${item.ceremony}-${item.group}-${item.member ?? "group"}`}>
+                      <span>{item.date.replaceAll("-", ".")}</span>
+                      <strong>{item.member ?? item.group}</strong>
+                      <p>{groupedCeremonyLabel(items)}</p>
+                    </li>
+                  );
+                })}
               </ol>
             </>
           ) : null}
           {showMusicShows && groupYear.shows.length ? (
             <>
-              <p className="hub-award-subtitle">음악방송 1위 기록</p>
+              <p className={`hub-award-subtitle${groupYear.awards.length ? " is-show-split mt-8 mb-4 border-t border-white/10 pt-6" : ""}`}>음악방송 1위 기록</p>
               <div className="hub-award-grid">
                 {groupYear.shows.map((item) => {
                   const video =
@@ -860,7 +892,8 @@ export function AwardsArchiveView({
             <>
               {showTimeline ? null : <p className="hub-award-subtitle">시상식 수상 기록</p>}
               <div className="hub-award-grid">
-                {groupYear.awards.map((item) => {
+                {groupYear.awardGroups.map((items) => {
+                  const item = items.find((entry) => entry.video_id) ?? items[0];
                   const video =
                     (item.video_id ? videos.find((entry) => entry.video_id === item.video_id) : null) ??
                     matchVideo(videos, item.query);
@@ -874,7 +907,7 @@ export function AwardsArchiveView({
                     source: item.source,
                   });
                   return (
-                    <article key={`${item.date}-${item.ceremony}-${item.award}-${item.group}-${item.member ?? "group"}`} className="hub-award-card">
+                    <article key={`${item.date}-${item.ceremony}-${item.group}-${item.member ?? "group"}`} className="hub-award-card">
                       <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
                         <span className="hub-award-trophy" aria-hidden="true">
                           <AwardMark />
@@ -889,11 +922,11 @@ export function AwardsArchiveView({
                             <span className="hub-sep">|</span>
                             <span>출처: {item.source}</span>
                           </p>
-                          <strong>{ceremonyAwardLabel(item)}</strong>
+                          <strong>{groupedCeremonyLabel(items)}</strong>
                         </div>
                       </button>
                       <YoutubePlayButton
-                        label={`${item.ceremony} ${item.award} 무대 영상 재생`}
+                        label={`${item.ceremony} ${items.length > 1 ? `${items.length}관왕` : item.award} 무대 영상 재생`}
                         title={hoverTitle}
                         onPlay={() => playItem(item.query, item.video_id)}
                       />

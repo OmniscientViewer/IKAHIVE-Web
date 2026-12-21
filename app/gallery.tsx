@@ -4324,19 +4324,30 @@ export function Gallery({
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
             <div className="shorts-portrait-modal fixed inset-0 z-[9999] h-screen w-full overflow-hidden bg-[#05070A]">
-              <div className="absolute top-5 left-5 z-10">
+              <div className="absolute top-5 left-5 z-10 max-md:hidden">
                 <PlayerHomeLogo onClick={resetHomeFromLogo} />
               </div>
-              <div className="absolute top-5 right-5 z-10">
+              <div className="absolute top-5 right-5 z-10 max-md:hidden">
                 <PlayerCloseButton onClick={() => closePlayer("back")} />
               </div>
+              <div className="absolute top-3 left-4 z-50 hidden max-md:block">
+                <PlayerHomeLogo onClick={resetHomeFromLogo} />
+              </div>
+              <button
+                type="button"
+                aria-label="쇼츠 닫기"
+                onClick={() => closePlayer("back")}
+                className="absolute top-4 right-4 z-[9998] hidden h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/70 text-[18px] font-semibold leading-none text-white max-md:flex"
+              >
+                X
+              </button>
               <section
-                className="flex h-screen w-full items-center justify-center gap-4 max-md:flex-col max-md:px-4"
+                className="flex h-screen w-full items-center justify-center gap-4 max-md:h-full max-md:gap-2 max-md:px-2 max-md:pt-14"
                 aria-label="재생 중인 쇼츠"
               >
-                <div className="flex max-md:w-full max-md:flex-col items-center justify-center md:flex-row md:gap-4">
-                <div className="flex items-end gap-3 md:contents">
-                <div className="shorts-portrait-player group relative mx-auto h-[calc(100dvh-240px)] max-h-[580px] min-h-[420px] w-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0">
+                <div className="flex items-center justify-center max-md:gap-2 md:flex-row md:gap-4">
+                <div className="flex items-center gap-2 md:contents">
+                <div className={`shorts-portrait-player group relative mx-auto overflow-hidden rounded-2xl bg-black shadow-[var(--shadow-card)] aspect-[9/16] max-md:shrink md:h-[560px] md:w-[315px] md:max-h-none md:min-h-0 md:shrink-0 ${shortsDetailsOpen ? "max-md:h-[min(340px,calc(min(190px,calc((100vw-3.75rem)*0.535))*340/190))] max-md:w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "max-md:h-[470px] max-md:w-[265px]"}`}>
                   <div
                     ref={playerHostRef}
                     title={playing.title}
@@ -4445,11 +4456,12 @@ export function Gallery({
                 </div>
                 </div>
                 {shortsDetailsOpen ? (
-                <div className="h-fit max-h-[560px] w-[360px] shrink-0 overflow-y-auto overscroll-contain max-md:mt-3 max-md:w-full max-md:max-h-[40vh]">
+                <div className="shorts-side-details h-[560px] w-[360px] shrink-0 overflow-y-auto overscroll-contain max-md:h-[380px] max-md:w-[min(165px,calc((100vw-3.75rem)*0.465))] max-md:shrink max-md:rounded-xl max-md:border max-md:border-white/15 max-md:bg-[#0E1218] max-md:p-2.5 max-md:text-xs">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
                     variant="shorts"
+                    className="max-md:bg-transparent max-md:p-0"
                     onGroup={(name) => jumpToBadge(name)}
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
