@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-21T23:56:30+09:00",
+  "updated_at": "2026-12-22T00:53:24+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-21T23:56:25+09:00",
+      "updated_at": "2026-12-22T00:53:21+09:00",
       "entries": [
         {
           "rank": 22,
-          "change": "down",
-          "delta": 2,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
-          "previous_rank": 20,
+          "previous_rank": 22,
           "history": [
             20,
             19,
@@ -24,30 +24,31 @@
           ]
         },
         {
-          "rank": 67,
+          "rank": 72,
           "change": "down",
-          "delta": 8,
+          "delta": 5,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
-          "previous_rank": 59,
+          "previous_rank": 67,
           "history": [
             63,
             59,
             60,
             58,
             59,
-            67
+            67,
+            72
           ]
         },
         {
-          "rank": 80,
+          "rank": 83,
           "change": "down",
-          "delta": 9,
+          "delta": 3,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
-          "previous_rank": 71,
+          "previous_rank": 80,
           "history": [
             72,
             68,
@@ -55,24 +56,8 @@
             66,
             65,
             71,
-            80
-          ]
-        },
-        {
-          "rank": 99,
-          "change": "down",
-          "delta": 2,
-          "title": "Pop Off Pop Off",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "previous_rank": 97,
-          "history": [
-            98,
-            95,
-            96,
-            94,
-            97,
-            99
+            80,
+            83
           ]
         }
       ]
@@ -81,12 +66,12 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-21T23:56:27+09:00",
+      "updated_at": "2026-12-22T00:53:22+09:00",
       "entries": [
         {
-          "rank": 28,
-          "change": "same",
-          "delta": 0,
+          "rank": 33,
+          "change": "down",
+          "delta": 5,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
@@ -100,30 +85,32 @@
             29,
             28,
             27,
-            28
+            28,
+            33
           ]
         },
         {
-          "rank": 83,
-          "change": "same",
-          "delta": 0,
+          "rank": 84,
+          "change": "down",
+          "delta": 1,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "previous_rank": 83,
           "history": [
             88,
-            83
+            83,
+            84
           ]
         },
         {
           "rank": 89,
-          "change": "up",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
-          "previous_rank": 90,
+          "previous_rank": 89,
           "history": [
             89,
             88,
@@ -151,7 +138,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-21T23:56:28+09:00",
+      "updated_at": "2026-12-22T00:53:23+09:00",
       "entries": [
         {
           "rank": 21,
@@ -200,7 +187,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-21T23:56:29+09:00",
+      "updated_at": "2026-12-22T00:53:24+09:00",
       "entries": [
         {
           "rank": 1,
