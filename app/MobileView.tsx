@@ -630,7 +630,7 @@ export function MobileView({
                 ? "relative min-h-0 w-full flex-1 bg-black"
                 : miniPlayer
                   ? "relative h-full w-full bg-black"
-                  : "relative aspect-video w-[min(88vw,calc((100vh-340px)*16/9))] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : "relative aspect-video w-[88vw] max-w-[820px] shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
