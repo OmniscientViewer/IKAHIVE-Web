@@ -612,6 +612,7 @@ export function MobileView({
   useLayoutEffect(() => {
     if (!miniPlayer || !stickyPlayer) return;
     const sync = () => {
+      if (pipGestureRef.current !== null) return;
       stopPipAnimation();
       releasePipPointers();
       const node = pipWindowRef.current;
