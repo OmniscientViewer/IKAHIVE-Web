@@ -549,7 +549,7 @@ export function MobileView({
           onPointerDown={
             miniPlayer && !cinema
               ? (event) => {
-                  if ((event.target as HTMLElement).closest("[data-pip-close]")) return;
+                  if (!(event.target as HTMLElement).closest('[aria-label="플레이어 확대 및 이동"]')) return;
                   pipDragRef.current = {
                     pointerId: event.pointerId,
                     dx: event.clientX - pipPos.x,
@@ -648,7 +648,7 @@ export function MobileView({
             {null}
             {miniPlayer && !cinema ? (
               <>
-                <div className="absolute inset-0 z-10" aria-hidden="true" />
+                <button type="button" aria-label="플레이어 확대 및 이동" className="absolute top-1 left-1 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white">⤢</button>
                 <button
                   type="button"
                   data-pip-close=""
