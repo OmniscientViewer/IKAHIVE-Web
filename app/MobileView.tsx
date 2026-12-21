@@ -932,14 +932,14 @@ export function MobileView({
           )}
           <FilterChip
             active={group === "IVE" && members.length === 0}
-            color={signatureColor("IVE")}
+            tone="ive"
             onClick={() => onGroup("IVE")}
           >
             IVE
           </FilterChip>
           <FilterChip
             active={group === "KiiiKiii" && members.length === 0}
-            color={signatureColor("KiiiKiii")}
+            tone="kiki"
             onClick={() => onGroup("KiiiKiii")}
           >
             KiiiKiii
@@ -1903,27 +1903,35 @@ function FilterSection({ title, children }: { title: string; children: React.Rea
 function FilterChip({
   active,
   color,
+  tone,
   disabled = false,
   onClick,
   children,
 }: {
   active: boolean;
   color?: string;
+  tone?: "ive" | "kiki";
   disabled?: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const toneClass = !active
+    ? "border-white/10 bg-white/5 text-white/60 hover:text-white/90"
+    : tone === "ive"
+      ? "border-sky-400/85 bg-sky-400/10 text-sky-50 shadow-[0_0_18px_rgba(56,189,248,0.38)]"
+      : tone === "kiki"
+        ? "border-emerald-400/85 bg-emerald-400/10 text-emerald-50 shadow-[0_0_18px_rgba(52,211,153,0.38)]"
+        : "border-white/75 bg-white/12 text-white shadow-[0_0_20px_rgba(255,255,255,0.32)]";
   return (
     <button
       type="button"
       aria-pressed={active}
+      data-tone={tone}
       disabled={disabled}
       onClick={onClick}
-      className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-        active ? "border-white/75 bg-white/12 text-white shadow-[0_0_20px_rgba(255,255,255,0.32)]" : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
-      }`}
+      className={`mobile-glass-chip inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[12px] whitespace-nowrap shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-saturate-150 transition-all duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${toneClass}`}
       style={
-        active && color
+        active && color && !tone
           ? {
               borderColor: "rgba(255,255,255,0.75)",
               background: `color-mix(in srgb, ${color} 22%, transparent)`,

@@ -367,6 +367,7 @@ function HubScopeBar({
             type="button"
             role="tab"
             aria-selected={group === name}
+            data-group={name}
             className={group === name ? "is-active" : ""}
             onClick={() => onGroup(name)}
           >

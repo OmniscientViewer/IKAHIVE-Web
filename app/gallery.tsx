@@ -5480,7 +5480,13 @@ function GroupCard({
         aria-pressed={groupOnly}
         data-lit={lit ? "true" : "false"}
         onClick={() => onGroup(title)}
-        className="group-tile flex h-9 w-full items-center justify-center px-3 text-center text-[var(--text)] md:h-[3.25rem] md:px-4"
+        className={`group-tile flex h-9 w-full items-center justify-center border px-3 text-center transition-all duration-200 md:h-[3.25rem] md:px-4 ${
+          groupOnly
+            ? title === "IVE"
+              ? "border-sky-400/85 bg-sky-400/10 text-sky-50 shadow-[0_0_18px_rgba(56,189,248,0.38)]"
+              : "border-emerald-400/85 bg-emerald-400/10 text-emerald-50 shadow-[0_0_18px_rgba(52,211,153,0.38)]"
+            : "border-white/10 text-white/60 hover:text-white/90"
+        }`}
       >
         <span className="flex items-center justify-center gap-2 text-center text-[16px] font-extrabold tracking-tight md:text-[21px]">
           <span className="group-dot h-3 w-3 rounded-full" aria-hidden="true" />

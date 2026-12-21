@@ -481,6 +481,24 @@
     0 0 20px rgb(255 255 255 / 0.32);
 }
 
+.mobile-glass-chip[data-tone="ive"][aria-pressed="true"],
+.mobile-glass-chip[data-tone="ive"][aria-pressed="true"]:hover {
+  border-color: rgb(56 189 248 / 0.85);
+  border-top-color: rgb(56 189 248 / 0.85);
+  background: rgb(56 189 248 / 0.1);
+  color: #f0f9ff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+}
+
+.mobile-glass-chip[data-tone="kiki"][aria-pressed="true"],
+.mobile-glass-chip[data-tone="kiki"][aria-pressed="true"]:hover {
+  border-color: rgb(52 211 153 / 0.85);
+  border-top-color: rgb(52 211 153 / 0.85);
+  background: rgb(52 211 153 / 0.1);
+  color: #ecfdf5;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.38);
+}
+
 .hash-chip {
   display: inline-flex;
   align-items: center;
@@ -971,21 +989,25 @@
 .group-tile {
   position: relative;
   background: transparent;
-  color: #f8fafc;
 }
 
 .group-tile:hover,
 .group-tile[data-lit="true"] {
-  color: #ffffff;
-  background: color-mix(in srgb, var(--card-accent) 12%, transparent);
+  color: rgb(255 255 255 / 0.9);
 }
 
-.group-tile[aria-pressed="true"] {
-  color: #ffffff;
-  background: color-mix(in srgb, var(--card-accent) 18%, transparent);
-  box-shadow:
-    inset 0 -1px 0 color-mix(in srgb, var(--card-accent) 42%, transparent),
-    0 0 22px color-mix(in srgb, var(--card-accent) 28%, transparent);
+.group-card-ive .group-tile[aria-pressed="true"] {
+  border-color: rgb(56 189 248 / 0.85);
+  background: rgb(56 189 248 / 0.1);
+  color: #f0f9ff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+}
+
+.group-card-kiki .group-tile[aria-pressed="true"] {
+  border-color: rgb(52 211 153 / 0.85);
+  background: rgb(52 211 153 / 0.1);
+  color: #ecfdf5;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.38);
 }
 
 .member-pill.glass-pill {
@@ -3058,18 +3080,31 @@ select {
 
 .hub-scope-groups button {
   border-radius: 1.1rem;
-  border: 1px solid rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.1);
   background: rgb(26 30 48 / 0.9);
   padding: 0.7rem 0.9rem;
-  color: #e2e8f0;
+  color: rgb(255 255 255 / 0.6);
   font-size: 14px;
   font-weight: 800;
+  transition: all 200ms;
 }
 
-.hub-scope-groups button.is-active {
-  border-color: rgb(255 255 255 / 0.75);
-  color: #ffffff;
-  box-shadow: 0 0 20px rgb(255 255 255 / 0.32);
+.hub-scope-groups button:hover {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.hub-scope-groups button.is-active[data-group="IVE"] {
+  border-color: rgb(56 189 248 / 0.85);
+  background: rgb(56 189 248 / 0.1);
+  color: #f0f9ff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+}
+
+.hub-scope-groups button.is-active[data-group="KiiiKiii"] {
+  border-color: rgb(52 211 153 / 0.85);
+  background: rgb(52 211 153 / 0.1);
+  color: #ecfdf5;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.38);
 }
 
 .hub-mv-head,
