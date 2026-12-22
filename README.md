@@ -12,6 +12,10 @@ A file being present in the repository or displayed by the website does not mean
 
 See `package.json` for project scripts and dependencies. Before redistributing a build, review dependency licenses and the rights status of bundled assets and data.
 
+## Local source review export
+
+For an isolated, empty-fixture snapshot that excludes production content and sync jobs, see [CODE_REVIEW_EXPORT.md](CODE_REVIEW_EXPORT.md). This does not grant publication approval or change the existing history.
+
 ## Project
 
 - Website: https://www.ikahive.kr/

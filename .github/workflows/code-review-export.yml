@@ -1,0 +1,47 @@
+name: Source review export validation
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'src/**'
+      - 'package*.json'
+      - 'next*.ts'
+      - 'postcss.config.mjs'
+      - 'tsconfig.json'
+      - 'LICENSE'
+      - 'CONTENT-RIGHTS.md'
+      - 'THIRD-PARTY-NOTICES.md'
+      - 'scripts/export-code-review.mjs'
+      - 'scripts/smoke-code-review.mjs'
+      - 'tests/code-review-export.test.mjs'
+      - '.github/workflows/code-review-export.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-local-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify exclusion, determinism, and failure handling
+        run: node --test tests/code-review-export.test.mjs
+      - name: Make isolated review snapshot
+        run: node scripts/export-code-review.mjs "$RUNNER_TEMP/ikahive-source-review"
+      - name: Build using only isolated snapshot and locked dependencies
+        working-directory: ${{ runner.temp }}/ikahive-source-review
+        run: |
+          npm ci
+          npm run build
+      - name: Check six tabs and local-only data routes
+        run: node scripts/smoke-code-review.mjs "$RUNNER_TEMP/ikahive-source-review"
+      # No release, deployment, push, history rewriting, or uploaded artifact.
