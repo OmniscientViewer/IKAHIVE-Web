@@ -510,16 +510,29 @@ def prepend_records(path: Path, records: list[dict]) -> None:
     path.write_text(original[: start + 1] + inner + "," + rest, encoding="utf-8")
 
 
+def reliable_feed(channel: dict) -> tuple[dict, list[dict]]:
+    for attempt in range(3):
+        try:
+            feed = fetch_feed(channel)
+            if not feed[1]:
+                raise ValueError("empty RSS feed")
+            return feed
+        except (OSError, ET.ParseError, ValueError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def main() -> None:
     started = time.perf_counter()
     feeds: list[tuple[dict, list[dict]]] = []
     failures = 0
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(fetch_feed, channel) for channel in CHANNELS]
+        futures = [pool.submit(reliable_feed, channel) for channel in CHANNELS]
         for future in as_completed(futures):
             try:
                 feeds.append(future.result())
-            except (urllib.error.URLError, TimeoutError, ET.ParseError) as error:
+            except (OSError, ValueError, ET.ParseError) as error:
                 failures += 1
                 print(f"rss failed: {error}", file=sys.stderr)
     elapsed = time.perf_counter() - started
@@ -611,11 +624,15 @@ def latest_keyword_uploads(limit: int) -> list[dict]:
     for query in RADAR_QUERIES:
         encoded = urllib.parse.quote(query)
         url = f"https://www.youtube.com/results?search_query={encoded}&sp=CAI%253D&hl=ko&gl=KR"
-        try:
-            entries = extract_entries(url, limit)
-        except (OSError, ValueError) as error:
-            print(f"::warning::Search failed for {query}: {type(error).__name__}")
-            continue
+        for attempt in range(2):
+            try:
+                entries = extract_entries(url, limit)
+            except (OSError, ValueError):
+                entries = []
+            if entries:
+                break
+            if attempt == 0:
+                time.sleep(2)
         if not entries:
             print(f"::warning::No search results returned for {query}")
         kept = 0
