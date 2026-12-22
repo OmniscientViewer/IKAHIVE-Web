@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import { watchLandscape, watchElementSize } from "./platform";
+import { useMobileWebMini } from "./use-mobile-web-mini";
 import {
   BookmarkMark,
   ClockMark,
@@ -264,8 +265,10 @@ export function MobileView({
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
+  const mini = useMobileWebMini(!androidApp, playing?.video_id, shortsOpen);
+  const { miniPlayer } = mini;
   const stickyPlayer = Boolean(playing);
-  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
+  const cinema = Boolean(stickyPlayer && !shortsOpen && !miniPlayer && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -358,7 +361,6 @@ export function MobileView({
   }, [playing]);
 
   useEffect(() => {
-    if (!androidApp) return;
     setHeaderHidden(false);
   }, [androidApp, members, group, contentBucket, query, year, sort, section]);
 
@@ -377,7 +379,7 @@ export function MobileView({
       stop();
       document.documentElement.style.scrollPaddingTop = "";
     };
-  }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
+  }, [section, stickyPlayer, miniPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
 
   useEffect(() => {
     if (query) setSearchOpen(true);
@@ -388,7 +390,7 @@ export function MobileView({
     searchInputRef.current?.focus();
   }, [searchOpen]);
 
-  useBodyScrollLock(Boolean((stickyPlayer) || filterOpen || sheet));
+  useBodyScrollLock(Boolean((stickyPlayer && !miniPlayer) || filterOpen || sheet));
 
   function shareUrl(videoId: string) {
     const url = new URL(window.location.href);
@@ -454,54 +456,77 @@ export function MobileView({
       <div className="ambient-glow" aria-hidden="true" />
       {stickyPlayer && playing ? (
         <div
+          ref={mini.shellRef}
           className={
-            cinema
+            miniPlayer
+              ? "fixed z-50 flex flex-col overflow-hidden rounded-xl ring-1 ring-white/15 bg-[#11131F] shadow-2xl"
+              : cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
                 : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
-          style={cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
+          data-ikahive-mini={miniPlayer ? "" : undefined}
+          style={miniPlayer ? mini.style : cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         >
-            <MobilePlayerHeader
-              className={
-                cinema || shortsOpen
-                  ? undefined
-                  : "mobile-watch-copy mx-auto max-w-full"
-              }
-              onHome={() => {
-                setSearchOpen(false);
-                setFilterOpen(false);
-                setSheet(null);
-                onLogoHome();
-              }}
-              onClose={onClosePlayer}
-            />
+            {miniPlayer && !androidApp ? (
+              <div {...mini.toolbar} className="mobile-mini-toolbar flex h-12 shrink-0 touch-none select-none items-center border-b border-white/10 bg-[#181D30]" aria-label="미니 플레이어 조작">
+                <div data-mini-drag role="presentation" aria-hidden="true" className="flex h-12 min-w-11 flex-1 cursor-grab items-center justify-center text-lg text-white/75">
+                  ⠿
+                </div>
+                <button type="button" aria-label="미니 플레이어 크기 줄이기" onClick={() => mini.resize(-32)} className="mobile-mini-control">−</button>
+                <button type="button" aria-label="미니 플레이어 크기 늘리기" onClick={() => mini.resize(32)} className="mobile-mini-control">+</button>
+                <button type="button" aria-label="플레이어 크게 보기" onClick={mini.restore} className="mobile-mini-control">⤢</button>
+                <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} className="mobile-mini-control">✕</button>
+              </div>
+            ) : (
+              <MobilePlayerHeader
+                className={
+                  cinema || shortsOpen
+                    ? undefined
+                    : "mobile-watch-copy mx-auto max-w-full"
+                }
+                onHome={() => {
+                  setSearchOpen(false);
+                  setFilterOpen(false);
+                  setSheet(null);
+                  onLogoHome();
+                }}
+                onMinimize={!androidApp && mini.canMinimize ? mini.minimize : undefined}
+                compact={androidApp}
+                onClose={onClosePlayer}
+              />
+            )}
           <div
             className={
-              cinema
+              miniPlayer
+                ? "flex min-h-0 w-full flex-1 flex-col items-center overflow-hidden"
+                : cinema
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
                   : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
             }
           >
-          <div className={cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
+          <div className={miniPlayer ? "flex min-h-0 w-full flex-1 flex-col" : cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
           <div
             ref={liveReplay ? playerFrameRef : undefined}
             className={
               liveReplay
-                ? `live-replay-stage${cinema ? " flex min-h-0 w-full flex-1 flex-col" : ""}`
+                ? `live-replay-stage${cinema || miniPlayer ? " flex min-h-0 w-full flex-1 flex-col" : ""}`
                 : cinema || shortsOpen
                   ? "contents"
                   : undefined
             }
           >
-          <div className={cinema || shortsOpen ? "contents" : "flex items-end"}>
+          <div className={miniPlayer ? "flex min-h-0 w-full flex-1 flex-col" : cinema || shortsOpen ? "contents" : "flex items-end"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
-              cinema
+              miniPlayer
+                ? "relative w-full shrink-0 overflow-hidden bg-black"
+                : cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
                   : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
+            style={miniPlayer ? { height: "var(--mini-video-height)" } : undefined}
           >
             <div className="h-full w-full">
               <div
@@ -515,7 +540,7 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
+            {!shortsOpen && !miniPlayer ? (
               <>
                 <button
                   type="button"
@@ -535,7 +560,7 @@ export function MobileView({
               </>
             ) : null}
           </div>
-          {shortsOpen ? (<>
+          {shortsOpen && !miniPlayer ? (<>
             <div
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
@@ -639,6 +664,7 @@ export function MobileView({
                 video={playing}
                 detailsOpen
                 opaque
+                wrapLongTitles={!androidApp}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -649,7 +675,7 @@ export function MobileView({
           ) : null}
 
 </>) : null}
-          {!cinema && !shortsOpen ? (
+          {!cinema && !shortsOpen && !miniPlayer ? (
             <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
               <button
                 type="button"
@@ -716,13 +742,14 @@ export function MobileView({
           </div>
           {null}
           </div>
-          {!cinema && !shortsOpen ? (
+          {!cinema && !shortsOpen && !miniPlayer ? (
             <div className="mobile-watch-frame pt-2 pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
                 detailsOpen={false}
                 watchLayout
+                wrapLongTitles={!androidApp}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -742,20 +769,20 @@ export function MobileView({
           ) : null}
           </div>
           </div>
-          {shortsOpen && shortsCommentsOpen ? (
+          {shortsOpen && !miniPlayer && shortsCommentsOpen ? (
             <MobileShortsCommentPanel comments={videoComments.comments} sessionId={videoComments.sessionId} onAdd={videoComments.addComment} onRemove={videoComments.removeComment} onClose={() => setShortsCommentsOpen(false)} />
           ) : null}
 
         </div>
       ) : null}
 
-      <div style={{ height: stickyPlayer ? 0 : headerHeight }} aria-hidden="true" />
+      <div style={{ height: stickyPlayer && !miniPlayer ? 0 : headerHeight }} aria-hidden="true" />
 
       <header
         ref={headerRef}
         className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[#11131F] pt-[env(safe-area-inset-top)] ${
-          stickyPlayer ? "hidden" : "top-0"
-        } ${headerHidden && (!stickyPlayer) ? "-translate-y-full" : "translate-y-0"}`}
+          stickyPlayer && !miniPlayer ? "hidden" : "top-0"
+        } ${headerHidden && (!stickyPlayer || miniPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="mobile-chrome flex flex-col gap-2 px-3 pt-1.5 pb-2">
         <div className="flex min-h-11 items-center justify-between gap-2">
@@ -1097,6 +1124,22 @@ export function MobileView({
           )
         ) : (
           <>
+        {!androidApp && (members.length > 0 || group !== "all") ? (
+          <div className="mobile-web-selection mb-2 flex flex-wrap items-center gap-1.5" aria-label="현재 선택" aria-live="polite">
+            <span className="text-xs text-slate-300">현재 선택</span>
+            {members.length ? members.map((name) => (
+              <button key={name} type="button" aria-label={`${name} 선택 해제`} onClick={() => onMember(name)}
+                style={{ ["--selection-color" as string]: signatureColor(name) }}>
+                <span aria-hidden="true">✓</span> {name} <span aria-hidden="true">×</span>
+              </button>
+            )) : (
+              <button type="button" aria-label={`${group} 선택 해제`} onClick={() => onGroup(group)}
+                style={{ ["--selection-color" as string]: group === "IVE" ? "#38BDF8" : "#F472B6" }}>
+                <span aria-hidden="true">✓</span> {group} 전체 <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
+        ) : null}
         {androidApp ? (
         <div className="mobile-filter-status mb-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300">
           <span>{sectionListTitle(section)} · {sort === "oldest" ? "날짜순" : "최신순"}</span>
@@ -1168,6 +1211,7 @@ export function MobileView({
                       <VideoCard
                         video={video}
                         section={section}
+                        wrapLongTitles={!androidApp}
                         favorite={favoriteSet.has(video.video_id)}
                         watchLater={watchLaterSet.has(video.video_id)}
                         onPlay={() => openVideo(video)}
@@ -1189,6 +1233,7 @@ export function MobileView({
                 <VideoCard
                   video={video}
                   section={section}
+                  wrapLongTitles={!androidApp}
                   favorite={favoriteSet.has(video.video_id)}
                   watchLater={watchLaterSet.has(video.video_id)}
                   onPlay={() => openVideo(video)}
@@ -1410,7 +1455,7 @@ export function MobileView({
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             {sheet.kind === "video" ? (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
+                <p className={`mb-3 text-[14px] font-semibold ${androidApp ? "line-clamp-2" : "whitespace-normal break-words [overflow-wrap:anywhere]"}`}>{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
                 <SheetAction
                   label={favoriteSet.has(sheet.video.video_id) ? "좋아요 해제" : "좋아요"}
                   onClick={() => onToggleFavorite(sheet.video.video_id)}
@@ -1433,7 +1478,7 @@ export function MobileView({
               </>
             ) : (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{noticeTitle(sheet.notice)}</p>
+                <p className={`mb-3 text-[14px] font-semibold ${androidApp ? "line-clamp-2" : "whitespace-normal break-words [overflow-wrap:anywhere]"}`}>{noticeTitle(sheet.notice)}</p>
                 <SheetAction label="공지 열기" onClick={() => { onOpenNotice(sheet.notice); setSheet(null); }} />
                 {sheet.notice.url ? (
                   <SheetAction label="YouTube" href={sheet.notice.url}>
@@ -1477,6 +1522,7 @@ export function MobileView({
 function MobilePlayerInfo({
   video,
   detailsOpen,
+  wrapLongTitles = true,
   watchLayout = false,
   opaque = false,
   onGroup,
@@ -1488,6 +1534,7 @@ function MobilePlayerInfo({
 }: {
   video: Video;
   detailsOpen: boolean;
+  wrapLongTitles?: boolean;
   watchLayout?: boolean;
   opaque?: boolean;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
@@ -1587,7 +1634,7 @@ function MobilePlayerInfo({
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
         >
-          <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+          <h2 className={`text-base font-bold leading-snug text-white md:text-lg ${wrapLongTitles ? "break-words [overflow-wrap:anywhere]" : ""}`}>{title}</h2>
           <div className="mt-1 flex items-center gap-2">
             <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
               {formatDate(video.date)}
@@ -1610,7 +1657,7 @@ function MobilePlayerInfo({
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => event.stopPropagation()}
       >
-        <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
+        <h2 className={`text-base font-bold leading-snug text-white md:text-lg ${wrapLongTitles ? "break-words [overflow-wrap:anywhere]" : ""}`}>{title}</h2>
         <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
@@ -1627,6 +1674,7 @@ function MobilePlayerInfo({
 function VideoCard({
   video,
   section,
+  wrapLongTitles = true,
   favorite,
   watchLater,
   onPlay,
@@ -1637,6 +1685,7 @@ function VideoCard({
 }: {
   video: Video;
   section: SectionTab;
+  wrapLongTitles?: boolean;
   favorite: boolean;
   watchLater: boolean;
   onPlay: () => void;
@@ -1658,7 +1707,7 @@ function VideoCard({
           ) : null}
           <NewThumbBadge video={video} compact className="absolute top-2 right-2" />
         </span>
-        <span className="mt-2 line-clamp-2 text-[14px] font-bold leading-5 text-white">{parsed.title || video.title}</span>
+        <span className={`mt-2 text-[14px] font-bold leading-5 text-white ${wrapLongTitles ? "whitespace-normal break-words [overflow-wrap:anywhere]" : "line-clamp-2"}`}>{parsed.title || video.title}</span>
       </button>
       <div className="mt-1 flex items-center text-[11px] text-[#94A3B8]">
         <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-[#94A3B8]" />
@@ -1703,13 +1752,17 @@ function VideoCard({
 
 function MobilePlayerHeader({
   onHome,
+  onMinimize,
   onClose,
   closeLabel = "플레이어 닫기",
+  compact = false,
   className = "",
 }: {
   onHome: () => void;
+  onMinimize?: () => void;
   onClose: () => void;
   closeLabel?: string;
+  compact?: boolean;
   className?: string;
 }) {
   return (
@@ -1719,14 +1772,27 @@ function MobilePlayerHeader({
       }`}
     >
       <PlayerHomeLogo onClick={onHome} />
-      <button
-        type="button"
-        aria-label={closeLabel}
-        onClick={onClose}
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[13px] text-white"
-      >
-        ✕
-      </button>
+      <div className="flex shrink-0 items-center gap-1">
+        {onMinimize ? (
+          <button
+            type="button"
+            aria-label="미니 플레이어"
+            title="미니 플레이어"
+            onClick={onMinimize}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
+          >
+            ↙
+          </button>
+        ) : null}
+        <button
+          type="button"
+          aria-label={closeLabel}
+          onClick={onClose}
+          className={`flex ${compact ? "h-8 w-8" : "h-11 w-11"} shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[13px] text-white`}
+        >
+          ✕
+        </button>
+      </div>
     </div>
   );
 }

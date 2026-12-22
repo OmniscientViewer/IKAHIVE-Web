@@ -16,6 +16,8 @@ npm run test:http
 - `npm run data:status`: 전체 원본 및 카탈로그 ID·제목·중복·누락·기본 구조를 읽기 전용으로 검사한다. 실패 시 종료 코드가 0이 아니다. 날짜·fallback은 파일에 기록된 상태이며 실제 Actions의 마지막 실행 성공 여부가 아니다.
 - `npm run build`: 타입 검사 → 전체 회귀 테스트 → Next 프로덕션 빌드. 앞 단계 실패 시 빌드를 실행하지 않는다. Vercel의 저장소 설정에도 이 명령을 명시했다.
 - `npm run test:http`: 생성된 빌드를 임시 로컬 포트에서 실행하고 manifest, 홈 HTML 및 보안 헤더를 PC / 모바일 / Android 앱 UA로 확인한 다음 서버를 종료한다.
+- 모바일 웹의 일반 영상·쇼츠는 축소 버튼으로 미니 플레이어를 열고, 독립 상단 조작 바에서 이동·두 손가락 크기 조절·버튼 크기 조절·복귀할 수 있다. 영상 영역을 덮지 않으며 같은 YouTube iframe을 유지한다. 목록 탐색 중 스크롤 잠금을 해제하고 기기 방향 및 영상 비율별 위치·크기를 기억한다. 일반 영상 비율은 기존 메타데이터 API를 필요 시에만 조회하고 실패 시 16:9로 처리한다. 200px 최소 영상 뷰포트와 44px 조작 버튼을 보존하며 작은 가로 화면에서 공간이 부족하면 전체 플레이어로 복귀한다. 새 기능과 선택 표시는 모바일 웹에만 적용되며 식별 Android 앱에는 노출하지 않는다.
+- `node tests/mobile-web-followup-e2e.mjs`: 실행 중인 프로덕션 테스트 서버에 대해 Chrome DevTools로 모바일 실제 터치 에뮬레이션, 드래그·핀치, 크기 기억, 10회 반복 축소·복귀, iframe 동일성, 쇼츠, 회전, 선택 표시, PC·Android UA 분리를 검사한다. `IKAHIVE_BASE_URL`과 필요 시 `IKAHIVE_BROWSER_BIN`을 지정한다. 자동 검사는 실기기 재생·Samsung Internet·메모리 장시간 검증을 대신하지 않는다.
 - `.github/workflows/web-validation.yml`: PR, 웹 소스/검증 설정 변경, 수동 실행에 대해 위 검사를 수행한다. 5분마다 실행되는 데이터 수집 자체에는 새 검증 워크플로를 추가하지 않았다. 별도 유료 서비스는 도입하지 않았다. 실제 Actions 사용량은 저장소 계정에서 확인해야 한다.
 - GitHub의 필수 상태 검사 및 Vercel 프로젝트 연결/환경은 이 저장소 밖의 설정이다. 실제 계정에서 확인 전에는 활성화된 것으로 판단하지 않는다.
 
@@ -29,7 +31,7 @@ npm run test:http
 
 ## 자동 수집 확인
 
-기존 auto-sync, update-videos, sync-charts, sync-mv-views 워크플로의 개별 실행 기록과 오류 로그를 GitHub Actions에서 확인한다. 날짜가 오래된 데이터 또는 fallback 경고는 실제 원인을 보고 확인할 때까지 최신으로 표기하지 않는다. 수집기를 임의로 재실행하거나 데이터를 자동 삭제하지 않는다.
+기존 auto-sync, update-videos, sync-charts, sync-mv-views 워크플로의 개별 실행 기록과 오류 로그를 GitHub Actions에서 확인한다. `auto-sync`의 기존 주기는 5분이다. GitHub Actions 예약 워크플로의 최소 cron 간격 때문에 60초 변경 확인 목표는 이 설정으로 충족되지 않으며, 별도 상시 실행 인프라 없이 중복 수집기나 스케줄러를 추가하지 않는다. 날짜가 오래된 데이터 또는 fallback 경고는 실제 원인을 보고 확인할 때까지 최신으로 표기하지 않는다. 수집기를 임의로 재실행하거나 데이터를 자동 삭제하지 않는다.
 
 ## 복구
 

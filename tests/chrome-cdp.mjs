@@ -6,10 +6,12 @@ import path from "node:path";
 const CHROME_CANDIDATES = [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "/usr/bin/chromium",
+  "/usr/bin/google-chrome",
 ];
 
 function chromePath() {
-  for (const candidate of CHROME_CANDIDATES) {
+  for (const candidate of [process.env.IKAHIVE_BROWSER_BIN, ...CHROME_CANDIDATES].filter(Boolean)) {
     if (existsSync(candidate)) return candidate;
   }
   throw new Error("Chrome/Edge executable not found");
@@ -62,7 +64,7 @@ export class CdpPage {
           this.pending.delete(id);
           reject(new Error(`CDP timeout: ${method}`));
         }
-      }, 30000);
+      }, 30000).unref();
     });
   }
 
@@ -103,6 +105,7 @@ export async function launchBrowser() {
       `--remote-debugging-port=${port}`,
       `--user-data-dir=${userDataDir}`,
       "--headless=new",
+      ...(process.env.IKAHIVE_CHROME_NO_SANDBOX === "1" ? ["--no-sandbox"] : []),
       "--disable-gpu",
       "--no-first-run",
       "--no-default-browser-check",
@@ -171,9 +174,7 @@ export async function emulate(page, { width, height, mobile, userAgent }) {
   if (userAgent) {
     await page.send("Emulation.setUserAgentOverride", { userAgent });
   }
-  if (mobile) {
-    await page.send("Emulation.setTouchEmulationEnabled", { enabled: true });
-  }
+  await page.send("Emulation.setTouchEmulationEnabled", { enabled: Boolean(mobile) });
 }
 
 export const UA = {

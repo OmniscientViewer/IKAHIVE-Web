@@ -47,3 +47,37 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(mobile, /<div className="opacity-100">\s*<RegularCommentSection/);
   assert.match(gallery, /active\.isContentEditable/);
 });
+
+test("mobile video titles wrap in full and group/member controls meet touch target size", () => {
+  assert.match(mobile, /androidApp \? "line-clamp-2" : "whitespace-normal break-words \[overflow-wrap:anywhere\]"/);
+  assert.match(mobile, /wrapLongTitles \? "whitespace-normal break-words \[overflow-wrap:anywhere\]" : "line-clamp-2"/);
+  assert.match(mobile, /wrapLongTitles \? "break-words \[overflow-wrap:anywhere\]" : ""/);
+  const styles = readFileSync(path.join(root, "app/globals.css"), "utf8");
+  assert.match(styles, /\.mobile-shell:not\(\[data-android-app="1"\]\) \.mobile-group-panels \.group-tile,\s*\.mobile-shell:not\(\[data-android-app="1"\]\) \.mobile-group-panels \.member-pill \{\s*height: 2\.75rem;\s*min-height: 2\.75rem;/);
+});
+
+test("mobile web mini supports independent gestures, browsing and orientation without replacing the player", () => {
+  const hook = readFileSync(path.join(root, "app/use-mobile-web-mini.ts"), "utf8");
+  const styles = readFileSync(path.join(root, "app/globals.css"), "utf8");
+  assert.match(mobile, /data-ikahive-mini=\{miniPlayer \? "" : undefined\}/);
+  assert.match(mobile, /useBodyScrollLock\(Boolean\(\(stickyPlayer && !miniPlayer\)/);
+  assert.match(mobile, /<div \{\.\.\.mini\.toolbar\}/);
+  assert.match(hook, /setPointerCapture\(p\.id\)/);
+  assert.match(hook, /pinchWebMini\(/);
+  assert.match(hook, /requestAnimationFrame\(/);
+  assert.match(hook, /window\.addEventListener\("orientationchange", fit\)/);
+  assert.match(hook, /readStoredJson\("localStorage", STORAGE_KEY\)/);
+  assert.match(hook, /writeStoredJson\("localStorage", STORAGE_KEY, prefs\(\)\)/);
+  assert.match(hook, /\/api\/mobile-aspect\?v=/);
+  assert.match(hook, /controller\.abort\(\)/);
+  assert.match(mobile, /height: stickyPlayer && !miniPlayer \? 0 : headerHeight/);
+  assert.match(mobile, /stickyPlayer && !miniPlayer \? "hidden" : "top-0"/);
+  assert.match(gallery, /document\.querySelector\("\[data-ikahive-mini\]"\)/);
+  assert.match(mobile, /useMobileWebMini\(!androidApp, playing\?\.video_id, shortsOpen\)/);
+  assert.match(mobile, /onMinimize=\{!androidApp && mini\.canMinimize/);
+  assert.match(mobile, /shortsOpen && !miniPlayer && shortsCommentsOpen/);
+  assert.match(mobile, /miniPlayer && !androidApp \?/);
+  assert.match(styles, /\.mobile-shell:not\(\[data-android-app="1"\]\) \.mobile-group-panels \.member-pill\[aria-pressed="true"\] \.member-dot::after/);
+  assert.match(styles, /\.mobile-shell:not\(\[data-android-app="1"\]\) \.mobile-group-panels \.member-pill:not\(\[aria-pressed="true"\]\)/);
+  assert.match(mobile, /!androidApp && \(members\.length > 0 \|\| group !== "all"\)/);
+});
