@@ -82,3 +82,16 @@ test("transport supports 10,000 records without pagination or dropped descriptio
   assert.equal(packArchiveContents(bigger).kind, "table-v1");
   assert.deepEqual(wireRoundTrip(bigger), bigger);
 });
+
+test("URL templates restore matching, irregular and null values exactly", () => {
+  const rows = Array.from({ length: 20 }, (_, n) => ({
+    video_id: n % 2 ? `id-${n}` : "duplicate-id",
+    url: `https://www.youtube.com/watch?v=${n % 2 ? `id-${n}` : "duplicate-id"}`,
+  }));
+  rows[3] = { video_id: "id-3", url: null };
+  rows[5] = { video_id: "id-5", url: "https://example.com/other" };
+  rows[7] = { video_id: "id-7", url: "" };
+  const expected = structuredClone(rows);
+  assert.equal(packArchiveContents(rows).templates.length, 1);
+  assert.deepEqual(wireRoundTrip(expected), rows);
+});
