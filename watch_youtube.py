@@ -524,13 +524,8 @@ def main() -> None:
                 print(f"rss failed: {error}", file=sys.stderr)
     elapsed = time.perf_counter() - started
     print(f"rss {elapsed:.3f}s")
-    if failures == len(CHANNELS):
-        try:
-            sync_notices()
-            rebuild_catalog()
-        except Exception as error:
-            print(f"notices failed: {error}", file=sys.stderr)
-        raise SystemExit(1)
+    if failures:
+        print(f"::warning::RSS unavailable for {failures}/{len(CHANNELS)} channels")
 
     contents = load_records(CONTENTS_PATH)
     videos = load_records(VIDEOS_PATH)
@@ -570,14 +565,6 @@ def main() -> None:
             fresh.append(entry)
     fresh.sort(key=lambda item: item["published"], reverse=True)
     print(f"new {len(fresh)}")
-    if not fresh:
-        try:
-            sync_notices()
-            rebuild_catalog()
-        except Exception as error:
-            print(f"notices failed: {error}", file=sys.stderr)
-        return
-
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
     shorts_ids = load_shorts_ids()
     for entry in fresh:
@@ -624,7 +611,13 @@ def latest_keyword_uploads(limit: int) -> list[dict]:
     for query in RADAR_QUERIES:
         encoded = urllib.parse.quote(query)
         url = f"https://www.youtube.com/results?search_query={encoded}&sp=CAI%253D&hl=ko&gl=KR"
-        entries = extract_entries(url, limit)
+        try:
+            entries = extract_entries(url, limit)
+        except (OSError, ValueError) as error:
+            print(f"::warning::Search failed for {query}: {type(error).__name__}")
+            continue
+        if not entries:
+            print(f"::warning::No search results returned for {query}")
         kept = 0
         for entry in entries:
             video_id = str(entry.get("id") or "").strip()
@@ -644,10 +637,24 @@ def latest_keyword_uploads(limit: int) -> list[dict]:
                     "channel": channel,
                     "description": description,
                     "duration": entry.get("duration"),
+                    "upload_date": entry.get("upload_date"),
                 }
                 kept += 1
         print(f"radar search {query}: kept {kept} unique {len(found)}")
     return list(found.values())
+
+
+def fill_upload_date(record: dict, value: str | None) -> None:
+    raw = str(value or "")
+    if record.get("published_at") or not re.fullmatch(r"[0-9]{8}", raw):
+        return
+    try:
+        published = datetime.strptime(raw, "%Y%m%d").date().isoformat()
+    except ValueError:
+        return
+    record["published_at"] = published
+    if not record.get("date"):
+        record["date"] = published
 
 
 def scan_appearance_radar(dry_run: bool = False) -> int:
@@ -658,7 +665,7 @@ def scan_appearance_radar(dry_run: bool = False) -> int:
     seen_prints = known_fingerprints(contents, videos, youtube_lives)
     seen_prints.update(radar_fingerprints(contents, videos, youtube_lives))
 
-    candidates = latest_keyword_uploads(20)
+    candidates = latest_keyword_uploads(40)
     pending = [item for item in candidates if item["video_id"] not in seen]
     print(f"radar candidates {len(candidates)} pending {len(pending)}")
     added: list[dict] = []
@@ -672,6 +679,7 @@ def scan_appearance_radar(dry_run: bool = False) -> int:
             rejected += 1
             print(f"radar reject: {candidate['video_id']} {candidate['title']}")
             continue
+        fill_upload_date(record, candidate.get("upload_date"))
         fingerprint = radar_title_fingerprint(record)
         group_print = title_fingerprint(
             {
