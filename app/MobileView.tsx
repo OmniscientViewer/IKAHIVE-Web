@@ -1,20 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import { watchLandscape, watchElementSize } from "./platform";
-import {
-  PIP_DOCK,
-  PIP_MARGIN,
-  PIP_WIDE,
-  clampPipRect,
-  maxPipWidth,
-  pipHeight,
-  pipVideoHeight,
-  resizePip,
-  snapPip,
-  type PipRect,
-} from "./mobile-pip-layout";
+import { useMobileWebMini } from "./use-mobile-web-mini";
 import {
   BookmarkMark,
   ClockMark,
@@ -272,13 +261,12 @@ export function MobileView({
   const videoComments = useVideoComments(playing?.video_id ?? null);
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
-  const [miniPlayer, setMiniPlayer] = useState(false);
-  const [miniRect, setMiniRect] = useState<PipRect | null>(null);
-  const miniDragRef = useRef<{ pointerId: number; startX: number; startY: number; rect: PipRect } | null>(null);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
+  const mini = useMobileWebMini(!androidApp, playing?.video_id, shortsOpen);
+  const { miniPlayer } = mini;
   const stickyPlayer = Boolean(playing);
   const cinema = Boolean(stickyPlayer && !shortsOpen && !miniPlayer && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible;
@@ -352,10 +340,6 @@ export function MobileView({
   useEffect(() => {
     setShortsDetailsOpen(false);
     setShortsCommentsOpen(false);
-    if (playing && isShortVideo(playing)) {
-      setMiniPlayer(false);
-      setMiniRect(null);
-    }
   }, [playing?.video_id]);
 
   useEffect(() => {
@@ -373,13 +357,10 @@ export function MobileView({
   useEffect(() => {
     if (!playing) {
       setCinemaMode(false);
-      setMiniPlayer(false);
-      setMiniRect(null);
     }
   }, [playing]);
 
   useEffect(() => {
-    if (!androidApp) return;
     setHeaderHidden(false);
   }, [androidApp, members, group, contentBucket, query, year, sort, section]);
 
@@ -398,7 +379,7 @@ export function MobileView({
       stop();
       document.documentElement.style.scrollPaddingTop = "";
     };
-  }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
+  }, [section, stickyPlayer, miniPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
 
   useEffect(() => {
     if (query) setSearchOpen(true);
@@ -410,83 +391,6 @@ export function MobileView({
   }, [searchOpen]);
 
   useBodyScrollLock(Boolean((stickyPlayer && !miniPlayer) || filterOpen || sheet));
-
-  function miniBounds() {
-    return {
-      left: PIP_MARGIN,
-      top: PIP_MARGIN,
-      right: Math.max(PIP_MARGIN, window.innerWidth - PIP_MARGIN),
-      bottom: Math.max(PIP_MARGIN, window.innerHeight - PIP_DOCK),
-    };
-  }
-
-  function minimizePlayer() {
-    const bounds = miniBounds();
-    const width = Math.min(320, maxPipWidth(bounds, PIP_WIDE));
-    if (width <= 0) return;
-    const rect = clampPipRect({
-      x: bounds.right - width,
-      y: bounds.bottom - pipHeight(width, PIP_WIDE),
-      width,
-    }, bounds, PIP_WIDE);
-    setMiniRect(rect);
-    setMiniPlayer(true);
-  }
-
-  function resizeMiniPlayer(delta: number) {
-    if (!miniRect) return;
-    const bounds = miniBounds();
-    setMiniRect(resizePip(miniRect, miniRect.width + delta, bounds, PIP_WIDE));
-  }
-
-  function startMiniDrag(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (!miniRect) return;
-    event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    miniDragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      rect: miniRect,
-    };
-  }
-
-  function moveMiniDrag(event: ReactPointerEvent<HTMLButtonElement>) {
-    const drag = miniDragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    const bounds = miniBounds();
-    setMiniRect(clampPipRect({
-      ...drag.rect,
-      x: drag.rect.x + event.clientX - drag.startX,
-      y: drag.rect.y + event.clientY - drag.startY,
-    }, bounds, PIP_WIDE));
-  }
-
-  function finishMiniDrag(event: ReactPointerEvent<HTMLButtonElement>) {
-    const drag = miniDragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    miniDragRef.current = null;
-    setMiniRect((rect) => rect ? snapPip(rect, miniBounds(), PIP_WIDE) : rect);
-  }
-
-  useEffect(() => {
-    if (!miniPlayer) return;
-    const fit = () => {
-      const bounds = miniBounds();
-      if (maxPipWidth(bounds, PIP_WIDE) <= 0) {
-        setMiniPlayer(false);
-        setMiniRect(null);
-        return;
-      }
-      setMiniRect((rect) => rect ? clampPipRect(rect, bounds, PIP_WIDE) : rect);
-    };
-    window.addEventListener("resize", fit);
-    window.addEventListener("orientationchange", fit);
-    return () => {
-      window.removeEventListener("resize", fit);
-      window.removeEventListener("orientationchange", fit);
-    };
-  }, [miniPlayer]);
 
   function shareUrl(videoId: string) {
     const url = new URL(window.location.href);
@@ -552,48 +456,27 @@ export function MobileView({
       <div className="ambient-glow" aria-hidden="true" />
       {stickyPlayer && playing ? (
         <div
+          ref={mini.shellRef}
           className={
             miniPlayer
-              ? "fixed z-50 flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#11131F] shadow-2xl"
+              ? "fixed z-50 flex flex-col overflow-hidden rounded-xl ring-1 ring-white/15 bg-[#11131F] shadow-2xl"
               : cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
                 : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           data-ikahive-mini={miniPlayer ? "" : undefined}
-          style={
-            miniPlayer && miniRect
-              ? {
-                  left: miniRect.x,
-                  top: miniRect.y,
-                  width: miniRect.width,
-                  height: pipHeight(miniRect.width, PIP_WIDE),
-                  right: "auto",
-                  bottom: "auto",
-                }
-              : cinema || shortsOpen
-                ? undefined
-                : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }
-          }
+          style={miniPlayer ? mini.style : cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         >
             {miniPlayer && !androidApp ? (
-              <div className="flex h-12 shrink-0 items-center gap-1 border-b border-white/10 bg-[#181D30] px-1">
-                <button
-                  type="button"
-                  aria-label="미니 플레이어 이동"
-                  onPointerDown={startMiniDrag}
-                  onPointerMove={moveMiniDrag}
-                  onPointerUp={finishMiniDrag}
-                  onPointerCancel={finishMiniDrag}
-                  className="flex h-11 min-w-11 flex-1 touch-none items-center justify-center rounded-lg text-white/75 active:bg-white/10"
-                  style={{ touchAction: "none" }}
-                >
-                  <span aria-hidden="true">⠿</span>
-                </button>
-                <button type="button" aria-label="미니 플레이어 크기 줄이기" onClick={() => resizeMiniPlayer(-40)} className="flex h-11 w-11 items-center justify-center rounded-lg text-lg text-white/80 active:bg-white/10">−</button>
-                <button type="button" aria-label="미니 플레이어 크기 늘리기" onClick={() => resizeMiniPlayer(40)} className="flex h-11 w-11 items-center justify-center rounded-lg text-lg text-white/80 active:bg-white/10">+</button>
-                <button type="button" aria-label="플레이어 크게 보기" onClick={() => setMiniPlayer(false)} className="flex h-11 w-11 items-center justify-center rounded-lg text-white/80 active:bg-white/10">⤢</button>
-                <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} className="flex h-11 w-11 items-center justify-center rounded-lg text-white/80 active:bg-white/10">✕</button>
+              <div {...mini.toolbar} className="mobile-mini-toolbar flex h-12 shrink-0 touch-none select-none items-center border-b border-white/10 bg-[#181D30]" aria-label="미니 플레이어 조작">
+                <div data-mini-drag role="presentation" aria-hidden="true" className="flex h-12 min-w-11 flex-1 cursor-grab items-center justify-center text-lg text-white/75">
+                  ⠿
+                </div>
+                <button type="button" aria-label="미니 플레이어 크기 줄이기" onClick={() => mini.resize(-32)} className="mobile-mini-control">−</button>
+                <button type="button" aria-label="미니 플레이어 크기 늘리기" onClick={() => mini.resize(32)} className="mobile-mini-control">+</button>
+                <button type="button" aria-label="플레이어 크게 보기" onClick={mini.restore} className="mobile-mini-control">⤢</button>
+                <button type="button" aria-label="플레이어 닫기" onClick={onClosePlayer} className="mobile-mini-control">✕</button>
               </div>
             ) : (
               <MobilePlayerHeader
@@ -608,7 +491,8 @@ export function MobileView({
                   setSheet(null);
                   onLogoHome();
                 }}
-                onMinimize={!androidApp && !shortsOpen && maxPipWidth(miniBounds(), PIP_WIDE) > 0 ? minimizePlayer : undefined}
+                onMinimize={!androidApp && mini.canMinimize ? mini.minimize : undefined}
+                compact={androidApp}
                 onClose={onClosePlayer}
               />
             )}
@@ -621,7 +505,7 @@ export function MobileView({
                   : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
             }
           >
-          <div className={cinema || shortsOpen ? "contents" : miniPlayer ? "flex min-h-0 w-full flex-1 flex-col" : "flex shrink-0 flex-col"}>
+          <div className={miniPlayer ? "flex min-h-0 w-full flex-1 flex-col" : cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
           <div
             ref={liveReplay ? playerFrameRef : undefined}
             className={
@@ -632,17 +516,17 @@ export function MobileView({
                   : undefined
             }
           >
-          <div className={cinema || shortsOpen ? "contents" : miniPlayer ? "flex min-h-0 w-full flex-1 flex-col" : "flex items-end"}>
+          <div className={miniPlayer ? "flex min-h-0 w-full flex-1 flex-col" : cinema || shortsOpen ? "contents" : "flex items-end"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
               miniPlayer
-                ? "relative aspect-video w-full shrink-0 overflow-hidden bg-black"
+                ? "relative w-full shrink-0 overflow-hidden bg-black"
                 : cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
                   : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
-            style={miniPlayer && miniRect ? { height: pipVideoHeight(miniRect.width, PIP_WIDE) } : undefined}
+            style={miniPlayer ? { height: "var(--mini-video-height)" } : undefined}
           >
             <div className="h-full w-full">
               <div
@@ -676,7 +560,7 @@ export function MobileView({
               </>
             ) : null}
           </div>
-          {shortsOpen ? (<>
+          {shortsOpen && !miniPlayer ? (<>
             <div
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
@@ -885,7 +769,7 @@ export function MobileView({
           ) : null}
           </div>
           </div>
-          {shortsOpen && shortsCommentsOpen ? (
+          {shortsOpen && !miniPlayer && shortsCommentsOpen ? (
             <MobileShortsCommentPanel comments={videoComments.comments} sessionId={videoComments.sessionId} onAdd={videoComments.addComment} onRemove={videoComments.removeComment} onClose={() => setShortsCommentsOpen(false)} />
           ) : null}
 
@@ -1240,6 +1124,22 @@ export function MobileView({
           )
         ) : (
           <>
+        {!androidApp && (members.length > 0 || group !== "all") ? (
+          <div className="mobile-web-selection mb-2 flex flex-wrap items-center gap-1.5" aria-label="현재 선택" aria-live="polite">
+            <span className="text-xs text-slate-300">현재 선택</span>
+            {members.length ? members.map((name) => (
+              <button key={name} type="button" aria-label={`${name} 선택 해제`} onClick={() => onMember(name)}
+                style={{ ["--selection-color" as string]: signatureColor(name) }}>
+                <span aria-hidden="true">✓</span> {name} <span aria-hidden="true">×</span>
+              </button>
+            )) : (
+              <button type="button" aria-label={`${group} 선택 해제`} onClick={() => onGroup(group)}
+                style={{ ["--selection-color" as string]: group === "IVE" ? "#38BDF8" : "#F472B6" }}>
+                <span aria-hidden="true">✓</span> {group} 전체 <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
+        ) : null}
         {androidApp ? (
         <div className="mobile-filter-status mb-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300">
           <span>{sectionListTitle(section)} · {sort === "oldest" ? "날짜순" : "최신순"}</span>
@@ -1855,12 +1755,14 @@ function MobilePlayerHeader({
   onMinimize,
   onClose,
   closeLabel = "플레이어 닫기",
+  compact = false,
   className = "",
 }: {
   onHome: () => void;
   onMinimize?: () => void;
   onClose: () => void;
   closeLabel?: string;
+  compact?: boolean;
   className?: string;
 }) {
   return (
@@ -1886,7 +1788,7 @@ function MobilePlayerHeader({
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[13px] text-white"
+          className={`flex ${compact ? "h-8 w-8" : "h-11 w-11"} shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[13px] text-white`}
         >
           ✕
         </button>

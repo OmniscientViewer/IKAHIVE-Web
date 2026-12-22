@@ -59,3 +59,62 @@ export function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRec
   const y = Math.abs(rect.y - bounds.top) <= 20 ? bounds.top : Math.abs(rect.y - bottom) <= 20 ? bottom : rect.y;
   return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
+
+// Web-only geometry: preserve the existing YouTube minimum viewport and
+// retain enough width for five independent 44px toolbar targets.
+
+export const WEB_MINI_MIN_WIDTH = 224;
+export type MiniPreference = { width: number; x: number; y: number };
+export type MiniPoint = { x: number; y: number };
+const unit = (n: number) => Math.max(0, Math.min(1, n));
+
+export function miniPreference(value: unknown): MiniPreference | null {
+  if (!value || typeof value !== "object") return null;
+  const { width, x, y } = value as Partial<MiniPreference>;
+  if (typeof width !== "number" || typeof x !== "number" || typeof y !== "number" ||
+      !Number.isFinite(width) || !Number.isFinite(x) || !Number.isFinite(y) ||
+      width < WEB_MINI_MIN_WIDTH || width > 2048 || x < 0 || x > 1 || y < 0 || y > 1) return null;
+  return { width, x, y };
+}
+
+export function canFitWebMini(bounds: PipBounds, ratio: number) {
+  return maxPipWidth(bounds, ratio) >= WEB_MINI_MIN_WIDTH;
+}
+
+export function fitWebMini(rect: PipRect, bounds: PipBounds, ratio: number): PipRect {
+  return clampPipRect({ ...rect, width: Math.max(WEB_MINI_MIN_WIDTH, rect.width) }, bounds, ratio);
+}
+
+export function rememberWebMini(rect: PipRect, bounds: PipBounds, ratio: number): MiniPreference {
+  const dx = bounds.right - bounds.left - rect.width;
+  const dy = bounds.bottom - bounds.top - pipHeight(rect.width, ratio);
+  return { width: rect.width, x: dx > 0 ? unit((rect.x - bounds.left) / dx) : 1,
+    y: dy > 0 ? unit((rect.y - bounds.top) / dy) : 1 };
+}
+
+export function restoreWebMini(preference: MiniPreference | null, bounds: PipBounds, ratio: number): PipRect {
+  const width = Math.min(maxPipWidth(bounds, ratio),
+    Math.max(WEB_MINI_MIN_WIDTH, preference?.width ?? Math.min(280, (bounds.right - bounds.left) * 0.66)));
+  return fitWebMini({ width, x: bounds.left + (bounds.right - bounds.left - width) * (preference?.x ?? 1),
+    y: bounds.top + (bounds.bottom - bounds.top - pipHeight(width, ratio)) * (preference?.y ?? 1) }, bounds, ratio);
+}
+
+export function resizeWebMini(rect: PipRect, width: number, bounds: PipBounds, ratio: number): PipRect {
+  const next = fitWebMini({ ...rect, width }, bounds, ratio);
+  return fitWebMini({ width: next.width, x: rect.x + rect.width - next.width,
+    y: rect.y + pipHeight(rect.width, ratio) - pipHeight(next.width, ratio) }, bounds, ratio);
+}
+
+export function pinchWebMini(rect: PipRect, start: [MiniPoint, MiniPoint], end: [MiniPoint, MiniPoint], bounds: PipBounds, ratio: number): PipRect {
+  const distance = (a: MiniPoint, b: MiniPoint) => Math.hypot(a.x - b.x, a.y - b.y);
+  const prior = distance(...start);
+  if (prior < 8) return rect;
+  const from = { x: (start[0].x + start[1].x) / 2, y: (start[0].y + start[1].y) / 2 };
+  const to = { x: (end[0].x + end[1].x) / 2, y: (end[0].y + end[1].y) / 2 };
+  const size = fitWebMini({ ...rect, width: rect.width * distance(...end) / prior }, bounds, ratio);
+  return fitWebMini({
+    width: size.width,
+    x: to.x - (from.x - rect.x) * size.width / rect.width,
+    y: to.y - (from.y - rect.y) * pipHeight(size.width, ratio) / pipHeight(rect.width, ratio),
+  }, bounds, ratio);
+}

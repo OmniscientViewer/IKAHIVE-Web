@@ -43,3 +43,35 @@ test("portrait window changes actual video height proportionally", () => {
   assert.equal(pipVideoHeight(248,PIP_TALL), (248 - 2 * PIP_EDGE) * PIP_TALL);
   assert.ok(Math.abs(pipVideoHeight(308,PIP_TALL) - pipVideoHeight(248,PIP_TALL) - 60 * PIP_TALL) < 1e-7);
 });
+
+
+import { WEB_MINI_MIN_WIDTH, miniPreference, canFitWebMini, restoreWebMini, rememberWebMini, resizeWebMini, pinchWebMini } from "../app/mobile-pip-layout.ts";
+test("web mini keeps 44px toolbar targets and starts compact, including portrait video", () => {
+  const b = {left:8,top:8,right:382,bottom:772};
+  for (const ratio of [PIP_WIDE, PIP_TALL, PIP_SQUARE, 0.42, 2.5]) {
+    assert.ok(canFitWebMini(b,ratio));
+    const rect = restoreWebMini(null,b,ratio);
+    assert.ok(rect.width >= WEB_MINI_MIN_WIDTH);
+    assert.ok(rect.width <= 280);
+    assert.equal(rect.x + rect.width, b.right);
+    assert.ok(rect.y + pipHeight(rect.width,ratio) <= b.bottom + 1e-7);
+    const resized = resizeWebMini(rect, 100, b, ratio);
+    assert.ok(resized.width >= WEB_MINI_MIN_WIDTH);
+    const larger = pinchWebMini(rect,[{x:100,y:120},{x:180,y:120}],[{x:70,y:120},{x:210,y:120}],b,ratio);
+    assert.ok(larger.width >= rect.width);
+    assert.ok(larger.x >= b.left && larger.x + larger.width <= b.right + 1e-7);
+    assert.ok(larger.y >= b.top && larger.y + pipHeight(larger.width,ratio) <= b.bottom + 1e-7);
+    const smaller = pinchWebMini(larger,[{x:70,y:120},{x:210,y:120}],[{x:100,y:120},{x:160,y:120}],b,ratio);
+    assert.ok(smaller.width <= larger.width && smaller.width >= WEB_MINI_MIN_WIDTH);
+    const saved = rememberWebMini(larger,b,ratio);
+    assert.deepEqual(restoreWebMini(saved,b,ratio),larger);
+  }
+});
+test("mini preference validation and orientation failure do not clip the video", () => {
+  assert.equal(miniPreference(null),null);
+  assert.equal(miniPreference({width:Infinity,x:0,y:0}),null);
+  assert.equal(miniPreference({width:200,x:0,y:0}),null);
+  assert.equal(miniPreference({width:240,x:2,y:0}),null);
+  assert.equal(canFitWebMini({left:8,top:8,right:190,bottom:700},PIP_WIDE),false);
+  assert.equal(canFitWebMini({left:8,top:8,right:836,bottom:318},PIP_TALL),false);
+});
