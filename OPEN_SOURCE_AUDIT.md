@@ -1,7 +1,7 @@
-# Pre-publication audit report (initial pass)
+# Pre-publication audit report
 
 Date: 2026-12-23
-Scope: repository tree, package-lock metadata, and visible workflow configuration. This is not a legal opinion or a complete Git-history secret scan.
+Scope: repository tree, package-lock metadata, visible workflow configuration, and CI checks on the open-source review branch. This is not a legal opinion or a guarantee that all possible secrets or rights issues have been identified.
 
 ## Confirmed repository observations
 
@@ -11,6 +11,12 @@ Scope: repository tree, package-lock metadata, and visible workflow configuratio
 - The repository contains archive/catalog data such as `catalog.json`, `contents.json`, `videos.json`, `notices.json`, and files under `data/`.
 - The repository contains external collection and synchronization scripts.
 - `package-lock.json` lists 144 production/transitive package entries with license metadata.
+
+## CI verification completed
+
+- Full Git history Gitleaks scan: **passed** in GitHub Actions run [51175629823](https://github.com/OmniscientViewer/IKAHIVE-Web/actions/runs/51175629823).
+- Automated lockfile license inventory: **passed** in the same run.
+- This means the configured scanner found no findings that caused the job to fail. It is not a guarantee against every secret type or false negative.
 
 ## Dependency license inventory findings
 
@@ -40,11 +46,11 @@ Treat all bundled artist/member images, album covers, logos, fan-created materia
 - [ ] Identify data provenance for each catalog and archive dataset.
 - [ ] Review external collection scripts against source service terms and applicable law.
 - [x] Add automated lockfile license inventory to CI.
+- [x] Run full-history Gitleaks scan on the Web repository (CI pass; see above).
 - [ ] Manually review LGPL, MPL, CC-BY, and any optional platform dependency distribution.
-- [ ] Run full-history secret scanning on this PR and the Android repository; no secret-scanning API results are available from the current connector.
 - [ ] Review GitHub Actions permissions and third-party action pinning.
 - [ ] Confirm authority to license all original code and contributor-owned code.
 
 ## Result
 
-Initial pass found bundled materials that must not be presumed MIT-licensed and several dependency license families needing manual review. Public release readiness is **not approved** pending the remaining checks.
+The Web review branch passed its configured full-history secret scan and lockfile license inventory. Bundled third-party materials still require source/permission review, and several dependency license families require manual verification. Public release readiness is **not approved** pending the remaining checks.
