@@ -27,6 +27,7 @@ export type HubAlbum = {
   members: string[];
   tracks: HubTrack[];
   participation?: string;
+  region?: "domestic" | "japan" | "global";
 };
 export type HubPhoto = {
   id: string;

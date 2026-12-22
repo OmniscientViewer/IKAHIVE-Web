@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
 
 import yt_dlp
@@ -19,6 +18,7 @@ from member_detect import MEMBER_GROUP, extract_members, format_members, merge_m
 from unified import maxres_thumbnail, rebuild_catalog
 from wonyoung_guard import blocked_wonyoung_record
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title
+from video_dates import normalize_video_date
 
 CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
@@ -77,10 +77,9 @@ def parse_title(title: str) -> dict | None:
     if not match:
         return None
 
-    raw_date, raw_title, right = match.groups()
-    try:
-        date = datetime.strptime(raw_date, "%y%m%d").date().isoformat()
-    except ValueError:
+    _, raw_title, right = match.groups()
+    date = normalize_video_date(title)
+    if date == "날짜 미상":
         return None
 
     group_hint = detect_group_only(right)
@@ -233,7 +232,16 @@ def build_record(info: dict) -> dict:
     parsed = parse_title(raw_title)
     if parsed is None:
         print(f"parse failed: {raw_title}", file=sys.stderr)
-        parsed = {"date": None, "title": raw_title, "member": None, "group": None, "group_live": False}
+        date = normalize_video_date(raw_title, info.get("upload_date"))
+        if date == "날짜 미상":
+            date = normalize_video_date(raw_title, info.get("timestamp"))
+        parsed = {
+            "date": date,
+            "title": raw_title,
+            "member": None,
+            "group": None,
+            "group_live": False,
+        }
 
     description = info.get("description") or ""
     members = merge_members(

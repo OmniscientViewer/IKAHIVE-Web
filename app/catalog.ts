@@ -4,6 +4,7 @@ import { loadArchiveContents } from "./contents";
 import type { ContentVideo, NoticePost, Video } from "./archive-types";
 import { loadArchiveNotices } from "./notices";
 import { loadYoutubeLives } from "./youtube-sync";
+import { normalizeArchiveDate } from "./archive-format";
 
 export type CatalogItem = {
   id: string;
@@ -133,7 +134,7 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
   return items
     .filter((item) => item.type === "contents" || item.type === "shorts")
     .map((item) => ({
-      date: item.date ?? item.published_at,
+      date: normalizeArchiveDate(item.date, item.title, item.published_at),
       title: item.title,
       member: item.member ?? (item.members.length > 0 ? item.members.join(", ") : null),
       group: item.group,
@@ -157,7 +158,7 @@ export function catalogLives(items: CatalogItem[], type: "youtube_live" | "berri
   return items
     .filter((item) => item.type === type)
     .map((item) => ({
-      date: item.date ?? item.published_at,
+      date: normalizeArchiveDate(item.date, item.title, item.published_at),
       title: item.title,
       member: item.member ?? (item.members.length > 0 ? item.members.join(", ") : null),
       group: item.group,

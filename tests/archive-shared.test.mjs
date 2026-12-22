@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS } from "../app/archive-taxonomy.ts";
 import { IVE_MEMBERS, KIIIKIII_MEMBERS } from "../app/archive-types.ts";
-import { memberNames, signatureColor, formatDate, formatDuration } from "../app/archive-format.ts";
+import { memberNames, signatureColor, formatDate, formatDuration, normalizeArchiveDate, compareArchiveDates, inferArchiveKeywords } from "../app/archive-format.ts";
 
 test("shared roster order preserves both group panels", () => {
   assert.deepEqual(IVE_MEMBERS, ["가을", "안유진", "장원영", "레이", "리즈", "이서"]);
@@ -36,11 +36,34 @@ test("shared member, date and duration presentation keeps original values", () =
   assert.deepEqual(memberNames({member:"안유진 / 장원영·리즈, 레이|이서 & 가을"}), ["안유진","장원영","리즈","레이","이서","가을"]);
   assert.deepEqual(memberNames({member:null}), []);
   assert.equal(formatDate("2026-12-22"), "2026.12.22");
-  assert.equal(formatDate(null), "날짜 없음");
+  assert.equal(formatDate(null), "날짜 미상");
+  assert.equal(formatDate("2026-02-30"), "날짜 미상");
   assert.equal(formatDate(null, "미정"), "미정");
+  assert.equal(normalizeArchiveDate(null, "260726 생일 라이브"), "2026-07-26");
+  assert.equal(normalizeArchiveDate(null, "26.07.26 생일 라이브"), "2026-07-26");
+  assert.equal(normalizeArchiveDate(null, "2025.02.03 활동"), "2025-02-03");
+  assert.equal(normalizeArchiveDate("bad-date", "2025-02-03 활동"), "2025-02-03");
+  assert.equal(normalizeArchiveDate(null, "260230 잘못된 날짜", "2025-02-03T13:00:00Z"), "2025-02-03");
+  assert.equal(normalizeArchiveDate(null, "제목에 날짜 없음", "2025-02-03T13:00:00Z"), "2025-02-03");
+  assert.equal(normalizeArchiveDate(null, "제목에 날짜 없음"), "날짜 미상");
+  assert.equal(compareArchiveDates("날짜 미상", "2025-01-01"), 1);
+  assert.equal(compareArchiveDates(null, "2025-01-01", true), 1);
+  assert.equal(compareArchiveDates("2025-02-01", "2025-01-01", true), 2678400000);
   assert.equal(formatDuration(3695.9), "1:01:35");
   assert.equal(formatDuration(65), "1:05");
   assert.equal(formatDuration(-1), "0:00");
   assert.equal(formatDuration(null), null);
   assert.equal(formatDuration(NaN), null);
+});
+
+test("archive keyword inference fills aliases and content types without exposing the own channel", () => {
+  assert.deepEqual(inferArchiveKeywords({
+    title: "유진 KiiiKiii Berriz Live Shorts",
+    description: "Behind the scenes and 전지적시청자의시점",
+  }), {
+    group: "KiiiKiii",
+    members: ["안유진"],
+    categories: ["Berriz", "Live", "Shorts", "Behind"],
+  });
+  assert.deepEqual(inferArchiveKeywords({ title: "IVE 직캠", shorts: true }).categories, ["직캠", "Shorts"]);
 });

@@ -9,6 +9,7 @@ const mobile = readFileSync(path.join(root, "app/MobileView.tsx"), "utf8");
 const player = readFileSync(path.join(root, "src/components/player/IkahiveUniversalPlayer.tsx"), "utf8");
 const platform = readFileSync(path.join(root, "app/platform.ts"), "utf8");
 const lock = readFileSync(path.join(root, "ARCHITECTURE_LOCK.md"), "utf8");
+const fetcher = readFileSync(path.join(root, "fetch_videos.py"), "utf8");
 
 test("playback end handler stops in place and does not auto-advance", () => {
   const ended = gallery.match(/onEnded=\{\(\) => \{[\s\S]*?\n      \}\}/);
@@ -28,7 +29,14 @@ test("manual previous and next controls remain wired", () => {
 test("embed URLs keep loop disabled", () => {
   assert.match(player, /loop:\s*"0"/);
   assert.equal(/loop:\s*"1"/.test(player), false);
+  assert.match(player, /controls:\s*"1"/);
+  assert.equal(player.includes("shorts-status-overlay"), false);
+  assert.equal(player.includes("shortsPaused"), false);
   assert.match(lock, /재생 종료 이벤트에서 다음 영상으로 넘기는 동작은 두지 않는다/);
+});
+
+test("video fetcher retains the nonempty safeguard before overwriting data", () => {
+  assert.match(fetcher, /if len\(records\) > 0:\s+OUTPUT_PATH\.write_text/);
 });
 
 test("Android detection still keys off the frozen UA token", () => {
