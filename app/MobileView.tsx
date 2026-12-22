@@ -1134,6 +1134,11 @@ export function MobileView({
             title={sectionListTitle(section)}
           />
         </div>
+        {favoritesOnly || watchLaterOnly || recentOnly ? (
+          <div className="mb-3 flex justify-end">
+            <a href="/data-transfer" className="rounded-lg border border-white/15 px-3 py-2 text-[13px] font-semibold text-sky-300">내 기록 이전</a>
+          </div>
+        ) : null}
         {recentOnly ? (
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[12px] text-slate-400">최근 시청 기록</p>

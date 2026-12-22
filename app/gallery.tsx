@@ -4768,6 +4768,7 @@ export function Gallery({
                 </p>
               ) : null}
             </div>
+            <a href="/data-transfer" className="shrink-0 text-[13px] font-medium text-sky-300">내 기록 이전</a>
             {recentOnly ? (
               <button
                 type="button"
