@@ -11,6 +11,12 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#11131F",
     icons: [
       {
+        src: "/ikahive-icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+        purpose: "any",
+      },
+      {
         src: "/logo.png",
         sizes: "1344x756",
         type: "image/png",
