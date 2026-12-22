@@ -220,6 +220,7 @@ export function MobileView({
   mvViews,
   awardsArchive,
   hubVideos,
+  androidApp = false,
 }: {
   section: SectionTab;
   query: string;
@@ -307,6 +308,7 @@ export function MobileView({
   mvViews: MvViews;
   awardsArchive: AwardsArchive;
   hubVideos: Video[];
+  androidApp?: boolean;
 }) {
   const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -423,6 +425,11 @@ export function MobileView({
   }, [playing]);
 
   useEffect(() => {
+    if (!androidApp) return;
+    setHeaderHidden(false);
+  }, [androidApp, members, group, contentBucket, query, year, sort, section]);
+
+  useEffect(() => {
     const media = window.matchMedia("(orientation: landscape)");
     const sync = () => setLandscape(media.matches);
     sync();
@@ -515,6 +522,7 @@ export function MobileView({
   return (
     <div
       className="mobile-shell relative min-h-[100dvh] bg-[#11131F] text-[#f8fafc]"
+      data-android-app={androidApp ? "1" : undefined}
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
@@ -730,6 +738,8 @@ export function MobileView({
                 <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
                 <span className="fav-star-tip">좋아요</span>
               </button>
+              {androidApp ? null : (
+                <>
               <button
                 type="button"
                 aria-label="링크 복사"
@@ -774,6 +784,8 @@ export function MobileView({
                 ›
                 <span className="fav-star-tip">다음 영상</span>
               </button>
+                </>
+              )}
             </div>
           ) : null}
           </div>
@@ -804,6 +816,7 @@ export function MobileView({
                 onAdd={videoComments.addComment}
                 onRemove={videoComments.removeComment}
               />
+              {androidApp ? null : (
               <div className="mt-3">
                 <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
                 <ul className="space-y-2">
@@ -835,6 +848,7 @@ export function MobileView({
                   ))}
                 </ul>
               </div>
+              )}
               </div>
             </div>
           ) : null}
@@ -1195,6 +1209,29 @@ export function MobileView({
           )
         ) : (
           <>
+        {androidApp ? (
+        <div className="mobile-filter-status mb-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300">
+          <span>{sectionListTitle(section)} · {sort === "oldest" ? "날짜순" : "최신순"}</span>
+          {members.length > 0
+            ? members.map((name) => (
+                <button key={name} type="button" className="rounded-full border border-white/15 px-2 py-1" onClick={() => onMember(name)}>
+                  현재 지정: {name} ×
+                </button>
+              ))
+            : group === "IVE" || group === "KiiiKiii"
+              ? (
+                <button type="button" className="rounded-full border border-white/15 px-2 py-1" onClick={() => onGroup(group)}>
+                  현재 지정: {group} 전체 ×
+                </button>
+              )
+              : null}
+          {activeFilters.map((item) => (
+            <button key={item.key} type="button" className="rounded-full border border-white/15 px-2 py-1" onClick={item.clear}>
+              {item.key === "year" ? `적용 연도: ${item.label}` : item.key === "bucket" || item.key.includes("bucket") ? `적용 분류: ${item.label}` : item.label} ×
+            </button>
+          ))}
+        </div>
+        ) : null}
         <div className="archive-video-panel">
           <ArchiveSectionHead
             tone="video"

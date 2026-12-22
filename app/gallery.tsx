@@ -38,6 +38,11 @@ const MobileView = dynamic(() => import("./MobileView").then((mod) => mod.Mobile
   loading: () => <div className="min-h-[100dvh] bg-[#11131F]" />,
 });
 
+export function detectAndroidApp(): boolean {
+  if (typeof window === "undefined") return false;
+  return /IKAHIVE-Android/i.test(navigator.userAgent || "");
+}
+
 export function detectPhoneView(): boolean {
   if (typeof window === "undefined") return false;
   const ua = navigator.userAgent || "";
@@ -2152,6 +2157,7 @@ export function Gallery({
   const listSnapshotRef = useRef<ListHistoryState>({});
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
   const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -2192,6 +2198,7 @@ export function Gallery({
     const hoverNone = window.matchMedia("(hover: none)");
     const sync = () => {
       setIsMobileViewport(detectPhoneView());
+      setIsAndroidApp(detectAndroidApp());
       setViewReady(true);
     };
     sync();
@@ -3873,7 +3880,7 @@ export function Gallery({
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
       nativePipAllowed={!isMobileViewport || isShortsPlayback(playing)}
-      mobileInlineSeek={isMobileViewport && !isShortsPlayback(playing)}
+      mobileInlineSeek={isMobileViewport && !isAndroidApp && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
         setPlayerActive(true);
@@ -3992,6 +3999,7 @@ export function Gallery({
         mvViews={mvViews}
         awardsArchive={awardsArchive}
         hubVideos={uniqueContents}
+        androidApp={isAndroidApp}
       />
       <ReleaseNotesModal
         open={releaseNotesOpen}

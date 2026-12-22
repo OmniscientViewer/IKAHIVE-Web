@@ -3928,3 +3928,27 @@ select {
   aspect-ratio: auto;
 }
 
+.mobile-shell[data-android-app="1"] .member-pill[data-lit="true"]:not([aria-pressed="true"]),
+.mobile-shell[data-android-app="1"] .group-tile[data-lit="true"]:not([aria-pressed="true"]) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-shell[data-android-app="1"] .member-pill[aria-pressed="true"] {
+  color: #fff;
+  border-color: var(--member-color);
+  background: color-mix(in srgb, var(--member-color) 42%, #191c2b);
+  box-shadow: none;
+}
+
+.mobile-shell[data-android-app="1"] .member-pill[aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mobile-shell[data-android-app="1"] .cinema-action-rail {
+  margin-left: 0.35rem;
+}
+
