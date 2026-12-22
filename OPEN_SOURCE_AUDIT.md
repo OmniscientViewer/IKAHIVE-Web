@@ -54,3 +54,8 @@ Treat all bundled artist/member images, album covers, logos, fan-created materia
 ## Result
 
 The Web review branch passed its configured full-history secret scan and lockfile license inventory. Bundled third-party materials still require source/permission review, and several dependency license families require manual verification. Public release readiness is **not approved** pending the remaining checks.
+
+
+## Content inventory
+
+A file-by-file path inventory is recorded in [CONTENT_ASSET_INVENTORY.md](CONTENT_ASSET_INVENTORY.md). It identifies tracked avatar/cover images, logos, archive datasets, collection scripts, and Android launcher artwork as requiring separate rights/provenance review. No media or data files were moved, deleted, or relicensed. The live site and main branch remain unchanged.
