@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { Video } from "./gallery";
+import type { Video } from "./archive-types";
 
 const CHANNEL_HANDLE = "@Omniscient_Viewpoint";
 const FALLBACK_CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw";

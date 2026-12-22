@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { NoticePost } from "./gallery";
+import type { NoticePost } from "./archive-types";
 
 export function loadArchiveNotices(): NoticePost[] {
   const filePath = path.join(process.cwd(), "notices.json");

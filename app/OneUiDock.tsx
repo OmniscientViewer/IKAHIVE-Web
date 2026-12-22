@@ -1,6 +1,6 @@
 "use client";
 
-import type { SectionTab } from "./gallery";
+import type { SectionTab } from "./archive-types";
 
 const TABS: Array<{ id: SectionTab; label: string; from: string; to: string }> = [
   { id: "contents", label: "Contents", from: "#38BDF8", to: "#818CF8" },

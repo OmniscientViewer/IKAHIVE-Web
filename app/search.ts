@@ -138,16 +138,33 @@ export type SearchableVideo = {
   playlists?: string[] | null;
 };
 
-const haystackCache = new Map<string, string>();
+type SearchDocument = {
+  text: string;
+  compact?: string;
+  choseong?: string;
+};
+
+type CachedSearchDocument = {
+  title: string;
+  date: string | null;
+  member: string | null;
+  group: string | null;
+  description: string | null | undefined;
+  category: string | undefined;
+  eraTags: string[];
+  playlists: string[];
+  extras: string[];
+  haystack: string;
+};
+
+// Cache by record identity, not by video ID or a delimiter-joined string.
+// Entries are collectible when the current archive records are replaced.
+const haystackCache = new WeakMap<SearchableVideo, CachedSearchDocument>();
 
 export function toChoseong(value: string): string {
-  return [...value]
-    .map((char) => {
-      const code = char.charCodeAt(0) - 0xac00;
-      if (code < 0 || code > 11171) return char;
-      return CHOSEONG[Math.floor(code / 588)] ?? char;
-    })
-    .join("");
+  return value.replace(/[가-힣]/g, (char) =>
+    CHOSEONG[Math.floor((char.charCodeAt(0) - 0xac00) / 588)] ?? char,
+  );
 }
 
 export function compactSearchText(value: string): string {
@@ -252,27 +269,32 @@ export function latinKeysToHangul(value: string): string | null {
   return /[가-힣]/.test(hangul) ? hangul : null;
 }
 
-function synonymVariants(token: string): string[] {
-  const compact = compactSearchText(token);
-  const variants = new Set<string>([token, compact]);
-  for (const group of SYNONYM_GROUPS) {
-    const matched = group.some((alias) => compactSearchText(alias) === compact || alias.toLowerCase() === token);
-    if (!matched) continue;
+// These aliases and phrases are static, so normalize their lookup once.
+const synonymIndex = new Map<string, Set<string>>();
+for (const group of SYNONYM_GROUPS) {
+  for (const key of new Set(group.map(compactSearchText))) {
+    const variants = synonymIndex.get(key) ?? new Set<string>();
     for (const alias of group) {
       variants.add(alias.toLowerCase());
       variants.add(compactSearchText(alias));
     }
+    synonymIndex.set(key, variants);
   }
-  return [...variants].filter(Boolean);
+}
+const synonymPhrases = SYNONYM_GROUPS.flatMap((group) => group.map((alias) => alias.toLowerCase()))
+  .filter((alias) => alias.includes(" "))
+  .sort((a, b) => b.length - a.length)
+  .map((phrase) => [` ${phrase} `, ` ${compactSearchText(phrase)} `] as const);
+
+function synonymVariants(token: string): string[] {
+  const compact = compactSearchText(token);
+  return [...new Set([token, compact, ...(synonymIndex.get(compact) ?? [])])].filter(Boolean);
 }
 
 function collapseSynonymPhrases(query: string): string {
   let next = ` ${query.toLowerCase()} `;
-  const phrases = SYNONYM_GROUPS.flatMap((group) => group.map((alias) => alias.toLowerCase()))
-    .filter((alias) => alias.includes(" "))
-    .sort((a, b) => b.length - a.length);
-  for (const phrase of phrases) {
-    next = next.replaceAll(` ${phrase} `, ` ${compactSearchText(phrase)} `);
+  for (const [phrase, replacement] of synonymPhrases) {
+    next = next.replaceAll(phrase, replacement);
   }
   return next.trim();
 }
@@ -284,40 +306,57 @@ export function searchTokens(query: string): string[] {
     .filter(Boolean);
 }
 
-function latinBoundaryMatch(haystack: string, token: string): boolean {
-  if (!/^[\x00-\x7F]+$/.test(token)) return false;
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i").test(haystack);
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function isLatinToken(value: string): boolean {
-  return /[a-z]/i.test(value) && /^[a-z0-9]+$/i.test(compactSearchText(value));
+function latinBoundaryRegex(token: string): RegExp | null {
+  if (!/^[\x00-\x7F]+$/.test(token)) return null;
+  return new RegExp(`(?:^|[^a-z0-9])${escapeRegex(token)}(?:$|[^a-z0-9])`, "i");
 }
 
-function variantMatchesHaystack(haystack: string, variant: string): boolean {
-  if (!variant) return false;
+function hangulBoundaryRegex(alias: string): RegExp {
+  return new RegExp(`(?:^|[^가-힣])${escapeRegex(alias)}(?:$|[^가-힣])`);
+}
+
+function documentCompact(document: SearchDocument): string {
+  return document.compact ??= compactSearchText(document.text);
+}
+
+function documentChoseong(document: SearchDocument): string {
+  return document.choseong ??= compactSearchText(toChoseong(document.text));
+}
+
+type SearchMatcher = (document: SearchDocument) => boolean;
+
+function compileVariant(variant: string): SearchMatcher {
+  if (!variant) return () => false;
   if (/^\d{4}$/.test(variant)) {
-    return new RegExp(`(?:^|[^0-9])${variant}(?:$|[^0-9])`).test(haystack);
+    const year = new RegExp(`(?:^|[^0-9])${variant}(?:$|[^0-9])`);
+    return (document) => year.test(document.text);
   }
-  const compactHaystack = compactSearchText(haystack);
-  const compactVariant = compactSearchText(variant);
-  if (isLatinToken(variant)) {
-    if (latinBoundaryMatch(haystack, variant) || latinBoundaryMatch(haystack, compactVariant)) return true;
-    return compactVariant.length >= 5 && compactHaystack.includes(compactVariant);
+  const compact = compactSearchText(variant);
+  if (/[a-z]/i.test(variant) && /^[a-z0-9]+$/i.test(compact)) {
+    const boundary = latinBoundaryRegex(variant);
+    const compactBoundary = latinBoundaryRegex(compact);
+    return (document) =>
+      Boolean(boundary?.test(document.text) || compactBoundary?.test(document.text)) ||
+      (compact.length >= 5 && documentCompact(document).includes(compact));
   }
   if (/[가-힣]/.test(variant)) {
-    if (hangulBoundaryMatch(haystack, variant)) return true;
-    return compactVariant.length >= 4 && compactHaystack.includes(compactVariant);
+    const boundary = hangulBoundaryRegex(variant);
+    return (document) =>
+      boundary.test(document.text) ||
+      (compact.length >= 4 && documentCompact(document).includes(compact));
   }
-  if (haystack.includes(variant)) return true;
-  if (compactVariant && compactHaystack.includes(compactVariant)) return true;
-  if (isChoseongQuery(compactVariant)) {
-    return compactSearchText(toChoseong(haystack)).includes(compactVariant);
-  }
-  return false;
+  const choseong = isChoseongQuery(compact);
+  return (document) =>
+    document.text.includes(variant) ||
+    Boolean(compact && documentCompact(document).includes(compact)) ||
+    (choseong && documentChoseong(document).includes(compact));
 }
 
-export function tokenMatchesHaystack(haystack: string, token: string): boolean {
+function compileToken(token: string): SearchMatcher {
   const variants = new Set(synonymVariants(token));
   const hangul = latinKeysToHangul(token);
   if (hangul) {
@@ -325,38 +364,70 @@ export function tokenMatchesHaystack(haystack: string, token: string): boolean {
     variants.add(hangul.toLowerCase());
   }
   if (isChoseongQuery(token)) variants.add(token);
-  return [...variants].some((variant) => variantMatchesHaystack(haystack, variant));
+  const matchers = [...variants].map(compileVariant);
+  return (document) => matchers.some((matches) => matches(document));
+}
+
+const QUERY_CACHE_LIMIT = 64;
+const queryCache = new Map<string, SearchMatcher>();
+
+function compileQuery(query: string): SearchMatcher {
+  const cached = queryCache.get(query);
+  if (cached) return cached;
+  const tokens = searchTokens(query).map(compileToken);
+  const matcher: SearchMatcher = (document) => tokens.every((matches) => matches(document));
+  // Bound retained user-entered queries, without truncating what can be searched.
+  if (query.length <= 512) {
+    if (queryCache.size >= QUERY_CACHE_LIMIT) {
+      const oldest = queryCache.keys().next().value;
+      if (oldest !== undefined) queryCache.delete(oldest);
+    }
+    queryCache.set(query, matcher);
+  }
+  return matcher;
+}
+
+export function tokenMatchesHaystack(haystack: string, token: string): boolean {
+  return compileToken(token)({ text: haystack });
 }
 
 export function matchesHaystack(haystack: string, query: string): boolean {
   if (!query.trim()) return true;
-  return searchTokens(query).every((token) => tokenMatchesHaystack(haystack, token));
+  return compileQuery(query)({ text: haystack });
 }
 
-function hangulBoundaryMatch(text: string, alias: string): boolean {
-  const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:^|[^가-힣])${escaped}(?:$|[^가-힣])`).test(text);
-}
+type AliasMatcher = (text: string, lower: string, compact: () => string) => boolean;
 
-function textHasAlias(text: string, alias: string): boolean {
-  const lower = text.toLowerCase();
+function compileAlias(alias: string): AliasMatcher {
   const needle = alias.toLowerCase();
   if (/^[a-z0-9 *]+$/i.test(alias)) {
-    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replaceAll("\\ ", "\\s+");
-    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i").test(lower);
+    const boundary = latinBoundaryRegex(needle);
+    return (_text, lower) => Boolean(boundary?.test(lower));
   }
   if (/[가-힣]/.test(alias)) {
-    if (hangulBoundaryMatch(text, alias) || hangulBoundaryMatch(text, needle)) return true;
+    const boundary = hangulBoundaryRegex(alias);
+    const lowerBoundary = hangulBoundaryRegex(needle);
     const compactAlias = compactSearchText(alias);
-    return compactAlias.length >= 4 && compactSearchText(text).includes(compactAlias);
+    return (text, _lower, compact) =>
+      boundary.test(text) || lowerBoundary.test(text) ||
+      (compactAlias.length >= 4 && compact().includes(compactAlias));
   }
-  return lower.includes(needle) || compactSearchText(lower).includes(compactSearchText(needle));
+  const compactAlias = compactSearchText(needle);
+  return (_text, lower, compact) => lower.includes(needle) || compact().includes(compactAlias);
 }
+
+const aliasMatchers = SYNONYM_GROUPS.map((group) => ({
+  group,
+  matches: group.map(compileAlias),
+}));
 
 function collectAliases(text: string): string[] {
   const extra: string[] = [];
-  for (const group of SYNONYM_GROUPS) {
-    if (group.some((alias) => textHasAlias(text, alias))) extra.push(...group);
+  const lower = text.toLowerCase();
+  let compactText: string | undefined;
+  const compact = () => (compactText ??= compactSearchText(lower));
+  for (const { group, matches } of aliasMatchers) {
+    if (matches.some((match) => match(text, lower, compact))) extra.push(...group);
   }
   return extra;
 }
@@ -386,13 +457,20 @@ export function eraPlaylistLabel(playlist: string): string {
   return labels[playlist] ?? displayEraTag(playlist);
 }
 
-export function buildSearchHaystack(
-  video: SearchableVideo,
-  extras: string[] = [],
-): string {
-  const cacheKey = `${video.video_id}|${video.title}|${video.member ?? ""}|${video.date ?? ""}|${extras.join(",")}`;
-  const cached = haystackCache.get(cacheKey);
-  if (cached) return cached;
+function sameList(left: string[], right: string[] | null | undefined): boolean {
+  return left.length === (right?.length ?? 0) && left.every((value, index) => value === right?.[index]);
+}
+
+function searchHaystack(video: SearchableVideo, extras: string[]): string {
+  const cached = haystackCache.get(video);
+  if (cached &&
+    cached.title === video.title && cached.date === video.date &&
+    cached.member === video.member && cached.group === video.group &&
+    cached.description === video.description && cached.category === video.category &&
+    sameList(cached.eraTags, video.era_tags) && sameList(cached.playlists, video.playlists) &&
+    sameList(cached.extras, extras)) {
+    return cached.haystack;
+  }
 
   const date = video.date ?? "";
   const compactDate = date.replaceAll("-", "");
@@ -438,11 +516,28 @@ export function buildSearchHaystack(
   ]
     .join(" | ")
     .toLowerCase();
-  haystackCache.set(cacheKey, haystack);
+  haystackCache.set(video, {
+    title: video.title,
+    date: video.date,
+    member: video.member,
+    group: video.group,
+    description: video.description,
+    category: video.category,
+    eraTags: [...eraTags],
+    playlists: [...playlists],
+    extras: [...extras],
+    haystack,
+  });
   return haystack;
+}
+
+export function buildSearchHaystack(video: SearchableVideo, extras: string[] = []): string {
+  return searchHaystack(video, extras);
 }
 
 export function matchesVideoQuery(video: SearchableVideo, query: string, extras: string[] = []): boolean {
   if (!query.trim()) return true;
-  return matchesHaystack(buildSearchHaystack(video, extras), query);
+  // Keep compact/initials text temporary; retaining both copies for every
+  // video would grow the heap during a long mobile search session.
+  return compileQuery(query)({ text: searchHaystack(video, extras) });
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
+import { isStoredRecord, newLocalId, readStoredJson, readStoredText, writeStoredJson, writeStoredText } from "./browser-storage";
 
 const COMMENTS_KEY = "archive-comments";
 const SESSION_KEY = "archive-comment-session";
@@ -15,61 +16,57 @@ export type VideoComment = {
   createdAt: number;
 };
 
-type CommentStore = Record<string, VideoComment[]>;
-type AnonStore = Record<string, number>;
-
-function readJson<T>(storage: Storage, key: string, fallback: T): T {
-  try {
-    const raw = storage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeJson(storage: Storage, key: string, value: unknown) {
-  try {
-    storage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* ignore quota / private mode */
-  }
-}
+let memorySessionId = "";
 
 function currentSessionId(): string {
-  try {
-    const existing = sessionStorage.getItem(SESSION_KEY);
-    if (existing) return existing;
-    const next = crypto.randomUUID();
-    sessionStorage.setItem(SESSION_KEY, next);
-    return next;
-  } catch {
-    return "local-session";
+  const stored = readStoredText("sessionStorage", SESSION_KEY);
+  if (stored.ok && stored.value) {
+    memorySessionId = stored.value;
+    return stored.value;
   }
+  if (!memorySessionId) memorySessionId = newLocalId();
+  writeStoredText("sessionStorage", SESSION_KEY, memorySessionId);
+  return memorySessionId;
+}
+
+function isVideoComment(value: unknown): value is VideoComment {
+  return isStoredRecord(value) &&
+    typeof value.id === "string" && typeof value.text === "string" &&
+    typeof value.anon === "number" && Number.isSafeInteger(value.anon) && value.anon > 0 &&
+    typeof value.sessionId === "string" &&
+    typeof value.createdAt === "number" && Number.isFinite(value.createdAt);
+}
+
+function readCommentStore(): Record<string, unknown> | null {
+  const result = readStoredJson("localStorage", COMMENTS_KEY);
+  if (!result.ok) return null;
+  if (result.value === undefined) return {};
+  return isStoredRecord(result.value) ? result.value : null;
 }
 
 function commentsFor(videoId: string): VideoComment[] {
-  const store = readJson<CommentStore>(localStorage, COMMENTS_KEY, {});
-  return Array.isArray(store[videoId]) ? store[videoId] : [];
+  const list = readCommentStore()?.[videoId];
+  return Array.isArray(list) ? list.filter(isVideoComment) : [];
 }
 
-function persistComments(videoId: string, comments: VideoComment[]) {
-  const store = readJson<CommentStore>(localStorage, COMMENTS_KEY, {});
-  store[videoId] = comments;
-  writeJson(localStorage, COMMENTS_KEY, store);
+function persistComments(videoId: string, comments: VideoComment[]): boolean {
+  const store = readCommentStore();
+  if (!store) return false;
+  const previous = store[videoId];
+  // Never overwrite a damaged record simply because its readable subset is empty.
+  if (previous !== undefined && (!Array.isArray(previous) || !previous.every(isVideoComment))) return false;
+  return writeStoredJson("localStorage", COMMENTS_KEY, { ...store, [videoId]: comments });
 }
 
 function anonForSession(videoId: string, comments: VideoComment[], sessionId: string): number {
-  const assigned = readJson<AnonStore>(sessionStorage, ANON_KEY, {});
-  if (assigned[videoId]) return assigned[videoId];
+  const result = readStoredJson("sessionStorage", ANON_KEY);
+  const assigned = result.ok && result.value === undefined ? {} :
+    result.ok && isStoredRecord(result.value) ? result.value : null;
+  const existing = assigned?.[videoId];
+  if (typeof existing === "number" && Number.isSafeInteger(existing) && existing > 0) return existing;
   const owned = comments.find((comment) => comment.sessionId === sessionId);
-  if (owned) {
-    assigned[videoId] = owned.anon;
-    writeJson(sessionStorage, ANON_KEY, assigned);
-    return owned.anon;
-  }
-  const next = comments.reduce((max, comment) => Math.max(max, comment.anon), 0) + 1;
-  assigned[videoId] = next;
-  writeJson(sessionStorage, ANON_KEY, assigned);
+  const next = owned?.anon ?? comments.reduce((max, comment) => Math.max(max, comment.anon), 0) + 1;
+  if (assigned && existing === undefined) writeStoredJson("sessionStorage", ANON_KEY, { ...assigned, [videoId]: next });
   return next;
 }
 
@@ -91,14 +88,14 @@ export function useVideoComments(videoId: string | null) {
     const next: VideoComment[] = [
       ...current,
       {
-        id: crypto.randomUUID(),
+        id: newLocalId(),
         text,
         anon: anonForSession(videoId, current, session),
         sessionId: session,
         createdAt: Date.now(),
       },
     ];
-    persistComments(videoId, next);
+    if (!persistComments(videoId, next)) return false;
     setComments(next);
     setSessionId(session);
     return true;
@@ -108,8 +105,7 @@ export function useVideoComments(videoId: string | null) {
     if (!videoId) return;
     const session = sessionId || currentSessionId();
     const next = commentsFor(videoId).filter((comment) => !(comment.id === id && comment.sessionId === session));
-    persistComments(videoId, next);
-    setComments(next);
+    if (persistComments(videoId, next)) setComments(next);
   }
 
   return { comments, sessionId, addComment, removeComment };
@@ -159,9 +155,15 @@ function CommentComposer({
   onSubmit: (text: string) => boolean;
 }) {
   const [draft, setDraft] = useState("");
+  const [saveError, setSaveError] = useState(false);
 
   function submit() {
-    if (!onSubmit(draft)) return;
+    if (!draft.trim()) return;
+    if (!onSubmit(draft)) {
+      setSaveError(true);
+      return;
+    }
+    setSaveError(false);
     setDraft("");
   }
 
@@ -177,6 +179,7 @@ function CommentComposer({
   }
 
   return (
+    <>
     <form className="comment-composer" onSubmit={onFormSubmit}>
       <input
         type="text"
@@ -191,6 +194,8 @@ function CommentComposer({
         등록
       </button>
     </form>
+    {saveError ? <p role="status" className="text-xs text-slate-400">이 기기에 댓글을 저장할 수 없습니다.</p> : null}
+    </>
   );
 }
 

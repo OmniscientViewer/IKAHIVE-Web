@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
-import { type ContentVideo, type SectionTab, type Video } from "./gallery";
+import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
 import { GalleryLoader } from "./gallery-loader";
 import { loadAwardsArchive, loadMusicArchive, loadMvViews } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
@@ -8,6 +10,19 @@ import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
 
 const SITE_TITLE = "IKAHIVE - IVE · KiiiKiii Archiving";
+
+// Metadata and the page share a request-local snapshot. There is no
+// cross-request cache: new data still loads on the next request.
+const loadHomeArchive = cache(async () => {
+  const catalog = loadCatalog();
+  const videos = await loadArchiveVideos();
+  return {
+    catalog,
+    videos,
+    contents: catalogContents(catalog),
+    youtubeLives: catalogLives(catalog, "youtube_live"),
+  };
+});
 
 function localIsoDate(date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -71,10 +86,7 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ v?: string | string[]; tab?: string | string[] }>;
 }): Promise<Metadata> {
-  const catalog = loadCatalog();
-  const videos = await loadArchiveVideos();
-  const contents = catalogContents(catalog);
-  const youtubeLives = catalogLives(catalog, "youtube_live");
+  const { videos, contents, youtubeLives } = await loadHomeArchive();
   const params = await searchParams;
   const videoId = videoIdFromParams(params.v);
   const video = findPlayable(videoId, videos, contents, youtubeLives);
@@ -117,10 +129,7 @@ export default async function HomePage({
     channel?: string | string[];
   }>;
 }) {
-  const catalog = loadCatalog();
-  const videos = await loadArchiveVideos();
-  const contents = catalogContents(catalog);
-  const youtubeLives = catalogLives(catalog, "youtube_live");
+  const { catalog, videos, contents, youtubeLives } = await loadHomeArchive();
   const notices = catalogNotices(catalog);
   const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);
@@ -133,7 +142,7 @@ export default async function HomePage({
       <SyncRefresh />
       <GalleryLoader
         videos={videos}
-        contents={contents}
+        contentsTransport={packArchiveContents(contents)}
         youtubeLives={youtubeLives}
         notices={notices}
         archiveCount={catalog.length}
