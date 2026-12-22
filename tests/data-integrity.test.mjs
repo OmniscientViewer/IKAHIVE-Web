@@ -93,3 +93,15 @@ test("KiiiKiii digital singles and remix have independent release records and of
   assert.ok(albums.find((album) => album.id === "kiii-uncut").tracks.some((track) => track.title === "I Do Me"));
   assert.ok(albums.find((album) => album.id === "kiii-delulu").tracks.some((track) => track.title === "To Me From Me"));
 });
+
+test("full-group OST and collaborations are not hidden in individual member tabs", () => {
+  const { albums } = loadJson("data/music-archive.json");
+  for (const [id, group, memberCount] of [["kiii-goon", "KiiiKiii", 5], ["ive-allnight", "IVE", 6]]) {
+    const album = albums.find((item) => item.id === id);
+    assert.ok(album, id);
+    assert.equal(album.group, group);
+    assert.equal(album.lane, "group");
+    assert.equal(album.members.length, memberCount);
+    assert.ok(album.participation);
+  }
+});
