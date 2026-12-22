@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Trend } from "./Trend";
 import { usePulse } from "./sync-refresh";
-import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
+import type { AwardItem, AwardsArchive, ChartRankings, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, SortOrder, Video } from "./archive-types";
 import { readStoredText, writeStoredText } from "./browser-storage";
+import { compareArchiveDates } from "./archive-format";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
 const FALLBACK_COVER = FALLBACK_COVERS[0];
@@ -15,6 +16,40 @@ const HUB_MEMBERS = {
 } as const;
 
 type HubGroup = "IVE" | "KiiiKiii";
+type MusicCategory = "all" | "group" | "participation" | "ost" | "project";
+
+const MUSIC_CATEGORIES: Array<{ id: MusicCategory; label: string }> = [
+  { id: "all", label: "전체" },
+  { id: "group", label: "그룹 활동곡" },
+  { id: "participation", label: "참여 · 솔로" },
+  { id: "ost", label: "OST" },
+  { id: "project", label: "게임 · 브금 · 프로젝트" },
+];
+
+function albumMusicCategory(album: HubAlbum): Exclude<MusicCategory, "all"> {
+  const text = `${album.kind} ${album.kind_label} ${album.title} ${album.description} ${album.genre}`.toLowerCase();
+  if (/game|게임|bgm|브금|project|프로젝트|remix|리믹스|instrumental|cm송|챌린지/.test(text)) return "project";
+  if (/\bost\b/.test(text) || album.kind_label.toLowerCase().includes("ost")) return "ost";
+  return album.lane === "group" ? "group" : "participation";
+}
+
+function musicTypeLabel(album: HubAlbum) {
+  const value = `${album.kind} ${album.kind_label} ${album.description}`.toLowerCase();
+  if (/\bost\b/.test(value)) return "OST";
+  if (/game|게임|bgm|브금/.test(value)) return "게임BGM";
+  if (/remix|리믹스/.test(value)) return "리믹스";
+  if (/solo|솔로/.test(value)) return "솔로";
+  if (/feat|피처링/.test(value)) return "피처링";
+  if (/project|프로젝트/.test(value)) return "프로젝트";
+  return album.kind_label || album.kind;
+}
+
+function releaseRegionLabel(region: HubAlbum["region"]) {
+  if (region === "domestic") return "국내";
+  if (region === "japan") return "일본";
+  if (region === "global") return "해외(글로벌)";
+  return "지역 미기록";
+}
 
 function resolveHubGroup(group: GroupFilter): HubGroup {
   return group === "KiiiKiii" ? "KiiiKiii" : "IVE";
@@ -50,16 +85,8 @@ const WIN_FANCAM_PATTERN = /직캠|fancam|facecam|풀캠|full\s*cam/i;
 const WIN_MV_PATTERN = /\b(?:mv|m\/v)\b|music video|official video|뮤비/i;
 const WIN_MV_EXCLUDE_PATTERN = /teaser|behind/i;
 
-function dateStamp(value: string) {
-  const digits = value.replace(/\D/g, "");
-  if (digits.length >= 8) return Number(digits.slice(0, 8));
-  const parsed = Date.parse(value);
-  return Number.isNaN(parsed) ? 0 : parsed;
-}
-
 function compareHubDates(left: string, right: string, sort: SortOrder) {
-  const delta = dateStamp(left) - dateStamp(right);
-  return sort === "oldest" ? delta : -delta;
+  return compareArchiveDates(left, right, sort === "oldest");
 }
 
 function ceremonyAwardLabel(item: { year: number; ceremony: string; award: string; work: string; group: string; member: string | null }) {
@@ -523,6 +550,7 @@ export function MusicArchiveView({
   onSort: (sort: SortOrder) => void;
 }) {
   const [albumId, setAlbumId] = useState<string | null>(null);
+  const [musicCategory, setMusicCategory] = useState<MusicCategory>("all");
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
   const scopeKey = `${hubGroup}:${hubMember ?? ""}`;
@@ -544,7 +572,8 @@ export function MusicArchiveView({
   const albums = useMemo(() => {
     return [...archive.albums]
       .filter((album) => album.group === hubGroup)
-      .filter((album) => (hubMember ? album.lane === "collab" && album.members.includes(hubMember) : album.lane === "group"))
+      .filter((album) => !hubMember || album.members.includes(hubMember))
+      .filter((album) => musicCategory === "all" || albumMusicCategory(album) === musicCategory)
       .filter((album) => {
         if (!needle) return true;
         return [album.group, album.title, album.description, ...album.members, ...album.tracks.map((track) => track.title)]
@@ -553,7 +582,7 @@ export function MusicArchiveView({
           .includes(needle);
       })
       .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
-  }, [archive.albums, hubGroup, hubMember, needle, sort]);
+  }, [archive.albums, hubGroup, hubMember, musicCategory, needle, sort]);
 
   const {series} = usePulse();
   const board = useMemo(() => {
@@ -654,6 +683,10 @@ export function MusicArchiveView({
                         {track.title}
                         {track.title_track ? <em>TITLE</em> : null}
                       </span>
+                      <span className="hub-music-badges">
+                        <i>{releaseRegionLabel(selected.region)}</i>
+                        <i>{musicTypeLabel(selected)}</i>
+                      </span>
                       <TrackCredits track={track} />
                     </span>
                   </button>
@@ -727,9 +760,22 @@ export function MusicArchiveView({
       <section className="hub-card">
         <ArchiveSectionHead
           tone="music"
-          title={hubMember ? `${hubMember} 참여곡` : `${hubGroup} 앨범`}
-          meta={hubMember ? "OST · 솔로 · 피처링" : "공식 음반"}
+          title={hubMember ? `${hubMember} 참여 음원` : `${hubGroup} 음원`}
+          meta="저장된 음원 자료"
         />
+        <div className="hub-music-categories" role="group" aria-label="음악 카테고리">
+          {MUSIC_CATEGORIES.map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              aria-pressed={musicCategory === category.id}
+              className={musicCategory === category.id ? "is-active" : ""}
+              onClick={() => setMusicCategory(category.id)}
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
         <div className="hub-member-tabs">
           <button type="button" className={sort === "newest" ? "is-active" : ""} onClick={() => onSort("newest")}>
             최신순 ↓
@@ -746,10 +792,15 @@ export function MusicArchiveView({
               <span>
                 {album.group} · {album.kind_label}
               </span>
+              <span className="hub-music-badges">
+                <i>{releaseRegionLabel(album.region)}</i>
+                <i>{musicTypeLabel(album)}</i>
+              </span>
               {album.participation ? <span>참여 내용: {album.participation}</span> : null}
               <span className="hub-album-date">{album.released.replaceAll("-", ".")}</span>
             </button>
           ))}
+          {albums.length === 0 ? <p className="hub-empty">이 분류에 등록된 음원 자료가 없습니다.</p> : null}
         </div>
       </section>
     </div>
@@ -758,6 +809,8 @@ export function MusicArchiveView({
 
 export function AwardsArchiveView({
   archive,
+  rankings,
+  musicArchive,
   videos,
   group,
   members,
@@ -768,6 +821,8 @@ export function AwardsArchiveView({
   onMember,
 }: {
   archive: AwardsArchive;
+  rankings: ChartRankings;
+  musicArchive: MusicArchive;
   videos: Video[];
   group: GroupFilter;
   members: string[];
@@ -781,7 +836,48 @@ export function AwardsArchiveView({
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
   const [awardFilter, setAwardFilter] = useState<"all" | "ceremony" | "show">("all");
+  const [chartSort, setChartSort] = useState("song");
+  const [chartSortDescending, setChartSortDescending] = useState(false);
   const sortMeta = sort === "oldest" ? "날짜순" : "최신순";
+  const chartRows = useMemo(() => {
+    const bySong = new Map<string, { title: string; artist: string; group: "IVE" | "KiiiKiii"; ranks: Record<string, number> }>();
+    for (const board of rankings.charts) {
+      for (const entry of board.entries) {
+        if (entry.group !== hubGroup) continue;
+        const key = `${entry.group}:${entry.title.toLocaleLowerCase()}`;
+        const row = bySong.get(key) ?? { title: entry.title, artist: entry.artist, group: entry.group, ranks: {} };
+        row.ranks[board.id] = entry.rank;
+        bySong.set(key, row);
+      }
+    }
+    return [...bySong.values()]
+      .filter((row) => !hubMember || musicArchive.albums.some((album) =>
+        album.group === row.group &&
+        album.members.includes(hubMember) &&
+        album.tracks.some((track) => track.title.toLocaleLowerCase() === row.title.toLocaleLowerCase()),
+      ))
+      .filter((row) => !needle || `${row.title} ${row.artist} ${row.group}`.toLowerCase().includes(needle))
+      .sort((left, right) => {
+        const direction = chartSortDescending ? -1 : 1;
+        if (chartSort === "song") return direction * left.title.localeCompare(right.title);
+        const leftRank = left.ranks[chartSort];
+        const rightRank = right.ranks[chartSort];
+        if (leftRank == null || rightRank == null) {
+          if (leftRank == null && rightRank == null) return left.title.localeCompare(right.title);
+          return leftRank == null ? 1 : -1;
+        }
+        return direction * (leftRank - rightRank) || left.title.localeCompare(right.title);
+      });
+  }, [rankings.charts, hubGroup, hubMember, musicArchive.albums, needle, chartSort, chartSortDescending]);
+
+  const changeChartSort = (key: string) => {
+    if (chartSort === key) setChartSortDescending((value) => !value);
+    else {
+      setChartSort(key);
+      setChartSortDescending(false);
+    }
+  };
+
   const awards = useMemo(() => {
     return [...archive.awards]
       .filter((item) => item.group === hubGroup)
@@ -833,6 +929,44 @@ export function AwardsArchiveView({
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
       {!hubMember && <Trend key={hubGroup} group={hubGroup} />}
+      <section className="hub-card">
+        <ArchiveSectionHead
+          tone="award"
+          title={`${hubGroup} 실시간 수집 차트`}
+          meta={rankings.updated_at ? `수집 시각 ${rankings.updated_at.replace("T", " ").slice(0, 16)}${rankings.fallback ? " · 이전 정상 자료" : ""}` : "차트 자료 없음"}
+        />
+        <p className="hub-chart-note">저장소에서 수집한 현재 순위만 표시합니다. 수집하지 않는 플랫폼의 기록은 임의로 채우지 않습니다.</p>
+        <div className="hub-chart-table-wrap" role="region" aria-label={`${hubGroup} 차트 순위 표`} tabIndex={0}>
+          <div className="hub-chart-table" role="table" style={{ "--chart-columns": `minmax(12rem, 1.6fr) repeat(${rankings.charts.length}, minmax(6rem, 0.75fr))` } as CSSProperties}>
+            <div className="hub-chart-table-row is-head" role="row">
+              <span className="is-song" role="columnheader">
+                <button type="button" onClick={() => changeChartSort("song")}>곡명{chartSort === "song" ? chartSortDescending ? " ↓" : " ↑" : ""}</button>
+              </span>
+              {rankings.charts.map((board) => (
+                <span key={board.id} role="columnheader">
+                  <button type="button" onClick={() => changeChartSort(board.id)}>
+                    {board.name}{chartSort === board.id ? chartSortDescending ? " ↓" : " ↑" : ""}
+                  </button>
+                </span>
+              ))}
+            </div>
+            {chartRows.map((row) => (
+              <div key={`${row.group}:${row.title}`} className="hub-chart-table-row" role="row">
+                <span className="is-song" role="cell">
+                  <button type="button" className="hub-chart-song" onClick={() => playItem(row.title)}>
+                    <strong>{row.title}</strong>
+                    <small>{row.artist}</small>
+                  </button>
+                </span>
+                {rankings.charts.map((board) => (
+                  <span key={board.id} role="cell">{row.ranks[board.id] == null ? "—" : `${row.ranks[board.id]}위`}</span>
+                ))}
+              </div>
+            ))}
+            {chartRows.length === 0 ? <p className="hub-empty">표시할 검증된 차트 순위가 없습니다.</p> : null}
+          </div>
+        </div>
+      </section>
       <section className="hub-card">
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />

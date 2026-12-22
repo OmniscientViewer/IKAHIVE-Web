@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Video } from "./archive-types";
+import { normalizeArchiveDate, UNKNOWN_ARCHIVE_DATE } from "./archive-format";
 
 const CHANNEL_HANDLE = "@Omniscient_Viewpoint";
 const FALLBACK_CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw";
@@ -112,18 +113,9 @@ function parseTitle(title: string): Pick<Video, "date" | "title" | "member" | "g
   const match = TITLE_PATTERN.exec(title.trim());
   if (!match) return null;
 
-  const [, rawDate, rawTitle, right] = match;
-  const year = 2000 + Number(rawDate.slice(0, 2));
-  const month = Number(rawDate.slice(2, 4));
-  const day = Number(rawDate.slice(4, 6));
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  if (
-    parsed.getUTCFullYear() !== year ||
-    parsed.getUTCMonth() !== month - 1 ||
-    parsed.getUTCDate() !== day
-  ) {
-    return null;
-  }
+  const [, , rawTitle, right] = match;
+  const date = normalizeArchiveDate(null, title);
+  if (date === UNKNOWN_ARCHIVE_DATE) return null;
 
   const groupHint = detectGroupOnly(right);
   const hostMembers = extractMembers(right, groupHint);
@@ -138,7 +130,7 @@ function parseTitle(title: string): Pick<Video, "date" | "title" | "member" | "g
   if (groupHint && !groups.includes(groupHint)) groups.push(groupHint);
 
   return {
-    date: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+    date,
     title: rawTitle.trim(),
     member: members.length > 0 ? members.join(", ") : null,
     group: groups.length > 0 ? groups.join(", ") : null,
@@ -148,8 +140,8 @@ function parseTitle(title: string): Pick<Video, "date" | "title" | "member" | "g
 
 function publishedDate(value: string | null): string | null {
   if (!value) return null;
-  const date = value.slice(0, 10);
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  const date = normalizeArchiveDate(null, "", value);
+  return date === UNKNOWN_ARCHIVE_DATE ? null : date;
 }
 
 async function fetchText(url: string): Promise<string | null> {
@@ -209,7 +201,9 @@ function parseRssEntries(xml: string): Video[] {
       ...extractMembers(description, parsed?.group ?? null),
     ].filter((name, index, list) => name && list.indexOf(name) === index);
     videos.push({
-      date: parsed?.date ?? publishedDate(tagValue(entry, "published")),
+      date:
+        parsed?.date ??
+        normalizeArchiveDate(null, rawTitle ?? "", publishedDate(tagValue(entry, "published"))),
       title: parsed?.title ?? rawTitle ?? videoId,
       member: members.length > 0 ? members.join(", ") : null,
       group: parsed?.group ?? null,
@@ -242,7 +236,10 @@ export function loadYoutubeLives(): Video[] {
 }
 
 export async function loadArchiveVideos(): Promise<Video[]> {
-  const stored = readStoredVideos();
+  const stored = readStoredVideos().map((video) => ({
+    ...video,
+    date: normalizeArchiveDate(video.date, video.title, video.published_at),
+  }));
   const known = new Set(stored.map((video) => video.video_id));
   const incoming: Video[] = [];
 

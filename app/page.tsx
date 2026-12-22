@@ -4,10 +4,11 @@ import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
 import { GalleryLoader } from "./gallery-loader";
-import { loadAwardsArchive, loadMusicArchive, loadMvViews } from "./archive-hub";
+import { loadAwardsArchive, loadChartRankings, loadMusicArchive, loadMvViews } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
+import { archiveDateTimestamp } from "./archive-format";
 
 const SITE_TITLE = "IKAHIVE - IVE · KiiiKiii Archiving";
 
@@ -60,8 +61,9 @@ function membersFromParams(value: string | string[] | undefined): string[] {
 
 function latestDate(videos: Array<{ date: string | null }>): string | null {
   return videos.reduce<string | null>((latest, video) => {
-    if (!video.date) return latest;
-    if (!latest || video.date > latest) return video.date;
+    const stamp = archiveDateTimestamp(video.date);
+    if (stamp === null) return latest;
+    if (!latest || stamp > (archiveDateTimestamp(latest) ?? 0)) return video.date;
     return latest;
   }, null);
 }
@@ -150,6 +152,7 @@ export default async function HomePage({
         musicArchive={loadMusicArchive()}
         mvViews={loadMvViews()}
         awardsArchive={loadAwardsArchive()}
+        chartRankings={loadChartRankings()}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         initialGroup={groupFromParams(params.group)}

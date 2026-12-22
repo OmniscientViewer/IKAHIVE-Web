@@ -34,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="dark min-h-screen w-full max-w-full box-border overflow-x-clip" suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="dark" />
         <link rel="preconnect" href="https://www.youtube-nocookie.com" />
         <link rel="preconnect" href="https://www.youtube-nocookie.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />

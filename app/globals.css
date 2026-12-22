@@ -3058,6 +3058,55 @@ select {
   margin-bottom: 0.85rem;
 }
 
+.hub-music-categories {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0.85rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.hub-music-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-music-categories button {
+  min-height: 2.5rem;
+  flex: 0 0 auto;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+  background: rgb(26 30 48 / 0.9);
+  padding: 0.45rem 0.85rem;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hub-music-categories button.is-active {
+  border-color: rgb(16 185 129 / 0.55);
+  background: rgb(16 185 129 / 0.14);
+  color: #ecfdf5;
+}
+
+.hub-music-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.hub-music-badges i {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.15rem 0.45rem;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+
 .hub-member-tabs button {
   border-radius: 9999px;
   border: 1px solid rgb(255 255 255 / 0.12);
@@ -3171,6 +3220,87 @@ select {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
+}
+
+.hub-chart-note {
+  margin: -0.5rem 0 0.85rem;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.hub-chart-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.hub-chart-table {
+  min-width: max-content;
+}
+
+.hub-chart-table-row {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  grid-template-columns: var(--chart-columns);
+  align-items: stretch;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  color: #cbd5e1;
+  font-size: 12px;
+  text-align: center;
+}
+
+.hub-chart-table-row > span {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.55rem;
+}
+
+.hub-chart-table-row > .is-song {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  justify-content: flex-start;
+  background: #161a2c;
+  text-align: left;
+}
+
+.hub-chart-table-row.is-head {
+  border-bottom-color: rgb(255 255 255 / 0.16);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.hub-chart-table-row.is-head > .is-song {
+  z-index: 2;
+  background: #161a2c;
+}
+
+.hub-chart-table-row button {
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.hub-chart-song {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.hub-chart-song strong {
+  color: #ffffff;
+}
+
+.hub-chart-song small {
+  color: #94a3b8;
 }
 
 .hub-rank-row {

@@ -11,7 +11,7 @@ import {
 import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
+import type { AwardsArchive, ChartRankings, MusicArchive, MvViews } from "./archive-hub";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import { DescriptionParser } from "./DescriptionParser";
@@ -56,7 +56,7 @@ import {
 } from "./archive-types";
 
 import { CONTENT_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
-import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
+import { memberNames, signatureColor, formatDate, formatDuration, compareArchiveDates, inferArchiveKeywords } from "./archive-format";
 
 export { CONTENT_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
 export { memberNames, signatureColor, formatDate, formatDuration };
@@ -471,16 +471,20 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
   const tags: PlayerHashtag[] = [];
   const seen = new Set<string>();
   const push = (tag: PlayerHashtag) => {
+    if (isHiddenOwnChannel(tag.label)) return;
     const key = normalizePlayerTagKey(tag.label);
     if (!key || seen.has(key) || /^\d{4}$/.test(tag.label)) return;
     seen.add(key);
     tags.push(tag);
   };
 
-  if (video.group === "IVE" || video.group === "KiiiKiii") {
-    push({ label: video.group, kind: "group", value: video.group });
+  const inferred = inferArchiveKeywords(video);
+  const group = inferred.group;
+  if (group) {
+    push({ label: group, kind: "group", value: group });
   }
-  for (const name of memberNames(video)) {
+  const names = [...new Set([...memberNames(video), ...inferred.members])];
+  for (const name of names) {
     push({ label: name, kind: "member", value: name });
   }
 
@@ -496,6 +500,9 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
   for (const tag of video.era_tags ?? []) {
     const label = eraPlaylistLabel(tag);
     push({ label, kind: "series", value: label });
+  }
+  for (const label of inferred.categories) {
+    push({ label, kind: "category", value: label });
   }
   return tags;
 }
@@ -1721,13 +1728,7 @@ export function isFreshUpload(
 }
 
 function sortVideos(list: Video[], sort: SortOrder): Video[] {
-  return [...list].sort((a, b) => {
-    const left = a.date ?? "";
-    const right = b.date ?? "";
-    if (left === right) return 0;
-    if (sort === "newest") return left < right ? 1 : -1;
-    return left > right ? 1 : -1;
-  });
+  return [...list].sort((a, b) => compareArchiveDates(a.date, b.date, sort === "oldest"));
 }
 
 function playlistSubject(video: Video, preferredMember: string | string[] | null): string {
@@ -1884,6 +1885,7 @@ export function Gallery({
   musicArchive,
   mvViews,
   awardsArchive,
+  chartRankings,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1903,6 +1905,7 @@ export function Gallery({
   musicArchive: MusicArchive;
   mvViews: MvViews;
   awardsArchive: AwardsArchive;
+  chartRankings: ChartRankings;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -3819,6 +3822,7 @@ export function Gallery({
         musicArchive={musicArchive}
         mvViews={mvViews}
         awardsArchive={awardsArchive}
+        chartRankings={chartRankings}
         hubVideos={uniqueContents}
         androidApp={isAndroidApp}
       />
@@ -4742,6 +4746,8 @@ export function Gallery({
           ) : (
             <AwardsArchiveView
               archive={awardsArchive}
+              rankings={chartRankings}
+              musicArchive={musicArchive}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}
