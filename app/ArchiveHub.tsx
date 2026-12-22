@@ -442,11 +442,11 @@ function HubScopeBar({
         ))}
       </div>
       <div className="hub-member-tabs" role="tablist" aria-label={`${group} 멤버 메뉴`}>
-        <button type="button" className={!member ? "is-active" : ""} onClick={() => onMember(null)}>
+        <button type="button" className={!member ? "is-active" : ""} aria-pressed={!member} onClick={() => onMember(null)}>
           전체
         </button>
         {HUB_MEMBERS[group].map((name) => (
-          <button key={name} type="button" className={member === name ? "is-active" : ""} onClick={() => onMember(name)}>
+          <button key={name} type="button" className={member === name ? "is-active" : ""} aria-pressed={member === name} onClick={() => onMember(name)}>
             {name}
           </button>
         ))}
@@ -714,9 +714,9 @@ export function MusicArchiveView({
                 <button type="button" className="hub-mv-album" title="앨범 상세 정보 보기" onClick={openTrackAlbum}>
                   {track.album}
                 </button>
-                <span>{track.released.replaceAll("-", ".")}</span>
-                <span>{formatViews(track.view_count)}</span>
-                <DeltaMeta track={track} />
+                <span className="hub-mv-date">{track.released.replaceAll("-", ".")}</span>
+                <span className="hub-mv-count">{formatViews(track.view_count)}</span>
+                <span className="hub-mv-delta"><DeltaMeta track={track} /></span>
               </div>
               );
             })}

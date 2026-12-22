@@ -3971,3 +3971,40 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 
 .mobile-shell [data-ikahive-mini^="top"]{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important}
 .mobile-shell [data-ikahive-mini="top-left"]{left:8px;right:auto}
+
+/* Mobile touches: distinguish selected filters from currently playing members. */
+.mobile-shell .mobile-group-panels :is(.group-tile,.member-pill){min-height:44px;height:auto;touch-action:manipulation}
+.mobile-shell .mobile-group-panels .member-pill:not([aria-pressed="true"]){box-shadow:none;background:transparent}
+.mobile-shell .mobile-group-panels .member-pill[data-lit="true"]:not([aria-pressed="true"]) .member-dot{opacity:.6;box-shadow:none}
+.mobile-shell .mobile-group-panels .member-pill[aria-pressed="true"]{border-color:var(--member-color);background:color-mix(in srgb,var(--member-color) 28%,#191c2b);font-weight:750}
+.mobile-shell:not([data-android-app="1"]) .mobile-group-panels .member-pill[aria-pressed="true"]::after,
+.mobile-shell .mobile-group-panels .group-tile[aria-pressed="true"]::after{content:"✓";margin-inline-start:3px;font-size:11px;color:#fff}
+.mobile-shell .archive-list-card button{touch-action:manipulation}
+.mobile-shell .archive-list-card button[aria-label]{min-width:44px;min-height:44px}
+.mobile-shell .hub-scope button,.mobile-shell .hub-member-row button,.mobile-shell .hub-mv-play{min-height:44px;touch-action:manipulation}
+.ikh-dialog{overflow:hidden;overscroll-behavior:contain}
+.ikh-dialog .ikh-sheet{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;isolation:isolate}
+.ikh-dialog .ikh-sheet :is(button,a){touch-action:manipulation}
+.ikh-dialog .ikh-sheet :is(button,a):focus-visible{outline:2px solid #c9baff;outline-offset:2px}
+.ikh-dialog .ikh-sheet .ikh-filter-footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.mobile-shell [data-ikahive-mini]{max-height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.mobile-shell [data-ikahive-mini] .mobile-watch-copy{gap:4px}
+.mobile-shell [data-ikahive-mini] .ikh-player-btn{padding-inline:8px;touch-action:manipulation}
+@media(max-width:380px){.mobile-shell .archive-list-card button[aria-label]{min-width:36px;min-height:44px}}
+
+.mobile-shell .hub-member-tabs button {min-height:44px;touch-action:manipulation}
+.mobile-shell .hub-member-tabs button[aria-pressed="true"]::after {content:" ✓"}
+.mobile-shell .hub-scope-groups button[aria-selected="true"]::after {content:" ✓"}
+@media(max-width:640px){
+  .hub-mv-head{display:none}
+  .hub-mv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 10px;align-items:center;padding:12px 0}
+  .hub-mv-row .hub-mv-song{grid-column:1/-1;min-width:0;display:flex;align-items:center;gap:8px}
+  .hub-mv-row .hub-mv-song .hub-mv-title{flex:1;white-space:normal;text-align:left;overflow-wrap:anywhere}
+  .hub-mv-row .hub-mv-song .hub-mv-play{margin-left:auto;min-width:44px;min-height:44px}
+  .hub-mv-row .hub-mv-album{min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+  .hub-mv-row .hub-mv-date{text-align:right}
+  .hub-mv-count,.hub-mv-delta{display:grid;gap:2px;min-width:0;text-align:left}
+  .hub-mv-count::before,.hub-mv-delta::before{font-size:11px;color:#94a3b8;font-weight:400}
+  .hub-mv-count::before{content:"누적 조회수"}
+  .hub-mv-delta::before{content:"직전 대비"}
+}

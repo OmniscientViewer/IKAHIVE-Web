@@ -1261,12 +1261,11 @@ export function MobileView({
 
       {filterOpen ? (
         <ActionDialog label="필터" close={()=>setFilterOpen(false)}>
-          <button type="button" aria-label="필터 닫기" className="absolute inset-0 bg-black/45" onClick={() => setFilterOpen(false)} />
           <div className="ikh-sheet absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             <div className="mb-3 flex items-center justify-between">
               <p className="text-[15px] font-semibold">필터</p>
-              <button type="button" onClick={() => setFilterOpen(false)} className="text-[13px] text-slate-300">
+              <button type="button" onClick={() => setFilterOpen(false)} className="ikh-player-btn text-[13px] text-slate-300" data-dialog-close>
                 닫기
               </button>
             </div>
@@ -1414,16 +1413,15 @@ export function MobileView({
         </ActionDialog>
       ) : null}
 
-      {sheet ? (
+      {sheet && !filterOpen ? (
         <ActionDialog label="추가 메뉴" close={()=>setSheet(null)}>
-          <button type="button" aria-label="닫기" className="absolute inset-0 bg-black/45" onClick={() => setSheet(null)} />
           <div className="ikh-sheet absolute right-0 bottom-0 left-0 rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             <div className="mb-3 flex items-center justify-between"><strong>{sheet.kind==="video"?"영상 메뉴":"공지 메뉴"}</strong>
-            <button type="button" className="ikh-player-btn" onClick={()=>setSheet(null)}>✕ 닫기</button></div>
+            <button type="button" className="ikh-player-btn" data-dialog-close onClick={()=>setSheet(null)}>✕ 닫기</button></div>
             {sheet.kind === "video" ? (
               <>
-                <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
+                <p className="mb-3 break-words text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
                 <SheetAction
                   label={favoriteSet.has(sheet.video.video_id) ? "좋아요 해제" : "좋아요"}
                   onClick={() => onToggleFavorite(sheet.video.video_id)}
@@ -2050,10 +2048,14 @@ function YoutubeMark() {
 
 function ActionDialog({label,close,children}:{label:string;close:()=>void;children:ReactNode}) {
   const ref=useRef<HTMLDialogElement>(null);
+  const backdropPress=useRef(false);
   useEffect(()=>{
-    const dialog=ref.current!;
+    const dialog=ref.current;
+    if(!dialog) return;
+    const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
     dialog.showModal();
-    return ()=>dialog.close();
+    dialog.querySelector<HTMLElement>("[data-dialog-close]")?.focus({preventScroll:true});
+    return ()=>{dialog.close();if(previous?.isConnected) previous.focus({preventScroll:true});};
   },[]);
-  return <dialog ref={ref} aria-label={label} className="ikh-dialog" onCancel={close}>{children}</dialog>;
+  return <dialog ref={ref} aria-label={label} className="ikh-dialog" onCancel={event=>{event.preventDefault();close()}} onPointerDown={event=>{backdropPress.current=event.target===event.currentTarget}} onPointerCancel={()=>{backdropPress.current=false}} onClick={event=>{if(backdropPress.current&&event.target===event.currentTarget)close();backdropPress.current=false}}>{children}</dialog>;
 }
