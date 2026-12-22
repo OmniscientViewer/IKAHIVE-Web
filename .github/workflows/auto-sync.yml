@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   watch:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,9 +29,14 @@ jobs:
         run: pip install yt-dlp
 
       - name: Watch YouTube RSS, shorts, lives, notices, and appearance radar
-        run: python watch_youtube.py
+        shell: bash
+        run: |
+          set -o pipefail
+          python watch_youtube.py 2>&1 | tee "$RUNNER_TEMP/watch.log"
 
       - name: Repair missing thumbnails
+        id: thumbnails
+        continue-on-error: true
         run: python scan_repair_thumbnails.py --repair
 
       - name: Commit and push if new videos were added
@@ -43,4 +49,15 @@ jobs:
             exit 0
           fi
           git commit -m "Add newly detected YouTube videos"
-          git push
+          git push || (git pull --rebase origin "$GITHUB_REF_NAME" && git push)
+
+      - name: Report incomplete collection after saving successful results
+        env:
+          THUMBNAILS: ${{ steps.thumbnails.outcome }}
+        run: |
+          log="$RUNNER_TEMP/watch.log"
+          test -s "$log"
+          if grep -Eq '^(::warning::RSS unavailable|::warning::No search results returned|notices failed:)' "$log" || [ "$THUMBNAILS" = failure ]; then
+            echo "::error::Incomplete sync. Failed sources will be checked again on the next schedule."
+            exit 1
+          fi
