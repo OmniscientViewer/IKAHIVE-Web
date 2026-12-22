@@ -1,6 +1,11 @@
 name: Auto sync
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - watch_youtube.py
+      - .github/workflows/auto-sync.yml
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -61,3 +66,18 @@ jobs:
             echo "::error::Incomplete sync. Failed sources will be checked again on the next schedule."
             exit 1
           fi
+
+      - name: Summarize collection even on quiet runs
+        if: always()
+        run: |
+          log="$RUNNER_TEMP/watch.log"
+          {
+            echo "### YouTube sync · $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo '~~~'
+            if test -s "$log"; then
+              grep -E '^(rss [0-9]|new [0-9]|added [0-9]|radar (search|candidates|accepted) |::warning::(RSS unavailable|No search results returned))' "$log" || echo "No counters recorded"
+            else
+              echo "No collector log"
+            fi
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
