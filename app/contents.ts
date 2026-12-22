@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { ContentVideo } from "./gallery";
+import type { ContentVideo } from "./archive-types";
 
 const MEMBER_ORDER = ["가을", "안유진", "장원영", "레이", "리즈", "이서", "이솔", "지유", "수이", "하음", "키야"];
 

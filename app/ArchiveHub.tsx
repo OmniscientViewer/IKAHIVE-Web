@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
-import type { GroupFilter, SortOrder, Video } from "./gallery";
+import type { GroupFilter, SortOrder, Video } from "./archive-types";
+import { readStoredText, writeStoredText } from "./browser-storage";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
 const FALLBACK_COVER = FALLBACK_COVERS[0];
@@ -525,12 +526,11 @@ export function MusicArchiveView({
   const scopeKey = `${hubGroup}:${hubMember ?? ""}`;
   const scopeRef = useRef(scopeKey);
   useEffect(() => {
-    const saved = window.sessionStorage.getItem("ikahive-music-album");
-    if (saved) setAlbumId(saved);
+    const saved = readStoredText("sessionStorage", "ikahive-music-album");
+    if (saved.ok && saved.value) setAlbumId(saved.value);
   }, []);
   useEffect(() => {
-    if (albumId) window.sessionStorage.setItem("ikahive-music-album", albumId);
-    else window.sessionStorage.removeItem("ikahive-music-album");
+    writeStoredText("sessionStorage", "ikahive-music-album", albumId);
   }, [albumId]);
   useEffect(() => {
     if (scopeRef.current === scopeKey) return;

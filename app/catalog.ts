@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { loadArchiveContents } from "./contents";
-import type { ContentVideo, NoticePost, Video } from "./gallery";
+import type { ContentVideo, NoticePost, Video } from "./archive-types";
 import { loadArchiveNotices } from "./notices";
 import { loadYoutubeLives } from "./youtube-sync";
 

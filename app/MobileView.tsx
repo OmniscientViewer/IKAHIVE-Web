@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
+import { watchLandscape, watchElementSize } from "./platform";
 import {
   BookmarkMark,
   ClockMark,
@@ -21,30 +22,16 @@ import {
   CategoryShelf,
   PlayerHomeLogo,
   GroupMemberPanel,
-  CONTENT_BUCKETS,
-  SHORTS_BUCKETS,
   TrashMark,
   recentDayKey,
   recentDayLabel,
-  type RecentAtMap,
   type CategoryShelfData,
-  type ContentBucket,
-  type ContentVideo,
-  type EraPlaylist,
-  ERA_PLAYLISTS,
-  eraPlaylistLabel,
-  type ShortsBucket,
-  type YoutubeLiveBucket,
-  type BerrizLiveBucket,
-  YOUTUBE_LIVE_BUCKETS,
-  BERRIZ_LIVE_BUCKETS,
-  type GroupFilter,
-  type NoticePost,
-  type SectionTab,
   sectionListTitle,
-  type SortOrder,
-  type Video,
 } from "./gallery";
+import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
+import { eraPlaylistLabel } from "./search";
+import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { DescriptionParser } from "./DescriptionParser";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
@@ -58,58 +45,6 @@ import {
   useVideoComments,
 } from "./comments";
 
-const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
-const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
-const MOBILE_BUCKETS: Array<{ id: Exclude<ContentBucket, "all">; label: string }> = [
-  { id: "mv", label: "M/V" },
-  { id: "stage", label: "Stage" },
-  { id: "cover", label: "Cover" },
-  { id: "concert", label: "Concert" },
-  { id: "original", label: "Original Contents" },
-  { id: "variety", label: "Variety" },
-  { id: "official", label: "Official" },
-];
-const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" | "past">> = {
-  Cover: "cover",
-  MV: "mv",
-  Stage: "stage",
-  Concert: "concert",
-  "Original Contents": "original",
-  "Original contents": "original",
-  Variety: "variety",
-  Official: "official",
-};
-const SIGNATURE_COLORS: Record<string, string> = {
-  IVE: "#38BDF8",
-  KiiiKiii: "#F472B6",
-  가을: "#3B82F6",
-  안유진: "#10B981",
-  장원영: "#EF4444",
-  레이: "#C084FC",
-  리즈: "#F97316",
-  이서: "#FACC15",
-  이솔: "#10B981",
-  지유: "#EF4444",
-  수이: "#FACC15",
-  하음: "#F97316",
-  키야: "#A855F7",
-};
-
-const MOBILE_SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "official", label: "Official / Challenge" },
-  { id: "stage", label: "Stage" },
-  { id: "variety", label: "Variety" },
-  { id: "behind", label: "Behind / Teaser" },
-];
-const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
-  "Official / Challenge": "official",
-  "Official / challenge": "official",
-  Stage: "stage",
-  Variety: "variety",
-  "Behind / Teaser": "behind",
-  "Behind / teaser": "behind",
-};
 const SHORTS_BUCKET_COLORS: Record<Exclude<ShortsBucket, "all">, string> = {
   official: "#7e22ce",
   stage: "#1d4ed8",
@@ -366,7 +301,7 @@ export function MobileView({
     section === "shorts" && shortsBucket !== "all"
       ? {
           key: "shorts-bucket",
-          label: `${bucketExclude ? "-" : ""}${MOBILE_SHORTS_BUCKETS.find((bucket) => bucket.id === shortsBucket)?.label ?? shortsBucket}`,
+          label: `${bucketExclude ? "-" : ""}${SHORTS_BUCKETS.find((bucket) => bucket.id === shortsBucket)?.label ?? shortsBucket}`,
           except: bucketExclude,
           clear: () => onShortsBucket("all"),
           toggle: onToggleCategoryExclude,
@@ -427,13 +362,7 @@ export function MobileView({
     setHeaderHidden(false);
   }, [androidApp, members, group, contentBucket, query, year, sort, section]);
 
-  useEffect(() => {
-    const media = window.matchMedia("(orientation: landscape)");
-    const sync = () => setLandscape(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
+  useEffect(() => watchLandscape(setLandscape), []);
 
   useEffect(() => {
     const node = headerRef.current;
@@ -443,11 +372,9 @@ export function MobileView({
       setHeaderHeight(height);
       document.documentElement.style.scrollPaddingTop = `${height}px`;
     };
-    sync();
-    const observer = new ResizeObserver(sync);
-    observer.observe(node);
+    const stop = watchElementSize(node, sync);
     return () => {
-      observer.disconnect();
+      stop();
       document.documentElement.style.scrollPaddingTop = "";
     };
   }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
@@ -803,11 +730,7 @@ export function MobileView({
                 onSeek={onSeekTimestamp}
               />
               </div>
-              <div
-                className={`transition-opacity duration-200 ${
-                  regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-              >
+              <div className="opacity-100">
               <RegularCommentSection
                 comments={videoComments.comments}
                 sessionId={videoComments.sessionId}
@@ -1342,7 +1265,7 @@ export function MobileView({
 
             {section === "shorts" ? (
               <FilterSection title="쇼츠 카테고리">
-                {MOBILE_SHORTS_BUCKETS.map((bucket) => (
+                {SHORTS_BUCKETS.map((bucket) => (
                   <FilterChip
                     key={bucket.id}
                     active={shortsBucket === bucket.id}
@@ -1778,34 +1701,6 @@ function VideoCard({
   );
 }
 
-function signatureColor(name: string): string {
-  return SIGNATURE_COLORS[name] ?? "#A1A1AA";
-}
-
-function memberNames(video: { member: string | null }): string[] {
-  if (!video.member) return [];
-  return video.member
-    .split(/[,/&·、|]+/)
-    .map((name) => name.trim())
-    .filter(Boolean);
-}
-
-function formatDate(date: string | null, noDate = "날짜 없음"): string {
-  if (!date) return noDate;
-  const [year, month, day] = date.split("-");
-  return `${year}.${month}.${day}`;
-}
-
-function formatDuration(seconds: number | null): string | null {
-  if (seconds == null || Number.isNaN(seconds)) return null;
-  const total = Math.max(0, Math.floor(seconds));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const remain = total % 60;
-  if (hours > 0) return `${hours}:${String(minutes).padStart(2, "0")}:${String(remain).padStart(2, "0")}`;
-  return `${minutes}:${String(remain).padStart(2, "0")}`;
-}
-
 function MobilePlayerHeader({
   onHome,
   onClose,
@@ -1871,7 +1766,7 @@ function categoryKind(video: Video, section: SectionTab): { label: string; color
   if (section === "berriz") return { label: "Berriz", color: "#be123c" };
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
-    const label = MOBILE_SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
+    const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
     return { label, color: SHORTS_BUCKET_COLORS[bucket] ?? "#7e22ce" };
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {

@@ -33,7 +33,9 @@ import {
   ShortsCommentDrawer,
   useVideoComments,
 } from "./comments";
-import { detectAndroidApp, detectPhoneView } from "./platform";
+import { detectAndroidApp, detectPhoneView, watchPlatform } from "./platform";
+import { readStoredJson, writeStoredJson, isStoredRecord, storedStrings, storedTimestamps, storedProgress } from "./browser-storage";
+import { attachMediaSession } from "./media-session";
 import { adjacentVideo, playbackNeighbors } from "./player-state";
 import {
   ERA_PLAYLISTS,
@@ -53,6 +55,11 @@ import {
   type YoutubeLiveBucket,
 } from "./archive-types";
 
+import { CONTENT_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
+
+export { CONTENT_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
+export { memberNames, signatureColor, formatDate, formatDuration };
 export { detectAndroidApp, detectPhoneView };
 export {
   ERA_PLAYLISTS,
@@ -77,37 +84,6 @@ const MobileView = dynamic(() => import("./MobileView").then((mod) => mod.Mobile
 });
 
 export { eraPlaylistLabel };
-
-export const SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "official", label: "Official / Challenge" },
-  { id: "stage", label: "Stage" },
-  { id: "variety", label: "Variety" },
-  { id: "behind", label: "Behind / Teaser" },
-];
-
-export const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all">> = {
-  "Official / Challenge": "official",
-  "Official / challenge": "official",
-  Stage: "stage",
-  Variety: "variety",
-  "Behind / Teaser": "behind",
-  "Behind / teaser": "behind",
-};
-
-export const YOUTUBE_LIVE_BUCKETS: Array<{ id: YoutubeLiveBucket; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "event", label: "Comeback / Event" },
-  { id: "behind", label: "Behind / Stage" },
-  { id: "talk", label: "Talk / Daily" },
-];
-
-export const BERRIZ_LIVE_BUCKETS: Array<{ id: BerrizLiveBucket; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "solo", label: "Solo" },
-  { id: "unit", label: "Unit / Group" },
-  { id: "voice", label: "Voice Only" },
-];
 
 const SMALL_CAPS: Record<string, string> = {
   ᴀ: "a",
@@ -217,29 +193,6 @@ type Tone = "ive" | "kiki";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
 
-export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "mv", label: "M/V" },
-  { id: "stage", label: "Stage" },
-  { id: "cover", label: "Cover" },
-  { id: "concert", label: "Concert" },
-  { id: "original", label: "Original Contents" },
-  { id: "variety", label: "Variety" },
-  { id: "official", label: "Official" },
-  { id: "past", label: "과거" },
-];
-
-const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" | "past">> = {
-  Cover: "cover",
-  MV: "mv",
-  Stage: "stage",
-  Concert: "concert",
-  "Original Contents": "original",
-  "Original contents": "original",
-  Variety: "variety",
-  Official: "official",
-};
-
 const MV_SERIES = new Set(["mv", "music video"]);
 const STAGE_SERIES = new Set(["ive stage", "kk'stage"]);
 const CONCERT_SERIES = new Set(["kiiikiii festiiival"]);
@@ -330,14 +283,6 @@ declare global {
   }
 }
 
-export function memberNames(video: { member: string | null }): string[] {
-  if (!video.member) return [];
-  return video.member
-    .split(/[,/&·、|]+/)
-    .map((name) => name.trim())
-    .filter(Boolean);
-}
-
 function isGroupLive(video: Video): boolean {
   if (typeof video.group_live === "boolean") return video.group_live;
   const names = memberNames(video);
@@ -346,27 +291,7 @@ function isGroupLive(video: Video): boolean {
   return Boolean(roster && roster.every((name) => names.includes(name)));
 }
 
-const SIGNATURE_COLORS: Record<string, string> = {
-  IVE: "#38BDF8",
-  KiiiKiii: "#F472B6",
-  가을: "#3B82F6",
-  안유진: "#10B981",
-  장원영: "#EF4444",
-  레이: "#C084FC",
-  리즈: "#F97316",
-  이서: "#FACC15",
-  이솔: "#10B981",
-  지유: "#EF4444",
-  수이: "#FACC15",
-  하음: "#F97316",
-  키야: "#A855F7",
-};
-
 const PLATINUM_GLOW = "#B7D4E8";
-
-export function signatureColor(name: string): string {
-  return SIGNATURE_COLORS[name] ?? "#A1A1AA";
-}
 
 function themeAccent(group: GroupFilter, members: string[]): string {
   if (members.length > 0) return signatureColor(members[members.length - 1]);
@@ -412,18 +337,6 @@ function videoInGroup(video: { group?: string | null }, group: GroupFilter): boo
     .split(",")
     .map((part) => part.trim())
     .includes(group);
-}
-
-export function formatDuration(seconds: number | null): string | null {
-  if (seconds == null || Number.isNaN(seconds)) return null;
-  const total = Math.max(0, Math.floor(seconds));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const remain = total % 60;
-  if (hours > 0) {
-    return `${hours}:${String(minutes).padStart(2, "0")}:${String(remain).padStart(2, "0")}`;
-  }
-  return `${minutes}:${String(remain).padStart(2, "0")}`;
 }
 
 export function videoChannelName(video: { channel?: string | null }): string | null {
@@ -801,12 +714,6 @@ export function PlayerInfoPanel({
       ) : null}
     </section>
   );
-}
-
-export function formatDate(date: string | null, noDate = "날짜 없음"): string {
-  if (!date) return noDate;
-  const [year, month, day] = date.split("-");
-  return `${year}.${month}.${day}`;
 }
 
 function isDisplayHashtag(token: string): boolean {
@@ -1938,21 +1845,13 @@ function resetHomeHistory() {
   window.history.replaceState(historyStateWithoutPlayer(), "", homeUrl());
 }
 
-function readJson<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
+function readJson(key: string): unknown {
+  const result = readStoredJson("localStorage", key);
+  return result.ok ? result.value : undefined;
 }
 
 function writeJson(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* ignore quota / private mode */
-  }
+  writeStoredJson("localStorage", key, value);
 }
 
 let youtubeApiPromise: Promise<YoutubeNamespace> | null = null;
@@ -2133,24 +2032,11 @@ export function Gallery({
     Boolean(playing && (shortsLandscape || titleLooksLandscape(playing.title)));
   const playerFrameKey = !isMobileViewport && shortsWidePlayer;
 
-  useLayoutEffect(() => {
-    const coarse = window.matchMedia("(pointer: coarse)");
-    const hoverNone = window.matchMedia("(hover: none)");
-    const sync = () => {
-      setIsMobileViewport(detectPhoneView());
-      setIsAndroidApp(detectAndroidApp());
-      setViewReady(true);
-    };
-    sync();
-    coarse.addEventListener("change", sync);
-    hoverNone.addEventListener("change", sync);
-    window.addEventListener("orientationchange", sync);
-    return () => {
-      coarse.removeEventListener("change", sync);
-      hoverNone.removeEventListener("change", sync);
-      window.removeEventListener("orientationchange", sync);
-    };
-  }, []);
+  useLayoutEffect(() => watchPlatform((mobile, android) => {
+    setIsMobileViewport(mobile);
+    setIsAndroidApp(android);
+    setViewReady(true);
+  }), []);
 
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
   const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
@@ -2309,21 +2195,30 @@ export function Gallery({
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   useEffect(() => {
-    setFavorites(readJson<string[]>(FAVORITES_KEY, []));
-    setWatchLater(readJson<string[]>(WATCH_LATER_KEY, []));
+    setFavorites(storedStrings(readJson(FAVORITES_KEY)));
+    setWatchLater(storedStrings(readJson(WATCH_LATER_KEY)));
     setRecentIds(() => {
-      const stored = readJson<string[]>(RECENT_KEY, []);
-      const storedAt = readJson<RecentAtMap>(RECENT_AT_KEY, {});
+      const recentResult = readStoredJson("localStorage", RECENT_KEY);
+      const timestampResult = readStoredJson("localStorage", RECENT_AT_KEY);
+      const stored = storedStrings(recentResult.ok ? recentResult.value : undefined);
+      const storedAt = storedTimestamps(timestampResult.ok ? timestampResult.value : undefined);
       const next = initialVideoId
         ? [initialVideoId, ...stored.filter((id) => id !== initialVideoId)].slice(0, 50)
         : stored.slice(0, 50);
       const stamps = pruneRecentAt(next, initialVideoId ? { ...storedAt, [initialVideoId]: Date.now() } : storedAt);
-      if (initialVideoId) writeJson(RECENT_KEY, next);
-      writeJson(RECENT_AT_KEY, stamps);
+      if (initialVideoId && recentResult.ok && (recentResult.value === undefined ||
+        (Array.isArray(recentResult.value) && recentResult.value.every((item) => typeof item === "string")))) {
+        writeJson(RECENT_KEY, next);
+      }
+      if (timestampResult.ok && (timestampResult.value === undefined ||
+        (isStoredRecord(timestampResult.value) && Object.values(timestampResult.value).every(
+          (item) => typeof item === "number" && Number.isFinite(item) && item >= 0)))) {
+        writeJson(RECENT_AT_KEY, stamps);
+      }
       setRecentAt(stamps);
       return next;
     });
-    setProgress(readJson<ProgressMap>(PROGRESS_KEY, {}));
+    setProgress(storedProgress(readJson(PROGRESS_KEY)));
   }, []);
 
   useEffect(() => {
@@ -2548,9 +2443,15 @@ export function Gallery({
       const active = document.activeElement;
       const frame = playerHostRef.current?.querySelector("iframe");
       if (isMobileViewport && active !== frame) return;
+      if (active instanceof HTMLElement && (["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName) || active.isContentEditable)) return;
       if (active instanceof HTMLElement) active.blur();
       frame?.blur();
       window.focus();
+    };
+    let pendingFrame: number | null = null;
+    const cancelPendingFrame = () => {
+      if (pendingFrame !== null) window.cancelAnimationFrame(pendingFrame);
+      pendingFrame = null;
     };
     const hideChrome = () => {
       setShortsMetaVisible(false);
@@ -2559,7 +2460,9 @@ export function Gallery({
       playerChromeVisibleRef.current = false;
       setFrameInteractive(false);
       releaseFocus();
-      window.requestAnimationFrame(() => {
+      cancelPendingFrame();
+      pendingFrame = window.requestAnimationFrame(() => {
+        pendingFrame = null;
         setPlayerHoverShield(true);
         releaseFocus();
       });
@@ -2572,6 +2475,7 @@ export function Gallery({
     releaseFocus();
     let hideTimer = window.setTimeout(hideChrome, 1500);
     const revealChrome = () => {
+      cancelPendingFrame();
       setShortsMetaVisible(true);
       setPlayerChromeVisible(true);
       setPlayerHoverShield(false);
@@ -2586,6 +2490,7 @@ export function Gallery({
     window.addEventListener("touchmove", revealChrome);
     return () => {
       window.clearTimeout(hideTimer);
+      cancelPendingFrame();
       window.removeEventListener("mousemove", revealChrome);
       window.removeEventListener("pointermove", revealChrome);
       window.removeEventListener("touchstart", revealChrome);
@@ -2737,9 +2642,9 @@ export function Gallery({
   }, [playing, section, isMobileViewport]);
 
   useEffect(() => {
-    if (!playing || typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    if (!playing) return;
     const artwork = playing.thumbnail_url || `https://i.ytimg.com/vi/${playing.video_id}/hqdefault.jpg`;
-    navigator.mediaSession.metadata = new MediaMetadata({
+    return attachMediaSession({
       title: playing.title,
       artist: playing.group ?? "IVE · KiiiKiii",
       album: "IKAHIVE",
@@ -2747,24 +2652,12 @@ export function Gallery({
         { src: artwork, sizes: "480x360", type: "image/jpeg" },
         { src: `https://i.ytimg.com/vi/${playing.video_id}/hqdefault.jpg`, sizes: "480x360", type: "image/jpeg" },
       ],
+    }, {
+      play: () => universalPlayerRef.current?.play(),
+      pause: () => universalPlayerRef.current?.pause(),
+      previoustrack: () => playAdjacent(-1),
+      nexttrack: () => playAdjacent(1),
     });
-    const play = () => {
-      universalPlayerRef.current?.play();
-    };
-    const pause = () => {
-      universalPlayerRef.current?.pause();
-    };
-    navigator.mediaSession.setActionHandler("play", play);
-    navigator.mediaSession.setActionHandler("pause", pause);
-    navigator.mediaSession.setActionHandler("previoustrack", () => playAdjacent(-1));
-    navigator.mediaSession.setActionHandler("nexttrack", () => playAdjacent(1));
-    return () => {
-      navigator.mediaSession.metadata = null;
-      navigator.mediaSession.setActionHandler("play", null);
-      navigator.mediaSession.setActionHandler("pause", null);
-      navigator.mediaSession.setActionHandler("previoustrack", null);
-      navigator.mediaSession.setActionHandler("nexttrack", null);
-    };
   }, [playing]);
 
   useEffect(() => {
