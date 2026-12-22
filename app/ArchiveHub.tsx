@@ -6,6 +6,7 @@ import { usePulse } from "./sync-refresh";
 import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, SortOrder, Video } from "./archive-types";
 import { readStoredText, writeStoredText } from "./browser-storage";
+import { createAwardVideoResolver } from "./award-video";
 
 const FALLBACK_COVERS = ["/covers/ive-looks.jpg", "/covers/ive-ive.jpg", "/covers/kiii-uncut.jpg"];
 const FALLBACK_COVER = FALLBACK_COVERS[0];
@@ -766,6 +767,7 @@ export function AwardsArchiveView({
   onPlay,
   onGroup,
   onMember,
+  onVisibleCount,
 }: {
   archive: AwardsArchive;
   videos: Video[];
@@ -776,12 +778,14 @@ export function AwardsArchiveView({
   onPlay: (video: Video) => void;
   onGroup: (group: HubGroup) => void;
   onMember: (member: string | null) => void;
+  onVisibleCount?: (count: number) => void;
 }) {
   const needle = query.trim().toLowerCase();
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
   const [awardFilter, setAwardFilter] = useState<"all" | "ceremony" | "show">("all");
   const sortMeta = sort === "oldest" ? "날짜순" : "최신순";
+  const resolver = useMemo(() => createAwardVideoResolver(videos), [videos]);
   const awards = useMemo(() => {
     return [...archive.awards]
       .filter((item) => item.group === hubGroup)
@@ -795,10 +799,6 @@ export function AwardsArchiveView({
       .filter((item) => !needle || `${item.program} ${item.song} ${item.group} ${musicShowWinLabel(item.program, item.song)}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort));
   }, [archive.shows, hubGroup, hubMember, needle, sort]);
-  const playItem = (queryText: string, videoId?: string | null) => {
-    const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, queryText);
-    if (video) onPlay(video);
-  };
   const ceremonyCount = awards.length;
   const showWinCount = shows.reduce((sum, item) => sum + (item.wins || 0), 0);
   const trophyTotal = ceremonyCount + showWinCount;
@@ -828,6 +828,8 @@ export function AwardsArchiveView({
         };
       });
   }, [awards, shows, showCeremonies, showMusicShows, sort]);
+  const visibleCount = yearGroups.reduce((sum, year) => sum + year.awardGroups.length + year.shows.length, 0);
+  useEffect(() => { onVisibleCount?.(visibleCount); }, [onVisibleCount, visibleCount]);
 
   return (
     <div className="hub-stack">
@@ -837,7 +839,7 @@ export function AwardsArchiveView({
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />
           <p className="hub-award-badge">
-            통산 총 {trophyTotal}관왕 (시상식 {ceremonyCount} · 음방 1위 {showWinCount})
+            통산 총 {trophyTotal}관왕 (시상식 {ceremonyCount} · 음방 1위 {showWinCount}) · 표시 {visibleCount}건
           </p>
           <div className="hub-award-filters" role="tablist" aria-label="역대 수상 기록 필터">
             {(
@@ -878,22 +880,12 @@ export function AwardsArchiveView({
               <p className="hub-award-subtitle">시상식 수상 기록</p>
               <div className="hub-ceremony-list">
                 {groupYear.awardGroups.map((items) => {
-                  const item = items.find((entry) => entry.video_id) ?? items[0];
-                  const video =
-                    (item.video_id ? videos.find((entry) => entry.video_id === item.video_id) : null) ??
-                    matchVideo(videos, item.query);
-                  const hoverTitle = getAwardVideoTypeTooltip({
-                    title: video?.title ?? `${item.ceremony} ${item.award} ${item.work}`,
-                    description: video?.description ?? "",
-                    channel: video?.channel ?? item.source,
-                    ceremony: item.ceremony,
-                    award: item.award,
-                    work: item.work,
-                    source: item.source,
-                  });
+                  const item = items[0];
+                  const video = resolver.ceremony(items);
+                  const hoverTitle = video ? getAwardVideoTypeTooltip({ title: video.title }) : "영상 미확인";
                   return (
                     <article key={`${item.date}-${item.ceremony}-${item.group}-${item.member ?? "group"}`} className="hub-ceremony-card rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20">
-                      <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
+                      <button type="button" title={hoverTitle} disabled={!video} onClick={() => { if (video) onPlay(video); }}>
                         <span className="hub-ceremony-meta">
                           <span className="tabular-nums text-xs text-white/50">{item.date.replaceAll("-", ".")}</span>
                           <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{item.ceremony}</span>
@@ -908,11 +900,13 @@ export function AwardsArchiveView({
                       </button>
                       <span className="hub-ceremony-side">
                         {items.length > 1 ? <span className="hub-ceremony-multi">{items.length}관왕</span> : null}
-                        <YoutubePlayButton
-                          label={`${item.ceremony} ${items.length > 1 ? `${items.length}관왕` : item.award} 무대 영상 재생`}
-                          title={hoverTitle}
-                          onPlay={() => playItem(item.query, item.video_id)}
-                        />
+                        {video ? (
+                          <YoutubePlayButton
+                            label={`${item.ceremony} ${items.length > 1 ? `${items.length}관왕` : item.award} 무대 영상 재생`}
+                            title={hoverTitle}
+                            onPlay={() => onPlay(video)}
+                          />
+                        ) : <span className="text-xs text-white/45">영상 미확인</span>}
                       </span>
                     </article>
                   );
@@ -925,34 +919,28 @@ export function AwardsArchiveView({
               <p className={`hub-award-subtitle${groupYear.awards.length ? " is-show-split mt-8 mb-4 border-t border-white/10 pt-6" : ""}`}>음악방송 1위 기록</p>
               <div className="hub-ceremony-list">
                 {groupYear.shows.map((item) => {
-                  const video =
-                    (item.video_id ? videos.find((entry) => entry.video_id === item.video_id) : null) ??
-                    matchVideo(videos, item.query);
-                  const hoverTitle = getWinVideoTypeTooltip({
-                    title: video?.title ?? item.song,
-                    channel: video?.channel ?? item.source,
-                    description: video?.description ?? "",
-                    song: item.song,
-                    source: item.source,
-                  });
+                  const video = resolver.show(item);
+                  const hoverTitle = video ? getWinVideoTypeTooltip({ title: video.title }) : "영상 미확인";
                   return (
                     <article key={`${item.date}-${item.group}-${item.program}-${item.song}`} className="hub-ceremony-card rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20">
-                      <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
+                      <button type="button" title={hoverTitle} disabled={!video} onClick={() => { if (video) onPlay(video); }}>
                         <span className="hub-ceremony-meta">
                           <span className="tabular-nums text-xs text-white/50">{item.date.replaceAll("-", ".")}</span>
                           <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{item.program}</span>
                         </span>
                         <span className="hub-ceremony-awards">
                           <span className="text-sm font-semibold text-white">1위 - {item.song}</span>
-                          <span className="text-xs text-white/45">출처: {musicShowSource(item.program, item.source)}</span>
+                          <span className="text-xs text-white/45">방송사: {musicShowSource(item.program, item.source)}{video?.channel ? ` · 영상: ${video.channel}` : ""}</span>
                         </span>
                       </button>
                       <span className="hub-ceremony-side">
-                        <YoutubePlayButton
-                          label={`${item.program} ${item.song} 1위 무대 영상 재생`}
-                          title={hoverTitle}
-                          onPlay={() => playItem(item.query, item.video_id)}
-                        />
+                        {video ? (
+                          <YoutubePlayButton
+                            label={`${item.program} ${item.song} 1위 무대 영상 재생`}
+                            title={hoverTitle}
+                            onPlay={() => onPlay(video)}
+                          />
+                        ) : <span className="text-xs text-white/45">영상 미확인</span>}
                       </span>
                     </article>
                   );

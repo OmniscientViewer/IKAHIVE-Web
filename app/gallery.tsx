@@ -1917,6 +1917,7 @@ export function Gallery({
     contents.find((video) => video.video_id === initialVideoId) ?? null;
   const initialBerriz = videos.find((video) => video.video_id === initialVideoId) ?? null;
   const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
+  const [awardVisibleCount, setAwardVisibleCount] = useState<number | null>(null);
   const [section, setSection] = useState<SectionTab>(() => {
     if (
       initialTab === "contents" ||
@@ -4262,7 +4263,7 @@ export function Gallery({
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                   <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    총 {formatCount(isHubSection(section) ? (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
+                    총 {formatCount(isHubSection(section) ? (section === "music" ? musicArchive.albums.length : (awardVisibleCount ?? 0)) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
@@ -4742,6 +4743,7 @@ export function Gallery({
           ) : (
             <AwardsArchiveView
               archive={awardsArchive}
+              onVisibleCount={setAwardVisibleCount}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}

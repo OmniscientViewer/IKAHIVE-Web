@@ -6,14 +6,15 @@
     "build": "npm run check && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit --incremental false",
-    "test": "node --test tests/data-integrity.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs",
+    "test": "node --test tests/data-integrity.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/award-video.test.mjs",
     "test:scale": "node tests/scale-synthetic.mjs",
     "test:e2e": "node tests/e2e-regression.mjs",
     "test:phase1": "node tests/e2e-regression.mjs",
     "bench": "node tests/measure-baseline.mjs",
-    "check": "npm run typecheck && npm test",
+    "check": "npm run typecheck && npm test && npm run awards:audit -- --summary",
     "data:status": "node scripts/archive-status.mjs",
-    "test:http": "node scripts/smoke-web.mjs"
+    "test:http": "node scripts/smoke-web.mjs",
+    "awards:audit": "node scripts/audit-awards.mjs"
   },
   "dependencies": {
     "@vidstack/react": "1.15.7",
