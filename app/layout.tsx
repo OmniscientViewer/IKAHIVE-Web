@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
+    icon: "/ikahive-icon.svg",
+    shortcut: "/ikahive-icon.svg",
     apple: "/logo.png",
   },
 };
