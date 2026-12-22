@@ -33,57 +33,50 @@ import {
   ShortsCommentDrawer,
   useVideoComments,
 } from "./comments";
+import { detectAndroidApp, detectPhoneView } from "./platform";
+import { adjacentVideo, playbackNeighbors } from "./player-state";
+import {
+  ERA_PLAYLISTS,
+  IVE_MEMBERS,
+  KIIIKIII_MEMBERS,
+  type BerrizLiveBucket,
+  type ContentBucket,
+  type ContentVideo,
+  type EraPlaylist,
+  type GroupFilter,
+  type NoticePost,
+  type RecentAtMap,
+  type SectionTab,
+  type ShortsBucket,
+  type SortOrder,
+  type Video,
+  type YoutubeLiveBucket,
+} from "./archive-types";
+
+export { detectAndroidApp, detectPhoneView };
+export {
+  ERA_PLAYLISTS,
+  IVE_MEMBERS,
+  KIIIKIII_MEMBERS,
+  type BerrizLiveBucket,
+  type ContentBucket,
+  type ContentVideo,
+  type EraPlaylist,
+  type GroupFilter,
+  type NoticePost,
+  type RecentAtMap,
+  type SectionTab,
+  type ShortsBucket,
+  type SortOrder,
+  type Video,
+  type YoutubeLiveBucket,
+};
 
 const MobileView = dynamic(() => import("./MobileView").then((mod) => mod.MobileView), {
   loading: () => <div className="min-h-[100dvh] bg-[#11131F]" />,
 });
 
-export function detectAndroidApp(): boolean {
-  if (typeof window === "undefined") return false;
-  return /IKAHIVE-Android/i.test(navigator.userAgent || "");
-}
-
-export function detectPhoneView(): boolean {
-  if (typeof window === "undefined") return false;
-  const ua = navigator.userAgent || "";
-  const mobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
-  const iPadOs = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-  const hoverNone = window.matchMedia("(hover: none)").matches;
-  return mobileUa || iPadOs || (coarsePointer && hoverNone);
-}
-
-export type Video = {
-  date: string | null;
-  title: string;
-  member: string | null;
-  group: string | null;
-  video_id: string;
-  duration: number | null;
-  thumbnail_url: string | null;
-  group_live?: boolean;
-  published_at?: string | null;
-  description?: string | null;
-  shorts?: boolean;
-  shorts_bucket?: string | null;
-  url?: string | null;
-  channel?: string | null;
-  era_tags?: string[] | null;
-  playlists?: string[] | null;
-};
-
-export const ERA_PLAYLISTS = [
-  "안유진(IZ*ONE)",
-  "장원영(IZ*ONE)",
-  "가을(데뷔 전)",
-  "레이(데뷔 전)",
-  "리즈(데뷔 전)",
-  "이서(데뷔 전)",
-] as const;
-export type EraPlaylist = (typeof ERA_PLAYLISTS)[number];
 export { eraPlaylistLabel };
-
-export type ShortsBucket = "all" | "official" | "stage" | "variety" | "behind";
 
 export const SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
   { id: "all", label: "All" },
@@ -101,9 +94,6 @@ export const SHORTS_BUCKET_FROM_LABEL: Record<string, Exclude<ShortsBucket, "all
   "Behind / Teaser": "behind",
   "Behind / teaser": "behind",
 };
-
-export type YoutubeLiveBucket = "all" | "event" | "behind" | "talk";
-export type BerrizLiveBucket = "all" | "solo" | "unit" | "voice";
 
 export const YOUTUBE_LIVE_BUCKETS: Array<{ id: YoutubeLiveBucket; label: string }> = [
   { id: "all", label: "All" },
@@ -174,25 +164,6 @@ export function classifyBerrizLive(video: Video): Exclude<BerrizLiveBucket, "all
   return memberNames(video).length <= 1 ? "solo" : "unit";
 }
 
-export type ContentVideo = Video & {
-  category: string;
-  bucket?: string | null;
-};
-
-export type NoticePost = {
-  date: string | null;
-  title: string;
-  text: string;
-  group: string | null;
-  post_id: string;
-  thumbnail_url: string | null;
-  url: string;
-  published_text?: string | null;
-  published_at?: string | null;
-};
-
-export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "music" | "awards";
-
 export function sectionListTitle(section: SectionTab) {
   if (section === "shorts") return "Shorts";
   if (section === "youtube") return "Youtube Live";
@@ -202,15 +173,11 @@ export function sectionListTitle(section: SectionTab) {
 
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
-export const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
-export const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;
 const FAVORITES_KEY = "archive-favorites";
 const WATCH_LATER_KEY = "archive-watch-later";
 const PROGRESS_KEY = "archive-progress";
 const RECENT_KEY = "archive-recent";
 const RECENT_AT_KEY = "archive-recent-at";
-export type RecentAtMap = Record<string, number>;
-
 export function recentDayKey(timestamp: number | undefined): string {
   if (!timestamp) return "earlier";
   return new Intl.DateTimeFormat("en-CA", {
@@ -246,10 +213,7 @@ function pruneRecentAt(ids: string[], stamps: RecentAtMap): RecentAtMap {
   }
   return next;
 }
-export type GroupFilter = "all" | "IVE" | "KiiiKiii";
-export type SortOrder = "newest" | "oldest";
 type Tone = "ive" | "kiki";
-export type ContentBucket = "all" | "mv" | "stage" | "cover" | "concert" | "original" | "variety" | "official" | "notice" | "past";
 type GroupOnlyFilter = "IVE" | "KiiiKiii" | null;
 type FeedKind = "notice" | "live" | "shorts" | "content";
 
@@ -1869,29 +1833,6 @@ function playlistSubject(video: Video, preferredMember: string | string[] | null
   return names[0] ?? video.group ?? "그룹";
 }
 
-function buildPlaylist(video: Video, videos: Video[], sort: SortOrder, preferredMember: string | string[] | null): Video[] {
-  return buildPlaylistForTab(playlistSubject(video, preferredMember), videos, sort);
-}
-
-function buildPlaylistForTab(tab: string, videos: Video[], sort: SortOrder): Video[] {
-  if (videos.some((item) => contentCategory(item))) {
-    return sortVideos(
-      uniqueByVideoId(videos.filter((item) => contentCategory(item) === tab)),
-      sort,
-    );
-  }
-  if (tab === "IVE" || tab === "KiiiKiii") {
-    return sortVideos(
-      videos.filter((item) => item.group === tab && isGroupLive(item)),
-      sort,
-    );
-  }
-  return sortVideos(
-    videos.filter((item) => memberNames(item).includes(tab)),
-    sort,
-  );
-}
-
 function parseMembersParam(value: string | null): string[] {
   if (!value) return [];
   const known = new Set<string>([...IVE_MEMBERS, ...KIIIKIII_MEMBERS]);
@@ -2174,7 +2115,6 @@ export function Gallery({
   const [liveReplayMuted, setLiveReplayMuted] = useState(false);
   const [liveReplayFullscreen, setLiveReplayFullscreen] = useState(false);
   const embedSeedRef = useRef<string | null>(playing?.video_id ?? null);
-  const playlistRef = useRef<Video[]>([]);
   const filteredRef = useRef<Video[]>([]);
   const playingRef = useRef<Video | null>(playing);
   const resumeRef = useRef<string | null>(null);
@@ -2365,12 +2305,6 @@ export function Gallery({
         : null,
     [section, contentBucket, bucketExclude, officialContents, notices, contentGroup],
   );
-
-  const watchPlaylist = useMemo(() => {
-    if (!playing) return [];
-    return buildPlaylist(playing, catalog, sort, members);
-  }, [playing, catalog, sort, members]);
-  playlistRef.current = watchPlaylist;
 
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
@@ -3621,17 +3555,12 @@ export function Gallery({
 
   function playAdjacent(step: number) {
     const current = playingRef.current;
-    if (!current) return;
-    const index = filtered.findIndex((video) => video.video_id === current.video_id);
-    if (index < 0) return;
-    const next = filtered[index + step];
+    const next = adjacentVideo(filtered, current?.video_id, step);
     if (!next) return;
     playVideo(next);
   }
 
-  const playingIndex = playing ? filtered.findIndex((video) => video.video_id === playing.video_id) : -1;
-  const canPlayPrev = playingIndex > 0;
-  const canPlayNext = playingIndex >= 0 && playingIndex < filtered.length - 1;
+  const { canPlayPrev, canPlayNext } = playbackNeighbors(playing ? filtered : [], playing?.video_id);
 
   function toggleFavorite(videoId: string) {
     setFavorites((current) => {
@@ -3936,7 +3865,6 @@ export function Gallery({
         listPageCount={isHubSection(section) ? 1 : listPageCount}
         onListPage={goToListPage}
         playing={playing}
-        playlist={watchPlaylist}
         viewingNotice={viewingNotice}
         favorites={favorites}
         favoritesOnly={favoritesOnly}

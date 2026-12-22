@@ -160,7 +160,6 @@ export function MobileView({
   listPageCount,
   onListPage,
   playing,
-  playlist,
   viewingNotice,
   favorites,
   favoritesOnly,
@@ -248,7 +247,6 @@ export function MobileView({
   listPageCount: number;
   onListPage: (page: number) => void;
   playing: Video | null;
-  playlist: Video[];
   viewingNotice: NoticePost | null;
   favorites: string[];
   favoritesOnly: boolean;
@@ -816,39 +814,6 @@ export function MobileView({
                 onAdd={videoComments.addComment}
                 onRemove={videoComments.removeComment}
               />
-              {androidApp ? null : (
-              <div className="mt-3">
-                <p className="mb-2 text-[12px] font-semibold tracking-wide text-slate-400">연속 재생</p>
-                <ul className="space-y-2">
-                  {playlist.map((video) => (
-                    <li key={video.video_id}>
-                      <button
-                        type="button"
-                        onClick={() => onPlay(video)}
-                        className={`flex w-full gap-3 rounded-xl p-1.5 text-left ${
-                          video.video_id === playing.video_id ? "bg-white/8" : ""
-                        }`}
-                      >
-                        <span className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg bg-[#191c2b]">
-                          <SafeThumbnail
-                            videoId={video.video_id}
-                            src={video.thumbnail_url}
-                            loading="lazy"
-                            className="h-full w-full object-cover"
-                          />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="line-clamp-2 text-[13px] font-semibold text-white">
-                            {splitTitleHashtags(video.title).title || video.title}
-                          </span>
-                          <VideoMetaLine video={video} section={section} className="mt-1 text-[11px] text-slate-400" />
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              )}
               </div>
             </div>
           ) : null}

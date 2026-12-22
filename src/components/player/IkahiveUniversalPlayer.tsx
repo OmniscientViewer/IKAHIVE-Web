@@ -102,6 +102,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     autoplay: "1",
     playsinline: "1",
     rel: "0",
+    loop: "0",
     modestbranding: "1",
     enablejsapi: "1",
     iv_load_policy: "3",
