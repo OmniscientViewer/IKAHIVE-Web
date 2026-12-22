@@ -6,6 +6,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from youtube_kr import korean_player_request
 import sync_charts as charts
 import sync_mv_views as mv
 
@@ -18,9 +19,20 @@ def chart(key):
 
 
 def count(video):
+    try:
+        with urllib.request.urlopen(korean_player_request(video), timeout=5) as response:
+            detail = json.load(response).get("videoDetails", {})
+        if detail.get("videoId") == video and str(detail.get("viewCount")).isdigit():
+            return int(detail["viewCount"])
+    except (ValueError, OSError):
+        pass
+    return page_count(video)
+
+
+def page_count(video):
     request = urllib.request.Request("https://www.youtube.com/watch?v=" + video,
                                      headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(request, timeout=8) as response:
+    with urllib.request.urlopen(request, timeout=5) as response:
         html = response.read(4000000).decode("utf-8", "ignore")
     match = re.search(r'"videoDetails"\s*:\s*(\{)', html)
     if match:

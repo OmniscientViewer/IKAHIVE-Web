@@ -16,3 +16,10 @@ class History(unittest.TestCase):
     def test_independent_sources(self):
         rows = merge([], [("melon", "IVE", "a", 1), ("flo", "IVE", "a", 1)], 60000)
         self.assertEqual(len(rows), 2)
+
+    def test_count_matches_video(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        from live_metrics import count
+        with patch("urllib.request.urlopen",return_value=BytesIO(b'{"videoDetails":{"videoId":"x","viewCount":"123"}}')):
+            self.assertEqual(count("x"),123)
