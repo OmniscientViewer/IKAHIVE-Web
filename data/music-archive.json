@@ -467,6 +467,40 @@
       ]
     },
     {
+      "id": "kiii-tomefromme",
+      "group": "KiiiKiii",
+      "title": "To Me From Me (Prod. TABLO)",
+      "released": "2025-11-04",
+      "kind": "Single",
+      "kind_label": "디지털 싱글",
+      "lane": "group",
+      "description": "카카오페이지 웹소설 Dear.X: 내일의 내가 오늘의 나에게의 OST로 발매한 디지털 싱글. 타블로가 프로듀싱했다.",
+      "genre": "댄스",
+      "agency": "스타쉽엔터테인먼트",
+      "distributor": "카카오엔터테인먼트",
+      "sales": "",
+      "certification": "",
+      "cover": "/covers/kiii-tomefromme.jpg",
+      "members": [
+        "지유",
+        "이솔",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "tracks": [
+        {
+          "no": 1,
+          "title": "To Me From Me (Prod. TABLO)",
+          "title_track": true,
+          "lyrics": "Tablo, Haru Lee",
+          "composer": "Tablo, Philtre",
+          "arranger": "Tablo, Philtre"
+        }
+      ],
+      "participation": "웹소설 OST 가창"
+    },
+    {
       "id": "ive-secret",
       "group": "IVE",
       "title": "IVE SECRET",
@@ -537,6 +571,63 @@
           "lyrics": "조윤경, 리즈",
           "composer": "Askjell Solstrand, Marcus White, Kristin Carpenter, MLite",
           "arranger": "Askjell Solstrand"
+        }
+      ]
+    },
+    {
+      "id": "kiii-dancing-remix",
+      "group": "KiiiKiii",
+      "title": "DANCING ALONE (PARKMOONCHI Mix).zip",
+      "released": "2025-08-20",
+      "kind": "Single",
+      "kind_label": "리믹스",
+      "lane": "group",
+      "description": "박문치가 DANCING ALONE을 네 시대의 스타일로 리믹스한 음반.",
+      "genre": "댄스",
+      "agency": "스타쉽엔터테인먼트",
+      "distributor": "카카오엔터테인먼트",
+      "sales": "",
+      "certification": "",
+      "cover": "/covers/kiii-dancing-remix.jpg",
+      "members": [
+        "지유",
+        "이솔",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "tracks": [
+        {
+          "no": 1,
+          "title": "DANCING ALONE ('90s Ver.)",
+          "title_track": false,
+          "lyrics": "Jinooya",
+          "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+          "arranger": "Lindgren, A-Dee; 리믹스: 박문치 (PARKMOONCHI)"
+        },
+        {
+          "no": 2,
+          "title": "DANCING ALONE ('00s Ver.)",
+          "title_track": true,
+          "lyrics": "Jinooya",
+          "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+          "arranger": "Lindgren, A-Dee; 리믹스: 박문치 (PARKMOONCHI)"
+        },
+        {
+          "no": 3,
+          "title": "DANCING ALONE ('10s Ver.)",
+          "title_track": false,
+          "lyrics": "Jinooya",
+          "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+          "arranger": "Lindgren, A-Dee; 리믹스: 박문치 (PARKMOONCHI)"
+        },
+        {
+          "no": 4,
+          "title": "DANCING ALONE ('20s Ver.)",
+          "title_track": false,
+          "lyrics": "Jinooya",
+          "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+          "arranger": "Lindgren, A-Dee; 리믹스: 박문치 (PARKMOONCHI)"
         }
       ]
     },
@@ -711,6 +802,39 @@
           "lyrics": "이슬아",
           "composer": "August Rigo, Ginette Claudette",
           "arranger": "August Rigo"
+        }
+      ]
+    },
+    {
+      "id": "kiii-idome-single",
+      "group": "KiiiKiii",
+      "title": "I DO ME",
+      "released": "2025-02-24",
+      "kind": "Single",
+      "kind_label": "디지털 싱글",
+      "lane": "group",
+      "description": "데뷔 미니앨범 UNCUT GEM에 앞서 발매한 선공개 디지털 싱글.",
+      "genre": "댄스",
+      "agency": "스타쉽엔터테인먼트",
+      "distributor": "카카오엔터테인먼트",
+      "sales": "",
+      "certification": "",
+      "cover": "/covers/kiii-idome-single.jpg",
+      "members": [
+        "지유",
+        "이솔",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "tracks": [
+        {
+          "no": 1,
+          "title": "I DO ME",
+          "title_track": true,
+          "lyrics": "Jinooya",
+          "composer": "RYAN JHUN, von tiger, Carl Silvergran, Felix Flygare Floderer, Jinooya",
+          "arranger": "RYAN JHUN, Carl Silvergran, Felix Flygare Floderer, Jinooya"
         }
       ]
     },

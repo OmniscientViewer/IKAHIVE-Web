@@ -70,3 +70,26 @@ test("hub archives remain parseable objects", () => {
   assert.equal(typeof awards, "object");
   assert.equal(typeof views, "object");
 });
+
+test("KiiiKiii digital singles and remix have independent release records and official covers", () => {
+  const { albums } = loadJson("data/music-archive.json");
+  assert.equal(new Set(albums.map((album) => album.id)).size, albums.length);
+  for (const [id, date, titles] of [
+    ["kiii-idome-single", "2025-02-24", ["I DO ME"]],
+    ["kiii-tomefromme", "2025-11-04", ["To Me From Me (Prod. TABLO)"]],
+    ["kiii-dancing-remix", "2025-08-20", ["DANCING ALONE ('90s Ver.)", "DANCING ALONE ('00s Ver.)", "DANCING ALONE ('10s Ver.)", "DANCING ALONE ('20s Ver.)"]],
+  ]) {
+    const album = albums.find((item) => item.id === id);
+    assert.ok(album, id);
+    assert.equal(album.released, date);
+    assert.equal(album.group, "KiiiKiii");
+    assert.equal(album.lane, "group");
+    assert.deepEqual(album.tracks.map((track) => track.title), titles);
+    assert.equal(album.tracks.filter((track) => track.title_track).length, 1);
+    assert.ok(album.tracks.every((track) => track.lyrics && track.composer && track.arranger));
+    const cover = readFileSync(path.join(root, "public", album.cover));
+    assert.deepEqual([...cover.subarray(0, 3)], [255, 216, 255]);
+  }
+  assert.ok(albums.find((album) => album.id === "kiii-uncut").tracks.some((track) => track.title === "I Do Me"));
+  assert.ok(albums.find((album) => album.id === "kiii-delulu").tracks.some((track) => track.title === "To Me From Me"));
+});
