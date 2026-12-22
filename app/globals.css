@@ -3915,6 +3915,12 @@ select {
   }
 }
 
+.mobile-shell:not([data-android-app="1"]) .mobile-group-panels .group-tile,
+.mobile-shell:not([data-android-app="1"]) .mobile-group-panels .member-pill {
+  height: 2.75rem;
+  min-height: 2.75rem;
+}
+
 /* Mobile mini-player only: keep the same interactive YouTube iframe and give
    it the exact canvas calculated by the mini-player geometry. */
 .mobile-shell [data-ikahive-mini] .ikahive-universal-player:not(.is-shorts),
