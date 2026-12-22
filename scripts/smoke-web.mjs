@@ -69,7 +69,15 @@ try {
     assert.equal(response.headers.get("x-frame-options"), "DENY");
     const body = await response.text();
     assert.match(body, /IKAHIVE/i);
-    results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body) });
+    const transfer = await request("/data-transfer", userAgent);
+    assert.equal(transfer.status, 200, profile + ": transfer route did not respond");
+    assert.match(transfer.headers.get("content-type") ?? "", /text\/html/i);
+    assert.match(transfer.headers.get("content-security-policy") ?? "", /object-src 'none'/);
+    const transferBody = await transfer.text();
+    assert.match(transferBody, /내 기록 이전/);
+    assert.match(transferBody, /전송 코드 생성/);
+    assert.match(transferBody, /가져올 기록 검토/);
+    results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body), transferStatus: transfer.status });
   }
   console.log(JSON.stringify({ ok: true, manifest: "verified", profiles: results, browserRendering: "not tested" }, null, 2));
 } catch (error) {
