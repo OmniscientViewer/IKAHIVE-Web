@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Trend } from "./Trend";
+import { usePulse } from "./sync-refresh";
 import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, SortOrder, Video } from "./archive-types";
 import { readStoredText, writeStoredText } from "./browser-storage";
@@ -553,12 +555,19 @@ export function MusicArchiveView({
       .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
   }, [archive.albums, hubGroup, hubMember, needle, sort]);
 
+  const {series} = usePulse();
   const board = useMemo(() => {
-    return [...views.tracks]
+    return views.tracks.map(track=>{
+        const data=series.find(x=>x.source==="mv" && x.group===track.group && x.title===track.title);
+        if(!data || data.points.length<1 || data.points[data.points.length-1][0]<=Date.parse(views.updated_at)) return track;
+        const history=data.points.slice(-12).map(p=>p[1]);
+        const value=history[history.length-1], previous=history[history.length-2]??track.view_count;
+        return {...track,view_count:value,previous_view_count:previous,delta:value-previous,history};
+      })
       .filter((track) => track.group === hubGroup)
       .filter((track) => !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
-  }, [views.tracks, hubGroup, needle, sort]);
+  }, [views.tracks, views.updated_at, series, hubGroup, needle, sort]);
 
   const selected = archive.albums.find((album) => album.id === albumId && album.group === hubGroup) ?? null;
   const playQuery = (title: string, videoId?: string | null) => {
@@ -662,12 +671,13 @@ export function MusicArchiveView({
   return (
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
+      {!hubMember && <Trend key={hubGroup} group={hubGroup} music />}
       {!hubMember ? (
         <section className="hub-card">
           <ArchiveSectionHead
             tone="music"
             title={`${hubGroup} 공식 M/V 누적 · 증감 지표`}
-            meta={views.updated_at ? `업데이트 ${views.updated_at.replace("T", " ").slice(0, 16)}` : "조회수 준비 중"}
+            meta={views.updated_at ? `기본 자료 ${views.updated_at.replace("T", " ").slice(0, 16)}` : "조회수 준비 중"}
           />
           <div className="hub-mv-table" role="table" aria-label={`${hubGroup} 공식 M/V 누적 · 증감 지표`}>
             <div className="hub-mv-head" role="row">
@@ -822,6 +832,7 @@ export function AwardsArchiveView({
   return (
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
+      {!hubMember && <Trend key={hubGroup} group={hubGroup} />}
       <section className="hub-card">
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />

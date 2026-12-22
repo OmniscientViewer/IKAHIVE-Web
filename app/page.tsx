@@ -139,7 +139,7 @@ export default async function HomePage({
 
   return (
     <>
-      <SyncRefresh />
+      <SyncRefresh version={process.env.VERCEL_GIT_COMMIT_SHA || "local"} />
       <GalleryLoader
         videos={videos}
         contentsTransport={packArchiveContents(contents)}

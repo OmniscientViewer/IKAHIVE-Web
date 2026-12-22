@@ -264,7 +264,11 @@ export function MobileView({
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
-  const stickyPlayer = Boolean(playing);
+  const [miniId,setMiniId]=useState<string|null>(null);
+  const [corner,setCorner]=useState(0);
+  const mini=Boolean(playing && !shortsOpen && miniId===playing.video_id);
+  const stickyPlayer = Boolean(playing && !mini);
+  useEffect(()=>{setMiniId(null)},[playing?.video_id]);
   const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
@@ -441,6 +445,7 @@ export function MobileView({
   }
 
   function openVideo(video: Video) {
+    setMiniId(null);
     onPlay(video);
   }
 
@@ -452,8 +457,8 @@ export function MobileView({
     >
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
-      {stickyPlayer && playing ? (
-        <div
+      {playing ? (
+        <div data-ikahive-mini={mini?["right","top-right","top-left","left"][corner]:undefined}
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
@@ -474,6 +479,9 @@ export function MobileView({
                 setSheet(null);
                 onLogoHome();
               }}
+              mini={mini}
+              onMove={()=>setCorner(c=>(c+1)%4)}
+              onToggle={shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
             />
           <div
@@ -1241,7 +1249,7 @@ export function MobileView({
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "music"} label="Music" icon="music" onClick={() => handleTab("music")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Awards" icon="awards" onClick={() => handleTab("awards")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="차트·수상" icon="awards" onClick={() => handleTab("awards")} />
           </div>
           <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
             <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
@@ -1252,9 +1260,9 @@ export function MobileView({
       </nav>
 
       {filterOpen ? (
-        <div className="fixed inset-0 z-50">
+        <ActionDialog label="필터" close={()=>setFilterOpen(false)}>
           <button type="button" aria-label="필터 닫기" className="absolute inset-0 bg-black/45" onClick={() => setFilterOpen(false)} />
-          <div className="absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="ikh-sheet absolute right-0 bottom-0 left-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             <div className="mb-3 flex items-center justify-between">
               <p className="text-[15px] font-semibold">필터</p>
@@ -1389,6 +1397,7 @@ export function MobileView({
               </FilterChip>
             </FilterSection>
 
+            <div className="ikh-filter-footer">
             <button
               type="button"
               onClick={() => {
@@ -1399,15 +1408,19 @@ export function MobileView({
             >
               전체 초기화
             </button>
+            <button type="button" onClick={()=>setFilterOpen(false)}>결과 보기</button>
+            </div>
           </div>
-        </div>
+        </ActionDialog>
       ) : null}
 
       {sheet ? (
-        <div className="fixed inset-0 z-50">
+        <ActionDialog label="추가 메뉴" close={()=>setSheet(null)}>
           <button type="button" aria-label="닫기" className="absolute inset-0 bg-black/45" onClick={() => setSheet(null)} />
-          <div className="absolute right-0 bottom-0 left-0 rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="ikh-sheet absolute right-0 bottom-0 left-0 rounded-t-2xl border border-white/10 bg-[#191c2b] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
+            <div className="mb-3 flex items-center justify-between"><strong>{sheet.kind==="video"?"영상 메뉴":"공지 메뉴"}</strong>
+            <button type="button" className="ikh-player-btn" onClick={()=>setSheet(null)}>✕ 닫기</button></div>
             {sheet.kind === "video" ? (
               <>
                 <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
@@ -1418,13 +1431,13 @@ export function MobileView({
                   <HeartMark filled={favoriteSet.has(sheet.video.video_id)} className="h-4 w-4" />
                 </SheetAction>
                 <SheetAction
-                  label={watchLaterSet.has(sheet.video.video_id) ? "나중에 볼 동영상 해제" : "나중에 볼 동영상"}
+                  label={watchLaterSet.has(sheet.video.video_id) ? "나중에 보기에서 삭제" : "나중에 보기"}
                   onClick={() => onToggleWatchLater(sheet.video.video_id)}
                 >
                   <BookmarkMark filled={watchLaterSet.has(sheet.video.video_id)} className="h-4 w-4" />
                 </SheetAction>
                 <SheetAction
-                  label="YouTube"
+                  label="YouTube에서 열기"
                   href={`https://www.youtube.com/watch?v=${sheet.video.video_id}`}
                 >
                   <YoutubeLogoMark />
@@ -1436,14 +1449,14 @@ export function MobileView({
                 <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{noticeTitle(sheet.notice)}</p>
                 <SheetAction label="공지 열기" onClick={() => { onOpenNotice(sheet.notice); setSheet(null); }} />
                 {sheet.notice.url ? (
-                  <SheetAction label="YouTube" href={sheet.notice.url}>
+                  <SheetAction label="YouTube에서 열기" href={sheet.notice.url}>
                     <YoutubeLogoMark />
                   </SheetAction>
                 ) : null}
               </>
             )}
           </div>
-        </div>
+        </ActionDialog>
       ) : null}
 
       <style>{`
@@ -1702,6 +1715,7 @@ function VideoCard({
 }
 
 function MobilePlayerHeader({
+  mini,onToggle,onMove,
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
@@ -1709,6 +1723,9 @@ function MobilePlayerHeader({
 }: {
   onHome: () => void;
   onClose: () => void;
+  mini:boolean;
+  onToggle?:()=>void;
+  onMove:()=>void;
   closeLabel?: string;
   className?: string;
 }) {
@@ -1718,14 +1735,15 @@ function MobilePlayerHeader({
         className || "w-full"
       }`}
     >
-      <PlayerHomeLogo onClick={onHome} />
+      {mini?<button type="button" className="ikh-player-btn" onClick={onMove}>{ "위치 이동" }</button>:<PlayerHomeLogo onClick={onHome} />}
+      {onToggle && <button type="button" className="ikh-player-btn ml-auto mr-2" onClick={onToggle}>{mini?"↗ 확대":"↘ 작게 보기"}</button>}
       <button
         type="button"
         aria-label={closeLabel}
         onClick={onClose}
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[13px] text-white"
+        className="ikh-player-btn"
       >
-        ✕
+        ✕ 닫기
       </button>
     </div>
   );
@@ -2029,3 +2047,13 @@ function YoutubeMark() {
   );
 }
 
+
+function ActionDialog({label,close,children}:{label:string;close:()=>void;children:ReactNode}) {
+  const ref=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    const dialog=ref.current!;
+    dialog.showModal();
+    return ()=>dialog.close();
+  },[]);
+  return <dialog ref={ref} aria-label={label} className="ikh-dialog" onCancel={close}>{children}</dialog>;
+}

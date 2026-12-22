@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - watch_youtube.py
+      - minute-sync.sh
+      - live_metrics.py
       - .github/workflows/auto-sync.yml
   schedule:
     - cron: "*/5 * * * *"
@@ -33,51 +35,20 @@ jobs:
       - name: Install yt-dlp
         run: pip install yt-dlp
 
-      - name: Watch YouTube RSS, shorts, lives, notices, and appearance radar
-        shell: bash
-        run: |
-          set -o pipefail
-          python watch_youtube.py 2>&1 | tee "$RUNNER_TEMP/watch.log"
+      - name: Check the archive every minute
+        if: github.ref == 'refs/heads/main'
+        run: bash minute-sync.sh archive
 
-      - name: Repair missing thumbnails
-        id: thumbnails
-        continue-on-error: true
-        run: python scan_repair_thumbnails.py --repair
-
-      - name: Commit and push if new videos were added
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json
-          if git diff --cached --quiet; then
-            echo "No new videos."
-            exit 0
-          fi
-          git commit -m "Add newly detected YouTube videos"
-          git push || (git pull --rebase origin "$GITHUB_REF_NAME" && git push)
-
-      - name: Report incomplete collection after saving successful results
+  metrics:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish time series independently of the website build
         env:
-          THUMBNAILS: ${{ steps.thumbnails.outcome }}
-        run: |
-          log="$RUNNER_TEMP/watch.log"
-          test -s "$log"
-          if grep -Eq '^(::warning::RSS unavailable|::warning::No search results returned|notices failed:)' "$log" || [ "$THUMBNAILS" = failure ]; then
-            echo "::error::Incomplete sync. Failed sources will be checked again on the next schedule."
-            exit 1
-          fi
-
-      - name: Summarize collection even on quiet runs
-        if: always()
-        run: |
-          log="$RUNNER_TEMP/watch.log"
-          {
-            echo "### YouTube sync · $(date -u '+%Y-%m-%d %H:%M UTC')"
-            echo '~~~'
-            if test -s "$log"; then
-              grep -E '^(rss [0-9]|new [0-9]|added [0-9]|radar (search|candidates|accepted) |::warning::(RSS unavailable|No search results returned))' "$log" || echo "No counters recorded"
-            else
-              echo "No collector log"
-            fi
-            echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: bash minute-sync.sh metrics

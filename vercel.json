@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "live-metrics": false } },
   "headers": [
     {
       "source": "/(.*)",
