@@ -42,3 +42,8 @@ test("mobile watch view never generates a continuous playlist", () => {
   assert.equal(gallery.includes("playlist={watchPlaylist}"), false);
   assert.equal(gallery.includes("buildPlaylist(playing"), false);
 });
+
+test("mobile regular comment area is independent of timed player chrome visibility", () => {
+  assert.match(mobile, /<div className="opacity-100">\s*<RegularCommentSection/);
+  assert.match(gallery, /active\.isContentEditable/);
+});

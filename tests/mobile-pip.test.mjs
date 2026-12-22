@@ -39,5 +39,7 @@ for (const [width,height] of [[360,640],[390,844],[412,915],[768,1024],[844,390]
   }
 }
 test("portrait window changes actual video height proportionally", () => {
-  assert.equal(pipVideoHeight(308,PIP_TALL)/pipVideoHeight(248,PIP_TALL),300/240);
+  assert.equal(pipVideoHeight(308,PIP_TALL), (308 - 2 * PIP_EDGE) * PIP_TALL);
+  assert.equal(pipVideoHeight(248,PIP_TALL), (248 - 2 * PIP_EDGE) * PIP_TALL);
+  assert.ok(Math.abs(pipVideoHeight(308,PIP_TALL) - pipVideoHeight(248,PIP_TALL) - 60 * PIP_TALL) < 1e-7);
 });
