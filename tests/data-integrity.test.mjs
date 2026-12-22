@@ -105,3 +105,15 @@ test("full-group OST and collaborations are not hidden in individual member tabs
     assert.ok(album.participation);
   }
 });
+
+test("trend controls have a real separate scrubber and explicit mobile selection", () => {
+  const trend = readFileSync(path.join(root, "app/Trend.tsx"), "utf8");
+  const css = readFileSync(path.join(root, "app/trend.css"), "utf8");
+  const mobile = readFileSync(path.join(root, "app/MobileView.tsx"), "utf8");
+  assert.match(trend, /className="ikh-scrubber"/);
+  assert.match(trend, /cursor===null/);
+  assert.match(css, /\.ikh-plot svg\{[^}]*pointer-events:none/);
+  assert.doesNotMatch(css, /\.ikh-plot input\{opacity:0/);
+  assert.match(mobile, /backdropPress\.current&&event\.target===event\.currentTarget/);
+  assert.match(mobile, /sheet && !filterOpen/);
+});
