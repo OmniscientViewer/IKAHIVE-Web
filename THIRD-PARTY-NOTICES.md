@@ -8,3 +8,5 @@ Before a public release, maintainers should record each distributed dependency's
 - Media, artwork, portraits, logos, and externally sourced archive data are governed by their own rights and are excluded from the repository's MIT license unless a separate written permission or license says otherwise.
 
 No complete dependency attribution audit is claimed by this initial file.
+
+The installed-package evidence and remaining manual review priorities are documented in [WEB_INSTALLED_LICENSE_EVIDENCE.md](WEB_INSTALLED_LICENSE_EVIDENCE.md). This is not the final notice bundle for any distributed build.

@@ -14,6 +14,8 @@ on:
       - 'THIRD-PARTY-NOTICES.md'
       - 'scripts/export-code-review.mjs'
       - 'scripts/smoke-code-review.mjs'
+      - 'scripts/audit-installed-licenses.mjs'
+      - 'tests/installed-license-evidence.test.mjs'
       - 'tests/code-review-export.test.mjs'
       - '.github/workflows/code-review-export.yml'
   workflow_dispatch:
@@ -34,7 +36,7 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Verify exclusion, determinism, and failure handling
-        run: node --test tests/code-review-export.test.mjs
+        run: node --test tests/code-review-export.test.mjs tests/installed-license-evidence.test.mjs
       - name: Make isolated review snapshot
         run: node scripts/export-code-review.mjs "$RUNNER_TEMP/ikahive-source-review"
       - name: Build using only isolated snapshot and locked dependencies
@@ -44,4 +46,8 @@ jobs:
           npm run build
       - name: Check six tabs and local-only data routes
         run: node scripts/smoke-code-review.mjs "$RUNNER_TEMP/ikahive-source-review"
+      - name: Inspect installed license and notice evidence
+        run: |
+          node scripts/audit-installed-licenses.mjs "$RUNNER_TEMP/ikahive-source-review" > "$RUNNER_TEMP/web-installed-license-evidence.json"
+          node -e 'const a=require(process.argv[1]); console.log(JSON.stringify(a.summary,null,2)); for(const p of a.packages.filter(x=>x.installed&&x.review.length)) console.log(p.name+"@"+p.version+": "+p.review.join(", "));' "$RUNNER_TEMP/web-installed-license-evidence.json"
       # No release, deployment, push, history rewriting, or uploaded artifact.

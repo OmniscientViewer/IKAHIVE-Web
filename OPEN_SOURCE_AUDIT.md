@@ -10,7 +10,7 @@ Scope: repository tree, package-lock metadata, visible workflow configuration, a
 - The repository contains logos under `public/logo.png`, `public/logo-clear.png`, and `ikahive-logo.png`.
 - The repository contains archive/catalog data such as `catalog.json`, `contents.json`, `videos.json`, `notices.json`, and files under `data/`.
 - The repository contains external collection and synchronization scripts.
-- `package-lock.json` lists 144 production/transitive package entries with license metadata.
+- `package-lock.json` lists 144 package entries with license metadata, including dev-only and optional/platform variants (not a shipment count).
 
 ## CI verification completed
 
@@ -20,7 +20,7 @@ Scope: repository tree, package-lock metadata, visible workflow configuration, a
 
 ## Dependency license inventory findings
 
-Observed license groups in the current lockfile:
+Observed license groups across all entries in the lockfile:
 - MIT: 73
 - Apache-2.0: 38
 - LGPL-3.0-or-later: 10
@@ -59,3 +59,7 @@ The Web review branch passed its configured full-history secret scan and lockfil
 ## Content inventory
 
 A file-by-file path inventory is recorded in [CONTENT_ASSET_INVENTORY.md](CONTENT_ASSET_INVENTORY.md). It identifies tracked avatar/cover images, logos, archive datasets, collection scripts, and Android launcher artwork as requiring separate rights/provenance review. No media or data files were moved, deleted, or relicensed. The live site and main branch remain unchanged.
+
+## Installed dependency follow-up
+
+See [WEB_INSTALLED_LICENSE_EVIDENCE.md](WEB_INSTALLED_LICENSE_EVIDENCE.md) for the isolated Linux x64 installation, actual package manifests, notice fingerprints, and server file-trace evidence. This narrows the review queue but does not establish a full distribution BOM or release clearance.
