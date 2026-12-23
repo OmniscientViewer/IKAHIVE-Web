@@ -61,6 +61,7 @@ export type ChartEntry = {
   title: string;
   artist: string;
   group: "IVE" | "KiiiKiii";
+  artist_verified?: boolean;
   previous_rank?: number;
   history?: number[];
 };
@@ -140,8 +141,23 @@ export function loadMusicArchive(): MusicArchive {
   return readJson("music-archive.json", { albums: [], photos: [] });
 }
 
+const chartTitleKey = (group: string, title: string) => group + ":" + title.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+let verifiedLegacyTracks: Set<string> | undefined;
+export function isVerifiedChartTitle(group: unknown, title: unknown, artistVerified?: unknown): boolean {
+  if ((group !== "IVE" && group !== "KiiiKiii") || typeof title !== "string" || !title.trim()) return false;
+  if (artistVerified === true) return true; // provenance from the row-scoped collector
+  if (!verifiedLegacyTracks) {
+    verifiedLegacyTracks = new Set<string>();
+    const albums = [...loadMusicArchive().albums, ...readJson<HubAlbum[]>("pc-music-additions.json", [])];
+    for (const album of albums) for (const track of album.tracks) verifiedLegacyTracks.add(chartTitleKey(album.group, track.title));
+    for (const track of loadMvViews().tracks) verifiedLegacyTracks.add(chartTitleKey(track.group, track.title));
+  }
+  return verifiedLegacyTracks.has(chartTitleKey(group,title));
+}
+
 export function loadChartRankings(): ChartRankings {
-  return readJson("chart-rankings.json", { updated_at: "", fallback: true, charts: [] });
+  const data = readJson<ChartRankings>("chart-rankings.json", { updated_at: "", fallback: true, charts: [] });
+  return {...data, charts:data.charts.map(chart=>({...chart,entries:chart.entries.filter(e=>isVerifiedChartTitle(e.group,e.title,e.artist_verified))}))};
 }
 
 export function loadMvViews(): MvViews {
