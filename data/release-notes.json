@@ -1,11 +1,27 @@
 {
   "status": {
-    "archive_count": 6152,
-    "updated_at": "2026-12-23T23:37:52+09:00",
+    "archive_count": 6153,
+    "updated_at": "2026-12-24T06:52:13+09:00",
     "auto_sync": "24H Auto-Sync Active",
-    "pending_added": 45
+    "pending_added": 0
   },
   "releases": [
+    {
+      "version": "auto",
+      "title": "자동 수집 업데이트 (2026.12.24)",
+      "period": "2026.12.24",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.24",
+              "text": "신규 영상·라이브 46편을 자동 수집해 총 아카이빙 6153편으로 반영."
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "2026.12.24",
       "title": "2026.12.24 IKAHIVE PC 웹 개발자 노트 (12.23–12.24)",
