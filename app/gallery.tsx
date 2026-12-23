@@ -1559,114 +1559,9 @@ export function isShortVideo(video: Video): boolean {
   return video.shorts === true;
 }
 
-const shortsLandscapeCache = new Map<string, boolean>();
-
-export function titleLooksLandscape(title: string): boolean {
-  const text = title ?? "";
-  return text.includes("가로ver.") || text.includes("가로ver") || text.includes("가로");
-}
-
-function loadAspectImage(src: string): Promise<HTMLImageElement | null> {
-  return new Promise((resolve) => {
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = src;
-  });
-}
-
-function analyzeThumbnailLandscape(image: HTMLImageElement): boolean | null {
-  const width = image.naturalWidth;
-  const height = image.naturalHeight;
-  if (!width || !height || width <= 120) return null;
-  if (width < height) return false;
-
-  try {
-    const canvas = document.createElement("canvas");
-    const sampleW = 160;
-    const sampleH = Math.max(1, Math.round((height / width) * sampleW));
-    canvas.width = sampleW;
-    canvas.height = sampleH;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    if (!context) return null;
-    context.drawImage(image, 0, 0, sampleW, sampleH);
-    const pixels = context.getImageData(0, 0, sampleW, sampleH).data;
-    const luminance = (x: number, y: number) => {
-      const index = (y * sampleW + x) * 4;
-      return 0.2126 * pixels[index] + 0.7152 * pixels[index + 1] + 0.0722 * pixels[index + 2];
-    };
-    const rowIsDark = (y: number) => {
-      let dark = 0;
-      for (let x = 0; x < sampleW; x += 1) {
-        if (luminance(x, y) <= 22) dark += 1;
-      }
-      return dark / sampleW > 0.86;
-    };
-    let top = 0;
-    while (top < sampleH / 2 && rowIsDark(top)) top += 1;
-    let bottom = sampleH - 1;
-    while (bottom > sampleH / 2 && rowIsDark(bottom)) bottom -= 1;
-    const contentHeight = Math.max(1, bottom - top + 1);
-    const letterboxed = top >= 4 && sampleH - 1 - bottom >= 4;
-    if (letterboxed && sampleW > contentHeight) return true;
-
-    const variances: number[] = [];
-    for (let x = 0; x < sampleW; x += 1) {
-      const values: number[] = [];
-      for (let y = 0; y < sampleH; y += 1) values.push(luminance(x, y));
-      const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
-      variances.push(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length);
-    }
-    const peak = Math.max(...variances) || 1;
-    const active = variances.flatMap((value, index) => (value > peak * 0.18 ? [index] : []));
-    if (active.length > 0) {
-      const activeRatio = (active[active.length - 1] - active[0] + 1) / sampleW;
-      if (activeRatio < 0.62) return false;
-    }
-    return null;
-  } catch {
-    return width < height ? false : null;
-  }
-}
-
-async function detectShortsLandscape(video: Video): Promise<boolean> {
-  if (titleLooksLandscape(video.title)) return true;
-  const cached = shortsLandscapeCache.get(video.video_id);
-  if (cached !== undefined) return cached;
-
-  let landscape = false;
-  try {
-    const response = await fetch(`/api/shorts-aspect?v=${encodeURIComponent(video.video_id)}`);
-    if (response.ok) {
-      const data = (await response.json()) as { width?: number | null; height?: number | null };
-      if (data.width && data.height && data.width > data.height) landscape = true;
-    }
-  } catch {
-    /* thumbnail fallback below */
-  }
-
-  if (!landscape) {
-    const sources = [
-      video.thumbnail_url,
-      `https://i.ytimg.com/vi/${video.video_id}/maxresdefault.jpg`,
-      `https://i.ytimg.com/vi/${video.video_id}/sddefault.jpg`,
-      `https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`,
-    ].filter((src): src is string => Boolean(src && src.trim()));
-    for (const src of sources) {
-      const image = await loadAspectImage(src);
-      if (!image) continue;
-      const verdict = analyzeThumbnailLandscape(image);
-      if (verdict === true) {
-        landscape = true;
-        break;
-      }
-      if (verdict === false) break;
-    }
-  }
-
-  shortsLandscapeCache.set(video.video_id, landscape);
-  return landscape;
+// The archive's large-screen/cinema layout is for regular videos only.
+function usesShortsWatchLayout(section: SectionTab, video: Video): boolean {
+  return section === "shorts" || isShortsPlayback(video);
 }
 
 export function isOfficialSection(section: SectionTab): boolean {
@@ -2000,9 +1895,6 @@ export function Gallery({
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
   const videoComments = useVideoComments(playing?.video_id ?? null);
-  const [shortsLandscape, setShortsLandscape] = useState(() =>
-    Boolean(initialContent && isShortVideo(initialContent) && titleLooksLandscape(initialContent.title)),
-  );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsControlsHidden, setShortsControlsHidden] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
@@ -2056,12 +1948,6 @@ export function Gallery({
   playingRef.current = playing;
   const sectionRef = useRef(section);
   sectionRef.current = section;
-  const shortsLandscapeRef = useRef(shortsLandscape);
-  shortsLandscapeRef.current = shortsLandscape;
-  const shortsWidePlayer =
-    section === "shorts" &&
-    Boolean(playing && (shortsLandscape || titleLooksLandscape(playing.title)));
-  const playerFrameKey = !isMobileViewport && shortsWidePlayer;
 
   useLayoutEffect(() => watchPlatform((mobile, android) => {
     setIsMobileViewport(mobile);
@@ -2621,31 +2507,12 @@ export function Gallery({
   }
 
   useEffect(() => {
-    if (!playing || section !== "shorts") {
-      setShortsLandscape(false);
-      return;
-    }
-    if (titleLooksLandscape(playing.title)) {
-      setShortsLandscape(true);
-      return;
-    }
-    setShortsLandscape(false);
-    let cancelled = false;
-    detectShortsLandscape(playing).then((landscape) => {
-      if (!cancelled) setShortsLandscape(landscape);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [playing, section]);
-
-  useEffect(() => {
     if (!playing) {
       destroyPlayer();
       return;
     }
     if (!embedSeedRef.current) embedSeedRef.current = playing.video_id;
-  }, [playing, isMobileViewport, viewReady, section, playerFrameKey]);
+  }, [playing, isMobileViewport, viewReady, section]);
 
   useEffect(() => {
     if (!playing) return;
@@ -4385,7 +4252,7 @@ export function Gallery({
         {viewingNotice ? (
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
-          section === "shorts" && !shortsWidePlayer ? (
+          usesShortsWatchLayout(section, playing) ? (
             <div className="shorts-portrait-modal fixed inset-0 z-[9999] h-screen w-full overflow-hidden bg-[#05070A]">
               <div className="absolute top-5 left-5 z-10 max-md:hidden">
                 <PlayerHomeLogo onClick={resetHomeFromLogo} />
@@ -4563,12 +4430,7 @@ export function Gallery({
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
-                  {section === "shorts" ? (
-                    <div className="flex items-center gap-2.5">
-                      {shortsControlsToggle}
-                      <PlayerCloseButton onClick={() => closePlayer("back")} />
-                    </div>
-                  ) : <PlayerCloseButton onClick={() => closePlayer("back")} />}
+                  <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
                 {pcPremium && pcCopyError && <p role="status">링크 복사 실패 · 주소 표시줄에서 직접 복사하세요.</p>}
                 <div className={section === "shorts" ? undefined : "grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3.5"}>

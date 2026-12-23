@@ -61,7 +61,7 @@ test("shared icon is available in PC and mobile shorts layouts only", () => {
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*\{shortsControlsToggle\}/);
   assert.match(gallery, /shortsControlsToggle=\{shortsControlsToggle\}/);
   assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{shortsControlsToggle\}/);
-  assert.match(gallery, /section === "shorts" \? \(\s*<div className="flex items-center gap-2.5">\s*\{shortsControlsToggle\}/);
+  assert.match(gallery, /usesShortsWatchLayout\(section, playing\) \? \(\s*<div className="shorts-portrait-modal/);
 });
 
 test("hide does not change YouTube source, reload key, playback effect or error UI", () => {
@@ -73,4 +73,12 @@ test("hide does not change YouTube source, reload key, playback effect or error 
   assert.doesNotMatch(player.match(/<iframe[\s\S]*?\/>/)[0], /shortsControlsHidden/);
   assert.match(player, /allowFullScreen/);
   assert.match(player, /playbackError !== null \?/);
+});
+
+test("shorts always use the portrait layout regardless of title or saved PC wide preference", () => {
+  assert.match(gallery, /function usesShortsWatchLayout\(section: SectionTab, video: Video\): boolean \{\s*return section === "shorts" \|\| isShortsPlayback\(video\);/);
+  assert.match(gallery, /usesShortsWatchLayout\(section, playing\) \? \(\s*<div className="shorts-portrait-modal/);
+  assert.doesNotMatch(gallery, /shortsWidePlayer|detectShortsLandscape|shortsLandscapeCache|playerFrameKey/);
+  assert.match(gallery, /pcPremium && pcWide \? "pc-premium-wide"/);
+  assert.match(mobile, /const cinema = Boolean\(stickyPlayer && !shortsOpen && \(cinemaMode \|\| landscape\)\)/);
 });
