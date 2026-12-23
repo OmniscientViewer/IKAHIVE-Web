@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { hubMatches, matchesDate, scopedAlbums, scopedAwards, MUSIC_TYPES, type PcScope, type MusicType, type AwardType } from "./pc-premium";
 import { Trend } from "./Trend";
 import { usePulse } from "./sync-refresh";
 import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
@@ -234,6 +235,13 @@ function sparkPoints(track: MvViewTrack) {
 function nextCover(failed: string, fallback: string) {
   const chain = [fallback, ...FALLBACK_COVERS].filter((item, index, list) => item && list.indexOf(item) === index);
   return chain.find((item) => item !== failed) ?? FALLBACK_COVER;
+}
+
+function PcMusicCover({src,alt,className=""}: {src:string;alt:string;className?:string}) {
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>setFailed(false),[src]);
+  if (!src || failed) return <div className={`pc-music-cover-placeholder ${className}`} role="img" aria-label={alt ? `${alt} 커버 미확인` : "커버 미확인"}>♫</div>;
+  return <img src={src} alt={alt} className={className} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>;
 }
 
 function HubImg({ src, fallback, alt, className }: { src: string; fallback: string; alt: string; className?: string }) {
@@ -509,6 +517,7 @@ export function MusicArchiveView({
   onGroup,
   onMember,
   onSort,
+  pcScope, pcMusicType = "All", onPcMusicType,
 }: {
   archive: MusicArchive;
   views: MvViews;
@@ -521,6 +530,7 @@ export function MusicArchiveView({
   onGroup: (group: HubGroup) => void;
   onMember: (member: string | null) => void;
   onSort: (sort: SortOrder) => void;
+  pcScope?: PcScope; pcMusicType?: MusicType; onPcMusicType?: (value: MusicType) => void;
 }) {
   const [albumId, setAlbumId] = useState<string | null>(null);
   const hubGroup = resolveHubGroup(group);
@@ -542,6 +552,7 @@ export function MusicArchiveView({
 
   const needle = query.trim().toLowerCase();
   const albums = useMemo(() => {
+    if (pcScope) return scopedAlbums(archive,pcScope,pcMusicType).sort((a,b)=>compareHubDates(a.released,b.released,sort)||a.title.localeCompare(b.title));
     return [...archive.albums]
       .filter((album) => album.group === hubGroup)
       .filter((album) => (hubMember ? album.lane === "collab" && album.members.includes(hubMember) : album.lane === "group"))
@@ -553,7 +564,7 @@ export function MusicArchiveView({
           .includes(needle);
       })
       .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
-  }, [archive.albums, hubGroup, hubMember, needle, sort]);
+  }, [archive, hubGroup, hubMember, needle, sort, pcScope, pcMusicType]);
 
   const {series} = usePulse();
   const board = useMemo(() => {
@@ -565,11 +576,11 @@ export function MusicArchiveView({
         return {...track,view_count:value,previous_view_count:previous,delta:value-previous,history};
       })
       .filter((track) => track.group === hubGroup)
-      .filter((track) => !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
+      .filter((track) => pcScope ? matchesDate(track.released,pcScope.year,pcScope.month) && hubMatches([track.group,track.title,track.album,track.released],needle) : !needle || `${track.group} ${track.title} ${track.album}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.released, b.released, sort) || a.title.localeCompare(b.title));
-  }, [views.tracks, views.updated_at, series, hubGroup, needle, sort]);
+  }, [views.tracks, views.updated_at, series, hubGroup, needle, sort, pcScope]);
 
-  const selected = archive.albums.find((album) => album.id === albumId && album.group === hubGroup) ?? null;
+  const selected = (pcScope ? albums : archive.albums).find((album) => album.id === albumId && album.group === hubGroup) ?? (pcScope && !hubMember ? archive.albums.find(a=>a.id===albumId && a.group===hubGroup) : null) ?? null;
   const playQuery = (title: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, title);
     if (video) onPlay(video);
@@ -588,7 +599,7 @@ export function MusicArchiveView({
           ← 앨범 목록으로
         </button>
         <section className="hub-card hub-album-hero is-music">
-          <HubImg src={selected.cover} fallback={FALLBACK_COVER} alt={selected.title} />
+          {pcScope ? <PcMusicCover src={selected.cover} alt={selected.title}/> : <HubImg src={selected.cover} fallback={FALLBACK_COVER} alt={selected.title} />}
           <div>
             <p className="hub-kicker">
               {selected.group} · {selected.kind_label} · {selected.released.replaceAll("-", ".")}
@@ -636,6 +647,11 @@ export function MusicArchiveView({
               ) : null}
             </dl>
             <AlbumLinks album={selected} />
+            {pcScope && selected.metadata && <div className="mt-3 space-y-2 text-xs text-slate-300">
+              <p>{selected.metadata.credited_artist} · {selected.metadata.market} · {selected.metadata.context}</p>
+              <p>발매 정보 확인 · 커버 및 미기재 크레딧 추가 검증 필요</p>
+              {selected.metadata.source_urls.map((url,i)=><a className="mr-3 underline" key={url} href={url} target="_blank" rel="noreferrer">발매 출처 {i+1}</a>)}
+            </div>}
           </div>
         </section>
         <section className="hub-card">
@@ -646,15 +662,15 @@ export function MusicArchiveView({
               return (
               <li key={`${selected.id}-${track.no}`} title={hoverTitle}>
                 <div className="hub-track-row" title={hoverTitle}>
-                  <button type="button" title={hoverTitle} onClick={() => playQuery(track.title)}>
+                  <button type="button" title={hoverTitle} disabled={!!(pcScope && selected.metadata && !videos.some(v=>v.group===selected.group && isOfficialMvForTrack(v,track.title)))} onClick={() => playQuery(track.title)}>
                     <span className="hub-track-no">{track.no}</span>
-                    <HubImg src={selected.cover} fallback={FALLBACK_COVER} alt="" className="hub-track-cover" />
+                    {pcScope ? <PcMusicCover src={selected.cover} alt="" className="hub-track-cover"/> : <HubImg src={selected.cover} fallback={FALLBACK_COVER} alt="" className="hub-track-cover" />}
                     <span className="hub-track-copy">
                       <span className="hub-track-title">
                         {track.title}
                         {track.title_track ? <em>TITLE</em> : null}
                       </span>
-                      <TrackCredits track={track} />
+                      <TrackCredits track={pcScope ? {...track,lyrics:track.lyrics||"미확인",composer:track.composer||"미확인",arranger:track.arranger||"미확인"} : track} />
                     </span>
                   </button>
                   <TrackLinks album={selected} title={track.title} />
@@ -696,7 +712,7 @@ export function MusicArchiveView({
               <div key={track.id} className="hub-mv-row">
                 <span className="hub-mv-song">
                   <button type="button" className="hub-mv-cover-btn" title="앨범 상세 정보 보기" aria-label={`${track.title} 앨범 상세 정보 보기`} onClick={openTrackAlbum}>
-                    <HubImg src={coverForTrack(archive, track)} fallback={FALLBACK_COVER} alt="" className="hub-mv-cover" />
+                    {pcScope ? <PcMusicCover src={album?.cover ?? ""} alt="" className="hub-mv-cover"/> : <HubImg src={coverForTrack(archive, track)} fallback={FALLBACK_COVER} alt="" className="hub-mv-cover" />}
                   </button>
                   <button type="button" className="hub-mv-title" title="앨범 상세 정보 보기" onClick={openTrackAlbum}>
                     {track.title}
@@ -738,10 +754,12 @@ export function MusicArchiveView({
             발매일순 ↑
           </button>
         </div>
+        {pcScope && <div className="hub-member-tabs" role="group" aria-label="음악 분류">{MUSIC_TYPES.map(type => <button key={type} type="button" aria-pressed={pcMusicType===type} className={pcMusicType===type?"is-active":""} onClick={()=>{onPcMusicType?.(type);setAlbumId(null)}}>{type}</button>)}</div>}
+        {pcScope && albums.length===0 && <p role="status">해당 조건에 맞는 음반이 없습니다.</p>}
         <div className="hub-album-grid">
           {albums.map((album) => (
             <button key={album.id} type="button" className="hub-album-card" onClick={() => openAlbum(album.id)}>
-              <HubImg src={album.cover} fallback={FALLBACK_COVER} alt={album.title} />
+              {pcScope ? <PcMusicCover src={album.cover} alt={album.title}/> : <HubImg src={album.cover} fallback={FALLBACK_COVER} alt={album.title} />}
               <strong>{album.title}</strong>
               <span>
                 {album.group} · {album.kind_label}
@@ -766,6 +784,7 @@ export function AwardsArchiveView({
   onPlay,
   onGroup,
   onMember,
+  pcScope, pcAwardType, onPcAwardType,
 }: {
   archive: AwardsArchive;
   videos: Video[];
@@ -776,25 +795,29 @@ export function AwardsArchiveView({
   onPlay: (video: Video) => void;
   onGroup: (group: HubGroup) => void;
   onMember: (member: string | null) => void;
+  pcScope?: PcScope; pcAwardType?: AwardType; onPcAwardType?: (value: AwardType) => void;
 }) {
   const needle = query.trim().toLowerCase();
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
-  const [awardFilter, setAwardFilter] = useState<"all" | "ceremony" | "show">("all");
+  const [localAwardFilter, setAwardFilter] = useState<AwardType>("all");
+  const awardFilter = pcScope ? pcAwardType ?? "all" : localAwardFilter;
   const sortMeta = sort === "oldest" ? "날짜순" : "최신순";
   const awards = useMemo(() => {
+    if (pcScope) return scopedAwards(archive,pcScope).awards.sort((a,b)=>compareHubDates(a.date,b.date,sort));
     return [...archive.awards]
       .filter((item) => item.group === hubGroup)
       .filter((item) => (hubMember ? item.member === hubMember : !item.member))
       .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""} ${ceremonyAwardLabel(item)}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort) || (sort === "oldest" ? a.year - b.year : b.year - a.year));
-  }, [archive.awards, hubGroup, hubMember, needle, sort]);
+  }, [archive, hubGroup, hubMember, needle, sort, pcScope]);
   const shows = useMemo(() => {
+    if (pcScope) return scopedAwards(archive,pcScope).shows.sort((a,b)=>compareHubDates(a.date,b.date,sort));
     return [...archive.shows]
       .filter((item) => item.group === hubGroup && !hubMember)
       .filter((item) => !needle || `${item.program} ${item.song} ${item.group} ${musicShowWinLabel(item.program, item.song)}`.toLowerCase().includes(needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort));
-  }, [archive.shows, hubGroup, hubMember, needle, sort]);
+  }, [archive, hubGroup, hubMember, needle, sort, pcScope]);
   const playItem = (queryText: string, videoId?: string | null) => {
     const video = (videoId ? videos.find((item) => item.video_id === videoId) : null) ?? matchVideo(videos, queryText);
     if (video) onPlay(video);
@@ -837,7 +860,7 @@ export function AwardsArchiveView({
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />
           <p className="hub-award-badge">
-            통산 총 {trophyTotal}관왕 (시상식 {ceremonyCount} · 음방 1위 {showWinCount})
+            {pcScope && (pcScope.year !== "all" || pcScope.month !== "all" || !!pcScope.query.trim()) ? "선택 조건" : "통산"} 총 {trophyTotal}관왕 (시상식 {ceremonyCount} · 음방 1위 {showWinCount})
           </p>
           <div className="hub-award-filters" role="tablist" aria-label="역대 수상 기록 필터">
             {(
@@ -853,7 +876,7 @@ export function AwardsArchiveView({
                 role="tab"
                 aria-selected={awardFilter === id}
                 className={awardFilter === id ? "is-active" : ""}
-                onClick={() => setAwardFilter(id)}
+                onClick={() => pcScope ? onPcAwardType?.(id) : setAwardFilter(id)}
               >
                 {label}
               </button>

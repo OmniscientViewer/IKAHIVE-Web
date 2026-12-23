@@ -8,6 +8,7 @@ import {
   isShortsPlayback,
   type IkahivePlayerHandle,
 } from "../src/components/player/IkahiveUniversalPlayer";
+import { awardRecordCount, hubYears, matchesDate, mergePcMusic, scopedAlbums, searchLabel, type MusicType, type AwardType } from "./pc-premium";
 import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
@@ -1766,6 +1767,8 @@ function sectionStartsOfficial(
 
 type ListHistoryState = {
   playerOpen?: boolean;
+  listUrl?: string;
+  listPage?: number;
   listScrollY?: number;
   contentBucket?: ContentBucket;
   shortsBucket?: ShortsBucket;
@@ -1958,6 +1961,11 @@ export function Gallery({
   const [contentMembers, setContentMembers] = useState<string[]>(officialInitial ? restoredMembers : []);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState(initialYear || "all");
+  const [pcMonth, setPcMonth] = useState("all");
+  const [pcMusicType, setPcMusicType] = useState<MusicType>("All");
+  const [pcAwardType, setPcAwardType] = useState<AwardType>("all");
+  const [pcWide, setPcWide] = useState(false);
+  const [pcCopyError, setPcCopyError] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [channelFilter, setChannelFilter] = useState(initialChannel);
   const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
@@ -1999,6 +2007,12 @@ export function Gallery({
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
+  const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;
+  const pcMusicArchive = useMemo(() => pcPremium ? mergePcMusic(musicArchive) : musicArchive, [pcPremium, musicArchive]);
+  const month = pcPremium && year !== "all" ? pcMonth : "all";
+  const pcScope = useMemo(() => ({ group: contentGroup, members: contentMembers, year, month, query }), [contentGroup, contentMembers, year, month, query]);
+  useEffect(() => { setPcMonth("all"); }, [year, section]);
+  useEffect(() => { setPcMusicType("All"); setPcAwardType("all"); }, [section, contentGroup, contentMembers]);
   const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
@@ -2059,6 +2073,7 @@ export function Gallery({
     return notices.filter((notice) => {
       if (!videoInGroup(notice, contentGroup)) return false;
       if (year !== "all" && !notice.date?.startsWith(year)) return false;
+      if (month !== "all" && !matchesDate(notice.date, year, month)) return false;
       if (!needle) return true;
       return matchesHaystack(
         buildSearchHaystack(
@@ -2075,10 +2090,11 @@ export function Gallery({
         needle,
       );
     });
-  }, [section, contentBucket, bucketExclude, notices, contentGroup, year, query]);
+  }, [section, contentBucket, bucketExclude, notices, contentGroup, year, month, query]);
   const facetMembers = usesContentScope(section) ? contentMembers : members;
   const facetGroup = usesContentScope(section) ? contentGroup : group;
   const yearOptions = useMemo(() => {
+    if (pcPremium && isHubSection(section)) return hubYears(pcMusicArchive, awardsArchive, section, pcScope);
     if (section === "contents" && contentBucket === "notice" && !bucketExclude) {
       return yearsFrom(notices.filter((notice) => videoInGroup(notice, contentGroup)));
     }
@@ -2117,6 +2133,7 @@ export function Gallery({
     facetMembers,
     facetGroup,
     pastPlaylist,
+    pcPremium, pcMusicArchive, awardsArchive, pcScope,
     shortsBucket,
   ]);
   const enabledContentBuckets = useMemo(() => {
@@ -2253,6 +2270,14 @@ export function Gallery({
   useEffect(() => {
     function applyUrlState() {
       const params = new URLSearchParams(window.location.search);
+      const snapshot = listSnapshotRef.current;
+      if (pcPremium && !params.get("v") && snapshot.listUrl === window.location.pathname + window.location.search + window.location.hash) {
+        listSnapshotRef.current = {};
+        restoreScrollRef.current = true;
+        setPlaying(null);
+        setListPage(snapshot.listPage ?? 1);
+        return;
+      }
       const nextTab = params.get("tab");
       const tab: SectionTab =
         nextTab === "contents" ||
@@ -2309,7 +2334,7 @@ export function Gallery({
     }
     window.addEventListener("popstate", applyUrlState);
     return () => window.removeEventListener("popstate", applyUrlState);
-  }, [videos, youtubeLives, contents]);
+  }, [videos, youtubeLives, contents, pcPremium]);
 
   useEffect(() => {
     if (playing) {
@@ -2389,8 +2414,12 @@ export function Gallery({
         }
         return;
       }
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (pcPremium && !playing && event.key === "/") { event.preventDefault(); setSearchOpen(true); return; }
       if (!playing) return;
+      if (pcPremium && event.key.toLowerCase() === "t" && section !== "shorts") { event.preventDefault(); setPcWide(w=>!w); return; }
       if (event.key === " " || event.code === "Space") {
+        if (pcPremium && event.target instanceof HTMLElement && event.target.closest("button,[role=button],[role=slider]")) return;
         event.preventDefault();
         const player = universalPlayerRef.current;
         if (!player) return;
@@ -2411,7 +2440,7 @@ export function Gallery({
       window.removeEventListener("pointerup", onPointerUp, true);
       window.removeEventListener("blur", reclaimPlayerKeyboard);
     };
-  }, [yearOpen, query, playing, isMobileViewport, releaseNotesOpen, searchOpen]);
+  }, [yearOpen, query, playing, isMobileViewport, releaseNotesOpen, searchOpen, section, pcPremium]);
 
   useEffect(() => {
     setShortsDetailsOpen(false);
@@ -2708,6 +2737,7 @@ export function Gallery({
           if (!matchesSelectedMembers(video, contentMembers)) return false;
         } else if (!videoInGroup(video, contentGroup)) return false;
         if (year !== "all" && !video.date?.startsWith(year)) return false;
+        if (month !== "all" && !matchesDate(video.date, year, month)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         if (playlistFilter && !(video.playlists ?? []).includes(playlistFilter)) return false;
         if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
@@ -2734,6 +2764,7 @@ export function Gallery({
         if (!matchesSelectedMembers(video, members)) return false;
       } else if (!videoInGroup(video, group)) return false;
       if (year !== "all" && !video.date?.startsWith(year)) return false;
+      if (month !== "all" && !matchesDate(video.date, year, month)) return false;
       if (channelFilter && videoChannelName(video) !== channelFilter) return false;
       return matchesQuery(video, needle);
     });
@@ -2764,6 +2795,7 @@ export function Gallery({
     berrizBucket,
     contentCategoryFilter,
     year,
+    month,
     query,
     channelFilter,
     sort,
@@ -2805,6 +2837,7 @@ export function Gallery({
     pastPlaylist,
     contentCategoryFilter,
     year,
+    month,
     query,
     channelFilter,
     sort,
@@ -3350,6 +3383,7 @@ export function Gallery({
   function currentListSnapshot(): ListHistoryState {
     return {
       listScrollY: window.scrollY,
+      ...(pcPremium ? {listUrl: window.location.pathname + window.location.search + window.location.hash, listPage: safeListPage} : {}),
       contentBucket,
       shortsBucket,
       contentCategoryFilter,
@@ -3588,6 +3622,7 @@ export function Gallery({
       onClear: () => setContentCategoryFilter(null),
     });
   }
+  if (pcPremium && month !== "all") activeFilterChips.push({id:"pc-month",label: `${Number(month)}월`,onClear:()=>setPcMonth("all")});
   if (year !== "all") {
     activeFilterChips.push({
       id: "year",
@@ -3665,14 +3700,26 @@ export function Gallery({
     writeJson(WATCH_LATER_KEY, []);
   }
 
-  function sharePlayingVideo() {
+  async function sharePlayingVideo() {
     if (!playing) return;
-    void copyTextToClipboard(youtubeOriginalUrl(playing));
+    if (pcPremium) {
+      try { await navigator.clipboard.writeText(youtubeOriginalUrl(playing)); } catch { setPcCopyError(true); return; }
+    } else void copyTextToClipboard(youtubeOriginalUrl(playing));
+    setPcCopyError(false);
     setLinkCopied(true);
     if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
     linkToastTimer.current = window.setTimeout(() => setLinkCopied(false), 1500);
   }
 
+  async function sharePcLink() {
+    if (!playing || !pcPremium) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", playing.video_id);
+    try { await navigator.clipboard.writeText(url.href); setPcCopyError(false); setLinkCopied(true);
+      if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
+      linkToastTimer.current = window.setTimeout(() => setLinkCopied(false), 1500);
+    } catch { setPcCopyError(true); }
+  }
   useEffect(() => {
     return () => {
       if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
@@ -3842,7 +3889,7 @@ export function Gallery({
   return (
     <>
     <div
-      className="relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)]"
+      className={`relative box-border flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] text-[var(--text)] ${pcPremium ? "pc-premium" : ""}`}
       style={{ ["--theme-glow" as string]: themeGlow }}
     >
       <div className="film-grain" aria-hidden="true" />
@@ -4011,7 +4058,7 @@ export function Gallery({
                 {searchOpen ? (
                   <ArchiveSearch
                     id={section === "contents" ? "content-title-search" : "live-title-search"}
-                    label={section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
+                    label={pcPremium ? searchLabel(section) : section === "contents" ? "컨텐츠 제목 검색" : "라이브 제목 검색"}
                     query={query}
                     inputRef={searchInputRef}
                     onQuery={setQuery}
@@ -4159,6 +4206,7 @@ export function Gallery({
                       </div>
                     ) : null}
                   </div>
+                  {pcPremium && year !== "all" && <select className="toolbar-text h-9 max-w-[76px] text-xs" value={month} aria-label="월 선택" onChange={e => setPcMonth(e.target.value)}><option value="all">전체 월</option>{Array.from({length:12}, (_, i) => <option key={i} value={String(i+1).padStart(2,"0")}>{i+1}월</option>)}</select>}
                   {(section === "contents" || section === "shorts") && contentGroup === "IVE" ? (
                     <div ref={playlistMenuRef} className="relative z-50 shrink-0">
                       <button
@@ -4262,7 +4310,7 @@ export function Gallery({
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                   <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    총 {formatCount(isHubSection(section) ? (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
+                    총 {formatCount(isHubSection(section) ? (pcPremium ? (section === "music" ? scopedAlbums(pcMusicArchive,pcScope,pcMusicType).length : awardRecordCount(awardsArchive,pcScope,pcAwardType)) : (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length)) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
@@ -4465,13 +4513,16 @@ export function Gallery({
                 className={
                   section === "shorts"
                     ? "w-full max-w-5xl"
-                    : "cinema-player-stack cinema-watch-layout mx-auto flex w-full max-w-[960px] flex-col"
+                    : `cinema-player-stack cinema-watch-layout mx-auto flex w-full max-w-[960px] flex-col ${pcPremium && pcWide ? "pc-premium-wide" : ""}`
                 }
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
+                  {pcPremium && section !== "shorts" && <button type="button" className="toolbar-text px-3 py-1" aria-pressed={pcWide} onClick={() => setPcWide(w => !w)}>{pcWide ? "기본 화면" : "대형 화면"}</button>}
+                  {pcPremium && <button type="button" className="toolbar-text px-3 py-1" onClick={sharePcLink}>사이트 링크 복사</button>}
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
+                {pcPremium && pcCopyError && <p role="status">링크 복사 실패 · 주소 표시줄에서 직접 복사하세요.</p>}
                 <div className={section === "shorts" ? undefined : "grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3.5"}>
                 <div
                   ref={liveReplay ? playerFrameRef : undefined}
@@ -4727,8 +4778,11 @@ export function Gallery({
         {isHubSection(section) && !playing && !viewingNotice ? (
           section === "music" ? (
             <MusicArchiveView
-              archive={musicArchive}
+              archive={pcMusicArchive}
               views={mvViews}
+              pcScope={pcPremium ? pcScope : undefined}
+              pcMusicType={pcMusicType}
+              onPcMusicType={setPcMusicType}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}
@@ -4742,6 +4796,9 @@ export function Gallery({
           ) : (
             <AwardsArchiveView
               archive={awardsArchive}
+              pcScope={pcPremium ? pcScope : undefined}
+              pcAwardType={pcAwardType}
+              onPcAwardType={setPcAwardType}
               videos={uniqueContents}
               group={contentGroup}
               members={contentMembers}
@@ -4915,7 +4972,7 @@ export function Gallery({
             })}
           </ul>
         )}
-        {!isHubSection(section) ? <ListPager page={safeListPage} pageCount={listPageCount} onPage={goToListPage} /> : null}
+        {!isHubSection(section) ? <ListPager page={safeListPage} pageCount={listPageCount} onPage={goToListPage} pcQuickJump={pcPremium} /> : null}
           </>
         )}
       </main>

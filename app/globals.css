@@ -3971,3 +3971,20 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 
 .mobile-shell [data-ikahive-mini^="top"]{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important}
 .mobile-shell [data-ikahive-mini="top-left"]{left:8px;right:auto}
+
+/* Explicit desktop opt-in only; base player and mobile layout remain unchanged. */
+.cinema-watch-layout.pc-premium-wide {
+  max-width: min(94vw, calc(78dvh * 16 / 9 + 64px), 2200px);
+}
+.cinema-watch-layout.pc-premium-wide .aspect-video { max-height: 78dvh; }
+@media (min-width: 768px) {
+  .pc-premium .cinema-watch-layout button:focus-visible, .pc-premium .hub-member-tabs button:focus-visible,
+  .pc-premium .list-pager button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+}
+
+.pc-premium .pc-music-cover-placeholder {
+  display: grid; place-items: center; aspect-ratio: 1;
+  background: #181D30; color: #94a3b8; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 0.75rem;
+}
+.pc-premium .hub-album-card > .pc-music-cover-placeholder,
+.pc-premium .hub-album-hero > .pc-music-cover-placeholder { width: 100%; font-size: 2rem; }

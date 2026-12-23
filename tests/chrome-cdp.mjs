@@ -4,13 +4,16 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const CHROME_CANDIDATES = [
+  process.env.CHROME_BIN,
+  "/usr/bin/chromium",
+  "/usr/bin/google-chrome",
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
 ];
 
 function chromePath() {
   for (const candidate of CHROME_CANDIDATES) {
-    if (existsSync(candidate)) return candidate;
+    if (candidate && existsSync(candidate)) return candidate;
   }
   throw new Error("Chrome/Edge executable not found");
 }
@@ -104,6 +107,7 @@ export async function launchBrowser() {
       `--user-data-dir=${userDataDir}`,
       "--headless=new",
       "--disable-gpu",
+      ...(process.env.CHROME_NO_SANDBOX === "1" ? ["--no-sandbox"] : []),
       "--no-first-run",
       "--no-default-browser-check",
       "--disable-background-networking",
