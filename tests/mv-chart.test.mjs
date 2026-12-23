@@ -8,10 +8,11 @@ const time = Date.parse(snapshot.updated_at);
 const first = snapshot.tracks[0];
 const pulse = (points, overrides={}) => ({source:"mv",group:first.group,title:first.title,points,...overrides});
 test("registered MV chart ranks each group by actual archived cumulative counts",()=>{
-  for(const [group,length] of [["IVE",14],["KiiiKiii",5]]) {
-    const rows = rankMvViews(snapshot,[],group);
+  // The collector can switch between a current API snapshot and a saved fallback.
+  for(const fallback of [true,false]) for(const [group,length] of [["IVE",14],["KiiiKiii",5]]) {
+    const rows = rankMvViews({...snapshot,fallback},[],group);
     assert.equal(rows.length,length);
-    assert.ok(rows.every(row=>row.track.group===group && row.count===row.track.view_count && row.fallback===true));
+    assert.ok(rows.every(row=>row.track.group===group && row.count===row.track.view_count && row.source==="snapshot" && row.fallback===fallback));
     assert.ok(rows.every((row,i)=>!i || row.count<=rows[i-1].count));
     assert.equal(rows[0].rank,1);
     assert.equal(new Set(rows.map(r=>r.track.video_id)).size,length);
@@ -31,9 +32,16 @@ test("only newer valid MV observations override an archived count",()=>{
   assert.equal(row.source,"pulse");
   const chart = officialMvSeries(snapshot,[row],series);
   assert.deepEqual(chart,[pulse([[time-60000,1],[time,first.view_count],[time+60000,first.view_count+300],[time+120000,first.view_count+700]])]);
-  const old = rankMvViews(snapshot,[pulse([[time-60000,999999999]])],first.group).find(r=>r.track.video_id===first.video_id);
-  assert.equal(old.count,first.view_count);
-  assert.equal(old.fallback,true);
+  for(const fallback of [true,false]) {
+    const views = {...snapshot,fallback};
+    const old = rankMvViews(views,[pulse([[time-60000,999999999]])],first.group).find(r=>r.track.video_id===first.video_id);
+    assert.equal(old.count,first.view_count);
+    assert.equal(old.source,"snapshot");
+    assert.equal(old.fallback,fallback);
+    const fresh = rankMvViews(views,series,first.group).find(r=>r.track.video_id===first.video_id);
+    assert.equal(fresh.source,"pulse");
+    assert.equal(fresh.fallback,false);
+  }
 });
 test("ties share a rank; invalid or duplicate video IDs never add entries",()=>{
   const tracks = snapshot.tracks.filter(r=>r.group===first.group).slice(0,3);
