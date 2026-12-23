@@ -6,15 +6,18 @@ import {rankMvViews,officialMvSeries} from "../app/mv-chart.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const context={art:chartArt(JSON.parse(read("data/music-archive.json")).albums),rankings:JSON.parse(read("data/chart-rankings.json"))};
 const mv=JSON.parse(read("data/mv-views.json"));
+// Stable unit-test fixture: production chart snapshots are refreshed automatically.
+const fixedContext={art:context.art,rankings:{charts:[{id:"melon",updated_at:"2026-12-23T09:54:45Z",entries:[{title:"Looks Can Kill",artist:"IVE",group:"IVE",rank:18,previous_rank:19,delta:1,change:"up"},{title:"BANG BANG",artist:"IVE",group:"IVE",rank:65,previous_rank:66,delta:1,change:"up"},{title:"404 (New Era)",artist:"KiiiKiii",group:"KiiiKiii",rank:61,previous_rank:62,delta:1,change:"up"}]}]}};
+
 test("Melon snapshot is ranked by actual platform rank plus exact album jackets",()=>{
- const rows=audioTracks(context,[],"IVE","melon");
+ const rows=audioTracks(fixedContext,[],"IVE","melon");
  assert.deepEqual(rows.map(r=>[r.title,r.rank]),[["Looks Can Kill",18],["BANG BANG",65]]);
  assert.ok(rows.every(r=>r.cover&&existsSync(new URL("../public"+r.cover,import.meta.url))));
- assert.ok(audioTracks(context,[],"KiiiKiii","melon").every(r=>r.group==="KiiiKiii"));
+ assert.ok(audioTracks(fixedContext,[],"KiiiKiii","melon").every(r=>r.group==="KiiiKiii"));
 });
 test("latest valid per-platform pulse updates rank with no fictitious points",()=>{
- const board=context.rankings.charts.find(x=>x.id==="melon"),time=Date.parse(board.updated_at);
- const rows=audioTracks(context,[{source:"melon",group:"IVE",title:"Looks Can Kill",points:[[time+60000,17],[time+120000,0],[time-60000,19]]},{source:"melon",group:"IVE",title:"old",points:[[time-60000,1]]},{source:"bugs",group:"IVE",title:"Looks Can Kill",points:[[time+60000,1]]}],"IVE","melon");
+ const board=fixedContext.rankings.charts.find(x=>x.id==="melon"),time=Date.parse(board.updated_at);
+ const rows=audioTracks(fixedContext,[{source:"melon",group:"IVE",title:"Looks Can Kill",points:[[time+60000,17],[time+120000,0],[time-60000,19]]},{source:"melon",group:"IVE",title:"old",points:[[time-60000,1]]},{source:"bugs",group:"IVE",title:"Looks Can Kill",points:[[time+60000,1]]}],"IVE","melon");
  assert.equal(rows[0].rank,17);assert.equal(rows[0].delta,1);assert.equal(rows.length,2);
  assert.deepEqual(rows[0].points.map(p=>p[1]),[19,18,17]);
 });
