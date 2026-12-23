@@ -1968,7 +1968,16 @@ export function Gallery({
   const [year, setYear] = useState(initialYear || "all");
   const [pcMonth, setPcMonth] = useState("all");
   const [pcAwardType, setPcAwardType] = useState<AwardType>("all");
-  const [pcWide, setPcWide] = useState(false);
+  const [pcWide, setPcWide] = useState(true);
+  const [pcWideReady, setPcWideReady] = useState(false);
+  useEffect(() => {
+    try { setPcWide(window.localStorage.getItem("ikahive.pcWide") !== "false"); } catch {}
+    setPcWideReady(true);
+  }, []);
+  useEffect(() => {
+    if (!pcWideReady) return;
+    try { window.localStorage.setItem("ikahive.pcWide", String(pcWide)); } catch {}
+  }, [pcWide, pcWideReady]);
   const [pcCopyError, setPcCopyError] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [channelFilter, setChannelFilter] = useState(initialChannel);
