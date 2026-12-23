@@ -54,7 +54,7 @@ export function OneUiDock({
 }) {
   return (
     <div className={`oneui-dock ${compact ? "is-compact" : ""}`} role="tablist" aria-label="상위 메뉴">
-      {TABS.map((tab) => (
+      {TABS.filter((tab) => !compact || tab.id !== "music").map((tab) => (
         <button
           key={tab.id}
           type="button"
