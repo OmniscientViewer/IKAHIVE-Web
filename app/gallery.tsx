@@ -2271,10 +2271,13 @@ export function Gallery({
     function applyUrlState() {
       const params = new URLSearchParams(window.location.search);
       const snapshot = listSnapshotRef.current;
-      if (pcPremium && !params.get("v") && snapshot.listUrl === window.location.pathname + window.location.search + window.location.hash) {
+      const currentVideo = playingRef.current;
+      const regularMobileBack = isMobileViewport && currentVideo && !isShortsPlayback(currentVideo);
+      if ((pcPremium || regularMobileBack) && !params.get("v") && snapshot.listUrl === window.location.pathname + window.location.search + window.location.hash) {
         listSnapshotRef.current = {};
         restoreScrollRef.current = true;
-        setPlaying(null);
+        if (regularMobileBack) closePlayer("replace");
+        else setPlaying(null);
         setListPage(snapshot.listPage ?? 1);
         return;
       }
@@ -2334,7 +2337,7 @@ export function Gallery({
     }
     window.addEventListener("popstate", applyUrlState);
     return () => window.removeEventListener("popstate", applyUrlState);
-  }, [videos, youtubeLives, contents, pcPremium]);
+  }, [videos, youtubeLives, contents, pcPremium, isMobileViewport]);
 
   useEffect(() => {
     if (playing) {
@@ -2529,7 +2532,7 @@ export function Gallery({
   }, [playing, section, isMobileViewport, playerActive, shortsCommentsOpen]);
 
   useEffect(() => {
-    // MobileView owns its own modal lock; a second lock blocks mini-player browsing.
+    // MobileView owns its own modal lock.
     if (!playing || isMobileViewport) return;
     return lockBodyScroll();
   }, [playing, isMobileViewport]);
@@ -3020,7 +3023,6 @@ export function Gallery({
   }
 
   function closePlayerForBrowsing() {
-    if (isMobileViewport && document.querySelector("[data-ikahive-mini]")) return;
     closePlayer();
   }
 
@@ -3383,7 +3385,7 @@ export function Gallery({
   function currentListSnapshot(): ListHistoryState {
     return {
       listScrollY: window.scrollY,
-      ...(pcPremium ? {listUrl: window.location.pathname + window.location.search + window.location.hash, listPage: safeListPage} : {}),
+      ...(pcPremium || isMobileViewport ? {listUrl: window.location.pathname + window.location.search + window.location.hash, listPage: safeListPage} : {}),
       contentBucket,
       shortsBucket,
       contentCategoryFilter,
@@ -3745,10 +3747,9 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
-      // Samsung's browser popup can compete with the in-page mini window.
-      // Scope the standard PiP restriction to Samsung mobile regular videos;
-      // fullscreen, YouTube controls, PC and Shorts remain unchanged.
-      nativePipAllowed={!isMobileViewport || isShortsPlayback(playing)}
+      // Mobile playback stays in the regular player; PC PiP and fullscreen remain unchanged.
+      nativePipAllowed={!isMobileViewport}
+      mobileMeasuredFrame={isMobileViewport && !isShortsPlayback(playing)}
       mobileInlineSeek={isMobileViewport && !isAndroidApp && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
@@ -3861,7 +3862,6 @@ export function Gallery({
         onReset={resetToList}
         onLogoHome={resetHomeFromLogo}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
-        playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
         musicArchive={musicArchive}
         mvViews={mvViews}

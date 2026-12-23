@@ -148,7 +148,6 @@ export function MobileView({
   onReset,
   onLogoHome,
   onOpenReleaseNotes,
-  playerChromeVisible,
   playerHoverShield,
   musicArchive,
   mvViews,
@@ -235,7 +234,6 @@ export function MobileView({
   onReset: () => void;
   onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
-  playerChromeVisible: boolean;
   playerHoverShield: boolean;
   musicArchive: MusicArchive;
   mvViews: MvViews;
@@ -258,19 +256,13 @@ export function MobileView({
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
-  const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
-  const [miniId,setMiniId]=useState<string|null>(null);
-  const [corner,setCorner]=useState(0);
-  const mini=Boolean(playing && !shortsOpen && miniId===playing.video_id);
-  const stickyPlayer = Boolean(playing && !mini);
-  useEffect(()=>{setMiniId(null)},[playing?.video_id]);
-  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
-  const regularChromeVisible = playerChromeVisible;
+  const stickyPlayer = Boolean(playing);
+  const cinema = Boolean(stickyPlayer && !shortsOpen && landscape);
   const listVideos = videos;
   const listNotices = notices;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -356,12 +348,6 @@ export function MobileView({
   }, []);
 
   useEffect(() => {
-    if (!playing) {
-      setCinemaMode(false);
-    }
-  }, [playing]);
-
-  useEffect(() => {
     if (!androidApp) return;
     setHeaderHidden(false);
   }, [androidApp, members, group, contentBucket, query, year, sort, section]);
@@ -445,7 +431,6 @@ export function MobileView({
   }
 
   function openVideo(video: Video) {
-    setMiniId(null);
     onPlay(video);
   }
 
@@ -458,14 +443,13 @@ export function MobileView({
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
       {playing ? (
-        <div data-ikahive-mini={mini?["right","top-right","top-left","left"][corner]:undefined}
+        <div
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
                 : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
-                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
+                : "mobile-watch-screen fixed inset-0 z-50 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F] pb-[env(safe-area-inset-bottom)]"
           }
-          style={cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         >
             <MobilePlayerHeader
               className={
@@ -479,16 +463,14 @@ export function MobileView({
                 setSheet(null);
                 onLogoHome();
               }}
-              mini={mini}
-              onMove={()=>setCorner(c=>(c+1)%4)}
-              onToggle={shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
+              showClose={shortsOpen}
             />
           <div
             className={
               cinema
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
-                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
+                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mobile-watch-content mx-auto flex w-full min-w-0 flex-col"
             }
           >
           <div className={cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
@@ -502,20 +484,20 @@ export function MobileView({
                   : undefined
             }
           >
-          <div className={cinema || shortsOpen ? "contents" : "flex items-end"}>
+          <div className={cinema || shortsOpen ? "contents" : "flex min-w-0 flex-col"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
               cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
-                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame mobile-watch-video relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
-            <div className="h-full w-full">
+            <div className={cinema || shortsOpen ? "h-full w-full" : "mobile-watch-media"}>
               <div
                 ref={playerHostRef}
                 title={playing.title}
-                className="flex h-full w-full items-center justify-center"
+                className={cinema || shortsOpen ? "flex h-full w-full items-center justify-center" : "mobile-watch-player-host"}
                 onPointerDown={() => {
                   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                 }}
@@ -523,25 +505,6 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
-                  onClick={() => {
-                    setCinemaMode((value) => !value);
-                                }}
-                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
           </div>
           {shortsOpen ? (<>
             <div
@@ -658,74 +621,26 @@ export function MobileView({
 
 </>) : null}
           {!cinema && !shortsOpen ? (
-            <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
-              <button
-                type="button"
-                aria-label="좋아요"
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`fav-star-btn player-fav-btn ${
-                  favoriteSet.has(playing.video_id) ? "is-active" : ""
-                }`}
-              >
-                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">좋아요</span>
-              </button>
-              {androidApp ? null : (
-                <>
-              <button
-                type="button"
-                aria-label="링크 복사"
-                title="링크 복사"
-                onClick={onShareYoutube}
-                className="player-fav-btn"
-              >
-                <ShareMark className="h-4 w-4" />
-                <span className="fav-star-tip">링크 복사</span>
-              </button>
-              <button
-                type="button"
-                aria-label="나중에 볼 동영상"
-                title="나중에 볼 동영상"
-                onClick={() => onToggleWatchLater(playing.video_id)}
-                className={`watch-later-btn player-fav-btn ${
-                  watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
-                }`}
-              >
-                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">나중에 볼 동영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                title="이전 영상"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ‹
-                <span className="fav-star-tip">이전 영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                title="다음 영상"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ›
-                <span className="fav-star-tip">다음 영상</span>
-              </button>
-                </>
-              )}
+            <div className="mobile-watch-controls" role="group" aria-label="동영상 조작">
+              <div className="mobile-watch-primary-actions">
+                <button
+                  type="button"
+                  aria-label="좋아요"
+                  aria-pressed={favoriteSet.has(playing.video_id)}
+                  title="좋아요"
+                  onClick={() => onToggleFavorite(playing.video_id)}
+                  className={`fav-star-btn player-fav-btn ${favoriteSet.has(playing.video_id) ? "is-active" : ""}`}
+                >
+                  <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-5 w-5" />
+                </button>
+              </div>
             </div>
           ) : null}
           </div>
           {null}
           </div>
           {!cinema && !shortsOpen ? (
-            <div className="mobile-watch-frame pt-2 pb-3">
+            <div className="mobile-watch-frame mobile-watch-details pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
@@ -1238,7 +1153,7 @@ export function MobileView({
 
       <nav
         className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
-          cinema ? "hidden" : ""
+          cinema || (stickyPlayer && !shortsOpen) ? "hidden" : ""
         }`}
         aria-label="모바일 하단 메뉴"
       >
@@ -1596,12 +1511,12 @@ function MobilePlayerInfo({
     return (
       <div className="mobile-player-info relative w-full">
         <section
-          className="mt-3 rounded-xl bg-white/[0.06] p-3.5 pb-3.5"
+          className="mobile-watch-info-card rounded-xl border border-white/10 bg-white/[0.045] p-3"
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
         >
-          <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-          <div className="mt-1 flex items-center gap-2">
+          <h2 className="text-base font-bold leading-snug text-white [overflow-wrap:anywhere] md:text-lg">{title}</h2>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
               {formatDate(video.date)}
             </time>
@@ -1715,18 +1630,16 @@ function VideoCard({
 }
 
 function MobilePlayerHeader({
-  mini,onToggle,onMove,
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
+  showClose = true,
   className = "",
 }: {
   onHome: () => void;
   onClose: () => void;
-  mini:boolean;
-  onToggle?:()=>void;
-  onMove:()=>void;
   closeLabel?: string;
+  showClose?: boolean;
   className?: string;
 }) {
   return (
@@ -1735,16 +1648,17 @@ function MobilePlayerHeader({
         className || "w-full"
       }`}
     >
-      {mini?<button type="button" className="ikh-player-btn" onClick={onMove}>{ "위치 이동" }</button>:<PlayerHomeLogo onClick={onHome} />}
-      {onToggle && <button type="button" className="ikh-player-btn ml-auto mr-2" onClick={onToggle}>{mini?"↗ 확대":"↘ 작게 보기"}</button>}
-      <button
-        type="button"
-        aria-label={closeLabel}
-        onClick={onClose}
-        className="ikh-player-btn"
-      >
-        ✕ 닫기
-      </button>
+      <PlayerHomeLogo onClick={onHome} />
+      {showClose ? (
+        <button
+          type="button"
+          aria-label={closeLabel}
+          onClick={onClose}
+          className="ikh-player-btn"
+        >
+          ✕ 닫기
+        </button>
+      ) : null}
     </div>
   );
 }
