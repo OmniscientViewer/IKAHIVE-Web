@@ -30,12 +30,13 @@ import {
 } from "./gallery";
 import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
 import { eraPlaylistLabel } from "./search";
+import { quickPlaylists, type QuickPlaylist } from "./personal-playlists";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { DescriptionParser } from "./DescriptionParser";
-import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
+import type { AwardsArchive } from "./archive-hub";
 import { ListPager } from "./list-pager";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
@@ -150,8 +151,6 @@ export function MobileView({
   onOpenReleaseNotes,
   playerChromeVisible,
   playerHoverShield,
-  musicArchive,
-  mvViews,
   awardsArchive,
   hubVideos,
   androidApp = false,
@@ -168,7 +167,7 @@ export function MobileView({
   contentBucket: ContentBucket;
   bucketExclude: boolean;
   pastPlaylist: EraPlaylist | null;
-  playlistFilter: EraPlaylist | null;
+  playlistFilter: QuickPlaylist | null;
   shortsBucket: ShortsBucket;
   youtubeBucket: YoutubeLiveBucket;
   berrizBucket: BerrizLiveBucket;
@@ -206,7 +205,7 @@ export function MobileView({
   onBucket: (bucket: ContentBucket) => void;
   onToggleCategoryExclude: () => void;
   onPastPlaylist: (playlist: EraPlaylist | null) => void;
-  onPlaylist: (playlist: EraPlaylist | null) => void;
+  onPlaylist: (playlist: QuickPlaylist | null) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
   onYoutubeBucket: (bucket: YoutubeLiveBucket) => void;
   onBerrizBucket: (bucket: BerrizLiveBucket) => void;
@@ -237,8 +236,6 @@ export function MobileView({
   onOpenReleaseNotes: () => void;
   playerChromeVisible: boolean;
   playerHoverShield: boolean;
-  musicArchive: MusicArchive;
-  mvViews: MvViews;
   awardsArchive: AwardsArchive;
   hubVideos: Video[];
   androidApp?: boolean;
@@ -281,7 +278,7 @@ export function MobileView({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const groupMembers =
-    section === "music" || section === "awards"
+    section === "awards"
       ? group === "KiiiKiii"
         ? (["지유", "이솔", "수이", "하음", "키야"] as const)
         : (["안유진", "가을", "레이", "장원영", "리즈", "이서"] as const)
@@ -895,7 +892,7 @@ export function MobileView({
           onMember={onMember}
         />
 
-        {section === "music" || section === "awards" ? null : (
+        {section === "awards" ? null : (
           <div className="console-bar mobile-console">
             <div className="console-category-row">
               <div className="console-category-pills">
@@ -985,7 +982,7 @@ export function MobileView({
                   {playlistOpen ? (
                     <div className="absolute top-[calc(100%+0.35rem)] left-0 z-50 max-h-56 min-w-[11.5rem] overflow-y-auto rounded-xl border border-white/10 bg-[#181B2C] py-1 shadow-2xl" role="menu" aria-label="빠른 재생목록">
                       <button type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(null); setPlaylistOpen(false); }}>All</button>
-                      {ERA_PLAYLISTS.map((item) => (
+                      {quickPlaylists(members).map((item) => (
                         <button key={item} type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(item); setPlaylistOpen(false); }}>[{eraPlaylistLabel(item)}]</button>
                       ))}
                     </div>
@@ -1069,25 +1066,7 @@ export function MobileView({
         key={homeRefreshKey}
         className={`px-4 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
-        {section === "music" || section === "awards" ? (
-          section === "music" ? (
-            <MusicArchiveView
-              archive={musicArchive}
-              views={mvViews}
-              videos={hubVideos}
-              group={group}
-              members={members}
-              query={query}
-              sort={sort}
-              onPlay={onPlay}
-              onGroup={(next) => onGroup(next)}
-              onMember={(name) => {
-                if (!name) onGroup(group === "KiiiKiii" ? "KiiiKiii" : "IVE");
-                else onMember(name);
-              }}
-              onSort={onSort}
-            />
-          ) : (
+        {section === "awards" ? (
             <AwardsArchiveView
               archive={awardsArchive}
               videos={hubVideos}
@@ -1102,7 +1081,6 @@ export function MobileView({
                 else onMember(name);
               }}
             />
-          )
         ) : (
           <>
         {androidApp ? (
@@ -1211,7 +1189,7 @@ export function MobileView({
         )}
           </>
         )}
-        {section === "music" || section === "awards" ? null : (
+        {section === "awards" ? null : (
           <ListPager page={listPage} pageCount={listPageCount} onPage={onListPage} />
         )}
         <div className="pt-6 text-center">
@@ -1243,12 +1221,11 @@ export function MobileView({
         aria-label="모바일 하단 메뉴"
       >
         <div className="flex h-14 shrink-0 items-stretch">
-          <div className="grid min-w-0 flex-1 grid-cols-6">
+          <div className="grid min-w-0 flex-1 grid-cols-5">
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "music"} label="Music" icon="music" onClick={() => handleTab("music")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="차트·수상" icon="awards" onClick={() => handleTab("awards")} />
           </div>
           <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
@@ -1359,7 +1336,7 @@ export function MobileView({
                 <FilterChip active={playlistFilter === null} onClick={() => onPlaylist(null)}>
                   All
                 </FilterChip>
-                {ERA_PLAYLISTS.map((item) => (
+                {quickPlaylists(members).map((item) => (
                   <FilterChip key={item} active={playlistFilter === item} onClick={() => onPlaylist(item)}>
                     [{eraPlaylistLabel(item)}]
                   </FilterChip>
@@ -1862,7 +1839,7 @@ function TabButton({
   active: boolean;
   label: string;
   lines?: [string, string];
-  icon: "contents" | "shorts" | "live" | "berriz" | "music" | "awards" | "heart" | "bookmark";
+  icon: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark";
   filled?: boolean;
   onClick: () => void;
 }) {
@@ -1924,7 +1901,7 @@ function TabIcon({
   name,
   filled = false,
 }: {
-  name: "contents" | "shorts" | "live" | "berriz" | "music" | "awards" | "heart" | "bookmark";
+  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark";
   filled?: boolean;
 }) {
   const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
@@ -1957,13 +1934,6 @@ function TabIcon({
         <circle cx="12" cy="12" r={filled ? 2.6 : 2.2} fill={filled ? "currentColor" : "none"} />
         <path d="M7.1 7.1a6.9 6.9 0 0 0 0 9.8M16.9 7.1a6.9 6.9 0 0 1 0 9.8" strokeLinecap="round" />
         <path d="M4.4 4.4a10.6 10.6 0 0 0 0 15.2M19.6 4.4a10.6 10.6 0 0 1 0 15.2" strokeLinecap="round" opacity={filled ? 1 : 0.85} />
-      </svg>
-    );
-  }
-  if (name === "music") {
-    return (
-      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-        <path d="M9 17.2a2.2 2.2 0 1 1-1.6-2.1V7.4l9-1.6v8.3a2.2 2.2 0 1 1-1.6-2.1V8.1L9 9.3v7.9Z" fill="currentColor" />
       </svg>
     );
   }

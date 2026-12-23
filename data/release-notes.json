@@ -7,6 +7,42 @@
   },
   "releases": [
     {
+      "version": "2026.12.23-web-slim",
+      "title": "서비스 구조 간소화 및 개인 콘텐츠 강화",
+      "period": "2026.12.23",
+      "sections": [
+        {
+          "heading": "PC 및 모바일 웹",
+          "items": [
+            {
+              "label": "",
+              "text": "Music 독립 서비스 운영 종료 및 5대 메뉴 재구성"
+            },
+            {
+              "label": "",
+              "text": "메뉴 아이콘 및 간격 균등화"
+            },
+            {
+              "label": "",
+              "text": "Chart & Awards 및 기존 음원 차트 유지"
+            },
+            {
+              "label": "",
+              "text": "가을·레이 기존 재생목록에 가을의 온도·따라해볼레이 연결"
+            },
+            {
+              "label": "",
+              "text": "공식 공개일·검색 키워드·영상 ID 기반 썸네일 보강"
+            },
+            {
+              "label": "",
+              "text": "기존 음악 데이터 백업 및 보존"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "2026.12.23",
       "title": "PC Premium Archive Experience 1.0",
       "period": "2026.12.23",

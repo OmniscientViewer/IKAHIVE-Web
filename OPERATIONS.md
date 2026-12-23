@@ -37,3 +37,12 @@ npm run test:http
 - 이후 작업 기준: 공개 스냅샷 `4d8c72f` (로컬 복제본 `d2e79c7`), Phase 3.5-A `90e51dc`, Phase 3.5-B `f77e394`, Phase 3.5-C `3fbf070`, Phase 4 `83f8bd8`.
 - 각 변경은 개별 커밋으로 유지한다. 배포된 웹 변경에 문제가 발생하면 마지막 정상 **웹 코드**를 기준으로 문제가 있는 변경만 revert하고 최신 수집 데이터가 보존되는지 diff 확인 후 재검증한다. 운영 저장소를 통째로 과거 커밋으로 reset하거나 force push하지 않는다.
 - 자동 검증 실패, 신규 데이터 손상, PC 회귀, 실제 앱 터치 불능은 배포 보류 조건이다. Android의 네이티브 문제는 별도 Phase 5로 관리한다.
+
+
+## 2026.12.23 Music 서비스 종료 및 개인 콘텐츠
+
+- 백업: `backup/music-retirement-2026-12-23` (원본 커밋 `55cb93af740827be9910d885d98d4d1620a0d328`). 음악 원본, PC 확장 데이터, 공식 커버 및 차트·MV 자료를 유지한다. Chart & Awards의 기존 수집/추이 기능을 중단하지 않는다.
+- 공식 개인 채널: [가을의 온도](https://www.youtube.com/channel/UCEfXdXf6rDt-X59JjrpeenA), [따라해볼레이](https://www.youtube.com/channel/UC4ZF3-w9ENwXTczPPZG6fng).
+- `data/personal-contents.json`은 공식 영상 ID 및 공개일이 확인된 레코드만 담는 추가 스냅샷이다. 기존 아카이브의 공식 채널 레코드도 멤버 재생목록에서 열람한다. 중복 영상 ID를 생성하지 않으며 기존 게스트 멤버/그룹 기록을 유지한다.
+- 수동 전체 보강: `python scripts/sync_personal_contents.py` (yt-dlp 설치 필요). 공식 채널의 /videos, /shorts 탭과 상세 공개일/채널 ID를 대조한다. 영상/음원 파일은 다운로드하지 않는다. 접근 제한 또는 일부 실패 시 기존 스냅샷을 보존한다. 성공한 검증 항목만 포함하며, 결과는 검토용 PR에서 확인한다.
+- 초기 검토 스냅샷: 공개일 확인 6개 신규 영상. 기존 공식 채널 영상 4개는 기존 데이터로 연결한다. 전체 회차의 날짜/한국어 제목 대조는 미완료이며 YouTube 접근 제한이 해소된 뒤 보강해야 한다.

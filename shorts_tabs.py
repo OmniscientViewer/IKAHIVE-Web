@@ -33,6 +33,14 @@ SHORTS_TABS = (
         ),
     },
     {
+        "handle": "@gaeul_mood",
+        "urls": ("https://www.youtube.com/@gaeul_mood/shorts",),
+    },
+    {
+        "handle": "@Follow_Rei",
+        "urls": ("https://www.youtube.com/@Follow_Rei/shorts",),
+    },
+    {
         "handle": "@Omniscient_Viewpoint",
         "urls": ("https://www.youtube.com/@Omniscient_Viewpoint/shorts",),
     },

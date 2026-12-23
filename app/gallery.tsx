@@ -8,11 +8,12 @@ import {
   isShortsPlayback,
   type IkahivePlayerHandle,
 } from "../src/components/player/IkahiveUniversalPlayer";
-import { awardRecordCount, hubYears, matchesDate, mergePcMusic, scopedAlbums, searchLabel, type MusicType, type AwardType } from "./pc-premium";
+import { awardRecordCount, awardYears, matchesDate, searchLabel, type AwardType } from "./pc-premium";
 import { lockBodyScroll } from "./scroll-lock";
-import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
+import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
+import type { AwardsArchive } from "./archive-hub";
+import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import { DescriptionParser } from "./DescriptionParser";
@@ -1140,6 +1141,7 @@ const VARIETY_SHOW =
 const VARIETY_GENERIC = /예능|라디오/i;
 
 export function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
+  if (isPersonalPlaylist(video.category) && video.channel === video.category) return "original";
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
   if (stored) return stored;
   if (video.category.trim().toLowerCase() === "notice" || video.bucket === "Notice") return "official";
@@ -1670,7 +1672,7 @@ export function isOfficialSection(section: SectionTab): boolean {
 }
 
 export function isHubSection(section: SectionTab): boolean {
-  return section === "music" || section === "awards";
+  return section === "awards";
 }
 
 export function usesContentScope(section: SectionTab): boolean {
@@ -1726,6 +1728,8 @@ function sortVideos(list: Video[], sort: SortOrder): Video[] {
     const left = a.date ?? "";
     const right = b.date ?? "";
     if (left === right) return 0;
+    if (!left) return 1;
+    if (!right) return -1;
     if (sort === "newest") return left < right ? 1 : -1;
     return left > right ? 1 : -1;
   });
@@ -1758,7 +1762,7 @@ function sectionStartsOfficial(
   initialBerriz: Video | null,
   initialYoutube: Video | null,
 ) {
-  if (initialTab === "contents" || initialTab === "shorts" || initialTab === "music" || initialTab === "awards") return true;
+  if (initialTab === "contents" || initialTab === "shorts" || initialTab === "awards") return true;
   if (initialTab === "youtube" || initialTab === "berriz") return false;
   if (initialContent && !initialBerriz && !initialYoutube) return true;
   if (initialYoutube || initialBerriz) return false;
@@ -1884,8 +1888,6 @@ export function Gallery({
   notices,
   archiveCount,
   releaseNotes,
-  musicArchive,
-  mvViews,
   awardsArchive,
   initialVideoId,
   initialTab,
@@ -1903,8 +1905,6 @@ export function Gallery({
   notices: NoticePost[];
   archiveCount: number;
   releaseNotes: ReleaseNotesData;
-  musicArchive: MusicArchive;
-  mvViews: MvViews;
   awardsArchive: AwardsArchive;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
@@ -1926,7 +1926,6 @@ export function Gallery({
       initialTab === "shorts" ||
       initialTab === "youtube" ||
       initialTab === "berriz" ||
-      initialTab === "music" ||
       initialTab === "awards"
     ) {
       return initialTab;
@@ -1948,11 +1947,11 @@ export function Gallery({
   const [members, setMembers] = useState<string[]>(officialInitial ? [] : restoredMembers);
   const [groupOnly, setGroupOnly] = useState<GroupOnlyFilter>(null);
   const [contentGroup, setContentGroup] = useState<GroupFilter>(
-    officialInitial ? (restoredGroup === "all" && (initialTab === "music" || initialTab === "awards") ? "IVE" : restoredGroup) : "all",
+    officialInitial ? (restoredGroup === "all" && (initialTab === "awards") ? "IVE" : restoredGroup) : "all",
   );
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [bucketExclude, setBucketExclude] = useState(false);
-  const [playlistFilter, setPlaylistFilter] = useState<EraPlaylist | null>(null);
+  const [playlistFilter, setPlaylistFilter] = useState<QuickPlaylist | null>(null);
   const [pastPlaylist, setPastPlaylist] = useState<EraPlaylist | null>(null);
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
@@ -1962,7 +1961,6 @@ export function Gallery({
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
   const [year, setYear] = useState(initialYear || "all");
   const [pcMonth, setPcMonth] = useState("all");
-  const [pcMusicType, setPcMusicType] = useState<MusicType>("All");
   const [pcAwardType, setPcAwardType] = useState<AwardType>("all");
   const [pcWide, setPcWide] = useState(false);
   const [pcCopyError, setPcCopyError] = useState(false);
@@ -2008,11 +2006,10 @@ export function Gallery({
   const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
   const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;
-  const pcMusicArchive = useMemo(() => pcPremium ? mergePcMusic(musicArchive) : musicArchive, [pcPremium, musicArchive]);
   const month = pcPremium && year !== "all" ? pcMonth : "all";
   const pcScope = useMemo(() => ({ group: contentGroup, members: contentMembers, year, month, query }), [contentGroup, contentMembers, year, month, query]);
   useEffect(() => { setPcMonth("all"); }, [year, section]);
-  useEffect(() => { setPcMusicType("All"); setPcAwardType("all"); }, [section, contentGroup, contentMembers]);
+  useEffect(() => { setPcAwardType("all"); }, [section, contentGroup, contentMembers]);
   const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const yearMenuRef = useRef<HTMLDivElement>(null);
@@ -2094,7 +2091,7 @@ export function Gallery({
   const facetMembers = usesContentScope(section) ? contentMembers : members;
   const facetGroup = usesContentScope(section) ? contentGroup : group;
   const yearOptions = useMemo(() => {
-    if (pcPremium && isHubSection(section)) return hubYears(pcMusicArchive, awardsArchive, section, pcScope);
+    if (pcPremium && isHubSection(section)) return awardYears(awardsArchive, pcScope);
     if (section === "contents" && contentBucket === "notice" && !bucketExclude) {
       return yearsFrom(notices.filter((notice) => videoInGroup(notice, contentGroup)));
     }
@@ -2104,6 +2101,7 @@ export function Gallery({
         if (facetMembers.length > 0) {
           if (!matchesSelectedMembers(video, facetMembers)) return false;
         } else if (!videoInGroup(video, facetGroup)) return false;
+        if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
         if (section === "contents" && contentBucket !== "all" && contentBucket !== "notice") {
           if (contentBucket === "past") {
             const inPast = (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
@@ -2133,7 +2131,8 @@ export function Gallery({
     facetMembers,
     facetGroup,
     pastPlaylist,
-    pcPremium, pcMusicArchive, awardsArchive, pcScope,
+    playlistFilter,
+    pcPremium, awardsArchive, pcScope,
     shortsBucket,
   ]);
   const enabledContentBuckets = useMemo(() => {
@@ -2247,7 +2246,7 @@ export function Gallery({
   }, [contentGroup, contentBucket, pastPlaylist, playlistFilter, playlistOpen]);
 
   useEffect(() => {
-    if ((section === "music" || section === "awards") && contentGroup === "all") {
+    if ((section === "awards") && contentGroup === "all") {
       setContentGroup("IVE");
       setContentMembers([]);
     }
@@ -2284,10 +2283,9 @@ export function Gallery({
         nextTab === "shorts" ||
         nextTab === "youtube" ||
         nextTab === "berriz" ||
-        nextTab === "music" ||
         nextTab === "awards"
           ? nextTab
-          : DEFAULT_TAB;
+          : nextTab === "music" ? "awards" : DEFAULT_TAB;
       if (!params.get("v")) {
         restoreScrollRef.current = true;
       }
@@ -2299,7 +2297,7 @@ export function Gallery({
           : nextMembers[0]
             ? (memberGroup(nextMembers[0]) ?? "all")
             : "all";
-      const official = tab === "contents" || tab === "shorts" || tab === "music" || tab === "awards";
+      const official = tab === "contents" || tab === "shorts" || tab === "awards";
       setSection(tab);
       if (official) {
         setContentGroup(nextGroup);
@@ -2739,7 +2737,7 @@ export function Gallery({
         if (year !== "all" && !video.date?.startsWith(year)) return false;
         if (month !== "all" && !matchesDate(video.date, year, month)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
-        if (playlistFilter && !(video.playlists ?? []).includes(playlistFilter)) return false;
+        if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
         if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
         return matchesQuery(video, needle);
       });
@@ -2982,7 +2980,7 @@ export function Gallery({
     setContentCategoryFilter(null);
     setChannelFilter("");
     const fromOfficial = usesContentScope(section);
-    const toOfficial = next === "contents" || next === "shorts" || next === "music" || next === "awards";
+    const toOfficial = next === "contents" || next === "shorts" || next === "awards";
     if (fromOfficial && !toOfficial) {
       const liveMembers = contentMembers.filter((name) => !contentGroup || contentGroup === "all" || memberGroup(name) === contentGroup);
       setGroup(contentGroup);
@@ -3001,7 +2999,7 @@ export function Gallery({
       setPastPlaylist(null);
       setPlaylistFilter(null);
     }
-    if (next === "music" || next === "awards") {
+    if (next === "awards") {
       const current = fromOfficial ? contentGroup : group;
       if (current !== "KiiiKiii") {
         setContentGroup("IVE");
@@ -3047,6 +3045,7 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentCategoryFilter(null);
     setBucketExclude(false);
+    if (isPersonalPlaylist(playlistFilter)) setPlaylistFilter(null);
     if (next !== "IVE") clearPastScope();
     closePlayerForBrowsing();
   }
@@ -3096,12 +3095,13 @@ export function Gallery({
     const currentGroup = contentMembers[0] ? memberGroup(contentMembers[0]) : null;
     let nextMembers =
       nextGroup && currentGroup && currentGroup !== nextGroup ? [name] : toggleMemberName(contentMembers, name);
-    const playlistOwner = eraPlaylistMember(pastPlaylist) ?? eraPlaylistMember(playlistFilter);
+    const playlistOwner = eraPlaylistMember(pastPlaylist) ?? quickPlaylistOwner(playlistFilter);
     if (playlistOwner && nextMembers.length > 0 && !nextMembers.includes(playlistOwner)) {
       nextMembers = [name];
       if (eraPlaylistMember(pastPlaylist) && eraPlaylistMember(pastPlaylist) !== name) setPastPlaylist(null);
-      if (eraPlaylistMember(playlistFilter) && eraPlaylistMember(playlistFilter) !== name) setPlaylistFilter(null);
+      if (quickPlaylistOwner(playlistFilter) && quickPlaylistOwner(playlistFilter) !== name) setPlaylistFilter(null);
     }
+    if (isPersonalPlaylist(playlistFilter) && !nextMembers.includes(quickPlaylistOwner(playlistFilter)!)) setPlaylistFilter(null);
     setContentMembers(nextMembers);
     closePlayerForBrowsing();
   }
@@ -3127,9 +3127,23 @@ export function Gallery({
     closePlayerForBrowsing();
   }
 
-  function selectPlaylistFilter(next: EraPlaylist | null) {
+  function selectPlaylistFilter(next: QuickPlaylist | null) {
     setPlaylistFilter(next);
-    const owner = eraPlaylistMember(next);
+    const owner = quickPlaylistOwner(next);
+    if (isPersonalPlaylist(next)) {
+      setContentGroup("IVE");
+      if (owner) setContentMembers([owner]);
+      setContentBucket("all");
+      setShortsBucket("all");
+      setContentCategoryFilter(null);
+      setBucketExclude(false);
+      setYear("all");
+      setChannelFilter("");
+      setQuery("");
+      setFavoritesOnly(false);
+      setWatchLaterOnly(false);
+      setRecentOnly(false);
+    }
     if (owner && contentMembers.length > 0 && contentMembers.some((member) => member !== owner)) {
       setContentGroup("IVE");
       setContentMembers([owner]);
@@ -3863,8 +3877,6 @@ export function Gallery({
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
         playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
-        musicArchive={musicArchive}
-        mvViews={mvViews}
         awardsArchive={awardsArchive}
         hubVideos={uniqueContents}
         androidApp={isAndroidApp}
@@ -4232,7 +4244,7 @@ export function Gallery({
                           >
                             All
                           </YearOption>
-                          {ERA_PLAYLISTS.map((item) => (
+                          {quickPlaylists(contentMembers).map((item) => (
                             <YearOption
                               key={item}
                               active={playlistFilter === item}
@@ -4310,7 +4322,7 @@ export function Gallery({
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                   <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    총 {formatCount(isHubSection(section) ? (pcPremium ? (section === "music" ? scopedAlbums(pcMusicArchive,pcScope,pcMusicType).length : awardRecordCount(awardsArchive,pcScope,pcAwardType)) : (section === "music" ? musicArchive.albums.length : awardsArchive.awards.length)) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
+                    총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
@@ -4776,24 +4788,6 @@ export function Gallery({
         ) : null}
 
         {isHubSection(section) && !playing && !viewingNotice ? (
-          section === "music" ? (
-            <MusicArchiveView
-              archive={pcMusicArchive}
-              views={mvViews}
-              pcScope={pcPremium ? pcScope : undefined}
-              pcMusicType={pcMusicType}
-              onPcMusicType={setPcMusicType}
-              videos={uniqueContents}
-              group={contentGroup}
-              members={contentMembers}
-              query={query}
-              sort={sort}
-              onPlay={playVideo}
-              onGroup={selectHubGroup}
-              onMember={selectHubMember}
-              onSort={setSort}
-            />
-          ) : (
             <AwardsArchiveView
               archive={awardsArchive}
               pcScope={pcPremium ? pcScope : undefined}
@@ -4808,7 +4802,6 @@ export function Gallery({
               onGroup={selectHubGroup}
               onMember={selectHubMember}
             />
-          )
         ) : (
           <>
         {recentOnly || favoritesOnly || watchLaterOnly ? (

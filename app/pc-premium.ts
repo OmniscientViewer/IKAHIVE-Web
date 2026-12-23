@@ -59,6 +59,10 @@ export function hubYears(music: MusicArchive, awards: AwardsArchive, section: st
   const dates = section === "music" ? scopedAlbums(music,unfiltered).map(a=>a.released) : [...a.awards,...a.shows].map(a=>a.date);
   return [...new Set(dates.filter(d=>/^\d{4}-/.test(d)).map(d=>d.slice(0,4)))].sort().reverse();
 }
+export function awardYears(archive: AwardsArchive, scope: PcScope) {
+  const { awards, shows } = scopedAwards(archive, {...scope, year:"all", month:"all", query:""});
+  return [...new Set([...awards,...shows].map(a=>a.date).filter(d=>/^\d{4}-/.test(d)).map(d=>d.slice(0,4)))].sort().reverse();
+}
 export function awardRecordCount(archive: AwardsArchive,scope: PcScope,type: AwardType) {
   const {awards,shows}=scopedAwards(archive,scope);
   return (type === "show" ? 0 : awards.length) + (type === "ceremony" ? 0 : shows.length);

@@ -7,7 +7,6 @@ const TABS: Array<{ id: SectionTab; label: string; from: string; to: string }> =
   { id: "shorts", label: "Shorts", from: "#FB7185", to: "#F472B6" },
   { id: "youtube", label: "Youtube Live", from: "#F43F5E", to: "#FB923C" },
   { id: "berriz", label: "Berriz Live", from: "#C084FC", to: "#60A5FA" },
-  { id: "music", label: "Music", from: "#34D399", to: "#2DD4BF" },
   { id: "awards", label: "Chart & Awards", from: "#FBBF24", to: "#F59E0B" },
 ];
 
@@ -32,9 +31,6 @@ function DockIcon({ id, from, to }: { id: SectionTab; from: string; to: string }
       ) : null}
       {id === "berriz" ? (
         <path d="M12 4.8a7.2 7.2 0 1 1 0 14.4 7.2 7.2 0 0 1 0-14.4Zm-1.2 4.3v5.8l5-2.9-5-2.9Z" fill={`url(#${gid})`} />
-      ) : null}
-      {id === "music" ? (
-        <path d="M9 17.2a2.2 2.2 0 1 1-1.6-2.1V7.4l9-1.6v8.3a2.2 2.2 0 1 1-1.6-2.1V8.1L9 9.3v7.9Z" fill={`url(#${gid})`} />
       ) : null}
       {id === "awards" ? (
         <path d="M8 5.5h8v2.2a4 4 0 0 1-3.1 3.9V14h2.2v1.6H8.9V14H11v-2.4A4 4 0 0 1 8 7.7V5.5Zm-2.4.8h1.6v1.4A2.6 2.6 0 0 1 5.6 6.3Zm12.8 0a2.6 2.6 0 0 1-1.6 1.4V6.3h1.6ZM9.2 18.2h5.6V20H9.2v-1.8Z" fill={`url(#${gid})`} />

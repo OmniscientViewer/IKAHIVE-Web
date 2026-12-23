@@ -4,7 +4,7 @@ import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
 import { GalleryLoader } from "./gallery-loader";
-import { loadAwardsArchive, loadMusicArchive, loadMvViews } from "./archive-hub";
+import { loadAwardsArchive } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
@@ -38,7 +38,8 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
 }
 
 function tabFromParams(value: string | string[] | undefined): SectionTab | null {
-  if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz" || value === "music" || value === "awards") return value;
+  if (value === "music") return "awards"; // legacy Music links retain access to the chart archive
+  if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz" || value === "awards") return value;
   return null;
 }
 
@@ -147,8 +148,6 @@ export default async function HomePage({
         notices={notices}
         archiveCount={catalog.length}
         releaseNotes={releaseNotes}
-        musicArchive={loadMusicArchive()}
-        mvViews={loadMvViews()}
         awardsArchive={loadAwardsArchive()}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
