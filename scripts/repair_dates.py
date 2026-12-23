@@ -7,22 +7,25 @@ def valid(v):
     try: return dt.date.fromisoformat(v).isoformat()==v
     except (TypeError,ValueError): return False
 missing={x['video_id'] for x in files['contents.json'] if not valid(x.get('date'))}
-key=os.environ.get('YOUTUBE_API_KEY','').strip(); found={}
-if not key: raise SystemExit('YOUTUBE_API_KEY secret is missing or empty')
-for i in range(0,len(missing),50):
-    ids=sorted(missing)[i:i+50]; q=urllib.parse.urlencode(dict(part='snippet,liveStreamingDetails',id=','.join(ids),key=key))
+import subprocess, sys
+found={}
+for vid in sorted(missing):
+    if not isinstance(vid,str) or len(vid)!=11 or not all(ch.isalnum() or ch in '-_' for ch in vid): continue
     try:
-        with urllib.request.urlopen('https://www.googleapis.com/youtube/v3/videos?'+q,timeout=30) as r: data=json.load(r)
-    except urllib.error.HTTPError as e:
-        try: reason=json.loads(e.read()).get('error',{}).get('errors',[{}])[0].get('reason','unknown')
-        except Exception: reason='unknown'
-        if not isinstance(reason,str) or not reason.isalnum(): reason='unknown'
-        raise SystemExit(f'YouTube API HTTP {e.code}; reason={reason}; no files changed') from None
-    except Exception as e: raise SystemExit(f'API request failed: {type(e).__name__}; no files changed') from None
-    for x in data.get('items',[]):
-        stamp=x.get('liveStreamingDetails',{}).get('actualStartTime') or x.get('snippet',{}).get('publishedAt')
-        if stamp and x['id'] in missing:
-            t=dt.datetime.fromisoformat(stamp.replace('Z','+00:00')); found[x['id']]=(t.astimezone(dt.timezone(dt.timedelta(hours=9))).date().isoformat(),stamp)
+        p=subprocess.run([sys.executable,'-m','yt_dlp','--ignore-config','--no-playlist','--skip-download','--dump-single-json','--socket-timeout','15','--retries','1','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=45)
+        if p.returncode: print('Unavailable:',vid); continue
+        x=json.loads(p.stdout)
+        if x.get('id')!=vid: continue
+        stamp=x.get('release_timestamp') or x.get('timestamp')
+        if stamp:
+            date=dt.datetime.fromtimestamp(stamp,dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+        else:
+            raw=x.get('release_date') or x.get('upload_date')
+            if not raw: continue
+            date=dt.datetime.strptime(raw,'%Y%m%d').date().isoformat()
+        found[vid]=(date,None)
+    except (ValueError, OSError, subprocess.TimeoutExpired): print('Unavailable:',vid)
+if not found: raise SystemExit('No verified public dates; no files changed')
 for n,rows in files.items():
     for x in rows:
         if x.get('video_id') in found and valid(x.get('date')) and x['date']!=found[x['video_id']][0]: raise SystemExit('Existing date conflict; no files changed')
