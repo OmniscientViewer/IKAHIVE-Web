@@ -53,6 +53,8 @@ export const IkahiveUniversalPlayer = forwardRef<
     title: string;
     group?: string | null;
     shorts?: boolean;
+    shortsMenuHidden?: boolean;
+    onRevealShortsMenu?: () => void;
     nativePipAllowed?: boolean;
     mobileInlineSeek?: boolean;
     startAt?: number;
@@ -63,7 +65,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, shortsMenuHidden = false, onRevealShortsMenu, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -265,6 +267,11 @@ export const IkahiveUniversalPlayer = forwardRef<
               <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
             </div>
           </div>
+        ) : null}
+        {shorts && shortsMenuHidden ? (
+          <button type="button" aria-label="쇼츠 메뉴 다시 표시"
+            className="absolute inset-0 z-20 h-full w-full cursor-pointer border-0 bg-transparent"
+            onClick={onRevealShortsMenu} />
         ) : null}
         {shorts ? (
           <div

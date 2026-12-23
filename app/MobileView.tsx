@@ -4,6 +4,7 @@ import type { ChartContext } from "./chart-display";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
+import { ShortsHideMenuButton, ShortsFullscreenButton, type ShortsFocus } from "./shorts-focus";
 import { watchLandscape, watchElementSize } from "./platform";
 import {
   BookmarkMark,
@@ -133,6 +134,8 @@ export function MobileView({
   onClearChannel,
   onPlay,
   onClosePlayer,
+  onClosePlayerForNavigation,
+  shortsFocus,
   onPrevVideo,
   onNextVideo,
   canPlayPrev,
@@ -220,6 +223,8 @@ export function MobileView({
   onClearChannel: () => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
+  onClosePlayerForNavigation: (sameTab: boolean) => void;
+  shortsFocus: ShortsFocus;
   onPrevVideo: () => void;
   onNextVideo: () => void;
   canPlayPrev: boolean;
@@ -272,7 +277,7 @@ export function MobileView({
   const mini=Boolean(androidApp && playing && !shortsOpen && miniId===playing.video_id);
   const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
-  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
+  const cinema = Boolean(androidApp && stickyPlayer && !shortsOpen && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -369,7 +374,7 @@ export function MobileView({
     setHeaderHidden(false);
   }, [androidApp, members, group, contentBucket, query, year, sort, section]);
 
-  useEffect(() => watchLandscape(setLandscape), []);
+  useEffect(() => { if (androidApp) return watchLandscape(setLandscape); }, [androidApp]);
 
   useEffect(() => {
     const node = headerRef.current;
@@ -421,6 +426,11 @@ export function MobileView({
   }
 
   function handleTab(next: SectionTab | "favorites" | "watchLater" | "recent") {
+    if (!androidApp && playing) {
+      const sameTab = !favoritesOnly && !watchLaterOnly && !recentOnly && section === next;
+      onClosePlayerForNavigation(sameTab);
+      if (sameTab) return;
+    }
     if (next === "favorites") {
       if (favoritesOnly) window.scrollTo({ top: 0, behavior: "smooth" });
       else onFavorites();
@@ -462,6 +472,10 @@ export function MobileView({
       <div className="ambient-glow" aria-hidden="true" />
       {playing ? (
         <div data-ikahive-mini={mini?["right","top-right","top-left","left"][corner]:undefined}
+          ref={!androidApp && shortsOpen ? shortsFocus.rootRef : undefined}
+          data-shorts-focus-hidden={!androidApp && shortsOpen && shortsFocus.hidden ? "true" : undefined}
+          onClickCapture={!androidApp && shortsOpen ? shortsFocus.handleClick : undefined}
+          onPointerMove={!androidApp && shortsOpen ? () => { if (!shortsFocus.hidden) shortsFocus.restartTimer(); } : undefined}
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
@@ -482,6 +496,7 @@ export function MobileView({
                 setSheet(null);
                 onLogoHome();
               }}
+              hideWithShorts={!androidApp && shortsOpen}
               mini={mini}
               onMove={()=>setCorner(c=>(c+1)%4)}
               onToggle={!androidApp || shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
@@ -526,7 +541,7 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
+            {androidApp && !shortsOpen ? (
               <>
                 <button
                   type="button"
@@ -548,6 +563,7 @@ export function MobileView({
           </div>
           {shortsOpen ? (<>
             <div
+              data-shorts-chrome
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
               <a
@@ -643,9 +659,10 @@ export function MobileView({
               >
                 ↓
               </button>
+              {!androidApp && <ShortsHideMenuButton focus={shortsFocus} onBeforeToggle={() => { setShortsDetailsOpen(false); setShortsCommentsOpen(false); }} />}
             </div>
           {shortsDetailsOpen ? (
-            <div className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
+            <div data-shorts-chrome data-shorts-keep-open className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
               <MobilePlayerInfo
                 video={playing}
                 detailsOpen
@@ -754,9 +771,9 @@ export function MobileView({
           </div>
           </div>
           {shortsOpen && shortsCommentsOpen ? (
-            <MobileShortsCommentPanel comments={videoComments.comments} sessionId={videoComments.sessionId} onAdd={videoComments.addComment} onRemove={videoComments.removeComment} onClose={() => setShortsCommentsOpen(false)} />
+            <div data-shorts-chrome data-shorts-keep-open className="contents"><MobileShortsCommentPanel comments={videoComments.comments} sessionId={videoComments.sessionId} onAdd={videoComments.addComment} onRemove={videoComments.removeComment} onClose={() => setShortsCommentsOpen(false)} /></div>
           ) : null}
-
+          {!androidApp && shortsOpen && <ShortsFullscreenButton focus={shortsFocus} />}
         </div>
       ) : null}
 
@@ -1225,7 +1242,7 @@ export function MobileView({
 
       <nav
         className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
-          cinema ? "hidden" : ""
+          cinema || (!androidApp && shortsOpen && shortsFocus.hidden) ? "hidden" : ""
         }`}
         aria-label="모바일 하단 메뉴"
       >
@@ -1702,6 +1719,7 @@ function VideoCard({
 
 function MobilePlayerHeader({
   mini,onToggle,onMove,
+  hideWithShorts = false,
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
@@ -1710,6 +1728,7 @@ function MobilePlayerHeader({
   onHome: () => void;
   onClose: () => void;
   mini:boolean;
+  hideWithShorts?: boolean;
   onToggle?:()=>void;
   onMove:()=>void;
   closeLabel?: string;
@@ -1717,6 +1736,7 @@ function MobilePlayerHeader({
 }) {
   return (
     <div
+      data-shorts-chrome={hideWithShorts ? "" : undefined}
       className={`box-border flex max-w-full shrink-0 items-center justify-between px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5 ${
         className || "w-full"
       }`}
