@@ -2004,6 +2004,7 @@ export function Gallery({
     Boolean(initialContent && isShortVideo(initialContent) && titleLooksLandscape(initialContent.title)),
   );
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
+  const [shortsControlsHidden, setShortsControlsHidden] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
@@ -2021,6 +2022,10 @@ export function Gallery({
   const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
   const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;
+  const canToggleShortsControls = !isAndroidApp && Boolean(playing && isShortsPlayback(playing));
+  useEffect(() => {
+    if (!canToggleShortsControls) setShortsControlsHidden(false);
+  }, [canToggleShortsControls]);
   const month = pcPremium && year !== "all" ? pcMonth : "all";
   const pcScope = useMemo(() => ({ group: contentGroup, members: contentMembers, year, month, query }), [contentGroup, contentMembers, year, month, query]);
   useEffect(() => { setPcMonth("all"); }, [year, section]);
@@ -3758,6 +3763,23 @@ export function Gallery({
     return saved.time;
   })();
 
+  const shortsControlsToggle = canToggleShortsControls ? (
+    <button
+      type="button"
+      aria-label="쇼츠 내부 메뉴 숨기기"
+      aria-pressed={shortsControlsHidden}
+      title={shortsControlsHidden ? "쇼츠 내부 메뉴 표시" : "쇼츠 내부 메뉴 숨기기"}
+      className={`player-fav-btn ${shortsControlsHidden ? "is-active" : ""}`}
+      onClick={() => setShortsControlsHidden(hidden => !hidden)}
+    >
+      <svg aria-hidden="true" className="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 15h18" />
+        {shortsControlsHidden ? <path d="m9 11 3-3 3 3" /> : <path d="m9 8 3 3 3-3" />}
+      </svg>
+    </button>
+  ) : null;
+
   const modalPlayer = playing ? (
     <IkahiveUniversalPlayer
       ref={universalPlayerRef}
@@ -3765,6 +3787,7 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
+      shortsControlsHidden={canToggleShortsControls && shortsControlsHidden}
       // Samsung's browser popup can compete with the in-page mini window.
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
@@ -3839,6 +3862,7 @@ export function Gallery({
         liveReplay={liveReplay}
         liveReplayBar={null}
         modalPlayer={modalPlayer}
+        shortsControlsToggle={shortsControlsToggle}
         onSeekTimestamp={(time) => universalPlayerRef.current?.seek(time)}
         onQuery={setQuery}
         onSort={setSort}
@@ -4399,6 +4423,7 @@ export function Gallery({
                   </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
+                  {shortsControlsToggle}
                   <a
                     href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                     target="_blank"
@@ -4538,7 +4563,12 @@ export function Gallery({
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
-                  <PlayerCloseButton onClick={() => closePlayer("back")} />
+                  {section === "shorts" ? (
+                    <div className="flex items-center gap-2.5">
+                      {shortsControlsToggle}
+                      <PlayerCloseButton onClick={() => closePlayer("back")} />
+                    </div>
+                  ) : <PlayerCloseButton onClick={() => closePlayer("back")} />}
                 </div>
                 {pcPremium && pcCopyError && <p role="status">링크 복사 실패 · 주소 표시줄에서 직접 복사하세요.</p>}
                 <div className={section === "shorts" ? undefined : "grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3.5"}>

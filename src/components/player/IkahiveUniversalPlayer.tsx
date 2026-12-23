@@ -53,6 +53,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     title: string;
     group?: string | null;
     shorts?: boolean;
+    shortsControlsHidden?: boolean;
     nativePipAllowed?: boolean;
     mobileInlineSeek?: boolean;
     startAt?: number;
@@ -63,7 +64,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, shortsControlsHidden = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -266,7 +267,8 @@ export const IkahiveUniversalPlayer = forwardRef<
             </div>
           </div>
         ) : null}
-        {shorts ? (
+        {/* Hide only IKAHIVE controls. The YouTube iframe, source and playback stay mounted. */}
+        {shorts && !shortsControlsHidden ? (
           <div
             className={`shorts-status-overlay absolute inset-0 z-10 transition-opacity duration-200 ${
               shortsOverlayVisible

@@ -112,6 +112,7 @@ export function MobileView({
   liveReplay,
   liveReplayBar,
   modalPlayer,
+  shortsControlsToggle,
   onSeekTimestamp,
   onQuery,
   onSort,
@@ -199,6 +200,7 @@ export function MobileView({
   liveReplay: boolean;
   liveReplayBar: ReactNode;
   modalPlayer: ReactNode;
+  shortsControlsToggle: ReactNode;
   onSeekTimestamp?: (time: number) => void;
   onQuery: (value: string) => void;
   onSort: (value: SortOrder) => void;
@@ -550,6 +552,7 @@ export function MobileView({
             <div
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
+              {shortsControlsToggle}
               <a
                 href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                 target="_blank"
