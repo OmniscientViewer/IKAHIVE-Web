@@ -1,6 +1,7 @@
 "use client";
 import {useMemo,useState,type ReactNode,type PointerEvent} from "react";
 import {usePulse} from "./sync-refresh";
+import {PlatformBrandMark} from "./PlatformMarks";
 import {audioTracks,clockLabel,platformNames,preferredAudioPlatform,sortedPoints,trendGeometry,type ChartContext,type DisplayTrack} from "./chart-display";
 import type {MvPulseSeries} from "./mv-chart";
 import "./trend.css";
@@ -82,7 +83,7 @@ export function Trend({group,music=false,context,mvRows,seriesOverride,renderPla
   const recorded=latest?(row.fallback?"저장 기록":error?"연결 지연":!now||now-latest>150000?"마지막 기록":"최근 수집"):"기록 없음";
   return <section className="ikh-trend" data-mode={music?"mv":"rank"} aria-label={music?"뮤비 조회수 추이":"음원 순위 추이"}>
     <header className="ikh-heading"><div><h3>{music?"공식 M/V 조회수":"음원 차트"}</h3><small>{music?"YouTube · 앨범별 대표곡":"Melon 우선 · 플랫폼별 순위"}</small></div><span className="ikh-status"><i/>{recorded}{latest?" · "+clockLabel(latest,true)+" KST":""}</span></header>
-    {!music&&<nav className="ikh-platforms" aria-label="음원 플랫폼">{audio.map(p=><button key={p.id} type="button" aria-pressed={p.id===platform} onClick={()=>{setPlatform(p.id);setSong("");reset()}}>{p.label}</button>)}</nav>}
+    {!music&&<nav className="ikh-platforms" aria-label="음원 플랫폼">{audio.map(p=><button key={p.id} type="button" aria-pressed={p.id===platform} aria-label={p.label} onClick={()=>{setPlatform(p.id);setSong("");reset()}}><PlatformBrandMark id={p.id}/><span>{p.label}</span></button>)}</nav>}
     {!row?<p className="ikh-empty" role="status">{error?"연결 지연 · 수집 기록 없음":!now&&!context&&!mvRows?"기록 불러오는 중…":"해당 조건의 순위 기록이 없습니다."}</p>:<>
       <div className="ikh-selected">
         <Cover key={row.group+row.title} row={row}/>

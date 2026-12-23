@@ -5,9 +5,11 @@
 .ikh-trend small{font-size:11px;color:var(--muted);line-height:1.35}
 .ikh-status{font-size:11px;display:flex;align-items:center;gap:5px;color:var(--muted);white-space:normal}
 .ikh-status i{width:6px;height:6px;border-radius:50%;background:var(--tone);flex:none}
-.ikh-platforms{display:flex;gap:5px;overflow-x:auto;margin-top:16px;padding-bottom:3px;scrollbar-width:thin}
+.ikh-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px;gap:6px;margin-top:16px;padding-bottom:3px}
 .ikh-platforms button,.ikh-periods button{font-weight:650;font-size:12px;min-height:36px;border:1px solid transparent;border-radius:8px;color:var(--muted);white-space:nowrap}
-.ikh-platforms button{padding:0 13px;background:#202638;flex:none}
+.ikh-platforms button{display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:40px;padding:6px 8px;background:#202638}
+.ikh-platforms button svg{width:18px;height:18px;flex:none}
+.ikh-platforms button span{min-width:0;text-align:center;white-space:normal;line-height:1.2}
 .ikh-platforms button[aria-pressed=true],.ikh-periods button[aria-pressed=true]{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 38%,transparent);background:color-mix(in srgb,var(--tone) 10%,#171c2b)}
 .ikh-selected{display:flex;align-items:center;gap:12px;padding:17px 0 12px;min-width:0}
 .ikh-cover{display:flex;align-items:center;justify-content:center;background:#293348;color:var(--muted);width:42px;aspect-ratio:1;flex:none;overflow:hidden;border-radius:6px;font-size:20px}
@@ -72,7 +74,7 @@
   .ikh-heading{gap:5px}
   .ikh-periods{justify-content:space-between}
   .ikh-periods button{flex:1;padding:0 5px}
-  .ikh-platforms button{padding:0 10px}
+  .ikh-platforms button{padding:5px 4px;font-size:11px;gap:4px}
   .ikh-graph{padding-right:6px}
   .ikh-trend[data-mode=mv] .ikh-y-axis{width:57px}
   .ikh-list-heading{display:none}
@@ -103,3 +105,5 @@
 @media(max-width:430px){
  .ikh-x-axis.is-cross-day>span:not(:first-child):not(:last-child){display:none}
 }
+
+@media(max-width:460px){.ikh-platforms button{flex-direction:column;gap:3px;min-height:48px;padding:4px 2px;font-size:10px}.ikh-platforms button svg{width:16px;height:16px}}

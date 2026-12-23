@@ -46,15 +46,18 @@ test("both graphs share interactive row UI without native dropdowns; brand icon 
  assert.match(read("app/manifest.ts"),/\[192, 512\]/);
 });
 
-test("platform order uses Melon, YouTube Music, Spotify before other preserved services",()=>{
- assert.deepEqual(Object.keys(platformNames),["melon","youtube","spotify","flo","bugs"]);
+test("chart displays exactly Melon, YouTube Music and Spotify in priority order",()=>{
+ assert.deepEqual(Object.keys(platformNames),["melon","youtube","spotify"]);
  const boards=Object.keys(platformNames).map(id=>({id,rows:[]}));
  assert.equal(preferredAudioPlatform(boards,null),"melon");
  boards[2].rows.push(1);assert.equal(preferredAudioPlatform(boards,null),"spotify");
  boards[1].rows.push(2);assert.equal(preferredAudioPlatform(boards,null),"youtube");
  boards[0].rows.push(3);assert.equal(preferredAudioPlatform(boards,null),"melon");
  assert.equal(preferredAudioPlatform(boards,"spotify"),"spotify");
- assert.equal(preferredAudioPlatform(boards,"bugs"),"bugs");
+ assert.equal(preferredAudioPlatform(boards,"bugs"),"melon");
+ assert.ok(context.rankings.charts.some(c=>c.id==="flo"));
+ assert.ok(context.rankings.charts.some(c=>c.id==="bugs"));
+ assert.match(read("app/Trend.tsx"),/<PlatformBrandMark id=\{p.id\}\/>/);
 });
 test("irregular observations form continuous trend with dashed collection gaps and no synthetic samples",()=>{
  const start=Date.parse("2026-12-22T19:45:00Z");

@@ -7,7 +7,7 @@ export type ChartPoint = [number,number];
 export type DisplayTrack = {title:string;group:string;album:string;cover:string;value:number;rank:number;delta:number|null;updatedAt:number|null;fallback:boolean;points:ChartPoint[];videoId?:string};
 export const AUDIO_LIMIT=5;
 export const MV_LIMIT=8;
-export const platformNames:Record<string,string>={melon:"Melon",youtube:"YouTube Music",spotify:"Spotify",flo:"FLO",bugs:"Bugs"};
+export const platformNames:Record<string,string>={melon:"Melon",youtube:"YouTube Music",spotify:"Spotify"};
 export function preferredAudioPlatform<T>(platforms:{id:string;rows:T[]}[],selected:string|null):string {
   return selected&&platforms.some(p=>p.id===selected)?selected:platforms.find(p=>p.rows.length>0)?.id??"melon";
 }
