@@ -1,6 +1,7 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
+import { watchElementSize } from "../../../app/platform";
 
 export type IkahivePlayerHandle = {
   play: () => void;
@@ -55,6 +56,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     shorts?: boolean;
     nativePipAllowed?: boolean;
     mobileInlineSeek?: boolean;
+    mobileMeasuredFrame?: boolean;
     startAt?: number;
     onTimeUpdate?: (time: number, duration: number) => void;
     onPlay?: () => void;
@@ -63,10 +65,35 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, mobileMeasuredFrame = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const [canvasSize, setCanvasSize] = useState<{ width: number; height: number } | null>(null);
+  const measureFrame = mobileMeasuredFrame && !shorts;
+  const measuredSize = measureFrame ? canvasSize : null;
+  const frameReady = !measureFrame || measuredSize !== null;
+
+  // Wait for a real mobile layout before loading the embedded document. Keep
+  // the same iframe on subsequent resizes; explicit CSS-pixel sizing also
+  // avoids nested percentage-height and stale initial viewport calculations.
+  useLayoutEffect(() => {
+    if (!measureFrame || !canvasRef.current) return;
+    const canvas = canvasRef.current;
+    let disposed = false;
+    const sync = () => {
+      if (disposed) return;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width <= 0 || height <= 0) return;
+      setCanvasSize(current =>
+        current && current.width === width && current.height === height ? current : { width, height }
+      );
+    };
+    const stop = watchElementSize(canvas, sync);
+    return () => { disposed = true; stop(); };
+  }, [measureFrame]);
   const timeRef = useRef(0);
   const durationRef = useRef(0);
   const pausedRef = useRef(true);
@@ -210,13 +237,15 @@ export const IkahiveUniversalPlayer = forwardRef<
       frame.removeEventListener("load", listen);
       window.removeEventListener("message", onMessage);
     };
-  }, [videoId, src]);
+  }, [videoId, src, frameReady]);
 
   const shortsProgress = shortsDuration > 0 ? Math.min(100, (shortsTime / shortsDuration) * 100) : 0;
   const shortsOverlayVisible = shortsPaused;
 
   return (
     <div
+      ref={canvasRef}
+      data-player-canvas={measuredSize ? `${measuredSize.width}x${measuredSize.height}` : undefined}
       className={`ikahive-universal-player group relative overflow-hidden bg-black ${
         shorts
           ? "is-shorts flex h-full w-full items-center justify-center [container-type:size]"
@@ -230,16 +259,19 @@ export const IkahiveUniversalPlayer = forwardRef<
             : "h-full w-full"
         }
       >
-        <iframe
+        {frameReady ? <iframe
           key={`${videoId}-${activeJump?.nonce ?? 0}`}
           ref={frameRef}
           className={shorts ? "shorts-embed-frame" : "h-full w-full"}
+          width={measuredSize?.width}
+          height={measuredSize?.height}
+          style={measuredSize ? { width: measuredSize.width, height: measuredSize.height } : undefined}
           src={src}
           title={title}
           allow={`accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; ${nativePipAllowed ? "picture-in-picture" : "picture-in-picture 'none'"}; web-share; fullscreen`}
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-        />
+        /> : null}
         {shorts ? (
           <div
             className={`shorts-status-overlay absolute inset-0 z-10 transition-opacity duration-200 ${

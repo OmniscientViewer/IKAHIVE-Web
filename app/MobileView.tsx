@@ -259,6 +259,8 @@ export function MobileView({
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
   const [cinemaMode, setCinemaMode] = useState(false);
+  const [watchActionsOpen, setWatchActionsOpen] = useState(false);
+  useEffect(() => setWatchActionsOpen(false), [playing?.video_id]);
   const [landscape, setLandscape] = useState(false);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
@@ -649,78 +651,67 @@ export function MobileView({
 
 </>) : null}
           {!cinema && !shortsOpen ? (
-            <div className="mobile-watch-controls flex flex-wrap items-center gap-1.5" role="group" aria-label="동영상 조작">
-              <button
-                type="button"
-                aria-label="좋아요"
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`fav-star-btn player-fav-btn ${
-                  favoriteSet.has(playing.video_id) ? "is-active" : ""
-                }`}
-              >
-                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">좋아요</span>
-              </button>
-              {androidApp ? null : (
-                <>
-              <button
-                type="button"
-                aria-label="링크 복사"
-                title="링크 복사"
-                onClick={onShareYoutube}
-                className="player-fav-btn"
-              >
-                <ShareMark className="h-4 w-4" />
-                <span className="fav-star-tip">링크 복사</span>
-              </button>
-              <button
-                type="button"
-                aria-label="나중에 볼 동영상"
-                title="나중에 볼 동영상"
-                onClick={() => onToggleWatchLater(playing.video_id)}
-                className={`watch-later-btn player-fav-btn ${
-                  watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
-                }`}
-              >
-                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">나중에 볼 동영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                title="이전 영상"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ‹
-                <span className="fav-star-tip">이전 영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                title="다음 영상"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ›
-                <span className="fav-star-tip">다음 영상</span>
-              </button>
-                </>
-              )}
-              <button
-                type="button"
-                aria-label="전체화면"
-                title="전체화면"
-                onClick={() => setCinemaMode(true)}
-                className="player-fav-btn mobile-watch-fullscreen"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
+            <div className="mobile-watch-controls" role="group" aria-label="동영상 조작">
+              <div className="mobile-watch-primary-actions">
+                <button
+                  type="button"
+                  aria-label="좋아요"
+                  aria-pressed={favoriteSet.has(playing.video_id)}
+                  title="좋아요"
+                  onClick={() => onToggleFavorite(playing.video_id)}
+                  className={`fav-star-btn player-fav-btn ${favoriteSet.has(playing.video_id) ? "is-active" : ""}`}
+                >
+                  <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-5 w-5" />
+                </button>
+                {!androidApp ? (
+                  <button
+                    type="button"
+                    aria-label="더보기"
+                    title="더보기"
+                    aria-expanded={watchActionsOpen}
+                    aria-controls={watchActionsOpen ? "mobile-watch-secondary-actions" : undefined}
+                    onClick={() => setWatchActionsOpen(value => !value)}
+                    className="player-fav-btn mobile-watch-more"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                      <circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" />
+                    </svg>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  aria-label="전체화면"
+                  title="전체화면"
+                  onClick={() => { setWatchActionsOpen(false); setCinemaMode(true); }}
+                  className="player-fav-btn mobile-watch-fullscreen"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              {!androidApp && watchActionsOpen ? (
+                <div id="mobile-watch-secondary-actions" className="mobile-watch-secondary-actions">
+                  <button type="button" aria-label="링크 복사" onClick={onShareYoutube} className="mobile-watch-secondary-action">
+                    <ShareMark className="h-4 w-4" /><span>링크 복사</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="나중에 볼 동영상"
+                    aria-pressed={watchLaterSet.has(playing.video_id)}
+                    onClick={() => onToggleWatchLater(playing.video_id)}
+                    className={`mobile-watch-secondary-action ${watchLaterSet.has(playing.video_id) ? "is-active" : ""}`}
+                  >
+                    <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" /><span>나중에 보기</span>
+                  </button>
+                  <button type="button" aria-label="이전 영상" onClick={onPrevVideo} disabled={!canPlayPrev} className="mobile-watch-secondary-action">
+                    <span aria-hidden="true">‹</span><span>이전 영상</span>
+                  </button>
+                  <button type="button" aria-label="다음 영상" onClick={onNextVideo} disabled={!canPlayNext} className="mobile-watch-secondary-action">
+                    <span aria-hidden="true">›</span><span>다음 영상</span>
+                  </button>
+                </div>
+              ) : null}
             </div>
           ) : null}
           </div>

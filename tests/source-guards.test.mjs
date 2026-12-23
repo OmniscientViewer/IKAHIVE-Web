@@ -64,7 +64,9 @@ test("mobile watch view has no mini or native popup playback mode", () => {
 test("regular mobile player gets a dedicated screen and non-overlay action row", () => {
   assert.match(mobile, /mobile-watch-screen fixed inset-0/);
   assert.match(mobile, /mobile-watch-content mx-auto flex w-full/);
-  assert.match(mobile, /mobile-watch-controls flex flex-wrap/);
+  assert.match(mobile, /mobile-watch-controls/);
+  assert.match(mobile, /mobile-watch-primary-actions/);
+  assert.match(mobile, /!androidApp && watchActionsOpen/);
   assert.match(mobile, /cinema \|\| \(stickyPlayer && !shortsOpen\) \? "hidden" : ""[\s\S]{0,100}aria-label="모바일 하단 메뉴"/);
   assert.match(mobile, /mobile-watch-info-card/);
   assert.match(mobile, /shorts-action-rail/);
@@ -77,4 +79,18 @@ test("regular mobile video pins its media and iframe to the 16:9 frame", () => {
   assert.match(mobile, /: "mobile-watch-player-host"/);
   assert.match(css, /\.mobile-watch-screen \.mobile-watch-video \{[\s\S]*?aspect-ratio: 16 \/ 9;/);
   assert.match(css, /\.mobile-watch-screen \.mobile-watch-player-host \.ikahive-universal-player:not\(\.is-shorts\) iframe \{\s*position: absolute;\s*inset: 0;\s*display: block;\s*width: 100%;\s*height: 100%;/);
+});
+
+
+test("regular mobile iframe waits for measured dimensions without changing the iframe key on resize", () => {
+  assert.match(gallery, /mobileMeasuredFrame=\{isMobileViewport && !isShortsPlayback\(playing\)\}/);
+  assert.match(player, /const width = canvas.clientWidth;/);
+  assert.match(player, /const height = canvas.clientHeight;/);
+  assert.match(player, /\{frameReady \? <iframe/);
+  assert.match(player, /width=\{measuredSize\?\.width\}/);
+  assert.match(player, /height=\{measuredSize\?\.height\}/);
+  assert.match(player, /key=\{\x60\$\{videoId\}-\$\{activeJump\?\.nonce \?\? 0\}\x60\}/);
+  assert.match(mobile, /aria-expanded=\{watchActionsOpen\}/);
+  assert.match(mobile, /onClick=\{onPrevVideo\}/);
+  assert.match(mobile, /onClick=\{onNextVideo\}/);
 });

@@ -3746,6 +3746,7 @@ export function Gallery({
       shorts={isShortsPlayback(playing)}
       // Mobile playback stays in the regular player; PC PiP and fullscreen remain unchanged.
       nativePipAllowed={!isMobileViewport}
+      mobileMeasuredFrame={isMobileViewport && !isShortsPlayback(playing)}
       mobileInlineSeek={isMobileViewport && !isAndroidApp && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
