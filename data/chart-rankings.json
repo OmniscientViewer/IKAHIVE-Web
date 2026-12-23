@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-24T06:43:44+09:00",
+  "updated_at": "2026-12-24T07:45:10+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-24T06:43:42+09:00",
+      "updated_at": "2026-12-24T07:45:07+09:00",
       "entries": [
         {
           "rank": 18,
@@ -89,7 +89,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-24T06:43:42+09:00",
+      "updated_at": "2026-12-24T07:45:07+09:00",
       "entries": [
         {
           "rank": 50,
@@ -115,14 +115,14 @@
           ]
         },
         {
-          "rank": 85,
-          "change": "up",
+          "rank": 86,
+          "change": "down",
           "delta": 1,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 86,
+          "previous_rank": 85,
           "history": [
             87,
             89,
@@ -134,7 +134,8 @@
             87,
             85,
             86,
-            85
+            85,
+            86
           ]
         },
         {
@@ -166,7 +167,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-24T06:43:42+09:00",
+      "updated_at": "2026-12-24T07:45:09+09:00",
       "entries": [
         {
           "rank": 24,
@@ -222,7 +223,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-24T06:43:43+09:00",
+      "updated_at": "2026-12-24T07:45:10+09:00",
       "entries": [
         {
           "rank": 20,
