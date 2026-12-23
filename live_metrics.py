@@ -14,7 +14,7 @@ import sync_mv_views as mv
 def chart(key):
     html = charts.fetch(charts.SOURCES[key])
     parse = {"bugs": charts.parse_bugs, "youtube": charts.parse_youtube_music}.get(key, charts.parse_ranker)
-    return [(key, row["group"], row["title"], row["rank"]) for row in parse(html)
+    return [(key, row["group"], row["title"], row["rank"], row.get("artist_verified") is True) for row in parse(html)
             if 0 < row["rank"] <= 200 and len(row["title"]) <= 150]
 
 
@@ -43,9 +43,11 @@ def page_count(video):
 
 def merge(previous, rows, now):
     series = {item["id"]: item for item in previous}
-    for source, group, title, value in rows:
+    for source, group, title, value, *proof in rows:
         key = source + ":" + group + ":" + title
         item = series.setdefault(key, dict(id=key, source=source, group=group, title=title, points=[]))
+        if proof and proof[0] is True:
+            item["artist_verified"] = True
         points = item["points"]
         if points and points[-1][0] // 60000 == now // 60000:
             points.pop()
@@ -66,6 +68,7 @@ def read(job, fallback):
 def main():
     path = Path("pulse.json")
     old = json.loads(path.read_text()) if path.exists() else []
+    old = [row for row in old if row.get("source") == "mv" or charts.verified_chart_entry(row)]
     ids = [track["video_id"] for track in mv.TRACKS]
     with ThreadPoolExecutor(max_workers=6) as pool:
         boards = [pool.submit(chart, key) for key in charts.SOURCES]

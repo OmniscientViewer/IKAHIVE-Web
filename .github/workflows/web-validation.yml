@@ -5,6 +5,10 @@ on:
   push:
     paths:
       - 'app/**'
+      - 'sync_charts.py'
+      - 'live_metrics.py'
+      - 'test_sync_charts.py'
+      - 'test_live_metrics.py'
       - 'src/**'
       - 'public/**'
       - 'scripts/**'
@@ -39,6 +43,12 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify chart artist identity
+        run: python -m unittest test_sync_charts test_live_metrics
       - name: Install locked dependencies
         run: npm ci
       - name: Validate archive snapshot

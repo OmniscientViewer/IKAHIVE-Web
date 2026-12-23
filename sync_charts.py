@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import html as html_lib
+import unicodedata
+from functools import lru_cache
 import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -56,8 +59,63 @@ def fetch(url: str) -> str:
         return response.read().decode("utf-8", "replace")
 
 
+def normalize(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", html_lib.unescape(value)).casefold().split())
+
+
 def group_for(artist: str) -> str | None:
-    return next((name for name, aliases in ARTISTS if any(alias in artist for alias in aliases)), None)
+    # A group must be an entire credited artist, never a substring of LIVE or lyrics.
+    matches = set()
+    for token in re.split(r"\s*(?:,|&|/|;|\s+feat\.?\s+|\s+with\s+)\s*", normalize(artist)):
+        token = re.sub(r"[()\s]", "", token)
+        for name, aliases in ARTISTS:
+            known = {normalize(a) for a in aliases}
+            known.update(normalize(a+b) for a in aliases for b in aliases if a != b)
+            if token in known:
+                matches.add(name)
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+@lru_cache(maxsize=1)
+def known_tracks() -> set[tuple[str, str]]:
+    tracks = set()
+    for filename in ("music-archive.json", "pc-music-additions.json", "mv-views.json"):
+        path = ROOT / "data" / filename
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        albums = data if isinstance(data, list) else data.get("albums", [])
+        for album in albums:
+            group = album.get("group")
+            for track in album.get("tracks", []):
+                tracks.add((group, normalize(str(track.get("title") or ""))))
+        if isinstance(data, dict):
+            for track in data.get("tracks", []):
+                tracks.add((track.get("group"), normalize(str(track.get("title") or ""))))
+    return tracks
+
+
+def verified_chart_entry(entry: dict) -> bool:
+    title, group = str(entry.get("title") or ""), entry.get("group")
+    return group in {"IVE", "KiiiKiii"} and valid_title(title) and (
+        entry.get("artist_verified") is True or (group, normalize(title)) in known_tracks()
+    )
+
+
+def strip_tags(value: str) -> str:
+    return html_lib.unescape(re.sub(r"<[^>]*>", "", value)).strip()
+
+
+def chart_row(rank: int, title: str, artist: str, change: str, delta: int) -> dict | None:
+    group = group_for(artist)
+    if not group or not valid_title(title) or not 1 <= rank <= 200:
+        return None
+    return {"rank": rank, "change": change, "delta": delta, "title": title, "artist": group,
+            "group": group, "artist_verified": True}
+
+
+def unique_entries(entries: list[dict]) -> list[dict]:
+    return sorted({(e["group"], e["title"]): e for e in entries}.values(), key=lambda e:e["rank"])
 
 
 def valid_title(title: str) -> bool:
@@ -79,9 +137,9 @@ def parse_next_data(html: str) -> list[dict]:
     for row in rows:
         title = str(row.get("title") or "").strip()
         artist = str(row.get("artistDisplay") or row.get("artist") or row.get("canonicalArtist") or "")
-        group = group_for(artist) or group_for(str(row.get("canonicalArtist") or ""))
+        group = group_for(artist)
         rank = row.get("rank")
-        if not group or not valid_title(title) or not isinstance(rank, int) or rank < 1 or rank > 200:
+        if row.get("isAlbum") or not group or not valid_title(title) or not isinstance(rank, int) or rank < 1 or rank > 200:
             continue
         change_value = int(row.get("rankChange") or 0)
         if row.get("isNew"):
@@ -100,6 +158,7 @@ def parse_next_data(html: str) -> list[dict]:
                 "title": title,
                 "artist": group,
                 "group": group,
+                "artist_verified": True,
             }
         )
     unique: dict[tuple[str, str], dict] = {}
@@ -109,101 +168,67 @@ def parse_next_data(html: str) -> list[dict]:
 
 
 def parse_bugs(html: str) -> list[dict]:
-    entries: list[dict] = []
-    pattern = re.compile(
-        r'title="([^"]+)".{0,400}?<div class="ranking">\s*<strong>(\d+)</strong>\s*<p class="change(?: (up|down|none))?">(?:.*?<em>(\d+)</em>)?',
-        re.S,
-    )
-    for match in pattern.finditer(html):
-        title = match.group(1).strip()
-        window = html[match.end() : match.end() + 1600]
-        artist_match = re.search(r'artist_disp_nm="([^"]+)"', window) or re.search(r">([^<]*(?:IVE|아이브|KiiiKiii|키키)[^<]*)<", window)
-        artist = artist_match.group(1) if artist_match else window
-        group = group_for(artist)
-        if not group or not valid_title(title):
+    entries = []
+    for row in re.findall(r"<tr\b[^>]*>.*?</tr>", html, re.S | re.I):
+        rank = re.search(r'<div class="ranking">\s*<strong>(\d+)</strong>', row)
+        title = re.search(r'<p\b[^>]*class="title"[^>]*>.*?<a\b[^>]*>(.*?)</a>', row, re.S)
+        artist_block = re.search(r'<p\b[^>]*class="artist"[^>]*>(.*?)</p>', row, re.S)
+        if not (rank and title and artist_block):
             continue
-        rank = int(match.group(2))
-        direction = match.group(3) or ""
-        delta = int(match.group(4) or 0)
-        change = "up" if direction == "up" else "down" if direction == "down" else "same"
-        entries.append({"rank": rank, "change": change, "delta": delta, "title": title, "artist": group, "group": group})
-    unique: dict[tuple[str, str], dict] = {}
-    for entry in entries:
-        unique[(entry["group"], entry["title"])] = entry
-    return sorted(unique.values(), key=lambda item: item["rank"])
+        artist = ", ".join(html_lib.unescape(a) for a in re.findall(r'artist_disp_nm="([^"]+)"', artist_block[1]))
+        if not artist:
+            artist = ", ".join(strip_tags(a) for a in re.findall(r'<a\b[^>]*>(.*?)</a>', artist_block[1], re.S))
+        mark = re.search(r'<p class="change(?: (up|down|none))?">(.+?)</p>', row, re.S)
+        direction = mark[1] if mark else None
+        delta_match = re.search(r'<em>(\d+)</em>', mark[2]) if mark else None
+        entry = chart_row(int(rank[1]), strip_tags(title[1]), artist,
+                          direction if direction in {"up", "down"} else "same",
+                          int(delta_match[1]) if delta_match else 0)
+        if entry:
+            entries.append(entry)
+    return unique_entries(entries)
 
 
 def parse_youtube_music(html: str) -> list[dict]:
-    text = re.sub(r"<[^>]+>", "\n", html)
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    entries: list[dict] = []
-    for index, line in enumerate(lines):
-        if not line.isdigit():
+    entries = []
+    # ChartIn places rank, title and credited artist in the same li.rk-row.
+    for row in re.findall(r'<li\b[^>]*class="rk-row"[^>]*>.*?</li>', html, re.S):
+        rank = re.search(r'<span class="rk-n">(\d+)</span>', row)
+        song = re.search(r'<span class="rk-tx">\s*<b>(.*?)</b>\s*<span>(.*?)</span>', row, re.S)
+        mark = re.search(r'<span class="rk-d ([^"]+)">(.*?)</span>\s*</span>', row, re.S)
+        if not (rank and song):
             continue
-        rank = int(line)
-        if rank < 1 or rank > 100:
-            continue
-        window = lines[index + 1 : index + 5]
-        title = next((item for item in window if valid_title(item) and item not in {"변동 없음", "상승", "하락", "NEW"} and "아이브" not in item and "키키" not in item), "")
-        group = next((name for name, aliases in ARTISTS if any(alias in " ".join(window) for alias in aliases)), None)
-        if not group or not title:
-            continue
-        mark = window[0] if window else ""
-        change = "same"
-        delta = 0
-        if "상승" in mark or mark.startswith("▲"):
-            change = "up"
-            digits = re.search(r"(\d+)", mark)
-            delta = int(digits.group(1)) if digits else 0
-        elif "하락" in mark or mark.startswith("▼"):
-            change = "down"
-            digits = re.search(r"(\d+)", mark)
-            delta = int(digits.group(1)) if digits else 0
-        elif "NEW" in mark.upper() or "신규" in mark:
-            change = "new"
-        entries.append({"rank": rank, "change": change, "delta": delta, "title": title, "artist": group, "group": group})
-    unique: dict[tuple[str, str], dict] = {}
-    for entry in entries:
-        unique[(entry["group"], entry["title"])] = entry
-    return sorted(unique.values(), key=lambda item: item["rank"])
+        direction = mark[1] if mark else ""
+        delta_match = re.search(r"\d+", strip_tags(mark[2])) if mark else None
+        change = direction if direction in {"up", "down", "new"} else "same"
+        entry = chart_row(int(rank[1]), strip_tags(song[1]), strip_tags(song[2]), change,
+                          int(delta_match[0]) if delta_match and change in {"up", "down"} else 0)
+        if entry:
+            entries.append(entry)
+    return unique_entries(entries)
 
 
 def parse_ranker(html: str) -> list[dict]:
+    # Use structured entries; if unavailable, only parse within one actual chart li.
     structured = parse_next_data(html)
     if structured:
         return structured
-    text = re.sub(r"<[^>]+>", "\n", html)
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    entries: list[dict] = []
-    for index, line in enumerate(lines):
-        match = re.match(r"^(\d+)\s*([▲▼]|NEW|–|-)?\s*(\d+)?$", line)
-        if not match:
+    entries = []
+    for row in re.findall(r'<li\b[^>]*class="charts_row__[^"]*"[^>]*>.*?</li>', html, re.S):
+        rank = re.search(r'<span class="charts_rk__[^"]+">(\d+)</span>', row)
+        title = re.search(r'<p class="charts_t__[^"]+">.*?<a\b[^>]*>(.*?)</a>', row, re.S)
+        artist = re.search(r'<p class="charts_ar__[^"]+">(.*?)</p>', row, re.S)
+        if not (rank and title and artist):
             continue
-        rank = int(match.group(1))
-        if rank < 1 or rank > 200:
-            continue
-        window = lines[index + 1 : index + 6]
-        title = next((item for item in window if valid_title(item) and item not in {"▲", "▼", "NEW"} and not item.isdigit()), "")
-        group = next((name for name, aliases in ARTISTS if any(alias in " ".join(window) for alias in aliases)), None)
-        if not group or not title:
-            continue
-        mark = match.group(2) or "–"
-        delta = int(match.group(3) or 0)
-        change = "new" if mark == "NEW" else "up" if mark == "▲" else "down" if mark == "▼" else "same"
-        entries.append(
-            {
-                "rank": rank,
-                "change": change,
-                "delta": delta,
-                "title": title,
-                "artist": group,
-                "group": group,
-            }
-        )
-    unique: dict[tuple[str, str], dict] = {}
-    for entry in entries:
-        unique[(entry["group"], entry["title"])] = entry
-    return sorted(unique.values(), key=lambda item: item["rank"])
+        mark = re.search(r'<span class="charts_mv__[^"]+">(.*?)</span>', row, re.S)
+        motion = strip_tags(mark[1]) if mark else ""
+        delta = re.search(r"\d+", motion)
+        change = "up" if "▲" in motion else "down" if "▼" in motion else "new" if "NEW" in motion else "same"
+        entry = chart_row(int(rank[1]), strip_tags(title[1]), strip_tags(artist[1]), change,
+                          int(delta[0]) if delta and change in {"up", "down"} else 0)
+        if entry:
+            entries.append(entry)
+    return unique_entries(entries)
 
 
 def previous_entry_map(chart: dict) -> dict[tuple[str, str], dict]:
@@ -251,7 +276,7 @@ def main() -> None:
             html = fetch(url)
             entries = parse_bugs(html) if chart_id == "bugs" else parse_youtube_music(html) if chart_id == "youtube" else parse_ranker(html)
             if not entries and fallback.get("entries"):
-                cleaned = [entry for entry in fallback.get("entries", []) if valid_title(str(entry.get("title") or ""))]
+                cleaned = [entry for entry in fallback.get("entries", []) if verified_chart_entry(entry)]
                 charts.append({**fallback, "source": OFFICIAL[chart_id], "entries": with_history(cleaned, fallback)})
                 continue
             charts.append(
@@ -265,7 +290,7 @@ def main() -> None:
             )
             ok += 1
         except Exception:
-            cleaned = [entry for entry in fallback.get("entries", []) if valid_title(str(entry.get("title") or ""))]
+            cleaned = [entry for entry in fallback.get("entries", []) if verified_chart_entry(entry)]
             charts.append({**fallback, "source": OFFICIAL[chart_id], "entries": with_history(cleaned, fallback) if cleaned else []})
     payload = {
         "updated_at": now_iso() if ok else previous.get("updated_at", now_iso()),
