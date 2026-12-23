@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { safePage } from "./pc-premium";
+
 export const VIDEO_PAGE_SIZE = 30;
 export const SHORTS_PAGE_SIZE = 24;
 
@@ -32,11 +35,14 @@ export function ListPager({
   page,
   pageCount,
   onPage,
+  pcQuickJump = false,
 }: {
   page: number;
   pageCount: number;
   onPage: (page: number) => void;
+  pcQuickJump?: boolean;
 }) {
+  const [jump,setJump]=useState("");
   if (pageCount <= 1) return null;
   const items = pagerItems(page, pageCount);
   return (
@@ -65,6 +71,7 @@ export function ListPager({
       <button type="button" aria-label="다음 페이지" disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
         ›
       </button>
+      {pcQuickJump && <form className="flex items-center gap-1" onSubmit={e=>{e.preventDefault();const n=safePage(jump,pageCount);if(n!==null){onPage(n);setJump("");}}}><input className="w-16 rounded-md bg-[#181D30] px-2 py-1 text-white" type="number" min={1} max={pageCount} step={1} aria-label="이동할 페이지" placeholder={String(page)} value={jump} onChange={e=>setJump(e.target.value)}/><button type="submit" disabled={safePage(jump,pageCount)===null}>이동</button></form>}
     </nav>
   );
 }

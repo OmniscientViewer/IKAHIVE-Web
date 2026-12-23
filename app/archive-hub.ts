@@ -27,6 +27,16 @@ export type HubAlbum = {
   members: string[];
   tracks: HubTrack[];
   participation?: string;
+  metadata?: {
+    release_format: string;
+    market: string;
+    language: string | null;
+    context: string;
+    participation: string;
+    credited_artist: string;
+    source_urls: string[];
+    verification: string;
+  };
 };
 export type HubPhoto = {
   id: string;

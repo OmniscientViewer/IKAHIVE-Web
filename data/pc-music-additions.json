@@ -1,0 +1,1419 @@
+[
+  {
+    "id": "ive-eleven-jp",
+    "group": "IVE",
+    "title": "ELEVEN -Japanese ver.-",
+    "released": "2022-10-19",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "ELEVEN -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "Queen of Hearts",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": "ja",
+      "context": "localized",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=197538&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-lovedive-jp",
+    "group": "IVE",
+    "title": "LOVE DIVE -Japanese ver.-",
+    "released": "2023-01-16",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "LOVE DIVE -Japanese ver.-",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": "ja",
+      "context": "localized",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=222446&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-wave",
+    "group": "IVE",
+    "title": "WAVE",
+    "released": "2023-05-31",
+    "kind": "EP",
+    "kind_label": "미니",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "WAVE",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "Classic",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 3,
+        "title": "After LIKE -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 4,
+        "title": "LOVE DIVE -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 5,
+        "title": "Take It -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "EP",
+      "market": "JP",
+      "language": "ja",
+      "context": "original",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=236805&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-alive",
+    "group": "IVE",
+    "title": "ALIVE",
+    "released": "2024-08-28",
+    "kind": "EP",
+    "kind_label": "미니",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "CRUSH",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "Will",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 3,
+        "title": "I AM -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 4,
+        "title": "Off The Record -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 5,
+        "title": "Baddie -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "EP",
+      "market": "JP",
+      "language": "ja",
+      "context": "original",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=276410&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-bealright",
+    "group": "IVE",
+    "title": "Be Alright",
+    "released": "2025-07-30",
+    "kind": "EP",
+    "kind_label": "미니",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Be Alright",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "DARE ME",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 3,
+        "title": "Accendio -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 4,
+        "title": "Blue Heart -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 5,
+        "title": "WOW -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "EP",
+      "market": "JP",
+      "language": "ja",
+      "context": "original",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=293785&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-lucid",
+    "group": "IVE",
+    "title": "LUCID DREAM",
+    "released": "2026-05-27",
+    "kind": "EP",
+    "kind_label": "미니",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "LUCID DREAM",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "Fashion",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 3,
+        "title": "JIGSAW",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 4,
+        "title": "REBEL HEART -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 5,
+        "title": "ATTITUDE -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 6,
+        "title": "Thank U -Japanese ver.-",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "EP",
+      "market": "JP",
+      "language": "ja",
+      "context": "original",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=308216&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-fashion",
+    "group": "IVE",
+    "title": "Fashion",
+    "released": "2026-04-03",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Fashion",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": "ja",
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=303478&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-will",
+    "group": "IVE",
+    "title": "Will",
+    "released": "2024-04-12",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Will",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": "ja",
+      "context": "ost",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=267571&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-dareme",
+    "group": "IVE",
+    "title": "DARE ME",
+    "released": "2025-04-21",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "DARE ME",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": "ja",
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=291661&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-iwant",
+    "group": "IVE",
+    "title": "I WANT",
+    "released": "2023-07-13",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "I WANT",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "promotional",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://ive-official.jp/mob/news/diarKijiShw.php?id=258272&site=DIVE"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-summerfesta",
+    "group": "IVE",
+    "title": "SUMMER FESTA",
+    "released": "2024-06-28",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "SUMMER FESTA",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "promotional",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/summer-festa-single/1753673713"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-supernova",
+    "group": "IVE",
+    "title": "Supernova Love",
+    "released": "2024-11-08",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Supernova Love",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "Supernova Love (Extended Mix)",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "Global",
+      "language": null,
+      "context": "original",
+      "participation": "collaboration",
+      "credited_artist": "IVE, David Guetta",
+      "source_urls": [
+        "https://open.spotify.com/album/0LMT3Tdqs2Zy8VIxwuf47X"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-renegade",
+    "group": "IVE",
+    "title": "Renegade",
+    "released": "2026-12-02",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Renegade",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "Global",
+      "language": null,
+      "context": "promotional",
+      "participation": "collaboration",
+      "credited_artist": "THE SQUAD, IVE, PUBG",
+      "source_urls": [
+        "https://music.apple.com/us/album/renegade-single/6837062074"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-lucid-taku",
+    "group": "IVE",
+    "title": "LUCID DREAM (Taku Takahashi Remix)",
+    "released": "2026-07-01",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "LUCID DREAM (Taku Takahashi Remix)",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": null,
+      "context": "remix",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/lucid-dream-taku-takahashi-remix-single/6781661557"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-lucid-shin",
+    "group": "IVE",
+    "title": "LUCID DREAM (Shin Sakiura Remix)",
+    "released": "2026-07-08",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "LUCID DREAM (Shin Sakiura Remix)",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "JP",
+      "language": null,
+      "context": "remix",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/lucid-dream-shin-sakiura-remix-single/6784485061"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-kitsch",
+    "group": "IVE",
+    "title": "Kitsch",
+    "released": "2023-03-27",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Kitsch",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/kitsch-single/1677260537"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-rebelheart",
+    "group": "IVE",
+    "title": "REBEL HEART",
+    "released": "2025-01-13",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "REBEL HEART",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/rebel-heart-single/1786710182"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-bangbang",
+    "group": "IVE",
+    "title": "BANG BANG",
+    "released": "2026-02-09",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "BANG BANG",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/bang-bang-single/1872627662"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "kiii-tomefromme",
+    "group": "KiiiKiii",
+    "title": "To Me From Me (Prod. TABLO)",
+    "released": "2025-11-04",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "지유",
+      "이솔",
+      "수이",
+      "하음",
+      "키야"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "To Me From Me (Prod. TABLO)",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "ost",
+      "participation": "group",
+      "credited_artist": "KiiiKiii",
+      "source_urls": [
+        "https://music.apple.com/us/album/to-me-from-me-single/1848046045",
+        "https://newsroom.kakaoent.com/news/kiiikiii-releases-to-me-from-me-for-their-web-novel-dear-x/"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "kiii-idome-single",
+    "group": "KiiiKiii",
+    "title": "I DO ME",
+    "released": "2025-02-24",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "지유",
+      "이솔",
+      "수이",
+      "하음",
+      "키야"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "I DO ME",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "KiiiKiii",
+      "source_urls": [
+        "https://music.apple.com/us/album/i-do-me-single/1795471738"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "kiii-dancing-remix",
+    "group": "KiiiKiii",
+    "title": "DANCING ALONE (PARKMOONCHI Mix).zip",
+    "released": "2025-08-20",
+    "kind": "EP",
+    "kind_label": "미니",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "지유",
+      "이솔",
+      "수이",
+      "하음",
+      "키야"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "DANCING ALONE ('90s Ver.)",
+        "title_track": false,
+        "lyrics": "Jinooya",
+        "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+        "arranger": "Lindgren, A-Dee"
+      },
+      {
+        "no": 2,
+        "title": "DANCING ALONE ('00s Ver.)",
+        "title_track": true,
+        "lyrics": "Jinooya",
+        "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+        "arranger": "Lindgren, A-Dee"
+      },
+      {
+        "no": 3,
+        "title": "DANCING ALONE ('10s Ver.)",
+        "title_track": false,
+        "lyrics": "Jinooya",
+        "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+        "arranger": "Lindgren, A-Dee"
+      },
+      {
+        "no": 4,
+        "title": "DANCING ALONE ('20s Ver.)",
+        "title_track": false,
+        "lyrics": "Jinooya",
+        "composer": "Melanie Fontana, Lindgren, Bella Poarch, A-Dee",
+        "arranger": "Lindgren, A-Dee"
+      }
+    ],
+    "metadata": {
+      "release_format": "EP",
+      "market": "KR",
+      "language": null,
+      "context": "remix",
+      "participation": "group",
+      "credited_artist": "KiiiKiii",
+      "source_urls": [
+        "https://www.genie.co.kr/detail/albumInfo?axnm=86627527"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "liz-nobody",
+    "group": "IVE",
+    "title": "NOBODY",
+    "released": "2023-11-16",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "collab",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "리즈"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "NOBODY",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "original",
+      "participation": "collaboration",
+      "credited_artist": "SOYEON, WINTER, LIZ",
+      "source_urls": [
+        "https://music.apple.com/us/album/nobody-single/1716516127"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "leeseo-maylily",
+    "group": "IVE",
+    "title": "MAY LILY",
+    "released": "2024-02-22",
+    "kind": "OST",
+    "kind_label": "OST",
+    "lane": "collab",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "MAY LILY",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "MAY LILY (Inst.)",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "OST",
+      "market": "KR",
+      "language": null,
+      "context": "ost",
+      "participation": "solo",
+      "credited_artist": "LEESEO",
+      "source_urls": [
+        "https://music.bugs.co.kr/album/20625123"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-eitherway",
+    "group": "IVE",
+    "title": "Either Way",
+    "released": "2023-09-25",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Either Way",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/either-way-single/1708301471"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-offtherecord",
+    "group": "IVE",
+    "title": "Off The Record",
+    "released": "2023-10-06",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Off The Record",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/off-the-record-single/1709570212"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "ive-looks-single",
+    "group": "IVE",
+    "title": "Looks Can Kill",
+    "released": "2026-10-19",
+    "kind": "Single",
+    "kind_label": "싱글",
+    "lane": "group",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진",
+      "가을",
+      "레이",
+      "장원영",
+      "리즈",
+      "이서"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Looks Can Kill",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "Single",
+      "market": "KR",
+      "language": null,
+      "context": "prerelease",
+      "participation": "group",
+      "credited_artist": "IVE",
+      "source_urls": [
+        "https://music.apple.com/us/album/looks-can-kill-single/6822369065"
+      ],
+      "verification": "release-confirmed"
+    }
+  },
+  {
+    "id": "yujin-dreaming",
+    "group": "IVE",
+    "title": "Dreaming : WEBTOON 'The Great'",
+    "released": "2024-11-12",
+    "kind": "OST",
+    "kind_label": "OST",
+    "lane": "collab",
+    "description": "공식 발매 자료에서 확인한 음반입니다.",
+    "genre": "",
+    "agency": "",
+    "distributor": "",
+    "sales": "",
+    "certification": "",
+    "cover": "",
+    "members": [
+      "안유진"
+    ],
+    "tracks": [
+      {
+        "no": 1,
+        "title": "Dreaming",
+        "title_track": true,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      },
+      {
+        "no": 2,
+        "title": "Dreaming (Inst.)",
+        "title_track": false,
+        "lyrics": "",
+        "composer": "",
+        "arranger": ""
+      }
+    ],
+    "metadata": {
+      "release_format": "OST",
+      "market": "KR",
+      "language": null,
+      "context": "ost",
+      "participation": "solo",
+      "credited_artist": "ANYUJIN",
+      "source_urls": [
+        "https://music.apple.com/us/album/dreaming-webtoon-the-great-single/1778192634"
+      ],
+      "verification": "release-confirmed"
+    }
+  }
+]
