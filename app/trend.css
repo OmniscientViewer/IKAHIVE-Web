@@ -129,3 +129,10 @@
  .ikh-graph-head{margin-bottom:10px}
  .ikh-trend-summary strong{font-size:11px}
 }
+
+.ikh-audio-list-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff0d;margin-top:8px;padding:10px 1px 6px;color:#d9e4f4}
+.ikh-audio-list-summary strong{font-size:12px;font-weight:700}
+.ikh-audio-list-summary+.ikh-list-heading{margin-top:0;border-top:0;padding-top:3px}
+.ikh-track-list li[data-unranked="true"] .ikh-rank-number,.ikh-track-list li[data-unranked="true"] .ikh-song-value strong{color:var(--muted)}
+.ikh-selected-value .ikh-unranked-value{font-size:clamp(16px,2.4vw,21px);color:var(--muted)}
+.ikh-no-rank{padding:12px 0;border-top:1px solid #ffffff0d;margin-top:6px}

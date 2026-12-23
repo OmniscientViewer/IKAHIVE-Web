@@ -5,7 +5,10 @@ export type ChartArt = {group:string;title:string;album:string;cover:string;rele
 export type ChartContext = { art:ChartArt[]; rankings:ChartRankings };
 export type ChartPoint = [number,number];
 export type DisplayTrack = {title:string;group:string;album:string;cover:string;value:number;rank:number;delta:number|null;updatedAt:number|null;fallback:boolean;points:ChartPoint[];videoId?:string};
+export type UnrankedAudioTrack=Omit<DisplayTrack,"value"|"rank">&{value:null;rank:null};
+export type AudioChartRow=DisplayTrack|UnrankedAudioTrack;
 export const AUDIO_LIMIT=5;
+export const AUDIO_REPRESENTATIVE_LIMIT=8;
 export const MV_LIMIT=8;
 export const platformNames:Record<string,string>={melon:"Melon",youtube:"YouTube Music",spotify:"Spotify"};
 export function preferredAudioPlatform<T>(platforms:{id:string;rows:T[]}[],selected:string|null):string {
@@ -26,7 +29,7 @@ export function sortedPoints(points:ChartPoint[],mv:boolean):ChartPoint[] {
   for(const [time,value] of points) if(validTime(time)&&validValue(value,mv)) values.set(time,value);
   return [...values].sort((a,b)=>a[0]-b[0]);
 }
-export function audioTracks(context:ChartContext|undefined,series:MvPulseSeries[],group:string,source:string):DisplayTrack[] {
+export function audioTracks(context:ChartContext|undefined,series:MvPulseSeries[],group:string,source:string,limit=AUDIO_LIMIT):DisplayTrack[] {
   const board=context?.rankings.charts.find(c=>c.id===source);
   const time=Date.parse(board?.updated_at??"");
   const records=new Map<string,{title:string; points:ChartPoint[]; previous?:number; fallback:boolean}>();
@@ -48,7 +51,7 @@ export function audioTracks(context:ChartContext|undefined,series:MvPulseSeries[
     const previous=r.points.at(-2)?.[1]??r.previous;
     const art=artworkFor(context?.art??[],group,r.title);
     return [{title:r.title,group,album:art?.album??"",cover:art?.cover??"",rank:last[1],value:last[1],delta:previous!==undefined&&validValue(previous,false)?previous-last[1]:null,updatedAt:last[0],fallback:r.fallback,points:r.points}];
-  }).sort((a,b)=>a.rank-b.rank||a.title.localeCompare(b.title)).slice(0,AUDIO_LIMIT);
+  }).sort((a,b)=>a.rank-b.rank||a.title.localeCompare(b.title)).slice(0,limit);
 }
 
 // Prioritize songs actually ranked on Melon, one representative per album.
@@ -65,6 +68,31 @@ export function representativeMvs(rows:RankedMvTrack[],melon:DisplayTrack[],limi
   }
   chosen.sort((a,b)=>b.count-a.count||a.track.title.localeCompare(b.track.title));
   return chosen.map((row,i)=>({...row,rank:i>0&&row.count===chosen[i-1].count?chosen.findIndex(r=>r.count===row.count)+1:i+1}));
+}
+// Fill the visible audio watchlist with the same curated official representative
+// songs. Missing current chart observations are not assigned a numeric rank.
+// Older pulse samples remain accessible as explicitly historical records.
+export function representativeAudioRows(
+  ranked:DisplayTrack[],
+  representatives:RankedMvTrack[],
+  series:MvPulseSeries[],
+  art:ChartArt[],
+  group:string,
+  source:string,
+  limit=AUDIO_REPRESENTATIVE_LIMIT
+):AudioChartRow[] {
+  const rows:AudioChartRow[]=ranked.filter(row=>row.group===group).slice(0,limit);
+  const seen=new Set(rows.map(row=>titleKey(row.title)));
+  for(const {track} of representatives){
+    if(rows.length>=limit)break;
+    const key=titleKey(track.title);
+    if(track.group!==group||seen.has(key))continue;
+    seen.add(key);
+    const cover=artworkFor(art,group,track.title,track.album);
+    const points=sortedPoints(series.filter(row=>row.group===group&&row.source===source&&titleKey(row.title)===key).flatMap(row=>row.points),false);
+    rows.push({title:track.title,group,album:track.album,cover:cover?.cover??"",value:null,rank:null,delta:null,updatedAt:points.at(-1)?.[0]??null,fallback:false,points});
+  }
+  return rows;
 }
 export function displayMvs(rows:RankedMvTrack[],series:MvPulseSeries[],art:ChartArt[]):DisplayTrack[] {
   return rows.map(row=>{

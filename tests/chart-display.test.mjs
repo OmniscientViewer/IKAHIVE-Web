@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
-import {audioTracks,chartArt,representativeMvs,displayMvs,axisTicks,sortedPoints,trendGeometry,preferredAudioPlatform,platformNames,clockLabel} from "../app/chart-display.ts";
+import {audioTracks,chartArt,representativeMvs,representativeAudioRows,displayMvs,axisTicks,sortedPoints,trendGeometry,preferredAudioPlatform,platformNames,clockLabel} from "../app/chart-display.ts";
 import {rankMvViews,officialMvSeries} from "../app/mv-chart.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const context={art:chartArt(JSON.parse(read("data/music-archive.json")).albums),rankings:JSON.parse(read("data/chart-rankings.json"))};
@@ -115,4 +115,38 @@ test("mobile Chart & Awards is English and announcement is the final utility on 
  const notice=desktop.indexOf('aria-label="업데이트 내역"');
  assert.ok(notice>desktop.lastIndexOf('className="console-count',notice));
  assert.ok(desktop.lastIndexOf('className="console-count',notice)>0);
+});
+
+test("audio watchlist adds representative songs across all three platforms without inventing ranks",()=>{
+ for(const [group,length] of [["IVE",8],["KiiiKiii",4]]){
+  const representatives=representativeMvs(rankMvViews(mv,[],group),audioTracks(context,[],group,"melon"));
+  for(const source of Object.keys(platformNames)){
+   const actual=audioTracks(context,[],group,source,8);
+   const rows=representativeAudioRows(actual,representatives,[],context.art,group,source);
+   assert.equal(rows.length,length);
+   assert.deepEqual(rows.slice(0,actual.length),actual);
+   assert.equal(new Set(rows.map(r=>r.title.toLowerCase())).size,length);
+   assert.ok(rows.every(r=>r.group===group&&r.cover&&existsSync(new URL("../public"+r.cover,import.meta.url))));
+   assert.ok(rows.slice(actual.length).every(r=>r.rank===null&&r.value===null&&r.delta===null&&r.updatedAt===null&&r.points.length===0));
+  }
+ }
+});
+test("historical platform observations remain selectable but do not become current ranks",()=>{
+ const board=context.rankings.charts.find(c=>c.id==="melon"),time=Date.parse(board.updated_at);
+ const series=[{source:"melon",group:"IVE",title:"I AM",points:[[time-120000,95],[time-60000,91]]},{source:"youtube",group:"IVE",title:"I AM",points:[[time-60000,40]]},{source:"melon",group:"KiiiKiii",title:"I AM",points:[[time-60000,10]]}];
+ const actual=audioTracks(context,series,"IVE","melon",8);
+ const reps=representativeMvs(rankMvViews(mv,[], "IVE"),actual);
+ const rows=representativeAudioRows(actual,reps,series,context.art,"IVE","melon");
+ const historical=rows.find(r=>r.title==="I AM");
+ assert.equal(historical.value,null);
+ assert.equal(historical.rank,null);
+ assert.equal(historical.updatedAt,time-60000);
+ assert.deepEqual(historical.points,[[time-120000,95],[time-60000,91]]);
+ assert.match(read("app/Trend.tsx"),/과거 기록/);
+ assert.match(read("app/Trend.tsx"),/현재 순위 기록 없음/);
+ const newPulse=[{source:"melon",group:"IVE",title:"I AM",points:[[time+60000,90]]}];
+ const withNewRank=audioTracks(context,newPulse,"IVE","melon",8);
+ const updated=representativeAudioRows(withNewRank,reps,newPulse,context.art,"IVE","melon");
+ assert.equal(updated.filter(r=>r.title==="I AM").length,1);
+ assert.equal(updated.find(r=>r.title==="I AM").rank,90);
 });

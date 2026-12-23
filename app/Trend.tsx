@@ -2,22 +2,23 @@
 import {useMemo,useState,type ReactNode,type PointerEvent} from "react";
 import {usePulse} from "./sync-refresh";
 import {PlatformBrandMark} from "./PlatformMarks";
-import {audioTracks,clockLabel,platformNames,preferredAudioPlatform,sortedPoints,trendGeometry,type ChartContext,type DisplayTrack} from "./chart-display";
-import type {MvPulseSeries} from "./mv-chart";
+import {audioTracks,clockLabel,platformNames,preferredAudioPlatform,sortedPoints,trendGeometry,representativeMvs,representativeAudioRows,AUDIO_REPRESENTATIVE_LIMIT,type ChartContext,type DisplayTrack,type AudioChartRow} from "./chart-display";
+import {rankMvViews,type MvPulseSeries} from "./mv-chart";
+import type {MvViews} from "./archive-hub";
 import "./trend.css";
 
 const ranges=[[15,"15분"],[60,"1시간"],[360,"6시간"],[1440,"24시간"]] as const;
 const number=(n:number)=>n.toLocaleString("ko-KR");
 const format=(n:number,mv:boolean)=>number(n)+(mv?"회":"위");
 const short=(n:number,mv:boolean)=>mv?n>=1e8?(n/1e8).toLocaleString("ko-KR",{maximumFractionDigits:3})+"억":n>=1e4?(n/1e4).toLocaleString("ko-KR",{maximumFractionDigits:2})+"만":number(n):number(n)+"위";
-function Cover({row}:{row:DisplayTrack}) {
+function Cover({row}:{row:Pick<DisplayTrack,"cover">}) {
   const [failed,setFailed]=useState(false);
   return <span className="ikh-cover">{row.cover&&!failed?<img src={row.cover} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<span aria-hidden="true">♫</span>}</span>;
 }
 function Change({delta,music}:{delta:number|null;music:boolean}){
   return <span className={"ikh-change "+(delta===null||delta===0?"is-flat":delta>0?"is-up":"is-down")}>{delta===null?"—":delta===0?"—":(delta>0?"▲ ":"▼ ")+number(Math.abs(delta))+(music?"회":"")}</span>;
 }
-function ChartGraph({row,music,range,cursor,setCursor}:{row:DisplayTrack;music:boolean;range:number;cursor:number|null;setCursor:(value:number|null)=>void}){
+function ChartGraph({row,music,range,cursor,setCursor}:{row:Pick<DisplayTrack,"points">;music:boolean;range:number;cursor:number|null;setCursor:(value:number|null)=>void}){
   const all=sortedPoints(row.points,music);
   const last=all.at(-1);
   if(!last)return <p className="ikh-empty">추이 수집 시각이 기록되지 않았습니다.</p>;
@@ -72,38 +73,44 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:DisplayTrack;music:b
     </div>
   </div>;
 }
-export function Trend({group,music=false,context,mvRows,seriesOverride,renderPlay}:{group:string;music?:boolean;context?:ChartContext;mvRows?:DisplayTrack[];seriesOverride?:MvPulseSeries[];renderPlay?:(row:DisplayTrack)=>ReactNode}){
+export function Trend({group,music=false,context,representativeViews,mvRows,seriesOverride,renderPlay}:{group:string;music?:boolean;context?:ChartContext;representativeViews?:MvViews;mvRows?:DisplayTrack[];seriesOverride?:MvPulseSeries[];renderPlay?:(row:DisplayTrack)=>ReactNode}){
   const {series,error,now}=usePulse();
   const [platformChoice,setPlatform]=useState<string|null>(null);
   const [song,setSong]=useState("");
   const [range,setRange]=useState(60);
   const [cursor,setCursor]=useState<number|null>(null);
-  const audio=useMemo(()=>Object.entries(platformNames).map(([id,label])=>({id,label,rows:audioTracks(context,series,group,id)})),[context,series,group]);
+  const audio=useMemo(()=>Object.entries(platformNames).map(([id,label])=>({id,label,rows:audioTracks(context,series,group,id,AUDIO_REPRESENTATIVE_LIMIT)})),[context,series,group]);
   const platform=preferredAudioPlatform(audio,platformChoice);
-  const rows:DisplayTrack[]=music?(mvRows??(seriesOverride??series).filter(s=>s.group===group&&s.source==="mv").flatMap(s=>{const points=sortedPoints(s.points,true);const last=points.at(-1);return last?[{title:s.title,group,album:"",cover:"",value:last[1],rank:0,delta:null,updatedAt:last[0],fallback:false,points}]:[]})):audio.find(s=>s.id===platform)?.rows??[];
+  const representatives=useMemo(()=>representativeViews
+    ?representativeMvs(rankMvViews(representativeViews,series,group),audioTracks(context,series,group,"melon"))
+    :[],[representativeViews,context,series,group]);
+  const rankedAudio=audio.find(s=>s.id===platform)?.rows??[];
+  const rows:AudioChartRow[]=music?(mvRows??(seriesOverride??series).filter(s=>s.group===group&&s.source==="mv").flatMap(s=>{const points=sortedPoints(s.points,true);const last=points.at(-1);return last?[{title:s.title,group,album:"",cover:"",value:last[1],rank:0,delta:null,updatedAt:last[0],fallback:false,points}]:[]})):representativeAudioRows(rankedAudio,representatives,series,context?.art??[],group,platform);
   const row=rows.find(t=>t.title===song)??rows[0];
   const reset=()=>setCursor(null);
   const latest=row?.updatedAt;
-  const recorded=latest?(row.fallback?"저장 기록":error?"연결 지연":!now||now-latest>150000?"마지막 기록":"최근 수집"):"기록 없음";
+  const unranked=row?.value===null;
+  const recorded=unranked?(latest?"과거 수집 기록":"현재 순위 미확인"):latest?(row.fallback?"저장 기록":error?"연결 지연":!now||now-latest>150000?"마지막 기록":"최근 수집"):"기록 없음";
   return <section className="ikh-trend" data-mode={music?"mv":"rank"} aria-label={music?"뮤비 조회수 추이":"음원 순위 추이"}>
-    <header className="ikh-heading"><div><h3>{music?"공식 M/V 조회수":"음원 차트"}</h3><small>{music?"YouTube · 앨범별 대표곡":"Melon 우선 · 플랫폼별 순위"}</small></div><span className="ikh-status"><i/>{recorded}{latest?" · "+clockLabel(latest,true)+" KST":""}</span></header>
+    <header className="ikh-heading"><div><h3>{music?"공식 M/V 조회수":"음원 차트"}</h3><small>{music?"YouTube · 앨범별 대표곡":"Melon 우선 · 대표곡 순위 추적"}</small></div><span className="ikh-status"><i/>{recorded}{latest?" · "+clockLabel(latest,true)+" KST":""}</span></header>
     {!music&&<nav className="ikh-platforms" aria-label="음원 플랫폼">{audio.map(p=><button key={p.id} type="button" aria-pressed={p.id===platform} aria-label={p.label} onClick={()=>{setPlatform(p.id);setSong("");reset()}}><PlatformBrandMark id={p.id}/><span>{p.label}</span></button>)}</nav>}
     {!row?<p className="ikh-empty" role="status">{error?"연결 지연 · 수집 기록 없음":!now&&!context&&!mvRows?"기록 불러오는 중…":"해당 조건의 순위 기록이 없습니다."}</p>:<>
       <div className="ikh-selected">
         <Cover key={row.group+row.title} row={row}/>
         <div className="ikh-selected-copy"><strong>{row.title}</strong><small>{group}{row.album?" · "+row.album:""}</small></div>
-        <div className="ikh-selected-value"><b>{format(row.value,music)}</b><small><Change delta={row.delta} music={music}/> 직전 기록 대비</small></div>
+        <div className="ikh-selected-value"><b className={row.value===null?"ikh-unranked-value":undefined}>{row.value===null?"미확인":format(row.value,music)}</b><small>{row.value===null?(row.points.length?"과거 기록 "+format(row.points.at(-1)![1],false):"현재 순위 기록 없음"):<><Change delta={row.delta} music={music}/> 직전 기록 대비</>}</small></div>
       </div>
-      <nav className="ikh-periods" aria-label="그래프 기간">{ranges.map(([m,label])=><button key={m} type="button" aria-pressed={range===m} onClick={()=>{setRange(m);reset()}}>{label}</button>)}</nav>
-      <ChartGraph key={row.title+platform} row={row} music={music} range={range} cursor={cursor} setCursor={setCursor}/>
+      {row.points.length>0?<><nav className="ikh-periods" aria-label="그래프 기간">{ranges.map(([m,label])=><button key={m} type="button" aria-pressed={range===m} onClick={()=>{setRange(m);reset()}}>{label}</button>)}</nav>
+      <ChartGraph key={row.title+platform} row={row} music={music} range={range} cursor={cursor} setCursor={setCursor}/></>:<p className="ikh-empty ikh-no-rank" role="status">이 플랫폼에서 확인된 순위 기록이 없습니다.</p>}
+      {!music&&<div className="ikh-audio-list-summary"><strong>대표 음원 {rows.length}곡</strong><small>순위 기록 {rows.filter(t=>t.value!==null).length}곡</small></div>}
       <div className="ikh-list-heading"><span>{music?"대표곡 내 순위":"차트 순위"} · 곡명</span><span>{music?"누적 조회수":"현재 순위"}</span><span>증감</span>{music&&renderPlay&&<span/>}</div>
       <ol className="ikh-track-list" aria-label={music?"대표 M/V 순위":"대표 음원 순위"}>
-        {rows.map(t=><li key={t.videoId??t.title} className={row.title===t.title?"is-selected":""}>
+        {rows.map(t=><li key={t.videoId??t.title} className={row.title===t.title?"is-selected":""} data-unranked={t.value===null?"true":undefined}>
           <button type="button" className="ikh-song-row" aria-pressed={row.title===t.title} onClick={()=>{setSong(t.title);reset()}}>
             <span className="ikh-rank-number">{t.rank||"—"}</span><Cover key={t.title} row={t}/><span className="ikh-song-name"><strong>{t.title}</strong><small>{t.album||t.group}</small></span>
-            <span className="ikh-song-value"><strong>{format(t.value,music)}</strong><small>{t.updatedAt?clockLabel(t.updatedAt,true):"시각 미기록"}{t.fallback?" · 저장":""}</small></span><Change delta={t.delta} music={music}/>
+            <span className="ikh-song-value"><strong>{t.value===null?"미확인":format(t.value,music)}</strong><small>{t.value===null?(t.points.length?"과거 "+format(t.points.at(-1)![1],false):"순위 기록 없음"):(t.updatedAt?clockLabel(t.updatedAt,true):"시각 미기록")}{t.fallback?" · 저장":""}</small></span><Change delta={t.delta} music={music}/>
           </button>
-          {music&&renderPlay&&<span className="ikh-song-play">{renderPlay(t)}</span>}
+          {music&&renderPlay&&t.value!==null&&<span className="ikh-song-play">{renderPlay(t)}</span>}
         </li>)}
       </ol>
     </>}
