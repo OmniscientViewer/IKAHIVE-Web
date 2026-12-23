@@ -1,3 +1,4 @@
+import urllib.error
 import datetime as dt, json, os, pathlib, urllib.parse, urllib.request, argparse
 p=argparse.ArgumentParser(); p.add_argument('--apply',action='store_true'); a=p.parse_args()
 root=pathlib.Path(__file__).resolve().parents[1]
@@ -6,12 +7,18 @@ def valid(v):
     try: return dt.date.fromisoformat(v).isoformat()==v
     except (TypeError,ValueError): return False
 missing={x['video_id'] for x in files['contents.json'] if not valid(x.get('date'))}
-key=os.environ['YOUTUBE_API_KEY']; found={}
+key=os.environ.get('YOUTUBE_API_KEY','').strip(); found={}
+if not key: raise SystemExit('YOUTUBE_API_KEY secret is missing or empty')
 for i in range(0,len(missing),50):
     ids=sorted(missing)[i:i+50]; q=urllib.parse.urlencode(dict(part='snippet,liveStreamingDetails',id=','.join(ids),key=key))
     try:
         with urllib.request.urlopen('https://www.googleapis.com/youtube/v3/videos?'+q,timeout=30) as r: data=json.load(r)
-    except Exception: raise SystemExit('API request failed; no files changed') from None
+    except urllib.error.HTTPError as e:
+        try: reason=json.loads(e.read()).get('error',{}).get('errors',[{}])[0].get('reason','unknown')
+        except Exception: reason='unknown'
+        if not isinstance(reason,str) or not reason.isalnum(): reason='unknown'
+        raise SystemExit(f'YouTube API HTTP {e.code}; reason={reason}; no files changed') from None
+    except Exception as e: raise SystemExit(f'API request failed: {type(e).__name__}; no files changed') from None
     for x in data.get('items',[]):
         stamp=x.get('liveStreamingDetails',{}).get('actualStartTime') or x.get('snippet',{}).get('publishedAt')
         if stamp and x['id'] in missing:
