@@ -3988,3 +3988,40 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 }
 .pc-premium .hub-album-card > .pc-music-cover-placeholder,
 .pc-premium .hub-album-hero > .pc-music-cover-placeholder { width: 100%; font-size: 2rem; }
+
+/* Regular mobile watch screen only. The Shorts and desktop layouts keep their own geometry. */
+.mobile-shell .mobile-watch-screen .mobile-watch-content,
+.mobile-shell .mobile-watch-screen .mobile-watch-copy {
+  width: min(calc(100% - 1.5rem), 820px);
+  max-width: 820px;
+}
+.mobile-shell .mobile-watch-screen .mobile-watch-copy {
+  padding-inline: 0;
+}
+.mobile-shell .mobile-watch-screen .mobile-watch-frame {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.mobile-watch-screen .mobile-watch-controls {
+  width: 100%;
+  padding-block: 0.65rem;
+}
+.mobile-watch-screen .mobile-watch-controls .player-fav-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+.mobile-watch-screen .mobile-watch-controls .mobile-watch-fullscreen {
+  margin-left: auto;
+}
+.mobile-watch-screen .mobile-watch-controls .fav-star-tip {
+  display: none;
+}
+.mobile-watch-screen .mobile-watch-details {
+  min-width: 0;
+}
+.mobile-watch-screen .mobile-watch-info-card {
+  overflow-wrap: anywhere;
+}

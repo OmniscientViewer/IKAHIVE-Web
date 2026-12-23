@@ -458,9 +458,8 @@ export function MobileView({
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
                 : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
-                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
+                : "mobile-watch-screen fixed inset-0 z-50 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F] pb-[env(safe-area-inset-bottom)]"
           }
-          style={cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         >
             <MobilePlayerHeader
               className={
@@ -480,7 +479,7 @@ export function MobileView({
             className={
               cinema
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
-                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
+                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mobile-watch-content mx-auto flex w-full min-w-0 flex-col"
             }
           >
           <div className={cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
@@ -494,7 +493,7 @@ export function MobileView({
                   : undefined
             }
           >
-          <div className={cinema || shortsOpen ? "contents" : "flex items-end"}>
+          <div className={cinema || shortsOpen ? "contents" : "flex min-w-0 flex-col"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
@@ -515,12 +514,12 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
+            {cinema && !shortsOpen ? (
               <>
                 <button
                   type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
+                  aria-label="전체화면 종료"
+                  title="전체화면 종료"
                   onClick={() => {
                     setCinemaMode((value) => !value);
                                 }}
@@ -650,7 +649,7 @@ export function MobileView({
 
 </>) : null}
           {!cinema && !shortsOpen ? (
-            <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
+            <div className="mobile-watch-controls flex flex-wrap items-center gap-1.5" role="group" aria-label="동영상 조작">
               <button
                 type="button"
                 aria-label="좋아요"
@@ -711,13 +710,24 @@ export function MobileView({
               </button>
                 </>
               )}
+              <button
+                type="button"
+                aria-label="전체화면"
+                title="전체화면"
+                onClick={() => setCinemaMode(true)}
+                className="player-fav-btn mobile-watch-fullscreen"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             </div>
           ) : null}
           </div>
           {null}
           </div>
           {!cinema && !shortsOpen ? (
-            <div className="mobile-watch-frame pt-2 pb-3">
+            <div className="mobile-watch-frame mobile-watch-details pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
@@ -1230,7 +1240,7 @@ export function MobileView({
 
       <nav
         className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
-          cinema ? "hidden" : ""
+          cinema || (stickyPlayer && !shortsOpen) ? "hidden" : ""
         }`}
         aria-label="모바일 하단 메뉴"
       >
@@ -1588,12 +1598,12 @@ function MobilePlayerInfo({
     return (
       <div className="mobile-player-info relative w-full">
         <section
-          className="mt-3 rounded-xl bg-white/[0.06] p-3.5 pb-3.5"
+          className="mobile-watch-info-card rounded-xl border border-white/10 bg-white/[0.045] p-3.5"
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
         >
-          <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-          <div className="mt-1 flex items-center gap-2">
+          <h2 className="text-base font-bold leading-snug text-white [overflow-wrap:anywhere] md:text-lg">{title}</h2>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
               {formatDate(video.date)}
             </time>

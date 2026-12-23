@@ -58,3 +58,13 @@ test("mobile watch view has no mini or native popup playback mode", () => {
   assert.match(player, /allowFullScreen/);
   assert.match(mobile, /onClose=\{onClosePlayer\}/);
 });
+
+
+test("regular mobile player gets a dedicated screen and non-overlay action row", () => {
+  assert.match(mobile, /mobile-watch-screen fixed inset-0/);
+  assert.match(mobile, /mobile-watch-content mx-auto flex w-full/);
+  assert.match(mobile, /mobile-watch-controls flex flex-wrap/);
+  assert.match(mobile, /cinema \|\| \(stickyPlayer && !shortsOpen\) \? "hidden" : ""[\s\S]{0,100}aria-label="모바일 하단 메뉴"/);
+  assert.match(mobile, /mobile-watch-info-card/);
+  assert.match(mobile, /shorts-action-rail/);
+});
