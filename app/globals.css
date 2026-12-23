@@ -4012,37 +4012,6 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
   align-items: center;
   gap: 0;
 }
-.mobile-watch-primary-actions .mobile-watch-fullscreen {
-  margin-left: auto;
-}
-.mobile-watch-secondary-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.375rem;
-  padding-top: 0.375rem;
-}
-.mobile-watch-secondary-action {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.035);
-  color: #cbd5e1;
-  font-size: 12px;
-  font-weight: 600;
-}
-.mobile-watch-secondary-action.is-active {
-  color: #c4b5fd;
-  border-color: rgb(196 181 253 / 0.42);
-}
-.mobile-watch-secondary-action:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
 .mobile-watch-screen .mobile-watch-primary-actions .player-fav-btn {
   width: 2.75rem;
   height: 2.75rem;
@@ -4069,8 +4038,7 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
   width: 1rem;
   height: 1rem;
 }
-.mobile-watch-screen .mobile-watch-primary-actions .player-fav-btn:hover::before,
-.mobile-watch-screen .mobile-watch-primary-actions .mobile-watch-more[aria-expanded="true"]::before {
+.mobile-watch-screen .mobile-watch-primary-actions .player-fav-btn:hover::before {
   background: var(--bg-chip-hover);
   border-color: rgb(255 255 255 / 0.24);
 }

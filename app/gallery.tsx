@@ -2271,10 +2271,13 @@ export function Gallery({
     function applyUrlState() {
       const params = new URLSearchParams(window.location.search);
       const snapshot = listSnapshotRef.current;
-      if (pcPremium && !params.get("v") && snapshot.listUrl === window.location.pathname + window.location.search + window.location.hash) {
+      const currentVideo = playingRef.current;
+      const regularMobileBack = isMobileViewport && currentVideo && !isShortsPlayback(currentVideo);
+      if ((pcPremium || regularMobileBack) && !params.get("v") && snapshot.listUrl === window.location.pathname + window.location.search + window.location.hash) {
         listSnapshotRef.current = {};
         restoreScrollRef.current = true;
-        setPlaying(null);
+        if (regularMobileBack) closePlayer("replace");
+        else setPlaying(null);
         setListPage(snapshot.listPage ?? 1);
         return;
       }
@@ -2334,7 +2337,7 @@ export function Gallery({
     }
     window.addEventListener("popstate", applyUrlState);
     return () => window.removeEventListener("popstate", applyUrlState);
-  }, [videos, youtubeLives, contents, pcPremium]);
+  }, [videos, youtubeLives, contents, pcPremium, isMobileViewport]);
 
   useEffect(() => {
     if (playing) {
@@ -3382,7 +3385,7 @@ export function Gallery({
   function currentListSnapshot(): ListHistoryState {
     return {
       listScrollY: window.scrollY,
-      ...(pcPremium ? {listUrl: window.location.pathname + window.location.search + window.location.hash, listPage: safeListPage} : {}),
+      ...(pcPremium || isMobileViewport ? {listUrl: window.location.pathname + window.location.search + window.location.hash, listPage: safeListPage} : {}),
       contentBucket,
       shortsBucket,
       contentCategoryFilter,
@@ -3859,7 +3862,6 @@ export function Gallery({
         onReset={resetToList}
         onLogoHome={resetHomeFromLogo}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
-        playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
         musicArchive={musicArchive}
         mvViews={mvViews}

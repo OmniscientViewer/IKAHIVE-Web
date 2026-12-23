@@ -148,7 +148,6 @@ export function MobileView({
   onReset,
   onLogoHome,
   onOpenReleaseNotes,
-  playerChromeVisible,
   playerHoverShield,
   musicArchive,
   mvViews,
@@ -235,7 +234,6 @@ export function MobileView({
   onReset: () => void;
   onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
-  playerChromeVisible: boolean;
   playerHoverShield: boolean;
   musicArchive: MusicArchive;
   mvViews: MvViews;
@@ -258,17 +256,13 @@ export function MobileView({
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
-  const [cinemaMode, setCinemaMode] = useState(false);
-  const [watchActionsOpen, setWatchActionsOpen] = useState(false);
-  useEffect(() => setWatchActionsOpen(false), [playing?.video_id]);
   const [landscape, setLandscape] = useState(false);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const stickyPlayer = Boolean(playing);
-  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
-  const regularChromeVisible = playerChromeVisible;
+  const cinema = Boolean(stickyPlayer && !shortsOpen && landscape);
   const listVideos = videos;
   const listNotices = notices;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -352,12 +346,6 @@ export function MobileView({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!playing) {
-      setCinemaMode(false);
-    }
-  }, [playing]);
 
   useEffect(() => {
     if (!androidApp) return;
@@ -476,6 +464,7 @@ export function MobileView({
                 onLogoHome();
               }}
               onClose={onClosePlayer}
+              showClose={shortsOpen}
             />
           <div
             className={
@@ -516,25 +505,6 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {cinema && !shortsOpen ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="전체화면 종료"
-                  title="전체화면 종료"
-                  onClick={() => {
-                    setCinemaMode((value) => !value);
-                                }}
-                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
           </div>
           {shortsOpen ? (<>
             <div
@@ -663,55 +633,7 @@ export function MobileView({
                 >
                   <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-5 w-5" />
                 </button>
-                {!androidApp ? (
-                  <button
-                    type="button"
-                    aria-label="더보기"
-                    title="더보기"
-                    aria-expanded={watchActionsOpen}
-                    aria-controls={watchActionsOpen ? "mobile-watch-secondary-actions" : undefined}
-                    onClick={() => setWatchActionsOpen(value => !value)}
-                    className="player-fav-btn mobile-watch-more"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                      <circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" />
-                    </svg>
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
-                  onClick={() => { setWatchActionsOpen(false); setCinemaMode(true); }}
-                  className="player-fav-btn mobile-watch-fullscreen"
-                >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
               </div>
-              {!androidApp && watchActionsOpen ? (
-                <div id="mobile-watch-secondary-actions" className="mobile-watch-secondary-actions">
-                  <button type="button" aria-label="링크 복사" onClick={onShareYoutube} className="mobile-watch-secondary-action">
-                    <ShareMark className="h-4 w-4" /><span>링크 복사</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="나중에 볼 동영상"
-                    aria-pressed={watchLaterSet.has(playing.video_id)}
-                    onClick={() => onToggleWatchLater(playing.video_id)}
-                    className={`mobile-watch-secondary-action ${watchLaterSet.has(playing.video_id) ? "is-active" : ""}`}
-                  >
-                    <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" /><span>나중에 보기</span>
-                  </button>
-                  <button type="button" aria-label="이전 영상" onClick={onPrevVideo} disabled={!canPlayPrev} className="mobile-watch-secondary-action">
-                    <span aria-hidden="true">‹</span><span>이전 영상</span>
-                  </button>
-                  <button type="button" aria-label="다음 영상" onClick={onNextVideo} disabled={!canPlayNext} className="mobile-watch-secondary-action">
-                    <span aria-hidden="true">›</span><span>다음 영상</span>
-                  </button>
-                </div>
-              ) : null}
             </div>
           ) : null}
           </div>
@@ -1711,11 +1633,13 @@ function MobilePlayerHeader({
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
+  showClose = true,
   className = "",
 }: {
   onHome: () => void;
   onClose: () => void;
   closeLabel?: string;
+  showClose?: boolean;
   className?: string;
 }) {
   return (
@@ -1725,14 +1649,16 @@ function MobilePlayerHeader({
       }`}
     >
       <PlayerHomeLogo onClick={onHome} />
-      <button
-        type="button"
-        aria-label={closeLabel}
-        onClick={onClose}
-        className="ikh-player-btn"
-      >
-        ✕ 닫기
-      </button>
+      {showClose ? (
+        <button
+          type="button"
+          aria-label={closeLabel}
+          onClick={onClose}
+          className="ikh-player-btn"
+        >
+          ✕ 닫기
+        </button>
+      ) : null}
     </div>
   );
 }

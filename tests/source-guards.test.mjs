@@ -66,7 +66,7 @@ test("regular mobile player gets a dedicated screen and non-overlay action row",
   assert.match(mobile, /mobile-watch-content mx-auto flex w-full/);
   assert.match(mobile, /mobile-watch-controls/);
   assert.match(mobile, /mobile-watch-primary-actions/);
-  assert.match(mobile, /!androidApp && watchActionsOpen/);
+  assert.doesNotMatch(mobile, /watchActionsOpen|mobile-watch-secondary-actions|mobile-watch-fullscreen/);
   assert.match(mobile, /cinema \|\| \(stickyPlayer && !shortsOpen\) \? "hidden" : ""[\s\S]{0,100}aria-label="모바일 하단 메뉴"/);
   assert.match(mobile, /mobile-watch-info-card/);
   assert.match(mobile, /shorts-action-rail/);
@@ -90,7 +90,7 @@ test("regular mobile iframe waits for measured dimensions without changing the i
   assert.match(player, /width=\{measuredSize\?\.width\}/);
   assert.match(player, /height=\{measuredSize\?\.height\}/);
   assert.match(player, /key=\{\x60\$\{videoId\}-\$\{activeJump\?\.nonce \?\? 0\}\x60\}/);
-  assert.match(mobile, /aria-expanded=\{watchActionsOpen\}/);
+  assert.doesNotMatch(mobile, /watchActionsOpen/);
   assert.match(mobile, /onClick=\{onPrevVideo\}/);
   assert.match(mobile, /onClick=\{onNextVideo\}/);
 });
@@ -100,4 +100,21 @@ test("compact watch icons preserve the 44px touch target", () => {
   assert.match(css, /\.mobile-watch-screen \.mobile-watch-primary-actions \.player-fav-btn \{\s*width: 2\.75rem;\s*height: 2\.75rem;/);
   assert.match(css, /\.mobile-watch-screen \.mobile-watch-primary-actions \.player-fav-btn::before \{[\s\S]*?inset: 5px;/);
   assert.match(css, /\.mobile-watch-screen \.mobile-watch-primary-actions \.player-fav-btn > svg \{[\s\S]*?width: 1rem;\s*height: 1rem;/);
+});
+
+
+test("regular mobile watch view keeps only like and returns through browser history", () => {
+  const actions = mobile.match(/<div className="mobile-watch-controls"[\s\S]*?\n          \) : null\}/)?.[0];
+  assert.ok(actions);
+  assert.equal((actions.match(/<button\b/g) ?? []).length, 1);
+  assert.match(actions, /aria-label="좋아요"/);
+  assert.doesNotMatch(actions, /더보기|전체화면|이전 영상|다음 영상/);
+  assert.match(mobile, /showClose=\{shortsOpen\}/);
+  assert.match(mobile, /\{showClose \? \(/);
+  assert.doesNotMatch(mobile, /aria-label="전체화면 종료"|setCinemaMode/);
+  assert.match(gallery, /const regularMobileBack = isMobileViewport && currentVideo && !isShortsPlayback\(currentVideo\)/);
+  assert.match(gallery, /if \(regularMobileBack\) closePlayer\("replace"\)/);
+  assert.match(gallery, /pcPremium \|\| isMobileViewport \? \{listUrl:/);
+  assert.match(gallery, /pushPlayerHistory\(video.video_id, snapshot\)/);
+  assert.match(player, /allowFullScreen/);
 });
