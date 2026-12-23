@@ -88,6 +88,7 @@ export const IkahiveUniversalPlayer = forwardRef<
   const videoIdRef = useRef(videoId);
   videoIdRef.current = videoId;
   const [jump, setJump] = useState<{ videoId: string; start: number; nonce: number } | null>(null);
+  const [playbackError, setPlaybackError] = useState<number | null>(null);
   const [shortsPaused, setShortsPaused] = useState(true);
   const [shortsTime, setShortsTime] = useState(0);
   const [shortsDuration, setShortsDuration] = useState(0);
@@ -135,6 +136,7 @@ export const IkahiveUniversalPlayer = forwardRef<
 
   useEffect(() => {
     setJump(null);
+    setPlaybackError(null);
     timeRef.current = startRef.current;
     durationRef.current = 0;
     pausedRef.current = true;
@@ -157,6 +159,7 @@ export const IkahiveUniversalPlayer = forwardRef<
 
     const listen = () => {
       postYoutubeCommand(frame, "addEventListener", ["onStateChange"]);
+      postYoutubeCommand(frame, "addEventListener", ["onError"]);
       postYoutubeCommand(frame, "addEventListener", ["onApiChange"]);
       postYoutubeCommand(frame, "playVideo");
     };
@@ -168,6 +171,10 @@ export const IkahiveUniversalPlayer = forwardRef<
       if (event.source !== frame.contentWindow) return;
       const payload = parseYoutubeMessage(event.data);
       if (!payload) return;
+      if (payload.event === "onError") {
+        setPlaybackError(typeof payload.info === "number" ? payload.info : -1);
+        return;
+      }
 
       // Reset inherited YouTube caption preferences once per new iframe, not on resume.
       if (!initialCaptionsReset && (payload.event === "onReady" || payload.event === "onApiChange" || (payload.event === "onStateChange" && payload.info === 1) || (payload.event === "infoDelivery" && typeof payload.info === "object" && payload.info?.playerState === 1))) {
@@ -197,6 +204,7 @@ export const IkahiveUniversalPlayer = forwardRef<
         const previous = lastStateRef.current;
         lastStateRef.current = state;
         if (state === 1) {
+          setPlaybackError(null);
           pausedRef.current = false;
           setShortsPaused(false);
           onPlayRef.current?.();
@@ -249,6 +257,15 @@ export const IkahiveUniversalPlayer = forwardRef<
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
+        {playbackError !== null ? (
+          <div role="alert" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/90 p-4 text-center text-sm text-white">
+            <p>영상을 재생할 수 없습니다.</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <button type="button" className="rounded-full border border-white/30 px-4 py-2" onClick={() => { setPlaybackError(null); lastStateRef.current = -1; setJump(prev => ({ videoId, start: Math.max(0, Math.floor(timeRef.current)), nonce: (prev?.nonce ?? 0) + 1 })); }}>다시 시도</button>
+              <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+            </div>
+          </div>
+        ) : null}
         {shorts ? (
           <div
             className={`shorts-status-overlay absolute inset-0 z-10 transition-opacity duration-200 ${
