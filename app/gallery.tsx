@@ -3731,15 +3731,6 @@ export function Gallery({
     linkToastTimer.current = window.setTimeout(() => setLinkCopied(false), 1500);
   }
 
-  async function sharePcLink() {
-    if (!playing || !pcPremium) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("v", playing.video_id);
-    try { await navigator.clipboard.writeText(url.href); setPcCopyError(false); setLinkCopied(true);
-      if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
-      linkToastTimer.current = window.setTimeout(() => setLinkCopied(false), 1500);
-    } catch { setPcCopyError(true); }
-  }
   useEffect(() => {
     return () => {
       if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
@@ -4538,8 +4529,6 @@ export function Gallery({
               >
                 <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
-                  {pcPremium && section !== "shorts" && <button type="button" className="toolbar-text px-3 py-1" aria-pressed={pcWide} onClick={() => setPcWide(w => !w)}>{pcWide ? "기본 화면" : "대형 화면"}</button>}
-                  {pcPremium && <button type="button" className="toolbar-text px-3 py-1" onClick={sharePcLink}>사이트 링크 복사</button>}
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
                 {pcPremium && pcCopyError && <p role="status">링크 복사 실패 · 주소 표시줄에서 직접 복사하세요.</p>}
@@ -4620,6 +4609,15 @@ export function Gallery({
                 )}
                 {section === "shorts" ? null : (
                   <div className="cinema-action-rail col-start-2 row-start-1 flex shrink-0 flex-col items-center justify-end gap-2.5 self-end">
+                    {pcPremium && (
+                      <button type="button" className="player-fav-btn" aria-label={pcWide ? "기본 화면" : "대형 화면"} title={pcWide ? "기본 화면" : "대형 화면"} aria-pressed={pcWide} onClick={() => setPcWide(w => !w)}>
+                        <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="5" width="18" height="14" rx="2" />
+                          {pcWide ? <path d="M5 9h4v4m10 2h-4v-4" /> : <path d="M10 8H6v4m8 4h4v-4" />}
+                        </svg>
+                        <span className="fav-star-tip">{pcWide ? "기본 화면" : "대형 화면"}</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       aria-label="좋아요"
