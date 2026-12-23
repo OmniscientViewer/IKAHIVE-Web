@@ -48,7 +48,7 @@ export function OneUiDock({
   onSection,
   compact = false,
 }: {
-  section: SectionTab;
+  section: SectionTab | null;
   onSection: (section: SectionTab) => void;
   compact?: boolean;
 }) {
@@ -67,7 +67,7 @@ export function OneUiDock({
           className={`oneui-tab ${section === tab.id ? "is-active" : ""}`}
         >
           <DockIcon id={tab.id} from={tab.from} to={tab.to} />
-          <span className="oneui-tab-label">{tab.label}</span>
+          <span className="oneui-tab-label">{compact ? ({ youtube: "YouTube", berriz: "Berriz", awards: "Awards" } as Partial<Record<SectionTab, string>>)[tab.id] ?? tab.label : tab.label}</span>
         </button>
       ))}
     </div>

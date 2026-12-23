@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
-import { watchLandscape, watchElementSize } from "./platform";
+import { watchLandscape } from "./platform";
 import {
   BookmarkMark,
   ClockMark,
@@ -35,6 +35,7 @@ import { memberNames, signatureColor, formatDate, formatDuration } from "./archi
 import { DescriptionParser } from "./DescriptionParser";
 import { ArchiveSectionHead, AwardsArchiveView, MusicArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
+import { clampMiniDrag, miniCorner } from "./mobile-pip-layout";
 import type { AwardsArchive, MusicArchive, MvViews } from "./archive-hub";
 import { ListPager } from "./list-pager";
 import { SafeThumbnail } from "./SafeThumbnail";
@@ -243,18 +244,13 @@ export function MobileView({
   hubVideos: Video[];
   androidApp?: boolean;
 }) {
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(Boolean(query));
   const [yearOpen, setYearOpen] = useState(false);
   const [playlistOpen, setPlaylistOpen] = useState(false);
-  const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState<SheetTarget>(null);
   const [copied, setCopied] = useState(false);
-  const lastScrollY = useRef(0);
-  const headerRef = useRef<HTMLElement>(null);
-  const [headerHeight, setHeaderHeight] = useState(88);
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
@@ -266,11 +262,11 @@ export function MobileView({
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const [miniId,setMiniId]=useState<string|null>(null);
   const [corner,setCorner]=useState(0);
-  const mini=Boolean(playing && !shortsOpen && miniId===playing.video_id);
+  const mini = Boolean(playing && !shortsOpen && !landscape && miniId === playing.video_id);
   const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
   const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
-  const regularChromeVisible = playerChromeVisible;
+  const regularChromeVisible = playerChromeVisible && !mini;
   const listVideos = videos;
   const listNotices = notices;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -344,48 +340,12 @@ export function MobileView({
   }, [playing?.video_id]);
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y < 24) setHeaderHidden(false);
-      else if (y > lastScrollY.current + 8) setHeaderHidden(true);
-      else if (y < lastScrollY.current - 8) setHeaderHidden(y >= 24);
-      lastScrollY.current = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     if (!playing) {
       setCinemaMode(false);
     }
   }, [playing]);
 
-  useEffect(() => {
-    if (!androidApp) return;
-    setHeaderHidden(false);
-  }, [androidApp, members, group, contentBucket, query, year, sort, section]);
-
   useEffect(() => watchLandscape(setLandscape), []);
-
-  useEffect(() => {
-    const node = headerRef.current;
-    if (!node) return;
-    const sync = () => {
-      const height = node.getBoundingClientRect().height;
-      setHeaderHeight(height);
-      document.documentElement.style.scrollPaddingTop = `${height}px`;
-    };
-    const stop = watchElementSize(node, sync);
-    return () => {
-      stop();
-      document.documentElement.style.scrollPaddingTop = "";
-    };
-  }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
-
-  useEffect(() => {
-    if (query) setSearchOpen(true);
-  }, [query]);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -458,14 +418,13 @@ export function MobileView({
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
       {playing ? (
-        <div data-ikahive-mini={mini?["right","top-right","top-left","left"][corner]:undefined}
+        <div data-player-mode={mini ? "mini" : "detail"} data-ikahive-mini={mini ? ["right", "top-right", "top-left", "left"][corner] : undefined}
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
                 : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
-                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
+                : "ikh-watch-overlay fixed inset-0 z-50 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
-          style={cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         >
             <MobilePlayerHeader
               className={
@@ -477,10 +436,14 @@ export function MobileView({
                 setSearchOpen(false);
                 setFilterOpen(false);
                 setSheet(null);
-                onLogoHome();
+                if (!shortsOpen && !cinema) {
+                  setMiniId(playing.video_id);
+                  onReset();
+                } else onLogoHome();
               }}
               mini={mini}
-              onMove={()=>setCorner(c=>(c+1)%4)}
+              videoTitle={playing.title}
+              onMove={(next) => setCorner(c => next ?? (c + 1) % 4)}
               onToggle={shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
             />
@@ -523,7 +486,7 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
+            {!shortsOpen && !mini ? (
               <>
                 <button
                   type="button"
@@ -725,7 +688,7 @@ export function MobileView({
           {null}
           </div>
           {!cinema && !shortsOpen ? (
-            <div className="mobile-watch-frame pt-2 pb-3">
+            <div data-mini-details className="mobile-watch-frame pt-2 pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
                 video={playing}
@@ -757,14 +720,8 @@ export function MobileView({
         </div>
       ) : null}
 
-      <div style={{ height: stickyPlayer ? 0 : headerHeight }} aria-hidden="true" />
-
-      <header
-        ref={headerRef}
-        className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[#11131F] pt-[env(safe-area-inset-top)] ${
-          stickyPlayer ? "hidden" : "top-0"
-        } ${headerHidden && (!stickyPlayer) ? "-translate-y-full" : "translate-y-0"}`}
-      >
+      <div className={`ikh-mobile-browse${stickyPlayer ? " is-covered" : ""}`} inert={stickyPlayer} aria-hidden={stickyPlayer || undefined}>
+      <header className="ikh-mobile-header relative border-b border-white/5 bg-[#11131F] pt-[env(safe-area-inset-top)]">
         <div className="mobile-chrome flex flex-col gap-2 px-3 pt-1.5 pb-2">
         <div className="flex min-h-11 items-center justify-between gap-2">
           <button
@@ -773,8 +730,8 @@ export function MobileView({
               setSearchOpen(false);
               setFilterOpen(false);
               setSheet(null);
-              setHomeRefreshKey((key) => key + 1);
-              onLogoHome();
+              if (mini) onReset();
+              else onLogoHome();
             }}
             className="site-logo-stage mobile-logo-stage flex min-w-0 cursor-pointer select-none flex-col items-start overflow-visible shadow-none outline-none ring-0 focus:outline-none focus:ring-0 active:shadow-none [-webkit-tap-highlight-color:transparent] active:scale-95"
             aria-label="IKAHIVE - IVE · KiiiKiii Archiving"
@@ -883,7 +840,12 @@ export function MobileView({
         ) : null}
 
         <div className="flex justify-center overflow-x-auto">
-          <OneUiDock section={section} onSection={onSection} compact />
+          <OneUiDock section={favoritesOnly || watchLaterOnly || recentOnly ? null : section} onSection={handleTab} compact />
+        </div>
+        <div className="ikh-mobile-utilities" role="group" aria-label="보관함과 앱 정보">
+          <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
+          <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
+          <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
         </div>
 
         <GroupMemberPanel
@@ -1066,8 +1028,7 @@ export function MobileView({
       </header>
 
       <main
-        key={homeRefreshKey}
-        className={`px-4 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
+        className={`ikh-mobile-content px-4 pt-0 ${mini ? "has-mini" : ""}`}
       >
         {section === "music" || section === "awards" ? (
           section === "music" ? (
@@ -1223,8 +1184,9 @@ export function MobileView({
           </p>
         </div>
       </main>
+      </div>
 
-      {showBackToTop ? (
+      {showBackToTop && !playing ? (
         <button
           type="button"
           className="back-to-top mobile-back-to-top"
@@ -1235,29 +1197,6 @@ export function MobileView({
           <span className="back-to-top-tip">맨 위로</span>
         </button>
       ) : null}
-
-      <nav
-        className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
-          cinema ? "hidden" : ""
-        }`}
-        aria-label="모바일 하단 메뉴"
-      >
-        <div className="flex h-14 shrink-0 items-stretch">
-          <div className="grid min-w-0 flex-1 grid-cols-6">
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "music"} label="Music" icon="music" onClick={() => handleTab("music")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="차트·수상" icon="awards" onClick={() => handleTab("awards")} />
-          </div>
-          <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
-            <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
-            <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
-            <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
-          </div>
-        </div>
-      </nav>
 
       {filterOpen ? (
         <ActionDialog label="필터" close={()=>setFilterOpen(false)}>
@@ -1715,35 +1654,74 @@ function VideoCard({
 }
 
 function MobilePlayerHeader({
-  mini,onToggle,onMove,
-  onHome,
-  onClose,
+  mini, videoTitle, onToggle, onMove, onHome, onClose,
   closeLabel = "플레이어 닫기",
   className = "",
 }: {
   onHome: () => void;
   onClose: () => void;
-  mini:boolean;
-  onToggle?:()=>void;
-  onMove:()=>void;
+  mini: boolean;
+  videoTitle: string;
+  onToggle?: () => void;
+  onMove: (corner?: number) => void;
   closeLabel?: string;
   className?: string;
 }) {
+  const drag = useRef<{ x: number; y: number; moved: boolean; panel: HTMLElement; rect: DOMRect } | null>(null);
+
+  function resetDrag() {
+    const current = drag.current;
+    if (current) current.panel.style.transform = "";
+    drag.current = null;
+  }
+
   return (
-    <div
-      className={`box-border flex max-w-full shrink-0 items-center justify-between px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5 ${
-        className || "w-full"
-      }`}
-    >
-      {mini?<button type="button" className="ikh-player-btn" onClick={onMove}>{ "위치 이동" }</button>:<PlayerHomeLogo onClick={onHome} />}
-      {onToggle && <button type="button" className="ikh-player-btn ml-auto mr-2" onClick={onToggle}>{mini?"↗ 확대":"↘ 작게 보기"}</button>}
-      <button
-        type="button"
-        aria-label={closeLabel}
-        onClick={onClose}
-        className="ikh-player-btn"
-      >
-        ✕ 닫기
+    <div className={`ikh-player-header box-border flex max-w-full shrink-0 items-center justify-between gap-1 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-2.5 ${className || "w-full"}`}>
+      {mini ? (
+        <button type="button" className="ikh-mini-grip" title="끌어서 이동" aria-label="팝업 위치 이동"
+          onPointerDown={event => {
+            if (event.button !== 0 || !event.isPrimary) return;
+            const panel = event.currentTarget.closest<HTMLElement>("[data-ikahive-mini]");
+            if (!panel) return;
+            drag.current = { x: event.clientX, y: event.clientY, moved: false, panel, rect: panel.getBoundingClientRect() };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={event => {
+            const current = drag.current;
+            if (!current) return;
+            const dx = event.clientX - current.x, dy = event.clientY - current.y;
+            if (Math.hypot(dx, dy) > 8) current.moved = true;
+            if (current.moved) {
+              const offset = clampMiniDrag(current.rect, dx, dy, window.innerWidth, window.innerHeight);
+              current.panel.style.transform = `translate3d(${offset.x}px,${offset.y}px,0)`;
+            }
+          }}
+          onPointerUp={event => {
+            const current = drag.current;
+            if (!current) return;
+            if (current.moved) {
+              const rect = current.panel.getBoundingClientRect();
+              onMove(miniCorner(rect.left + rect.width / 2, rect.top + rect.height / 2, window.innerWidth, window.innerHeight));
+            } else onMove();
+            resetDrag();
+          }}
+          onPointerCancel={resetDrag}
+          onLostPointerCapture={resetDrag}
+          onClick={event => { if (event.detail === 0) onMove(); }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 9h12M6 15h12" strokeLinecap="round"/></svg>
+          <span className="ikh-mini-title">{videoTitle}</span>
+        </button>
+      ) : <PlayerHomeLogo onClick={onHome} />}
+      {onToggle && (
+        <button type="button" className="ikh-player-icon ml-auto" title={mini ? "확대" : "팝업 재생"} aria-label={mini ? "플레이어 확대" : "팝업 재생"} onClick={onToggle}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {mini ? <path d="M5 11V5h6M13 19h6v-6M5 5l5 5m9 9-5-5"/> : <><rect x="3.5" y="5" width="17" height="14" rx="2"/><rect x="12" y="12" width="6" height="4.5" rx=".7"/></>}
+          </svg>
+        </button>
+      )}
+      <button type="button" aria-label={closeLabel} title={closeLabel} onClick={onClose} className="ikh-player-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
       </button>
     </div>
   );
@@ -1851,46 +1829,6 @@ function FilterChip({
   );
 }
 
-function TabButton({
-  active,
-  label,
-  lines,
-  icon,
-  filled = false,
-  onClick,
-}: {
-  active: boolean;
-  label: string;
-  lines?: [string, string];
-  icon: "contents" | "shorts" | "live" | "berriz" | "music" | "awards" | "heart" | "bookmark";
-  filled?: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
-      title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
-      className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
-        active ? "text-white" : "text-slate-400"
-      }`}
-    >
-      {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.45)]" aria-hidden="true" /> : null}
-      <TabIcon name={icon} filled={active || filled} />
-      {lines ? (
-        <span className="leading-tight text-center">
-          {lines[0]}
-          <br />
-          {lines[1]}
-        </span>
-      ) : (
-        label
-      )}
-    </button>
-  );
-}
-
 function UtilityTabButton({
   active,
   label,
@@ -1910,7 +1848,8 @@ function UtilityTabButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+      aria-pressed={icon === "notice" ? undefined : active}
+      className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
         active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >

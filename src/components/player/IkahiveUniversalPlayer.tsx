@@ -22,8 +22,10 @@ type YoutubeMessage = {
 
 function postYoutubeCommand(frame: HTMLIFrameElement | null, func: string, args: unknown[] = []) {
   if (!frame?.contentWindow) return;
-  frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
-  frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  const target = new URL(frame.src).origin;
+  if (target !== "https://www.youtube-nocookie.com" && target !== "https://www.youtube.com") return;
+  frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), target);
+  frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), target);
 }
 
 function formatClock(seconds: number) {
@@ -163,7 +165,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     listen();
 
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== frame.contentWindow) return;
+      if (event.source !== frame.contentWindow || (event.origin !== "https://www.youtube-nocookie.com" && event.origin !== "https://www.youtube.com")) return;
       const payload = parseYoutubeMessage(event.data);
       if (!payload) return;
 
@@ -174,11 +176,11 @@ export const IkahiveUniversalPlayer = forwardRef<
       if (payload.event === "infoDelivery" && payload.info && typeof payload.info === "object") {
         if (typeof payload.info.currentTime === "number") {
           timeRef.current = payload.info.currentTime;
-          setShortsTime(payload.info.currentTime);
+          if (shorts) setShortsTime(payload.info.currentTime);
         }
         if (typeof payload.info.duration === "number") {
           durationRef.current = payload.info.duration;
-          setShortsDuration(payload.info.duration);
+          if (shorts) setShortsDuration(payload.info.duration);
         }
         if (typeof payload.info.playerState === "number") state = payload.info.playerState;
         onTimeUpdateRef.current?.(timeRef.current, durationRef.current);
@@ -189,28 +191,37 @@ export const IkahiveUniversalPlayer = forwardRef<
         lastStateRef.current = state;
         if (state === 1) {
           pausedRef.current = false;
-          setShortsPaused(false);
+          if (shorts) setShortsPaused(false);
           onPlayRef.current?.();
           if (previous === 0) onRestartRef.current?.();
         } else if (state === 2) {
           pausedRef.current = true;
-          setShortsPaused(true);
+          if (shorts) setShortsPaused(true);
           onPauseRef.current?.();
         } else if (state === 0) {
           pausedRef.current = true;
-          setShortsPaused(true);
+          if (shorts) setShortsPaused(true);
           onEndedRef.current?.();
         }
       }
     };
 
+    // Do not force a YouTube embed to keep playing after the application is hidden.
+    // The in-app mini-player stays visible and does not trigger this handler.
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden" && /IKAHIVE-Android\//i.test(navigator.userAgent)) {
+        postYoutubeCommand(frame, "pauseVideo");
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("message", onMessage);
     return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       observer.disconnect();
       frame.removeEventListener("load", listen);
       window.removeEventListener("message", onMessage);
     };
-  }, [videoId, src]);
+  }, [videoId, src, shorts]);
 
   const shortsProgress = shortsDuration > 0 ? Math.min(100, (shortsTime / shortsDuration) * 100) : 0;
   const shortsOverlayVisible = shortsPaused;

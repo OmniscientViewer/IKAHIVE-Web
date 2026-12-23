@@ -59,3 +59,19 @@ export function snapPip(rect: PipRect, bounds: PipBounds, ratio: number): PipRec
   const y = Math.abs(rect.y - bounds.top) <= 20 ? bounds.top : Math.abs(rect.y - bottom) <= 20 ? bottom : rect.y;
   return clampPipRect({ ...rect, x, y }, bounds, ratio);
 }
+
+/** Corner order matches the mobile player's CSS anchors. */
+export function miniCorner(centerX: number, centerY: number, viewportWidth: number, viewportHeight: number): 0 | 1 | 2 | 3 {
+  const left = centerX < viewportWidth / 2;
+  const top = centerY < viewportHeight / 2;
+  return top ? (left ? 2 : 1) : (left ? 3 : 0);
+}
+
+export function clampMiniDrag(rect: { left: number; top: number; right: number; bottom: number }, dx: number, dy: number, viewportWidth: number, viewportHeight: number) {
+  const clamp = (value: number, min: number, max: number) =>
+    max < min ? 0 : Math.max(min, Math.min(max, value));
+  return {
+    x: clamp(dx, -rect.left, viewportWidth - rect.right),
+    y: clamp(dy, -rect.top, viewportHeight - rect.bottom),
+  };
+}
