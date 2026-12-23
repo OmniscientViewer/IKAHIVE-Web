@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
-import {audioTracks,chartArt,representativeMvs,displayMvs,axisTicks,sortedPoints} from "../app/chart-display.ts";
+import {audioTracks,chartArt,representativeMvs,displayMvs,axisTicks,sortedPoints,trendGeometry,preferredAudioPlatform,platformNames,clockLabel} from "../app/chart-display.ts";
 import {rankMvViews,officialMvSeries} from "../app/mv-chart.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const context={art:chartArt(JSON.parse(read("data/music-archive.json")).albums),rankings:JSON.parse(read("data/chart-rankings.json"))};
@@ -41,7 +41,39 @@ test("both graphs share interactive row UI without native dropdowns; brand icon 
  const ui=read("app/Trend.tsx");
  assert.doesNotMatch(ui,/<select/);
  assert.match(ui,/className="ikh-song-row"/);assert.match(ui,/className="ikh-cover"/);
- assert.match(ui,/useState\("melon"\)/);assert.match(ui,/미수집 구간은 선을 연결하지 않음/);
+ assert.match(ui,/preferredAudioPlatform\(audio,platformChoice\)/);assert.match(ui,/긴 수집 간격/);
  assert.match(read("app/layout.tsx"),/brand-icon\?size=64/);
  assert.match(read("app/manifest.ts"),/\[192, 512\]/);
+});
+
+test("platform order uses Melon, YouTube Music, Spotify before other preserved services",()=>{
+ assert.deepEqual(Object.keys(platformNames),["melon","youtube","spotify","flo","bugs"]);
+ const boards=Object.keys(platformNames).map(id=>({id,rows:[]}));
+ assert.equal(preferredAudioPlatform(boards,null),"melon");
+ boards[2].rows.push(1);assert.equal(preferredAudioPlatform(boards,null),"spotify");
+ boards[1].rows.push(2);assert.equal(preferredAudioPlatform(boards,null),"youtube");
+ boards[0].rows.push(3);assert.equal(preferredAudioPlatform(boards,null),"melon");
+ assert.equal(preferredAudioPlatform(boards,"spotify"),"spotify");
+ assert.equal(preferredAudioPlatform(boards,"bugs"),"bugs");
+});
+test("irregular observations form continuous trend with dashed collection gaps and no synthetic samples",()=>{
+ const start=Date.parse("2026-12-22T19:45:00Z");
+ const points=[[start,416998223],[start+60000,416998400],[start+6*3600000,417024512],[start+6*3600000+60000,417024740],[start+9*3600000+16*60000,417042289]];
+ const graph=trendGeometry(points,true);
+ assert.equal(graph.xy.length,points.length);
+ assert.equal(graph.gaps,2);
+ assert.equal((graph.solid.match(/ L /g)||[]).length,2);
+ assert.equal((graph.dashed.match(/ L /g)||[]).length,2);
+ assert.equal(graph.xy[0][0],0);assert.equal(graph.xy.at(-1)[0],100);
+ assert.ok(graph.xy[0][1]>graph.xy.at(-1)[1]);
+ assert.equal(graph.timeTicks[0].time,points[0][0]);assert.equal(graph.timeTicks.at(-1).time,points.at(-1)[0]);
+ assert.ok(graph.timeTicks.length>=3&&graph.timeTicks.length<=6);
+ assert.ok(graph.timeTicks.every(t=>Number.isFinite(t.x)&&t.x>=0&&t.x<=100));
+ assert.equal(graph.timeTicks.filter(t=>t.mobile).length,3);
+ const rank=trendGeometry([[start,20],[start+60000,10]],false);
+ assert.ok(rank.xy[0][1]>rank.xy[1][1]);
+ const single=trendGeometry([[start,15]],false);
+ assert.equal(single.xy[0][0],50);assert.equal(single.solid,"");assert.equal(single.dashed,"");
+ assert.equal(trendGeometry([],true),null);
+ assert.equal(clockLabel(start,true,true),"12-23 04:45:00");
 });

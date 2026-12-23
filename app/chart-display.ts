@@ -7,7 +7,10 @@ export type ChartPoint = [number,number];
 export type DisplayTrack = {title:string;group:string;album:string;cover:string;value:number;rank:number;delta:number|null;updatedAt:number|null;fallback:boolean;points:ChartPoint[];videoId?:string};
 export const AUDIO_LIMIT=5;
 export const MV_LIMIT=8;
-export const platformNames:Record<string,string>={melon:"Melon",flo:"FLO",bugs:"Bugs",spotify:"Spotify",youtube:"YouTube Music"};
+export const platformNames:Record<string,string>={melon:"Melon",youtube:"YouTube Music",spotify:"Spotify",flo:"FLO",bugs:"Bugs"};
+export function preferredAudioPlatform<T>(platforms:{id:string;rows:T[]}[],selected:string|null):string {
+  return selected&&platforms.some(p=>p.id===selected)?selected:platforms.find(p=>p.rows.length>0)?.id??"melon";
+}
 export const titleKey=(t:string)=>t.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
 export function chartArt(albums:HubAlbum[]):ChartArt[] {
   return albums.filter(a=>a.lane==="group").flatMap(a=>a.tracks.map(t=>({group:a.group,title:t.title,album:a.title,cover:a.cover,released:a.released})));
@@ -82,6 +85,48 @@ export function axisTicks(values:number[],mv:boolean):number[] {
   if(high>low)ticks.push(high);
   return mv?ticks.reverse():ticks;
 }
-export function clockLabel(time:number,day=false) {
-  const s=new Date(time+32400000).toISOString();return (day?s.slice(5,10)+" ":"")+s.slice(11,16);
+export function clockLabel(time:number,day=false,seconds=false) {
+  const s=new Date(time+32400000).toISOString();return (day?s.slice(5,10)+" ":"")+s.slice(11,seconds?19:16);
+}
+
+// Always connect consecutive actual observations. A dashed edge denotes a
+// longer collection interval, not sampled or estimated values in between.
+export const COLLECTION_GAP_MS=150_000;
+export function trendGeometry(points:ChartPoint[],mv:boolean) {
+  if(!points.length)return null;
+  const ticks=axisTicks(points.map(p=>p[1]),mv);
+  const first=points[0][0],last=points.at(-1)![0];
+  const top=ticks[0],bottom=ticks.at(-1)!;
+  const x=(t:number)=>first===last?50:100*(t-first)/(last-first);
+  const y=(v:number)=>100*(v-top)/(bottom-top);
+  const xy=points.map(([t,v])=>[x(t),y(v)] as const);
+  let solid="",dashed="",gaps=0;
+  for(let i=1;i<xy.length;i++){
+    const edge=`M ${xy[i-1].join(" ")} L ${xy[i].join(" ")} `;
+    if(points[i][0]-points[i-1][0]>COLLECTION_GAP_MS){dashed+=edge;gaps++;}
+    else solid+=edge;
+  }
+  // Clock ticks are axis labels, not additional data observations.
+  const timeTicks:{time:number;x:number;mobile:boolean}[]=[];
+  if(first===last)timeTicks.push({time:first,x:50,mobile:true});
+  else{
+    timeTicks.push({time:first,x:0,mobile:true});
+    const steps=[1,2,5,10,15,30,60,120,180,240,360,480,720,1440].map(m=>m*60_000);
+    const span=last-first;
+    const step=steps.find(ms=>ms>=span/4)??Math.ceil(span/4/86_400_000)*86_400_000;
+    const shift=32_400_000; // Align labels to rounded KST clock times.
+    const start=Math.ceil((first+shift)/step)*step-shift;
+    for(let time=start;time<last;time+=step){
+      const pos=x(time);
+      if(pos>=14&&pos<=86)timeTicks.push({time,x:pos,mobile:false});
+    }
+    if(!timeTicks.some(t=>t.x>0)){
+      const middle=first+span/2;
+      timeTicks.push({time:middle,x:50,mobile:false});
+    }
+    const middle=timeTicks.slice(1).reduce((best,t)=>Math.abs(t.x-50)<Math.abs(best.x-50)?t:best);
+    middle.mobile=true;
+    timeTicks.push({time:last,x:100,mobile:true});
+  }
+  return {ticks,xy,solid,dashed,gaps,timeTicks,y};
 }

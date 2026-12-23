@@ -22,24 +22,32 @@
 .ikh-change.is-up{color:#ff949b}.ikh-change.is-down{color:#86aefa}.ikh-change.is-flat{color:var(--muted)}
 .ikh-periods{display:flex;justify-content:flex-end;gap:4px;border-bottom:1px solid #ffffff0b;padding-bottom:11px;margin-top:2px}
 .ikh-periods button{padding:0 12px;min-height:31px}
-.ikh-graph{padding:13px 9px 5px 0}
+.ikh-graph{padding:16px 12px 10px 0;min-width:0}
 .ikh-graph-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:14px;font-size:11px;color:var(--muted)}
 .ikh-graph-head strong{color:var(--tone);font-size:14px;margin-left:5px}
 .ikh-graph-head small{display:flex;align-items:center;gap:6px}
-.ikh-graph-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:clamp(108px,19vw,168px) auto;column-gap:10px;row-gap:9px;align-items:stretch}
-.ikh-y-axis{position:relative;min-width:35px;width:max-content;display:grid;justify-items:end;color:var(--muted);font-size:10px;line-height:1;align-self:stretch}
+.ikh-graph-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:clamp(150px,20vw,216px) 18px;column-gap:10px;row-gap:9px;align-items:stretch}
+.ikh-y-axis{position:relative;min-width:35px;width:max-content;display:grid;justify-items:end;color:var(--muted);font-size:11px;line-height:1;align-self:stretch}
 .ikh-y-axis span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
 .ikh-trend[data-mode=mv] .ikh-y-axis{width:64px}
 .ikh-plot{position:relative;color:var(--tone);min-width:0;isolation:isolate}
 .ikh-plot svg,.ikh-plot input{position:absolute;inset:0;width:100%;height:100%;overflow:visible;margin:0}
-.ikh-gridline{position:absolute;left:0;right:0;border-top:1px solid #ffffff15;z-index:-1}
-.ikh-dot{position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);pointer-events:none}
+.ikh-gridline{position:absolute;left:0;right:0;border-top:1px solid #ffffff19;z-index:-1}
+.ikh-line-solid{stroke-width:3;opacity:1}
+.ikh-line-gap{stroke-width:2.2;stroke-dasharray:6 5;opacity:.78}
+.ikh-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);pointer-events:none}
 .ikh-crosshair{position:absolute;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,currentColor 60%,transparent);pointer-events:none}
 .ikh-marker{position:absolute;width:10px;height:10px;border:2px solid #171c2b;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px currentColor;transform:translate(-50%,-50%);pointer-events:none}
 .ikh-plot input{opacity:0;cursor:crosshair;touch-action:pan-y}
 .ikh-plot:focus-within{outline:2px solid var(--tone);outline-offset:4px}
-.ikh-x-axis{grid-column:2;display:flex;justify-content:space-between;gap:5px;font-size:10px;color:var(--muted)}
-.ikh-graph-note{font-size:10px;color:var(--muted);margin:7px 0 0;text-align:right}
+.ikh-x-axis{position:relative;grid-column:2;font-size:11px;color:var(--muted);white-space:nowrap}
+.ikh-x-axis>span{position:absolute;top:0}
+.ikh-graph-note{display:flex;justify-content:space-between;align-items:center;gap:6px 15px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:8px 0 0}
+.ikh-line-legend{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center}
+.ikh-line-legend>span{display:inline-flex;gap:5px;align-items:center}
+.ikh-line-legend i{display:inline-block;width:17px;border-top:2px solid var(--tone);border-radius:2px}
+.ikh-line-legend .ikh-legend-gap{border-top-style:dashed;opacity:.8}
+.ikh-period-change{color:var(--muted);font-size:10px}
 .ikh-empty{padding:18px 0;color:var(--muted);font-size:13px}
 .ikh-list-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,.56fr) minmax(55px,.24fr);gap:9px;padding:10px 8px 7px;border-top:1px solid #ffffff0c;margin-top:10px;font-size:11px;color:var(--muted)}
 .ikh-list-heading span:not(:first-child){text-align:right}
@@ -81,5 +89,17 @@
   .ikh-selected-value b{font-size:clamp(16px,4.9vw,24px)}
 }
 
-.ikh-trend[data-mode=mv] .ikh-y-axis.is-exact{width:82px}
+.ikh-trend[data-mode=mv] .ikh-y-axis.is-exact{width:88px}
 @media(max-width:640px){.ikh-trend[data-mode=mv] .ikh-y-axis.is-exact{width:72px;font-size:9px}}
+
+@media(max-width:640px){
+ .ikh-x-axis>span:not(.is-mobile-tick){display:none}
+ .ikh-graph-grid{grid-template-rows:148px 16px}
+ .ikh-x-axis{font-size:10px}
+ .ikh-graph-note{font-size:10px}
+ .ikh-line-solid{stroke-width:2.5}
+ .ikh-line-gap{stroke-width:2}
+}
+@media(max-width:430px){
+ .ikh-x-axis.is-cross-day>span:not(:first-child):not(:last-child){display:none}
+}
