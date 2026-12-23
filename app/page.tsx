@@ -4,7 +4,7 @@ import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
 import { GalleryLoader } from "./gallery-loader";
-import { loadAwardsArchive, loadMvViews } from "./archive-hub";
+import { loadAwardsArchive, loadMvViews, loadChartContext } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
@@ -150,6 +150,7 @@ export default async function HomePage({
         releaseNotes={releaseNotes}
         awardsArchive={loadAwardsArchive()}
         mvViews={loadMvViews()}
+        chartContext={loadChartContext()}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
         initialGroup={groupFromParams(params.group)}

@@ -9,13 +9,11 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#11131F",
     theme_color: "#11131F",
-    icons: [
-      {
-        src: "/logo.png",
-        sizes: "1344x756",
-        type: "image/png",
-        purpose: "any",
-      },
-    ],
+    icons: [192, 512].map(size => ({
+      src: "/brand-icon?size=" + size + "&v=2",
+      sizes: size + "x" + size,
+      type: "image/png",
+      purpose: "any",
+    })),
   };
 }

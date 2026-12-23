@@ -1,70 +1,91 @@
 "use client";
-import {useId,useState} from "react";
+import {useId,useMemo,useState,type ReactNode} from "react";
 import {usePulse} from "./sync-refresh";
+import {audioTracks,axisTicks,clockLabel,platformNames,sortedPoints,type ChartContext,type DisplayTrack} from "./chart-display";
+import type {MvPulseSeries} from "./mv-chart";
 import "./trend.css";
-import type { MvPulseSeries } from "./mv-chart";
 
-const labels:Record<string,string>={mv:"뮤비 조회수",melon:"Melon",flo:"FLO",bugs:"Bugs",spotify:"Spotify",youtube:"YouTube Music"};
-function clock(ms:number,day=false){
-  const d=new Date(ms+32400000).toISOString();
-  return (day?d.slice(5,10)+" ":"")+d.slice(11,16);
+const ranges=[[15,"15분"],[60,"1시간"],[360,"6시간"],[1440,"24시간"]] as const;
+const number=(n:number)=>n.toLocaleString("ko-KR");
+const format=(n:number,mv:boolean)=>number(n)+(mv?"회":"위");
+const short=(n:number,mv:boolean)=>mv?n>=1e8?(n/1e8).toLocaleString("ko-KR",{maximumFractionDigits:3})+"억":n>=1e4?(n/1e4).toLocaleString("ko-KR",{maximumFractionDigits:2})+"만":number(n):number(n)+"위";
+function Cover({row}:{row:DisplayTrack}) {
+  const [failed,setFailed]=useState(false);
+  return <span className="ikh-cover">{row.cover&&!failed?<img src={row.cover} alt="" loading="lazy" onError={()=>setFailed(true)}/>:<span aria-hidden="true">♫</span>}</span>;
 }
-export function Trend({group,music=false,seriesOverride}:{group:string;music?:boolean;seriesOverride?:MvPulseSeries[]}){
+function Change({delta,music}:{delta:number|null;music:boolean}){
+  return <span className={"ikh-change "+(delta===null||delta===0?"is-flat":delta>0?"is-up":"is-down")}>{delta===null?"—":delta===0?"—":(delta>0?"▲ ":"▼ ")+number(Math.abs(delta))+(music?"회":"")}</span>;
+}
+function ChartGraph({row,music,range,cursor,setCursor}:{row:DisplayTrack;music:boolean;range:number;cursor:number|null;setCursor:(value:number|null)=>void}){
+  const id=useId().replace(/:/g,"");
+  const all=sortedPoints(row.points,music);
+  const last=all.at(-1);
+  if(!last)return <p className="ikh-empty">추이 수집 시각이 기록되지 않았습니다.</p>;
+  const points=all.filter(p=>p[0]>=last[0]-range*60000);
+  const first=points[0];
+  const index=cursor===null?points.length-1:Math.max(0,Math.min(cursor,points.length-1));
+  const ticks=axisTicks(points.map(p=>p[1]),music);
+  const lo=ticks.at(-1)!,hi=ticks[0];
+  const y=(v:number)=>100*(v-hi)/(lo-hi);
+  const x=(t:number)=>points.length===1?50:100*(t-first[0])/Math.max(1,last[0]-first[0]);
+  const xy=points.map(([t,v])=>[x(t),y(v)]);
+  const segments:number[][][]=[];
+  xy.forEach((p,i)=>{if(i===0||points[i][0]-points[i-1][0]>150000)segments.push([]);segments.at(-1)!.push(p)});
+  const chosen=points[index], active=xy[index];
+  const change=(chosen[1]-first[1])*(music?1:-1);
+  const across=clockLabel(first[0],true).slice(0,5)!==clockLabel(last[0],true).slice(0,5);
+  return <div className="ikh-graph">
+    <div className="ikh-graph-head"><span>{cursor===null?"최신 기록":"선택 기록"} <strong>{format(chosen[1],music)}</strong></span><small>{clockLabel(chosen[0],true)} KST {points.length>1&&<Change delta={change} music={music}/>}</small></div>
+    <div className="ikh-graph-grid">
+      <div className={"ikh-y-axis"+(music&&Math.abs(lo-hi)<100000?" is-exact":"")} aria-hidden="true">{ticks.map(t=><span key={t} style={{top:y(t)+"%"}}>{music&&Math.abs(lo-hi)<100000?number(t):short(t,music)}</span>)}</div>
+      <div className="ikh-plot" aria-label={music?"조회수 추이 그래프":"순위 추이 그래프"}>
+        {ticks.map(t=><span key={t} className="ikh-gridline" style={{top:y(t)+"%"}}/>)}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop stopColor="currentColor" stopOpacity=".13"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
+          {segments.filter(s=>s.length>1).map((s,i)=><g key={i}><polygon points={s[0][0]+",100 "+s.map(p=>p.join(",")).join(" ")+" "+s.at(-1)![0]+",100"} fill={"url(#"+id+")"}/><polyline points={s.map(p=>p.join(",")).join(" ")} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round"/></g>)}
+        </svg>
+        {xy.map(([px,py],i)=><span className="ikh-dot" key={points[i][0]} style={{left:px+"%",top:py+"%"}}/>)}
+        <span className="ikh-crosshair" style={{left:active[0]+"%"}}/><span className="ikh-marker" style={{left:active[0]+"%",top:active[1]+"%"}}/>
+        {points.length>1&&<input type="range" min="0" max={points.length-1} step="1" value={index} aria-label="시각별 기록 탐색" aria-valuetext={clockLabel(chosen[0],true)+" "+format(chosen[1],music)} onChange={e=>setCursor(Number(e.target.value)===points.length-1?null:Number(e.target.value))} onPointerMove={e=>{if(e.pointerType!=="mouse"||e.buttons)return;const rect=e.currentTarget.getBoundingClientRect();const p=100*(e.clientX-rect.left)/Math.max(1,rect.width); const nearest=xy.reduce((best,v,i)=>Math.abs(v[0]-p)<Math.abs(xy[best][0]-p)?i:best,0);setCursor(nearest===points.length-1?null:nearest)}} onPointerLeave={e=>{if(e.pointerType==="mouse"&&!e.buttons)setCursor(null)}}/>}
+      </div>
+      <div className="ikh-x-axis"><span>{clockLabel(first[0],across)}</span>{points.length>1&&<span>{clockLabel(last[0],across)}</span>}</div>
+    </div>
+    <p className="ikh-graph-note">{points.length===1?"선택 기간 내 수집 기록 1건":`${points.length}건 · ${segments.length>1?"미수집 구간은 선을 연결하지 않음":"수집 기록 기준"}`}</p>
+  </div>;
+}
+export function Trend({group,music=false,context,mvRows,seriesOverride,renderPlay}:{group:string;music?:boolean;context?:ChartContext;mvRows?:DisplayTrack[];seriesOverride?:MvPulseSeries[];renderPlay?:(row:DisplayTrack)=>ReactNode}){
   const {series,error,now}=usePulse();
-  const [platform,setPlatform]=useState(music?"mv":"melon");
+  const [platform,setPlatform]=useState("melon");
   const [song,setSong]=useState("");
   const [range,setRange]=useState(60);
   const [cursor,setCursor]=useState<number|null>(null);
-  const id=useId().replace(/:/g,"");
-  const rows=(seriesOverride ?? series).filter(x=>x.group===group && (x.source==="mv")===music);
-  const sources=Object.keys(labels).filter(k=>rows.some(x=>x.source===k));
-  const source=sources.includes(platform)?platform:sources[0];
-  const tracks=rows.filter(x=>x.source===source);
-  const row=tracks.find(x=>x.title===song)??tracks[0];
-  if(!row) return <section className="ikh-trend">{error?"연결 지연 · 1분 후 다시 확인":now||seriesOverride?"표시할 기록이 없어요":"기록 불러오는 중…"}</section>;
-  const last=row.points[row.points.length-1];
-  const points=row.points.filter(p=>p[0]>=last[0]-range*60000);
-  const index=cursor===null?points.length-1:Math.min(points.length-1,cursor);
-  const point=points[index];
-  const values=points.map(p=>p[1]);
-  const low=Math.min(...values), high=Math.max(...values);
-  const diff=(point[1]-values[0])*(music?1:-1);
-  const format=(n:number)=>n.toLocaleString("ko-KR")+(music?"회":"위");
-  const xy=points.map(([t,v])=>[points.length===1?160:5+310*(t-points[0][0])/Math.max(1,last[0]-points[0][0]),
-    high===low?54:10+88*(music?high-v:v-low)/(high-low)]);
-  const segments:string[][]=[];
-  xy.forEach(([x,y],i)=>{
-    if(!i||points[i][0]-points[i-1][0]>150000) segments.push([]);
-    segments[segments.length-1].push(x+","+y);
-  });
+  const audio=useMemo(()=>Object.entries(platformNames).map(([id,label])=>({id,label,rows:audioTracks(context,series,group,id)})),[context,series,group]);
+  const rows:DisplayTrack[]=music?(mvRows??(seriesOverride??series).filter(s=>s.group===group&&s.source==="mv").flatMap(s=>{const points=sortedPoints(s.points,true);const last=points.at(-1);return last?[{title:s.title,group,album:"",cover:"",value:last[1],rank:0,delta:null,updatedAt:last[0],fallback:false,points}]:[]})):audio.find(s=>s.id===platform)?.rows??[];
+  const row=rows.find(t=>t.title===song)??rows[0];
   const reset=()=>setCursor(null);
+  const latest=row?.updatedAt;
+  const recorded=latest?(row.fallback?"저장 기록":error?"연결 지연":!now||now-latest>150000?"마지막 기록":"최근 수집"):"기록 없음";
   return <section className="ikh-trend" data-mode={music?"mv":"rank"} aria-label={music?"뮤비 조회수 추이":"음원 순위 추이"}>
-    <header><strong>{music?"뮤비 조회수":"음원 순위"}</strong>
-      <small>{error?"연결 지연":(!now||now-last[0]>150000)?"마지막 기록":"1분마다 확인"} · {clock(last[0],true)} KST</small></header>
-    <div className="ikh-picks">
-      {!music&&<select aria-label="음원 플랫폼" value={source} onChange={e=>{setPlatform(e.target.value);reset()}}>{sources.map(k=><option key={k} value={k}>{labels[k]}</option>)}</select>}
-      <select aria-label="곡 선택" value={row.title} onChange={e=>{setSong(e.target.value);reset()}}>{tracks.map(t=><option key={t.title}>{t.title}</option>)}</select>
-    </div>
-    <div className="ikh-value"><b>{format(point[1])}</b>
-      {points.length>1&&<span style={{color:diff<0?"#ffa8bb":undefined}}>{diff===0?"변동 없음":(diff>0?"▲ ":"▼ ")+format(Math.abs(diff))}</span>}
-    </div>
-    <small>{clock(point[0],true)} 기준{points.length>1?" · "+clock(points[0][0])+" 대비":""}</small>
-    <div className="ikh-plot">
-      <svg viewBox="0 0 320 108" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id={id} x2="0" y2="1"><stop stopColor="currentColor" stopOpacity=".32"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
-        {[10,54,98].map(y=><path key={y} d={"M0 "+y+"H320"} stroke="#ffffff21" strokeDasharray="3 4"/>)}
-        {segments.map((seg,i)=>seg.length===1?<circle key={i} cx={seg[0].split(",")[0]} cy={seg[0].split(",")[1]} r="2" fill="currentColor"/>:
-          <g key={i}><polygon points={seg[0].split(",")[0]+",108 "+seg.join(" ")+" "+seg[seg.length-1].split(",")[0]+",108"} fill={"url(#"+id+")"}/>
-          <polyline points={seg.join(" ")} stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" fill="none" strokeLinejoin="round"/></g>)}
-      </svg>
-      <i style={{left:xy[index][0]/3.2+"%",top:xy[index][1]/1.08+"%"}}/>
-      {points.length>1?<input type="range" min="0" max="1000" value={Math.round((xy[index][0]-5)/310*1000)} aria-label="시각별 기록 탐색" aria-valuetext={clock(point[0])+" "+format(point[1])} onChange={e=>{
-        const x=5+Number(e.target.value)*.31;
-        const next=xy.reduce((best,p,i)=>Math.abs(p[0]-x)<Math.abs(xy[best][0]-x)?i:best,0);
-        setCursor(next===points.length-1?null:next);
-      }} onKeyDown={e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setCursor(Math.max(0,Math.min(points.length-1,index+(e.key==="ArrowLeft"?-1:1))))}}}/>:<small>다음 기록부터 추이가 표시돼요</small>}
-    </div>
-    {points.length>1&&<footer><small>{clock(points[0][0])}</small><small>{high===low?format(low):format(low)+" – "+format(high)}</small><small>{clock(last[0])}</small></footer>}
-    <nav aria-label="그래프 기간">{[15,60,360,1440].map(m=><button type="button" key={m} aria-pressed={range===m} onClick={()=>{setRange(m);reset()}}>{m<60?"15분":m/60+"시간"}</button>)}</nav>
+    <header className="ikh-heading"><div><h3>{music?"공식 M/V 조회수":"음원 차트"}</h3><small>{music?"YouTube · 앨범별 대표곡":"Melon 기본 · 플랫폼별 순위"}</small></div><span className="ikh-status"><i/>{recorded}{latest?" · "+clockLabel(latest,true)+" KST":""}</span></header>
+    {!music&&<nav className="ikh-platforms" aria-label="음원 플랫폼">{audio.map(p=><button key={p.id} type="button" aria-pressed={p.id===platform} onClick={()=>{setPlatform(p.id);setSong("");reset()}}>{p.label}</button>)}</nav>}
+    {!row?<p className="ikh-empty" role="status">{error?"연결 지연 · 수집 기록 없음":!now&&!context&&!mvRows?"기록 불러오는 중…":"해당 조건의 순위 기록이 없습니다."}</p>:<>
+      <div className="ikh-selected">
+        <Cover key={row.group+row.title} row={row}/>
+        <div className="ikh-selected-copy"><strong>{row.title}</strong><small>{group}{row.album?" · "+row.album:""}</small></div>
+        <div className="ikh-selected-value"><b>{format(row.value,music)}</b><small><Change delta={row.delta} music={music}/> 직전 기록 대비</small></div>
+      </div>
+      <nav className="ikh-periods" aria-label="그래프 기간">{ranges.map(([m,label])=><button key={m} type="button" aria-pressed={range===m} onClick={()=>{setRange(m);reset()}}>{label}</button>)}</nav>
+      <ChartGraph key={row.title+platform} row={row} music={music} range={range} cursor={cursor} setCursor={setCursor}/>
+      <div className="ikh-list-heading"><span>{music?"대표곡 내 순위":"차트 순위"} · 곡명</span><span>{music?"누적 조회수":"현재 순위"}</span><span>증감</span>{music&&renderPlay&&<span/>}</div>
+      <ol className="ikh-track-list" aria-label={music?"대표 M/V 순위":"대표 음원 순위"}>
+        {rows.map(t=><li key={t.videoId??t.title} className={row.title===t.title?"is-selected":""}>
+          <button type="button" className="ikh-song-row" aria-pressed={row.title===t.title} onClick={()=>{setSong(t.title);reset()}}>
+            <span className="ikh-rank-number">{t.rank||"—"}</span><Cover key={t.title} row={t}/><span className="ikh-song-name"><strong>{t.title}</strong><small>{t.album||t.group}</small></span>
+            <span className="ikh-song-value"><strong>{format(t.value,music)}</strong><small>{t.updatedAt?clockLabel(t.updatedAt,true):"시각 미기록"}{t.fallback?" · 저장":""}</small></span><Change delta={t.delta} music={music}/>
+          </button>
+          {music&&renderPlay&&<span className="ikh-song-play">{renderPlay(t)}</span>}
+        </li>)}
+      </ol>
+    </>}
   </section>;
 }

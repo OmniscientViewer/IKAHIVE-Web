@@ -1,5 +1,7 @@
 "use client";
 
+import type { ChartContext } from "./chart-display";
+
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
@@ -1890,6 +1892,7 @@ export function Gallery({
   releaseNotes,
   awardsArchive,
   mvViews,
+  chartContext,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1908,6 +1911,7 @@ export function Gallery({
   releaseNotes: ReleaseNotesData;
   awardsArchive: AwardsArchive;
   mvViews: MvViews;
+  chartContext: ChartContext;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -3881,6 +3885,7 @@ export function Gallery({
         playerHoverShield={playerHoverShield}
         awardsArchive={awardsArchive}
         mvViews={mvViews}
+        chartContext={chartContext}
         hubVideos={uniqueContents}
         androidApp={isAndroidApp}
       />
@@ -4794,6 +4799,7 @@ export function Gallery({
             <AwardsArchiveView
               archive={awardsArchive}
               mvViews={mvViews}
+              chartContext={chartContext}
               pcScope={pcPremium ? pcScope : undefined}
               pcAwardType={pcAwardType}
               onPcAwardType={setPcAwardType}

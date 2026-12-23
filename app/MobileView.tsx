@@ -1,5 +1,7 @@
 "use client";
 
+import type { ChartContext } from "./chart-display";
+
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import { watchLandscape, watchElementSize } from "./platform";
@@ -153,6 +155,7 @@ export function MobileView({
   playerHoverShield,
   awardsArchive,
   mvViews,
+  chartContext,
   hubVideos,
   androidApp = false,
 }: {
@@ -239,6 +242,7 @@ export function MobileView({
   playerHoverShield: boolean;
   awardsArchive: AwardsArchive;
   mvViews: MvViews;
+  chartContext: ChartContext;
   hubVideos: Video[];
   androidApp?: boolean;
 }) {
@@ -1072,6 +1076,7 @@ export function MobileView({
             <AwardsArchiveView
               archive={awardsArchive}
               mvViews={mvViews}
+              chartContext={chartContext}
               videos={hubVideos}
               group={group}
               members={members}

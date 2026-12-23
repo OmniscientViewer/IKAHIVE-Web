@@ -1,0 +1,87 @@
+import type { ChartRankings, HubAlbum } from "./archive-hub";
+import type { MvPulseSeries, RankedMvTrack } from "./mv-chart";
+
+export type ChartArt = {group:string;title:string;album:string;cover:string;released:string};
+export type ChartContext = { art:ChartArt[]; rankings:ChartRankings };
+export type ChartPoint = [number,number];
+export type DisplayTrack = {title:string;group:string;album:string;cover:string;value:number;rank:number;delta:number|null;updatedAt:number|null;fallback:boolean;points:ChartPoint[];videoId?:string};
+export const AUDIO_LIMIT=5;
+export const MV_LIMIT=8;
+export const platformNames:Record<string,string>={melon:"Melon",flo:"FLO",bugs:"Bugs",spotify:"Spotify",youtube:"YouTube Music"};
+export const titleKey=(t:string)=>t.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
+export function chartArt(albums:HubAlbum[]):ChartArt[] {
+  return albums.filter(a=>a.lane==="group").flatMap(a=>a.tracks.map(t=>({group:a.group,title:t.title,album:a.title,cover:a.cover,released:a.released})));
+}
+export function artworkFor(art:ChartArt[],group:string,title:string,album?:string) {
+  return art.find(a=>a.group===group&&titleKey(a.title)===titleKey(title)&&(!album||titleKey(a.album)===titleKey(album))) ??
+    (album?art.find(a=>a.group===group&&titleKey(a.album)===titleKey(album)):undefined);
+}
+const validTime=(t:number)=>Number.isFinite(t)&&t>0&&t<8.64e15-32400000;
+const validValue=(v:number,mv:boolean)=>Number.isSafeInteger(v)&&v>=(mv?0:1);
+export function sortedPoints(points:ChartPoint[],mv:boolean):ChartPoint[] {
+  const values=new Map<number,number>();
+  for(const [time,value] of points) if(validTime(time)&&validValue(value,mv)) values.set(time,value);
+  return [...values].sort((a,b)=>a[0]-b[0]);
+}
+export function audioTracks(context:ChartContext|undefined,series:MvPulseSeries[],group:string,source:string):DisplayTrack[] {
+  const board=context?.rankings.charts.find(c=>c.id===source);
+  const time=Date.parse(board?.updated_at??"");
+  const records=new Map<string,{title:string; points:ChartPoint[]; previous?:number; fallback:boolean}>();
+  for(const e of board?.entries??[]) {
+    if(e.group!==group||!validValue(e.rank,false)) continue;
+    records.set(titleKey(e.title),{title:e.title,points:validTime(time)?[[time,e.rank]]:[],previous:e.previous_rank,fallback:!!context?.rankings.fallback});
+  }
+  for(const row of series) {
+    if(row.group!==group||row.source!==source) continue;
+    const points=sortedPoints(row.points,false);
+    if(!points.length) continue;
+    const key=titleKey(row.title), prev=records.get(key);
+    if(!prev&&validTime(time)&&points.at(-1)![0]<time) continue;
+    const merged=sortedPoints([...points,...(prev?.points??[])],false);
+    records.set(key,{title:prev?.title??row.title,points:merged,previous:prev?.previous,fallback:prev?.fallback===true&&merged.at(-1)![0]<=time});
+  }
+  return [...records.values()].flatMap(r=>{
+    const last=r.points.at(-1); if(!last) return [];
+    const previous=r.points.at(-2)?.[1]??r.previous;
+    const art=artworkFor(context?.art??[],group,r.title);
+    return [{title:r.title,group,album:art?.album??"",cover:art?.cover??"",rank:last[1],value:last[1],delta:previous!==undefined&&validValue(previous,false)?previous-last[1]:null,updatedAt:last[0],fallback:r.fallback,points:r.points}];
+  }).sort((a,b)=>a.rank-b.rank||a.title.localeCompare(b.title)).slice(0,AUDIO_LIMIT);
+}
+
+// Prioritize songs actually ranked on Melon, one representative per album.
+// Fill remaining slots by cumulative official views; never discard raw records.
+export function representativeMvs(rows:RankedMvTrack[],melon:DisplayTrack[],limit=MV_LIMIT):RankedMvTrack[] {
+  const melonRanks=new Map(melon.map(row=>[titleKey(row.title),row.rank]));
+  const candidates=[...rows].sort((a,b)=>(melonRanks.get(titleKey(a.track.title))??Infinity)-(melonRanks.get(titleKey(b.track.title))??Infinity)||b.count-a.count||a.track.title.localeCompare(b.track.title));
+  const seen=new Set<string>(), chosen:RankedMvTrack[]=[];
+  for(const row of candidates) {
+    const key=titleKey(row.track.album)||titleKey(row.track.title);
+    if(seen.has(key))continue;
+    seen.add(key);chosen.push(row);
+    if(chosen.length>=limit)break;
+  }
+  chosen.sort((a,b)=>b.count-a.count||a.track.title.localeCompare(b.track.title));
+  return chosen.map((row,i)=>({...row,rank:i>0&&row.count===chosen[i-1].count?chosen.findIndex(r=>r.count===row.count)+1:i+1}));
+}
+export function displayMvs(rows:RankedMvTrack[],series:MvPulseSeries[],art:ChartArt[]):DisplayTrack[] {
+  return rows.map(row=>{
+    const t=row.track, cover=artworkFor(art,t.group,t.title,t.album);
+    return {title:t.title,group:t.group,album:t.album,cover:cover?.cover??"",rank:row.rank,value:row.count,delta:row.delta,updatedAt:row.updatedAt,fallback:row.fallback,videoId:t.video_id,points:series.find(s=>s.group===t.group&&s.title===t.title)?.points??[]};
+  });
+}
+export function axisTicks(values:number[],mv:boolean):number[] {
+  const lo=Math.min(...values), hi=Math.max(...values);
+  const span=Math.max(hi-lo,mv?1:2), raw=span/3;
+  const base=Math.pow(10,Math.floor(Math.log10(raw)));
+  const step=Math.max(1,([1,2,5,10].find(x=>x*base>=raw)??10)*base);
+  let low=Math.max(mv?0:1,Math.floor(lo/step)*step), high=Math.ceil(hi/step)*step;
+  if(low===high){low=Math.max(mv?0:1,low-step);high+=step;}
+  if(low===hi&&hi!==0)low=Math.max(mv?0:1,low-step);
+  const ticks:number[]=[low];
+  for(let x=Math.ceil((low+1)/step)*step;x<high;x+=step)ticks.push(x);
+  if(high>low)ticks.push(high);
+  return mv?ticks.reverse():ticks;
+}
+export function clockLabel(time:number,day=false) {
+  const s=new Date(time+32400000).toISOString();return (day?s.slice(5,10)+" ":"")+s.slice(11,16);
+}

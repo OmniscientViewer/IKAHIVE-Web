@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { chartArt, type ChartContext } from "./chart-display";
 
 export type HubTrack = {
   no: number;
@@ -166,4 +167,8 @@ export function loadMvViews(): MvViews {
 
 export function loadAwardsArchive(): AwardsArchive {
   return readJson("awards-archive.json", { timeline: [], shows: [], awards: [] });
+}
+
+export function loadChartContext(): ChartContext {
+  return { art: chartArt(loadMusicArchive().albums), rankings: loadChartRankings() };
 }

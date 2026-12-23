@@ -11,9 +11,9 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: [{ url: "/brand-icon?size=64&v=2", sizes: "64x64", type: "image/png" }],
+    shortcut: "/brand-icon?size=64&v=2",
+    apple: [{ url: "/brand-icon?size=180&v=2", sizes: "180x180", type: "image/png" }],
   },
 };
 

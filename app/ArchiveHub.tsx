@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { hubMatches, matchesDate, scopedAlbums, scopedAwards, MUSIC_TYPES, type PcScope, type MusicType, type AwardType } from "./pc-premium";
 import { Trend } from "./Trend";
 import { usePulse } from "./sync-refresh";
-import { rankMvViews, mvTimeLabel, officialMvSeries } from "./mv-chart";
-import { SafeThumbnail } from "./SafeThumbnail";
+import { rankMvViews, officialMvSeries } from "./mv-chart";
+import { audioTracks, representativeMvs, displayMvs, type ChartContext } from "./chart-display";
 import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, SortOrder, Video } from "./archive-types";
 import { readStoredText, writeStoredText } from "./browser-storage";
@@ -777,64 +777,33 @@ export function MusicArchiveView({
 }
 
 function OfficialMvChart({
-  views, group, videos, query, pcScope, onPlay,
+  views, group, context, videos, query, pcScope, onPlay,
 }: {
-  views: MvViews; group: HubGroup; videos: Video[]; query: string;
+  views: MvViews; group: HubGroup; context: ChartContext; videos: Video[]; query: string;
   pcScope?: PcScope; onPlay: (video: Video) => void;
 }) {
   const { series } = usePulse();
   const ranked = useMemo(() => rankMvViews(views, series, group), [views, series, group]);
-  const board = ranked.filter(({ track }) =>
+  const representatives = representativeMvs(ranked, audioTracks(context, series, group, "melon"));
+  const board = representatives.filter(({ track }) =>
     (!pcScope || matchesDate(track.released, pcScope.year, pcScope.month)) &&
     hubMatches([track.group, track.title, track.album, track.released], query)
   );
   const chartSeries = officialMvSeries(views, board, series);
+  const mvRows = displayMvs(board, chartSeries, context.art);
   const videoById = useMemo(() => new Map(videos.map(video => [video.video_id, video])), [videos]);
-  return (
-    <section className="hub-card hub-official-mv-chart" aria-label={`${group} 공식 M/V 조회수 차트`}>
-      <ArchiveSectionHead tone="video" title="공식 M/V 조회수 차트" meta={`YouTube · ${group} 등록 M/V ${ranked.length}곡 기준`} />
-      <Trend key={group} group={group} music seriesOverride={chartSeries} />
-      <div className="hub-mv-chart-columns" aria-hidden="true"><span>순위 · 공식 M/V</span><span>누적 조회수</span><span>직전 기록 대비</span></div>
-      {board.length === 0 ? <p className="hub-mv-chart-empty" role="status">해당 조건의 조회수 기록이 없습니다.</p> : (
-        <ol className="hub-mv-chart-list" aria-label="누적 조회수 순위">
-          {board.map(({track, rank, count, delta, updatedAt, fallback, source}) => {
-            const video = videoById.get(track.video_id);
-            const watchUrl = `https://www.youtube.com/watch?v=${track.video_id}`;
-            const label = `${track.title} 공식 M/V 재생`;
-            const image = <SafeThumbnail videoId={track.video_id} className="hub-mv-chart-thumb" alt="" />;
-            return (
-              <li key={track.video_id} className="hub-mv-chart-item">
-                <div className="hub-mv-chart-identity">
-                  <span className="hub-mv-chart-rank" aria-label={`${rank}위`}>{rank}</span>
-                  {video ? <button type="button" className="hub-mv-chart-preview" onClick={() => onPlay(video)} aria-label={label}>{image}</button> :
-                    <a className="hub-mv-chart-preview" href={watchUrl} target="_blank" rel="noreferrer" aria-label={label}>{image}</a>}
-                  <div className="hub-mv-chart-title">
-                    <strong>{track.title}</strong>
-                    <small>{track.album} · {track.released.replaceAll("-", ".")}</small>
-                  </div>
-                  {video ? <button type="button" className="hub-mv-play" onClick={() => onPlay(video)} aria-label={label} title={label}><YoutubePlayMark /></button> :
-                    <a className="hub-mv-play" href={watchUrl} target="_blank" rel="noreferrer" aria-label={label} title={label}><YoutubePlayMark /></a>}
-                </div>
-                <div className="hub-mv-chart-count">
-                  <strong>{formatViews(count)}<span>회</span></strong>
-                  <small>{fallback ? "저장 기록 · 동기화 지연" : source === "pulse" ? "추이 수집 기록" : "수집 기록"} · {mvTimeLabel(updatedAt)}</small>
-                </div>
-                <div className={`hub-mv-chart-change ${delta === null || delta === 0 ? "is-flat" : delta > 0 ? "is-up" : "is-down"}`}>
-                  <span className="hub-mv-chart-mobile-label">직전 기록 대비</span>
-                  <strong>{delta === null ? "기록 없음" : delta === 0 ? "변동 없음" : formatSigned(delta) + "회"}</strong>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-    </section>
-  );
+  return <Trend key={group} group={group} music mvRows={mvRows} renderPlay={row=>{
+    if(!row.videoId)return null;
+    const video=videoById.get(row.videoId),label=row.title+" 공식 M/V 재생";
+    return video?<button type="button" className="hub-mv-play" onClick={()=>onPlay(video)} aria-label={label} title={label}><YoutubePlayMark/></button>:
+      <a className="hub-mv-play" href={"https://www.youtube.com/watch?v="+row.videoId} target="_blank" rel="noreferrer" aria-label={label} title={label}><YoutubePlayMark/></a>;
+  }}/>;
 }
 
 export function AwardsArchiveView({
   archive,
   mvViews,
+  chartContext,
   videos,
   group,
   members,
@@ -847,6 +816,7 @@ export function AwardsArchiveView({
 }: {
   archive: AwardsArchive;
   mvViews: MvViews;
+  chartContext: ChartContext;
   videos: Video[];
   group: GroupFilter;
   members: string[];
@@ -915,8 +885,8 @@ export function AwardsArchiveView({
   return (
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
-      {!hubMember && <Trend key={hubGroup} group={hubGroup} />}
-      {!hubMember && <OfficialMvChart views={mvViews} group={hubGroup} videos={videos} query={query} pcScope={pcScope} onPlay={onPlay} />}
+      {!hubMember && <Trend key={hubGroup} group={hubGroup} context={chartContext} />}
+      {!hubMember && <OfficialMvChart views={mvViews} group={hubGroup} context={chartContext} videos={videos} query={query} pcScope={pcScope} onPlay={onPlay} />}
       <section className="hub-card">
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />
