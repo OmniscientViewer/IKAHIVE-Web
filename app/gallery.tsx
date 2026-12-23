@@ -3702,7 +3702,7 @@ export function Gallery({
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
       nativePipAllowed={!isMobileViewport || isShortsPlayback(playing)}
-      mobileInlineSeek={isMobileViewport && !isAndroidApp && !isShortsPlayback(playing)}
+      mobileInlineSeek={isMobileViewport && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
         setPlayerActive(true);
