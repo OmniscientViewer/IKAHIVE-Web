@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-24T07:45:10+09:00",
+  "updated_at": "2026-12-24T08:42:50+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-24T07:45:07+09:00",
+      "updated_at": "2026-12-24T08:42:47+09:00",
       "entries": [
         {
-          "rank": 18,
-          "change": "same",
-          "delta": 0,
+          "rank": 20,
+          "change": "down",
+          "delta": 2,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
@@ -24,13 +24,14 @@
             18,
             19,
             21,
-            18
+            18,
+            20
           ]
         },
         {
-          "rank": 59,
-          "change": "same",
-          "delta": 0,
+          "rank": 73,
+          "change": "down",
+          "delta": 14,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
@@ -43,13 +44,14 @@
             59,
             63,
             73,
-            59
+            59,
+            73
           ]
         },
         {
-          "rank": 65,
-          "change": "same",
-          "delta": 0,
+          "rank": 81,
+          "change": "down",
+          "delta": 16,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -66,21 +68,8 @@
             82,
             78,
             66,
-            65
-          ]
-        },
-        {
-          "rank": 93,
-          "change": "same",
-          "delta": 0,
-          "title": "Pop Off Pop Off",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "artist_verified": true,
-          "previous_rank": 93,
-          "history": [
-            93,
-            93
+            65,
+            81
           ]
         }
       ]
@@ -89,12 +78,12 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-24T07:45:07+09:00",
+      "updated_at": "2026-12-24T08:42:48+09:00",
       "entries": [
         {
-          "rank": 50,
-          "change": "same",
-          "delta": 0,
+          "rank": 51,
+          "change": "down",
+          "delta": 1,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
@@ -111,37 +100,14 @@
             30,
             34,
             43,
-            50
+            50,
+            51
           ]
         },
         {
           "rank": 86,
-          "change": "down",
+          "change": "up",
           "delta": 1,
-          "title": "404 (New Era)",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "artist_verified": true,
-          "previous_rank": 85,
-          "history": [
-            87,
-            89,
-            90,
-            88,
-            90,
-            91,
-            86,
-            87,
-            85,
-            86,
-            85,
-            86
-          ]
-        },
-        {
-          "rank": 87,
-          "change": "same",
-          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -158,6 +124,32 @@
             88,
             87,
             88,
+            87,
+            86
+          ]
+        },
+        {
+          "rank": 87,
+          "change": "down",
+          "delta": 1,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii",
+          "artist_verified": true,
+          "previous_rank": 86,
+          "history": [
+            87,
+            89,
+            90,
+            88,
+            90,
+            91,
+            86,
+            87,
+            85,
+            86,
+            85,
+            86,
             87
           ]
         }
@@ -167,7 +159,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-24T07:45:09+09:00",
+      "updated_at": "2026-12-24T08:42:49+09:00",
       "entries": [
         {
           "rank": 24,
@@ -223,7 +215,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-24T07:45:10+09:00",
+      "updated_at": "2026-12-24T08:42:50+09:00",
       "entries": [
         {
           "rank": 20,
