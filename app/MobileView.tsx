@@ -499,14 +499,14 @@ export function MobileView({
             className={
               cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
-                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame mobile-watch-video relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
-            <div className="h-full w-full">
+            <div className={cinema || shortsOpen ? "h-full w-full" : "mobile-watch-media"}>
               <div
                 ref={playerHostRef}
                 title={playing.title}
-                className="flex h-full w-full items-center justify-center"
+                className={cinema || shortsOpen ? "flex h-full w-full items-center justify-center" : "mobile-watch-player-host"}
                 onPointerDown={() => {
                   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                 }}
@@ -1598,7 +1598,7 @@ function MobilePlayerInfo({
     return (
       <div className="mobile-player-info relative w-full">
         <section
-          className="mobile-watch-info-card rounded-xl border border-white/10 bg-white/[0.045] p-3.5"
+          className="mobile-watch-info-card rounded-xl border border-white/10 bg-white/[0.045] p-3"
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
         >

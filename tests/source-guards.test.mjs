@@ -6,6 +6,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const gallery = readFileSync(path.join(root, "app/gallery.tsx"), "utf8");
 const mobile = readFileSync(path.join(root, "app/MobileView.tsx"), "utf8");
+const css = readFileSync(path.join(root, "app/globals.css"), "utf8");
 const player = readFileSync(path.join(root, "src/components/player/IkahiveUniversalPlayer.tsx"), "utf8");
 const platform = readFileSync(path.join(root, "app/platform.ts"), "utf8");
 const lock = readFileSync(path.join(root, "ARCHITECTURE_LOCK.md"), "utf8");
@@ -67,4 +68,13 @@ test("regular mobile player gets a dedicated screen and non-overlay action row",
   assert.match(mobile, /cinema \|\| \(stickyPlayer && !shortsOpen\) \? "hidden" : ""[\s\S]{0,100}aria-label="모바일 하단 메뉴"/);
   assert.match(mobile, /mobile-watch-info-card/);
   assert.match(mobile, /shorts-action-rail/);
+});
+
+
+test("regular mobile video pins its media and iframe to the 16:9 frame", () => {
+  assert.match(mobile, /mobile-watch-frame mobile-watch-video relative aspect-video/);
+  assert.match(mobile, /: "mobile-watch-media"/);
+  assert.match(mobile, /: "mobile-watch-player-host"/);
+  assert.match(css, /\.mobile-watch-screen \.mobile-watch-video \{[\s\S]*?aspect-ratio: 16 \/ 9;/);
+  assert.match(css, /\.mobile-watch-screen \.mobile-watch-player-host \.ikahive-universal-player:not\(\.is-shorts\) iframe \{\s*position: absolute;\s*inset: 0;\s*display: block;\s*width: 100%;\s*height: 100%;/);
 });
