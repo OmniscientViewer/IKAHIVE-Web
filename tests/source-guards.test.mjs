@@ -47,3 +47,31 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(mobile, /<div className="opacity-100">\s*<RegularCommentSection/);
   assert.match(gallery, /active\.isContentEditable/);
 });
+
+test("mobile web navigation closes the watch player before changing or reselecting a tab, without browser back", () => {
+  assert.match(mobile, /function handleTab[\s\S]*?if \(!androidApp && playing\)[\s\S]*?onClosePlayerForNavigation\(sameTab\);\s*if \(sameTab\) return;/);
+  assert.match(gallery, /onClosePlayerForNavigation=\{\(sameTab\) => \{\s*closePlayer\("replace"\);\s*restoreScrollRef.current = sameTab;/);
+});
+
+test("ordinary mobile web uses native YouTube fullscreen without the duplicate site control", () => {
+  assert.match(mobile, /const cinema = Boolean\(androidApp && stickyPlayer/);
+  assert.match(mobile, /\{androidApp && !shortsOpen \? \([\s\S]*?aria-label="전체화면"/);
+  assert.match(player, /allowFullScreen/);
+});
+
+test("optional Shorts menu hiding is shared by both web layouts and gated away from Android", () => {
+  const focus = readFileSync(path.join(root, "app/shorts-focus.tsx"), "utf8");
+  assert.match(gallery, /const webShortsActive = viewReady && !isAndroidApp/);
+  assert.match(gallery, /useShortsFocus\(webShortsActive\)/);
+  assert.match(mobile, /!androidApp && <ShortsHideMenuButton/);
+  assert.match(gallery, /webShortsActive && <ShortsHideMenuButton/);
+  assert.match(focus, /const HIDE_DELAY = 3000/);
+  assert.match(focus, /localStorage.setItem\(FOCUS_KEY, next \? "1" : "0"\)/);
+  assert.match(focus, /data-shorts-keep-open/);
+  assert.match(focus, /clearTimeout\(timer.current\)/);
+  assert.match(player, /shorts && shortsMenuHidden/);
+  assert.match(player, /aria-label="쇼츠 메뉴 다시 표시"/);
+  // The new menu state must not be part of the iframe key or URL.
+  assert.match(player, /key=\{\`\$\{videoId\}-\$\{activeJump\?\.nonce \?\? 0\}\`\}/);
+  assert.doesNotMatch(player.match(/const params = new URLSearchParams\([\s\S]*?const src =[^\n]+/)[0], /shortsMenuHidden/);
+});

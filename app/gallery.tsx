@@ -12,6 +12,7 @@ import {
 } from "../src/components/player/IkahiveUniversalPlayer";
 import { awardRecordCount, awardYears, matchesDate, searchLabel, type AwardType } from "./pc-premium";
 import { lockBodyScroll } from "./scroll-lock";
+import { useShortsFocus, ShortsHideMenuButton, ShortsFullscreenButton } from "./shorts-focus";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
@@ -2021,6 +2022,8 @@ export function Gallery({
   const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
   const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;
+  const webShortsActive = viewReady && !isAndroidApp && Boolean(playing && isShortsPlayback(playing) && (isMobileViewport || section === "shorts"));
+  const shortsFocus = useShortsFocus(webShortsActive);
   const month = pcPremium && year !== "all" ? pcMonth : "all";
   const pcScope = useMemo(() => ({ group: contentGroup, members: contentMembers, year, month, query }), [contentGroup, contentMembers, year, month, query]);
   useEffect(() => { setPcMonth("all"); }, [year, section]);
@@ -3765,6 +3768,8 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
+      shortsMenuHidden={webShortsActive && shortsFocus.hidden}
+      onRevealShortsMenu={shortsFocus.reveal}
       // Samsung's browser popup can compete with the in-page mini window.
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
@@ -3860,6 +3865,11 @@ export function Gallery({
         onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
+        onClosePlayerForNavigation={(sameTab) => {
+          closePlayer("replace");
+          restoreScrollRef.current = sameTab;
+        }}
+        shortsFocus={shortsFocus}
         onPrevVideo={() => playAdjacent(-1)}
         onNextVideo={() => playAdjacent(1)}
         canPlayPrev={canPlayPrev}
@@ -4362,18 +4372,24 @@ export function Gallery({
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (
           section === "shorts" && !shortsWidePlayer ? (
-            <div className="shorts-portrait-modal fixed inset-0 z-[9999] h-screen w-full overflow-hidden bg-[#05070A]">
-              <div className="absolute top-5 left-5 z-10 max-md:hidden">
+            <div className="shorts-portrait-modal fixed inset-0 z-[9999] h-screen w-full overflow-hidden bg-[#05070A]"
+              ref={webShortsActive ? shortsFocus.rootRef : undefined}
+              data-shorts-focus-hidden={webShortsActive && shortsFocus.hidden ? "true" : undefined}
+              onClickCapture={webShortsActive ? shortsFocus.handleClick : undefined}
+              onPointerMove={() => { if (!shortsFocus.hidden) shortsFocus.restartTimer(); }}
+            >
+              <div data-shorts-chrome className="absolute top-5 left-5 z-10 max-md:hidden">
                 <PlayerHomeLogo onClick={resetHomeFromLogo} />
               </div>
-              <div className="absolute top-5 right-5 z-10 max-md:hidden">
+              <div data-shorts-chrome className="absolute top-5 right-5 z-10 max-md:hidden">
                 <PlayerCloseButton onClick={() => closePlayer("back")} />
               </div>
-              <div className="absolute top-3 left-4 z-50 hidden max-md:block">
+              <div data-shorts-chrome className="absolute top-3 left-4 z-50 hidden max-md:block">
                 <PlayerHomeLogo onClick={resetHomeFromLogo} />
               </div>
               <button
                 type="button"
+                data-shorts-chrome
                 aria-label="쇼츠 닫기"
                 onClick={() => closePlayer("back")}
                 className="absolute top-4 right-4 z-[9998] hidden h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/70 text-[18px] font-semibold leading-none text-white max-md:flex"
@@ -4398,7 +4414,7 @@ export function Gallery({
                     {modalPlayer}
                   </div>
                 </div>
-                <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
+                <div data-shorts-chrome className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
                   <a
                     href={`https://www.youtube.com/watch?v=${playing.video_id}`}
                     target="_blank"
@@ -4492,10 +4508,11 @@ export function Gallery({
                   >
                     ↓
                   </button>
+                  {webShortsActive && <ShortsHideMenuButton focus={shortsFocus} onBeforeToggle={() => { setShortsDetailsOpen(false); setShortsCommentsOpen(false); }} />}
                 </div>
                 </div>
                 {shortsDetailsOpen ? (
-                <div className="shorts-side-details h-[560px] w-[360px] shrink-0 overflow-y-auto overscroll-contain max-md:h-[380px] max-md:w-[min(165px,calc((100vw-3.75rem)*0.465))] max-md:shrink max-md:rounded-xl max-md:border max-md:border-white/15 max-md:bg-[#0E1218] max-md:p-2.5 max-md:text-xs">
+                <div data-shorts-chrome data-shorts-keep-open className="shorts-side-details h-[560px] w-[360px] shrink-0 overflow-y-auto overscroll-contain max-md:h-[380px] max-md:w-[min(165px,calc((100vw-3.75rem)*0.465))] max-md:shrink max-md:rounded-xl max-md:border max-md:border-white/15 max-md:bg-[#0E1218] max-md:p-2.5 max-md:text-xs">
                   <PlayerInfoPanel
                     video={playing}
                     section={section}
@@ -4511,18 +4528,23 @@ export function Gallery({
                 ) : null}
                 </div>
                 {shortsCommentsOpen ? (
-                  <ShortsCommentDrawer
+                  <div data-shorts-chrome data-shorts-keep-open className="contents"><ShortsCommentDrawer
                     comments={videoComments.comments}
                     sessionId={videoComments.sessionId}
                     onAdd={videoComments.addComment}
                     onRemove={videoComments.removeComment}
                     onClose={() => setShortsCommentsOpen(false)}
-                  />
+                  /></div>
                 ) : null}
               </section>
+              {webShortsActive && <ShortsFullscreenButton focus={shortsFocus} />}
             </div>
           ) : (
             <div
+              ref={webShortsActive ? shortsFocus.rootRef : undefined}
+              data-shorts-focus-hidden={webShortsActive && shortsFocus.hidden ? "true" : undefined}
+              onClickCapture={webShortsActive ? shortsFocus.handleClick : undefined}
+              onPointerMove={webShortsActive ? () => { if (!shortsFocus.hidden) shortsFocus.restartTimer(); } : undefined}
               className={
                 section === "shorts"
                   ? "cinema-player-modal fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#05070A] px-4 py-8"
@@ -4536,7 +4558,7 @@ export function Gallery({
                     : `cinema-player-stack cinema-watch-layout mx-auto flex w-full max-w-[960px] flex-col ${pcPremium && pcWide ? "pc-premium-wide" : ""}`
                 }
               >
-                <div className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
+                <div data-shorts-chrome={webShortsActive ? "" : undefined} className={`${section === "shorts" ? "mb-3" : "mb-2.5"} flex w-full items-center justify-between`}>
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
@@ -4689,7 +4711,7 @@ export function Gallery({
                 )}
                 </div>
                 {section === "shorts" ? (
-                <div className="mt-3 w-full">
+                <div data-shorts-chrome className="mt-3 w-full">
                   {section === "shorts" ? (
                     <div className="space-y-3">
                   <div className="opacity-100">
@@ -4706,7 +4728,7 @@ export function Gallery({
                   </div>
                     <div
                       className={`flex flex-wrap items-center gap-2 transition-opacity duration-200 ${
-                        playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                        (webShortsActive && shortsFocus.enabled) || playerChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
                       }`}
                     >
                       <button
@@ -4784,20 +4806,22 @@ export function Gallery({
                       >
                         다음 영상 ›
                       </button>
+                      {webShortsActive && <ShortsHideMenuButton focus={shortsFocus} onBeforeToggle={() => setShortsCommentsOpen(false)} />}
                     </div>
                     {shortsCommentsOpen ? (
-                      <RegularCommentSection
+                      <div data-shorts-keep-open><RegularCommentSection
                         comments={videoComments.comments}
                         sessionId={videoComments.sessionId}
                         onAdd={videoComments.addComment}
                         onRemove={videoComments.removeComment}
-                      />
+                      /></div>
                     ) : null}
                     </div>
                   ) : null}
                 </div>
                 ) : null}
               </div>
+              {webShortsActive && <ShortsFullscreenButton focus={shortsFocus} />}
             </div>
           )
         ) : null}

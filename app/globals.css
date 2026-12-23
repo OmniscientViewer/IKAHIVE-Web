@@ -4035,3 +4035,37 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 .cinema-action-rail.pc-wide-action-rail { gap: clamp(6px, 1.1vh, 12px); }
 .cinema-action-rail.pc-wide-action-rail .player-fav-btn { width: clamp(36px, 5.5vh, 48px); height: clamp(36px, 5.5vh, 48px); }
 .cinema-action-rail.pc-wide-action-rail .player-fav-btn > svg { width: clamp(16px, 2.5vh, 22px); height: clamp(16px, 2.5vh, 22px); }
+
+/* Optional web Shorts focus mode: keep the player and its dimensions mounted. */
+[data-shorts-focus-hidden="true"] [data-shorts-chrome],
+[data-shorts-focus-hidden="true"] .shorts-status-overlay {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.ikh-shorts-fullscreen {
+  position: absolute;
+  z-index: 60;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ikh-shorts-fullscreen .ikh-player-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: rgb(20 23 32 / 70%);
+  border: 1px solid rgb(255 255 255 / 18%);
+}
+.ikh-shorts-fullscreen [role="status"] { max-width: 180px; font-size: 12px; color: white; background: #11131f; padding: 6px 8px; border-radius: 6px; }
+.mobile-shell:not([data-android-app]) .shorts-action-rail {
+  max-height: calc(100dvh - 112px);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.mobile-shell:not([data-android-app]) .shorts-action-rail > * { flex-shrink: 0; }
