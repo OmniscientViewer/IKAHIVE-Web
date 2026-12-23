@@ -157,15 +157,24 @@ export const IkahiveUniversalPlayer = forwardRef<
 
     const listen = () => {
       postYoutubeCommand(frame, "addEventListener", ["onStateChange"]);
+      postYoutubeCommand(frame, "addEventListener", ["onApiChange"]);
       postYoutubeCommand(frame, "playVideo");
     };
     frame.addEventListener("load", listen);
     listen();
 
+    let initialCaptionsReset = false;
     const onMessage = (event: MessageEvent) => {
       if (event.source !== frame.contentWindow) return;
       const payload = parseYoutubeMessage(event.data);
       if (!payload) return;
+
+      // Reset inherited YouTube caption preferences once per new iframe, not on resume.
+      if (!initialCaptionsReset && (payload.event === "onReady" || payload.event === "onApiChange" || (payload.event === "onStateChange" && payload.info === 1) || (payload.event === "infoDelivery" && typeof payload.info === "object" && payload.info?.playerState === 1))) {
+        initialCaptionsReset = true;
+        postYoutubeCommand(frame, "setOption", ["captions", "track", {}]);
+        postYoutubeCommand(frame, "unloadModule", ["captions"]);
+      }
 
       let state = lastStateRef.current;
       if (payload.event === "onStateChange" && typeof payload.info === "number") {
