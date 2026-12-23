@@ -36,7 +36,7 @@ import { memberNames, signatureColor, formatDate, formatDuration } from "./archi
 import { DescriptionParser } from "./DescriptionParser";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive } from "./archive-hub";
+import type { AwardsArchive, MvViews } from "./archive-hub";
 import { ListPager } from "./list-pager";
 import { SafeThumbnail } from "./SafeThumbnail";
 import {
@@ -152,6 +152,7 @@ export function MobileView({
   playerChromeVisible,
   playerHoverShield,
   awardsArchive,
+  mvViews,
   hubVideos,
   androidApp = false,
 }: {
@@ -237,6 +238,7 @@ export function MobileView({
   playerChromeVisible: boolean;
   playerHoverShield: boolean;
   awardsArchive: AwardsArchive;
+  mvViews: MvViews;
   hubVideos: Video[];
   androidApp?: boolean;
 }) {
@@ -1069,6 +1071,7 @@ export function MobileView({
         {section === "awards" ? (
             <AwardsArchiveView
               archive={awardsArchive}
+              mvViews={mvViews}
               videos={hubVideos}
               group={group}
               members={members}

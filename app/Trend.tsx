@@ -2,25 +2,26 @@
 import {useId,useState} from "react";
 import {usePulse} from "./sync-refresh";
 import "./trend.css";
+import type { MvPulseSeries } from "./mv-chart";
 
 const labels:Record<string,string>={mv:"뮤비 조회수",melon:"Melon",flo:"FLO",bugs:"Bugs",spotify:"Spotify",youtube:"YouTube Music"};
 function clock(ms:number,day=false){
   const d=new Date(ms+32400000).toISOString();
   return (day?d.slice(5,10)+" ":"")+d.slice(11,16);
 }
-export function Trend({group,music=false}:{group:string;music?:boolean}){
+export function Trend({group,music=false,seriesOverride}:{group:string;music?:boolean;seriesOverride?:MvPulseSeries[]}){
   const {series,error,now}=usePulse();
   const [platform,setPlatform]=useState(music?"mv":"melon");
   const [song,setSong]=useState("");
   const [range,setRange]=useState(60);
   const [cursor,setCursor]=useState<number|null>(null);
   const id=useId().replace(/:/g,"");
-  const rows=series.filter(x=>x.group===group && (x.source==="mv")===music);
+  const rows=(seriesOverride ?? series).filter(x=>x.group===group && (x.source==="mv")===music);
   const sources=Object.keys(labels).filter(k=>rows.some(x=>x.source===k));
   const source=sources.includes(platform)?platform:sources[0];
   const tracks=rows.filter(x=>x.source===source);
   const row=tracks.find(x=>x.title===song)??tracks[0];
-  if(!row) return <section className="ikh-trend">{error?"연결 지연 · 1분 후 다시 확인":now?"표시할 기록이 없어요":"기록 불러오는 중…"}</section>;
+  if(!row) return <section className="ikh-trend">{error?"연결 지연 · 1분 후 다시 확인":now||seriesOverride?"표시할 기록이 없어요":"기록 불러오는 중…"}</section>;
   const last=row.points[row.points.length-1];
   const points=row.points.filter(p=>p[0]>=last[0]-range*60000);
   const index=cursor===null?points.length-1:Math.min(points.length-1,cursor);
@@ -39,7 +40,7 @@ export function Trend({group,music=false}:{group:string;music?:boolean}){
   const reset=()=>setCursor(null);
   return <section className="ikh-trend" data-mode={music?"mv":"rank"} aria-label={music?"뮤비 조회수 추이":"음원 순위 추이"}>
     <header><strong>{music?"뮤비 조회수":"음원 순위"}</strong>
-      <small>{error?"연결 지연":now-last[0]>150000?"마지막 기록":"1분마다 확인"} · {clock(last[0],true)} KST</small></header>
+      <small>{error?"연결 지연":(!now||now-last[0]>150000)?"마지막 기록":"1분마다 확인"} · {clock(last[0],true)} KST</small></header>
     <div className="ikh-picks">
       {!music&&<select aria-label="음원 플랫폼" value={source} onChange={e=>{setPlatform(e.target.value);reset()}}>{sources.map(k=><option key={k} value={k}>{labels[k]}</option>)}</select>}
       <select aria-label="곡 선택" value={row.title} onChange={e=>{setSong(e.target.value);reset()}}>{tracks.map(t=><option key={t.title}>{t.title}</option>)}</select>

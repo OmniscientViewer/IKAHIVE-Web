@@ -12,7 +12,7 @@ import { awardRecordCount, awardYears, matchesDate, searchLabel, type AwardType 
 import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
-import type { AwardsArchive } from "./archive-hub";
+import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
@@ -1889,6 +1889,7 @@ export function Gallery({
   archiveCount,
   releaseNotes,
   awardsArchive,
+  mvViews,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1906,6 +1907,7 @@ export function Gallery({
   archiveCount: number;
   releaseNotes: ReleaseNotesData;
   awardsArchive: AwardsArchive;
+  mvViews: MvViews;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -2091,7 +2093,7 @@ export function Gallery({
   const facetMembers = usesContentScope(section) ? contentMembers : members;
   const facetGroup = usesContentScope(section) ? contentGroup : group;
   const yearOptions = useMemo(() => {
-    if (pcPremium && isHubSection(section)) return awardYears(awardsArchive, pcScope);
+    if (pcPremium && isHubSection(section)) return awardYears(awardsArchive, pcScope, mvViews);
     if (section === "contents" && contentBucket === "notice" && !bucketExclude) {
       return yearsFrom(notices.filter((notice) => videoInGroup(notice, contentGroup)));
     }
@@ -2132,7 +2134,7 @@ export function Gallery({
     facetGroup,
     pastPlaylist,
     playlistFilter,
-    pcPremium, awardsArchive, pcScope,
+    pcPremium, awardsArchive, pcScope, mvViews,
     shortsBucket,
   ]);
   const enabledContentBuckets = useMemo(() => {
@@ -3878,6 +3880,7 @@ export function Gallery({
         playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
         awardsArchive={awardsArchive}
+        mvViews={mvViews}
         hubVideos={uniqueContents}
         androidApp={isAndroidApp}
       />
@@ -4322,7 +4325,7 @@ export function Gallery({
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                   <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
+                    {isHubSection(section) ? "수상 기록 " : ""}총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
                   </p>
                 </div>
               </div>
@@ -4790,6 +4793,7 @@ export function Gallery({
         {isHubSection(section) && !playing && !viewingNotice ? (
             <AwardsArchiveView
               archive={awardsArchive}
+              mvViews={mvViews}
               pcScope={pcPremium ? pcScope : undefined}
               pcAwardType={pcAwardType}
               onPcAwardType={setPcAwardType}
