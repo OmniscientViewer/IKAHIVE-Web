@@ -109,12 +109,14 @@ test("constant and sparse series use compact modes with only the measured value 
  assert.match(css,/data-trend="flat"\] .ikh-graph-grid/);
 });
 
-test("mobile Chart & Awards is English and announcement is the final utility on both layouts",()=>{
+test("mobile Chart & Awards is English and web announcement is in the header",()=>{
  const mobile=read("app/MobileView.tsx"),desktop=read("app/gallery.tsx");
  assert.match(mobile,/label="Chart & Awards" lines=\{\["Chart &", "Awards"\]\}/);
  assert.doesNotMatch(mobile,/label="차트·수상"/);
  const bottom=mobile.slice(mobile.indexOf('className="mobile-bottom-bar'),mobile.indexOf('</nav>',mobile.indexOf('className="mobile-bottom-bar')));
- assert.match(bottom,/<UtilityTabButton active=\{false\} label="업데이트 내역" icon="notice" onClick=\{onOpenReleaseNotes\} \/>\s*<\/div>\s*<\/div>/);
+ assert.match(bottom,/\{androidApp \? <div className="mobile-bottom-utilities/);
+ assert.match(mobile,/\{!androidApp && <UtilityTabButton active=\{false\} label="업데이트 내역"/);
+ assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \|\| cinema/);
  const notice=desktop.indexOf('aria-label="업데이트 내역"');
  assert.ok(notice>desktop.lastIndexOf('className="console-count',notice));
  assert.ok(desktop.lastIndexOf('className="console-count',notice)>0);

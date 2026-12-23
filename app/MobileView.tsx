@@ -269,7 +269,7 @@ export function MobileView({
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const [miniId,setMiniId]=useState<string|null>(null);
   const [corner,setCorner]=useState(0);
-  const mini=Boolean(playing && !shortsOpen && miniId===playing.video_id);
+  const mini=Boolean(androidApp && playing && !shortsOpen && miniId===playing.video_id);
   const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
   const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
@@ -484,7 +484,7 @@ export function MobileView({
               }}
               mini={mini}
               onMove={()=>setCorner(c=>(c+1)%4)}
-              onToggle={shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
+              onToggle={!androidApp || shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
             />
           <div
@@ -706,7 +706,7 @@ export function MobileView({
                 disabled={!canPlayPrev}
                 className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
               >
-                ‹
+                {androidApp ? "‹" : "↑"}
                 <span className="fav-star-tip">이전 영상</span>
               </button>
               <button
@@ -717,7 +717,7 @@ export function MobileView({
                 disabled={!canPlayNext}
                 className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
               >
-                ›
+                {androidApp ? "›" : "↓"}
                 <span className="fav-star-tip">다음 영상</span>
               </button>
                 </>
@@ -860,6 +860,7 @@ export function MobileView({
                 </span>
               ) : null}
             </button>
+            {!androidApp && <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />}
           </div>
         </div>
         {searchOpen ? (
@@ -1236,11 +1237,11 @@ export function MobileView({
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
           </div>
-          <div className="mobile-bottom-utilities flex shrink-0 items-center">
+          {androidApp ? <div className="mobile-bottom-utilities flex shrink-0 items-center">
             <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
             <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
             <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
-          </div>
+          </div> : null}
         </div>
       </nav>
 
