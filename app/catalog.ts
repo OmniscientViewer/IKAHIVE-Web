@@ -129,18 +129,19 @@ export function loadCatalog(): CatalogItem[] {
   return mapLegacyCatalog();
 }
 
+const PERSONAL_CHANNELS: Record<string,string> = {"가을의 온도":"가을","따라해볼레이":"레이"};
 export function catalogContents(items: CatalogItem[]): ContentVideo[] {
   return items
     .filter((item) => item.type === "contents" || item.type === "shorts")
     .map((item) => ({
       date: item.date ?? item.published_at,
       title: item.title,
-      member: item.member ?? (item.members.length > 0 ? item.members.join(", ") : null),
+      member: item.group === "IVE" && item.channel && PERSONAL_CHANNELS[item.channel.trim()] ? [...new Set([PERSONAL_CHANNELS[item.channel.trim()], ...(item.member ?? item.members.join(", ")).split(/[,/·]+/).map(s=>s.trim()).filter(Boolean)])].join(", ") : item.member ?? (item.members.length > 0 ? item.members.join(", ") : null),
       group: item.group,
       video_id: item.video_id ?? item.id,
       duration: item.duration ?? null,
       thumbnail_url: item.thumbnail_url ?? item.thumbnail,
-      category: item.category ?? (item.group === "KiiiKiii" ? "Kiiiword" : "IVE'S WEEK"),
+      category: item.group === "IVE" && item.channel && PERSONAL_CHANNELS[item.channel.trim()] ? item.channel.trim() : item.category ?? (item.group === "KiiiKiii" ? "Kiiiword" : "IVE'S WEEK"),
       bucket: item.bucket ?? null,
       published_at: item.published_at,
       description: item.description ?? item.content ?? null,

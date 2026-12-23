@@ -1049,7 +1049,7 @@ export function MobileView({
             ))}
           </div>
         ) : null}
-        {section === "contents" && categoryShelf ? (
+        {(section === "contents" || section === "shorts") && categoryShelf ? (
           <CategoryShelf
             data={categoryShelf}
             active={

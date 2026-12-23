@@ -53,8 +53,10 @@ YT = "http://www.youtube.com/xml/schemas/2015"
 MEDIA = "http://search.yahoo.com/mrss/"
 NS = {"atom": ATOM, "yt": YT, "media": MEDIA}
 
-# Resolved once so each run only downloads the three RSS documents.
+# Resolved official channel IDs; original channels preserved.
 CHANNELS = (
+    {"handle":"@gaeul_mood","channel_id":"UCEfXdXf6rDt-X59JjrpeenA","group":"IVE","kind":"personal","series":"가을의 온도","member":"가을"},
+    {"handle":"@Follow_Rei","channel_id":"UC4ZF3-w9ENwXTczPPZG6fng","group":"IVE","kind":"personal","series":"따라해볼레이","member":"레이"},
     {
         "handle": "@IVEstarship",
         "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
@@ -460,6 +462,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         return "videos", record
 
     group = channel["group"]
+    if channel["kind"] == "personal":
+        return "contents", {"date":published,"published_at":published,"title":title,"member":channel["member"],"group":"IVE","category":channel["series"],"video_id":entry["video_id"],"duration":duration,"thumbnail_url":thumbnail,"description":description if isinstance(description,str) else "", "channel":channel["series"],"bucket":"Original Contents"}
     member, resolved_group, group_live = member_fields(title, description, group)
     if is_official_live(player, title):
         broadcast = micro.get("liveBroadcastDetails") or {}

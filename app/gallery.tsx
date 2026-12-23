@@ -1140,6 +1140,7 @@ const VARIETY_SHOW =
 const VARIETY_GENERIC = /예능|라디오/i;
 
 export function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
+  if (video.group === "IVE" && ["가을의 온도", "따라해볼레이"].includes(video.channel?.trim() ?? "")) return "original";
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
   if (stored) return stored;
   if (video.category.trim().toLowerCase() === "notice" || video.bucket === "Notice") return "official";
@@ -1274,7 +1275,7 @@ const FIRST_TIER_BY_BUCKET: Record<Exclude<ContentBucket, "all">, string[]> = {
   stage: ["IVE STAGE", "KK'stage", "KBS WORLD TV", "Mnet K-POP", "KBS Kpop", "MBCkpop"],
   cover: ["IVE SPECIAL CLIP", "DIVE INTO IVE", "IVE STAGE", "KiiiPlay", "KBS Kpop", "KBS WORLD TV"],
   concert: ["IVE STAGE", "IVE", "IVE SPECIAL CLIP", "KK'stage", "Golden Disc", "KCON official"],
-  original: ["IVE SPECIAL CLIP", "IVE ON", "KiiiPoiiint", "1,2,3 IVE", "IVE LOG", "키키팡팡"],
+  original: ["가을의 온도", "따라해볼레이", "IVE SPECIAL CLIP", "IVE ON", "KiiiPoiiint", "1,2,3 IVE", "IVE LOG", "키키팡팡"],
   variety: ["IVE SPECIAL CLIP", "IVE STAGE", "JTBC Voyage", "샾잉 #ing", "디글 :Diggle", "it's Live"],
   official: ["IVE", "KiiiKiii", "STARSHIP", "MV", "DANCE ARCHIVE", "KBS Kpop"],
   notice: ["IVE", "KiiiKiii"],
@@ -1310,6 +1311,7 @@ function shelfSectionTitle(
   name: string,
   contents: ContentVideo[],
 ): string {
+  if (["가을의 온도", "따라해볼레이"].includes(name)) return "멤버 개인 채널";
   if (bucket === "notice" || OFFICIAL_CHANNEL_NAMES.has(name)) {
     return "공식 채널";
   }
@@ -1393,6 +1395,12 @@ export function buildCategoryShelf(
     overflowCount: overflow.length,
     sections: [...sectionMap.entries()].map(([title, items]) => ({ title, items })),
   };
+}
+
+function personalSeriesShelf(rows: ContentVideo[], group: GroupFilter): CategoryShelfData | null {
+  if (group === "KiiiKiii") return null;
+  const firstTier: CategoryShelfItem[] = ["가을의 온도","따라해볼레이"].map(name => ({name,group:"IVE" as const,count:rows.filter(v=>v.group==="IVE"&&v.channel?.trim()===name).length})).filter(v=>v.count>0);
+  return firstTier.length ? {firstTier,overflowCount:0,sections:[]} : null;
 }
 
 export function CategoryShelf({
@@ -2203,10 +2211,12 @@ export function Gallery({
   );
   const categoryShelf = useMemo(
     () =>
-      section === "contents" && contentBucket !== "all" && !bucketExclude
-        ? buildCategoryShelf(officialContents, notices, contentGroup, contentBucket)
-        : null,
-    [section, contentBucket, bucketExclude, officialContents, notices, contentGroup],
+      section === "shorts" && !bucketExclude && shortsBucket === "all"
+        ? personalSeriesShelf(officialShorts, contentGroup)
+        : section === "contents" && !bucketExclude
+          ? contentBucket === "all" ? personalSeriesShelf(officialContents, contentGroup) : buildCategoryShelf(officialContents, notices, contentGroup, contentBucket)
+          : null,
+    [section, contentBucket, shortsBucket, bucketExclude, officialContents, officialShorts, notices, contentGroup],
   );
 
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);

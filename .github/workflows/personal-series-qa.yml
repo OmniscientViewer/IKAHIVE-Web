@@ -1,0 +1,33 @@
+name: Personal series archive QA
+on:
+  push:
+    branches: [feat/personal-series-archive]
+permissions:
+  contents: write
+jobs:
+  seed-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python seed_personal_series.py
+      - run: |
+          python - <<'PY'
+          import json
+          c=json.load(open('contents.json')); a=json.load(open('catalog.json'))
+          assert len({v['id'] for v in a})==len(a)
+          for name in ('가을의 온도','따라해볼레이'):
+              rows=[v for v in c if v.get('channel')==name]
+              assert rows, name
+              print(name,len(rows))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contents.json catalog.json
+          git diff --cached --quiet || (git commit -m "Import verified member channel episodes without duplicate IDs" && git push)
+      - run: npm ci
+      - run: npm run build
