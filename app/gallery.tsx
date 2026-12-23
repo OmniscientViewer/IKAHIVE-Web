@@ -3651,6 +3651,7 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
+      legacyAndroidShortsControls={isAndroidApp}
       // Samsung's browser popup can compete with the in-page mini window.
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.

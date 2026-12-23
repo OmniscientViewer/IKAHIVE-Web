@@ -55,5 +55,7 @@ jobs:
         run: npm run data:status
       - name: Typecheck, regression tests and production build
         run: npm run build
-      - name: Test production HTTP response for three user agents
+      - name: Test production HTTP and Shorts controls for three user agents
+        env:
+          IKAHIVE_SHORTS_BROWSER_CHECK: "1"
         run: npm run test:http

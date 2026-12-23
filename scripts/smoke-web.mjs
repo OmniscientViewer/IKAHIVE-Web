@@ -83,7 +83,10 @@ try {
     assert.match(body, /brand-icon\?size=64/);
     results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body) });
   }
-  console.log(JSON.stringify({ ok: true, manifest: "verified", profiles: results, browserRendering: "not tested" }, null, 2));
+  const shortsBrowser = process.env.IKAHIVE_SHORTS_BROWSER_CHECK === "1"
+    ? await (await import("../tests/shorts-controls-browser.mjs")).verifyShortsControls(base)
+    : null;
+  console.log(JSON.stringify({ ok: true, manifest: "verified", profiles: results, browserRendering: shortsBrowser ? "Shorts controls verified" : "not tested", shortsBrowser }, null, 2));
 } catch (error) {
   console.error("Web HTTP smoke failed:", error.message, "\n", serverLog);
   process.exitCode = 1;
