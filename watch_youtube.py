@@ -53,7 +53,7 @@ YT = "http://www.youtube.com/xml/schemas/2015"
 MEDIA = "http://search.yahoo.com/mrss/"
 NS = {"atom": ATOM, "yt": YT, "media": MEDIA}
 
-# Resolved once so each run only downloads the three RSS documents.
+# Resolved channel IDs. Personal channels use the same RSS watcher.
 CHANNELS = (
     {
         "handle": "@IVEstarship",
@@ -67,6 +67,22 @@ CHANNELS = (
         "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
         "group": "KiiiKiii",
         "kind": "official",
+    },
+    {
+        "handle": "@gaeul_mood",
+        "channel_id": "UCEfXdXf6rDt-X59JjrpeenA",
+        "group": "IVE",
+        "kind": "official",
+        "personal_member": "가을",
+        "personal_series": "가을의 온도",
+    },
+    {
+        "handle": "@Follow_Rei",
+        "channel_id": "UC4ZF3-w9ENwXTczPPZG6fng",
+        "group": "IVE",
+        "kind": "official",
+        "personal_member": "레이",
+        "personal_series": "따라해볼레이",
     },
     {
         "handle": "@Omniscient_Viewpoint",
@@ -461,6 +477,14 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
 
     group = channel["group"]
     member, resolved_group, group_live = member_fields(title, description, group)
+    personal_member = channel.get("personal_member")
+    personal_series = channel.get("personal_series")
+    if personal_member and personal_series:
+        # A verified owner channel is a stronger signal than incidental guest names.
+        member = format_members(merge_members([personal_member], extract_members(title, group), extract_members(description, group)))
+        resolved_group = resolved_group or "IVE"
+        group_live = False
+        channel_name = personal_series
     if is_official_live(player, title):
         broadcast = micro.get("liveBroadcastDetails") or {}
         return "youtube_lives", {
@@ -480,7 +504,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "title": title,
         "member": member,
         "group": resolved_group,
-        "category": infer_category(group, title),
+        "category": personal_series or infer_category(group, title),
         "video_id": entry["video_id"],
         "duration": duration,
         "thumbnail_url": thumbnail,
@@ -489,6 +513,12 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     }
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
+    if personal_series:
+        record["bucket"] = "Original Contents"
+        record["category"] = personal_series
+        record["channel"] = personal_series
+        record["member"] = member
+        record["group"] = resolved_group
     if blocked_wonyoung_record(record):
         return None
     return "contents", record

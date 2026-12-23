@@ -1,18 +1,138 @@
-.ikh-trend{--tone:#68eed6;min-width:0;background:linear-gradient(135deg,#21253c,#151829);border:1px solid #ffffff18;border-radius:22px;color:#f6f8ff;padding:clamp(14px,3vw,25px);font-variant-numeric:tabular-nums}
-.ikh-trend[data-mode=rank]{--tone:#bda6ff}
-.ikh-trend :is(header,footer,nav,.ikh-picks,.ikh-value){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.ikh-trend small{font-size:12px;color:#c0c8df}
-.ikh-trend select{min-width:0;flex:1;width:100%;background:#30354b;color:white;border-radius:12px;border:1px solid #ffffff1e;padding:0 9px;height:44px;font-size:14px;text-overflow:ellipsis}
-.ikh-trend select:first-child:not(:only-child){flex:0 1 37%}
-.ikh-picks{margin:15px 0}
-.ikh-value b{font-size:clamp(23px,5vw,35px);letter-spacing:-.04em}
-.ikh-value span{font-size:13px;color:var(--tone)}
-.ikh-plot{position:relative;height:clamp(110px,23vw,185px);margin:9px 3px;color:var(--tone)}
-.ikh-plot svg,.ikh-plot input{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.ikh-plot i{position:absolute;background:currentColor;box-shadow:0 0 0 6px #ffffff14;border-radius:50%;width:10px;height:10px;transform:translate(-50%,-50%)}
+.ikh-trend{--tone:#77e8c6;--muted:#9ba7be;min-width:0;background:#171c2b;border:1px solid #ffffff12;border-radius:18px;color:#f1f5ff;padding:clamp(12px,2.4vw,24px);font-variant-numeric:tabular-nums}
+.ikh-trend[data-mode=mv]{--tone:#9cc9ff}
+.ikh-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ikh-heading h3{font-size:clamp(16px,2vw,21px);font-weight:760;line-height:1.2;margin:0 0 4px}
+.ikh-trend small{font-size:11px;color:var(--muted);line-height:1.35}
+.ikh-status{font-size:11px;display:flex;align-items:center;gap:5px;color:var(--muted);white-space:normal}
+.ikh-status i{width:6px;height:6px;border-radius:50%;background:var(--tone);flex:none}
+.ikh-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px;gap:6px;margin-top:16px;padding-bottom:3px}
+.ikh-platforms button,.ikh-periods button{font-weight:650;font-size:12px;min-height:36px;border:1px solid transparent;border-radius:8px;color:var(--muted);white-space:nowrap}
+.ikh-platforms button{display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:40px;padding:6px 8px;background:#202638}
+.ikh-platforms button svg{width:18px;height:18px;flex:none}
+.ikh-platforms button span{min-width:0;text-align:center;white-space:normal;line-height:1.2}
+.ikh-platforms button[aria-pressed=true],.ikh-periods button[aria-pressed=true]{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 38%,transparent);background:color-mix(in srgb,var(--tone) 10%,#171c2b)}
+.ikh-selected{display:flex;align-items:center;gap:12px;padding:17px 0 12px;min-width:0}
+.ikh-cover{display:flex;align-items:center;justify-content:center;background:#293348;color:var(--muted);width:42px;aspect-ratio:1;flex:none;overflow:hidden;border-radius:6px;font-size:20px}
+.ikh-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.ikh-selected>.ikh-cover{width:clamp(48px,6vw,64px);border-radius:9px}
+.ikh-selected-copy{flex:1;min-width:0;display:grid;gap:3px}
+.ikh-selected-copy strong{font-size:clamp(15px,2.1vw,22px);font-weight:760;overflow-wrap:anywhere}
+.ikh-selected-copy small{overflow-wrap:anywhere}
+.ikh-selected-value{text-align:right;display:grid;gap:2px;min-width:0}
+.ikh-selected-value b{font-size:clamp(19px,3.2vw,34px);font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere;line-height:1.15}
+.ikh-change{font-size:12px;font-weight:650;white-space:nowrap;text-align:right}
+.ikh-change.is-up{color:#ff949b}.ikh-change.is-down{color:#86aefa}.ikh-change.is-flat{color:var(--muted)}
+.ikh-periods{display:flex;justify-content:flex-end;gap:4px;border-bottom:1px solid #ffffff0b;padding-bottom:11px;margin-top:2px}
+.ikh-periods button{padding:0 12px;min-height:31px}
+.ikh-graph{padding:13px 12px 8px 0;min-width:0}
+.ikh-graph-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:11px;font-size:11px;color:var(--muted)}
+.ikh-graph-head strong{color:var(--tone);font-size:14px;margin-left:5px}
+.ikh-graph-head small{display:flex;align-items:center;gap:6px}
+.ikh-graph-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:clamp(150px,20vw,216px) 18px;column-gap:10px;row-gap:9px;align-items:stretch}
+.ikh-y-axis{position:relative;min-width:35px;width:max-content;display:grid;justify-items:end;color:var(--muted);font-size:11px;line-height:1;align-self:stretch}
+.ikh-y-axis span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.ikh-trend[data-mode=mv] .ikh-y-axis{width:64px}
+.ikh-plot{position:relative;color:var(--tone);min-width:0;isolation:isolate}
+.ikh-plot svg,.ikh-plot input{position:absolute;inset:0;width:100%;height:100%;overflow:visible;margin:0}
+.ikh-gridline{position:absolute;left:0;right:0;border-top:1px solid #ffffff19;z-index:-1}
+.ikh-line-solid{stroke-width:3;opacity:1}
+.ikh-line-gap{stroke-width:2.2;stroke-dasharray:6 5;opacity:.78}
+.ikh-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);pointer-events:none}
+.ikh-crosshair{position:absolute;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,currentColor 60%,transparent);pointer-events:none}
+.ikh-marker{position:absolute;width:10px;height:10px;border:2px solid #171c2b;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px currentColor;transform:translate(-50%,-50%);pointer-events:none}
 .ikh-plot input{opacity:0;cursor:crosshair;touch-action:pan-y}
-.ikh-plot:focus-within{outline:2px solid var(--tone)}
-.ikh-plot small{position:absolute;bottom:12%;width:100%;text-align:center}
-.ikh-trend nav{background:#101324;border-radius:14px;margin-top:14px;padding:4px;gap:2px}
-.ikh-trend nav button{flex:1;min-height:44px;border-radius:11px;font-size:13px;color:#cbd3ec}
-.ikh-trend button[aria-pressed=true]{background:var(--tone);color:#101324;font-weight:750}
+.ikh-plot:focus-within{outline:2px solid var(--tone);outline-offset:4px}
+.ikh-x-axis{position:relative;grid-column:2;font-size:11px;color:var(--muted);white-space:nowrap}
+.ikh-x-axis>span{position:absolute;top:0}
+.ikh-graph-note{display:flex;justify-content:space-between;align-items:center;gap:6px 15px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:8px 0 0}
+.ikh-line-legend{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center}
+.ikh-line-legend>span{display:inline-flex;gap:5px;align-items:center}
+.ikh-line-legend i{display:inline-block;width:17px;border-top:2px solid var(--tone);border-radius:2px}
+.ikh-line-legend .ikh-legend-gap{border-top-style:dashed;opacity:.8}
+.ikh-period-change{color:var(--muted);font-size:10px}
+.ikh-empty{padding:18px 0;color:var(--muted);font-size:13px}
+.ikh-list-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,.56fr) minmax(55px,.24fr);gap:9px;padding:10px 8px 7px;border-top:1px solid #ffffff0c;margin-top:10px;font-size:11px;color:var(--muted)}
+.ikh-list-heading span:not(:first-child){text-align:right}
+.ikh-trend[data-mode=mv] .ikh-list-heading{grid-template-columns:minmax(0,1fr) minmax(106px,.62fr) minmax(56px,.25fr) 32px}
+.ikh-track-list{display:grid;gap:3px;list-style:none;padding:0;margin:0}
+.ikh-track-list li{display:flex;align-items:stretch;border:1px solid transparent;border-radius:9px;min-width:0;background:#1c2232}
+.ikh-track-list li.is-selected{background:color-mix(in srgb,var(--tone) 7%,#1c2232);border-color:color-mix(in srgb,var(--tone) 35%,transparent)}
+.ikh-song-row{display:grid;grid-template-columns:22px 42px minmax(0,1fr) minmax(85px,.65fr) minmax(55px,.28fr);gap:9px;align-items:center;text-align:left;flex:1;min-width:0;padding:7px 8px;border-radius:8px}
+.ikh-trend[data-mode=mv] .ikh-song-row{grid-template-columns:22px 42px minmax(0,1fr) minmax(106px,.76fr) minmax(56px,.31fr)}
+.ikh-song-row:hover{background:#ffffff07}
+.ikh-song-row:focus-visible,.ikh-platforms button:focus-visible,.ikh-periods button:focus-visible,.ikh-song-play :is(button,a):focus-visible{outline:2px solid var(--tone);outline-offset:-2px}
+.ikh-rank-number{font-size:16px;color:#cdd5e5;font-weight:760;text-align:center}
+.ikh-track-list li.is-selected .ikh-rank-number{color:var(--tone)}
+.ikh-song-name,.ikh-song-value{display:grid;gap:2px;min-width:0}
+.ikh-song-name strong,.ikh-song-value strong{font-size:13px;overflow-wrap:anywhere;line-height:1.3}
+.ikh-song-name small,.ikh-song-value small{font-size:10px;overflow-wrap:anywhere}
+.ikh-song-value{text-align:right}
+.ikh-song-play{display:flex;align-items:center;justify-content:center;flex:0 0 32px}
+.ikh-song-play :is(button,a){min-width:30px;min-height:32px}
+@media(max-width:640px){
+  .ikh-trend{padding:13px 11px}
+  .ikh-heading{gap:5px}
+  .ikh-periods{justify-content:space-between}
+  .ikh-periods button{flex:1;padding:0 5px}
+  .ikh-platforms button{padding:5px 4px;font-size:11px;gap:4px}
+  .ikh-graph{padding-right:6px}
+  .ikh-trend[data-mode=mv] .ikh-y-axis{width:57px}
+  .ikh-list-heading{display:none}
+  .ikh-song-row,.ikh-trend[data-mode=mv] .ikh-song-row{grid-template-columns:18px 37px minmax(0,1fr) minmax(68px,auto);column-gap:6px;row-gap:3px;padding:7px 6px}
+  .ikh-song-row .ikh-cover{width:37px;grid-row:1 / 3}
+  .ikh-rank-number{grid-row:1 / 3;font-size:14px}
+  .ikh-song-name{grid-column:3;grid-row:1 / 3}
+  .ikh-song-value{grid-column:4;grid-row:1}
+  .ikh-song-row>.ikh-change{grid-column:4;grid-row:2;font-size:10px}
+  .ikh-song-value strong{font-size:12px}
+  .ikh-song-value small{font-size:9px}
+  .ikh-song-play{flex-basis:30px}
+  .ikh-selected{gap:8px}
+  .ikh-selected-value b{font-size:clamp(16px,4.9vw,24px)}
+}
+
+.ikh-trend[data-mode=mv] .ikh-y-axis.is-exact{width:88px}
+@media(max-width:640px){.ikh-trend[data-mode=mv] .ikh-y-axis.is-exact{width:72px;font-size:9px}}
+
+@media(max-width:640px){
+ .ikh-x-axis>span:not(.is-mobile-tick){display:none}
+ .ikh-graph-grid{grid-template-rows:148px 16px}
+ .ikh-x-axis{font-size:10px}
+ .ikh-graph-note{font-size:10px}
+ .ikh-line-solid{stroke-width:2.5}
+ .ikh-line-gap{stroke-width:2}
+}
+@media(max-width:430px){
+ .ikh-x-axis.is-cross-day>span:not(:first-child):not(:last-child){display:none}
+}
+
+@media(max-width:460px){.ikh-platforms button{flex-direction:column;gap:3px;min-height:48px;padding:4px 2px;font-size:10px}.ikh-platforms button svg{width:16px;height:16px}}
+
+/* A stable chart is a readable sparkline, without unobserved upper/lower ranks. */
+.ikh-trend-summary {display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.ikh-trend-summary strong{margin-left:0;color:#d9e4f4;font-size:12px;font-weight:720}
+.ikh-trend-summary .ikh-change{font-size:11px}
+.ikh-graph[data-trend="flat"] .ikh-graph-grid,
+.ikh-graph[data-trend="single"] .ikh-graph-grid{grid-template-rows:48px 16px;row-gap:5px}
+.ikh-graph[data-trend="flat"] .ikh-plot,
+.ikh-graph[data-trend="single"] .ikh-plot{background:linear-gradient(90deg,#ffffff02,#ffffff06);border-radius:6px}
+.ikh-graph[data-trend="flat"] .ikh-y-axis span,
+.ikh-graph[data-trend="single"] .ikh-y-axis span{color:var(--tone);font-weight:750}
+.ikh-graph[data-trend="flat"] .ikh-marker,
+.ikh-graph[data-trend="single"] .ikh-marker{width:8px;height:8px}
+.ikh-graph[data-trend="flat"] .ikh-graph-note,
+.ikh-graph[data-trend="single"] .ikh-graph-note{margin-top:4px}
+@media(max-width:640px){
+ .ikh-graph[data-trend="changing"] .ikh-graph-grid{grid-template-rows:132px 16px}
+ .ikh-graph[data-trend="flat"] .ikh-graph-grid,
+ .ikh-graph[data-trend="single"] .ikh-graph-grid{grid-template-rows:39px 15px;row-gap:4px}
+ .ikh-graph-head{margin-bottom:10px}
+ .ikh-trend-summary strong{font-size:11px}
+}
+
+.ikh-audio-list-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff0d;margin-top:8px;padding:10px 1px 6px;color:#d9e4f4}
+.ikh-audio-list-summary strong{font-size:12px;font-weight:700}
+.ikh-audio-list-summary+.ikh-list-heading{margin-top:0;border-top:0;padding-top:3px}
+.ikh-track-list li[data-unranked="true"] .ikh-rank-number,.ikh-track-list li[data-unranked="true"] .ikh-song-value strong{color:var(--muted)}
+.ikh-selected-value .ikh-unranked-value{font-size:clamp(16px,2.4vw,21px);color:var(--muted)}
+.ikh-no-rank{padding:12px 0;border-top:1px solid #ffffff0d;margin-top:6px}

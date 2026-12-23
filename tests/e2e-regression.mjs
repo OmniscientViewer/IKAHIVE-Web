@@ -15,7 +15,7 @@ async function openHome(page, profile) {
   await page.goto(BASE);
   await page.waitFor("Boolean(document.querySelector('[role=tab][data-tab=contents]'))", 30000);
   await page.waitFor(
-    "Boolean(document.querySelector('.video-card, .archive-list-card, .mobile-shell, [data-tab=music]'))",
+    "Boolean(document.querySelector('.video-card, .archive-list-card, .mobile-shell, [data-tab=awards]'))",
     30000,
   );
 }
@@ -51,10 +51,10 @@ async function runProfile(profile) {
   try {
     await openHome(page, profile);
     const home = await snapshot(page);
-    assert.deepEqual(home.tabs, ["contents", "shorts", "youtube", "berriz", "music", "awards"]);
+    assert.deepEqual(home.tabs, ["contents", "shorts", "youtube", "berriz", "awards"]);
     results.push({ step: "home", ...home });
 
-    for (const tab of ["contents", "shorts", "youtube", "berriz", "music", "awards"]) {
+    for (const tab of ["contents", "shorts", "youtube", "berriz", "awards"]) {
       await clickTab(page, tab);
       await page.waitFor("document.body.innerText.length > 20");
       const state = await snapshot(page);

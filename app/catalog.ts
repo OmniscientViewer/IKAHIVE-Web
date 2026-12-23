@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { loadArchiveContents } from "./contents";
 import type { ContentVideo, NoticePost, Video } from "./archive-types";
+import { PERSONAL_PLAYLISTS } from "./personal-playlists";
 import { loadArchiveNotices } from "./notices";
 import { loadYoutubeLives } from "./youtube-sync";
 
@@ -118,15 +119,58 @@ function mapLegacyCatalog(): CatalogItem[] {
   return items;
 }
 
+// Personal channels use a separate additive snapshot; never rewrite the archive
+// based on a failed or incomplete network scan. IDs remain the deduplication key.
+function withPersonalContents(items: CatalogItem[]): CatalogItem[] {
+  try {
+    const raw = JSON.parse(readFileSync(path.join(process.cwd(), "data", "personal-contents.json"), "utf8")) as (ContentVideo & { channel_id: string })[];
+    if (!Array.isArray(raw)) return items;
+    const byId = new Map(items.map(item => [item.id, item]));
+    // Existing records already attributed to the exact official channel keep their
+    // original dates, titles, guest members and IDs. Restore the channel owner's
+    // IVE scope without dropping any KiiiKiii guest appearance.
+    for (const item of items) {
+      const source = PERSONAL_PLAYLISTS.find(s => s.name === item.channel);
+      if (!source || (item.type !== "contents" && item.type !== "shorts")) continue;
+      const members = [...new Set([source.member, ...item.members])];
+      const groups = [...new Set(["IVE", ...(item.group ?? "").split(",").map(g => g.trim()).filter(Boolean)])];
+      byId.set(item.id, {...item, group:groups.join(", "), member:members.join(", "), members,
+        category:source.name, bucket:"Original Contents",
+        playlists:[...new Set([...(item.playlists ?? []), source.name])]});
+    }
+    for (const video of raw) {
+      const source = PERSONAL_PLAYLISTS.find(item => item.channelId === video?.channel_id);
+      if (!source || !/^[A-Za-z0-9_-]{11}$/.test(video.video_id) || typeof video.title !== "string" || !video.title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(video.date ?? "")) continue;
+      const prior = byId.get(video.video_id);
+      if (prior && prior.type !== "contents" && prior.type !== "shorts") continue;
+      const ownedMembers = [...new Set([source.member, ...(prior?.members ?? []), ...membersOf(video.member)])];
+      const canonical = fromVideo({
+        ...video,
+        group: [...new Set(["IVE", ...(prior?.group ?? "").split(",").map(g => g.trim()).filter(Boolean)])].join(", "),
+        member: ownedMembers.join(", "),
+        channel: source.name,
+        category: source.name,
+        bucket: "Original Contents",
+        thumbnail_url: `https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`,
+        playlists: [...new Set([...(prior?.playlists ?? []), ...(video.playlists ?? []), source.name])],
+        description: video.description || prior?.description || null,
+        duration: video.duration ?? prior?.duration ?? null,
+      } as ContentVideo, video.shorts ? "shorts" : "contents", source.name);
+      byId.set(video.video_id, {...prior, ...canonical});
+    }
+    return [...byId.values()];
+  } catch { return items; }
+}
+
 export function loadCatalog(): CatalogItem[] {
   const filePath = path.join(process.cwd(), "catalog.json");
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CatalogItem[];
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    if (Array.isArray(parsed) && parsed.length > 0) return withPersonalContents(parsed);
   } catch {
     /* fall back to the preserved archive files */
   }
-  return mapLegacyCatalog();
+  return withPersonalContents(mapLegacyCatalog());
 }
 
 export function catalogContents(items: CatalogItem[]): ContentVideo[] {

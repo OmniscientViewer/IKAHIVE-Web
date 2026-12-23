@@ -7,6 +7,62 @@
   },
   "releases": [
     {
+      "version": "2026.12.23-web-slim",
+      "title": "서비스 구조 간소화 및 개인 콘텐츠 강화",
+      "period": "2026.12.23",
+      "sections": [
+        {
+          "heading": "PC 및 모바일 웹",
+          "items": [
+            {
+              "label": "",
+              "text": "Music 독립 서비스 운영 종료 및 5대 메뉴 재구성"
+            },
+            {
+              "label": "",
+              "text": "메뉴 아이콘 및 간격 균등화"
+            },
+            {
+              "label": "",
+              "text": "Chart & Awards 및 기존 음원 차트 유지"
+            },
+            {
+              "label": "",
+              "text": "Music의 공식 M/V 누적 조회수와 증감·추이 기능을 Chart & Awards로 편입"
+            },
+            {
+              "label": "",
+              "text": "음원·M/V 꺾은선 그래프 및 대표곡 앨범 커버 목록 개선 (Melon·YouTube Music·Spotify 3개 로고 탭)"
+            },
+            {
+              "label": "",
+              "text": "음원 대표곡 목록 확대 및 실제 순위·과거 기록·순위 미확인 구분"
+            },
+            {
+              "label": "",
+              "text": "변동 없는 그래프 압축 표시, Chart & Awards 영문 표기 및 업데이트 아이콘 우측 정렬"
+            },
+            {
+              "label": "",
+              "text": "사이트 제목 색상을 활용한 웹 파비콘·설치 아이콘 개선"
+            },
+            {
+              "label": "",
+              "text": "가을·레이 기존 재생목록에 가을의 온도·따라해볼레이 연결"
+            },
+            {
+              "label": "",
+              "text": "공식 공개일·검색 키워드·영상 ID 기반 썸네일 보강"
+            },
+            {
+              "label": "",
+              "text": "기존 음악 데이터 백업 및 보존"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "2026.12.23",
       "title": "PC Premium Archive Experience 1.0",
       "period": "2026.12.23",

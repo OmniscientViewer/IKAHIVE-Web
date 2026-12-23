@@ -48,7 +48,7 @@ export type NoticePost = {
   published_at?: string | null;
 };
 
-export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "music" | "awards";
+export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "awards";
 export type RecentAtMap = Record<string, number>;
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
 export type SortOrder = "newest" | "oldest";

@@ -1,9 +1,13 @@
 "use client";
 
+import { MelonMark, SpotifyMark } from "./PlatformMarks";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { hubMatches, matchesDate, scopedAlbums, scopedAwards, MUSIC_TYPES, type PcScope, type MusicType, type AwardType } from "./pc-premium";
 import { Trend } from "./Trend";
 import { usePulse } from "./sync-refresh";
+import { rankMvViews, officialMvSeries } from "./mv-chart";
+import { audioTracks, representativeMvs, displayMvs, type ChartContext } from "./chart-display";
 import type { AwardItem, AwardsArchive, HubAlbum, MusicArchive, MvViewTrack, MvViews } from "./archive-hub";
 import type { GroupFilter, SortOrder, Video } from "./archive-types";
 import { readStoredText, writeStoredText } from "./browser-storage";
@@ -280,30 +284,6 @@ function YoutubePlayMark() {
         d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8z"
       />
       <path fill="#ffffff" d="M9.75 15.5v-7l6.5 3.5-6.5 3.5z" />
-    </svg>
-  );
-}
-
-function MelonMark() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.1" fill="none" stroke="#00CD3C" strokeWidth="3.1" />
-      <circle cx="12" cy="12" r="2.35" fill="#00CD3C" />
-    </svg>
-  );
-}
-
-function SpotifyMark() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="11" fill="#1ED760" />
-      <path
-        fill="none"
-        stroke="#11131F"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        d="M6.3 9.15c3.9-1.25 8.45-.85 11.55.85M6.75 12.2c3.25-1.05 7.2-.7 9.95.85M7.25 15.15c2.65-.85 5.8-.55 8.15.75"
-      />
     </svg>
   );
 }
@@ -774,8 +754,34 @@ export function MusicArchiveView({
   );
 }
 
+function OfficialMvChart({
+  views, group, context, videos, query, pcScope, onPlay,
+}: {
+  views: MvViews; group: HubGroup; context: ChartContext; videos: Video[]; query: string;
+  pcScope?: PcScope; onPlay: (video: Video) => void;
+}) {
+  const { series } = usePulse();
+  const ranked = useMemo(() => rankMvViews(views, series, group), [views, series, group]);
+  const representatives = representativeMvs(ranked, audioTracks(context, series, group, "melon"));
+  const board = representatives.filter(({ track }) =>
+    (!pcScope || matchesDate(track.released, pcScope.year, pcScope.month)) &&
+    hubMatches([track.group, track.title, track.album, track.released], query)
+  );
+  const chartSeries = officialMvSeries(views, board, series);
+  const mvRows = displayMvs(board, chartSeries, context.art);
+  const videoById = useMemo(() => new Map(videos.map(video => [video.video_id, video])), [videos]);
+  return <Trend key={group} group={group} music mvRows={mvRows} renderPlay={row=>{
+    if(!row.videoId)return null;
+    const video=videoById.get(row.videoId),label=row.title+" 공식 M/V 재생";
+    return video?<button type="button" className="hub-mv-play" onClick={()=>onPlay(video)} aria-label={label} title={label}><YoutubePlayMark/></button>:
+      <a className="hub-mv-play" href={"https://www.youtube.com/watch?v="+row.videoId} target="_blank" rel="noreferrer" aria-label={label} title={label}><YoutubePlayMark/></a>;
+  }}/>;
+}
+
 export function AwardsArchiveView({
   archive,
+  mvViews,
+  chartContext,
   videos,
   group,
   members,
@@ -787,6 +793,8 @@ export function AwardsArchiveView({
   pcScope, pcAwardType, onPcAwardType,
 }: {
   archive: AwardsArchive;
+  mvViews: MvViews;
+  chartContext: ChartContext;
   videos: Video[];
   group: GroupFilter;
   members: string[];
@@ -855,7 +863,8 @@ export function AwardsArchiveView({
   return (
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
-      {!hubMember && <Trend key={hubGroup} group={hubGroup} />}
+      {!hubMember && <Trend key={hubGroup} group={hubGroup} context={chartContext} representativeViews={mvViews} />}
+      {!hubMember && <OfficialMvChart views={mvViews} group={hubGroup} context={chartContext} videos={videos} query={query} pcScope={pcScope} onPlay={onPlay} />}
       <section className="hub-card">
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title="역대 수상 기록" meta={sortMeta} />

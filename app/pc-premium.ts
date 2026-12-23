@@ -1,4 +1,4 @@
-import type { HubAlbum, MusicArchive, AwardsArchive } from "./archive-hub";
+import type { HubAlbum, MusicArchive, AwardsArchive, MvViews } from "./archive-hub";
 import { matchesHaystack } from "./search";
 import additions from "../data/pc-music-additions.json" with { type: "json" };
 
@@ -59,6 +59,11 @@ export function hubYears(music: MusicArchive, awards: AwardsArchive, section: st
   const dates = section === "music" ? scopedAlbums(music,unfiltered).map(a=>a.released) : [...a.awards,...a.shows].map(a=>a.date);
   return [...new Set(dates.filter(d=>/^\d{4}-/.test(d)).map(d=>d.slice(0,4)))].sort().reverse();
 }
+export function awardYears(archive: AwardsArchive, scope: PcScope, mvViews?: MvViews) {
+  const { awards, shows } = scopedAwards(archive, {...scope, year:"all", month:"all", query:""});
+  const mvDates = scopeMember(scope) ? [] : (mvViews?.tracks ?? []).filter(t=>t.group===scopeGroup(scope.group)).map(t=>t.released);
+  return [...new Set([...awards.map(a=>a.date),...shows.map(a=>a.date),...mvDates].filter(d=>/^\d{4}-/.test(d)).map(d=>d.slice(0,4)))].sort().reverse();
+}
 export function awardRecordCount(archive: AwardsArchive,scope: PcScope,type: AwardType) {
   const {awards,shows}=scopedAwards(archive,scope);
   return (type === "show" ? 0 : awards.length) + (type === "ceremony" ? 0 : shows.length);
@@ -68,7 +73,7 @@ export function safePage(value: string, max: number) {
   return Number.isSafeInteger(n) && n >= 1 && n <= max ? n : null;
 }
 export function searchLabel(section: string) {
-  return ({contents:"콘텐츠 검색",shorts:"쇼츠 검색",youtube:"유튜브 라이브 검색",berriz:"베리즈 라이브 검색",music:"곡·앨범 검색",awards:"수상·음악방송 검색"} as Record<string,string>)[section] ?? "검색";
+  return ({contents:"콘텐츠 검색",shorts:"쇼츠 검색",youtube:"유튜브 라이브 검색",berriz:"베리즈 라이브 검색",music:"곡·앨범 검색",awards:"차트·수상·M/V 검색"} as Record<string,string>)[section] ?? "검색";
 }
 
 // Additive desktop overlay. Main data and automatic collectors are not changed.

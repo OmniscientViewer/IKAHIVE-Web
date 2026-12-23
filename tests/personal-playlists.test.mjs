@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+import { readFileSync } from "node:fs";
+const hook = registerHooks({resolve(s,c,n) {
+  if(s.startsWith("./") && !/\.[a-z]+$/i.test(s) && c.parentURL?.includes("/app/")) return n(s+".ts",c);
+  return n(s,c);
+}});
+const { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist } = await import("../app/personal-playlists.ts");
+const { loadCatalog, catalogContents } = await import("../app/catalog.ts");
+hook.deregister();
+const { matchesVideoQuery } = await import("../app/search.ts");
+const rows = JSON.parse(readFileSync(new URL("../data/personal-contents.json", import.meta.url)));
+
+test("member playlists appear only alongside the corresponding existing member controls",()=>{
+  assert.ok(quickPlaylists(["가을"]).includes("가을의 온도"));
+  assert.ok(!quickPlaylists(["가을"]).includes("따라해볼레이"));
+  assert.ok(quickPlaylists(["레이"]).includes("따라해볼레이"));
+  assert.ok(!quickPlaylists([]).includes("따라해볼레이"));
+  assert.ok(quickPlaylists([]).includes("레이(데뷔 전)"));
+  assert.equal(quickPlaylistOwner("따라해볼레이"),"레이");
+});
+test("verified records match by series and owner channel, not arbitrary title mentions",()=>{
+  for (const row of rows) {
+    assert.ok(matchesQuickPlaylist(row,row.category));
+    assert.ok(!matchesQuickPlaylist({...row,channel:"fan repost"},row.category));
+    assert.ok(!matchesQuickPlaylist(row,"레이(데뷔 전)"));
+    assert.ok(matchesVideoQuery(row,row.member==="레이"?"따볼레":"GAEULMOOD"));
+    assert.match(row.video_id,/^[A-Za-z0-9_-]{11}$/);
+    assert.match(row.date,/^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(row.thumbnail_url,`https://i.ytimg.com/vi/${row.video_id}/hqdefault.jpg`);
+  }
+  assert.equal(new Set(rows.map(r=>r.video_id)).size,rows.length);
+  assert.ok(matchesQuickPlaylist({group:"IVE, KiiiKiii",category:"따라해볼레이",channel:"따라해볼레이",playlists:[]},"따라해볼레이"));
+});
+test("both web views expose five main tabs and chart service is retained",()=>{
+  const source = p => readFileSync(new URL("../"+p,import.meta.url),"utf8");
+  assert.deepEqual([...source("app/OneUiDock.tsx").matchAll(/\{ id: "(\w+)", label:/g)].map(m=>m[1]),["contents","shorts","youtube","berriz","awards"]);
+  assert.match(source("app/MobileView.tsx"),/grid-cols-5/);
+  assert.doesNotMatch(source("app/MobileView.tsx"),/<MusicArchiveView/);
+  assert.doesNotMatch(source("app/gallery.tsx"),/<MusicArchiveView/);
+  assert.match(source("app/ArchiveHub.tsx"),/<Trend key=\{hubGroup\} group=\{hubGroup\} context=\{chartContext\} representativeViews=\{mvViews\} \/>/);
+});
+
+test("catalog merges the verified snapshot by video ID and retains legacy guest appearances",()=>{
+  const base=JSON.parse(readFileSync(new URL("../catalog.json",import.meta.url)));
+  const combined=loadCatalog();
+  const ids=new Set(combined.map(item=>item.id));
+  assert.equal(ids.size,combined.length);
+  assert.ok(base.every(item=>ids.has(item.id)));
+  const content=catalogContents(combined);
+  for (const row of rows) {
+    const video=content.find(v=>v.video_id===row.video_id);
+    assert.ok(video && matchesQuickPlaylist(video,row.category));
+    assert.equal(video.date,row.date);
+  }
+  const guest=content.find(v=>v.video_id==="anHTENI5YSE");
+  if(guest) {
+    assert.ok(matchesQuickPlaylist(guest,"따라해볼레이"));
+    assert.ok(guest.group.includes("KiiiKiii"));
+    assert.ok(guest.member.includes("하음"));
+  }
+});

@@ -59,6 +59,17 @@ try {
     await delay(250);
   }
   assert.ok(ready, "Production server did not become ready.");
+  const manifest = await (await request("/manifest.webmanifest")).json();
+  assert.deepEqual(manifest.icons.map(i=>i.sizes), ["192x192","512x512"]);
+  for (const size of [64,180,192,512]) {
+    const res = await request("/brand-icon?size=" + size + "&v=2");
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type") ?? "", /image\/png/);
+    const png = Buffer.from(await res.arrayBuffer());
+    assert.equal(png.subarray(0,8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(png.readUInt32BE(16),size);
+    assert.equal(png.readUInt32BE(20),size);
+  }
   const results = [];
   for (const [profile, userAgent] of Object.entries({ pc: UA.pc, mobile: UA.mobile, androidUA: UA.androidApp })) {
     const response = await request("/", userAgent);
@@ -69,6 +80,7 @@ try {
     assert.equal(response.headers.get("x-frame-options"), "DENY");
     const body = await response.text();
     assert.match(body, /IKAHIVE/i);
+    assert.match(body, /brand-icon\?size=64/);
     results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body) });
   }
   console.log(JSON.stringify({ ok: true, manifest: "verified", profiles: results, browserRendering: "not tested" }, null, 2));

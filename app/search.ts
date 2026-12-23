@@ -485,6 +485,8 @@ function searchHaystack(video: SearchableVideo, extras: string[]): string {
     ...collectAliases(sourceText),
     ...eraTags.map(displayEraTag),
     ...playlists.map(eraPlaylistLabel),
+    ...(video.category === "따라해볼레이" ? ["따볼레", "Follow REI", "FollowREI"] : []),
+    ...(video.category === "가을의 온도" ? ["GAEULMOOD", "GAEUL MOOD"] : []),
     ...playlists.flatMap((name) =>
       name === "가을(데뷔 전)"
         ? ["Gaeul · Pre-debut"]
