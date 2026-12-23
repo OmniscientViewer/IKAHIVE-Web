@@ -25,7 +25,7 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:DisplayTrack;music:b
   const first=points[0];
   const index=cursor===null?points.length-1:Math.max(0,Math.min(cursor,points.length-1));
   const graph=trendGeometry(points,music)!;
-  const {ticks,xy,solid,dashed,gaps,timeTicks,y}=graph;
+  const {mode,ticks,xy,solid,dashed,gaps,timeTicks,y}=graph;
   const chosen=points[index], active=xy[index];
   const change=(chosen[1]-first[1])*(music?1:-1);
   const across=clockLabel(first[0],true).slice(0,5)!==clockLabel(last[0],true).slice(0,5);
@@ -36,21 +36,25 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:DisplayTrack;music:b
     const pos=100*(e.clientX-rect.left)/Math.max(1,rect.width);
     choose(xy.reduce((best,v,i)=>Math.abs(v[0]-pos)<Math.abs(xy[best][0]-pos)?i:best,0));
   };
-  return <div className="ikh-graph">
+  const movement=mode==="single"?"수집 기록 1건":mode==="flat"?(music?"조회수 변동 없음":"순위 변동 없음"):(music?"기간 내 조회수 변화":"기간 내 순위 변화");
+  const deltaLabel=change===0?"순변동 없음":(change>0?"▲ ":"▼ ")+format(Math.abs(change),music);
+  return <div className="ikh-graph" data-trend={mode}>
     <div className="ikh-graph-head">
-      <span>{cursor===null?"최신 기록":"선택 기록"} <strong>{format(chosen[1],music)}</strong></span>
-      <small>{clockLabel(chosen[0],true)} KST {points.length>1&&<><span className="ikh-period-change">첫 기록 대비</span><Change delta={change} music={music}/></>}</small>
+      <span className="ikh-trend-summary">
+        {cursor===null?<><strong>{movement}</strong>{mode==="changing"&&<span className={"ikh-change "+(change===0?"is-flat":change>0?"is-up":"is-down")}>{deltaLabel}</span>}</>:<>선택 기록 <strong>{format(chosen[1],music)}</strong>{mode==="changing"&&<span className={"ikh-change "+(change===0?"is-flat":change>0?"is-up":"is-down")}>{deltaLabel}</span>}</>}
+      </span>
+      <small>{clockLabel(chosen[0],true)} KST</small>
     </div>
     <div className="ikh-graph-grid">
       <div className={"ikh-y-axis"+(exactAxis?" is-exact":"")} aria-hidden="true">{ticks.map(t=><span key={t} style={{top:y(t)+"%"}}>{exactAxis?number(t):short(t,music)}</span>)}</div>
       <div className="ikh-plot" aria-label={music?"조회수 꺾은선 그래프":"순위 꺾은선 그래프"}>
-        {ticks.map(t=><span key={t} className="ikh-gridline" style={{top:y(t)+"%"}}/>)}
+        {mode==="changing"&&ticks.map(t=><span key={t} className="ikh-gridline" style={{top:y(t)+"%"}}/>)}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {dashed&&<path className="ikh-line-gap" d={dashed} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" strokeLinecap="round"/>}
           {solid&&<path className="ikh-line-solid" d={solid} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>}
         </svg>
         {xy.map(([px,py],i)=><span className="ikh-dot" key={points[i][0]} style={{left:px+"%",top:py+"%"}}/>)}
-        <span className="ikh-crosshair" style={{left:active[0]+"%"}}/><span className="ikh-marker" style={{left:active[0]+"%",top:active[1]+"%"}}/>
+        {cursor!==null&&<span className="ikh-crosshair" style={{left:active[0]+"%"}}/>}<span className="ikh-marker" style={{left:active[0]+"%",top:active[1]+"%"}}/>
         {points.length>1&&<input type="range" min="0" max={points.length-1} step="1" value={index} aria-label="시각별 기록 탐색" aria-valuetext={clockLabel(chosen[0],true)+" "+format(chosen[1],music)} onChange={e=>choose(Number(e.target.value))}
           onPointerDown={e=>{if(e.button!==0)return;e.preventDefault();e.currentTarget.focus({preventScroll:true});e.currentTarget.setPointerCapture(e.pointerId);nearest(e)}}
           onPointerMove={e=>{if(e.pointerType==="mouse"||e.currentTarget.hasPointerCapture(e.pointerId))nearest(e)}}
@@ -63,8 +67,8 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:DisplayTrack;music:b
       </div>
     </div>
     <div className="ikh-graph-note">
-      <span>{points.length}건의 수집 기록</span>
-      {points.length===1?<span>수집값 1건 · 다음 기록부터 추이 표시</span>:<span className="ikh-line-legend"><span><i className="ikh-legend-solid"/>연속 수집</span>{gaps>0&&<span><i className="ikh-legend-gap"/>긴 수집 간격 · 중간값 미수집</span>}</span>}
+      <span>{points.length}건 수집{mode==="flat"?" · 수집값 기준":""}</span>
+      {mode==="single"?<span>다음 기록부터 추이 표시</span>:gaps>0&&<span className="ikh-line-legend"><span><i className="ikh-legend-solid"/>연속 수집</span><span><i className="ikh-legend-gap"/>긴 수집 간격 · 중간값 미수집</span></span>}
     </div>
   </div>;
 }

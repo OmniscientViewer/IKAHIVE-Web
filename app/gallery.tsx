@@ -4320,6 +4320,9 @@ export function Gallery({
                   >
                     <ClockMark strokeWidth={1.75} />
                   </button>
+                  <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
+                    {isHubSection(section) ? "수상 기록 " : ""}총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
+                  </p>
                   <button
                     type="button"
                     aria-label="업데이트 내역"
@@ -4329,9 +4332,6 @@ export function Gallery({
                   >
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
-                  <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    {isHubSection(section) ? "수상 기록 " : ""}총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
-                  </p>
                 </div>
               </div>
               </div>

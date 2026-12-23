@@ -24,8 +24,8 @@
 .ikh-change.is-up{color:#ff949b}.ikh-change.is-down{color:#86aefa}.ikh-change.is-flat{color:var(--muted)}
 .ikh-periods{display:flex;justify-content:flex-end;gap:4px;border-bottom:1px solid #ffffff0b;padding-bottom:11px;margin-top:2px}
 .ikh-periods button{padding:0 12px;min-height:31px}
-.ikh-graph{padding:16px 12px 10px 0;min-width:0}
-.ikh-graph-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:14px;font-size:11px;color:var(--muted)}
+.ikh-graph{padding:13px 12px 8px 0;min-width:0}
+.ikh-graph-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:11px;font-size:11px;color:var(--muted)}
 .ikh-graph-head strong{color:var(--tone);font-size:14px;margin-left:5px}
 .ikh-graph-head small{display:flex;align-items:center;gap:6px}
 .ikh-graph-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:clamp(150px,20vw,216px) 18px;column-gap:10px;row-gap:9px;align-items:stretch}
@@ -107,3 +107,25 @@
 }
 
 @media(max-width:460px){.ikh-platforms button{flex-direction:column;gap:3px;min-height:48px;padding:4px 2px;font-size:10px}.ikh-platforms button svg{width:16px;height:16px}}
+
+/* A stable chart is a readable sparkline, without unobserved upper/lower ranks. */
+.ikh-trend-summary {display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.ikh-trend-summary strong{margin-left:0;color:#d9e4f4;font-size:12px;font-weight:720}
+.ikh-trend-summary .ikh-change{font-size:11px}
+.ikh-graph[data-trend="flat"] .ikh-graph-grid,
+.ikh-graph[data-trend="single"] .ikh-graph-grid{grid-template-rows:48px 16px;row-gap:5px}
+.ikh-graph[data-trend="flat"] .ikh-plot,
+.ikh-graph[data-trend="single"] .ikh-plot{background:linear-gradient(90deg,#ffffff02,#ffffff06);border-radius:6px}
+.ikh-graph[data-trend="flat"] .ikh-y-axis span,
+.ikh-graph[data-trend="single"] .ikh-y-axis span{color:var(--tone);font-weight:750}
+.ikh-graph[data-trend="flat"] .ikh-marker,
+.ikh-graph[data-trend="single"] .ikh-marker{width:8px;height:8px}
+.ikh-graph[data-trend="flat"] .ikh-graph-note,
+.ikh-graph[data-trend="single"] .ikh-graph-note{margin-top:4px}
+@media(max-width:640px){
+ .ikh-graph[data-trend="changing"] .ikh-graph-grid{grid-template-rows:132px 16px}
+ .ikh-graph[data-trend="flat"] .ikh-graph-grid,
+ .ikh-graph[data-trend="single"] .ikh-graph-grid{grid-template-rows:39px 15px;row-gap:4px}
+ .ikh-graph-head{margin-bottom:10px}
+ .ikh-trend-summary strong{font-size:11px}
+}

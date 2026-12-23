@@ -94,11 +94,14 @@ export function clockLabel(time:number,day=false,seconds=false) {
 export const COLLECTION_GAP_MS=150_000;
 export function trendGeometry(points:ChartPoint[],mv:boolean) {
   if(!points.length)return null;
-  const ticks=axisTicks(points.map(p=>p[1]),mv);
+  // A flat or one-point series has no observed vertical movement.
+  // Show only the actual value and a compact centered trace, not an invented scale.
+  const mode=points.length===1?"single":points.every(p=>p[1]===points[0][1])?"flat":"changing";
+  const ticks=mode==="changing"?axisTicks(points.map(p=>p[1]),mv):[points[0][1]];
   const first=points[0][0],last=points.at(-1)![0];
   const top=ticks[0],bottom=ticks.at(-1)!;
   const x=(t:number)=>first===last?50:100*(t-first)/(last-first);
-  const y=(v:number)=>100*(v-top)/(bottom-top);
+  const y=(v:number)=>mode==="changing"?100*(v-top)/(bottom-top):50;
   const xy=points.map(([t,v])=>[x(t),y(v)] as const);
   let solid="",dashed="",gaps=0;
   for(let i=1;i<xy.length;i++){
@@ -128,5 +131,5 @@ export function trendGeometry(points:ChartPoint[],mv:boolean) {
     middle.mobile=true;
     timeTicks.push({time:last,x:100,mobile:true});
   }
-  return {ticks,xy,solid,dashed,gaps,timeTicks,y};
+  return {mode,ticks,xy,solid,dashed,gaps,timeTicks,y};
 }

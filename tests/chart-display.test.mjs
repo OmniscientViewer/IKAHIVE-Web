@@ -80,3 +80,39 @@ test("irregular observations form continuous trend with dashed collection gaps a
  assert.equal(trendGeometry([],true),null);
  assert.equal(clockLabel(start,true,true),"12-23 04:45:00");
 });
+
+test("constant and sparse series use compact modes with only the measured value axis",()=>{
+ const start=Date.parse("2026-12-23T11:28:15Z");
+ for(const mv of [false,true]){
+  const value=mv?417042289:24;
+  const flat=trendGeometry([[start,value],[start+60000,value],[start+120000,value]],mv);
+  assert.equal(flat.mode,"flat");
+  assert.deepEqual(flat.ticks,[value]);
+  assert.deepEqual(flat.xy,[[0,50],[50,50],[100,50]]);
+  assert.equal(flat.gaps,0);
+  assert.equal((flat.solid.match(/ L /g)||[]).length,2);
+  const single=trendGeometry([[start,value]],mv);
+  assert.equal(single.mode,"single");
+  assert.deepEqual(single.ticks,[value]);
+  assert.deepEqual(single.xy,[[50,50]]);
+  assert.equal(single.solid,"");
+  const fluctuating=trendGeometry([[start,value],[start+60000,value+1],[start+120000,value]],mv);
+  assert.equal(fluctuating.mode,"changing");
+  assert.ok(fluctuating.ticks.length>1);
+ }
+ const ui=read("app/Trend.tsx"), css=read("app/trend.css");
+ assert.match(ui,/data-trend=\{mode\}/);
+ assert.match(ui,/순위 변동 없음/);
+ assert.match(css,/data-trend="flat"\] .ikh-graph-grid/);
+});
+
+test("mobile Chart & Awards is English and announcement is the final utility on both layouts",()=>{
+ const mobile=read("app/MobileView.tsx"),desktop=read("app/gallery.tsx");
+ assert.match(mobile,/label="Chart & Awards" lines=\{\["Chart &", "Awards"\]\}/);
+ assert.doesNotMatch(mobile,/label="차트·수상"/);
+ const bottom=mobile.slice(mobile.indexOf('className="mobile-bottom-bar'),mobile.indexOf('</nav>',mobile.indexOf('className="mobile-bottom-bar')));
+ assert.match(bottom,/<UtilityTabButton active=\{false\} label="업데이트 내역" icon="notice" onClick=\{onOpenReleaseNotes\} \/>\s*<\/div>\s*<\/div>/);
+ const notice=desktop.indexOf('aria-label="업데이트 내역"');
+ assert.ok(notice>desktop.lastIndexOf('className="console-count',notice));
+ assert.ok(desktop.lastIndexOf('className="console-count',notice)>0);
+});

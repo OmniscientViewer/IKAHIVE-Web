@@ -1228,15 +1228,15 @@ export function MobileView({
         }`}
         aria-label="모바일 하단 메뉴"
       >
-        <div className="flex h-14 shrink-0 items-stretch">
+        <div className="mobile-bottom-bar flex h-14 shrink-0 items-stretch">
           <div className="grid min-w-0 flex-1 grid-cols-5">
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="차트·수상" icon="awards" onClick={() => handleTab("awards")} />
+            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
           </div>
-          <div className="flex shrink-0 items-center gap-0.5 pr-1.5">
+          <div className="mobile-bottom-utilities flex shrink-0 items-center">
             <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
             <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
             <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
@@ -1857,20 +1857,20 @@ function TabButton({
       onClick={onClick}
       aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
-      className={`relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
+      className={`mobile-bottom-tab relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
         active ? "text-white" : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-1 h-1 w-1 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.45)]" aria-hidden="true" /> : null}
       <TabIcon name={icon} filled={active || filled} />
       {lines ? (
-        <span className="leading-tight text-center">
+        <span className="mobile-bottom-tab-label leading-tight text-center">
           {lines[0]}
           <br />
           {lines[1]}
         </span>
       ) : (
-        label
+        <span className="mobile-bottom-tab-label">{label}</span>
       )}
     </button>
   );
@@ -1895,7 +1895,7 @@ function UtilityTabButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+      className={`mobile-bottom-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
         active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
