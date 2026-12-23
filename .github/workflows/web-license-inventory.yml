@@ -1,0 +1,39 @@
+name: Web license inventory
+on:
+  push:
+    branches: [web-license-scope-review]
+    paths: ['.github/workflows/web-license-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Classify tracked paths for manual rights review
+        run: |
+          python3 - <<'PY'
+          import subprocess, pathlib, collections, json
+          paths=subprocess.check_output(['git','ls-files','-z']).decode('utf-8').split('\0')
+          groups=collections.defaultdict(list)
+          for p in filter(None,paths):
+              ext=pathlib.Path(p).suffix.lower()
+              if ext in {'.png','.jpg','.jpeg','.webp','.gif','.svg','.ico','.avif','.mp3','.wav','.ogg','.mp4','.webm','.m4a','.flac','.woff','.woff2','.ttf','.otf'}:
+                  category='media_or_font_review'
+              elif ext in {'.html','.css','.js','.mjs','.ts','.tsx','.jsx','.py'}:
+                  category='code_origin_review'
+              else:
+                  category='other_manual_review'
+              groups[category].append(p)
+          out=pathlib.Path('audit-output')
+          out.mkdir(exist_ok=True)
+          (out/'inventory.json').write_text(json.dumps(dict(groups),ensure_ascii=False,indent=2))
+          print({k:len(v) for k,v in groups.items()})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-license-inventory
+          path: audit-output/
+          retention-days: 7
