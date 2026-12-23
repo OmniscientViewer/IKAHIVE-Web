@@ -48,11 +48,19 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(gallery, /active\.isContentEditable/);
 });
 
-test("shorts overlay uses its original playback state without a manual hide toggle", () => {
+test("web shorts use one native playback UI and only Android retains the legacy overlay", () => {
   assert.doesNotMatch(gallery + mobile + player, /shortsControlsHidden|shortsControlsToggle|canToggleShortsControls/);
-  assert.match(player, /\{shorts \? \(\s*<div\s*className=\{\`shorts-status-overlay/);
+  assert.match(gallery, /legacyAndroidShortsControls=\{isAndroidApp\}/);
+  assert.match(player, /const useLegacyShortsOverlay = shorts && legacyAndroidShortsControls/);
+  assert.match(player, /const webShortsNativeControls = shorts && !legacyAndroidShortsControls/);
+  assert.match(player, /controls: useLegacyShortsOverlay \? "0" : "1"/);
+  assert.match(player, /className=\{useLegacyShortsOverlay \? "shorts-embed-frame" : "block h-full w-full"\}/);
+  assert.match(player, /\{useLegacyShortsOverlay \? \(\s*<div\s*className=\{\`shorts-status-overlay/);
   assert.match(player, /const shortsOverlayVisible = shortsPaused/);
-  assert.match(player, /controls: "0"/);
+  assert.match(player, /if \(!webShortsNativeControls\) postYoutubeCommand\(frame, "playVideo"\)/);
+  assert.match(player, /if \(mobileInlineSeek \|\| webShortsNativeControls\)/);
+  assert.match(player, /key=\{frameKey\}/);
+  assert.match(player, /\[videoId, src, frameKey, useLegacyShortsOverlay, webShortsNativeControls\]/);
   assert.match(player, /allowFullScreen/);
   assert.match(player, /playbackError !== null \?/);
 });

@@ -53,6 +53,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     title: string;
     group?: string | null;
     shorts?: boolean;
+    legacyAndroidShortsControls?: boolean;
     nativePipAllowed?: boolean;
     mobileInlineSeek?: boolean;
     startAt?: number;
@@ -63,9 +64,13 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, legacyAndroidShortsControls = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
+  // Web Shorts must have exactly one owner of playback chrome: YouTube itself.
+  // Keep the existing Android WebView presentation isolated until native QA.
+  const useLegacyShortsOverlay = shorts && legacyAndroidShortsControls;
+  const webShortsNativeControls = shorts && !legacyAndroidShortsControls;
   const frameRef = useRef<HTMLIFrameElement>(null);
   const timeRef = useRef(0);
   const durationRef = useRef(0);
@@ -97,6 +102,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     startRef.current = Math.max(0, Math.floor(startAt || 0));
   }
   const activeJump = jump?.videoId === videoId ? jump : null;
+  const frameKey = `${videoId}-${activeJump?.nonce ?? 0}`;
   const start = activeJump ? activeJump.start : startRef.current;
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const params = new URLSearchParams({
@@ -108,7 +114,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     enablejsapi: "1",
     iv_load_policy: "3",
     cc_load_policy: "0",
-    ...(shorts ? { controls: "0" } : {}),
+    ...(shorts ? { controls: useLegacyShortsOverlay ? "0" : "1", ...(webShortsNativeControls ? { color: "white" } : {}) } : {}),
   });
   if (origin) params.set("origin", origin);
   if (start > 0) params.set("start", String(start));
@@ -121,8 +127,9 @@ export const IkahiveUniversalPlayer = forwardRef<
     seek: (time: number) => {
       const next = Math.max(0, Math.floor(time));
       timeRef.current = next;
-      // Mobile watch/mini mode must not reload a paused or playing iframe.
-      if (mobileInlineSeek) {
+      // Web Shorts and mobile watch mode seek in the current iframe.
+      // Recreating the player during a seek reintroduces its startup UI.
+      if (mobileInlineSeek || webShortsNativeControls) {
         postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
         if (pausedRef.current) postYoutubeCommand(frameRef.current, "pauseVideo");
         return;
@@ -161,7 +168,9 @@ export const IkahiveUniversalPlayer = forwardRef<
       postYoutubeCommand(frame, "addEventListener", ["onStateChange"]);
       postYoutubeCommand(frame, "addEventListener", ["onError"]);
       postYoutubeCommand(frame, "addEventListener", ["onApiChange"]);
-      postYoutubeCommand(frame, "playVideo");
+      // The web Shorts iframe has autoplay=1 and its own accessible play control.
+      // Do not issue a second play request on registration and load.
+      if (!webShortsNativeControls) postYoutubeCommand(frame, "playVideo");
     };
     frame.addEventListener("load", listen);
     listen();
@@ -190,11 +199,11 @@ export const IkahiveUniversalPlayer = forwardRef<
       if (payload.event === "infoDelivery" && payload.info && typeof payload.info === "object") {
         if (typeof payload.info.currentTime === "number") {
           timeRef.current = payload.info.currentTime;
-          setShortsTime(payload.info.currentTime);
+          if (useLegacyShortsOverlay) setShortsTime(payload.info.currentTime);
         }
         if (typeof payload.info.duration === "number") {
           durationRef.current = payload.info.duration;
-          setShortsDuration(payload.info.duration);
+          if (useLegacyShortsOverlay) setShortsDuration(payload.info.duration);
         }
         if (typeof payload.info.playerState === "number") state = payload.info.playerState;
         onTimeUpdateRef.current?.(timeRef.current, durationRef.current);
@@ -206,16 +215,16 @@ export const IkahiveUniversalPlayer = forwardRef<
         if (state === 1) {
           setPlaybackError(null);
           pausedRef.current = false;
-          setShortsPaused(false);
+          if (useLegacyShortsOverlay) setShortsPaused(false);
           onPlayRef.current?.();
           if (previous === 0) onRestartRef.current?.();
         } else if (state === 2) {
           pausedRef.current = true;
-          setShortsPaused(true);
+          if (useLegacyShortsOverlay) setShortsPaused(true);
           onPauseRef.current?.();
         } else if (state === 0) {
           pausedRef.current = true;
-          setShortsPaused(true);
+          if (useLegacyShortsOverlay) setShortsPaused(true);
           onEndedRef.current?.();
         }
       }
@@ -227,7 +236,8 @@ export const IkahiveUniversalPlayer = forwardRef<
       frame.removeEventListener("load", listen);
       window.removeEventListener("message", onMessage);
     };
-  }, [videoId, src]);
+  // Retrying may create a new iframe with the same URL; follow its key as well.
+  }, [videoId, src, frameKey, useLegacyShortsOverlay, webShortsNativeControls]);
 
   const shortsProgress = shortsDuration > 0 ? Math.min(100, (shortsTime / shortsDuration) * 100) : 0;
   const shortsOverlayVisible = shortsPaused;
@@ -248,9 +258,9 @@ export const IkahiveUniversalPlayer = forwardRef<
         }
       >
         <iframe
-          key={`${videoId}-${activeJump?.nonce ?? 0}`}
+          key={frameKey}
           ref={frameRef}
-          className={shorts ? "shorts-embed-frame" : "h-full w-full"}
+          className={useLegacyShortsOverlay ? "shorts-embed-frame" : "block h-full w-full"}
           src={src}
           title={title}
           allow={`accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; ${nativePipAllowed ? "picture-in-picture" : "picture-in-picture 'none'"}; web-share; fullscreen`}
@@ -266,7 +276,7 @@ export const IkahiveUniversalPlayer = forwardRef<
             </div>
           </div>
         ) : null}
-        {shorts ? (
+        {useLegacyShortsOverlay ? (
           <div
             className={`shorts-status-overlay absolute inset-0 z-10 transition-opacity duration-200 ${
               shortsOverlayVisible
