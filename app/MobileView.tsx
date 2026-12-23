@@ -264,11 +264,7 @@ export function MobileView({
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
-  const [miniId,setMiniId]=useState<string|null>(null);
-  const [corner,setCorner]=useState(0);
-  const mini=Boolean(playing && !shortsOpen && miniId===playing.video_id);
-  const stickyPlayer = Boolean(playing && !mini);
-  useEffect(()=>{setMiniId(null)},[playing?.video_id]);
+  const stickyPlayer = Boolean(playing);
   const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
@@ -445,7 +441,6 @@ export function MobileView({
   }
 
   function openVideo(video: Video) {
-    setMiniId(null);
     onPlay(video);
   }
 
@@ -458,7 +453,7 @@ export function MobileView({
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
       {playing ? (
-        <div data-ikahive-mini={mini?["right","top-right","top-left","left"][corner]:undefined}
+        <div
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
@@ -479,9 +474,6 @@ export function MobileView({
                 setSheet(null);
                 onLogoHome();
               }}
-              mini={mini}
-              onMove={()=>setCorner(c=>(c+1)%4)}
-              onToggle={shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
             />
           <div
@@ -1715,7 +1707,6 @@ function VideoCard({
 }
 
 function MobilePlayerHeader({
-  mini,onToggle,onMove,
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
@@ -1723,9 +1714,6 @@ function MobilePlayerHeader({
 }: {
   onHome: () => void;
   onClose: () => void;
-  mini:boolean;
-  onToggle?:()=>void;
-  onMove:()=>void;
   closeLabel?: string;
   className?: string;
 }) {
@@ -1735,8 +1723,7 @@ function MobilePlayerHeader({
         className || "w-full"
       }`}
     >
-      {mini?<button type="button" className="ikh-player-btn" onClick={onMove}>{ "위치 이동" }</button>:<PlayerHomeLogo onClick={onHome} />}
-      {onToggle && <button type="button" className="ikh-player-btn ml-auto mr-2" onClick={onToggle}>{mini?"↗ 확대":"↘ 작게 보기"}</button>}
+      <PlayerHomeLogo onClick={onHome} />
       <button
         type="button"
         aria-label={closeLabel}

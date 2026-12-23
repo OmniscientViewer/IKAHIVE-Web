@@ -47,3 +47,14 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(mobile, /<div className="opacity-100">\s*<RegularCommentSection/);
   assert.match(gallery, /active\.isContentEditable/);
 });
+
+
+test("mobile watch view has no mini or native popup playback mode", () => {
+  assert.doesNotMatch(mobile, /작게 보기|위치 이동|data-ikahive-mini|setMiniId|setCorner/);
+  assert.doesNotMatch(gallery, /data-ikahive-mini/);
+  assert.match(mobile, /const stickyPlayer = Boolean\(playing\);/);
+  assert.match(gallery, /nativePipAllowed=\{!isMobileViewport\}/);
+  assert.match(player, /picture-in-picture 'none'/);
+  assert.match(player, /allowFullScreen/);
+  assert.match(mobile, /onClose=\{onClosePlayer\}/);
+});

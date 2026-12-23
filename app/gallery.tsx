@@ -2529,7 +2529,7 @@ export function Gallery({
   }, [playing, section, isMobileViewport, playerActive, shortsCommentsOpen]);
 
   useEffect(() => {
-    // MobileView owns its own modal lock; a second lock blocks mini-player browsing.
+    // MobileView owns its own modal lock.
     if (!playing || isMobileViewport) return;
     return lockBodyScroll();
   }, [playing, isMobileViewport]);
@@ -3020,7 +3020,6 @@ export function Gallery({
   }
 
   function closePlayerForBrowsing() {
-    if (isMobileViewport && document.querySelector("[data-ikahive-mini]")) return;
     closePlayer();
   }
 
@@ -3745,10 +3744,8 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
-      // Samsung's browser popup can compete with the in-page mini window.
-      // Scope the standard PiP restriction to Samsung mobile regular videos;
-      // fullscreen, YouTube controls, PC and Shorts remain unchanged.
-      nativePipAllowed={!isMobileViewport || isShortsPlayback(playing)}
+      // Mobile playback stays in the regular player; PC PiP and fullscreen remain unchanged.
+      nativePipAllowed={!isMobileViewport}
       mobileInlineSeek={isMobileViewport && !isAndroidApp && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
