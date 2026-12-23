@@ -94,3 +94,10 @@ test("regular mobile iframe waits for measured dimensions without changing the i
   assert.match(mobile, /onClick=\{onPrevVideo\}/);
   assert.match(mobile, /onClick=\{onNextVideo\}/);
 });
+
+
+test("compact watch icons preserve the 44px touch target", () => {
+  assert.match(css, /\.mobile-watch-screen \.mobile-watch-primary-actions \.player-fav-btn \{\s*width: 2\.75rem;\s*height: 2\.75rem;/);
+  assert.match(css, /\.mobile-watch-screen \.mobile-watch-primary-actions \.player-fav-btn::before \{[\s\S]*?inset: 5px;/);
+  assert.match(css, /\.mobile-watch-screen \.mobile-watch-primary-actions \.player-fav-btn > svg \{[\s\S]*?width: 1rem;\s*height: 1rem;/);
+});
