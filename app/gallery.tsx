@@ -4617,7 +4617,7 @@ export function Gallery({
                   </div>
                 )}
                 {section === "shorts" ? null : (
-                  <div className="cinema-action-rail col-start-2 row-start-1 flex shrink-0 flex-col items-center justify-end gap-2.5 self-end">
+                  <div className={`cinema-action-rail col-start-2 row-start-1 flex shrink-0 flex-col items-center justify-end gap-2.5 self-end ${pcPremium && pcWide ? "pc-wide-action-rail" : ""}`}>
                     {pcPremium && (
                       <button type="button" className="player-fav-btn" aria-label={pcWide ? "기본 화면" : "대형 화면"} title={pcWide ? "기본 화면" : "대형 화면"} aria-pressed={pcWide} onClick={() => setPcWide(w => !w)}>
                         <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -4671,7 +4671,7 @@ export function Gallery({
                       disabled={!canPlayPrev}
                       className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
                     >
-                      ‹
+                      <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 15l6-6 6 6" /></svg>
                       <span className="fav-star-tip">이전 영상</span>
                     </button>
                     <button
@@ -4682,7 +4682,7 @@ export function Gallery({
                       disabled={!canPlayNext}
                       className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
                     >
-                      ›
+                      <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
                       <span className="fav-star-tip">다음 영상</span>
                     </button>
                   </div>
