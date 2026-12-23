@@ -16,6 +16,7 @@ import {
   type PlayerHashtag,
   SearchMark,
   ShareMark,
+  ShortsYoutubeLink,
   ThumbBadge,
   thumbKindFor,
   VideoMetaLine,
@@ -112,7 +113,6 @@ export function MobileView({
   liveReplay,
   liveReplayBar,
   modalPlayer,
-  shortsControlsToggle,
   onSeekTimestamp,
   onQuery,
   onSort,
@@ -200,7 +200,6 @@ export function MobileView({
   liveReplay: boolean;
   liveReplayBar: ReactNode;
   modalPlayer: ReactNode;
-  shortsControlsToggle: ReactNode;
   onSeekTimestamp?: (time: number) => void;
   onQuery: (value: string) => void;
   onSort: (value: SortOrder) => void;
@@ -552,17 +551,18 @@ export function MobileView({
             <div
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
-              {shortsControlsToggle}
-              <a
-                href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="유튜브에서 직접 보기"
-                className="youtube-logo-btn player-fav-btn"
-              >
-                <YoutubeLogoMark />
-                <span className="fav-star-tip">YouTube 보기</span>
-              </a>
+              {androidApp ? (
+                <a
+                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="유튜브에서 직접 보기"
+                  className="youtube-logo-btn player-fav-btn"
+                >
+                  <YoutubeLogoMark />
+                  <span className="fav-star-tip">YouTube 보기</span>
+                </a>
+              ) : null}
               <button
                 type="button"
                 aria-label="상세 설명"
@@ -653,6 +653,7 @@ export function MobileView({
                 video={playing}
                 detailsOpen
                 opaque
+                showShortsYoutubeLink={!androidApp}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -1481,6 +1482,7 @@ function MobilePlayerInfo({
   detailsOpen,
   watchLayout = false,
   opaque = false,
+  showShortsYoutubeLink = false,
   onGroup,
   onMember,
   onChannel,
@@ -1492,6 +1494,7 @@ function MobilePlayerInfo({
   detailsOpen: boolean;
   watchLayout?: boolean;
   opaque?: boolean;
+  showShortsYoutubeLink?: boolean;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -1616,8 +1619,11 @@ function MobilePlayerInfo({
         <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        {tagButtons.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+        {tagButtons.length > 0 || showShortsYoutubeLink ? (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {tagButtons}
+            {showShortsYoutubeLink ? <ShortsYoutubeLink videoId={video.video_id} /> : null}
+          </div>
         ) : null}
         {descriptionBlock}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}

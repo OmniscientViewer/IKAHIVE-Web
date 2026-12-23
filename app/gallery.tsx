@@ -561,6 +561,24 @@ function PlayerDescription({
   );
 }
 
+export function ShortsYoutubeLink({ videoId }: { videoId: string }) {
+  return (
+    <a
+      data-shorts-original-link
+      href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="YouTube에서 보기"
+      aria-label="YouTube에서 보기"
+      className="inline-flex min-h-8 min-w-9 shrink-0 items-center justify-center rounded-md px-1 focus-visible:outline-2 focus-visible:outline-sky-400"
+      onClick={(event) => event.stopPropagation()}
+      onPointerDown={(event) => event.stopPropagation()}
+    >
+      <YoutubePlayMark />
+    </a>
+  );
+}
+
 export function PlayerInfoPanel({
   video,
   onGroup,
@@ -639,9 +657,10 @@ export function PlayerInfoPanel({
         <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        {tagButtons.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
-        ) : null}
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {tagButtons}
+          <ShortsYoutubeLink videoId={video.video_id} />
+        </div>
         {description ? (
           <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
         ) : (
@@ -1896,7 +1915,6 @@ export function Gallery({
   );
   const videoComments = useVideoComments(playing?.video_id ?? null);
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
-  const [shortsControlsHidden, setShortsControlsHidden] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
@@ -1914,10 +1932,6 @@ export function Gallery({
   const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
   const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;
-  const canToggleShortsControls = !isAndroidApp && Boolean(playing && isShortsPlayback(playing));
-  useEffect(() => {
-    if (!canToggleShortsControls) setShortsControlsHidden(false);
-  }, [canToggleShortsControls]);
   const month = pcPremium && year !== "all" ? pcMonth : "all";
   const pcScope = useMemo(() => ({ group: contentGroup, members: contentMembers, year, month, query }), [contentGroup, contentMembers, year, month, query]);
   useEffect(() => { setPcMonth("all"); }, [year, section]);
@@ -3630,23 +3644,6 @@ export function Gallery({
     return saved.time;
   })();
 
-  const shortsControlsToggle = canToggleShortsControls ? (
-    <button
-      type="button"
-      aria-label="쇼츠 내부 메뉴 숨기기"
-      aria-pressed={shortsControlsHidden}
-      title={shortsControlsHidden ? "쇼츠 내부 메뉴 표시" : "쇼츠 내부 메뉴 숨기기"}
-      className={`player-fav-btn ${shortsControlsHidden ? "is-active" : ""}`}
-      onClick={() => setShortsControlsHidden(hidden => !hidden)}
-    >
-      <svg aria-hidden="true" className="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M3 15h18" />
-        {shortsControlsHidden ? <path d="m9 11 3-3 3 3" /> : <path d="m9 8 3 3 3-3" />}
-      </svg>
-    </button>
-  ) : null;
-
   const modalPlayer = playing ? (
     <IkahiveUniversalPlayer
       ref={universalPlayerRef}
@@ -3654,7 +3651,6 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
-      shortsControlsHidden={canToggleShortsControls && shortsControlsHidden}
       // Samsung's browser popup can compete with the in-page mini window.
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
@@ -3729,7 +3725,6 @@ export function Gallery({
         liveReplay={liveReplay}
         liveReplayBar={null}
         modalPlayer={modalPlayer}
-        shortsControlsToggle={shortsControlsToggle}
         onSeekTimestamp={(time) => universalPlayerRef.current?.seek(time)}
         onQuery={setQuery}
         onSort={setSort}
@@ -4290,17 +4285,6 @@ export function Gallery({
                   </div>
                 </div>
                 <div className="shorts-action-rail flex shrink-0 flex-col items-center gap-2.5 pb-1">
-                  {shortsControlsToggle}
-                  <a
-                    href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="유튜브에서 직접 보기"
-                    className="youtube-logo-btn player-fav-btn"
-                  >
-                    <YoutubeLogoMark />
-                    <span className="fav-star-tip">YouTube 보기</span>
-                  </a>
                   <button
                     type="button"
                     aria-label="상세 설명"

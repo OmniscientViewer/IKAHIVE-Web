@@ -48,31 +48,22 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(gallery, /active\.isContentEditable/);
 });
 
-test("shorts controls toggle defaults to shown and is web-only", () => {
-  assert.match(gallery, /\[shortsControlsHidden, setShortsControlsHidden\] = useState\(false\)/);
-  assert.match(gallery, /const canToggleShortsControls = !isAndroidApp && Boolean\(playing && isShortsPlayback\(playing\)\)/);
-  assert.match(gallery, /if \(!canToggleShortsControls\) setShortsControlsHidden\(false\)/);
-  assert.match(gallery, /aria-pressed=\{shortsControlsHidden\}/);
-  assert.match(gallery, /onClick=\{\(\) => setShortsControlsHidden\(hidden => !hidden\)\}/);
-  assert.match(gallery, /shortsControlsHidden=\{canToggleShortsControls && shortsControlsHidden\}/);
-});
-
-test("shared icon is available in PC and mobile shorts layouts only", () => {
-  assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*\{shortsControlsToggle\}/);
-  assert.match(gallery, /shortsControlsToggle=\{shortsControlsToggle\}/);
-  assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{shortsControlsToggle\}/);
-  assert.match(gallery, /usesShortsWatchLayout\(section, playing\) \? \(\s*<div className="shorts-portrait-modal/);
-});
-
-test("hide does not change YouTube source, reload key, playback effect or error UI", () => {
-  assert.match(player, /shortsControlsHidden = false/);
-  assert.match(player, /shorts && !shortsControlsHidden \? \(\s*<div\s*className=\{\`shorts-status-overlay/);
-  assert.match(player, /\[videoId, src\]\)/);
+test("shorts overlay uses its original playback state without a manual hide toggle", () => {
+  assert.doesNotMatch(gallery + mobile + player, /shortsControlsHidden|shortsControlsToggle|canToggleShortsControls/);
+  assert.match(player, /\{shorts \? \(\s*<div\s*className=\{\`shorts-status-overlay/);
+  assert.match(player, /const shortsOverlayVisible = shortsPaused/);
   assert.match(player, /controls: "0"/);
-  assert.doesNotMatch(player.match(/const params = new URLSearchParams\([\s\S]*?const src = [^\n]+/)[0], /shortsControlsHidden/);
-  assert.doesNotMatch(player.match(/<iframe[\s\S]*?\/>/)[0], /shortsControlsHidden/);
   assert.match(player, /allowFullScreen/);
   assert.match(player, /playbackError !== null \?/);
+});
+
+test("shorts original YouTube link sits with description keywords on PC and mobile web", () => {
+  assert.match(gallery, /function ShortsYoutubeLink\(/);
+  assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
+  assert.match(mobile, /\{tagButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
+  assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{androidApp \? \(\s*<a/);
 });
 
 test("shorts always use the portrait layout regardless of title or saved PC wide preference", () => {
