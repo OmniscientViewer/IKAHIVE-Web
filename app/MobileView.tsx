@@ -5,9 +5,10 @@ import type { ChartContext } from "./chart-display";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import { watchLandscape, watchElementSize } from "./platform";
+import Link from "next/link";
 import {
   BookmarkMark,
-  ClockMark,
+  DownloadMark,
   HeartMark,
   LikeHeart,
   MegaphoneMark,
@@ -127,7 +128,6 @@ export function MobileView({
   onGroup,
   onMember,
   onAll,
-  allCount,
   onBucket,
   onToggleCategoryExclude,
   onPastPlaylist,
@@ -161,6 +161,7 @@ export function MobileView({
   onReset,
   onLogoHome,
   onOpenReleaseNotes,
+  totalCount,
   playerChromeVisible,
   playerHoverShield,
   awardsArchive,
@@ -219,7 +220,6 @@ export function MobileView({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onAll?: () => void;
-  allCount?: number;
   onBucket: (bucket: ContentBucket) => void;
   onToggleCategoryExclude: () => void;
   onPastPlaylist: (playlist: EraPlaylist | null) => void;
@@ -253,6 +253,7 @@ export function MobileView({
   onReset: () => void;
   onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
+  totalCount: number;
   playerChromeVisible: boolean;
   playerHoverShield: boolean;
   awardsArchive: AwardsArchive;
@@ -860,18 +861,6 @@ export function MobileView({
             </button>
             <button
               type="button"
-              aria-label="최근 시청 기록"
-              aria-pressed={recentOnly}
-              title="최근 기록"
-              onClick={() => handleTab("recent")}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] ${
-                recentOnly ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-100"
-              }`}
-            >
-              <ClockMark />
-            </button>
-            <button
-              type="button"
               aria-label="필터"
               onClick={() => setFilterOpen(true)}
               className="relative flex h-10 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100"
@@ -883,8 +872,21 @@ export function MobileView({
                 </span>
               ) : null}
             </button>
-            {!androidApp && <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />}
           </div>
+        </div>
+        <div className="mobile-utility-row mt-2 flex items-center justify-end gap-1.5" role="group" aria-label="공통 기능">
+          <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
+          <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
+          <UtilityTabButton active={recentOnly} label="최근 시청 기록" icon="clock" onClick={() => handleTab("recent")} />
+          <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
+          <Link
+            href="/download"
+            aria-label="앱 다운로드"
+            title="앱 다운로드"
+            className="mobile-bottom-utility mobile-download-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#D5B58B]"
+          >
+            <DownloadMark className="h-[18px] w-[18px]" strokeWidth={1.7} />
+          </Link>
         </div>
         {searchOpen ? (
           <div className="flex h-10 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
@@ -921,7 +923,6 @@ export function MobileView({
           onGroup={onGroup}
           onMember={onMember}
           onAll={onAll}
-          allCount={allCount}
         />
 
         {section === "awards" ? null : (
@@ -1144,6 +1145,7 @@ export function MobileView({
           <ArchiveSectionHead
             tone="video"
             title={sectionListTitle(section)}
+            meta={`총 ${formatCount(totalCount)}개`}
           />
         </div>
         {recentOnly ? (
@@ -1262,11 +1264,6 @@ export function MobileView({
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
           </div>
-          {androidApp ? <div className="mobile-bottom-utilities flex shrink-0 items-center">
-            <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
-            <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
-            <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
-          </div> : null}
         </div>
       </nav>
 
@@ -1966,7 +1963,7 @@ function UtilityTabButton({
 }: {
   active: boolean;
   label: string;
-  icon: "heart" | "bookmark" | "notice";
+  icon: "heart" | "bookmark" | "notice" | "clock";
   filled?: boolean;
   onClick: () => void;
 }) {
@@ -1977,7 +1974,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`mobile-bottom-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : icon === "clock" ? "bg-white/12 text-white" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}
@@ -1990,7 +1987,7 @@ function TabIcon({
   name,
   filled = false,
 }: {
-  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark";
+  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark" | "clock";
   filled?: boolean;
 }) {
   const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
@@ -1999,6 +1996,14 @@ function TabIcon({
   }
   if (name === "bookmark") {
     return <BookmarkMark filled={filled} className={className} />;
+  }
+  if (name === "clock") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M12 7.6V12l3 1.9" />
+      </svg>
+    );
   }
   if (name === "shorts") {
     return (

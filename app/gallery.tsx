@@ -4,6 +4,7 @@ import type { ChartContext } from "./chart-display";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import {
   IkahiveUniversalPlayer,
@@ -937,6 +938,16 @@ export function MegaphoneMark({ className = "h-2.5 w-2.5", strokeWidth }: { clas
         strokeLinejoin="round"
         d="M2.2 6.1h1.7l5.2-2.7c.5-.3 1.1.1 1.1.6v8c0 .5-.6.9-1.1.6L3.9 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7Zm9.3-.4c.8.5 1.3 1.3 1.3 2.3s-.5 1.8-1.3 2.3V5.7ZM4.4 10.4l.7 2.3c.1.4-.1.8-.5.9l-.7.2c-.4.1-.8-.1-.9-.5L2.3 11c.7-.1 1.4-.3 2.1-.6Z"
       />
+    </svg>
+  );
+}
+
+export function DownloadMark({ className = "h-2.5 w-2.5", strokeWidth }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth ?? 1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4.1" y="1.4" width="7.8" height="13.2" rx="1.9" />
+      <path d="M8 4.6v4.2m0 0L6.2 7m1.8 1.8L9.8 7" />
+      <path d="M6.9 12.3h2.2" />
     </svg>
   );
 }
@@ -3775,6 +3786,14 @@ export function Gallery({
     />
   ) : null;
 
+  const listTotal = isHubSection(section)
+    ? pcPremium
+      ? awardRecordCount(awardsArchive, pcScope, pcAwardType)
+      : awardsArchive.awards.length
+    : section === "contents" && contentBucket === "notice" && !bucketExclude
+      ? visibleNotices.length
+      : filtered.length;
+
   if (!viewReady) {
     return <div className="min-h-[100dvh] bg-[#11131F]" />;
   }
@@ -3805,6 +3824,7 @@ export function Gallery({
         categoryShelf={categoryShelf}
         videos={pagedVideos}
         notices={notices}
+        totalCount={listTotal}
         listPage={safeListPage}
         listPageCount={isHubSection(section) ? 1 : listPageCount}
         onListPage={goToListPage}
@@ -3845,7 +3865,6 @@ canSeek={section === "contents"}
         onHashtag={jumpToHashtag}
 onPlaylistKeyword={jumpToPlaylist}
 onAll={selectAllGroups}
-allCount={filtered.length}
         onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
@@ -3997,7 +4016,6 @@ allCount={filtered.length}
                 onGroup={isHubSection(section) ? (next) => selectHubGroup(next === "KiiiKiii" ? "KiiiKiii" : "IVE") : isOfficialSection(section) ? selectContentGroup : selectGroup}
                 onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
                 onAll={selectAllGroups}
-                allCount={filtered.length}
               />
               <div className="console-bar">
               <div className="console-category-row">
@@ -4311,9 +4329,6 @@ allCount={filtered.length}
                   >
                     <ClockMark strokeWidth={1.75} />
                   </button>
-                  <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    {isHubSection(section) ? "수상 기록 " : ""}총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
-                  </p>
                   <button
                     type="button"
                     aria-label="업데이트 내역"
@@ -4323,6 +4338,15 @@ allCount={filtered.length}
                   >
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
+                  <Link
+                    href="/download"
+                    aria-label="앱 다운로드"
+                    title="앱 다운로드"
+                    className="icon-tool utility-icon download-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 text-[#D5B58B] transition-all hover:border-[#AA8E69] hover:bg-white/15 active:scale-90"
+                  >
+                    <DownloadMark className="h-4 w-4" strokeWidth={1.75} />
+                    <span className="fav-star-tip">앱 다운로드</span>
+                  </Link>
                 </div>
               </div>
               </div>
@@ -4847,6 +4871,7 @@ allCount={filtered.length}
             <ArchiveSectionHead
               tone="video"
               title={sectionListTitle(section)}
+              meta={`총 ${formatCount(listTotal)}개`}
             />
           </div>
         ) : null}
@@ -5495,7 +5520,6 @@ export function GroupMemberPanel({
   onGroup,
   onMember,
   onAll,
-  allCount,
   layout = "responsive",
 }: {
   group: GroupFilter;
@@ -5504,17 +5528,15 @@ export function GroupMemberPanel({
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
   onAll?: () => void;
-  allCount?: number;
   layout?: "responsive" | "split";
 }) {
   const allActive = group === "all" && selected.length === 0;
-  const allLabel = allCount ? `그룹 전체 · ${allCount}개` : "그룹 전체";
   const allButton = onAll ? (
     <button
       type="button"
       aria-pressed={allActive}
-      aria-label={allLabel}
-      title={allLabel}
+      aria-label="그룹 전체"
+      title="그룹 전체"
       onClick={onAll}
       className={`group-all-pill${allActive ? " is-active" : ""}`}
     >
@@ -5557,15 +5579,12 @@ export function GroupMemberPanel({
             <button
               type="button"
               aria-pressed={allActive}
-              aria-label={allLabel}
-              title={allLabel}
+              aria-label="그룹 전체"
+              title="그룹 전체"
               onClick={onAll}
               className={`mobile-group-all${allActive ? " is-active" : ""}`}
             >
               ALL
-              {typeof allCount === "number" ? (
-                <span className="mobile-group-all-count">{formatCount(allCount)}</span>
-              ) : null}
             </button>
             <span className="mobile-group-all-rule" aria-hidden="true" />
           </div>

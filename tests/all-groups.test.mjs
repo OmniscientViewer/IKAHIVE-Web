@@ -56,9 +56,11 @@ test("the ALL control is present for both layouts and keeps its state contract",
   assert.match(gallery, /md:grid-cols-\[1fr_auto_1fr\]/);
   const mobile = source("app/MobileView.tsx");
   assert.match(mobile, /onAll=\{onAll\}/);
-  assert.match(mobile, /allCount=\{allCount\}/);
-  const galleryCall = gallery.slice(gallery.indexOf("onAll={selectAllGroups}"));
-  assert.match(galleryCall.slice(0, 200), /allCount=\{filtered\.length\}/);
+  // The ALL control only toggles the group filter; the row count is shown once,
+  // in the list header, so it is never duplicated inside the ALL label.
+  assert.doesNotMatch(mobile, /allCount/);
+  assert.doesNotMatch(gallery, /allCount/);
+  assert.match(gallery, /aria-label="그룹 전체"/);
 });
 
 test("the ALL styling uses the approved muted amber palette", () => {

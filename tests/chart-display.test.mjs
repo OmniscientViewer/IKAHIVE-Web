@@ -114,12 +114,23 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  assert.match(mobile,/label="Chart & Awards" lines=\{\["Chart &", "Awards"\]\}/);
  assert.doesNotMatch(mobile,/label="차트·수상"/);
  const bottom=mobile.slice(mobile.indexOf('className="mobile-bottom-bar'),mobile.indexOf('</nav>',mobile.indexOf('className="mobile-bottom-bar')));
- assert.match(bottom,/\{androidApp \? <div className="mobile-bottom-utilities/);
- assert.match(mobile,/\{!androidApp && <UtilityTabButton active=\{false\} label="업데이트 내역"/);
+ // One shared utility row holds all five icons on every mobile surface; the
+ // bottom tab bar no longer repeats three of them for the Android profile.
+ assert.doesNotMatch(bottom,/mobile-bottom-utilities/);
+ const row=mobile.slice(mobile.indexOf('className="mobile-utility-row'),mobile.indexOf('</div>',mobile.indexOf('mobile-download-utility')));
+ assert.match(row,/label="좋아요" icon="heart"/);
+ assert.match(row,/label="나중에 볼 동영상" icon="bookmark"/);
+ assert.match(row,/label="최근 시청 기록" icon="clock"/);
+ assert.match(row,/label="업데이트 내역" icon="notice"/);
+ assert.match(row,/href="\/download"[\s\S]*?aria-label="앱 다운로드"/);
+ assert.equal(row.match(/<UtilityTabButton/g)?.length,4);
+ assert.equal(row.match(/<Link/g)?.length,1);
  assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \|\| cinema/);
- const notice=desktop.indexOf('aria-label="업데이트 내역"');
- assert.ok(notice>desktop.lastIndexOf('className="console-count',notice));
- assert.ok(desktop.lastIndexOf('className="console-count',notice)>0);
+ // The list total lives in the list header, never inside the icon bar.
+ assert.doesNotMatch(desktop,/className="console-count/);
+ assert.match(desktop,/meta=\{`총 \$\{formatCount\(listTotal\)\}개`\}/);
+ assert.match(mobile,/meta=\{`총 \$\{formatCount\(totalCount\)\}개`\}/);
+ assert.match(desktop,/aria-label="앱 다운로드"[\s\S]{0,120}?href="\/download"|href="\/download"[\s\S]{0,120}?aria-label="앱 다운로드"/);
 });
 
 test("audio watchlist adds representative songs across all three platforms without inventing ranks",()=>{
