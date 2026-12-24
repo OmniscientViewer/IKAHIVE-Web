@@ -554,6 +554,21 @@
   color: #cbd5e1;
 }
 
+/* Original channel hashtags: read-only chips that stay visually distinct from
+   IKAHIVE classification tags (no dot, no accent, muted border). */
+.player-hashtag-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px dashed rgb(255 255 255 / 0.16);
+  background: rgb(148 163 184 / 0.10);
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  cursor: default;
+  user-select: text;
+}
+
 .player-keyword-tag:hover,
 .player-keyword-tag:active {
   border-color: rgb(165 180 252 / 0.45);
