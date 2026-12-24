@@ -4054,3 +4054,31 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 .cinema-action-rail.pc-wide-action-rail { gap: clamp(6px, 1.1vh, 12px); }
 .cinema-action-rail.pc-wide-action-rail .player-fav-btn { width: clamp(36px, 5.5vh, 48px); height: clamp(36px, 5.5vh, 48px); }
 .cinema-action-rail.pc-wide-action-rail .player-fav-btn > svg { width: clamp(16px, 2.5vh, 22px); height: clamp(16px, 2.5vh, 22px); }
+
+/* Mobile web ±10s seek: icon only, no boxed background, 48px touch targets. */
+.mobile-seek-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.125rem;
+}
+
+.mobile-seek-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.mobile-seek-btn:active {
+  color: var(--text);
+  transform: scale(0.94);
+}

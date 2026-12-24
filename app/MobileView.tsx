@@ -111,6 +111,8 @@ export function MobileView({
   themeGlow,
   playerHostRef,
   playerFrameRef,
+  playerRef,
+  canSeek,
   liveReplay,
   liveReplayBar,
   modalPlayer,
@@ -198,6 +200,8 @@ export function MobileView({
   lastUpdated: string | null;
   themeGlow: string;
   playerHostRef: RefObject<HTMLDivElement | null>;
+  playerRef?: RefObject<{ seek: (time: number) => void; getCurrentTime: () => number; getDuration: () => number } | null>;
+  canSeek?: boolean;
   playerFrameRef: RefObject<HTMLDivElement | null>;
   liveReplay: boolean;
   liveReplayBar: ReactNode;
@@ -277,6 +281,15 @@ export function MobileView({
   const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
   const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
+  // ±10s seek stays inside the video: the target is clamped to [0, duration].
+  const seekBy = (delta: number) => {
+    const player = playerRef?.current;
+    if (!player) return;
+    const current = player.getCurrentTime() || 0;
+    const duration = player.getDuration() || 0;
+    const upper = duration > 0 ? Math.max(0, duration - 0.5) : Number.POSITIVE_INFINITY;
+    player.seek(Math.min(upper, Math.max(0, current + delta)));
+  };
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -515,7 +528,7 @@ export function MobileView({
             className={
               cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
-                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(calc(81vw*0.55),calc((100dvh-12rem)*0.55*9/16))]" : "w-[min(81vw,calc((100dvh-12rem)*9/16))] md:w-[min(81vw,315px)]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -530,24 +543,20 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
-                  onClick={() => {
-                    setCinemaMode((value) => !value);
-                                }}
-                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </>
+            {!shortsOpen && androidApp ? (
+              <button
+                type="button"
+                aria-label="전체화면"
+                title="전체화면"
+                onClick={() => setCinemaMode((value) => !value)}
+                className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
+                  regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             ) : null}
           </div>
           {shortsOpen ? (<>
@@ -628,26 +637,6 @@ export function MobileView({
               >
                 <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                 <span className="fav-star-tip">나중에 볼 동영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                title="이전 영상"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                title="다음 영상"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ↓
               </button>
             </div>
           {shortsDetailsOpen ? (
@@ -735,6 +724,24 @@ export function MobileView({
           </div>
           {null}
           </div>
+          {!cinema && !shortsOpen && canSeek ? (
+            <div className="mobile-seek-row mobile-watch-frame" role="group" aria-label="10초 탐색">
+              <button type="button" className="mobile-seek-btn" aria-label="10초 뒤로" title="10초 뒤로" onClick={() => seekBy(-10)}>
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M11 5.5a6.5 6.5 0 1 1-6.4 7.7" strokeLinecap="round" />
+                  <path d="M11 2.8 8.2 5.6 11 8.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="11.6" y="16.4" fontSize="7.2" fill="currentColor" stroke="none" textAnchor="middle">10</text>
+                </svg>
+              </button>
+              <button type="button" className="mobile-seek-btn" aria-label="10초 앞으로" title="10초 앞으로" onClick={() => seekBy(10)}>
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M13 5.5a6.5 6.5 0 1 0 6.4 7.7" strokeLinecap="round" />
+                  <path d="M13 2.8 15.8 5.6 13 8.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="12.4" y="16.4" fontSize="7.2" fill="currentColor" stroke="none" textAnchor="middle">10</text>
+                </svg>
+              </button>
+            </div>
+          ) : null}
           {!cinema && !shortsOpen ? (
             <div className="mobile-watch-frame pt-2 pb-3">
               <div className="opacity-100">

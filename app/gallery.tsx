@@ -3776,6 +3776,8 @@ export function Gallery({
         lastUpdated={lastUpdated}
         themeGlow={themeGlow}
         playerHostRef={playerHostRef}
+playerRef={universalPlayerRef}
+canSeek={section === "contents"}
         playerFrameRef={playerFrameRef}
         liveReplay={liveReplay}
         liveReplayBar={null}
