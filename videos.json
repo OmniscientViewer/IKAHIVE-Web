@@ -5,10 +5,13 @@
     "member": "가을",
     "group": "IVE",
     "video_id": "D4asTEZuNI8",
-    "duration": null,
+    "duration": 1070,
     "thumbnail_url": "https://i.ytimg.com/vi/D4asTEZuNI8/hqdefault.jpg",
     "group_live": false,
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-24",
@@ -16,10 +19,13 @@
     "member": "수이",
     "group": "KiiiKiii",
     "video_id": "9HgurYP0rNw",
-    "duration": null,
+    "duration": 3288,
     "thumbnail_url": "https://i.ytimg.com/vi/9HgurYP0rNw/hqdefault.jpg",
     "group_live": false,
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-24",
@@ -35,7 +41,10 @@
     "published_at": "2026-12-24",
     "description": "",
     "thumbnail": "https://i.ytimg.com/vi/HJC7YgDhsPw/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-17",
@@ -43,7 +52,7 @@
     "member": "키야",
     "group": "KiiiKiii",
     "video_id": "doKeyr2olE4",
-    "duration": 3216,
+    "duration": 3217,
     "thumbnail_url": "https://i.ytimg.com/vi/doKeyr2olE4/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -51,7 +60,10 @@
     "published_at": "2026-12-17T00:26:30-08:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n#hbd #happybirthday #birthday #생일\n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/doKeyr2olE4/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-01",
@@ -59,14 +71,17 @@
     "member": "안유진",
     "group": "IVE",
     "video_id": "TAZZWbTYV6Y",
-    "duration": 2157,
+    "duration": 2158,
     "thumbnail_url": "https://i.ytimg.com/vi/TAZZWbTYV6Y/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=TAZZWbTYV6Y",
     "published_at": "2026-12-16T00:15:55-08:00",
     "description": "#ive #아이브 #anyujin #안유진 \n#berriz #live #hbd #happybirthday #birthday #생일\n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-24",
@@ -81,7 +96,10 @@
     "url": "https://www.youtube.com/watch?v=qhQzHY9ycDg",
     "published_at": "2026-12-16T00:13:07-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-29",
@@ -96,7 +114,10 @@
     "url": "https://www.youtube.com/watch?v=f6Y_CvmE1xc",
     "published_at": "2026-12-16T00:11:38-08:00",
     "description": "#ive #아이브 #gaeul #가을 \n#berriz #live #archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-31",
@@ -104,14 +125,17 @@
     "member": "장원영",
     "group": "IVE",
     "video_id": "_PEhDxfc1vg",
-    "duration": 1222,
+    "duration": 1223,
     "thumbnail_url": "https://i.ytimg.com/vi/_PEhDxfc1vg/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=_PEhDxfc1vg",
     "published_at": "2026-12-16T00:11:01-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 \n#berriz #live #hbd #happybirthday #birthday #생일\n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-27",
@@ -119,14 +143,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "YbWZ0oseuqw",
-    "duration": 1893,
+    "duration": 1894,
     "thumbnail_url": "https://i.ytimg.com/vi/YbWZ0oseuqw/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=YbWZ0oseuqw",
     "published_at": "2026-12-16T00:10:05-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-21",
@@ -141,7 +168,10 @@
     "url": "https://www.youtube.com/watch?v=U_1Dyl1jQt4",
     "published_at": "2026-12-15T23:51:38-08:00",
     "description": "#ive #아이브 #liz #리즈 #leeseo #이서\n#berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-10",
@@ -156,7 +186,10 @@
     "url": "https://www.youtube.com/watch?v=wl_wI0DVnxE",
     "published_at": "2026-12-15T23:50:20-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-19",
@@ -171,7 +204,10 @@
     "url": "https://www.youtube.com/watch?v=qOSIAe2YCJU",
     "published_at": "2026-12-15T23:49:03-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-30",
@@ -179,14 +215,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "lo531v_ZCpM",
-    "duration": 2145,
+    "duration": 2146,
     "thumbnail_url": "https://i.ytimg.com/vi/lo531v_ZCpM/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=lo531v_ZCpM",
     "published_at": "2026-12-15T20:59:48-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-15",
@@ -201,7 +240,10 @@
     "url": "https://www.youtube.com/watch?v=UkK_AhT-IQw",
     "published_at": "2026-12-15T20:37:49-08:00",
     "description": "#ive  #아이브 #rei #레이 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-01",
@@ -216,7 +258,10 @@
     "url": "https://www.youtube.com/watch?v=MARriqcJb6k",
     "published_at": "2026-12-15T20:17:52-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-24",
@@ -232,7 +277,10 @@
     "published_at": "2026-12-15T11:20:55-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/FzMHsESOc3U/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-23",
@@ -248,7 +296,10 @@
     "published_at": "2026-12-15T10:34:10-08:00",
     "description": "#ive #아이브 #gaeul #가을 #rei #레이\n#berriz #live #archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/rjpKuOrmICU/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-23",
@@ -263,7 +314,10 @@
     "url": "https://www.youtube.com/watch?v=A44_a7s-Pu8",
     "published_at": "2026-12-15T10:20:27-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 \n#berriz #live #archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-04-01",
@@ -271,14 +325,17 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "fwjm-x4D2Oo",
-    "duration": 482,
+    "duration": 483,
     "thumbnail_url": "https://i.ytimg.com/vi/fwjm-x4D2Oo/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=fwjm-x4D2Oo",
     "published_at": "2026-12-15T09:58:11-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live \n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-03-16",
@@ -294,7 +351,10 @@
     "published_at": "2026-12-15T09:49:12-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/9LDnR2rS7eU/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-15",
@@ -310,7 +370,10 @@
     "published_at": "2026-12-15T00:46:43-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유\n#haum #하음 #berriz #live \n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/szJy-P_nfLY/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-15",
@@ -318,7 +381,7 @@
     "member": "수이, 키야",
     "group": "KiiiKiii",
     "video_id": "fntZEom4nAA",
-    "duration": 1092,
+    "duration": 1093,
     "thumbnail_url": "https://i.ytimg.com/vi/fntZEom4nAA/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -326,7 +389,10 @@
     "published_at": "2026-12-14T22:42:10-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #kya #키야 \n #berriz #live \n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/fntZEom4nAA/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-27",
@@ -342,7 +408,10 @@
     "published_at": "2026-12-14T15:07:50-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live \n#archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/QUeivE-HlKY/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-21",
@@ -350,14 +419,17 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "QGi2Ndyeytw",
-    "duration": 2177,
+    "duration": 2178,
     "thumbnail_url": "https://i.ytimg.com/vi/QGi2Ndyeytw/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=QGi2Ndyeytw",
     "published_at": "2026-12-14T14:50:13-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live \n#archive #2026 #hbd #happybirthday #birthday #생일\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-11",
@@ -365,7 +437,7 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "xAK93tQlQkI",
-    "duration": 976,
+    "duration": 977,
     "thumbnail_url": "https://i.ytimg.com/vi/xAK93tQlQkI/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -373,7 +445,10 @@
     "published_at": "2026-12-14T14:23:35-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live \n#archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/xAK93tQlQkI/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-06",
@@ -389,7 +464,10 @@
     "published_at": "2026-12-14T14:17:24-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/eBZCwhuYgXU/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-04",
@@ -397,7 +475,7 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "LPJNQDAv_ZI",
-    "duration": 1313,
+    "duration": 1314,
     "thumbnail_url": "https://i.ytimg.com/vi/LPJNQDAv_ZI/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -405,7 +483,10 @@
     "published_at": "2026-12-14T13:49:31-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/LPJNQDAv_ZI/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-03",
@@ -413,14 +494,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "fv45LQd48nU",
-    "duration": 3040,
+    "duration": 3041,
     "thumbnail_url": "https://i.ytimg.com/vi/fv45LQd48nU/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=fv45LQd48nU",
     "published_at": "2026-12-14T13:37:57-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#hbd #happybirthday #birthday #생일\n#archive #2026 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-01-24",
@@ -436,7 +520,10 @@
     "published_at": "2026-12-14T04:57:46-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 \n#berriz #live #archive #2026 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/xLLvl5tz3MI/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-31",
@@ -444,7 +531,7 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "qC3xQUAQqJk",
-    "duration": 2330,
+    "duration": 2331,
     "thumbnail_url": "https://i.ytimg.com/vi/qC3xQUAQqJk/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -452,7 +539,10 @@
     "published_at": "2026-12-14T04:35:51-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live\n#archive #2025 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/qC3xQUAQqJk/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-26",
@@ -468,7 +558,10 @@
     "published_at": "2026-12-14T04:28:25-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/pGf-FCfq9yU/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-20",
@@ -476,7 +569,7 @@
     "member": "안유진",
     "group": "IVE",
     "video_id": "_JJ4Oq8AvTE",
-    "duration": 491,
+    "duration": 492,
     "thumbnail_url": "https://i.ytimg.com/vi/_JJ4Oq8AvTE/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -484,7 +577,10 @@
     "published_at": "2026-12-14T04:26:01-08:00",
     "description": "#ive #아이브 #anyujin #안유진 #berriz #live \n#archive #2025 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/_JJ4Oq8AvTE/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-23",
@@ -492,7 +588,7 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "4z-1DJKiCiU",
-    "duration": 598,
+    "duration": 599,
     "thumbnail_url": "https://i.ytimg.com/vi/4z-1DJKiCiU/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -500,7 +596,10 @@
     "published_at": "2026-12-14T04:23:12-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live \n#archive #2025 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/4z-1DJKiCiU/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-20",
@@ -508,14 +607,17 @@
     "member": "가을, 레이",
     "group": "IVE",
     "video_id": "i6vsMPkvsVY",
-    "duration": 554,
+    "duration": 555,
     "thumbnail_url": "https://i.ytimg.com/vi/i6vsMPkvsVY/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=i6vsMPkvsVY",
     "published_at": "2026-12-14T04:06:51-08:00",
     "description": "#ive #아이브 #gaeul #가을 #rei #레이\n#berriz #live #archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-26",
@@ -523,7 +625,7 @@
     "member": "하음, 키야",
     "group": "KiiiKiii",
     "video_id": "RMNfEHNSwjA",
-    "duration": 5229,
+    "duration": 5230,
     "thumbnail_url": "https://i.ytimg.com/vi/RMNfEHNSwjA/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -531,7 +633,10 @@
     "published_at": "2026-12-14T00:25:14-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #kya #키야\n#berriz #live #archive #2026 \n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/RMNfEHNSwjA/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-09",
@@ -539,14 +644,17 @@
     "member": "이솔, 수이",
     "group": "KiiiKiii",
     "video_id": "_Rh-b237w_0",
-    "duration": 3355,
+    "duration": 3356,
     "thumbnail_url": "https://i.ytimg.com/vi/_Rh-b237w_0/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=_Rh-b237w_0",
     "published_at": "2026-12-14T00:20:42-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔\n#sui #수이 #berriz #live \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-11",
@@ -561,7 +669,10 @@
     "url": "https://www.youtube.com/watch?v=h4bkkAYRE3U",
     "published_at": "2026-12-14T00:17:47-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-27",
@@ -569,14 +680,17 @@
     "member": "이솔",
     "group": "KiiiKiii",
     "video_id": "rXg_4XVq3Vc",
-    "duration": 2400,
+    "duration": 2401,
     "thumbnail_url": "https://i.ytimg.com/vi/rXg_4XVq3Vc/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=rXg_4XVq3Vc",
     "published_at": "2026-12-14T00:11:53-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 \n#berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-26",
@@ -584,7 +698,7 @@
     "member": "수이, 키야",
     "group": "KiiiKiii",
     "video_id": "jq_VLJNSrEo",
-    "duration": 1817,
+    "duration": 1818,
     "thumbnail_url": "https://i.ytimg.com/vi/jq_VLJNSrEo/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -592,7 +706,10 @@
     "published_at": "2026-12-13T23:59:54-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #kya #키야\n#berriz #live #archive #2026 \n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/jq_VLJNSrEo/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-06",
@@ -607,7 +724,10 @@
     "url": "https://www.youtube.com/watch?v=DfRjhtn2m24",
     "published_at": "2026-12-13T23:58:14-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 \n#haum #하음 #kya #키야 \n#berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-04",
@@ -615,14 +735,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "bdD5T04vzSk",
-    "duration": 1402,
+    "duration": 1403,
     "thumbnail_url": "https://i.ytimg.com/vi/bdD5T04vzSk/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=bdD5T04vzSk",
     "published_at": "2026-12-13T10:09:59-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-13",
@@ -630,14 +753,17 @@
     "member": "하음",
     "group": "KiiiKiii",
     "video_id": "tRzPBw2-Uvw",
-    "duration": 4208,
+    "duration": 4209,
     "thumbnail_url": "https://i.ytimg.com/vi/tRzPBw2-Uvw/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=tRzPBw2-Uvw",
     "published_at": "2026-12-13T06:39:05-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-13",
@@ -645,14 +771,17 @@
     "member": "키야",
     "group": "KiiiKiii",
     "video_id": "f3A0zAmzcs0",
-    "duration": 2023,
+    "duration": 2024,
     "thumbnail_url": "https://i.ytimg.com/vi/f3A0zAmzcs0/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=f3A0zAmzcs0",
     "published_at": "2026-12-13T05:49:37-08:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-07-05",
@@ -660,14 +789,17 @@
     "member": "이솔",
     "group": "KiiiKiii",
     "video_id": "wqVGCU8riNQ",
-    "duration": 2009,
+    "duration": 2010,
     "thumbnail_url": "https://i.ytimg.com/vi/wqVGCU8riNQ/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=wqVGCU8riNQ",
     "published_at": "2026-12-13T00:08:08-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #berriz #live \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-01",
@@ -675,14 +807,17 @@
     "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "group": "IVE",
     "video_id": "AUv8JVGtknw",
-    "duration": 3105,
+    "duration": 3106,
     "thumbnail_url": "https://i.ytimg.com/vi/AUv8JVGtknw/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=AUv8JVGtknw",
     "published_at": "2026-12-13T00:07:56-08:00",
     "description": "#ive #아이브 #gaeul #가을 #anyujin #안유진\n#jangwonyoung #장원영 #liz #리즈 #rei #레이\n#leeseo #이서 #berriz #live #4thanniversary #4th \n#anniversary #기념일 #archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-06-28",
@@ -690,14 +825,17 @@
     "member": "수이",
     "group": "KiiiKiii",
     "video_id": "EwqMKdE4iGY",
-    "duration": 2162,
+    "duration": 2163,
     "thumbnail_url": "https://i.ytimg.com/vi/EwqMKdE4iGY/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=EwqMKdE4iGY",
     "published_at": "2026-12-13T00:04:01-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-11-30",
@@ -705,14 +843,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "9bLdX0WOq94",
-    "duration": 746,
+    "duration": 747,
     "thumbnail_url": "https://i.ytimg.com/vi/9bLdX0WOq94/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=9bLdX0WOq94",
     "published_at": "2026-12-12T23:58:33-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-06-24",
@@ -720,14 +861,17 @@
     "member": "이솔, 지유, 수이, 하음",
     "group": "KiiiKiii",
     "video_id": "3HLvjvL-hSo",
-    "duration": 2822,
+    "duration": 2823,
     "thumbnail_url": "https://i.ytimg.com/vi/3HLvjvL-hSo/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=3HLvjvL-hSo",
     "published_at": "2026-12-12T23:55:03-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #berriz #live \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-11-11",
@@ -735,14 +879,17 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "U1LSGe8mgv4",
-    "duration": 350,
+    "duration": 351,
     "thumbnail_url": "https://i.ytimg.com/vi/U1LSGe8mgv4/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=U1LSGe8mgv4",
     "published_at": "2026-12-12T23:50:13-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-06-07",
@@ -750,14 +897,17 @@
     "member": "하음, 키야",
     "group": "KiiiKiii",
     "video_id": "WsDcIxTMn9I",
-    "duration": 3100,
+    "duration": 3101,
     "thumbnail_url": "https://i.ytimg.com/vi/WsDcIxTMn9I/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=WsDcIxTMn9I",
     "published_at": "2026-12-12T23:47:53-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #kya #키야 \n#berriz #live #archive #2026\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-10-25",
@@ -772,7 +922,10 @@
     "url": "https://www.youtube.com/watch?v=ttgOv0tD0v8",
     "published_at": "2026-12-12T23:42:20-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-10-11",
@@ -780,14 +933,17 @@
     "member": "안유진",
     "group": "IVE",
     "video_id": "cjYbSpKzaq0",
-    "duration": 1615,
+    "duration": 1616,
     "thumbnail_url": "https://i.ytimg.com/vi/cjYbSpKzaq0/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=cjYbSpKzaq0",
     "published_at": "2026-12-12T11:39:43-08:00",
     "description": "#ive #아이브 #anyujin #안유진 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-29",
@@ -795,14 +951,17 @@
     "member": "지유, 수이, 하음",
     "group": "KiiiKiii",
     "video_id": "dL60Fv8WcpA",
-    "duration": 3271,
+    "duration": 3272,
     "thumbnail_url": "https://i.ytimg.com/vi/dL60Fv8WcpA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=dL60Fv8WcpA",
     "published_at": "2026-12-12T11:37:39-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #sui #수이 \n#haum #하음 #berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-10-19",
@@ -817,7 +976,10 @@
     "url": "https://www.youtube.com/watch?v=vQpk0b1-gZ0",
     "published_at": "2026-12-12T11:33:42-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-23",
@@ -832,7 +994,10 @@
     "url": "https://www.youtube.com/watch?v=tUwiT4HFKaM",
     "published_at": "2026-12-12T11:31:22-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #sui #수이 \n#berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-14",
@@ -847,7 +1012,10 @@
     "url": "https://www.youtube.com/watch?v=8Oh-EnqnHCI",
     "published_at": "2026-12-12T11:29:43-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #berriz #live \n#hbd #happybirthday #birthday #생일 \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-10-01",
@@ -862,7 +1030,10 @@
     "url": "https://www.youtube.com/watch?v=yjj1Xp3uuK4",
     "published_at": "2026-12-12T11:20:20-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-04-12",
@@ -877,7 +1048,10 @@
     "url": "https://www.youtube.com/watch?v=A0AI3Eb2E2I",
     "published_at": "2026-12-11T22:41:45-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #sui #수이 \n#berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-05-03",
@@ -892,7 +1066,10 @@
     "url": "https://www.youtube.com/watch?v=Iqn1Ar9sIN8",
     "published_at": "2026-12-11T22:40:35-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #sui #수이 \n#haum #하음 #berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-04-11",
@@ -907,7 +1084,10 @@
     "url": "https://www.youtube.com/watch?v=JTmN7NeIiUw",
     "published_at": "2026-12-11T22:36:29-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #berriz #live \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-21",
@@ -922,7 +1102,10 @@
     "url": "https://www.youtube.com/watch?v=-JB1x9jmgts",
     "published_at": "2026-12-11T22:35:50-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-10",
@@ -930,14 +1113,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "aGg5mHq_UsM",
-    "duration": 2148,
+    "duration": 2149,
     "thumbnail_url": "https://i.ytimg.com/vi/aGg5mHq_UsM/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=aGg5mHq_UsM",
     "published_at": "2026-12-11T22:35:12-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-07",
@@ -945,14 +1131,17 @@
     "member": "가을",
     "group": "IVE",
     "video_id": "gIdcDi2Tq7Q",
-    "duration": 3006,
+    "duration": 3007,
     "thumbnail_url": "https://i.ytimg.com/vi/gIdcDi2Tq7Q/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=gIdcDi2Tq7Q",
     "published_at": "2026-12-11T22:30:14-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-04-10",
@@ -960,14 +1149,17 @@
     "member": "수이",
     "group": "KiiiKiii",
     "video_id": "Z7IbMtj9_4c",
-    "duration": 3365,
+    "duration": 3366,
     "thumbnail_url": "https://i.ytimg.com/vi/Z7IbMtj9_4c/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=Z7IbMtj9_4c",
     "published_at": "2026-12-11T09:11:06-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n#archive #2026 #hbd #happybirthday #birthday #생일\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-04-02",
@@ -982,7 +1174,10 @@
     "url": "https://www.youtube.com/watch?v=5QR4NEx1oXg",
     "published_at": "2026-12-11T09:08:36-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-03-12",
@@ -990,14 +1185,17 @@
     "member": "지유, 하음",
     "group": "KiiiKiii",
     "video_id": "eSsPX24FerU",
-    "duration": 2786,
+    "duration": 2787,
     "thumbnail_url": "https://i.ytimg.com/vi/eSsPX24FerU/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=eSsPX24FerU",
     "published_at": "2026-12-11T09:05:18-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #haum #하음 \n#berriz #live #archive #2026\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-04",
@@ -1005,14 +1203,17 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "KYEhntFTwME",
-    "duration": 715,
+    "duration": 716,
     "thumbnail_url": "https://i.ytimg.com/vi/KYEhntFTwME/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=KYEhntFTwME",
     "published_at": "2026-12-11T09:04:11-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-04",
@@ -1020,14 +1221,17 @@
     "member": "가을, 레이",
     "group": "IVE",
     "video_id": "x3VIUT5v-SA",
-    "duration": 1099,
+    "duration": 1100,
     "thumbnail_url": "https://i.ytimg.com/vi/x3VIUT5v-SA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=x3VIUT5v-SA",
     "published_at": "2026-12-11T09:01:31-08:00",
     "description": "#ive #아이브 #gaeul #가을 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-25",
@@ -1035,14 +1239,17 @@
     "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "group": "IVE",
     "video_id": "35qdVpSbHL4",
-    "duration": 2379,
+    "duration": 2380,
     "thumbnail_url": "https://i.ytimg.com/vi/35qdVpSbHL4/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=35qdVpSbHL4",
     "published_at": "2026-12-11T08:58:30-08:00",
     "description": "#ive #아이브 #gaeul #가을 #anyujin #안유진\n#jangwonyoung #장원영 #liz #리즈 #rei #레이\n#leeseo #이서 #berriz #live #archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-24",
@@ -1057,7 +1264,10 @@
     "url": "https://www.youtube.com/watch?v=79z3ThDqVCE",
     "published_at": "2026-12-10T12:08:02-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #1주년 #1stanniversary #돌잔치 \n#hbd #happybirthday #birthday #생일 #archive #2026\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-15",
@@ -1065,14 +1275,17 @@
     "member": "하음, 키야",
     "group": "KiiiKiii",
     "video_id": "Vyw0w3eD8eA",
-    "duration": 2140,
+    "duration": 2141,
     "thumbnail_url": "https://i.ytimg.com/vi/Vyw0w3eD8eA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=Vyw0w3eD8eA",
     "published_at": "2026-12-10T12:07:20-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #kya #키야 #berriz #live \n#archive #2026 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-22",
@@ -1080,14 +1293,17 @@
     "member": "가을",
     "group": "IVE",
     "video_id": "GjB63cl253Y",
-    "duration": 866,
+    "duration": 867,
     "thumbnail_url": "https://i.ytimg.com/vi/GjB63cl253Y/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=GjB63cl253Y",
     "published_at": "2026-12-10T12:06:15-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-13",
@@ -1102,7 +1318,10 @@
     "url": "https://www.youtube.com/watch?v=iAWX8TYycGI",
     "published_at": "2026-12-10T12:01:15-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-12",
@@ -1110,14 +1329,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "5i3QyG2PRLA",
-    "duration": 1162,
+    "duration": 1163,
     "thumbnail_url": "https://i.ytimg.com/vi/5i3QyG2PRLA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=5i3QyG2PRLA",
     "published_at": "2026-12-10T11:57:45-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-02-07",
@@ -1125,14 +1347,17 @@
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
     "video_id": "5dR1WeHjuEk",
-    "duration": 1302,
+    "duration": 1303,
     "thumbnail_url": "https://i.ytimg.com/vi/5dR1WeHjuEk/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=5dR1WeHjuEk",
     "published_at": "2026-12-10T11:55:47-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2026\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-12",
@@ -1147,7 +1372,10 @@
     "url": "https://www.youtube.com/watch?v=HJQceZ2lCXc",
     "published_at": "2026-12-10T11:55:37-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-27",
@@ -1155,14 +1383,17 @@
     "member": "수이, 키야",
     "group": "KiiiKiii",
     "video_id": "biNZAJF9CbM",
-    "duration": 2862,
+    "duration": 2863,
     "thumbnail_url": "https://i.ytimg.com/vi/biNZAJF9CbM/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=biNZAJF9CbM",
     "published_at": "2026-12-09T21:04:09-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-08",
@@ -1170,14 +1401,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "eICBbXEz4Lk",
-    "duration": 676,
+    "duration": 677,
     "thumbnail_url": "https://i.ytimg.com/vi/eICBbXEz4Lk/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=eICBbXEz4Lk",
     "published_at": "2026-12-09T20:59:42-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-18",
@@ -1185,14 +1419,17 @@
     "member": "키야",
     "group": "KiiiKiii",
     "video_id": "vEFDBfTTQoE",
-    "duration": 2428,
+    "duration": 2429,
     "thumbnail_url": "https://i.ytimg.com/vi/vEFDBfTTQoE/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=vEFDBfTTQoE",
     "published_at": "2026-12-09T19:50:03-08:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live\n#archive #2025 #hbd #happybirthday #birthday #생일\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-29",
@@ -1200,14 +1437,17 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "6KA2DZ_VvYQ",
-    "duration": 1164,
+    "duration": 1165,
     "thumbnail_url": "https://i.ytimg.com/vi/6KA2DZ_VvYQ/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=6KA2DZ_VvYQ",
     "published_at": "2026-12-09T19:47:25-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live\n#archive #2025\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-12-13",
@@ -1222,7 +1462,10 @@
     "url": "https://www.youtube.com/watch?v=BN_qIdSnLKI",
     "published_at": "2026-12-09T18:45:27-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-28",
@@ -1237,7 +1480,10 @@
     "url": "https://www.youtube.com/watch?v=AZ7yJLjymqA",
     "published_at": "2026-12-09T18:43:04-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-26",
@@ -1252,7 +1498,10 @@
     "url": "https://www.youtube.com/watch?v=JUmFfomFn3g",
     "published_at": "2026-12-09T11:21:42-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-11-13",
@@ -1260,14 +1509,17 @@
     "member": "하음",
     "group": "KiiiKiii",
     "video_id": "LIUJLQJAbxs",
-    "duration": 2874,
+    "duration": 2875,
     "thumbnail_url": "https://i.ytimg.com/vi/LIUJLQJAbxs/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=LIUJLQJAbxs",
     "published_at": "2026-12-09T11:17:33-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #berriz #live \n#archive #2025 #hbd #happybirthday #birthday #생일\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-11-12",
@@ -1275,14 +1527,17 @@
     "member": "수이, 키야",
     "group": "KiiiKiii",
     "video_id": "QeYJn_dUokE",
-    "duration": 1531,
+    "duration": 1532,
     "thumbnail_url": "https://i.ytimg.com/vi/QeYJn_dUokE/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=QeYJn_dUokE",
     "published_at": "2026-12-09T11:09:00-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #kya #키야 #berriz #live \n#archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-21",
@@ -1290,14 +1545,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "MminkdDkTfo",
-    "duration": 895,
+    "duration": 896,
     "thumbnail_url": "https://i.ytimg.com/vi/MminkdDkTfo/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=MminkdDkTfo",
     "published_at": "2026-12-09T11:06:57-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-09",
@@ -1305,14 +1563,17 @@
     "member": "수이",
     "group": "KiiiKiii",
     "video_id": "SPYqQu2HC9o",
-    "duration": 2256,
+    "duration": 2257,
     "thumbnail_url": "https://i.ytimg.com/vi/SPYqQu2HC9o/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=SPYqQu2HC9o",
     "published_at": "2026-12-09T03:28:05-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-10-29",
@@ -1327,7 +1588,10 @@
     "url": "https://www.youtube.com/watch?v=nYwaejYbIPw",
     "published_at": "2026-12-08T22:13:25-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #sui #수이 #haum #하음 \n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-11-04",
@@ -1342,7 +1606,10 @@
     "url": "https://www.youtube.com/watch?v=5smblbM7lV0",
     "published_at": "2026-12-08T22:11:08-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-21",
@@ -1357,7 +1624,10 @@
     "url": "https://www.youtube.com/watch?v=aLFJlV5Cld4",
     "published_at": "2026-12-08T22:07:01-08:00",
     "description": "#ive #아이브 #gaeul #가을 #rei #레이\n#leeseo #이서 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-12",
@@ -1372,7 +1642,10 @@
     "url": "https://www.youtube.com/watch?v=KGzS8KBipK8",
     "published_at": "2026-12-08T22:03:47-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-08",
@@ -1380,14 +1653,17 @@
     "member": "키야",
     "group": "KiiiKiii",
     "video_id": "MBW9MkMsZUA",
-    "duration": 5081,
+    "duration": 5082,
     "thumbnail_url": "https://i.ytimg.com/vi/MBW9MkMsZUA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=MBW9MkMsZUA",
     "published_at": "2026-12-08T08:35:11-08:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-10-09",
@@ -1395,14 +1671,17 @@
     "member": "지유, 하음",
     "group": "KiiiKiii",
     "video_id": "XdQQt0cXc58",
-    "duration": 3879,
+    "duration": 3880,
     "thumbnail_url": "https://i.ytimg.com/vi/XdQQt0cXc58/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=XdQQt0cXc58",
     "published_at": "2026-12-08T03:46:57-08:00",
     "description": "#kiiikiii #키키#jiyu #지유 #haum #하음 \n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-11",
@@ -1417,7 +1696,10 @@
     "url": "https://www.youtube.com/watch?v=PKVWn2_LoZo",
     "published_at": "2026-12-08T03:41:23-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-17",
@@ -1425,14 +1707,17 @@
     "member": "이솔",
     "group": "KiiiKiii",
     "video_id": "UXWWptOmmbk",
-    "duration": 2712,
+    "duration": 2713,
     "thumbnail_url": "https://i.ytimg.com/vi/UXWWptOmmbk/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=UXWWptOmmbk",
     "published_at": "2026-12-07T23:40:03-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #berriz #live \n#archive #2025 #hbd #happybirthday #birthday #생일\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-08",
@@ -1447,7 +1732,10 @@
     "url": "https://www.youtube.com/watch?v=QVzYJw3V9xI",
     "published_at": "2026-12-07T23:35:54-08:00",
     "description": "#ive #아이브 #anyujin #안유진 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-05",
@@ -1455,14 +1743,17 @@
     "member": "하음, 키야",
     "group": "KiiiKiii",
     "video_id": "vozfQ-YtzHs",
-    "duration": 2185,
+    "duration": 2186,
     "thumbnail_url": "https://i.ytimg.com/vi/vozfQ-YtzHs/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=vozfQ-YtzHs",
     "published_at": "2026-12-07T20:05:23-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-09-04",
@@ -1470,14 +1761,17 @@
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
     "video_id": "LAOCG-kHyL4",
-    "duration": 2979,
+    "duration": 2980,
     "thumbnail_url": "https://i.ytimg.com/vi/LAOCG-kHyL4/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=LAOCG-kHyL4",
     "published_at": "2026-12-07T20:03:32-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-07-04",
@@ -1485,14 +1779,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "lY2o6ksyo5Y",
-    "duration": 1353,
+    "duration": 1354,
     "thumbnail_url": "https://i.ytimg.com/vi/lY2o6ksyo5Y/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=lY2o6ksyo5Y",
     "published_at": "2026-12-07T20:03:21-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-29",
@@ -1500,14 +1797,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "G2WOeaKFZXo",
-    "duration": 712,
+    "duration": 713,
     "thumbnail_url": "https://i.ytimg.com/vi/G2WOeaKFZXo/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=G2WOeaKFZXo",
     "published_at": "2026-12-07T19:56:32-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-12",
@@ -1522,7 +1822,10 @@
     "url": "https://www.youtube.com/watch?v=_RdxKFflZts",
     "published_at": "2026-12-07T05:46:14-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #sui #수이 #berriz #live \n#archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-21",
@@ -1530,14 +1833,17 @@
     "member": "가을",
     "group": "IVE",
     "video_id": "U1x7Hbewxh4",
-    "duration": 331,
+    "duration": 332,
     "thumbnail_url": "https://i.ytimg.com/vi/U1x7Hbewxh4/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=U1x7Hbewxh4",
     "published_at": "2026-12-07T05:42:26-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-08-05",
@@ -1552,7 +1858,10 @@
     "url": "https://www.youtube.com/watch?v=_WVFTNpugAI",
     "published_at": "2026-12-07T01:09:31-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-20",
@@ -1560,14 +1869,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "ciDvFC4rRdQ",
-    "duration": 485,
+    "duration": 486,
     "thumbnail_url": "https://i.ytimg.com/vi/ciDvFC4rRdQ/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=ciDvFC4rRdQ",
     "published_at": "2026-12-07T01:03:19-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-04",
@@ -1575,14 +1887,17 @@
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
     "video_id": "oR8Six3MoX4",
-    "duration": 3588,
+    "duration": 3589,
     "thumbnail_url": "https://i.ytimg.com/vi/oR8Six3MoX4/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=oR8Six3MoX4",
     "published_at": "2026-12-06T23:43:36-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-16",
@@ -1590,14 +1905,17 @@
     "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "group": "IVE",
     "video_id": "S5mqPbIlujg",
-    "duration": 907,
+    "duration": 908,
     "thumbnail_url": "https://i.ytimg.com/vi/S5mqPbIlujg/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=S5mqPbIlujg",
     "published_at": "2026-12-06T23:38:21-08:00",
     "description": "#ive #아이브 #gaeul #가을 #anyujin #안유진\n#jangwonyoung #장원영 #liz #리즈 #rei #레이\n#leeseo #이서 #berriz #live #archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-01",
@@ -1605,14 +1923,17 @@
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
     "video_id": "8lcWPeupX4Y",
-    "duration": 2946,
+    "duration": 2947,
     "thumbnail_url": "https://i.ytimg.com/vi/8lcWPeupX4Y/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=8lcWPeupX4Y",
     "published_at": "2026-12-06T18:18:52-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #archive #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-14",
@@ -1627,7 +1948,10 @@
     "url": "https://www.youtube.com/watch?v=euxvetAL_y0",
     "published_at": "2026-12-06T18:14:58-08:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live \n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-05-14",
@@ -1635,14 +1959,17 @@
     "member": "지유",
     "group": "KiiiKiii",
     "video_id": "XeXIpIOTrws",
-    "duration": 2320,
+    "duration": 2321,
     "thumbnail_url": "https://i.ytimg.com/vi/XeXIpIOTrws/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=XeXIpIOTrws",
     "published_at": "2026-12-06T17:05:35-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #berriz #live \n#archive #2025 #hbd #happybirthday #birthday #생일 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-13",
@@ -1657,7 +1984,10 @@
     "url": "https://www.youtube.com/watch?v=Zgo22EISRfA",
     "published_at": "2026-12-06T17:04:14-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-04-10",
@@ -1672,7 +2002,10 @@
     "url": "https://www.youtube.com/watch?v=lafvnWwaauc",
     "published_at": "2026-12-06T09:18:12-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n#archive #2025 #hbd #happybirthday #birthday #생일 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-08",
@@ -1687,7 +2020,10 @@
     "url": "https://www.youtube.com/watch?v=53DWvecLY-4",
     "published_at": "2026-12-06T09:13:55-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live \n#achive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-06-04",
@@ -1702,7 +2038,10 @@
     "url": "https://www.youtube.com/watch?v=BVLCkKCwqlM",
     "published_at": "2026-12-05T23:39:14-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live\n#archive #2025 \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2025-04-07",
@@ -1717,7 +2056,10 @@
     "url": "https://www.youtube.com/watch?v=Yjb1gOB6DZY",
     "published_at": "2026-12-05T23:36:55-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #achieve #2025 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-12-03",
@@ -1732,7 +2074,10 @@
     "url": "https://www.youtube.com/watch?v=K0dSl4fqBzM",
     "published_at": "2026-12-03T01:41:36-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-30",
@@ -1747,7 +2092,10 @@
     "url": "https://www.youtube.com/watch?v=nFpyXlw4row",
     "published_at": "2026-11-30T03:36:12-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-29",
@@ -1762,7 +2110,10 @@
     "url": "https://www.youtube.com/watch?v=7_LnFXMWaq4",
     "published_at": "2026-11-29T05:41:02-08:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-29",
@@ -1770,14 +2121,17 @@
     "member": "이솔",
     "group": "KiiiKiii",
     "video_id": "0uEskZ5Ozsg",
-    "duration": 3712,
+    "duration": 3713,
     "thumbnail_url": "https://i.ytimg.com/vi/0uEskZ5Ozsg/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=0uEskZ5Ozsg",
     "published_at": "2026-11-29T02:37:02-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-29",
@@ -1785,14 +2139,17 @@
     "member": "이서",
     "group": "IVE",
     "video_id": "bqI6o4wbQ2E",
-    "duration": 691,
+    "duration": 692,
     "thumbnail_url": "https://i.ytimg.com/vi/bqI6o4wbQ2E/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=bqI6o4wbQ2E",
     "published_at": "2026-11-29T01:55:44-08:00",
     "description": "#ive #아이브 #leeseo #이서 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-28",
@@ -1800,14 +2157,17 @@
     "member": "수이",
     "group": "KiiiKiii",
     "video_id": "wyUlwZwLtMY",
-    "duration": 1476,
+    "duration": 1477,
     "thumbnail_url": "https://i.ytimg.com/vi/wyUlwZwLtMY/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=wyUlwZwLtMY",
     "published_at": "2026-11-28T04:15:07-08:00",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-26",
@@ -1822,7 +2182,10 @@
     "url": "https://www.youtube.com/watch?v=1KUwDTGaBdw",
     "published_at": "2026-11-26T04:40:30-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-24",
@@ -1837,7 +2200,10 @@
     "url": "https://www.youtube.com/watch?v=n90AyAcYdRM",
     "published_at": "2026-11-24T07:08:25-08:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n@KiiiKiii_starship ​",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-24",
@@ -1852,7 +2218,10 @@
     "url": "https://www.youtube.com/watch?v=j8b2x2nkbT8",
     "published_at": "2026-11-24T02:45:10-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-21",
@@ -1867,7 +2236,10 @@
     "url": "https://www.youtube.com/watch?v=fW6AwjUmams",
     "published_at": "2026-11-21T03:47:25-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n#hbd #happybirthday #birthday #생일",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-17",
@@ -1875,14 +2247,17 @@
     "member": "키야",
     "group": "KiiiKiii",
     "video_id": "D5zZZAmwxws",
-    "duration": 3810,
+    "duration": 3811,
     "thumbnail_url": "https://i.ytimg.com/vi/D5zZZAmwxws/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=D5zZZAmwxws",
     "published_at": "2026-11-17T03:48:54-08:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-15",
@@ -1890,14 +2265,17 @@
     "member": "안유진",
     "group": "IVE",
     "video_id": "zI67iyOQ3sA",
-    "duration": 472,
+    "duration": 473,
     "thumbnail_url": "https://i.ytimg.com/vi/zI67iyOQ3sA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=zI67iyOQ3sA",
     "published_at": "2026-11-16T05:28:20-08:00",
     "description": "#ive #아이브 #anyujin #안유진 #berriz #live \n#mma #melonmusicawards  #melon #멜론 #멜론뮤직어워드\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-14",
@@ -1905,14 +2283,17 @@
     "member": "하음",
     "group": "KiiiKiii",
     "video_id": "jlPYJExiywo",
-    "duration": 2931,
+    "duration": 2932,
     "thumbnail_url": "https://i.ytimg.com/vi/jlPYJExiywo/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=jlPYJExiywo",
     "published_at": "2026-11-13T22:36:11-08:00",
     "description": "#kiiikiii #키키 #haum #하음 #berriz #live \n#happybirthday #hbd #생일 \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-08",
@@ -1920,14 +2301,17 @@
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
     "video_id": "KfRm3bgK7EE",
-    "duration": 710,
+    "duration": 711,
     "thumbnail_url": "https://i.ytimg.com/vi/KfRm3bgK7EE/maxresdefault.jpg",
     "group_live": true,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=KfRm3bgK7EE",
     "published_at": "2026-11-08T05:47:03-08:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #haum #하음 #kya #키야\n#berriz #live #kgma \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-05",
@@ -1935,14 +2319,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "byPcaSIlRVA",
-    "duration": 1728,
+    "duration": 1729,
     "thumbnail_url": "https://i.ytimg.com/vi/byPcaSIlRVA/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=byPcaSIlRVA",
     "published_at": "2026-11-05T02:15:07-08:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-02",
@@ -1957,7 +2344,10 @@
     "url": "https://www.youtube.com/watch?v=Yvf9AAOCkio",
     "published_at": "2026-11-02T08:58:56-08:00",
     "description": "#ive #아이브 #anyujin #안유진 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-02",
@@ -1965,14 +2355,17 @@
     "member": "리즈",
     "group": "IVE",
     "video_id": "4zbeVreWVdU",
-    "duration": 1430,
+    "duration": 1431,
     "thumbnail_url": "https://i.ytimg.com/vi/4zbeVreWVdU/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=4zbeVreWVdU",
     "published_at": "2026-11-02T08:58:14-08:00",
     "description": "#ive #아이브 #liz #리즈 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-11-01",
@@ -1980,14 +2373,17 @@
     "member": "가을",
     "group": "IVE",
     "video_id": "JF2ysjLSqNI",
-    "duration": 2938,
+    "duration": 2939,
     "thumbnail_url": "https://i.ytimg.com/vi/JF2ysjLSqNI/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=JF2ysjLSqNI",
     "published_at": "2026-11-01T08:47:26-08:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-30",
@@ -2002,7 +2398,10 @@
     "url": "https://www.youtube.com/watch?v=g743G1i4RcU",
     "published_at": "2026-10-30T07:29:33-07:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유 #sui #수이 \n#haum #하음 #kya #키야 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-27",
@@ -2010,14 +2409,17 @@
     "member": "레이",
     "group": "IVE",
     "video_id": "Q8Gavm2Emaw",
-    "duration": 1264,
+    "duration": 1265,
     "thumbnail_url": "https://i.ytimg.com/vi/Q8Gavm2Emaw/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=Q8Gavm2Emaw",
     "published_at": "2026-10-27T00:28:47-07:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-25",
@@ -2032,7 +2434,10 @@
     "url": "https://www.youtube.com/watch?v=L9Bl8e6kvsA",
     "published_at": "2026-10-25T07:33:36-07:00",
     "description": "#kiiikiii #키키 #berriz #live \n#leesol #이솔 #jiyu #지유 #sui #수이 #haum #하음 #kya #키야\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-24",
@@ -2040,14 +2445,17 @@
     "member": "이솔, 수이",
     "group": "KiiiKiii",
     "video_id": "uQFrxbnlo9k",
-    "duration": 1539,
+    "duration": 1540,
     "thumbnail_url": "https://i.ytimg.com/vi/uQFrxbnlo9k/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=uQFrxbnlo9k",
     "published_at": "2026-10-24T06:46:17-07:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #sui #수이 \n#berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-22",
@@ -2055,14 +2463,17 @@
     "member": "지유",
     "group": "KiiiKiii",
     "video_id": "JgLQ6hJyRlQ",
-    "duration": 3630,
+    "duration": 3631,
     "thumbnail_url": "https://i.ytimg.com/vi/JgLQ6hJyRlQ/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=JgLQ6hJyRlQ",
     "published_at": "2026-10-22T12:46:59-07:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-22",
@@ -2077,7 +2488,10 @@
     "url": "https://www.youtube.com/watch?v=1WL8-Z5hvgY",
     "published_at": "2026-10-22T05:35:22-07:00",
     "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-17",
@@ -2085,14 +2499,17 @@
     "member": "이솔, 수이",
     "group": "KiiiKiii",
     "video_id": "vHrcyzJoYIk",
-    "duration": 4164,
+    "duration": 4165,
     "thumbnail_url": "https://i.ytimg.com/vi/vHrcyzJoYIk/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=vHrcyzJoYIk",
     "published_at": "2026-10-17T12:02:13-07:00",
     "description": "#kiiikiii #키키 #leesol #이솔 #sui #수이 \n#berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-11",
@@ -2107,7 +2524,10 @@
     "url": "https://www.youtube.com/watch?v=daWNPffuJrs",
     "published_at": "2026-10-11T09:34:47-07:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live #voice #only \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-10",
@@ -2122,7 +2542,10 @@
     "url": "https://www.youtube.com/watch?v=uwmTtP6rBWw",
     "published_at": "2026-10-10T10:47:32-07:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #haum #하음 \n#leesol #이솔 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-09",
@@ -2137,7 +2560,10 @@
     "url": "https://www.youtube.com/watch?v=XJWsRfFW4qY",
     "published_at": "2026-10-08T11:04:36-07:00",
     "description": "#kiiikiii #키키 #jiyu #지유 #berriz #live \n@KiiiKiii_starship ​",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-08",
@@ -2152,7 +2578,10 @@
     "url": "https://www.youtube.com/watch?v=nbw89Pv62Yc",
     "published_at": "2026-10-07T10:49:16-07:00",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-10-03",
@@ -2167,7 +2596,10 @@
     "url": "https://www.youtube.com/watch?v=bSEPRN8N5hI",
     "published_at": "2026-10-03T05:24:34-07:00",
     "description": "#kiiikiii #키키 #haum #하음 #sui #수이 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-29",
@@ -2182,7 +2614,10 @@
     "url": "https://www.youtube.com/watch?v=Sm05d1-o0H8",
     "published_at": "2026-09-28T21:16:19-07:00",
     "description": "#ive #아이브 #rei #레이 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-25",
@@ -2190,14 +2625,17 @@
     "member": "지유, 수이",
     "group": "KiiiKiii",
     "video_id": "rwCmw0xvLSg",
-    "duration": 4610,
+    "duration": 4611,
     "thumbnail_url": "https://i.ytimg.com/vi/rwCmw0xvLSg/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=rwCmw0xvLSg",
     "published_at": "2026-09-25T14:11:33-07:00",
     "description": "#kiiikiii #키키 #sui #수이 #jiyu #지유 #berriz #live \n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-25",
@@ -2213,7 +2651,10 @@
     "published_at": "2026-09-25T03:04:31-07:00",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/X8Hb1I6n7GY/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-24",
@@ -2228,7 +2669,10 @@
     "url": "https://www.youtube.com/watch?v=cpf-izNmcM8",
     "published_at": "2026-09-24T08:19:45-07:00",
     "description": "#ive #아이브 #gaeul #가을 #berriz #live \n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-21",
@@ -2244,7 +2688,10 @@
     "published_at": "2026-09-21T08:20:43-07:00",
     "description": "#kiiikiii #키키 #berriz #live #leesol #이솔 #haum #하음\n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/hJoEYHkvbeg/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-21",
@@ -2260,7 +2707,10 @@
     "published_at": "2026-09-21T06:29:27-07:00",
     "description": "#kiiikiii #키키 #berriz #live #jiyu #지유 \n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/NQ7BZPT0Vc0/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-20",
@@ -2275,7 +2725,10 @@
     "url": "https://www.youtube.com/watch?v=7Tvv2UkGIQ4",
     "published_at": "2026-09-20T05:38:32-07:00",
     "description": "#ive #아이브 #berriz #live #rei #레이\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-17",
@@ -2283,7 +2736,7 @@
     "member": "이솔, 키야",
     "group": "KiiiKiii",
     "video_id": "B-u62jwhGVU",
-    "duration": 4065,
+    "duration": 4066,
     "thumbnail_url": "https://i.ytimg.com/vi/B-u62jwhGVU/hqdefault.jpg",
     "group_live": false,
     "shorts": false,
@@ -2291,7 +2744,10 @@
     "published_at": "2026-09-17T13:08:29-07:00",
     "description": "#kiiikiii #키키 #berriz #live #leesol #이솔 #kya #키야\n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/B-u62jwhGVU/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-11",
@@ -2306,7 +2762,10 @@
     "url": "https://www.youtube.com/watch?v=nHB2_QNDVJg",
     "published_at": "2026-09-11T08:56:24-07:00",
     "description": "#ive #아이브 #berriz #live #leeseo #이서\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-09",
@@ -2321,7 +2780,10 @@
     "url": "https://www.youtube.com/watch?v=a9Mh0kyCCNY",
     "published_at": "2026-09-08T13:00:09-07:00",
     "description": "#kiiikiii #키키 #berriz #live #sui #수이\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-06",
@@ -2329,7 +2791,7 @@
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
     "video_id": "bgwhlkjb6_M",
-    "duration": 1043,
+    "duration": 1044,
     "thumbnail_url": "https://i.ytimg.com/vi/bgwhlkjb6_M/hqdefault.jpg",
     "group_live": true,
     "shorts": false,
@@ -2337,7 +2799,10 @@
     "published_at": "2026-09-06T09:03:30-07:00",
     "description": "#kiiikiii #키키 #berriz #live\n#leesol #이솔 #jiyu #지유 #sui #수이 #haum #하음 #kya #키야\n@KiiiKiii_starship",
     "thumbnail": "https://i.ytimg.com/vi/bgwhlkjb6_M/hqdefault.jpg",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-31",
@@ -2352,7 +2817,10 @@
     "url": "https://www.youtube.com/watch?v=08XS6hH13KI",
     "published_at": "2026-09-04T13:25:03-07:00",
     "description": "#kiiikiii #키키 #berriz #live #haum #하음 #sui #수이\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-19",
@@ -2360,14 +2828,17 @@
     "member": "하음",
     "group": "KiiiKiii",
     "video_id": "GcwssL5m6Ho",
-    "duration": 3837,
+    "duration": 3838,
     "thumbnail_url": "https://i.ytimg.com/vi/GcwssL5m6Ho/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=GcwssL5m6Ho",
     "published_at": "2026-09-04T13:24:47-07:00",
     "description": "#kiiikiii #키키 #berriz #live #haum #하음\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-08-17",
@@ -2375,14 +2846,17 @@
     "member": "키야",
     "group": "KiiiKiii",
     "video_id": "ziD_QSpT_M4",
-    "duration": 3025,
+    "duration": 3026,
     "thumbnail_url": "https://i.ytimg.com/vi/ziD_QSpT_M4/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=ziD_QSpT_M4",
     "published_at": "2026-09-04T13:24:41-07:00",
     "description": "#kiiikiii #키키 #berriz #live #kya #키야\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-02",
@@ -2390,14 +2864,17 @@
     "member": "이솔",
     "group": "KiiiKiii",
     "video_id": "lzj7VK3qA7M",
-    "duration": 2570,
+    "duration": 2571,
     "thumbnail_url": "https://i.ytimg.com/vi/lzj7VK3qA7M/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=lzj7VK3qA7M",
     "published_at": "2026-09-04T13:24:18-07:00",
     "description": "#kiiikiii #키키 #berriz #live #leesol #이솔\n@KiiiKiii_starship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   },
   {
     "date": "2026-09-05",
@@ -2405,13 +2882,16 @@
     "member": "가을, 안유진",
     "group": "IVE",
     "video_id": "4a4tgjEMiPU",
-    "duration": 1097,
+    "duration": 1098,
     "thumbnail_url": "https://i.ytimg.com/vi/4a4tgjEMiPU/maxresdefault.jpg",
     "group_live": false,
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=4a4tgjEMiPU",
     "published_at": "2026-09-04T13:21:10-07:00",
     "description": "#ive #아이브 #berriz #live #gaeul #가을 #anyujin #안유진\n@IVEstarship",
-    "channel": "전지적시청자의시점"
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T14:15:55Z"
   }
 ]

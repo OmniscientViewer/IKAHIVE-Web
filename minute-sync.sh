@@ -25,6 +25,8 @@ archive() {
   if [[ $1 == 4 ]]; then
     timeout 90 python scan_repair_thumbnails.py --repair || echo "::warning::Thumbnail repair deferred"
   fi
+  # Authoritative durations (Data API); a failed lookup keeps the last verified value.
+  timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
   git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
