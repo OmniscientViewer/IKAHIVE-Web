@@ -57,4 +57,11 @@ jobs:
             exit 0
           fi
           git commit -m "Update archive videos, external stages, and thumbnails"
-          git push
+          # Another workflow can land a commit while this job runs; rebase and retry
+          # instead of failing the whole run on a non-fast-forward push.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1
