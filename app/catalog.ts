@@ -6,6 +6,7 @@ import { PERSONAL_PLAYLISTS } from "./personal-playlists";
 import { loadArchiveNotices } from "./notices";
 import { loadYoutubeLives } from "./youtube-sync";
 import { loadYoutubePlaylists } from "./youtube-playlists";
+import { loadSummaries } from "./summaries";
 
 export type CatalogItem = {
   id: string;
@@ -182,6 +183,7 @@ function playlistTagsFor(index: ReturnType<typeof loadYoutubePlaylists>, videoId
 
 export function catalogContents(items: CatalogItem[]): ContentVideo[] {
   const playlistIndex = loadYoutubePlaylists();
+  const summaries = loadSummaries();
   return items
     .filter((item) => item.type === "contents" || item.type === "shorts")
     .map((item) => ({
@@ -203,6 +205,8 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       era_tags: item.era_tags ?? null,
       playlists: item.playlists ?? null,
       yt_playlists: playlistTagsFor(playlistIndex, item.video_id ?? item.id, item.shorts ?? item.type === "shorts"),
+      // AI summaries are for normal videos only, and only when one exists.
+      summary: item.shorts ?? item.type === "shorts" ? null : (summaries.byVideo.get(item.video_id ?? item.id) ?? null),
     }));
 }
 

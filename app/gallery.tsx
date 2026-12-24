@@ -17,6 +17,7 @@ import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
 import { matchesPlaylist, playlistColor, playlistTags, type PlaylistTag } from "./playlists";
+import { originalHashtags, simplifiedDescription } from "./description";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import { DescriptionParser } from "./DescriptionParser";
@@ -613,7 +614,10 @@ export function PlayerInfoPanel({
   className?: string;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
-  const description = (video.description ?? "").trim();
+  const description = simplifiedDescription(video.description);
+  const hashtags = originalHashtags(video);
+  const duration = formatDuration(video.duration);
+  const summary = (video.summary ?? "").trim();
   const tags = playerHashtags(video);
 
   const tagButtons = tags.map((tag) => {
@@ -732,12 +736,23 @@ export function PlayerInfoPanel({
           <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
             {formatDate(video.date)}
           </time>
+          {duration ? (
+            <span className="text-xs font-semibold tabular-nums text-white/60" data-player-duration>
+              {duration}
+            </span>
+          ) : null}
           {youtubeLink}
         </div>
         {tagButtons.length + playlistButtons.length > 0 ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
         ) : null}
+        {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
+        {hashtags.length > 0 ? (
+          <div className="mt-2">
+            <HashTags tags={hashtags} />
+          </div>
+        ) : null}
       </section>
     );
   }
@@ -750,14 +765,27 @@ export function PlayerInfoPanel({
     >
       <div className="flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
-        <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
-          {formatDate(video.date)}
-        </time>
+        <div className="flex shrink-0 items-center gap-2 pt-0.5">
+          <time className="text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+          {duration ? (
+            <span className="text-[12px] tabular-nums text-[var(--text-muted)]" data-player-duration>
+              {duration}
+            </span>
+          ) : null}
+        </div>
       </div>
       {tags.length + playlistButtons.length > 0 ? (
         <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}{playlistButtons}</div>
       ) : null}
+      {summary ? <p className="player-ai-summary mt-3 line-clamp-3">{summary}</p> : null}
       {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} onSeek={onSeek} /> : null}
+      {hashtags.length > 0 ? (
+        <div className="mt-2.5">
+          <HashTags tags={hashtags} />
+        </div>
+      ) : null}
       {actions ? (
         <div className={compact ? "mt-2.5 border-t border-white/10 pt-2.5" : "mt-3 border-t border-white/10 pt-3"}>{actions}</div>
       ) : null}
@@ -5576,7 +5604,7 @@ function GroupCard({
   );
 }
 
-function HashTags({ tags, limit }: { tags: string[]; limit?: number }) {
+export function HashTags({ tags, limit }: { tags: string[]; limit?: number }) {
   const shown = typeof limit === "number" ? tags.slice(0, limit) : tags;
   return (
     <div className="flex flex-wrap items-center gap-1.5">

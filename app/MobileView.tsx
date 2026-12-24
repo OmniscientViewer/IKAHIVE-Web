@@ -25,6 +25,7 @@ import {
   CategoryShelf,
   PlayerHomeLogo,
   GroupMemberPanel,
+  HashTags,
   TrashMark,
   recentDayKey,
   recentDayLabel,
@@ -35,6 +36,7 @@ import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type Co
 import { eraPlaylistLabel } from "./search";
 import { quickPlaylists, type QuickPlaylist } from "./personal-playlists";
 import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
+import { originalHashtags, simplifiedDescription } from "./description";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { DescriptionParser } from "./DescriptionParser";
@@ -1517,7 +1519,10 @@ function MobilePlayerInfo({
   actions?: ReactNode;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
-  const description = (video.description ?? "").trim();
+  const description = simplifiedDescription(video.description);
+  const hashtags = originalHashtags(video);
+  const duration = formatDuration(video.duration);
+  const summary = (video.summary ?? "").trim();
   const tags = playerHashtags(video);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -1632,12 +1637,23 @@ function MobilePlayerInfo({
             <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
               {formatDate(video.date)}
             </time>
+            {duration ? (
+              <span className="text-xs font-semibold tabular-nums text-white/60" data-player-duration>
+                {duration}
+              </span>
+            ) : null}
             {youtubeLink}
           </div>
           {tagButtons.length + playlistButtons.length > 0 ? (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
           ) : null}
+          {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
           {descriptionBlock}
+          {hashtags.length > 0 ? (
+            <div className="mt-2">
+              <HashTags tags={hashtags} />
+            </div>
+          ) : null}
         </section>
       </div>
     );
@@ -1651,16 +1667,29 @@ function MobilePlayerInfo({
         onPointerDown={(event) => event.stopPropagation()}
       >
         <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-        <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
-          {formatDate(video.date)}
-        </time>
+        <div className="mt-1 flex items-center gap-2">
+          <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+          {duration ? (
+            <span className="text-xs font-semibold tabular-nums text-white/60" data-player-duration>
+              {duration}
+            </span>
+          ) : null}
+        </div>
         {tagButtons.length + playlistButtons.length > 0 || showShortsYoutubeLink ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {tagButtons}{playlistButtons}
             {showShortsYoutubeLink ? <ShortsYoutubeLink videoId={video.video_id} /> : null}
           </div>
         ) : null}
+        {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
+        {hashtags.length > 0 ? (
+          <div className="mt-2">
+            <HashTags tags={hashtags} />
+          </div>
+        ) : null}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}
       </section>
     </div>

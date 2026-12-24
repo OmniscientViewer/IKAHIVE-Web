@@ -4082,3 +4082,14 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
   color: var(--text);
   transform: scale(0.94);
 }
+
+/* AI summary: plain prose, never more than three lines, no expand control. */
+.player-ai-summary {
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
