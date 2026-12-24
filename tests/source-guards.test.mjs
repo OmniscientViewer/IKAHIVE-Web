@@ -25,6 +25,18 @@ test("manual previous and next controls remain wired", () => {
   assert.match(mobile, /aria-label="다음 영상"/);
 });
 
+test("mobile web shorts keep one official player and a compact close affordance", () => {
+  const controls = player.match(/webShortsNativeControls \? \{([^}]*)\}/);
+  assert.ok(controls, "mobile web shorts must keep the official YouTube controls");
+  assert.match(controls[1], /fs:\s*"0"/, "the official fullscreen button is suppressed in the embedded web player");
+  assert.match(mobile, /compactClose=\{shortsOpen\}/);
+  assert.match(mobile, /className=\{compactClose \? "shorts-close-btn"/);
+  assert.match(mobile, /shorts-stage flex min-h-0/);
+  assert.match(mobile, /shortsOpen \? `shorts-frame relative flex/);
+  assert.equal(/w-\[min\(265px/.test(mobile), false, "the fixed 265px shorts width must not return");
+  assert.equal(/shortsOpen \? undefined : .*setMiniId/.test(mobile), true, "shorts never expose the mini-player enlargement");
+});
+
 test("embed URLs keep loop disabled", () => {
   assert.match(player, /loop:\s*"0"/);
   assert.equal(/loop:\s*"1"/.test(player), false);

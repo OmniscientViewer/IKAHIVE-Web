@@ -469,11 +469,13 @@ export function MobileView({
               mini={mini}
               onMove={()=>setCorner(c=>(c+1)%4)}
               onToggle={!androidApp || shortsOpen ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
+              compactClose={shortsOpen}
+              closeLabel={shortsOpen ? "닫기" : undefined}
               onClose={onClosePlayer}
             />
           <div
             className={
-              shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
+              shortsOpen ? "shorts-stage flex min-h-0 min-w-0 flex-1 w-full items-center justify-center gap-2 px-2 pb-[max(8px,env(safe-area-inset-bottom))]" : "mx-auto flex w-fit max-w-full items-end"
             }
           >
           <div className={shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
@@ -485,7 +487,7 @@ export function MobileView({
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
-              shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
+              shortsOpen ? `shorts-frame relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black${shortsDetailsOpen ? " is-details" : ""}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -503,7 +505,7 @@ export function MobileView({
           </div>
           {shortsOpen ? (<>
             <div
-              className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
+              className="shorts-action-rail pointer-events-none absolute right-1 top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-2.5 [&>*]:pointer-events-auto"
             >
               {androidApp ? (
                 <a
@@ -1676,6 +1678,7 @@ function MobilePlayerHeader({
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
+  compactClose = false,
   className = "",
 }: {
   onHome: () => void;
@@ -1684,6 +1687,7 @@ function MobilePlayerHeader({
   onToggle?:()=>void;
   onMove:()=>void;
   closeLabel?: string;
+  compactClose?: boolean;
   className?: string;
 }) {
   return (
@@ -1698,9 +1702,13 @@ function MobilePlayerHeader({
         type="button"
         aria-label={closeLabel}
         onClick={onClose}
-        className="ikh-player-btn"
+        className={compactClose ? "shorts-close-btn" : "ikh-player-btn"}
       >
-        ✕ 닫기
+        {compactClose ? (
+          <svg className="shorts-close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        ) : "✕ 닫기"}
       </button>
     </div>
   );
