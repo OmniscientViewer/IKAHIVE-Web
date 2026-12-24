@@ -42,11 +42,16 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python youtube_duration.py --apply --max-requests 200
 
+      - name: Sync playlist keywords from the YouTube Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python sync_playlists.py --apply --max-requests 400 || echo "Playlist sync skipped; existing playlist keywords are preserved"
+
       - name: Commit and push if archive files changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json
+          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json data/youtube-playlists.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0

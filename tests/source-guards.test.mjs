@@ -69,7 +69,7 @@ test("shorts original YouTube link sits with description keywords on PC and mobi
   assert.match(gallery, /function ShortsYoutubeLink\(/);
   assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
-  assert.match(mobile, /\{tagButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(mobile, /\{tagButtons\}\{playlistButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
   assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{androidApp \? \(\s*<a/);
 });

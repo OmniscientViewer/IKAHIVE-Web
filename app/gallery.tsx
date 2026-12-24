@@ -16,6 +16,7 @@ import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
+import { matchesPlaylist, playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import { DescriptionParser } from "./DescriptionParser";
@@ -585,6 +586,7 @@ export function PlayerInfoPanel({
   onMember,
   onChannel,
   onHashtag,
+  onPlaylist,
   actions,
   compact = false,
   slim = false,
@@ -600,6 +602,7 @@ export function PlayerInfoPanel({
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onPlaylist?: (tag: PlaylistTag) => void;
   actions?: ReactNode;
   compact?: boolean;
   slim?: boolean;
@@ -645,6 +648,29 @@ export function PlayerInfoPanel({
       </button>
     );
   });
+
+  const playlistButtons = playlistTags(video).map((tag) => (
+    <button
+      key={`playlist-${tag.id}`}
+      type="button"
+      data-kind="playlist"
+      data-playlist-id={tag.id}
+      title={`${tag.title} 재생목록 영상만 보기`}
+      aria-label={`${tag.title} 재생목록 영상만 보기`}
+      onClick={() => onPlaylist?.(tag)}
+      className={`player-keyword-tag player-playlist-tag rounded-full font-medium ${
+        slim && !wrapTags ? "px-2 py-0.5 text-[11px]" : "px-3 py-1 text-xs"
+      }`}
+      style={{ ["--playlist-accent" as string]: playlistColor(tag.id) }}
+    >
+      <span className="player-playlist-tag-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3 w-3">
+          <path d="M2 4h12M2 8h12M2 12h8" strokeLinecap="round" />
+        </svg>
+      </span>
+      {tag.title}
+    </button>
+  ));
 
   if (variant === "shorts") {
     return (
@@ -708,8 +734,8 @@ export function PlayerInfoPanel({
           </time>
           {youtubeLink}
         </div>
-        {tagButtons.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+        {tagButtons.length + playlistButtons.length > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
         ) : null}
         {descriptionBlock}
       </section>
@@ -728,8 +754,8 @@ export function PlayerInfoPanel({
           {formatDate(video.date)}
         </time>
       </div>
-      {tags.length > 0 ? (
-        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}</div>
+      {tags.length + playlistButtons.length > 0 ? (
+        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}{playlistButtons}</div>
       ) : null}
       {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} onSeek={onSeek} /> : null}
       {actions ? (
@@ -1872,6 +1898,7 @@ export function Gallery({
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [bucketExclude, setBucketExclude] = useState(false);
   const [playlistFilter, setPlaylistFilter] = useState<QuickPlaylist | null>(null);
+  const [ytPlaylistFilter, setYtPlaylistFilter] = useState<PlaylistTag | null>(null);
   const [pastPlaylist, setPastPlaylist] = useState<EraPlaylist | null>(null);
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
@@ -2022,6 +2049,7 @@ export function Gallery({
           if (!matchesSelectedMembers(video, facetMembers)) return false;
         } else if (!videoInGroup(video, facetGroup)) return false;
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
+        if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
         if (section === "contents" && contentBucket !== "all" && contentBucket !== "notice") {
           if (contentBucket === "past") {
             const inPast = (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
@@ -2639,6 +2667,7 @@ export function Gallery({
         if (month !== "all" && !matchesDate(video.date, year, month)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
+        if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
         if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
         return matchesQuery(video, needle);
       });
@@ -3276,8 +3305,26 @@ export function Gallery({
     setYoutubeBucket("all");
     setBerrizBucket("all");
     setContentCategoryFilter(null);
+    setYtPlaylistFilter(null);
     setQuery(tag.value);
     setSearchOpen(true);
+    closePlayerForBrowsing();
+  }
+
+  function jumpToPlaylist(tag: PlaylistTag) {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setChannelFilter("");
+    setContentBucket("all");
+    setPastPlaylist(null);
+    setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
+    setContentCategoryFilter(null);
+    setPlaylistFilter(null);
+    setQuery("");
+    setYtPlaylistFilter(tag);
     closePlayerForBrowsing();
   }
 
@@ -3530,6 +3577,13 @@ export function Gallery({
       },
     });
   }
+  if (ytPlaylistFilter) {
+    activeFilterChips.push({
+      id: "yt-playlist",
+      label: ytPlaylistFilter.title,
+      onClear: () => setYtPlaylistFilter(null),
+    });
+  }
   if (section === "contents" && contentCategoryFilter) {
     activeFilterChips.push({
       id: "series",
@@ -3744,6 +3798,7 @@ export function Gallery({
         onShelfSelect={selectCategoryShelfItem}
         onChannel={jumpToChannel}
         onHashtag={jumpToHashtag}
+onPlaylistKeyword={jumpToPlaylist}
         onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
@@ -4382,6 +4437,7 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                 </div>
@@ -4465,6 +4521,7 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                     actions={
                       <a
@@ -4578,6 +4635,7 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                   </div>

@@ -34,6 +34,7 @@ import {
 import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
 import { eraPlaylistLabel } from "./search";
 import { quickPlaylists, type QuickPlaylist } from "./personal-playlists";
+import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { DescriptionParser } from "./DescriptionParser";
@@ -131,6 +132,7 @@ export function MobileView({
   onShelfSelect,
   onChannel,
   onHashtag,
+  onPlaylistKeyword,
   onClearChannel,
   onPlay,
   onClosePlayer,
@@ -218,6 +220,7 @@ export function MobileView({
   onShelfSelect: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onPlaylistKeyword?: (tag: PlaylistTag) => void;
   onClearChannel: () => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
@@ -658,6 +661,7 @@ export function MobileView({
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
+                onPlaylistKeyword={onPlaylistKeyword}
                 onSeek={onSeekTimestamp}
               />
             </div>
@@ -742,6 +746,7 @@ export function MobileView({
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
+                onPlaylistKeyword={onPlaylistKeyword}
                 onSeek={onSeekTimestamp}
               />
               </div>
@@ -1487,6 +1492,7 @@ function MobilePlayerInfo({
   onMember,
   onChannel,
   onHashtag,
+  onPlaylistKeyword,
   onSeek,
   actions,
 }: {
@@ -1499,6 +1505,7 @@ function MobilePlayerInfo({
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onPlaylistKeyword?: (tag: PlaylistTag) => void;
   onSeek?: (time: number) => void;
   actions?: ReactNode;
 }) {
@@ -1546,6 +1553,27 @@ function MobilePlayerInfo({
       </button>
     );
   });
+  const playlistButtons = playlistTags(video).map((tag) => (
+    <button
+      key={`playlist-${tag.id}`}
+      type="button"
+      data-kind="playlist"
+      data-playlist-id={tag.id}
+      title={`${tag.title} 재생목록 영상만 보기`}
+      aria-label={`${tag.title} 재생목록 영상만 보기`}
+      onClick={() => onPlaylistKeyword?.(tag)}
+      className="player-keyword-tag player-playlist-tag rounded-full px-2 py-0.5 text-[11px] font-medium"
+      style={{ ["--playlist-accent" as string]: playlistColor(tag.id) }}
+    >
+      <span className="player-playlist-tag-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3 w-3">
+          <path d="M2 4h12M2 8h12M2 12h8" strokeLinecap="round" />
+        </svg>
+      </span>
+      {tag.title}
+    </button>
+  ));
+
   const youtubeLink = (
     <a
       href={`https://www.youtube.com/watch?v=${video.video_id}`}
@@ -1599,8 +1627,8 @@ function MobilePlayerInfo({
             </time>
             {youtubeLink}
           </div>
-          {tagButtons.length > 0 ? (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+          {tagButtons.length + playlistButtons.length > 0 ? (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
           ) : null}
           {descriptionBlock}
         </section>
@@ -1619,9 +1647,9 @@ function MobilePlayerInfo({
         <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
           {formatDate(video.date)}
         </time>
-        {tagButtons.length > 0 || showShortsYoutubeLink ? (
+        {tagButtons.length + playlistButtons.length > 0 || showShortsYoutubeLink ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {tagButtons}
+            {tagButtons}{playlistButtons}
             {showShortsYoutubeLink ? <ShortsYoutubeLink videoId={video.video_id} /> : null}
           </div>
         ) : null}

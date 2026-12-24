@@ -554,6 +554,25 @@
   color: #cbd5e1;
 }
 
+/* Playlist keywords share the keyword row and its size; only the low-saturation
+   pastel accent marks them as a playlist. The colour comes from the playlist id,
+   so it is identical on every platform and after every reload. */
+.player-keyword-tag[data-kind="playlist"] {
+  color: var(--playlist-accent);
+  border-color: color-mix(in srgb, var(--playlist-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--playlist-accent) 16%, rgb(15 23 42 / 0.72));
+}
+
+.player-playlist-tag-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  color: var(--playlist-accent);
+}
+
 .player-keyword-tag:hover,
 .player-keyword-tag:active {
   border-color: rgb(165 180 252 / 0.45);
