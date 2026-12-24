@@ -38,6 +38,7 @@ DEFAULT_MAX_REQUESTS = 40
 
 VERIFIED = "verified"
 LIVE = "live"
+TRANSIENT = "transient"
 UPCOMING = "upcoming"
 UNAVAILABLE = "unavailable"
 SOURCE = "youtube-data-api"
@@ -86,7 +87,10 @@ def chunked(items: list[str], size: int = BATCH_SIZE) -> list[list[str]]:
 def classify(item: dict | None, missing: bool = False) -> dict:
     """Map one videos.list item to a duration outcome."""
     if missing or item is None:
-        return {"state": UNAVAILABLE, "seconds": None}
+        # An id absent from the response is ambiguous: a partial page, a quota
+        # cut batch, or a deleted video. Wiping a verified value on ambiguity is
+        # how durations disappeared before, so the record is left untouched.
+        return {"state": TRANSIENT, "seconds": None}
     status = item.get("status") or {}
     live = item.get("liveStreamingDetails") or {}
     if status.get("uploadStatus") in {"deleted", "rejected", "failed"}:
@@ -98,8 +102,10 @@ def classify(item: dict | None, missing: bool = False) -> dict:
     if status.get("privacyStatus") == "public" and not live.get("actualStartTime") and live.get("scheduledStartTime"):
         return {"state": UPCOMING, "seconds": None}
     seconds = parse_duration((item.get("contentDetails") or {}).get("duration"))
-    if not seconds:  # P0D/PT0S is the placeholder YouTube reports before a stream is finalized
-        return {"state": UNAVAILABLE, "seconds": None}
+    if not seconds:
+        # P0D/PT0S is the placeholder YouTube reports before a stream is finalized.
+        # That is not an answer, so it must not overwrite a verified value.
+        return {"state": TRANSIENT, "seconds": None}
     return {"state": VERIFIED, "seconds": seconds}
 
 
@@ -223,6 +229,8 @@ def merge(record: dict, outcome: dict | None, stamp: str) -> bool:
         record["duration_state"] = state
         record["duration_source"] = source
         record["duration_verified_at"] = stamp
+    elif state == TRANSIENT:  # no usable answer: keep the stored value and try again later
+        record["duration_check_failed_at"] = stamp
     else:  # unavailable: never invent a value, keep the last verified one on the record
         if record.get("duration") is not None:
             record["duration_last_verified"] = record["duration"]
@@ -324,7 +332,7 @@ def run(root: pathlib.Path, api_key: str | None, *, apply: bool, dry_run: bool,
             changed = merge(record, outcome, stamp) or changed
         state = outcome["state"]
         key = {VERIFIED: "verified", LIVE: "hidden_live", UPCOMING: "hidden_upcoming",
-               UNAVAILABLE: "unavailable"}[state]
+               UNAVAILABLE: "unavailable", TRANSIENT: "deferred"}[state]
         report[key] += 1
         if not changed:
             report["unchanged"] += 1

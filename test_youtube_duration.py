@@ -79,10 +79,15 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(duration.classify(item("d", "P0D", **upcoming))["state"], "upcoming")
 
     def test_unavailable_variants(self):
-        self.assertEqual(duration.classify(None, missing=True)["state"], "unavailable")
         self.assertEqual(duration.classify(item("e", "PT5M", status={"privacyStatus": "private"}))["state"], "unavailable")
         self.assertEqual(duration.classify(item("f", "PT5M", status={"uploadStatus": "deleted"}))["state"], "unavailable")
-        self.assertEqual(duration.classify(item("g", "P0D"))["state"], "unavailable")
+
+    def test_an_absent_id_is_transient_not_unavailable(self):
+        # The API omits ids it cannot answer for: a partial page, a quota cut
+        # batch, or a deleted video. Only explicit status signals may clear a
+        # verified duration, so an absent id must stay ambiguous.
+        self.assertEqual(duration.classify(None, missing=True)["state"], "transient")
+        self.assertEqual(duration.classify(item("g", "P0D"))["state"], "transient")
 
 
 class BatchLookupTest(unittest.TestCase):
@@ -144,6 +149,16 @@ class MergePolicyTest(unittest.TestCase):
         duration.merge(record, {"state": "unavailable", "seconds": None}, "2026-12-25T00:00:00Z")
         self.assertIsNone(record["duration"])
         self.assertEqual(record["duration_state"], "unavailable")
+
+    def test_transient_outcome_keeps_the_verified_value(self):
+        record = {"video_id": "t", "duration": 1070, "duration_state": "verified",
+                  "duration_source": "youtube-data-api", "duration_verified_at": "2026-12-24T14:15:55Z"}
+        stamp = "2026-12-25T00:00:00Z"
+        self.assertTrue(duration.merge(record, {"state": "transient", "seconds": None}, stamp))
+        self.assertEqual(record["duration"], 1070)
+        self.assertEqual(record["duration_state"], "verified")
+        self.assertEqual(record["duration_source"], "youtube-data-api")
+        self.assertEqual(record["duration_check_failed_at"], stamp)
 
     def test_missing_outcome_leaves_the_record_untouched(self):
         record = {"video_id": "d", "duration": 42}

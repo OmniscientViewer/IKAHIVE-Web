@@ -19,6 +19,12 @@ test("an unknown duration hides the badge instead of inventing a value", () => {
   assert.equal(formatDuration(Number.NaN), null);
 });
 
+test("a zero or negative duration is unknown, never a 0:00 badge", () => {
+  assert.equal(formatDuration(0), null);
+  assert.equal(formatDuration(-1), null);
+  assert.equal(formatDuration(0.4), null);
+});
+
 test("the shared duration contract matches the python pipeline", () => {
   // same expectations as test_youtube_duration.py so web and collectors cannot drift
   const cases = { 2: "0:02", 127: "2:07", 3140: "52:20", 3930: "1:05:30", 1070: "17:50", 3288: "54:48" };

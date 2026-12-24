@@ -6,7 +6,7 @@
     "build": "npm run check && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit --incremental false",
-    "test": "node --test tests/data-integrity.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/chart-display.test.mjs tests/duration-format.test.mjs",
+    "test": "node --test tests/data-integrity.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/chart-display.test.mjs tests/duration-format.test.mjs tests/duration-coverage.test.mjs",
     "test:scale": "node tests/scale-synthetic.mjs",
     "test:e2e": "node tests/e2e-regression.mjs",
     "test:phase1": "node tests/e2e-regression.mjs",

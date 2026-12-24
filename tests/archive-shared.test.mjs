@@ -40,7 +40,7 @@ test("shared member, date and duration presentation keeps original values", () =
   assert.equal(formatDate(null, "미정"), "미정");
   assert.equal(formatDuration(3695.9), "1:01:35");
   assert.equal(formatDuration(65), "1:05");
-  assert.equal(formatDuration(-1), "0:00");
+  assert.equal(formatDuration(-1), null); // invalid data hides the badge instead of showing 0:00
   assert.equal(formatDuration(null), null);
   assert.equal(formatDuration(NaN), null);
 });
