@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 
 API_URL = "https://www.googleapis.com/youtube/v3/videos"
 DATASET_FILES = ("videos.json", "youtube_lives.json", "contents.json")
+CATALOG_FILE = "catalog.json"
 BATCH_SIZE = 50
 STALE_AFTER_DAYS = 30
 DEFAULT_MAX_REQUESTS = 40
@@ -256,6 +257,32 @@ def save_atomic(path: pathlib.Path, data) -> None:
     os.replace(temp, path)
 
 
+def _authoritative_durations(records: list[dict]) -> dict[str, int | None]:
+    return {record["video_id"]: record.get("duration") for record in records if record.get("video_id")}
+
+
+def sync_catalog(catalog: list[dict], records: list[dict]) -> int:
+    """Mirror the dataset duration onto the catalog index; the badge is never its own source."""
+    authoritative = _authoritative_durations(records)
+    updated = 0
+    for item in catalog if isinstance(catalog, list) else []:
+        key = item.get("video_id") or item.get("id")
+        if key in authoritative and item.get("duration") != authoritative[key]:
+            item["duration"] = authoritative[key]
+            updated += 1
+    return updated
+
+
+def catalog_drift(catalog: list[dict], records: list[dict]) -> list[str]:
+    authoritative = _authoritative_durations(records)
+    drift: list[str] = []
+    for item in catalog if isinstance(catalog, list) else []:
+        key = item.get("video_id") or item.get("id")
+        if key in authoritative and item.get("duration") != authoritative[key]:
+            drift.append(f"{key}: catalog {item.get('duration')} != dataset {authoritative[key]}")
+    return drift
+
+
 def validate(records: list[dict]) -> list[str]:
     problems: list[str] = []
     for record in records:
@@ -301,8 +328,23 @@ def run(root: pathlib.Path, api_key: str | None, *, apply: bool, dry_run: bool,
         "unchanged": 0, "deferred": 0, "errors": 0, "published": False, "dry_run": dry_run,
         "batches": (len(targets) + BATCH_SIZE - 1) // BATCH_SIZE,
     }
-    if not targets:
+    catalog_path = root / CATALOG_FILE
+    catalog = load(catalog_path) if catalog_path.exists() else None
+
+    def publish() -> None:
         report["problems"] = validate(all_records)
+        if not (apply and not dry_run and not report["problems"]):
+            return
+        for name, data in files.items():
+            save_atomic(root / name, data)
+        if catalog is not None:
+            report["catalog_updated"] = sync_catalog(catalog, all_records)
+            if report["catalog_updated"]:
+                save_atomic(catalog_path, catalog)
+        report["published"] = True
+
+    if not targets:
+        publish()
         return report
     if provider == SOURCE and not api_key:
         report["errors"] = len(targets)
@@ -337,11 +379,7 @@ def run(root: pathlib.Path, api_key: str | None, *, apply: bool, dry_run: bool,
         if not changed:
             report["unchanged"] += 1
 
-    report["problems"] = validate(all_records)
-    if apply and not dry_run and not report["problems"]:
-        for name, data in files.items():
-            save_atomic(root / name, data)
-        report["published"] = True
+    publish()
     return report
 
 
@@ -357,6 +395,8 @@ def audit(root: pathlib.Path, now: datetime | None = None) -> dict:
         for record in data if isinstance(data, list) else []:
             records.append(record)
             seen[record.get("video_id")] = seen.get(record.get("video_id"), 0) + 1
+    catalog_path = root / CATALOG_FILE
+    drift = catalog_drift(load(catalog_path), records) if catalog_path.exists() else []
     missing = [r for r in records if r.get("duration") is None]
     stale = [r for r in records if is_stale(r, now) and r.get("video_id")]
     duplicates = {vid: count for vid, count in seen.items() if vid and count > 1}
@@ -367,7 +407,8 @@ def audit(root: pathlib.Path, now: datetime | None = None) -> dict:
         "stale": len(stale),
         "duplicates": duplicates,
         "without_source": sum(1 for r in records if r.get("duration") is not None and not r.get("duration_source")),
-        "problems": validate(records),
+        "catalog_drift": drift,
+        "problems": validate(records) + drift,
     }
 
 
