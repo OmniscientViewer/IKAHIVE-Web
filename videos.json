@@ -1,6 +1,44 @@
 [
   {
     "date": "2026-12-24",
+    "title": "261224 메리크리스마스❤️ || 가을 Berriz Live",
+    "member": "가을",
+    "group": "IVE",
+    "video_id": "D4asTEZuNI8",
+    "duration": 1070,
+    "thumbnail_url": "https://i.ytimg.com/vi/D4asTEZuNI8/hqdefault.jpg",
+    "group_live": false,
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "yt-dlp-player",
+    "duration_verified_at": "2026-12-24T13:17:18Z"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "261224 이브 || 수이 Berriz Live",
+    "member": "수이",
+    "group": "KiiiKiii",
+    "video_id": "9HgurYP0rNw",
+    "duration": 3288,
+    "thumbnail_url": "https://i.ytimg.com/vi/9HgurYP0rNw/hqdefault.jpg",
+    "group_live": false,
+    "channel": "전지적시청자의시점",
+    "duration_state": "verified",
+    "duration_source": "yt-dlp-player",
+    "duration_verified_at": "2026-12-24T13:17:18Z",
+    "berriz_session": "2026-12-24-sui",
+    "needs_review": true,
+    "review_reason": "group disputed between the owner title and the member roster",
+    "title_source": "owner",
+    "source_broadcasts": [
+      {
+        "title": "261224 이브 || 수이 Berriz Live",
+        "started_at": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
     "title": "261224 메리 크리스마스 이브🩷 || 장원영 Berriz Live",
     "member": "장원영",
     "group": "IVE",

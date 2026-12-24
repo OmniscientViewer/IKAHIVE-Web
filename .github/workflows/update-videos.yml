@@ -32,11 +32,22 @@ jobs:
       - name: Repair missing thumbnails
         run: python scan_repair_thumbnails.py --repair
 
+      - name: Verify playback durations from the YouTube Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python youtube_duration.py --apply --max-requests 60
+
+      - name: Apply confirmed merged Berriz sessions
+        run: python berriz_policy.py --apply
+
+      - name: Audit the canonical dataset
+        run: python audit_content.py
+
       - name: Commit and push if archive files changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json
+          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json data/content-audit.json data/berriz-review.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0

@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Content and duration rules (mandatory)
+
+Before touching `videos.json`, `youtube_lives.json`, `contents.json` or any
+collector, read `CONTENT-POLICY.md`. In short: durations come only from
+`videos.list` (integer seconds, hidden when unknown), merged Berriz sessions are
+listed in `data/berriz-sessions.json` and owner decisions win, one dataset feeds
+all four platforms, and publishing is atomic and validated. Run
+`python3 -m unittest test_youtube_duration test_berriz_policy`,
+`node --test tests/duration-format.test.mjs` and `python3 audit_content.py`
+before proposing a data change.

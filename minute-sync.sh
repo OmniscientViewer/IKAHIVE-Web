@@ -25,7 +25,11 @@ archive() {
   if [[ $1 == 4 ]]; then
     timeout 90 python scan_repair_thumbnails.py --repair || echo "::warning::Thumbnail repair deferred"
   fi
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json
+  # Authoritative durations (Data API), confirmed merged sessions, then the audit.
+  timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
+  timeout 60 python berriz_policy.py --apply || echo "::warning::Berriz session application deferred"
+  timeout 120 python audit_content.py >/dev/null || echo "::warning::Content audit deferred"
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/content-audit.json data/berriz-review.json data/berriz-sessions.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)

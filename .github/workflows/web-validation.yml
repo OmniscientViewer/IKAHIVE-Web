@@ -9,6 +9,12 @@ on:
       - 'live_metrics.py'
       - 'test_sync_charts.py'
       - 'test_live_metrics.py'
+      - 'youtube_duration.py'
+      - 'test_youtube_duration.py'
+      - 'berriz_policy.py'
+      - 'test_berriz_policy.py'
+      - 'audit_content.py'
+      - 'data/berriz-sessions.json'
       - 'src/**'
       - 'public/**'
       - 'scripts/**'
@@ -48,7 +54,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify chart artist identity
-        run: python -m unittest test_sync_charts test_live_metrics
+        run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_berriz_policy
       - name: Install locked dependencies
         run: npm ci
       - name: Validate archive snapshot

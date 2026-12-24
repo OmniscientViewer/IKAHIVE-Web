@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "generated_by": "berriz_policy.py",
+  "cases": [
+    {
+      "date": "2024-06-26",
+      "member": "가을",
+      "video_ids": [
+        "D64BAUHr7PY",
+        "zGisj7RQdho"
+      ],
+      "titles": [
+        "240627 IVE GAEUL 폴링인폴 호텔라이브2🌒",
+        "240627 IVE GAEUL 폴링인폴 호텔라이브🌒"
+      ],
+      "reason": "same member and date without a confirmed merged session; automation must not merge"
+    },
+    {
+      "date": "2025-07-21",
+      "member": "레이",
+      "video_ids": [
+        "MminkdDkTfo",
+        "aLFJlV5Cld4"
+      ],
+      "titles": [
+        "250721🎀 || 레이 Berriz Live",
+        "250721 Lola! || 가을,레이,이서 Berriz Live"
+      ],
+      "reason": "same member and date without a confirmed merged session; automation must not merge"
+    },
+    {
+      "date": "2026-07-26",
+      "member": "키야",
+      "video_ids": [
+        "RMNfEHNSwjA",
+        "jq_VLJNSrEo"
+      ],
+      "titles": [
+        "260726 하잉(With 하음) || 키야 Berriz Live",
+        "260726 똑똑똑(With 키야) || 수이 Berriz Live"
+      ],
+      "reason": "same member and date without a confirmed merged session; automation must not merge"
+    }
+  ]
+}

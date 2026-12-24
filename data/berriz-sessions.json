@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "policy": "Owner-confirmed archive titles and grouping win over automation. A merged session uses the earliest source title/date, the final uploaded video id and that video's real duration. Never merge only because the same member appears on the same day.",
+  "sessions": [
+    {
+      "id": "2026-12-24-sui",
+      "group": "IVE",
+      "member": "수이",
+      "date": "2026-12-24",
+      "status": "confirmed",
+      "representative_title": "261224 이브 || 수이 Berriz Live",
+      "title_source": "owner",
+      "final_video_id": "9HgurYP0rNw",
+      "confirmed_by": "owner",
+      "confirmed_at": "2026-12-24",
+      "sources": [
+        {
+          "note": "Interrupted Berriz broadcast; the archive upload replaces these segments.",
+          "title": "261224 이브 || 수이 Berriz Live",
+          "started_at": "2026-12-24"
+        }
+      ],
+      "group_conflict": true,
+      "note": "Owner title says 이브 (IVE) while the member 수이 is on the KiiiKiii roster; the group is left to the owner and the case is flagged for review."
+    }
+  ]
+}

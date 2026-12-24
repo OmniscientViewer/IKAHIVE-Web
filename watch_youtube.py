@@ -553,12 +553,24 @@ def reliable_feed(channel: dict) -> tuple[dict, list[dict]]:
             time.sleep(2 ** attempt)
 
 
+def selected_channels(argv: list[str]) -> tuple[dict, ...]:
+    """--channel=@handle limits a run to one channel; daily runs stay complete."""
+    wanted = {value.split("=", 1)[1].strip() for value in argv if value.startswith("--channel=")}
+    if not wanted:
+        return CHANNELS
+    return tuple(
+        channel for channel in CHANNELS
+        if channel["handle"] in wanted or channel.get("channel_id") in wanted
+    )
+
+
 def main() -> None:
     started = time.perf_counter()
     feeds: list[tuple[dict, list[dict]]] = []
     failures = 0
+    channels = selected_channels(sys.argv)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(reliable_feed, channel) for channel in CHANNELS]
+        futures = [pool.submit(reliable_feed, channel) for channel in channels]
         for future in as_completed(futures):
             try:
                 feeds.append(future.result())
@@ -568,7 +580,7 @@ def main() -> None:
     elapsed = time.perf_counter() - started
     print(f"rss {elapsed:.3f}s")
     if failures:
-        print(f"::warning::RSS unavailable for {failures}/{len(CHANNELS)} channels")
+        print(f"::warning::RSS unavailable for {failures}/{len(channels)} channels")
 
     contents = load_records(CONTENTS_PATH)
     videos = load_records(VIDEOS_PATH)
@@ -643,7 +655,8 @@ def main() -> None:
     except Exception as error:
         print(f"notices failed: {error}", file=sys.stderr)
     rebuild_catalog()
-    scan_appearance_radar(dry_run="--radar-test" in sys.argv)
+    if "--skip-radar" not in sys.argv:
+        scan_appearance_radar(dry_run="--radar-test" in sys.argv)
 
 
 RADAR_QUERIES = ("IVE", "아이브", "KiiiKiii", "키키")
