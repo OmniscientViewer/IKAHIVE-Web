@@ -1,18 +1,19 @@
 {
-  "records": 6138,
+  "records": 6151,
   "per_file": {
     "videos.json": 160,
     "youtube_lives.json": 104,
-    "contents.json": 5874
+    "contents.json": 5887
   },
   "duplicate_ids_across_files": 0,
   "duplicate_ids_within_file": {},
-  "missing_duration": 0,
+  "missing_duration": 10,
   "invalid_duration": 0,
   "duration_states": {
-    "verified": 6138
+    "verified": 6141,
+    "unknown": 10
   },
-  "without_duration_source": 0,
+  "without_duration_source": 3,
   "unknown_members": [],
   "records_without_group": 0,
   "records_without_thumbnail": 0,
