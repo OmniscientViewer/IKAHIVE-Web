@@ -1,16 +1,16 @@
 {
-  "records": 6151,
+  "records": 6152,
   "per_file": {
     "videos.json": 160,
     "youtube_lives.json": 104,
-    "contents.json": 5887
+    "contents.json": 5888
   },
   "duplicate_ids_across_files": 0,
   "duplicate_ids_within_file": {},
   "missing_duration": 0,
   "invalid_duration": 0,
   "duration_states": {
-    "verified": 6151
+    "verified": 6152
   },
   "without_duration_source": 0,
   "unknown_members": [],
