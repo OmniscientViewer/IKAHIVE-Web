@@ -1,11 +1,27 @@
 {
   "status": {
-    "archive_count": 6172,
-    "updated_at": "2026-12-25T02:17:38+09:00",
+    "archive_count": 6173,
+    "updated_at": "2026-12-25T06:59:13+09:00",
     "auto_sync": "24H Auto-Sync Active",
-    "pending_added": 19
+    "pending_added": 0
   },
   "releases": [
+    {
+      "version": "auto",
+      "title": "자동 수집 업데이트 (2026.12.25)",
+      "period": "2026.12.25",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.25",
+              "text": "신규 영상·라이브 20편을 자동 수집해 총 아카이빙 6173편으로 반영."
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "auto",
       "title": "자동 수집 업데이트 (2026.12.24)",

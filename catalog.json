@@ -169279,6 +169279,38 @@
     "playlists": null
   },
   {
+    "id": "LubmeLIphw4",
+    "type": "contents",
+    "group": "IVE",
+    "members": [
+      "가을",
+      "안유진",
+      "장원영",
+      "레이",
+      "리즈",
+      "이서"
+    ],
+    "category": "KBS Kpop",
+    "bucket": "Stage",
+    "published_at": "2021-12-10",
+    "thumbnail": "https://i.ytimg.com/vi/LubmeLIphw4/hqdefault.jpg",
+    "title": "ELEVEN - IVE [뮤직뱅크/Music Bank] | KBS 211210 방송",
+    "content": "ELEVEN - IVE\nKBS2 TV 뮤직뱅크｜매주 금요일 오후 5시에 방송됩니다.",
+    "url": "https://www.youtube.com/watch?v=LubmeLIphw4",
+    "video_id": "LubmeLIphw4",
+    "date": "2021-12-10",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "duration": 200,
+    "thumbnail_url": "https://i.ytimg.com/vi/LubmeLIphw4/hqdefault.jpg",
+    "group_live": null,
+    "description": "ELEVEN - IVE\nKBS2 TV 뮤직뱅크｜매주 금요일 오후 5시에 방송됩니다.",
+    "shorts": false,
+    "shorts_bucket": null,
+    "channel": "KBS Kpop",
+    "era_tags": null,
+    "playlists": null
+  },
+  {
     "id": "jmyIwxKuegs",
     "type": "youtube_live",
     "group": "IVE",
@@ -176825,37 +176857,5 @@
     "thumbnail_url": "https://yt3.ggpht.com/XxyBmg461NEQZH_7M52hYIFzWgUTrEeZlEB2ox41Yh5ud4yRptJ966S9Sfgi-RozrkO-cgJxX-gPlg=s2250-c-fcrop64=1,20000000dfffffff-nd-v1",
     "text": "KiiiKiii EP [WhyKiiiKiii] \nSWEET SOUR (^_−)☆\n<나는 네가 이번 여름에 한 일을…>\n자세한 이야기는 kiiikiii.kr에서.\n\n🎧 2026.08.10 MON 6PM (KST)\n\n#KiiiKiii #키키\n#PopOffPopOff #WhyKiiiKiii \n#KiiiKiii_PopOffPopOff #KiiiKiii_WhyKiiiKiii",
     "published_text": "4 months ago"
-  },
-  {
-    "id": "LubmeLIphw4",
-    "type": "contents",
-    "group": "IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
-    "category": "KBS Kpop",
-    "bucket": "Stage",
-    "published_at": "2021-12-10",
-    "thumbnail": "https://i.ytimg.com/vi/LubmeLIphw4/hqdefault.jpg",
-    "title": "ELEVEN - IVE [뮤직뱅크/Music Bank] | KBS 211210 방송",
-    "content": "ELEVEN - IVE\nKBS2 TV 뮤직뱅크｜매주 금요일 오후 5시에 방송됩니다.",
-    "url": "https://www.youtube.com/watch?v=LubmeLIphw4",
-    "video_id": "LubmeLIphw4",
-    "date": "2021-12-10",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
-    "duration": 200,
-    "thumbnail_url": "https://i.ytimg.com/vi/LubmeLIphw4/hqdefault.jpg",
-    "group_live": null,
-    "description": "ELEVEN - IVE\nKBS2 TV 뮤직뱅크｜매주 금요일 오후 5시에 방송됩니다.",
-    "shorts": false,
-    "shorts_bucket": null,
-    "channel": "KBS Kpop",
-    "era_tags": null,
-    "playlists": null
   }
 ]
