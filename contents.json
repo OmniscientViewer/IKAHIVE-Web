@@ -8,7 +8,7 @@
     "category": "SBSKPOP X INKIGAYO",
     "channel": "SBSKPOP X INKIGAYO",
     "video_id": "V8s1bJGX2KE",
-    "duration": 408,
+    "duration": 409,
     "thumbnail_url": "https://i.ytimg.com/vi/V8s1bJGX2KE/hqdefault.jpg",
     "description": "IVE(아이브) - INTRO + Girls Girls Girls + BRIDGE + Looks Can Kill @2026 SBS GayoDaejeon 30TH #2026가요대전30th #아이브 ...",
     "playable": true,
@@ -16,8 +16,8 @@
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=V8s1bJGX2KE",
     "duration_state": "verified",
-    "duration_source": "yt-dlp-player",
-    "duration_verified_at": "2026-12-24T20:29:07Z"
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T22:21:41Z"
   },
   {
     "date": null,
