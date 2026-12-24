@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-25T07:47:56+09:00",
+  "updated_at": "2026-12-25T08:43:05+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-25T07:47:51+09:00",
+      "updated_at": "2026-12-25T08:43:00+09:00",
       "entries": [
         {
-          "rank": 20,
-          "change": "same",
-          "delta": 0,
+          "rank": 26,
+          "change": "down",
+          "delta": 6,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
@@ -33,35 +33,14 @@
             23,
             25,
             27,
-            20
+            20,
+            26
           ]
         },
         {
-          "rank": 67,
-          "change": "same",
-          "delta": 0,
-          "title": "404 (New Era)",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "artist_verified": true,
-          "previous_rank": 67,
-          "history": [
-            68,
-            65,
-            68,
-            69,
-            68,
-            75,
-            77,
-            78,
-            66,
-            67
-          ]
-        },
-        {
-          "rank": 70,
-          "change": "same",
-          "delta": 0,
+          "rank": 96,
+          "change": "down",
+          "delta": 26,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -77,7 +56,31 @@
             86,
             90,
             69,
-            70
+            70,
+            96
+          ]
+        },
+        {
+          "rank": 100,
+          "change": "down",
+          "delta": 33,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii",
+          "artist_verified": true,
+          "previous_rank": 67,
+          "history": [
+            68,
+            65,
+            68,
+            69,
+            68,
+            75,
+            77,
+            78,
+            66,
+            67,
+            100
           ]
         }
       ]
@@ -86,17 +89,17 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-25T07:47:52+09:00",
+      "updated_at": "2026-12-25T08:43:01+09:00",
       "entries": [
         {
           "rank": 63,
-          "change": "down",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 62,
+          "previous_rank": 63,
           "history": [
             62,
             62,
@@ -104,9 +107,9 @@
           ]
         },
         {
-          "rank": 94,
-          "change": "same",
-          "delta": 0,
+          "rank": 93,
+          "change": "up",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -122,7 +125,8 @@
             94,
             95,
             96,
-            94
+            94,
+            93
           ]
         }
       ]
@@ -131,7 +135,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-25T07:47:53+09:00",
+      "updated_at": "2026-12-25T08:43:03+09:00",
       "entries": [
         {
           "rank": 24,
@@ -189,7 +193,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-25T07:47:54+09:00",
+      "updated_at": "2026-12-25T08:43:04+09:00",
       "entries": [
         {
           "rank": 20,
@@ -239,17 +243,17 @@
       "id": "bugs",
       "name": "Bugs",
       "source": "https://music.bugs.co.kr/chart",
-      "updated_at": "2026-12-25T07:47:56+09:00",
+      "updated_at": "2026-12-25T08:43:05+09:00",
       "entries": [
         {
           "rank": 22,
-          "change": "up",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 23,
+          "previous_rank": 22,
           "history": [
             16,
             29,
@@ -259,71 +263,57 @@
           ]
         },
         {
-          "rank": 49,
-          "change": "up",
-          "delta": 27,
+          "rank": 64,
+          "change": "down",
+          "delta": 15,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 76,
+          "previous_rank": 49,
           "history": [
             55,
             70,
             40,
             76,
-            49
+            49,
+            64
           ]
         },
         {
-          "rank": 76,
-          "change": "down",
-          "delta": 20,
+          "rank": 65,
+          "change": "up",
+          "delta": 11,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 56,
+          "previous_rank": 76,
           "history": [
             56,
             35,
             80,
             56,
-            76
-          ]
-        },
-        {
-          "rank": 83,
-          "change": "down",
-          "delta": 1,
-          "title": "Pop Off Pop Off",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "artist_verified": true,
-          "previous_rank": 82,
-          "history": [
-            71,
-            75,
             76,
-            82,
-            83
+            65
           ]
         },
         {
-          "rank": 92,
+          "rank": 97,
           "change": "down",
-          "delta": 6,
+          "delta": 5,
           "title": "I AM",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 86,
+          "previous_rank": 92,
           "history": [
             74,
             61,
             74,
             86,
-            92
+            92,
+            97
           ]
         }
       ]
