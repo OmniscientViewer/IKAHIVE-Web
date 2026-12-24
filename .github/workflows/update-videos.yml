@@ -24,12 +24,18 @@ jobs:
         run: pip install yt-dlp
 
       - name: Fetch latest uploads
-        run: python fetch_videos.py
+        continue-on-error: true
+        run: |
+          # yt-dlp is rate limited on hosted runners; a blocked collector must not
+          # stop duration verification, the audit, or publication below.
+          python fetch_videos.py || echo "::warning::Collector blocked; duration verification and audit still run"
 
       - name: Collect official concert, festival, and variety videos
+        continue-on-error: true
         run: python collect_external.py --daily
 
       - name: Repair missing thumbnails
+        continue-on-error: true
         run: python scan_repair_thumbnails.py --repair
 
       - name: Verify playback durations from the YouTube Data API
