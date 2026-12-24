@@ -123,9 +123,10 @@ class RunTest(unittest.TestCase):
         self.temp.cleanup()
 
     def lookup(self, ids, api_key, max_requests=40, **kwargs):
-        self.assertEqual(sorted(ids), ["aaaaaaaaaa1", "aaaaaaaaaa3"])
+        self.assertEqual(sorted(ids), ["aaaaaaaaaa1", "aaaaaaaaaa2", "aaaaaaaaaa3"])
         return {
             "aaaaaaaaaa1": {"state": yd.VERIFIED, "text": "새 설명 #Berriz"},
+            "aaaaaaaaaa2": {"state": yd.VERIFIED, "text": "이미 있음 #가을"},
             "aaaaaaaaaa3": {"state": yd.EMPTY, "text": ""},
         }
 
@@ -142,7 +143,7 @@ class RunTest(unittest.TestCase):
     def test_without_key_nothing_is_written(self):
         report = yd.run(self.root, None, apply=True, now=NOW, lookup_fn=self.lookup)
         self.assertFalse(report["published"])
-        self.assertEqual(report["errors"], 2)
+        self.assertEqual(report["errors"], 3)
         rows = json.loads((self.root / "videos.json").read_text(encoding="utf-8"))
         self.assertEqual(rows[0]["description"], "")
 
@@ -154,11 +155,16 @@ class RunTest(unittest.TestCase):
         rows = json.loads((self.root / "videos.json").read_text(encoding="utf-8"))
         self.assertEqual(rows[1]["description"], "이미 있음 #가을")
         self.assertTrue(report["published"])
-        self.assertEqual(report["unavailable"], 2)
+        self.assertEqual(report["unavailable"], 3)
 
-    def test_existing_descriptions_are_skipped_without_refresh(self):
-        report = yd.run(self.root, "key", apply=False, now=NOW, lookup_fn=self.lookup)
-        self.assertEqual(report["candidates"], 2)
+    def test_legacy_rows_are_verified_once_then_skipped(self):
+        report = yd.run(self.root, "key", apply=True, now=NOW, lookup_fn=self.lookup)
+        self.assertEqual(report["candidates"], 3)
+        rows = json.loads((self.root / "videos.json").read_text(encoding="utf-8"))
+        self.assertEqual(rows[1]["description_state"], yd.VERIFIED)
+        self.assertEqual(rows[1]["description_hashtags"], ["#가을"])
+        again = yd.run(self.root, "key", apply=True, now=NOW, lookup_fn=self.lookup)
+        self.assertEqual(again["candidates"], 0)
 
         def refresh_lookup(ids, api_key, max_requests=40, **kwargs):
             return {video_id: {"state": yd.VERIFIED, "text": f"재확인 {video_id}"} for video_id in ids}

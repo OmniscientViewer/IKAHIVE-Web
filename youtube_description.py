@@ -133,9 +133,14 @@ def needs_verification(record: dict, refresh: bool = False) -> bool:
         return False
     if refresh:
         return True
-    # Only genuinely missing text is fetched by default; a record the API
-    # already answered as empty is not retried on every run.
-    return not clean_description(record.get("description")) and record.get("description_state") != EMPTY
+    state = record.get("description_state")
+    if state in {EMPTY, UNAVAILABLE}:
+        # The API already answered for this record; an empty description stays
+        # empty instead of being re-asked on every run.
+        return False
+    # Legacy rows collected before this field existed, and rows with no text,
+    # each get exactly one authoritative read.
+    return state != VERIFIED
 
 
 def merge(record: dict, outcome: dict | None, stamp: str) -> bool:
