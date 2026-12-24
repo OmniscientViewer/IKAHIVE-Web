@@ -1,5 +1,38 @@
 [
   {
+    "date": null,
+    "published_at": null,
+    "title": "IVE (아이브) - INTRO + Girls Girls Girls + BRIDGE + Looks Can Kill #2026SBS가요대전",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "group": "IVE",
+    "category": "SBS Entertainment",
+    "channel": "SBS Entertainment",
+    "video_id": "Ni6vJMmKUYA",
+    "duration": 407,
+    "thumbnail_url": "https://i.ytimg.com/vi/Ni6vJMmKUYA/hqdefault.jpg",
+    "description": "2026SBS가요대전 #아이브 #ive 예 능 | 2026 SBS 가요대전 30th 녹 화 | 12월 24일 [목] ~ 12월 25일 [금] 일산 킨텍스 본방송 | 12월 ...",
+    "playable": true,
+    "bucket": "Concert",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ni6vJMmKUYA"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "𝒔𝒂𝒏𝒕𝒂, 𝒕𝒆𝒍𝒍 𝒎𝒆 🎅❤️ #KiiiKiii #키키 #LEESOL #SUI",
+    "member": "이솔, 수이",
+    "group": "KiiiKiii",
+    "category": "KK PRESENT",
+    "video_id": "V-mpnDRo6nE",
+    "duration": null,
+    "thumbnail_url": "https://i.ytimg.com/vi/V-mpnDRo6nE/hqdefault.jpg",
+    "description": "#shorts",
+    "channel": "KiiiKiii",
+    "bucket": "Official",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/V-mpnDRo6nE",
+    "shorts_bucket": "Official / Challenge"
+  },
+  {
     "date": "2026-12-24",
     "title": "last Christmas 🎄❄️ #KiiiKiii #키키 #JIYU #HAUM #KYA",
     "member": "지유, 하음, 키야",
