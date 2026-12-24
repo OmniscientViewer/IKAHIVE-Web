@@ -31,6 +31,7 @@ import {
   recentDayLabel,
   type CategoryShelfData,
   sectionListTitle,
+  formatCount,
 } from "./gallery";
 import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
 import { eraPlaylistLabel } from "./search";
@@ -125,6 +126,8 @@ export function MobileView({
   onSection,
   onGroup,
   onMember,
+  onAll,
+  allCount,
   onBucket,
   onToggleCategoryExclude,
   onPastPlaylist,
@@ -215,6 +218,8 @@ export function MobileView({
   onSection: (section: SectionTab) => void;
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
+  onAll?: () => void;
+  allCount?: number;
   onBucket: (bucket: ContentBucket) => void;
   onToggleCategoryExclude: () => void;
   onPastPlaylist: (playlist: EraPlaylist | null) => void;
@@ -915,6 +920,8 @@ export function MobileView({
           playing={playing}
           onGroup={onGroup}
           onMember={onMember}
+          onAll={onAll}
+          allCount={allCount}
         />
 
         {section === "awards" ? null : (

@@ -1616,7 +1616,7 @@ function eraPlaylistMember(playlist: string | null): string | null {
   return match?.[1] ?? null;
 }
 
-function formatCount(value: number): string {
+export function formatCount(value: number): string {
   return value.toLocaleString("ko-KR");
 }
 
@@ -3227,6 +3227,21 @@ export function Gallery({
     closePlayerForBrowsing();
   }
 
+  // ALL lifts the group/member filters only; search, year, bucket, playlist and
+  // favourites stay exactly as the viewer left them.
+  function selectAllGroups() {
+    if (isOfficialSection(section) || isHubSection(section)) {
+      setContentGroup("all");
+      setContentMembers([]);
+      setContentGroupOnly(null);
+    } else {
+      setGroup("all");
+      setMembers([]);
+      setGroupOnly(null);
+    }
+    closePlayerForBrowsing();
+  }
+
   function selectGroup(next: GroupFilter) {
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
@@ -3829,6 +3844,8 @@ canSeek={section === "contents"}
         onChannel={jumpToChannel}
         onHashtag={jumpToHashtag}
 onPlaylistKeyword={jumpToPlaylist}
+onAll={selectAllGroups}
+allCount={filtered.length}
         onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
@@ -3979,6 +3996,8 @@ onPlaylistKeyword={jumpToPlaylist}
                 playing={playing}
                 onGroup={isHubSection(section) ? (next) => selectHubGroup(next === "KiiiKiii" ? "KiiiKiii" : "IVE") : isOfficialSection(section) ? selectContentGroup : selectGroup}
                 onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
+                onAll={selectAllGroups}
+                allCount={filtered.length}
               />
               <div className="console-bar">
               <div className="console-category-row">
@@ -5475,6 +5494,8 @@ export function GroupMemberPanel({
   playing,
   onGroup,
   onMember,
+  onAll,
+  allCount,
   layout = "responsive",
 }: {
   group: GroupFilter;
@@ -5482,10 +5503,26 @@ export function GroupMemberPanel({
   playing: Video | null;
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
+  onAll?: () => void;
+  allCount?: number;
   layout?: "responsive" | "split";
 }) {
-  return (
-    <div className={layout === "split" ? "mobile-group-panels grid grid-cols-2 gap-2" : "grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4"}>
+  const allActive = group === "all" && selected.length === 0;
+  const allLabel = allCount ? `그룹 전체 · ${allCount}개` : "그룹 전체";
+  const allButton = onAll ? (
+    <button
+      type="button"
+      aria-pressed={allActive}
+      aria-label={allLabel}
+      title={allLabel}
+      onClick={onAll}
+      className={`group-all-pill${allActive ? " is-active" : ""}`}
+    >
+      ALL
+    </button>
+  ) : null;
+  const cards = (
+    <>
       <GroupCard
         title="IVE"
         tone="ive"
@@ -5508,9 +5545,63 @@ export function GroupMemberPanel({
         onGroup={onGroup}
         onMember={onMember}
       />
+    </>
+  );
+  if (layout === "split") {
+    return (
+      <div>
+        <div className="mobile-group-panels grid grid-cols-2 gap-2">{cards}</div>
+        {onAll ? (
+          <div className="mobile-group-all-row">
+            <span className="mobile-group-all-rule" aria-hidden="true" />
+            <button
+              type="button"
+              aria-pressed={allActive}
+              aria-label={allLabel}
+              title={allLabel}
+              onClick={onAll}
+              className={`mobile-group-all${allActive ? " is-active" : ""}`}
+            >
+              ALL
+              {typeof allCount === "number" ? (
+                <span className="mobile-group-all-count">{formatCount(allCount)}</span>
+              ) : null}
+            </button>
+            <span className="mobile-group-all-rule" aria-hidden="true" />
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+  return (
+    <div className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-3">
+      <GroupCard
+        title="IVE"
+        tone="ive"
+        names={IVE_MEMBERS}
+        active={group === "IVE"}
+        lit={videoHasSignature(playing, "IVE")}
+        selected={selected}
+        playing={playing}
+        onGroup={onGroup}
+        onMember={onMember}
+      />
+      <div className="flex items-center justify-center">{allButton}</div>
+      <GroupCard
+        title="KiiiKiii"
+        tone="kiki"
+        names={KIIIKIII_MEMBERS}
+        active={group === "KiiiKiii"}
+        lit={videoHasSignature(playing, "KiiiKiii")}
+        selected={selected}
+        playing={playing}
+        onGroup={onGroup}
+        onMember={onMember}
+      />
     </div>
   );
 }
+
 
 function GroupCard({
   title,
