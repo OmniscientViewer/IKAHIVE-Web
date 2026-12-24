@@ -114,7 +114,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     enablejsapi: "1",
     iv_load_policy: "3",
     cc_load_policy: "0",
-    ...(shorts ? { controls: useLegacyShortsOverlay ? "0" : "1", ...(webShortsNativeControls ? { color: "white", fs: "0" } : {}) } : {}),
+    ...(shorts ? { controls: useLegacyShortsOverlay ? "0" : "1", ...(webShortsNativeControls ? { color: "white" } : {}) } : {}),
   });
   if (origin) params.set("origin", origin);
   if (start > 0) params.set("start", String(start));

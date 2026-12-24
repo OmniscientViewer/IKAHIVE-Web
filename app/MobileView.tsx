@@ -4,7 +4,7 @@ import type { ChartContext } from "./chart-display";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
-import { watchElementSize } from "./platform";
+import { watchLandscape, watchElementSize } from "./platform";
 import {
   BookmarkMark,
   ClockMark,
@@ -12,7 +12,6 @@ import {
   LikeHeart,
   MegaphoneMark,
   NewThumbBadge,
-  originalHashtags,
   playerHashtags,
   type PlayerHashtag,
   SearchMark,
@@ -263,6 +262,8 @@ export function MobileView({
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
+  const [cinemaMode, setCinemaMode] = useState(false);
+  const [landscape, setLandscape] = useState(false);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
@@ -270,7 +271,10 @@ export function MobileView({
   const [miniId,setMiniId]=useState<string|null>(null);
   const [corner,setCorner]=useState(0);
   const mini=Boolean(androidApp && playing && !shortsOpen && miniId===playing.video_id);
+  const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
+  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
+  const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -356,9 +360,17 @@ export function MobileView({
   }, []);
 
   useEffect(() => {
+    if (!playing) {
+      setCinemaMode(false);
+    }
+  }, [playing]);
+
+  useEffect(() => {
     if (!androidApp) return;
     setHeaderHidden(false);
   }, [androidApp, members, group, contentBucket, query, year, sort, section]);
+
+  useEffect(() => watchLandscape(setLandscape), []);
 
   useEffect(() => {
     const node = headerRef.current;
@@ -373,7 +385,7 @@ export function MobileView({
       stop();
       document.documentElement.style.scrollPaddingTop = "";
     };
-  }, [section, playing, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
+  }, [section, stickyPlayer, searchOpen, query, activeFilters.length, contentBucket, categoryShelf]);
 
   useEffect(() => {
     if (query) setSearchOpen(true);
@@ -384,7 +396,7 @@ export function MobileView({
     searchInputRef.current?.focus();
   }, [searchOpen]);
 
-  useBodyScrollLock(Boolean(playing || filterOpen || sheet));
+  useBodyScrollLock(Boolean((stickyPlayer) || filterOpen || sheet));
 
   function shareUrl(videoId: string) {
     const url = new URL(window.location.href);
@@ -452,14 +464,19 @@ export function MobileView({
       {playing ? (
         <div data-ikahive-mini={mini?["right","top-right","top-left","left"][corner]:undefined}
           className={
-            shortsOpen
-              ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
-              : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
+            cinema
+              ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
+                : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
+                : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
-          style={shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
+          style={cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
         >
             <MobilePlayerHeader
-              className={shortsOpen ? undefined : "mobile-watch-copy mx-auto max-w-full"}
+              className={
+                cinema || shortsOpen
+                  ? undefined
+                  : "mobile-watch-copy mx-auto max-w-full"
+              }
               onHome={() => {
                 setSearchOpen(false);
                 setFilterOpen(false);
@@ -468,26 +485,34 @@ export function MobileView({
               }}
               mini={mini}
               onMove={()=>setCorner(c=>(c+1)%4)}
-              onToggle={!androidApp || shortsOpen ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
-              compactClose={shortsOpen}
-              closeLabel={shortsOpen ? "닫기" : undefined}
+              onToggle={!androidApp || shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
             />
           <div
             className={
-              shortsOpen ? "shorts-stage flex min-h-0 min-w-0 flex-1 w-full items-center justify-center gap-2 px-2 pb-[max(8px,env(safe-area-inset-bottom))]" : "mx-auto flex w-fit max-w-full items-end"
+              cinema
+                ? "relative flex min-h-0 w-full flex-1 flex-col"
+                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
             }
           >
-          <div className={shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
+          <div className={cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
           <div
             ref={liveReplay ? playerFrameRef : undefined}
-            className={liveReplay ? "live-replay-stage" : shortsOpen ? "contents" : undefined}
+            className={
+              liveReplay
+                ? `live-replay-stage${cinema ? " flex min-h-0 w-full flex-1 flex-col" : ""}`
+                : cinema || shortsOpen
+                  ? "contents"
+                  : undefined
+            }
           >
-          <div className={shortsOpen ? "contents" : "flex items-end"}>
+          <div className={cinema || shortsOpen ? "contents" : "flex items-end"}>
           <div
             ref={liveReplay ? undefined : playerFrameRef}
             className={
-              shortsOpen ? `shorts-frame relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black${shortsDetailsOpen ? " is-details" : ""}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
+              cinema
+                ? "relative min-h-0 w-full flex-1 bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -502,10 +527,29 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
+            {!shortsOpen ? (
+              <>
+                <button
+                  type="button"
+                  aria-label="전체화면"
+                  title="전체화면"
+                  onClick={() => {
+                    setCinemaMode((value) => !value);
+                                }}
+                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
+                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </>
+            ) : null}
           </div>
           {shortsOpen ? (<>
             <div
-              className="shorts-action-rail pointer-events-none absolute right-1 top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-2.5 [&>*]:pointer-events-auto"
+              className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
               {androidApp ? (
                 <a
@@ -620,7 +664,7 @@ export function MobileView({
           ) : null}
 
 </>) : null}
-          {!shortsOpen ? (
+          {!cinema && !shortsOpen ? (
             <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
               <button
                 type="button"
@@ -687,7 +731,7 @@ export function MobileView({
           </div>
           {null}
           </div>
-          {!shortsOpen ? (
+          {!cinema && !shortsOpen ? (
             <div className="mobile-watch-frame pt-2 pb-3">
               <div className="opacity-100">
               <MobilePlayerInfo
@@ -720,13 +764,13 @@ export function MobileView({
         </div>
       ) : null}
 
-      <div style={{ height: playing ? 0 : headerHeight }} aria-hidden="true" />
+      <div style={{ height: stickyPlayer ? 0 : headerHeight }} aria-hidden="true" />
 
       <header
         ref={headerRef}
         className={`fixed right-0 left-0 z-30 border-b border-white/5 bg-[#11131F] pt-[env(safe-area-inset-top)] ${
-          playing ? "hidden" : "top-0"
-        } ${headerHidden && !playing ? "-translate-y-full" : "translate-y-0"}`}
+          stickyPlayer ? "hidden" : "top-0"
+        } ${headerHidden && (!stickyPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="mobile-chrome flex flex-col gap-2 px-3 pt-1.5 pb-2">
         <div className="flex min-h-11 items-center justify-between gap-2">
@@ -1184,7 +1228,9 @@ export function MobileView({
       ) : null}
 
       <nav
-        className="fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)]"
+        className={`fixed right-0 bottom-0 left-0 z-40 h-14 shrink-0 border-t border-white/10 bg-[#11131F] pb-[env(safe-area-inset-bottom)] ${
+          cinema ? "hidden" : ""
+        }`}
         aria-label="모바일 하단 메뉴"
       >
         <div className="mobile-bottom-bar flex h-14 shrink-0 items-stretch">
@@ -1459,7 +1505,6 @@ function MobilePlayerInfo({
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
   const tags = playerHashtags(video);
-  const sourceTags = originalHashtags(video);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const textRef = useRef<HTMLParagraphElement | null>(null);
@@ -1501,11 +1546,6 @@ function MobilePlayerInfo({
       </button>
     );
   });
-  const sourceTagChips = sourceTags.map((tag) => (
-    <span key={`source-${tag}`} data-kind="original" className="player-hashtag-tag rounded-full px-2 py-0.5 text-[11px] text-white/60">
-      {tag}
-    </span>
-  ));
   const youtubeLink = (
     <a
       href={`https://www.youtube.com/watch?v=${video.video_id}`}
@@ -1559,11 +1599,8 @@ function MobilePlayerInfo({
             </time>
             {youtubeLink}
           </div>
-          {tagButtons.length > 0 || sourceTagChips.length > 0 ? (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              {tagButtons}
-              {sourceTagChips}
-            </div>
+          {tagButtons.length > 0 ? (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
           ) : null}
           {descriptionBlock}
         </section>
@@ -1585,7 +1622,6 @@ function MobilePlayerInfo({
         {tagButtons.length > 0 || showShortsYoutubeLink ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {tagButtons}
-            {sourceTagChips}
             {showShortsYoutubeLink ? <ShortsYoutubeLink videoId={video.video_id} /> : null}
           </div>
         ) : null}
@@ -1678,7 +1714,6 @@ function MobilePlayerHeader({
   onHome,
   onClose,
   closeLabel = "플레이어 닫기",
-  compactClose = false,
   className = "",
 }: {
   onHome: () => void;
@@ -1687,7 +1722,6 @@ function MobilePlayerHeader({
   onToggle?:()=>void;
   onMove:()=>void;
   closeLabel?: string;
-  compactClose?: boolean;
   className?: string;
 }) {
   return (
@@ -1702,13 +1736,9 @@ function MobilePlayerHeader({
         type="button"
         aria-label={closeLabel}
         onClick={onClose}
-        className={compactClose ? "shorts-close-btn" : "ikh-player-btn"}
+        className="ikh-player-btn"
       >
-        {compactClose ? (
-          <svg className="shorts-close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        ) : "✕ 닫기"}
+        ✕ 닫기
       </button>
     </div>
   );

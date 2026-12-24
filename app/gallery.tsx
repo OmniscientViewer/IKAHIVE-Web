@@ -612,7 +612,6 @@ export function PlayerInfoPanel({
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = (video.description ?? "").trim();
   const tags = playerHashtags(video);
-  const sourceTags = originalHashtags(video);
 
   const tagButtons = tags.map((tag) => {
     const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
@@ -647,12 +646,6 @@ export function PlayerInfoPanel({
     );
   });
 
-  const sourceTagChips = sourceTags.map((tag) => (
-    <span key={`source-${tag}`} data-kind="original" className={`player-hashtag-tag rounded-full text-white/60 ${slim && !wrapTags ? "px-2 py-0.5 text-[11px]" : "px-3 py-1 text-xs"}`}>
-      {tag}
-    </span>
-  ));
-
   if (variant === "shorts") {
     return (
       <section
@@ -666,7 +659,6 @@ export function PlayerInfoPanel({
         </time>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           {tagButtons}
-          {sourceTagChips}
           <ShortsYoutubeLink videoId={video.video_id} />
         </div>
         {description ? (
@@ -716,11 +708,8 @@ export function PlayerInfoPanel({
           </time>
           {youtubeLink}
         </div>
-        {tagButtons.length > 0 || sourceTagChips.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {tagButtons}
-            {sourceTagChips}
-          </div>
+        {tagButtons.length > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
         ) : null}
         {descriptionBlock}
       </section>
@@ -739,11 +728,8 @@ export function PlayerInfoPanel({
           {formatDate(video.date)}
         </time>
       </div>
-      {tags.length > 0 || sourceTagChips.length > 0 ? (
-        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>
-          {tagButtons}
-          {sourceTagChips}
-        </div>
+      {tags.length > 0 ? (
+        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}</div>
       ) : null}
       {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} onSeek={onSeek} /> : null}
       {actions ? (
@@ -794,33 +780,6 @@ export function splitTitleHashtags(raw: string): { title: string; tags: string[]
     if (!unique.includes(tag)) unique.push(tag);
   }
   return { title: text, tags: unique };
-}
-
-const HASHTAG_TOKEN = /#([^\s#]+)/g;
-
-/**
- * Original hashtags authored by the channel, taken from the title or the
- * YouTube description. Kept separate from IKAHIVE classification tags and never
- * generated: an empty result means the source has no hashtags.
- */
-export function originalHashtags(video: Video, limit = 8): string[] {
-  const sources = [video.description ?? "", splitTitleHashtags(video.title ?? "").tags.join(" ")];
-  const seen = new Set<string>();
-  const tags: string[] = [];
-  for (const source of sources) {
-    HASHTAG_TOKEN.lastIndex = 0;
-    let match: RegExpExecArray | null;
-    while ((match = HASHTAG_TOKEN.exec(source))) {
-      const tag = `#${match[1].replace(/[),.;!?'"\]]+$/, "")}`;
-      if (!isDisplayHashtag(tag)) continue;
-      const key = tag.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      tags.push(tag);
-      if (tags.length >= limit) return tags;
-    }
-  }
-  return tags;
 }
 
 export function ThumbnailImage({
@@ -5911,11 +5870,6 @@ function RecentClearDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
-  const settled = useRef(false);
-  useEffect(() => {
-    if (open) settled.current = false;
-  }, [open]);
-
   useEffect(() => {
     if (!open) return;
     return lockBodyScroll();
@@ -5930,21 +5884,9 @@ function RecentClearDialog({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onCancel]);
 
-  const confirmOnce = () => {
-    if (settled.current) return;
-    settled.current = true;
-    onConfirm();
-  };
-
   if (!open) return null;
   return (
-    <div
-      className="fixed inset-0 z-[10000] flex items-end justify-center bg-black/55 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:items-center"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onCancel();
-      }}
-    >
+    <div className="fixed inset-0 z-[10000] flex items-end justify-center bg-black/55 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:items-center" role="presentation">
       <div
         role="dialog"
         aria-modal="true"
@@ -5960,18 +5902,17 @@ function RecentClearDialog({
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
-            onClick={confirmOnce}
-            className="h-10 rounded-full border border-pink-400/35 bg-pink-500/10 px-4 text-[13px] font-bold text-white shadow-[0_0_12px_rgba(244,114,182,0.18)]"
-          >
-            삭제
-          </button>
-          <button
-            type="button"
-            autoFocus
             onClick={onCancel}
             className="h-10 rounded-full border border-white/10 bg-white/5 px-4 text-[13px] font-semibold text-slate-200"
           >
             취소
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="h-10 rounded-full border border-pink-400/35 bg-pink-500/10 px-4 text-[13px] font-bold text-white shadow-[0_0_12px_rgba(244,114,182,0.18)]"
+          >
+            삭제
           </button>
         </div>
       </div>

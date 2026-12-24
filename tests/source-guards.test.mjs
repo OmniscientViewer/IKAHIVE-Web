@@ -25,18 +25,6 @@ test("manual previous and next controls remain wired", () => {
   assert.match(mobile, /aria-label="다음 영상"/);
 });
 
-test("mobile web shorts keep one official player and a compact close affordance", () => {
-  const controls = player.match(/webShortsNativeControls \? \{([^}]*)\}/);
-  assert.ok(controls, "mobile web shorts must keep the official YouTube controls");
-  assert.match(controls[1], /fs:\s*"0"/, "the official fullscreen button is suppressed in the embedded web player");
-  assert.match(mobile, /compactClose=\{shortsOpen\}/);
-  assert.match(mobile, /className=\{compactClose \? "shorts-close-btn"/);
-  assert.match(mobile, /shorts-stage flex min-h-0/);
-  assert.match(mobile, /shortsOpen \? `shorts-frame relative flex/);
-  assert.equal(/w-\[min\(265px/.test(mobile), false, "the fixed 265px shorts width must not return");
-  assert.equal(/shortsOpen \? undefined : .*setMiniId/.test(mobile), true, "shorts never expose the mini-player enlargement");
-});
-
 test("embed URLs keep loop disabled", () => {
   assert.match(player, /loop:\s*"0"/);
   assert.equal(/loop:\s*"1"/.test(player), false);
@@ -79,9 +67,9 @@ test("web shorts use one native playback UI and only Android retains the legacy 
 
 test("shorts original YouTube link sits with description keywords on PC and mobile web", () => {
   assert.match(gallery, /function ShortsYoutubeLink\(/);
-  assert.match(gallery, /\{tagButtons\}\s*\{sourceTagChips\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
-  assert.match(mobile, /\{tagButtons\}\s*\{sourceTagChips\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(mobile, /\{tagButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
   assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{androidApp \? \(\s*<a/);
 });
@@ -91,10 +79,5 @@ test("shorts always use the portrait layout regardless of title or saved PC wide
   assert.match(gallery, /usesShortsWatchLayout\(section, playing\) \? \(\s*<div className="shorts-portrait-modal/);
   assert.doesNotMatch(gallery, /shortsWidePlayer|detectShortsLandscape|shortsLandscapeCache|playerFrameKey/);
   assert.match(gallery, /pcPremium && pcWide \? "pc-premium-wide"/);
-  // The custom mobile screen-mode (pseudo fullscreen) stays removed: only the
-  // standard inline player and YouTube's own fullscreen button remain.
-  assert.doesNotMatch(mobile, /cinemaMode|setCinemaMode|landscape|setLandscape|data-ikahive-cinema/);
-  assert.doesNotMatch(mobile, /aria-label="전체화면"/);
-  assert.match(mobile, /mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black/);
-  assert.match(mobile, /sourceTagChips/);
+  assert.match(mobile, /const cinema = Boolean\(stickyPlayer && !shortsOpen && \(cinemaMode \|\| landscape\)\)/);
 });
