@@ -118,12 +118,11 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  // bottom tab bar no longer repeats three of them for the Android profile.
  assert.doesNotMatch(bottom,/mobile-bottom-utilities/);
  const row=mobile.slice(mobile.indexOf('className="mobile-utility-row'),mobile.indexOf('</div>',mobile.indexOf('mobile-download-utility')));
- assert.match(row,/label="좋아요" icon="heart"/);
  assert.match(row,/label="나중에 볼 동영상" icon="bookmark"/);
  assert.match(row,/label="최근 시청 기록" icon="clock"/);
  assert.match(row,/label="업데이트 내역" icon="notice"/);
  assert.match(row,/href="\/download"[\s\S]*?aria-label="앱 다운로드"/);
- assert.equal(row.match(/<UtilityTabButton/g)?.length,4);
+ assert.equal(row.match(/<UtilityTabButton/g)?.length,3);
  assert.equal(row.match(/<Link/g)?.length,1);
  assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \|\| cinema/);
  // The list total lives in the list header, never inside the icon bar.
