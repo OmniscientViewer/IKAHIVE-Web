@@ -117,7 +117,7 @@ class PublishTest(unittest.TestCase):
                 "id": "2026-12-24-sui", "member": "수이", "date": "2026-12-24",
                 "status": "confirmed", "title_source": "owner",
                 "representative_title": "261224 이브 || 수이 Berriz Live",
-                "final_video_id": "FINAL", "group_conflict": True,
+                "final_video_id": "FINAL",
                 "sources": [{"title": "261224 이브 || 수이 Berriz Live", "started_at": "2026-12-24"}],
             }],
         }
@@ -135,6 +135,54 @@ class PublishTest(unittest.TestCase):
             stored = json.loads((root / "videos.json").read_text(encoding="utf-8"))[0]
             self.assertEqual(stored["title"], "261224 이브 || 수이 Berriz Live")
             self.assertEqual(stored["date"], "2026-12-24")
-            self.assertTrue(stored["needs_review"])
+            self.assertEqual(stored["group"], "KiiiKiii")
+            self.assertFalse(stored["needs_review"])
             self.assertEqual(report["review_cases"], 0)
             self.assertTrue((root / "data" / "berriz-review.json").exists())
+
+
+class EveTitleTest(unittest.TestCase):
+    """'이브' in a Korean title is Christmas Eve; the roster decides the group."""
+
+    def test_eve_title_keeps_the_roster_group(self):
+        session = {
+            "id": "2026-12-24-sui", "member": "수이", "date": "2026-12-24",
+            "status": "confirmed", "title_source": "owner",
+            "representative_title": "261224 이브 || 수이 Berriz Live",
+            "final_video_id": "9HgurYP0rNw",
+            "sources": [{"title": "261224 이브 || 수이 Berriz Live", "started_at": "2026-12-24"}],
+        }
+        records = [{"video_id": "9HgurYP0rNw", "title": "old", "date": "2026-12-24",
+                    "member": "수이", "group": "IVE", "duration": 3288}]
+        changed, _report = policy.apply(records, {"version": 1, "sessions": [session]})
+        self.assertEqual(changed, ["9HgurYP0rNw"])
+        self.assertEqual(records[0]["group"], "KiiiKiii")
+        self.assertFalse(records[0]["needs_review"])
+        self.assertEqual(records[0]["title"], "261224 이브 || 수이 Berriz Live")
+
+    def test_declared_group_cannot_override_the_roster(self):
+        session = {"id": "x", "member": "수이", "date": "2026-12-24", "group": "IVE",
+                   "status": "confirmed", "final_video_id": "FINAL",
+                   "representative_title": "261224 이브 || 수이 Berriz Live",
+                   "sources": [{"title": "t", "started_at": "2026-12-24"}]}
+        records = [{"video_id": "FINAL", "title": "t", "date": "2026-12-24",
+                    "member": "수이", "duration": 10}]
+        policy.apply(records, {"version": 1, "sessions": [session]})
+        self.assertEqual(records[0]["group"], "KiiiKiii")
+        self.assertTrue(records[0]["needs_review"])
+        self.assertIn("roster wins", records[0]["review_reason"])
+
+    def test_title_parser_derives_the_group_from_the_member(self):
+        parsed = policy.parse_berriz_title("261224 이브 || 수이 Berriz Live")
+        self.assertEqual(parsed["members"], ["수이"])
+        self.assertEqual(parsed["group"], "KiiiKiii")
+
+    def test_unknown_member_keeps_the_declared_group(self):
+        session = {"id": "y", "member": "게스트", "date": "2026-12-24", "group": "IVE",
+                   "final_video_id": "G", "representative_title": "t",
+                   "sources": [{"title": "t", "started_at": "2026-12-24"}]}
+        records = [{"video_id": "G", "title": "t", "date": "2026-12-24",
+                    "member": "게스트", "duration": 5}]
+        policy.apply(records, {"version": 1, "sessions": [session]})
+        self.assertEqual(records[0]["group"], "IVE")
+        self.assertFalse(records[0]["needs_review"])

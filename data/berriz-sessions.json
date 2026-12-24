@@ -4,7 +4,7 @@
   "sessions": [
     {
       "id": "2026-12-24-sui",
-      "group": "IVE",
+      "group": "KiiiKiii",
       "member": "수이",
       "date": "2026-12-24",
       "status": "confirmed",
@@ -20,8 +20,7 @@
           "started_at": "2026-12-24"
         }
       ],
-      "group_conflict": true,
-      "note": "Owner title says 이브 (IVE) while the member 수이 is on the KiiiKiii roster; the group is left to the owner and the case is flagged for review."
+      "note": "'이브' in the title is Christmas Eve in Korean, not the group IVE. The member roster (수이 -> KiiiKiii) is authoritative and the title is kept verbatim as the owner wrote it."
     }
   ]
 }

@@ -27,8 +27,7 @@
     "duration_source": "yt-dlp-player",
     "duration_verified_at": "2026-12-24T13:17:18Z",
     "berriz_session": "2026-12-24-sui",
-    "needs_review": true,
-    "review_reason": "group disputed between the owner title and the member roster",
+    "needs_review": false,
     "title_source": "owner",
     "source_broadcasts": [
       {

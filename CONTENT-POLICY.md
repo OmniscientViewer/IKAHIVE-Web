@@ -43,8 +43,13 @@ not by chat instructions, so nobody has to restate them.
   Duration = that final upload's real duration (never a 0:02 clip, never the sum).
 * Automation never merges on "same member, same date". Ambiguous groups are
   written to `data/berriz-review.json` for the admin.
-* Owner titles, grouping and category decisions are never overwritten. Group
-  conflicts (owner title says one group, roster says another) are flagged.
+* Owner titles, grouping and category decisions are never overwritten — except
+  that a group is always derived from the verified member roster. A word in a
+  title never decides a group: `이브` is Christmas Eve in Korean, so
+  "261224 이브 || 수이 Berriz Live" is 수이 of KiiiKiii, not IVE.
+* If a registry entry declares a group that contradicts the roster, the roster
+  wins, the title stays verbatim and the record is flagged for review. An unknown
+  member keeps whatever group the session declares.
 
 ## 4. Collection, recovery and quota
 

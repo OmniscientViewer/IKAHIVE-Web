@@ -20,7 +20,11 @@ import json
 import pathlib
 import sys
 
+import watch_youtube
 import youtube_duration
+from member_detect import MEMBER_GROUP
+
+parse_berriz_title = watch_youtube.parse_berriz_title
 
 REGISTRY = pathlib.Path("data/berriz-sessions.json")
 REVIEW = pathlib.Path("data/berriz-review.json")
@@ -31,6 +35,16 @@ def load_registry(root: pathlib.Path) -> dict:
     if not path.exists():
         return {"version": 1, "sessions": []}
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def resolved_group(session: dict) -> tuple[str | None, bool]:
+    """Verified identity wins: 이브 in a title is Christmas Eve, not the group IVE."""
+    member = str(session.get("member") or "").replace(" ", "")
+    roster_group = MEMBER_GROUP.get(member)
+    declared = session.get("group")
+    if roster_group:
+        return roster_group, declared not in {None, roster_group}
+    return declared, False
 
 
 def earliest_source(session: dict) -> dict | None:
@@ -67,6 +81,7 @@ def apply(records: list[dict], registry: dict) -> tuple[list[dict], dict]:
     report = {"applied": [], "awaiting_video": [], "missing": [], "untouched": 0}
     for session in registry.get("sessions") or []:
         info = representative(session)
+        group, group_conflict = resolved_group(session)
         targets = [record for record in records if matches(record, session)]
         if not session.get("final_video_id"):
             report["awaiting_video"].append({"session": session.get("id"), "candidates": len(targets)})
@@ -79,9 +94,13 @@ def apply(records: list[dict], registry: dict) -> tuple[list[dict], dict]:
             continue
         for record in targets:
             record["berriz_session"] = session.get("id")
-            record["needs_review"] = bool(session.get("group_conflict"))
-            if session.get("group_conflict"):
-                record["review_reason"] = "group disputed between the owner title and the member roster"
+            if group:
+                record["group"] = group
+            record["needs_review"] = group_conflict
+            if group_conflict:
+                record["review_reason"] = "declared group disagrees with the member roster; the roster wins"
+            else:
+                record.pop("review_reason", None)
             if info["title"]:
                 record["title"] = info["title"]
             if info["date"]:
