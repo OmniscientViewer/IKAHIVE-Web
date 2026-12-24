@@ -53,6 +53,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install the collector dependency the policy tests import
+        run: pip install --quiet yt-dlp
       - name: Verify chart artist identity
         run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_berriz_policy
       - name: Install locked dependencies
