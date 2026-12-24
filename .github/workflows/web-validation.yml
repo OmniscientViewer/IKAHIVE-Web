@@ -11,6 +11,8 @@ on:
       - 'test_live_metrics.py'
       - 'youtube_duration.py'
       - 'test_youtube_duration.py'
+      - 'youtube_description.py'
+      - 'test_youtube_description.py'
       - 'berriz_policy.py'
       - 'test_berriz_policy.py'
       - 'audit_content.py'
@@ -56,7 +58,7 @@ jobs:
       - name: Install the collector dependency the policy tests import
         run: pip install --quiet yt-dlp
       - name: Verify chart artist identity
-        run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_berriz_policy
+        run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_description test_berriz_policy
       - name: Install locked dependencies
         run: npm ci
       - name: Validate archive snapshot

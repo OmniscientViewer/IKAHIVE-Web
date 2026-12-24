@@ -27,6 +27,7 @@ archive() {
   fi
   # Authoritative durations (Data API), confirmed merged sessions, then the audit.
   timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
+  timeout 90 python youtube_description.py --apply || echo "::warning::Description verification deferred; last known descriptions preserved"
   timeout 60 python berriz_policy.py --apply || echo "::warning::Berriz session application deferred"
   timeout 120 python audit_content.py >/dev/null || echo "::warning::Content audit deferred"
   git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/content-audit.json data/berriz-review.json data/berriz-sessions.json
