@@ -16,6 +16,11 @@
   "unknown_members": [],
   "records_without_group": 0,
   "records_without_thumbnail": 0,
+  "description_states": {
+    "verified": 6009,
+    "empty": 143
+  },
+  "missing_description": 0,
   "two_second_or_shorter": [
     {
       "video_id": "6T9vdYXjql0",

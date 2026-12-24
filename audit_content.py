@@ -58,6 +58,9 @@ def main() -> int:
     })
     no_group = sum(1 for r in records if not r.get("group") and not r.get("group_live"))
     missing_thumbnail = sum(1 for r in records if not (r.get("thumbnail_url") or r.get("thumbnail")))
+    description_states = Counter(r.get("description_state") or "unverified" for r in records)
+    missing_description = sum(1 for r in records if not str(r.get("description") or "").strip()
+                              and r.get("description_state") != "empty")
     suspicious_two_second = [
         r for r in records if r.get("duration") is not None and 0 < r["duration"] <= 3
     ]
@@ -77,6 +80,8 @@ def main() -> int:
         "unknown_members": unknown_members,
         "records_without_group": no_group,
         "records_without_thumbnail": missing_thumbnail,
+        "description_states": dict(description_states),
+        "missing_description": missing_description,
         "two_second_or_shorter": [
             {"video_id": r.get("video_id"), "title": r.get("title"), "duration": r.get("duration")}
             for r in suspicious_two_second
