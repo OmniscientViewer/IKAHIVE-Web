@@ -184,6 +184,25 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.read("youtube_lives.json")[0]["duration_state"], "live")
         self.assertIsNone(self.read("youtube_lives.json")[0]["duration"])
 
+    def test_budget_exhausted_ids_are_deferred_not_failed(self):
+        self.write("videos.json", [{"video_id": "a", "duration": 90},
+                                   {"video_id": "b", "duration": 240}])
+        self.write("youtube_lives.json", [])
+        self.write("contents.json", [])
+
+        def partial(ids, key, max_requests=40):
+            return {"a": {"state": "verified", "seconds": 91, "source": "youtube-data-api"}}
+
+        report = duration.run(self.root, "key", apply=True, dry_run=False, refresh_all=False,
+                              max_requests=1, now=NOW, lookup_fn=partial)
+        self.assertTrue(report["published"])
+        self.assertEqual(report["verified"], 1)
+        self.assertEqual(report["deferred"], 1)
+        self.assertEqual(report["errors"], 0)
+        rows = {row["video_id"]: row for row in self.read("videos.json")}
+        self.assertEqual(rows["a"]["duration"], 91)
+        self.assertEqual(rows["b"]["duration"], 240, "an unqueried id keeps its last verified value")
+
     def test_api_failure_preserves_last_verified_values(self):
         self.write("videos.json", [{"video_id": "a", "duration": 127, "duration_state": "live"}])
         self.write("youtube_lives.json", [])

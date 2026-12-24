@@ -290,7 +290,7 @@ def run(root: pathlib.Path, api_key: str | None, *, apply: bool, dry_run: bool,
         "records": len(all_records),
         "candidates": len(targets),
         "verified": 0, "hidden_live": 0, "hidden_upcoming": 0, "unavailable": 0,
-        "unchanged": 0, "errors": 0, "published": False, "dry_run": dry_run,
+        "unchanged": 0, "deferred": 0, "errors": 0, "published": False, "dry_run": dry_run,
         "batches": (len(targets) + BATCH_SIZE - 1) // BATCH_SIZE,
     }
     if not targets:
@@ -316,8 +316,8 @@ def run(root: pathlib.Path, api_key: str | None, *, apply: bool, dry_run: bool,
     for video_id, records in targets.items():
         outcome = outcomes.get(video_id)
         if outcome is None:
-            # never touch the stored value when the lookup fails
-            report["errors"] += 1
+            # the batch budget ran out before this id was queried; the stored value stays
+            report["deferred"] += 1
             continue
         changed = False
         for record in records:
