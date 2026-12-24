@@ -199,6 +199,45 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.read("youtube_lives.json")[0]["duration_state"], "live")
         self.assertIsNone(self.read("youtube_lives.json")[0]["duration"])
 
+    def test_publish_mirrors_the_catalog_badge(self):
+        self.write("videos.json", [{"video_id": "a", "duration": None, "duration_state": "live"}])
+        self.write("youtube_lives.json", [])
+        self.write("contents.json", [{"video_id": "a", "duration": None}])
+        self.write("catalog.json", [{"id": "a", "video_id": "a", "type": "contents", "duration": 408},
+                                    {"id": "post", "type": "notice", "duration": None}])
+
+        def fake_lookup(ids, key, max_requests=40):
+            return {"a": {"state": "verified", "seconds": 409}}
+
+        report = duration.run(self.root, "key", apply=True, dry_run=False, refresh_all=False,
+                             max_requests=5, now=NOW, lookup_fn=fake_lookup)
+        self.assertTrue(report["published"])
+        self.assertEqual(report["catalog_updated"], 1)
+        rows = {row["id"]: row for row in self.read("catalog.json")}
+        self.assertEqual(rows["a"]["duration"], 409, "the badge follows the verified dataset")
+        self.assertIsNone(rows["post"]["duration"], "a notice keeps its empty badge")
+
+    def test_catalog_only_drift_is_repaired_without_a_lookup(self):
+        fresh = {"duration": 409, "duration_state": "verified", "duration_source": "youtube-data-api",
+                 "duration_verified_at": "2026-12-24T11:00:00Z"}
+        self.write("videos.json", [{"video_id": "a", **fresh}])
+        self.write("youtube_lives.json", [])
+        self.write("contents.json", [{"video_id": "a", **fresh}])
+        self.write("catalog.json", [{"id": "a", "video_id": "a", "type": "contents", "duration": 408}])
+
+        report = duration.run(self.root, None, apply=True, dry_run=False, refresh_all=False,
+                              max_requests=5, now=NOW)
+        self.assertTrue(report["published"])
+        self.assertEqual(report["catalog_updated"], 1)
+        self.assertEqual(self.read("catalog.json")[0]["duration"], 409)
+
+    def test_audit_reports_catalog_drift(self):
+        self.write("videos.json", [{"video_id": "a", "duration": 409, "duration_state": "verified"}])
+        self.write("catalog.json", [{"id": "a", "video_id": "a", "duration": 408}])
+        report = duration.audit(self.root, NOW)
+        self.assertEqual(report["catalog_drift"], ["a: catalog 408 != dataset 409"])
+        self.assertTrue(report["problems"])
+
     def test_budget_exhausted_ids_are_deferred_not_failed(self):
         self.write("videos.json", [{"video_id": "a", "duration": 90},
                                    {"video_id": "b", "duration": 240}])

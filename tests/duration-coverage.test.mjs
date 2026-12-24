@@ -44,10 +44,12 @@ test("catalog badges never disagree with the authoritative dataset", () => {
   assert.deepEqual(offenders.slice(0, 20), [], `${offenders.length} catalog badges drifted from the dataset`);
 });
 
-test("the only catalog entries without a duration are community posts", () => {
+test("the only catalog entries without a duration are community posts or hidden badges", () => {
+  const hidden = new Set(["live", "upcoming", "unavailable"]);
   const offenders = catalog
     .filter((item) => item.duration == null)
     .filter((item) => item.type !== "notice" && !isPost(item.id))
+    .filter((item) => !hidden.has(authoritative.get(item.video_id ?? item.id)?.duration_state))
     .map((item) => `${item.id}:${item.type}`);
   assert.deepEqual(offenders, []);
 });
