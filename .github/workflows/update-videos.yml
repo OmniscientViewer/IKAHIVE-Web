@@ -24,9 +24,14 @@ jobs:
         run: pip install yt-dlp
 
       - name: Fetch latest uploads
-        run: python fetch_videos.py
+        continue-on-error: true
+        run: |
+          # yt-dlp is rate limited on hosted runners; a blocked collector must not
+          # stop duration verification or the commit below.
+          python fetch_videos.py || echo "::warning::Collector blocked; duration verification and publication still run"
 
       - name: Collect official concert, festival, and variety videos
+        continue-on-error: true
         run: python collect_external.py --daily
 
       - name: Repair missing thumbnails
