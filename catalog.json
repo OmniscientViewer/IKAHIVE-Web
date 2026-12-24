@@ -171974,6 +171974,33 @@
     "playlists": null
   },
   {
+    "id": "D4asTEZuNI8",
+    "type": "berriz_live",
+    "group": "IVE",
+    "members": [
+      "가을"
+    ],
+    "category": "Berriz live",
+    "bucket": null,
+    "published_at": "2026-12-24",
+    "thumbnail": "https://i.ytimg.com/vi/D4asTEZuNI8/hqdefault.jpg",
+    "title": "261224 메리크리스마스❤️ || 가을 Berriz Live",
+    "content": "",
+    "url": "https://www.youtube.com/watch?v=D4asTEZuNI8",
+    "video_id": "D4asTEZuNI8",
+    "date": "2026-12-24",
+    "member": "가을",
+    "duration": null,
+    "thumbnail_url": "https://i.ytimg.com/vi/D4asTEZuNI8/hqdefault.jpg",
+    "group_live": false,
+    "description": "",
+    "shorts": false,
+    "shorts_bucket": null,
+    "channel": "전지적시청자의시점",
+    "era_tags": null,
+    "playlists": null
+  },
+  {
     "id": "9HgurYP0rNw",
     "type": "berriz_live",
     "group": "KiiiKiii",
