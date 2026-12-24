@@ -28,7 +28,10 @@ export function signatureColor(name: string): string {
 
 export function formatDuration(seconds: number | null): string | null {
   if (seconds == null || Number.isNaN(seconds)) return null;
-  const total = Math.max(0, Math.floor(seconds));
+  // Zero is the collector's "not verified yet" placeholder, not a playable length:
+  // showing 0:00 invents a badge the source never proved.
+  const total = Math.floor(seconds);
+  if (total <= 0) return null;
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   const remain = total % 60;

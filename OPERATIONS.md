@@ -31,6 +31,14 @@ npm run test:http
 
 기존 auto-sync, update-videos, sync-charts, sync-mv-views 워크플로의 개별 실행 기록과 오류 로그를 GitHub Actions에서 확인한다. 날짜가 오래된 데이터 또는 fallback 경고는 실제 원인을 보고 확인할 때까지 최신으로 표기하지 않는다. 수집기를 임의로 재실행하거나 데이터를 자동 삭제하지 않는다.
 
+## 재생 시간 (duration)
+
+- 유일한 출처는 YouTube Data API `videos.list`의 `contentDetails.duration`이다. `PT#H#M#S`를 정수 초로 변환해 저장하며, 추정·반올림·RSS 값은 쓰지 않는다.
+- 레코드에는 `duration`, `duration_state`(`verified`/`live`/`upcoming`/`unavailable`), `duration_source`, `duration_verified_at`이 함께 저장된다. 배지는 `duration_state`가 `verified`일 때만 표시한다.
+- `live`·`upcoming`은 배지를 숨기되 직전 검증값을 `duration_last_verified`에 남긴다. 조회 실패(transient)나 API 키 부재, 쿼터 소진 시에는 저장된 값을 그대로 유지하고 `duration_check_failed_at`만 기록한다. 값을 추정해 채우지 않는다.
+- 수집 직후 `python youtube_duration.py --apply`가 실행되며, 실패해도 마지막 검증값이 유지된 채 커밋된다. 상태는 `python youtube_duration.py --audit`로 확인한다.
+- `catalog.json`의 배지 값은 `contents.json`·`videos.json`·`youtube_lives.json`과 항상 일치해야 한다(`tests/duration-coverage.test.mjs`).
+
 ## 복구
 
 - 최초 감사 운영 기준: `f70a88a`.
