@@ -33,3 +33,15 @@ means something is broken upstream. The daily `update-videos` job uses
 `--max-requests 200` so one run covers the whole archive (123 batches on
 2026-12-24). `test_berriz_policy` imports `collect_external`, so the validation
 job installs `yt-dlp` before running the Python suites.
+
+## Descriptions and hashtags
+
+`youtube_description.py` is the only writer of `description`. It reads
+`snippet.description` (batched `videos.list`), stores the text verbatim, records
+`description_state` (`verified` / `empty`), `description_source`,
+`description_verified_at`, `description_hash` and `description_hashtags`.
+A record is fetched once when it has no verified state; `empty` and `unavailable`
+are answers and are not re-asked, so a run only pays for new or legacy rows.
+Failures keep the last text and stay unverified. Hashtags in UI are read-only and
+never feed the classifier; `audit_content.py` reports `description_states` and
+`missing_description` next to the duration coverage.
