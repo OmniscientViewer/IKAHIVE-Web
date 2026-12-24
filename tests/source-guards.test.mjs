@@ -67,9 +67,9 @@ test("web shorts use one native playback UI and only Android retains the legacy 
 
 test("shorts original YouTube link sits with description keywords on PC and mobile web", () => {
   assert.match(gallery, /function ShortsYoutubeLink\(/);
-  assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(gallery, /\{tagButtons\}\s*\{sourceTagChips\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
-  assert.match(mobile, /\{tagButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(mobile, /\{tagButtons\}\s*\{sourceTagChips\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
   assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{androidApp \? \(\s*<a/);
 });
@@ -79,5 +79,10 @@ test("shorts always use the portrait layout regardless of title or saved PC wide
   assert.match(gallery, /usesShortsWatchLayout\(section, playing\) \? \(\s*<div className="shorts-portrait-modal/);
   assert.doesNotMatch(gallery, /shortsWidePlayer|detectShortsLandscape|shortsLandscapeCache|playerFrameKey/);
   assert.match(gallery, /pcPremium && pcWide \? "pc-premium-wide"/);
-  assert.match(mobile, /const cinema = Boolean\(stickyPlayer && !shortsOpen && \(cinemaMode \|\| landscape\)\)/);
+  // The custom mobile screen-mode (pseudo fullscreen) stays removed: only the
+  // standard inline player and YouTube's own fullscreen button remain.
+  assert.doesNotMatch(mobile, /cinemaMode|setCinemaMode|landscape|setLandscape|data-ikahive-cinema/);
+  assert.doesNotMatch(mobile, /aria-label="전체화면"/);
+  assert.match(mobile, /mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black/);
+  assert.match(mobile, /sourceTagChips/);
 });

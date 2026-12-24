@@ -116,7 +116,7 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  const bottom=mobile.slice(mobile.indexOf('className="mobile-bottom-bar'),mobile.indexOf('</nav>',mobile.indexOf('className="mobile-bottom-bar')));
  assert.match(bottom,/\{androidApp \? <div className="mobile-bottom-utilities/);
  assert.match(mobile,/\{!androidApp && <UtilityTabButton active=\{false\} label="업데이트 내역"/);
- assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \|\| cinema/);
+ assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \?/);
  const notice=desktop.indexOf('aria-label="업데이트 내역"');
  assert.ok(notice>desktop.lastIndexOf('className="console-count',notice));
  assert.ok(desktop.lastIndexOf('className="console-count',notice)>0);
