@@ -26,3 +26,10 @@ all four platforms, and publishing is atomic and validated. Run
 `python3 -m unittest test_youtube_duration test_berriz_policy`,
 `node --test tests/duration-format.test.mjs` and `python3 audit_content.py`
 before proposing a data change.
+
+Duration runs report `deferred` for ids that the batch budget never reached and
+`errors` only for a failed lookup; both keep the stored value, and only `errors`
+means something is broken upstream. The daily `update-videos` job uses
+`--max-requests 200` so one run covers the whole archive (123 batches on
+2026-12-24). `test_berriz_policy` imports `collect_external`, so the validation
+job installs `yt-dlp` before running the Python suites.
