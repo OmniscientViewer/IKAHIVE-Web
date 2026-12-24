@@ -11,7 +11,23 @@
     "channel": "전지적시청자의시점",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description": "#ive #아이브 #gaeul #가을 #berriz #live \n#christmas #크리스마스 #christmaseve #크리스마스이브 \n@IVEstarship",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z",
+    "description_hashtags": [
+      "#ive",
+      "#아이브",
+      "#gaeul",
+      "#가을",
+      "#berriz",
+      "#live",
+      "#christmas",
+      "#크리스마스",
+      "#christmaseve",
+      "#크리스마스이브"
+    ]
   },
   {
     "date": "2026-12-24",
@@ -34,6 +50,22 @@
         "title": "261224 이브 || 수이 Berriz Live",
         "started_at": "2026-12-24"
       }
+    ],
+    "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n#christmas #크리스마스 #christmaseve #크리스마스이브 \n@KiiiKiii_starship",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z",
+    "description_hashtags": [
+      "#kiiikiii",
+      "#키키",
+      "#sui",
+      "#수이",
+      "#berriz",
+      "#live",
+      "#christmas",
+      "#크리스마스",
+      "#christmaseve",
+      "#크리스마스이브"
     ]
   },
   {
@@ -48,12 +80,27 @@
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=HJC7YgDhsPw",
     "published_at": "2026-12-24",
-    "description": "",
+    "description": "#ive #아이브 #jangwonyoung #장원영 #berriz #live \n#christmas #크리스마스 #christmaseve #크리스마스이브 \n@IVEstarship",
     "thumbnail": "https://i.ytimg.com/vi/HJC7YgDhsPw/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z",
+    "description_hashtags": [
+      "#ive",
+      "#아이브",
+      "#jangwonyoung",
+      "#장원영",
+      "#berriz",
+      "#live",
+      "#christmas",
+      "#크리스마스",
+      "#christmaseve",
+      "#크리스마스이브"
+    ]
   },
   {
     "date": "2026-12-17",

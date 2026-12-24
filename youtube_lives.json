@@ -879,7 +879,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-11-20",

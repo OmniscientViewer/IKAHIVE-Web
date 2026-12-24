@@ -14,7 +14,10 @@
     "playable": true,
     "bucket": "Stage",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=2vfxEE0s6s4"
+    "url": "https://www.youtube.com/watch?v=2vfxEE0s6s4",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -23,14 +26,20 @@
     "group": "IVE",
     "category": "가을의 온도",
     "video_id": "ugLcKzJbkH4",
-    "duration": null,
+    "duration": 56,
     "thumbnail_url": "https://i.ytimg.com/vi/ugLcKzJbkH4/hqdefault.jpg",
     "description": "",
     "channel": "가을의 온도",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/ugLcKzJbkH4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-24",
@@ -39,14 +48,20 @@
     "group": "IVE",
     "category": "가을의 온도",
     "video_id": "uaxXBxocAB8",
-    "duration": null,
+    "duration": 60,
     "thumbnail_url": "https://i.ytimg.com/vi/uaxXBxocAB8/hqdefault.jpg",
     "description": "",
     "channel": "가을의 온도",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/uaxXBxocAB8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-24",
@@ -55,14 +70,17 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "GyfLkWluk-U",
-    "duration": null,
+    "duration": 13,
     "thumbnail_url": "https://i.ytimg.com/vi/GyfLkWluk-U/hqdefault.jpg",
     "description": "#shorts",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/GyfLkWluk-U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -71,14 +89,20 @@
     "group": "IVE",
     "category": "가을의 온도",
     "video_id": "n88wzAGnC2w",
-    "duration": null,
+    "duration": 105,
     "thumbnail_url": "https://i.ytimg.com/vi/n88wzAGnC2w/hqdefault.jpg",
     "description": "",
     "channel": "가을의 온도",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/n88wzAGnC2w",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": null,
@@ -95,7 +119,10 @@
     "playable": true,
     "bucket": "Concert",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=Ni6vJMmKUYA"
+    "url": "https://www.youtube.com/watch?v=Ni6vJMmKUYA",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -104,14 +131,17 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "V-mpnDRo6nE",
-    "duration": null,
+    "duration": 9,
     "thumbnail_url": "https://i.ytimg.com/vi/V-mpnDRo6nE/hqdefault.jpg",
     "description": "#shorts",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/V-mpnDRo6nE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -120,14 +150,17 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "-gDCjFzLtSo",
-    "duration": null,
+    "duration": 10,
     "thumbnail_url": "https://i.ytimg.com/vi/-gDCjFzLtSo/hqdefault.jpg",
     "description": "#shorts",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/-gDCjFzLtSo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": null,
@@ -144,7 +177,10 @@
     "playable": true,
     "bucket": "Concert",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=jdzkWrOFe-E"
+    "url": "https://www.youtube.com/watch?v=jdzkWrOFe-E",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -153,13 +189,16 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "ie2CCd_iHn4",
-    "duration": null,
+    "duration": 1893,
     "thumbnail_url": "https://i.ytimg.com/vi/ie2CCd_iHn4/hqdefault.jpg",
     "description": "선물 잘 고르고🎁 배송도 빠른💨 그런 산타🎅🏻 | KiiiKiii HOHO INDUSTRIES\n\nKiiiKiii Official\nOfficial Website ▶ https://kiiikiii.kr\nYouTube ▶ https://www.youtube.com/@KiiiKiii_starship\nBerriz ▶ https://berriz.in/kiiikiii\nInstagram ▶ https://instagram.com/kiiikiii.official\nX(Twitter) ▶ https://x.com/We_KiiiKiii\nTikTok ▶ https://tiktok.com/@kiiikiii_official\n\n#KiiiKiii #키키",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=ie2CCd_iHn4"
+    "url": "https://www.youtube.com/watch?v=ie2CCd_iHn4",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -168,14 +207,17 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "MmwXGZoE2BM",
-    "duration": null,
+    "duration": 57,
     "thumbnail_url": "https://i.ytimg.com/vi/MmwXGZoE2BM/hqdefault.jpg",
     "description": "KiiiKiii Official\nOfficial Website ▶ https://kiiikiii.kr\nYouTube ▶ https://www.youtube.com/@KiiiKiii_starship\nBerriz ▶ https://berriz.in/kiiikiii\nInstagram ▶ https://instagram.com/kiiikiii.official\nX(Twitter) ▶ https://x.com/We_KiiiKiii\nTikTok ▶ https://tiktok.com/@kiiikiii_official\n\n#KiiiKiii #키키",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/MmwXGZoE2BM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -184,14 +226,17 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "muaN9Y8hsyE",
-    "duration": null,
+    "duration": 58,
     "thumbnail_url": "https://i.ytimg.com/vi/muaN9Y8hsyE/hqdefault.jpg",
     "description": "KiiiKiii Official\nOfficial Website ▶ https://kiiikiii.kr\nYouTube ▶ https://www.youtube.com/@KiiiKiii_starship\nBerriz ▶ https://berriz.in/kiiikiii\nInstagram ▶ https://instagram.com/kiiikiii.official\nX(Twitter) ▶ https://x.com/We_KiiiKiii\nTikTok ▶ https://tiktok.com/@kiiikiii_official\n\n#KiiiKiii #키키",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/muaN9Y8hsyE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": "2026-12-24",
@@ -200,14 +245,17 @@
     "group": "KiiiKiii",
     "category": "KK PRESENT",
     "video_id": "LJRC1sMo0tQ",
-    "duration": null,
+    "duration": 45,
     "thumbnail_url": "https://i.ytimg.com/vi/LJRC1sMo0tQ/hqdefault.jpg",
     "description": "KiiiKiii Official\nOfficial Website ▶ https://kiiikiii.kr\nYouTube ▶ https://www.youtube.com/@KiiiKiii_starship\nBerriz ▶ https://berriz.in/kiiikiii\nInstagram ▶ https://instagram.com/kiiikiii.official\nX(Twitter) ▶ https://x.com/We_KiiiKiii\nTikTok ▶ https://tiktok.com/@kiiikiii_official\n\n#KiiiKiii #키키",
     "channel": "KiiiKiii",
     "bucket": "Official",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/LJRC1sMo0tQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-24T16:24:20Z"
   },
   {
     "date": null,
@@ -381,7 +429,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-19",
@@ -400,7 +451,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-17",
@@ -419,7 +473,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-17",
@@ -438,7 +495,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-17",
@@ -457,7 +517,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-16",
@@ -494,7 +557,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-10",
@@ -513,7 +579,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-10",
@@ -532,7 +601,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-09",
@@ -551,7 +623,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-09",
@@ -588,7 +663,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-05",
@@ -625,7 +703,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-03",
@@ -644,7 +725,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-11-19",
@@ -681,7 +765,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-11-12",
@@ -718,7 +805,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-11-05",
@@ -755,7 +845,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-10-29",
@@ -828,7 +921,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-09-24",
@@ -847,7 +943,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-09-24",
@@ -866,7 +965,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-09-24",
@@ -903,7 +1005,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-09-17",
@@ -1133,14 +1238,31 @@
     "video_id": "wLJa5WJ1iM8",
     "duration": 610,
     "thumbnail_url": "https://i.ytimg.com/vi/wLJa5WJ1iM8/hqdefault.jpg",
-    "description": "",
+    "description": "🎥2026.08.24\n\nX @idolradiokorea, @radiombc\nInstagram @radiombc\n\n#키키 #kiiikiii #PopOffPopOff #WhyKiiiKiii \n#지유 #이솔 #수이 #하음 #키야 \n#아이돌라디오 #IDOLRADIO #아이돌라디오유니버스 #mbcradio\n\n촬영 : 김민서 정은효 | 편집 : 김민서 | 연출 : 김수정 | 기획: 손한서",
     "playable": true,
     "bucket": "Variety",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=wLJa5WJ1iM8",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z",
+    "description_hashtags": [
+      "#키키",
+      "#kiiikiii",
+      "#PopOffPopOff",
+      "#WhyKiiiKiii",
+      "#지유",
+      "#이솔",
+      "#수이",
+      "#하음",
+      "#키야",
+      "#아이돌라디오",
+      "#IDOLRADIO",
+      "#아이돌라디오유니버스"
+    ]
   },
   {
     "date": "2026-08-28",
@@ -13000,7 +13122,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-17",
@@ -13042,7 +13167,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-03-03",
@@ -13084,7 +13212,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-01-29",
@@ -13125,7 +13256,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-07",
@@ -13272,7 +13406,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-13",
@@ -13334,7 +13471,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-07-25",
@@ -13376,7 +13516,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-06-06",
@@ -13437,7 +13580,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-04-25",
@@ -15123,7 +15269,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-13",
@@ -15144,7 +15293,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-07",
@@ -15165,7 +15317,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-25",
@@ -15207,7 +15362,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-14",
@@ -15249,7 +15407,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-07-28",
@@ -15270,7 +15431,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-24",
@@ -15312,7 +15476,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-10",
@@ -15333,7 +15500,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-08-24",
@@ -15354,7 +15524,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-26",
@@ -15375,7 +15548,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-03-13",
@@ -15396,7 +15572,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-20",
@@ -15459,7 +15638,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-07-25",
@@ -15480,7 +15662,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-05",
@@ -15522,7 +15707,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-07-07",
@@ -15543,7 +15731,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-18",
@@ -15564,7 +15755,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-03-20",
@@ -15585,7 +15779,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-08",
@@ -15627,7 +15824,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-01-30",
@@ -15669,7 +15869,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-07-06",
@@ -15690,7 +15893,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-07-04",
@@ -15711,7 +15917,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-02-01",
@@ -15774,7 +15983,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-03-29",
@@ -15795,7 +16007,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-01-27",
@@ -16109,7 +16324,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-03-07",
@@ -16172,7 +16390,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-08",
@@ -16256,7 +16477,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-10-27",
@@ -16277,7 +16501,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-07-25",
@@ -16424,7 +16651,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-06-14",
@@ -16466,7 +16696,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-04-04",
@@ -16487,7 +16720,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-06-09",
@@ -16508,7 +16744,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-05-14",
@@ -16529,7 +16768,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-17",
@@ -16550,7 +16792,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-09-15",
@@ -16613,7 +16858,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-07-31",
@@ -16634,7 +16882,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-04-19",
@@ -16655,7 +16906,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-07-02",
@@ -16697,7 +16951,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-24",
@@ -16718,7 +16975,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-04-01",
@@ -16739,7 +16999,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-08-11",
@@ -16865,7 +17128,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-05",
@@ -16886,7 +17152,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-03-31",
@@ -16928,7 +17197,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-10-30",
@@ -16970,7 +17242,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-05-31",
@@ -16991,7 +17266,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-09-22",
@@ -17054,7 +17332,10 @@
     "shorts_bucket": "Behind / Teaser",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-11-03",
@@ -18644,7 +18925,10 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-04-24",
@@ -19778,7 +20062,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-11-16",
@@ -19799,7 +20086,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-07",
@@ -19820,7 +20110,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-07",
@@ -19841,7 +20134,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-11-16",
@@ -19862,7 +20158,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-08-12",
@@ -19883,7 +20182,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-08-12",
@@ -19904,7 +20206,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-11-16",
@@ -19925,7 +20230,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-08-11",
@@ -19946,7 +20254,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-08-12",
@@ -19967,7 +20278,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-06",
@@ -19988,7 +20302,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-07",
@@ -20009,7 +20326,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-12-21",
@@ -20050,7 +20370,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-11-15",
@@ -20071,7 +20394,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-14",
@@ -20092,7 +20418,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-10-13",
@@ -20824,7 +21153,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-06-17",
@@ -20845,7 +21177,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-06-16",
@@ -20866,7 +21201,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-06-03",
@@ -20887,7 +21225,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-08-17",
@@ -20928,7 +21269,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-03",
@@ -22661,7 +23005,10 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-12-06",
@@ -42269,7 +42616,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-06",
@@ -42289,7 +42639,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-05",
@@ -42309,7 +42662,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-04",
@@ -42329,7 +42685,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-03-03",
@@ -42349,7 +42708,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-27",
@@ -42369,7 +42731,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-26",
@@ -42389,7 +42754,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-14",
@@ -42409,7 +42777,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-13",
@@ -42429,7 +42800,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2026-02-12",
@@ -42449,7 +42823,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-18",
@@ -42469,7 +42846,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-16",
@@ -42489,7 +42869,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-16",
@@ -42509,7 +42892,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-14",
@@ -42529,7 +42915,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-12",
@@ -42549,7 +42938,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-12",
@@ -42569,7 +42961,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-11",
@@ -42589,7 +42984,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-08",
@@ -42609,7 +43007,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-09-08",
@@ -42629,7 +43030,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-24",
@@ -42649,7 +43053,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-24",
@@ -42669,7 +43076,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-23",
@@ -42689,7 +43099,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-23",
@@ -42709,7 +43122,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-22",
@@ -42729,7 +43145,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-21",
@@ -42749,7 +43168,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-21",
@@ -42769,7 +43191,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-20",
@@ -42789,7 +43214,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-02-19",
@@ -42809,7 +43237,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-07",
@@ -42829,7 +43260,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-06",
@@ -42849,7 +43283,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-05",
@@ -42869,7 +43306,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-04",
@@ -42889,7 +43329,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-03",
@@ -42909,7 +43352,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-06-01",
@@ -42929,7 +43375,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-05-31",
@@ -42949,7 +43398,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-05-31",
@@ -42969,7 +43421,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-05-30",
@@ -42989,7 +43444,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-05-29",
@@ -43009,7 +43467,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2024-05-28",
@@ -43029,7 +43490,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:15:55Z"
+    "duration_verified_at": "2026-12-24T14:15:55Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-11-09",
@@ -91080,7 +91544,10 @@
     "channel": "SUECOMMA BONNIE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:24:34Z"
+    "duration_verified_at": "2026-12-24T14:24:34Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-05-14",
@@ -101633,7 +102100,10 @@
     "channel": "IVE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:24:34Z"
+    "duration_verified_at": "2026-12-24T14:24:34Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2023-09-26",
@@ -116583,7 +117053,10 @@
     "channel": "KiiiKiii",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:24:34Z"
+    "duration_verified_at": "2026-12-24T14:24:34Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-08-19",
@@ -116602,7 +117075,10 @@
     "channel": "KiiiKiii",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:24:34Z"
+    "duration_verified_at": "2026-12-24T14:24:34Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-08-19",
@@ -116621,7 +117097,10 @@
     "channel": "KiiiKiii",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:24:34Z"
+    "duration_verified_at": "2026-12-24T14:24:34Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-08-19",
@@ -116640,7 +117119,10 @@
     "channel": "KiiiKiii",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-24T14:24:34Z"
+    "duration_verified_at": "2026-12-24T14:24:34Z",
+    "description_state": "empty",
+    "description_source": "youtube-data-api",
+    "description_verified_at": "2026-12-24T16:24:21Z"
   },
   {
     "date": "2025-08-06",
