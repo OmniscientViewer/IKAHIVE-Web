@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -99,11 +99,11 @@ export class CdpPage {
 
 export async function launchBrowser() {
   const userDataDir = mkdtempSync(path.join(tmpdir(), "ikahive-cdp-"));
-  const port = 9222 + Math.floor(Math.random() * 200);
+  const portFile = path.join(userDataDir, "DevToolsActivePort");
   const child = spawn(
     chromePath(),
     [
-      `--remote-debugging-port=${port}`,
+      "--remote-debugging-port=0",
       `--user-data-dir=${userDataDir}`,
       "--headless=new",
       "--disable-gpu",
@@ -114,22 +114,37 @@ export async function launchBrowser() {
       "--autoplay-policy=no-user-gesture-required",
       "about:blank",
     ],
-    { stdio: "ignore" },
+    { stdio: ["ignore", "ignore", "pipe"] },
   );
 
   let version;
-  for (let i = 0; i < 40; i += 1) {
+  let launchError;
+  let stderr = "";
+  child.on("error", error => { launchError = error; });
+  child.stderr.on("data", chunk => { stderr = (stderr + chunk).slice(-6000); });
+  const deadline = Date.now() + 25000;
+  while (Date.now() < deadline) {
+    if (launchError || child.exitCode !== null || child.signalCode !== null) break;
     try {
-      const response = await fetch(`http://127.0.0.1:${port}/json/version`);
-      version = await response.json();
-      break;
+      // Let Chrome reserve an available port instead of guessing a shared port.
+      // This also avoids accidentally connecting to an unrelated browser.
+      const port = Number(readFileSync(portFile, "utf8").split(/\r?\n/)[0]);
+      if (Number.isInteger(port) && port > 0 && port <= 65535) {
+        const response = await fetch(`http://127.0.0.1:${port}/json/version`, {
+          signal: AbortSignal.timeout(1000),
+        });
+        if (response.ok) version = await response.json();
+        if (version?.webSocketDebuggerUrl) break;
+      }
     } catch {
-      await sleep(150);
+      // The port file or DevTools endpoint may not be ready yet.
     }
+    await sleep(250);
   }
   if (!version?.webSocketDebuggerUrl) {
-    child.kill();
-    throw new Error("Chrome DevTools endpoint did not start");
+    if (child.exitCode === null && child.signalCode === null) child.kill();
+    try { rmSync(userDataDir, { recursive: true, force: true }); } catch { /* ignore */ }
+    throw new Error(`Chrome DevTools endpoint did not start: ${launchError?.message ?? `exit=${child.exitCode}, signal=${child.signalCode}`}\n${stderr}`);
   }
 
   const ws = new WebSocket(version.webSocketDebuggerUrl);
