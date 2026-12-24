@@ -149,8 +149,6 @@ export function MobileView({
   onReset,
   onLogoHome,
   onOpenReleaseNotes,
-  playerChromeVisible,
-  playerHoverShield,
   musicArchive,
   mvViews,
   awardsArchive,
@@ -254,7 +252,8 @@ export function MobileView({
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
   const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const videoComments = useVideoComments(playing?.video_id ?? null);
-  const [cinemaMode, setCinemaMode] = useState(false);
+  const [cinemaMode, setCinemaMode] = useState<"landscape" | "portrait" | null>(null);
+  const [dismissedLandscape, setDismissedLandscape] = useState(false);
   const [landscape, setLandscape] = useState(false);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
@@ -265,8 +264,39 @@ export function MobileView({
   const mini = Boolean(playing && !shortsOpen && !landscape && miniId === playing.video_id);
   const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
-  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
-  const regularChromeVisible = playerChromeVisible && !mini;
+  const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || (landscape && !dismissedLandscape)));
+  const fullscreenDirection = cinema ? cinemaMode ?? "auto" : "exit";
+  const fullscreenModeRef = useRef(fullscreenDirection);
+  fullscreenModeRef.current = fullscreenDirection;
+  function exitCinema() {
+    setCinemaMode(null);
+    setDismissedLandscape(true);
+  }
+  function enterCinema() {
+    setDismissedLandscape(false);
+    setCinemaMode("landscape");
+  }
+  function changeCinemaDirection() {
+    setCinemaMode((mode) => (mode === "portrait" || (mode === null && !landscape)) ? "landscape" : "portrait");
+  }
+  useEffect(() => {
+    if (!landscape) setDismissedLandscape(false);
+  }, [landscape]);
+  useEffect(() => {
+    if (!androidApp) return;
+    notifyNativeFullscreen(fullscreenDirection);
+  }, [androidApp, fullscreenDirection]);
+  useEffect(() => {
+    if (!androidApp) return;
+    const exit = () => {
+      if (fullscreenModeRef.current !== "exit") exitCinema();
+    };
+    window.addEventListener("ikahive:exit-fullscreen", exit);
+    return () => {
+      window.removeEventListener("ikahive:exit-fullscreen", exit);
+      notifyNativeFullscreen("exit");
+    };
+  }, [androidApp]);
   const listVideos = videos;
   const listNotices = notices;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -340,10 +370,11 @@ export function MobileView({
   }, [playing?.video_id]);
 
   useEffect(() => {
-    if (!playing) {
-      setCinemaMode(false);
+    if (!playing || shortsOpen) {
+      setCinemaMode(null);
+      setDismissedLandscape(false);
     }
-  }, [playing]);
+  }, [playing, shortsOpen]);
 
   useEffect(() => watchLandscape(setLandscape), []);
 
@@ -418,7 +449,7 @@ export function MobileView({
       <div className="film-grain" aria-hidden="true" />
       <div className="ambient-glow" aria-hidden="true" />
       {playing ? (
-        <div data-player-mode={mini ? "mini" : "detail"} data-ikahive-mini={mini ? ["right", "top-right", "top-left", "left"][corner] : undefined}
+        <div data-player-mode={mini ? "mini" : "detail"} data-ikahive-cinema={cinema ? "1" : undefined} data-ikahive-mini={mini ? ["right", "top-right", "top-left", "left"][corner] : undefined}
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
@@ -426,7 +457,15 @@ export function MobileView({
                 : "ikh-watch-overlay fixed inset-0 z-50 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
         >
-            <MobilePlayerHeader
+            {cinema ? (
+              <div className="ikh-cinema-header">
+                <button type="button" className="ikh-cinema-button" aria-label="전체화면 해제" title="전체화면 해제" onClick={exitCinema}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <span className="ikh-cinema-title" title={playing.title}>{playing.title}</span>
+                <span className="ikh-cinema-brand">IKAHIVE</span>
+              </div>
+            ) : <MobilePlayerHeader
               className={
                 cinema || shortsOpen
                   ? undefined
@@ -446,7 +485,7 @@ export function MobileView({
               onMove={(next) => setCorner(c => next ?? (c + 1) % 4)}
               onToggle={shortsOpen || cinema ? undefined : ()=>setMiniId(mini?null:playing.video_id)}
               onClose={onClosePlayer}
-            />
+            />}
           <div
             className={
               cinema
@@ -470,11 +509,11 @@ export function MobileView({
             ref={liveReplay ? undefined : playerFrameRef}
             className={
               cinema
-                ? "relative min-h-0 w-full flex-1 bg-black"
+                ? "ikh-cinema-frame relative min-h-0 w-full flex-1 bg-black"
                   : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
-            <div className="h-full w-full">
+            <div className={cinema ? "ikh-cinema-media" : "h-full w-full"}>
               <div
                 ref={playerHostRef}
                 title={playing.title}
@@ -486,25 +525,7 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen && !mini ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
-                  onClick={() => {
-                    setCinemaMode((value) => !value);
-                                }}
-                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
+
           </div>
           {shortsOpen ? (<>
             <div
@@ -620,72 +641,29 @@ export function MobileView({
           ) : null}
 
 </>) : null}
-          {!cinema && !shortsOpen ? (
-            <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
-              <button
-                type="button"
-                aria-label="좋아요"
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`fav-star-btn player-fav-btn ${
-                  favoriteSet.has(playing.video_id) ? "is-active" : ""
-                }`}
-              >
-                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">좋아요</span>
+
+          </div>
+          {!shortsOpen && !mini ? (
+            <div className={cinema ? "ikh-video-nav is-cinema" : "ikh-video-nav ikh-watch-nav"} aria-label="영상 이동 및 전체화면">
+              <button type="button" aria-label="이전 영상" title="이전 영상" onClick={onPrevVideo} disabled={!canPlayPrev} className="ikh-cinema-button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zM18 5v14L8 12z"/></svg>
               </button>
-              {androidApp ? null : (
-                <>
-              <button
-                type="button"
-                aria-label="링크 복사"
-                title="링크 복사"
-                onClick={onShareYoutube}
-                className="player-fav-btn"
-              >
-                <ShareMark className="h-4 w-4" />
-                <span className="fav-star-tip">링크 복사</span>
+              <button type="button" aria-label="다음 영상" title="다음 영상" onClick={onNextVideo} disabled={!canPlayNext} className="ikh-cinema-button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM6 5v14l10-7z"/></svg>
               </button>
-              <button
-                type="button"
-                aria-label="나중에 볼 동영상"
-                title="나중에 볼 동영상"
-                onClick={() => onToggleWatchLater(playing.video_id)}
-                className={`watch-later-btn player-fav-btn ${
-                  watchLaterSet.has(playing.video_id) ? "is-watch-later-active" : ""
-                }`}
-              >
-                <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">나중에 볼 동영상</span>
+              <div className="ikh-cinema-spacer" />
+              {cinema && androidApp ? (
+                <button type="button" aria-label={cinemaMode === "portrait" || (cinemaMode === null && !landscape) ? "가로 전체화면" : "세로 전체화면"} title="전체화면 방향 전환" onClick={changeCinemaDirection} className="ikh-cinema-button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 5h5a4 4 0 0 1 4 4M14 2l3 3-3 3"/></svg>
+                </button>
+              ) : null}
+              <button type="button" aria-label={cinema ? "전체화면 해제" : "전체화면"} title={cinema ? "전체화면 해제" : "전체화면"} onClick={cinema ? exitCinema : enterCinema} className="ikh-cinema-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {cinema ? <path d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4"/> : <path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/>}
+                </svg>
               </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                title="이전 영상"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ‹
-                <span className="fav-star-tip">이전 영상</span>
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                title="다음 영상"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ›
-                <span className="fav-star-tip">다음 영상</span>
-              </button>
-                </>
-              )}
             </div>
           ) : null}
-          </div>
-          {null}
           </div>
           {!cinema && !shortsOpen ? (
             <div data-mini-details className="mobile-watch-frame pt-2 pb-3">
@@ -694,6 +672,16 @@ export function MobileView({
                 video={playing}
                 detailsOpen={false}
                 watchLayout
+                actions={
+                  <div className="ikh-description-actions">
+                    <button type="button" aria-label="좋아요" title="좋아요" aria-pressed={favoriteSet.has(playing.video_id)} onClick={() => onToggleFavorite(playing.video_id)} className={`ikh-cinema-button ${favoriteSet.has(playing.video_id) ? "is-favorite" : ""}`}>
+                      <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-5 w-5" />
+                    </button>
+                    <button type="button" aria-label="공유" title="공유" onClick={onShareYoutube} className="ikh-cinema-button">
+                      <ShareMark className="h-5 w-5" />
+                    </button>
+                  </div>
+                }
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -1545,6 +1533,7 @@ function MobilePlayerInfo({
               {formatDate(video.date)}
             </time>
             {youtubeLink}
+            {actions ? <div className="ml-auto">{actions}</div> : null}
           </div>
           {tagButtons.length > 0 ? (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
@@ -1725,6 +1714,13 @@ function MobilePlayerHeader({
       </button>
     </div>
   );
+}
+
+// The Android bridge is injected exclusively into the trusted top-level origin.
+function notifyNativeFullscreen(mode: "landscape" | "portrait" | "auto" | "exit") {
+  const bridge = (window as Window & { ikahiveNative?: { postMessage: (message: string) => void } }).ikahiveNative;
+  try { bridge?.postMessage(JSON.stringify({ type: "fullscreenMode", value: mode })); }
+  catch { /* Older WebViews keep the existing responsive full-window view. */ }
 }
 
 function isShortVideo(video: Video): boolean {

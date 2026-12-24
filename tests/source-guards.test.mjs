@@ -47,3 +47,14 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(mobile, /<div className="opacity-100">\s*<RegularCommentSection/);
   assert.match(gallery, /active\.isContentEditable/);
 });
+
+
+test("regular mobile cinema keeps one provider player and its navigation outside the frame", () => {
+  assert.match(mobile, /notifyNativeFullscreen\(fullscreenDirection\)/);
+  assert.match(mobile, /setCinemaMode\("landscape"\)/);
+  assert.match(mobile, /ikahive:exit-fullscreen/);
+  assert.match(mobile, /ikh-description-actions/);
+  assert.match(mobile, /ikh-video-nav is-cinema/);
+  assert.doesNotMatch(mobile, /className="cinema-action-rail/);
+  assert.equal((mobile.match(/\{modalPlayer\}/g) ?? []).length, 1);
+});
