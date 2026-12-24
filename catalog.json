@@ -171620,6 +171620,33 @@
     "playlists": null
   },
   {
+    "id": "HJC7YgDhsPw",
+    "type": "berriz_live",
+    "group": "IVE",
+    "members": [
+      "장원영"
+    ],
+    "category": "Berriz live",
+    "bucket": null,
+    "published_at": "2026-12-24",
+    "thumbnail": "https://i.ytimg.com/vi/HJC7YgDhsPw/hqdefault.jpg",
+    "title": "261224 메리 크리스마스 이브🩷 || 장원영 Berriz Live",
+    "content": "",
+    "url": "https://www.youtube.com/watch?v=HJC7YgDhsPw",
+    "video_id": "HJC7YgDhsPw",
+    "date": "2026-12-24",
+    "member": "장원영",
+    "duration": 1092,
+    "thumbnail_url": "https://i.ytimg.com/vi/HJC7YgDhsPw/hqdefault.jpg",
+    "group_live": false,
+    "description": "",
+    "shorts": false,
+    "shorts_bucket": null,
+    "channel": "전지적시청자의시점",
+    "era_tags": null,
+    "playlists": null
+  },
+  {
     "id": "doKeyr2olE4",
     "type": "berriz_live",
     "group": "KiiiKiii",
