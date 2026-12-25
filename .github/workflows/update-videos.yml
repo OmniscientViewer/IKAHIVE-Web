@@ -34,6 +34,9 @@ jobs:
       - name: Install yt-dlp
         run: pip install yt-dlp
 
+      - name: Verify the daily quota plan fits the free tier
+        run: python quota_plan.py --check
+
       - name: Fetch latest uploads
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -47,13 +50,13 @@ jobs:
       - name: Run the group, member, and event search matrix (Data API)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python api_collect.py --search --search-queries 12 --budget 1400
+        run: python api_collect.py --search --search-queries 10 --budget 1000
 
       - name: Recover past missing videos (Data API, resumable window)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           BACKFILL_DAYS: ${{ inputs.backfill_days || 7 }}
-        run: python api_collect.py --backfill --backfill-days "$BACKFILL_DAYS" --budget 2600
+        run: python api_collect.py --backfill --backfill-days "$BACKFILL_DAYS" --budget 2000
 
       - name: Collect official concert, festival, and variety videos
         continue-on-error: true
@@ -71,13 +74,30 @@ jobs:
       - name: Sync playlist keywords from the YouTube Data API
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python sync_playlists.py --apply --max-requests 400 || echo "Playlist sync skipped; existing playlist keywords are preserved"
+        run: python sync_playlists.py --apply --max-requests 300 || echo "Playlist sync skipped; existing playlist keywords are preserved"
+
+      - name: Verify held candidates through the Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python pending_verification.py --drain --budget 100
+
+      - name: Fill rows that never got a date or a description
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/recover_missing_fields.py --apply --api
+
+      - name: Keep one date rule and one hashtag field
+        run: |
+          python scripts/unify_dates.py --apply
+          python scripts/backfill_description_hashtags.py --apply
+          python scripts/duplicate_report.py --apply
+          python unified.py
 
       - name: Commit and push if archive files changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json
+          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/duplicate-report.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0

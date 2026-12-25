@@ -27,7 +27,13 @@ archive() {
   fi
   # Authoritative durations (Data API); a failed lookup keeps the last verified value.
   timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json
+  # A broadcast upload held by a blocked watch page is settled here, at most
+  # once an hour, so it does not wait for the daily sweep.
+  if [[ -n "${YOUTUBE_API_KEY:-}" ]]; then
+    timeout 60 python pending_verification.py --drain --budget 2 --min-interval 60 \
+      || echo "::warning::Held-candidate verification deferred"
+  fi
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)

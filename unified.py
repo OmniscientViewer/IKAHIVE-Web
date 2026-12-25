@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from description_hashtags import original_hashtags
 from crosscheck import apply_archive_crosscheck
 from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
@@ -84,6 +85,9 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail") or (hq_thumbnail(video_id) if video_id else None),
         "group_live": record.get("group_live"),
         "description": record.get("description") or record.get("content") or "",
+        "description_hashtags": record.get("description_hashtags")
+        if isinstance(record.get("description_hashtags"), list)
+        else original_hashtags(record.get("title"), record.get("description") or record.get("content")),
         "shorts": is_short(record),
         "shorts_bucket": record.get("shorts_bucket") if is_short(record) else None,
         "channel": record.get("channel") or record.get("channelTitle") or None,
@@ -109,6 +113,7 @@ def notice_item(record: dict) -> dict:
         "date": record.get("date"),
         "thumbnail_url": record.get("thumbnail_url") or record.get("thumbnail"),
         "text": record.get("text") or record.get("content") or "",
+        "description_hashtags": original_hashtags(record.get("title"), record.get("text") or record.get("content")),
         "published_text": record.get("published_text"),
     }
 

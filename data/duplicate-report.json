@@ -1,0 +1,264 @@
+{
+ "strict_groups": [
+  {
+   "channel": "kiiikiii",
+   "title": "Dizzy",
+   "duration": 153,
+   "ids": [
+    "WZCDOYTMIag",
+    "SQuE2yGUI3g"
+   ],
+   "dates": [
+    "2026-01-19",
+    "2026-01-26"
+   ],
+   "canonical": "WZCDOYTMIag"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Blue Hour",
+   "duration": 130,
+   "ids": [
+    "mMzpqqCBon0",
+    "t5EsOq3E6bI"
+   ],
+   "dates": [
+    "2026-08-10",
+    "2026-08-10"
+   ],
+   "canonical": "mMzpqqCBon0"
+  },
+  {
+   "channel": "official iz*one",
+   "title": "IZ*ONE (아이즈원) Concept Trailer B cut #JANGWONYOUNG",
+   "duration": 25,
+   "ids": [
+    "0utaJsh1tLU",
+    "z7URdxATxq0"
+   ],
+   "dates": [
+    "2018-10-29",
+    "2018-10-29"
+   ],
+   "canonical": "0utaJsh1tLU"
+  },
+  {
+   "channel": "mnet k-pop",
+   "title": "[#2026MAMA] #IVE! Spotted at 2026 MAMA AWARDS!",
+   "duration": 15,
+   "ids": [
+    "7-CTa2vnuVQ",
+    "faBVJwya02U"
+   ],
+   "dates": [
+    "2026-11-20",
+    "2026-11-20"
+   ],
+   "canonical": "7-CTa2vnuVQ"
+  },
+  {
+   "channel": "kbs world tv",
+   "title": "IVE - BANG BANG #IVE #アイヴ #아이브 #BANG_BANG #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 27,
+   "ids": [
+    "eiJ_3zg6hGk",
+    "PYhYil1JAdQ"
+   ],
+   "dates": [
+    "2026-02-14",
+    "2026-02-16"
+   ],
+   "canonical": "eiJ_3zg6hGk"
+  },
+  {
+   "channel": "kbs world tv",
+   "title": "KiiiKiii - 404 (New Era) #KiiiKiii #キキ #키키 #404 #New_Era #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 25,
+   "ids": [
+    "u-vB-xAj1co",
+    "NG-t-rZ4dZE"
+   ],
+   "dates": [
+    "2026-02-06",
+    "2026-02-07"
+   ],
+   "canonical": "u-vB-xAj1co"
+  },
+  {
+   "channel": "ive",
+   "title": "COMING SOON",
+   "duration": 21,
+   "ids": [
+    "Is5aaVlva94",
+    "XSjVv871IBo"
+   ],
+   "dates": [
+    "2026-01-21",
+    "2026-01-22"
+   ],
+   "canonical": "Is5aaVlva94"
+  }
+ ],
+ "strict_group_count": 7,
+ "loose_group_count": 13,
+ "loose_groups": [
+  {
+   "title": "Dizzy",
+   "duration": 153,
+   "ids": [
+    "WZCDOYTMIag",
+    "SQuE2yGUI3g"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "Blue Hour",
+   "duration": 130,
+   "ids": [
+    "t5EsOq3E6bI",
+    "mMzpqqCBon0"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "IZ*ONE (아이즈원) Concept Trailer B cut #JANGWONYOUNG",
+   "duration": 25,
+   "ids": [
+    "0utaJsh1tLU",
+    "z7URdxATxq0"
+   ],
+   "channels": [
+    "official IZ*ONE",
+    "official IZ*ONE"
+   ]
+  },
+  {
+   "title": "같은 조인성 다른 작품을 맞힌 박은빈에게 숨 참고 〈아이브 - 러브 다이브♪〉#놀라운토요일 | amazingsaturday EP.288 | tvN 231104 방송",
+   "duration": 528,
+   "ids": [
+    "sRW1a6HQvqU",
+    "xz5gxvw4804"
+   ],
+   "channels": [
+    "tvN Joy",
+    "놀라운 토요일 Amazing Saturday"
+   ]
+  },
+  {
+   "title": "[#2026MAMA] #IVE! Spotted at 2026 MAMA AWARDS!",
+   "duration": 15,
+   "ids": [
+    "7-CTa2vnuVQ",
+    "faBVJwya02U"
+   ],
+   "channels": [
+    "Mnet K-POP",
+    "Mnet K-POP"
+   ]
+  },
+  {
+   "title": "IVE - BANG BANG #IVE #アイヴ #아이브 #BANG_BANG #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 27,
+   "ids": [
+    "eiJ_3zg6hGk",
+    "PYhYil1JAdQ"
+   ],
+   "channels": [
+    "KBS WORLD TV",
+    "KBS WORLD TV"
+   ]
+  },
+  {
+   "title": "KiiiKiii - 404 (New Era) #KiiiKiii #キキ #키키 #404 #New_Era #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 25,
+   "ids": [
+    "NG-t-rZ4dZE",
+    "u-vB-xAj1co"
+   ],
+   "channels": [
+    "KBS WORLD TV",
+    "KBS WORLD TV"
+   ]
+  },
+  {
+   "title": "한 개뿐인 (ONE OFF)",
+   "duration": 186,
+   "ids": [
+    "5DIKePHgp34",
+    "2toVl9RIaFE"
+   ],
+   "channels": [
+    "KiiiKiii - Topic",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "〈아이브 - 해야♪〉 잘생겼고 들은 건 없습니다😊 찬스까지 쓰고 세상 뻔뻔한 고백하는 준영#놀라운토요일 | amazingsaturday EP.318 | tvN 240608 방송",
+   "duration": 970,
+   "ids": [
+    "OyXBmC_rXVw",
+    "ryBQ5bbCLJY"
+   ],
+   "channels": [
+    "놀라운 토요일 Amazing Saturday",
+    "tvN Joy"
+   ]
+  },
+  {
+   "title": "아는 형님 520회 예고편 | 3/14(토) 밤 9시 방송",
+   "duration": 87,
+   "ids": [
+    "AWv2Ve1ptAQ",
+    "7YXpLzuS4Fc"
+   ],
+   "channels": [
+    "아는형님 Knowingbros",
+    "JTBC Entertainment"
+   ]
+  },
+  {
+   "title": "그 귀하다는 저음 보컬 키야는 해냅니다🎤 아기 호랑이 키야가 부르는〈스몰 걸〉🐯#놀라운토요일 | amazingsaturday EP.414 | tvN 260425 방송",
+   "duration": 370,
+   "ids": [
+    "RSYbrmGPdgU",
+    "73tvWPVufyE"
+   ],
+   "channels": [
+    "놀라운 토요일 Amazing Saturday",
+    "tvN Joy"
+   ]
+  },
+  {
+   "title": "믿음직한 목소리에 그렇지 못한 받쓰판🖊️ '찬'원이 '또' 모름❌ 키키〈딸기게임〉♪#놀라운토요일 | amazingsaturday EP.389 | tvN 251025 방송",
+   "duration": 601,
+   "ids": [
+    "Drk4XSM3PxY",
+    "iacWPZsbjHM"
+   ],
+   "channels": [
+    "놀라운 토요일 Amazing Saturday",
+    "tvN Joy"
+   ]
+  },
+  {
+   "title": "COMING SOON",
+   "duration": 21,
+   "ids": [
+    "XSjVv871IBo",
+    "Is5aaVlva94"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  }
+ ],
+ "annotated": 7,
+ "deleted": 0
+}

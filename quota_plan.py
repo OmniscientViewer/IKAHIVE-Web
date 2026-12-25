@@ -1,0 +1,78 @@
+"""The one place the daily Data API budget is decided.
+
+Every workflow takes its unit caps from here, so the sum of all caps can be
+checked against the free quota instead of being re-added by hand. A run that
+would cross the cap is a plan bug, not a runtime surprise.
+
+    python3 quota_plan.py            # human readable plan
+    python3 quota_plan.py --check    # exit 1 when the plan is over budget
+    python3 quota_plan.py --github-env >> "$GITHUB_ENV"
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+DAILY_CAP = 10_000
+# Room for a workflow re-run, a manual dispatch, and YouTube counting a call
+# that timed out on our side.
+MARGIN = 700
+
+# runs_per_day x (budget + detail) is the worst case a job can spend.
+JOBS = {
+    "radar": {"runs_per_day": 24, "budget": 200, "detail": 10, "workflow": "auto-sync"},
+    "uploads": {"runs_per_day": 1, "budget": 400, "detail": 0, "workflow": "update-videos"},
+    "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
+    "backfill": {"runs_per_day": 1, "budget": 2000, "detail": 0, "workflow": "update-videos"},
+    "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
+    "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
+    "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},
+    "pending_hourly": {"runs_per_day": 24, "budget": 2, "detail": 0, "workflow": "auto-sync"},
+    "repair": {"runs_per_day": 1, "budget": 10, "detail": 0, "workflow": "update-videos"},
+}
+
+
+def job_total(name: str) -> int:
+    job = JOBS[name]
+    return job["runs_per_day"] * (job["budget"] + job["detail"])
+
+
+def total() -> int:
+    return sum(job_total(name) for name in JOBS)
+
+
+def check() -> dict:
+    used = total()
+    return {
+        "daily_cap": DAILY_CAP,
+        "planned": used,
+        "margin": DAILY_CAP - used,
+        "required_margin": MARGIN,
+        "ok": DAILY_CAP - used >= MARGIN,
+        "jobs": {name: job_total(name) for name in JOBS},
+    }
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--github-env", action="store_true")
+    args = parser.parse_args(argv)
+    report = check()
+    if args.github_env:
+        print(f"RADAR_BUDGET={JOBS['radar']['budget']}")
+        print(f"RADAR_DETAIL_BUDGET={JOBS['radar']['detail']}")
+        print(f"SEARCH_BUDGET={JOBS['search']['budget']}")
+        print(f"BACKFILL_BUDGET={JOBS['backfill']['budget']}")
+        return 0
+    print(json.dumps(report, ensure_ascii=False))
+    if args.check and not report["ok"]:
+        print("daily quota plan exceeds the free tier", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

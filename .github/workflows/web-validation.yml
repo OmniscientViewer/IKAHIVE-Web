@@ -61,7 +61,7 @@ jobs:
       - name: Verify chart artist identity and the API-first collector
         run: |
           python -m pip install --quiet yt-dlp
-          python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api
+          python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api test_date_contract test_collector_queries test_pending_verification test_description_hashtags test_quota_plan test_websub
       - name: Install locked dependencies
         run: npm ci
       - name: Validate archive snapshot

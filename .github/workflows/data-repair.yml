@@ -1,0 +1,67 @@
+name: Data repair
+
+# Manual only. Fills missing dates and descriptions, applies the single date
+# rule, writes the hashtag field, and refreshes the duplicate report.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the daily quota plan fits the free tier
+        run: python quota_plan.py --check
+
+      - name: Report the gaps before repairing
+        run: python scripts/recover_missing_fields.py --scan
+
+      - name: Fill missing dates and descriptions through the Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/recover_missing_fields.py --apply --api
+
+      - name: Apply the KST date rule and the hashtag field
+        run: |
+          python scripts/unify_dates.py --apply
+          python scripts/backfill_description_hashtags.py --apply
+          python scripts/duplicate_report.py --apply
+          python unified.py
+
+      - name: Report the gaps after repairing
+        run: |
+          python scripts/recover_missing_fields.py --scan
+          python unified.py
+          npm run data:status || true
+
+      - name: Commit the repaired archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contents.json videos.json youtube_lives.json notices.json catalog.json data/duplicate-report.json
+          if git diff --cached --quiet; then
+            echo "Nothing to repair."
+            exit 0
+          fi
+          git commit -m "Repair missing dates, descriptions, and the hashtag field"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1

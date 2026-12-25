@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from classify_contents import apply_bucket
+from date_contract import iso_instant, kst_date
+from description_hashtags import original_hashtags
 from collect_external import detect_group, passes_filter
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
@@ -21,8 +23,8 @@ from youtube_duration import SOURCE, VERIFIED
 
 
 def published_date(value: str | None) -> str | None:
-    raw = str(value or "").strip()
-    return raw[:10] if len(raw) >= 10 and raw[4] == "-" and raw[7] == "-" else None
+    """The Asia/Seoul day of a publish stamp (see ``date_contract``)."""
+    return kst_date(value)
 
 
 def build_api_record(item: dict) -> dict | None:
@@ -45,7 +47,8 @@ def build_api_record(item: dict) -> dict | None:
     group = detect_group(title, description, channel)
     if not group:
         return None
-    published = published_date(snippet.get("publishedAt"))
+    stamp = snippet.get("publishedAt")
+    published = published_date(stamp)
     if not published:
         return None
     first_group = group.split(",")[0].strip()
@@ -65,7 +68,7 @@ def build_api_record(item: dict) -> dict | None:
     seconds = parse_duration(details.get("duration"))
     record = {
         "date": published,
-        "published_at": snippet.get("publishedAt") or published,
+        "published_at": iso_instant(stamp) or published,
         "title": title,
         "member": format_members(members),
         "group": ", ".join(groups),
@@ -75,6 +78,7 @@ def build_api_record(item: dict) -> dict | None:
         "duration": seconds,
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,
+        "description_hashtags": original_hashtags(title, description),
         "playable": True,
     }
     if seconds:

@@ -30,8 +30,11 @@ import youtube_api
 from api_records import build_api_record
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety
 from crosscheck import apply_crosscheck
+from date_contract import kst_date
+from description_hashtags import original_hashtags
 from collect_external import (
     build_record as build_radar_record,
+    detect_group,
     extract_entries,
     fetch_player as fetch_radar_player,
     known_fingerprints as radar_fingerprints,
@@ -56,6 +59,30 @@ ATOM = "http://www.w3.org/2005/Atom"
 YT = "http://www.youtube.com/xml/schemas/2015"
 MEDIA = "http://search.yahoo.com/mrss/"
 NS = {"atom": ATOM, "yt": YT, "media": MEDIA}
+
+# Music shows, broadcasters and variety channels. Their uploads carry the
+# stages and fancams the official channels never post; RSS covers the newest 15
+# of each for free, and the daily uploads sweep covers the rest.
+BROADCAST_CHANNELS = (
+    {"handle": "@SBSenter.official", "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg", "group": None, "kind": "broadcast"},
+    {"handle": "@SBSKPOP", "channel_id": "UCS_hnpJLQTvBkqALgapi_4g", "group": None, "kind": "broadcast"},
+    {"handle": "@SBSKPOP_ZOOM", "channel_id": "UCM3jwNRfl5-W8VzgT6DsaEQ", "group": None, "kind": "broadcast"},
+    {"handle": "@MBCkpop", "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg", "group": None, "kind": "broadcast"},
+    {"handle": "@KBSKpop", "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow", "group": None, "kind": "broadcast"},
+    {"handle": "@Mnet", "channel_id": "UCbD8EppRX3ZwJSou-TVo90A", "group": None, "kind": "broadcast"},
+    {"handle": "@MnetMAMA", "channel_id": "UCBU7BwN_dkhCxMtMr47bqVw", "group": None, "kind": "broadcast"},
+    {"handle": "@STUDIOCHOOM", "channel_id": "UCEIi7zFR_wE23jFncVtd6-A", "group": None, "kind": "broadcast"},
+    {"handle": "@dingomusic", "channel_id": "UCtCiO5t2voB14CmZKTkIzPQ", "group": None, "kind": "broadcast"},
+    {"handle": "@itsLiveOfficial", "channel_id": "UCB9e3pof1o83aa0kkaoeJGA", "group": None, "kind": "broadcast"},
+    {"handle": "@The_FirstTake", "channel_id": "UC9zY_E8mcAo_Oq772LEZq8Q", "group": None, "kind": "broadcast"},
+    {"handle": "@SBScatch", "channel_id": "UC3re3ueOE_6VZK85zlEUWFA", "group": None, "kind": "broadcast"},
+    {"handle": "@kbsworldtv", "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig", "group": None, "kind": "broadcast"},
+    {"handle": "@Lollapalooza", "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA", "group": None, "kind": "broadcast"},
+    {"handle": "@SUMMERSONIC", "channel_id": "UCCNtZnq27w0vu9S81SZylFg", "group": None, "kind": "broadcast"},
+    {"handle": "@TEO_universe", "channel_id": "UC-uIpGINZDL-VIHQQzJW8jw", "group": None, "kind": "broadcast"},
+    {"handle": "@ZIP_DS", "channel_id": "UC64aGo-8uz1dndBAB3VtL2w", "group": None, "kind": "broadcast"},
+    {"handle": "@youngji_boxmedia", "channel_id": "UChdqwmHLPoL3UJmm9Fw-LsA", "group": None, "kind": "broadcast"},
+)
 
 # Resolved channel IDs. Personal channels use the same RSS watcher.
 CHANNELS = (
@@ -94,7 +121,9 @@ CHANNELS = (
         "group": None,
         "kind": "berriz",
     },
-)
+) + BROADCAST_CHANNELS
+
+
 
 UNAVAILABLE_TITLES = {"[private video]", "[deleted video]", "[unavailable video]"}
 TITLE_PATTERN = re.compile(r"^(\d{6})\s*(.*?)\s*\|\|\s*(.+)$")
@@ -259,12 +288,8 @@ def clean_thumbnail(url: str | None, video_id: str) -> str:
 
 
 def iso_date(value: str | None) -> str | None:
-    if not value:
-        return None
-    try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).date().isoformat()
-    except ValueError:
-        return value[:10] if len(value) >= 10 else None
+    """The Asia/Seoul day of a stamp (see ``date_contract``)."""
+    return kst_date(value)
 
 
 def fetch_player(video_id: str) -> dict | None:
@@ -480,6 +505,14 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         return "videos", record
 
     group = channel["group"]
+    if channel.get("kind") == "broadcast":
+        # A music-show channel uploads for many artists, so the group has to come
+        # from the video itself and anything unrelated is dropped here.
+        if not passes_filter(title, description if isinstance(description, str) else "", channel_name or ""):
+            return None
+        group = detect_group(title, description if isinstance(description, str) else "", channel_name or "")
+        if not group:
+            return None
     member, resolved_group, group_live = member_fields(title, description, group)
     personal_member = channel.get("personal_member")
     personal_series = channel.get("personal_series")
@@ -513,6 +546,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "duration": duration,
         "thumbnail_url": thumbnail,
         "description": description if isinstance(description, str) else "",
+        "description_hashtags": original_hashtags(title, description if isinstance(description, str) else ""),
         "channel": channel_name,
     }
     apply_bucket(record)
@@ -613,11 +647,13 @@ def main() -> None:
     fresh.sort(key=lambda item: item["published"], reverse=True)
     print(f"new {len(fresh)}")
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
+    held: list[dict] = []
     shorts_ids = load_shorts_ids()
     for entry in fresh:
         player = fetch_player(entry["video_id"])
         if player is None:
             print(f"skip unplayable: {entry['video_id']} {entry['title']}", file=sys.stderr)
+            held.append(entry)
             continue
         built = build_record(entry, player)
         if not built:
@@ -626,6 +662,7 @@ def main() -> None:
         record["thumbnail_url"] = hq_thumbnail(record["video_id"])
         if not iso_date(str(record.get("date") or "")):
             print(f"skip missing date: {record['video_id']}", file=sys.stderr)
+            held.append(entry)
             continue
         if destination == "contents":
             apply_shorts_flag(record, shorts_ids)
@@ -642,6 +679,10 @@ def main() -> None:
     prepend_records(YOUTUBE_LIVES_PATH, grouped["youtube_lives"])
     added = sum(len(items) for items in grouped.values())
     print(f"added {added}")
+    if held:
+        import pending_verification
+
+        print(f"held {pending_verification.enqueue(held, 'rss', 'player-blocked')} for API verification")
     try:
         sync_notices()
     except Exception as error:
@@ -691,11 +732,12 @@ def api_keyword_uploads(limit: int) -> list[dict] | None:
         print(f"radar api idle: last search was under {RADAR_MIN_INTERVAL} minutes ago")
         return []
     client = youtube_api.Client(key, budget=RADAR_BUDGET)
-    index = int(cursor.get("radar_index") or 0) % len(collector_queries.QUERY_MATRIX)
+    now_ts = time.time()
+    last_run = cursor.get("query_last_run") if isinstance(cursor.get("query_last_run"), dict) else {}
+    queries = collector_queries.next_queries(RADAR_QUERIES_PER_RUN, last_run, now_ts)
     found: dict[str, dict] = {}
     ran: list[str] = []
-    for _ in range(RADAR_QUERIES_PER_RUN):
-        query = collector_queries.QUERY_MATRIX[index % len(collector_queries.QUERY_MATRIX)]
+    for query in queries:
         try:
             payload = client.search(query, max_results=limit)
         except (youtube_api.BudgetError, youtube_api.ApiError) as error:
@@ -707,9 +749,8 @@ def api_keyword_uploads(limit: int) -> list[dict] | None:
             if candidate and candidate["video_id"] not in found:
                 found[candidate["video_id"]] = candidate
         ran.append(f"{query}:{len(items)}")
-        index += 1
     if ran:
-        cursor.update({"radar_index": index % len(collector_queries.QUERY_MATRIX),
+        cursor.update({"query_last_run": collector_queries.mark_run(last_run, queries[: len(ran)], now_ts),
                        "radar_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
         _radar_cursor_save(cursor)
     print(f"radar api queries {len(ran)} units {client.used}: {', '.join(ran) or 'none'}")
