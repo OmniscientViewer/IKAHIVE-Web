@@ -58,8 +58,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify chart artist identity
-        run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api
+      - name: Verify chart artist identity and the API-first collector
+        run: |
+          python -m pip install --quiet yt-dlp
+          python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api
       - name: Install locked dependencies
         run: npm ci
       - name: Validate archive snapshot
