@@ -39,6 +39,18 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Music-show and broadcaster channels (`BROADCAST_CHANNELS` in `watch_youtube.py`) carry several artists, so `build_record` detects the group per video and drops off-topic uploads before any watch-page fetch. The batch stops after three blocked fetches to stay inside the job's 150-second budget.
 - WebSub: `https://ikahive.kr` answers 308 to `https://www.ikahive.kr`, and a hub does not follow redirects, so `WEBSUB_CALLBACK_URL` must be the `www` host. `websub.py --verify-callback` fails on a redirect and prints the host to use. `websub-renew.yml` renews leases inside a 36-hour horizon and fails loudly when a secret is missing (the silent version left `repository_dispatch` at zero).
 
+## 앱 데이터 동기화 계약 (`/app-snapshot.json`)
+
+Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱신한다. 그 통로가 이 저장소가 배포하는 단일 파일이다.
+
+- `scripts/build_app_snapshot.mjs`가 `public/app-snapshot.json`을 만든다. `npm run build`가 `npm run check` 다음에 실행하므로, 데이터 커밋 → 배포마다 새 파일이 올라간다.
+- 파일 구조: `{ schema: 1, version, excluded, files: { youtube_lives, videos, contents, charts, awards, mv, shorts_originals } }`. `version`은 파일 내용과 제외 목록의 sha256 앞 40자다.
+- `files`는 웹이 이미 검증해 발행한 원본 그대로다. 앱은 이걸 받아 자기 `prepare()`로 한 번 더 거른다(베리즈 운영 채널 규칙, 그룹·멤버 확인).
+- `excluded`는 `data/identity-excluded.json`의 id 목록이다. 앱은 원본에서 사라진 행을 보관하는데, 감사에서 거부된 행까지 보관하지 않도록 이 목록을 함께 내려보낸다.
+- 생성기가 막는 것: 잘못된 video id, 중복 id, IVE·KiiiKiii가 아닌 그룹, 재생시간 0, 빈 차트·시상식·MV, 아카이브에 없는 쇼츠 링크. 걸리면 빌드가 실패하므로 앱에 검증 안 된 행이 내려가지 않는다. 발행일이 없는 행은 경고만 남기고 통과시킨다(웹도 날짜 없이 노출한다).
+- 앱 쪽 사용: 실행할 때 `If-None-Match`로 한 번 확인하고 304면 아무것도 받지 않는다. 실패하면 마지막 정상 캐시를 유지하고, 필요하면 GitHub 원본 경로로 되돌아간다.
+- 이 파일을 손으로 고치지 않는다. 데이터는 원본 JSON에서만 바뀐다.
+
 ## 공식 업데이트 노트 규칙 (누적 관리)
 
 업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
