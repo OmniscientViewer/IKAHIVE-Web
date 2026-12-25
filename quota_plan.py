@@ -25,7 +25,11 @@ JOBS = {
     "radar": {"runs_per_day": 24, "budget": 200, "detail": 10, "workflow": "auto-sync"},
     "uploads": {"runs_per_day": 1, "budget": 400, "detail": 0, "workflow": "update-videos"},
     "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
-    "backfill": {"runs_per_day": 1, "budget": 2000, "detail": 0, "workflow": "update-videos"},
+    "backfill": {"runs_per_day": 1, "budget": 1400, "detail": 0, "workflow": "update-videos"},
+    # New uploads before old history: two group channels every ten minutes costs
+    # two playlist reads plus one details read, and keeps official uploads
+    # visible in ten minutes instead of waiting for the hourly search.
+    "fast_uploads": {"runs_per_day": 144, "budget": 4, "detail": 0, "workflow": "auto-sync"},
     "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
     "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
     "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},

@@ -19,11 +19,19 @@ metrics() {
   head=$(git commit-tree "$tree" "${parents[@]}" -m "Record verified chart and view samples")
   git push origin "$head:refs/heads/live-metrics"
 }
+FAST_UPLOAD_HANDLES="${FAST_UPLOAD_HANDLES:-@IVEstarship,@KiiiKiii_starship}"
+
 archive() {
   log="$RUNNER_TEMP/watch-$1.log"
   timeout 150 python watch_youtube.py 2>&1 | tee "$log" || { failed=1; git restore --worktree -- contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json; return 0; }
   if [[ $1 == 4 ]]; then
     timeout 90 python scan_repair_thumbnails.py --repair || echo "::warning::Thumbnail repair deferred"
+  fi
+  # YouTube answers the RSS feeds with 503 for runner addresses, so the two group
+  # channels are also read through the uploads playlist, every second tick.
+  if [[ -n "${YOUTUBE_API_KEY:-}" ]] && (( $1 % 2 == 0 )); then
+    timeout 60 python api_collect.py --uploads --handles "$FAST_UPLOAD_HANDLES" \
+      --per-channel 5 --budget 4 || echo "::warning::Fast upload check deferred"
   fi
   # Authoritative durations (Data API); a failed lookup keeps the last verified value.
   timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"

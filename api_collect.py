@@ -308,6 +308,7 @@ def main(argv=None) -> int:
     parser.add_argument("--min-interval", type=int, default=0,
                         help="skip search when the last one was under N minutes ago")
     parser.add_argument("--per-channel", type=int, default=50)
+    parser.add_argument("--handles", help="comma separated handles for --uploads (default: every official channel)")
     parser.add_argument("--backfill-days", type=int, default=7)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--status", action="store_true")
@@ -327,7 +328,8 @@ def main(argv=None) -> int:
     collector = Collector(client, dry_run=args.dry_run)
     try:
         if args.uploads or not (args.search or args.backfill):
-            collector.channel_uploads(OFFICIAL_HANDLES, per_channel=args.per_channel)
+            handles = tuple(h.strip() for h in (args.handles or "").split(",") if h.strip())
+            collector.channel_uploads(handles or OFFICIAL_HANDLES, per_channel=args.per_channel)
         if args.search:
             collector.search_matrix(limit=args.search_queries, min_interval=args.min_interval)
         if args.backfill:
