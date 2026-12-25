@@ -81,6 +81,12 @@ try {
     const body = await response.text();
     assert.match(body, /IKAHIVE/i);
     assert.match(body, /brand-icon\?size=64/);
+    assert.equal(body.includes("data-mobile-app-guide"), profile === "mobile", profile + ": app guide visibility");
+    if (profile === "mobile") {
+      const archive = await request("/?view=archive", userAgent);
+      assert.equal(archive.status, 200);
+      assert.equal((await archive.text()).includes("data-mobile-app-guide"), false);
+    }
     results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body) });
   }
   // The owner reached this route on the live domain and got a 404, so the route
