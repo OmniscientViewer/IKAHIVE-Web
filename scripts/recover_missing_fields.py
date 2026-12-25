@@ -151,7 +151,15 @@ def main(argv=None) -> int:
                 print(f"fetched {index}/{len(ids)}", file=sys.stderr)
     result = apply_fields(records, fields, args.limit)
     CONTENTS_PATH.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"fetched": len(fields), **result}, ensure_ascii=False))
+    # "not_returned" is the private/deleted set: the API answered for every other
+    # id, so a still-empty description there means the video really has none.
+    print(json.dumps({
+        "requested": len(ids),
+        "fetched": len(fields),
+        "not_returned": len(ids) - len(fields),
+        "empty_description": len([1 for patch in fields.values() if not (patch.get("description") or "").strip()]),
+        **result,
+    }, ensure_ascii=False))
     return 0
 
 
