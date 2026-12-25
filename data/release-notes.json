@@ -7,6 +7,58 @@
   },
   "releases": [
     {
+      "version": "1.0.0",
+      "period": "2026.12.26",
+      "title": "2026.12.26 IKAHIVE 1.0.0 공개",
+      "pending": false,
+      "sections": [
+        {
+          "heading": "콘텐츠 및 데이터",
+          "platform": "common",
+          "items": [
+            {
+              "label": "베리즈 라이브",
+              "text": "운영 채널 이외의 베리즈 다시 보기와 편집 영상은 모든 목록에서 제외합니다."
+            },
+            {
+              "label": "콘텐츠 정리",
+              "text": "기존 수록 영상에도 동일한 출처 검증 기준을 적용했습니다."
+            }
+          ]
+        },
+        {
+          "heading": "신규 기능",
+          "platform": "common",
+          "items": [
+            {
+              "label": "Android 1.0.0",
+              "text": "공식 다운로드 페이지에서 정식 Android 앱을 내려받을 수 있습니다."
+            }
+          ]
+        },
+        {
+          "heading": "안정성 개선",
+          "platform": "common",
+          "items": [
+            {
+              "label": "플랫폼 통일",
+              "text": "PC와 모바일 웹, Android에 동일한 베리즈 출처 제한을 적용했습니다."
+            }
+          ]
+        },
+        {
+          "heading": "Android 앱",
+          "platform": "android",
+          "items": [
+            {
+              "label": "정식 버전",
+              "text": "1.0.0을 공개했으며 실제 기기에서의 설치와 재생 검증은 남아 있습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "2026.12.25",
       "period": "2026.12.25",
       "title": "2026.12.25 상세 화면과 설명란 개선",
