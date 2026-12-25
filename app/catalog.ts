@@ -5,6 +5,8 @@ import type { ContentVideo, NoticePost, Video } from "./archive-types";
 import { PERSONAL_PLAYLISTS } from "./personal-playlists";
 import { loadArchiveNotices } from "./notices";
 import { loadYoutubeLives } from "./youtube-sync";
+import { loadYoutubePlaylists } from "./youtube-playlists";
+import { loadSummaries } from "./summaries";
 
 export type CatalogItem = {
   id: string;
@@ -173,7 +175,15 @@ export function loadCatalog(): CatalogItem[] {
   return withPersonalContents(mapLegacyCatalog());
 }
 
+function playlistTagsFor(index: ReturnType<typeof loadYoutubePlaylists>, videoId: string, shorts: boolean) {
+  // Shorts never show playlist keywords.
+  if (shorts) return null;
+  return index.byVideo.get(videoId) ?? null;
+}
+
 export function catalogContents(items: CatalogItem[]): ContentVideo[] {
+  const playlistIndex = loadYoutubePlaylists();
+  const summaries = loadSummaries();
   return items
     .filter((item) => item.type === "contents" || item.type === "shorts")
     .map((item) => ({
@@ -194,10 +204,14 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       channel: item.channel ?? null,
       era_tags: item.era_tags ?? null,
       playlists: item.playlists ?? null,
+      yt_playlists: playlistTagsFor(playlistIndex, item.video_id ?? item.id, item.shorts ?? item.type === "shorts"),
+      // AI summaries are for normal videos only, and only when one exists.
+      summary: item.shorts ?? item.type === "shorts" ? null : (summaries.byVideo.get(item.video_id ?? item.id) ?? null),
     }));
 }
 
 export function catalogLives(items: CatalogItem[], type: "youtube_live" | "berriz_live"): Video[] {
+  const playlistIndex = loadYoutubePlaylists();
   return items
     .filter((item) => item.type === type)
     .map((item) => ({
@@ -214,6 +228,7 @@ export function catalogLives(items: CatalogItem[], type: "youtube_live" | "berri
       shorts: item.shorts ?? false,
       url: item.url,
       channel: item.channel ?? null,
+      yt_playlists: playlistTagsFor(playlistIndex, item.video_id ?? item.id, false),
     }));
 }
 

@@ -96,12 +96,23 @@ export async function verifyShortsControls(base) {
         await page.waitFor(`Boolean(document.querySelector(${JSON.stringify(host + " [role=alert]")}))`);
         await page.evaluate(`document.querySelector(${JSON.stringify(host + " [role=alert] button")}).click()`);
         await page.evaluate(settle);
-        await page.evaluate(`document.querySelector('button[aria-label="다음 영상"]:not(:disabled)').click()`);
-        await page.waitFor(`(() => { const f = document.querySelector(${JSON.stringify(iframe)}); return f && new URL(f.src).pathname !== ${JSON.stringify(initial.path)}; })()`);
-        await page.evaluate(settle);
-        await inspect(page, profile, "next");
+        if (mobile) {
+          // Mobile web and Android shorts carry no up/down switches; the list is
+          // the only place to change videos, so the player must not gain one.
+          assert.equal(
+            await page.evaluate(`Boolean(document.querySelector('button[aria-label="다음 영상"], button[aria-label="이전 영상"]'))`),
+            false,
+            profile + ": shorts still expose up/down video switches",
+          );
+          await inspect(page, profile, "no-nav");
+        } else {
+          await page.evaluate(`document.querySelector('button[aria-label="다음 영상"]:not(:disabled)').click()`);
+          await page.waitFor(`(() => { const f = document.querySelector(${JSON.stringify(iframe)}); return f && new URL(f.src).pathname !== ${JSON.stringify(initial.path)}; })()`);
+          await page.evaluate(settle);
+          await inspect(page, profile, "next");
+        }
       }
-      results.push({profile, controls: initial.controls, overlays: initial.overlays, frames: initial.frames, states: profile !== "androidUA" ? "startup / playing / buffering / paused / ended / retry / next" : "legacy initial state"});
+      results.push({profile, controls: initial.controls, overlays: initial.overlays, frames: initial.frames, states: profile === "pc" ? "startup / playing / buffering / paused / ended / retry / next" : profile === "mobile" ? "startup / playing / buffering / paused / ended / retry / no-nav" : "legacy initial state"});
     } finally {
       await browser.close();
     }

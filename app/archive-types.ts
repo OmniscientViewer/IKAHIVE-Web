@@ -15,6 +15,8 @@ export type Video = {
   channel?: string | null;
   era_tags?: string[] | null;
   playlists?: string[] | null;
+  yt_playlists?: { id: string; title: string }[] | null;
+  summary?: string | null;
 };
 
 export const ERA_PLAYLISTS = [

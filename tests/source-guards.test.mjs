@@ -9,6 +9,7 @@ const mobile = readFileSync(path.join(root, "app/MobileView.tsx"), "utf8");
 const player = readFileSync(path.join(root, "src/components/player/IkahiveUniversalPlayer.tsx"), "utf8");
 const platform = readFileSync(path.join(root, "app/platform.ts"), "utf8");
 const lock = readFileSync(path.join(root, "ARCHITECTURE_LOCK.md"), "utf8");
+const css = readFileSync(path.join(root, "app/globals.css"), "utf8");
 
 test("playback end handler stops in place and does not auto-advance", () => {
   const ended = gallery.match(/onEnded=\{\(\) => \{[\s\S]*?\n      \}\}/);
@@ -69,7 +70,7 @@ test("shorts original YouTube link sits with description keywords on PC and mobi
   assert.match(gallery, /function ShortsYoutubeLink\(/);
   assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
-  assert.match(mobile, /\{tagButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
+  assert.match(mobile, /\{tagButtons\}\{playlistButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
   assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{androidApp \? \(\s*<a/);
 });
@@ -80,4 +81,49 @@ test("shorts always use the portrait layout regardless of title or saved PC wide
   assert.doesNotMatch(gallery, /shortsWidePlayer|detectShortsLandscape|shortsLandscapeCache|playerFrameKey/);
   assert.match(gallery, /pcPremium && pcWide \? "pc-premium-wide"/);
   assert.match(mobile, /const cinema = Boolean\(stickyPlayer && !shortsOpen && \(cinemaMode \|\| landscape\)\)/);
+});
+
+test("mobile web keeps one fullscreen owner (YouTube) and one shorts control rail", () => {
+  // The self-made fullscreen toggle is only kept for the Android WebView.
+  assert.match(mobile, /\{!shortsOpen && androidApp \? \(\s*<button\s+type="button"\s+aria-label="전체화면"/);
+  // Shorts lost the up/down video switches; the regular rail keeps its pair.
+  const prevButtons = mobile.match(/aria-label="이전 영상"/g) ?? [];
+  const nextButtons = mobile.match(/aria-label="다음 영상"/g) ?? [];
+  assert.equal(prevButtons.length, 1);
+  assert.equal(nextButtons.length, 1);
+});
+
+test("mobile ±10s seek is icon-only, 48px, and clamped to the video", () => {
+  assert.match(mobile, /const seekBy = \(delta: number\) => \{/);
+  assert.match(mobile, /player\.seek\(Math\.min\(upper, Math\.max\(0, current \+ delta\)\)\)/);
+  assert.match(mobile, /aria-label="10초 뒤로"/);
+  assert.match(mobile, /aria-label="10초 앞으로"/);
+  assert.match(mobile, /!cinema && !shortsOpen && canSeek \?/);
+  assert.match(css, /\.mobile-seek-btn \{[^}]*width: 48px;[^}]*height: 48px;[^}]*background: transparent;/);
+});
+
+test("shorts keep a 9:16 portrait frame, and only the Android side panel shrinks it", () => {
+  assert.match(mobile, /aspect-\[9\/16\][^`]*\$\{androidApp && shortsDetailsOpen \? "w-\[min\(190px/);
+  assert.match(mobile, /w-\[min\(265px,calc\(100vw-4rem\)\)\] md:w-\[315px\]/);
+});
+
+test("the WebSub callback verifies its signature before it dispatches anything", () => {
+  const hub = readFileSync(path.join(root, "app/api/youtube-hub/route.ts"), "utf8");
+  assert.match(hub, /timingSafeEqual/);
+  assert.match(hub, /x-hub-signature-256/);
+  assert.ok(hub.indexOf("signatureMatches(body, signature)") < hub.indexOf("/dispatches"),
+    "the dispatch must happen only after the signature check");
+  assert.match(hub, /hub\.challenge/);
+});
+
+test("the collector keeps the Data API first and the scraper as a fallback", () => {
+  const watcher = readFileSync(path.join(root, "watch_youtube.py"), "utf8");
+  const radar = watcher.match(/def latest_keyword_uploads[\s\S]*?\n\n\n/);
+  assert.ok(radar, "latest_keyword_uploads missing");
+  assert.ok(radar[0].indexOf("api_keyword_uploads") < radar[0].indexOf("youtube.com/results"),
+    "the Data API path must run before the HTML scraper");
+  const collector = readFileSync(path.join(root, "api_collect.py"), "utf8");
+  assert.match(collector, /class Collector/);
+  assert.match(collector, /def backfill/);
+  assert.match(collector, /YOUTUBE_API_KEY is not set; API discovery skipped/);
 });

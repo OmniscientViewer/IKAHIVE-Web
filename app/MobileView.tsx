@@ -5,9 +5,10 @@ import type { ChartContext } from "./chart-display";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
 import { watchLandscape, watchElementSize } from "./platform";
+import Link from "next/link";
 import {
   BookmarkMark,
-  ClockMark,
+  DownloadMark,
   HeartMark,
   LikeHeart,
   MegaphoneMark,
@@ -25,15 +26,19 @@ import {
   CategoryShelf,
   PlayerHomeLogo,
   GroupMemberPanel,
+  HashTags,
   TrashMark,
   recentDayKey,
   recentDayLabel,
   type CategoryShelfData,
   sectionListTitle,
+  formatCount,
 } from "./gallery";
 import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
 import { eraPlaylistLabel } from "./search";
 import { quickPlaylists, type QuickPlaylist } from "./personal-playlists";
+import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
+import { originalHashtags, simplifiedDescription } from "./description";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { DescriptionParser } from "./DescriptionParser";
@@ -110,6 +115,8 @@ export function MobileView({
   themeGlow,
   playerHostRef,
   playerFrameRef,
+  playerRef,
+  canSeek,
   liveReplay,
   liveReplayBar,
   modalPlayer,
@@ -120,6 +127,7 @@ export function MobileView({
   onSection,
   onGroup,
   onMember,
+  onAll,
   onBucket,
   onToggleCategoryExclude,
   onPastPlaylist,
@@ -131,6 +139,7 @@ export function MobileView({
   onShelfSelect,
   onChannel,
   onHashtag,
+  onPlaylistKeyword,
   onClearChannel,
   onPlay,
   onClosePlayer,
@@ -152,6 +161,7 @@ export function MobileView({
   onReset,
   onLogoHome,
   onOpenReleaseNotes,
+  totalCount,
   playerChromeVisible,
   playerHoverShield,
   awardsArchive,
@@ -196,6 +206,8 @@ export function MobileView({
   lastUpdated: string | null;
   themeGlow: string;
   playerHostRef: RefObject<HTMLDivElement | null>;
+  playerRef?: RefObject<{ seek: (time: number) => void; getCurrentTime: () => number; getDuration: () => number } | null>;
+  canSeek?: boolean;
   playerFrameRef: RefObject<HTMLDivElement | null>;
   liveReplay: boolean;
   liveReplayBar: ReactNode;
@@ -207,6 +219,7 @@ export function MobileView({
   onSection: (section: SectionTab) => void;
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
+  onAll?: () => void;
   onBucket: (bucket: ContentBucket) => void;
   onToggleCategoryExclude: () => void;
   onPastPlaylist: (playlist: EraPlaylist | null) => void;
@@ -218,6 +231,7 @@ export function MobileView({
   onShelfSelect: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onPlaylistKeyword?: (tag: PlaylistTag) => void;
   onClearChannel: () => void;
   onPlay: (video: Video) => void;
   onClosePlayer: () => void;
@@ -239,6 +253,7 @@ export function MobileView({
   onReset: () => void;
   onLogoHome: () => void;
   onOpenReleaseNotes: () => void;
+  totalCount: number;
   playerChromeVisible: boolean;
   playerHoverShield: boolean;
   awardsArchive: AwardsArchive;
@@ -274,6 +289,15 @@ export function MobileView({
   const stickyPlayer = Boolean(playing && !mini);
   useEffect(()=>{setMiniId(null)},[playing?.video_id]);
   const cinema = Boolean(stickyPlayer && !shortsOpen && (cinemaMode || landscape));
+  // ±10s seek stays inside the video: the target is clamped to [0, duration].
+  const seekBy = (delta: number) => {
+    const player = playerRef?.current;
+    if (!player) return;
+    const current = player.getCurrentTime() || 0;
+    const duration = player.getDuration() || 0;
+    const upper = duration > 0 ? Math.max(0, duration - 0.5) : Number.POSITIVE_INFINITY;
+    player.seek(Math.min(upper, Math.max(0, current + delta)));
+  };
   const regularChromeVisible = playerChromeVisible;
   const listVideos = videos;
   const listNotices = notices;
@@ -527,24 +551,20 @@ export function MobileView({
                 {modalPlayer}
               </div>
             </div>
-            {!shortsOpen ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="전체화면"
-                  title="전체화면"
-                  onClick={() => {
-                    setCinemaMode((value) => !value);
-                                }}
-                  className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
-                    regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </>
+            {!shortsOpen && androidApp ? (
+              <button
+                type="button"
+                aria-label="전체화면"
+                title="전체화면"
+                onClick={() => setCinemaMode((value) => !value)}
+                className={`absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 ${
+                  regularChromeVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             ) : null}
           </div>
           {shortsOpen ? (<>
@@ -626,26 +646,6 @@ export function MobileView({
                 <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                 <span className="fav-star-tip">나중에 볼 동영상</span>
               </button>
-              <button
-                type="button"
-                aria-label="이전 영상"
-                title="이전 영상"
-                onClick={onPrevVideo}
-                disabled={!canPlayPrev}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                aria-label="다음 영상"
-                title="다음 영상"
-                onClick={onNextVideo}
-                disabled={!canPlayNext}
-                className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                ↓
-              </button>
             </div>
           {androidApp && shortsDetailsOpen ? (
             <div className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
@@ -658,6 +658,7 @@ export function MobileView({
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
+                onPlaylistKeyword={onPlaylistKeyword}
                 onSeek={onSeekTimestamp}
               />
             </div>
@@ -731,6 +732,24 @@ export function MobileView({
           </div>
           {null}
           </div>
+          {!cinema && !shortsOpen && canSeek ? (
+            <div className="mobile-seek-row mobile-watch-frame" role="group" aria-label="10초 탐색">
+              <button type="button" className="mobile-seek-btn" aria-label="10초 뒤로" title="10초 뒤로" onClick={() => seekBy(-10)}>
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M11 5.5a6.5 6.5 0 1 1-6.4 7.7" strokeLinecap="round" />
+                  <path d="M11 2.8 8.2 5.6 11 8.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="11.6" y="16.4" fontSize="7.2" fill="currentColor" stroke="none" textAnchor="middle">10</text>
+                </svg>
+              </button>
+              <button type="button" className="mobile-seek-btn" aria-label="10초 앞으로" title="10초 앞으로" onClick={() => seekBy(10)}>
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M13 5.5a6.5 6.5 0 1 0 6.4 7.7" strokeLinecap="round" />
+                  <path d="M13 2.8 15.8 5.6 13 8.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="12.4" y="16.4" fontSize="7.2" fill="currentColor" stroke="none" textAnchor="middle">10</text>
+                </svg>
+              </button>
+            </div>
+          ) : null}
           {!cinema && !shortsOpen ? (
             <div className="mobile-watch-frame pt-2 pb-3">
               <div className="opacity-100">
@@ -742,6 +761,7 @@ export function MobileView({
                 onMember={onMember}
                 onChannel={onChannel}
                 onHashtag={onHashtag}
+                onPlaylistKeyword={onPlaylistKeyword}
                 onSeek={onSeekTimestamp}
               />
               </div>
@@ -856,18 +876,6 @@ export function MobileView({
             </button>
             <button
               type="button"
-              aria-label="최근 시청 기록"
-              aria-pressed={recentOnly}
-              title="최근 기록"
-              onClick={() => handleTab("recent")}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] ${
-                recentOnly ? "border-white/25 bg-white/12 text-white" : "border-white/10 bg-white/5 text-slate-100"
-              }`}
-            >
-              <ClockMark />
-            </button>
-            <button
-              type="button"
               aria-label="필터"
               onClick={() => setFilterOpen(true)}
               className="relative flex h-10 shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 text-[12px] font-semibold text-slate-100"
@@ -879,8 +887,21 @@ export function MobileView({
                 </span>
               ) : null}
             </button>
-            {!androidApp && <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />}
           </div>
+        </div>
+        <div className="mobile-utility-row mt-2 flex items-center justify-end gap-1.5" role="group" aria-label="공통 기능">
+          <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
+          <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
+          <UtilityTabButton active={recentOnly} label="최근 시청 기록" icon="clock" onClick={() => handleTab("recent")} />
+          <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
+          <Link
+            href="/download"
+            aria-label="앱 다운로드"
+            title="앱 다운로드"
+            className="mobile-bottom-utility mobile-download-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#D5B58B]"
+          >
+            <DownloadMark className="h-[18px] w-[18px]" strokeWidth={1.7} />
+          </Link>
         </div>
         {searchOpen ? (
           <div className="flex h-10 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
@@ -916,6 +937,7 @@ export function MobileView({
           playing={playing}
           onGroup={onGroup}
           onMember={onMember}
+          onAll={onAll}
         />
 
         {section === "awards" ? null : (
@@ -1138,6 +1160,7 @@ export function MobileView({
           <ArchiveSectionHead
             tone="video"
             title={sectionListTitle(section)}
+            meta={`총 ${formatCount(totalCount)}개`}
           />
         </div>
         {recentOnly ? (
@@ -1256,11 +1279,6 @@ export function MobileView({
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
             <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
           </div>
-          {androidApp ? <div className="mobile-bottom-utilities flex shrink-0 items-center">
-            <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
-            <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
-            <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
-          </div> : null}
         </div>
       </nav>
 
@@ -1502,6 +1520,7 @@ function MobilePlayerInfo({
   onMember,
   onChannel,
   onHashtag,
+  onPlaylistKeyword,
   onSeek,
   actions,
 }: {
@@ -1514,11 +1533,15 @@ function MobilePlayerInfo({
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onPlaylistKeyword?: (tag: PlaylistTag) => void;
   onSeek?: (time: number) => void;
   actions?: ReactNode;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
-  const description = (video.description ?? "").trim();
+  const description = simplifiedDescription(video.description);
+  const hashtags = originalHashtags(video);
+  const duration = formatDuration(video.duration);
+  const summary = (video.summary ?? "").trim();
   const tags = playerHashtags(video);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -1561,6 +1584,27 @@ function MobilePlayerInfo({
       </button>
     );
   });
+  const playlistButtons = playlistTags(video).map((tag) => (
+    <button
+      key={`playlist-${tag.id}`}
+      type="button"
+      data-kind="playlist"
+      data-playlist-id={tag.id}
+      title={`${tag.title} 재생목록 영상만 보기`}
+      aria-label={`${tag.title} 재생목록 영상만 보기`}
+      onClick={() => onPlaylistKeyword?.(tag)}
+      className="player-keyword-tag player-playlist-tag rounded-full px-2 py-0.5 text-[11px] font-medium"
+      style={{ ["--playlist-accent" as string]: playlistColor(tag.id) }}
+    >
+      <span className="player-playlist-tag-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3 w-3">
+          <path d="M2 4h12M2 8h12M2 12h8" strokeLinecap="round" />
+        </svg>
+      </span>
+      {tag.title}
+    </button>
+  ));
+
   const youtubeLink = (
     <a
       href={`https://www.youtube.com/watch?v=${video.video_id}`}
@@ -1612,12 +1656,23 @@ function MobilePlayerInfo({
             <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
               {formatDate(video.date)}
             </time>
+            {duration ? (
+              <span className="text-xs font-semibold tabular-nums text-white/60" data-player-duration>
+                {duration}
+              </span>
+            ) : null}
             {youtubeLink}
           </div>
-          {tagButtons.length > 0 ? (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+          {tagButtons.length + playlistButtons.length > 0 ? (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
           ) : null}
+          {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
           {descriptionBlock}
+          {hashtags.length > 0 ? (
+            <div className="mt-2">
+              <HashTags tags={hashtags} />
+            </div>
+          ) : null}
         </section>
       </div>
     );
@@ -1631,16 +1686,29 @@ function MobilePlayerInfo({
         onPointerDown={(event) => event.stopPropagation()}
       >
         <h2 className="text-base font-bold leading-snug text-white md:text-lg">{title}</h2>
-        <time className="mt-1 block text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
-          {formatDate(video.date)}
-        </time>
-        {tagButtons.length > 0 || showShortsYoutubeLink ? (
+        <div className="mt-1 flex items-center gap-2">
+          <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+          {duration ? (
+            <span className="text-xs font-semibold tabular-nums text-white/60" data-player-duration>
+              {duration}
+            </span>
+          ) : null}
+        </div>
+        {tagButtons.length + playlistButtons.length > 0 || showShortsYoutubeLink ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {tagButtons}
+            {tagButtons}{playlistButtons}
             {showShortsYoutubeLink ? <ShortsYoutubeLink videoId={video.video_id} /> : null}
           </div>
         ) : null}
+        {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
+        {hashtags.length > 0 ? (
+          <div className="mt-2">
+            <HashTags tags={hashtags} />
+          </div>
+        ) : null}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}
       </section>
     </div>
@@ -1910,7 +1978,7 @@ function UtilityTabButton({
 }: {
   active: boolean;
   label: string;
-  icon: "heart" | "bookmark" | "notice";
+  icon: "heart" | "bookmark" | "notice" | "clock";
   filled?: boolean;
   onClick: () => void;
 }) {
@@ -1921,7 +1989,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`mobile-bottom-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
+        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : icon === "clock" ? "bg-white/12 text-white" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}
@@ -1934,7 +2002,7 @@ function TabIcon({
   name,
   filled = false,
 }: {
-  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark";
+  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark" | "clock";
   filled?: boolean;
 }) {
   const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
@@ -1943,6 +2011,14 @@ function TabIcon({
   }
   if (name === "bookmark") {
     return <BookmarkMark filled={filled} className={className} />;
+  }
+  if (name === "clock") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M12 7.6V12l3 1.9" />
+      </svg>
+    );
   }
   if (name === "shorts") {
     return (

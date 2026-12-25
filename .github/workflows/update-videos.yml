@@ -4,9 +4,20 @@ on:
   schedule:
     - cron: "0 19 * * *"
   workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Days per historical recovery window"
+        default: "7"
+      budget:
+        description: "Data API unit budget for the whole run"
+        default: "4400"
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
 
 jobs:
   update-videos:
@@ -24,14 +35,29 @@ jobs:
         run: pip install yt-dlp
 
       - name: Fetch latest uploads
-        continue-on-error: true
-        run: |
-          # yt-dlp is rate limited on hosted runners; a blocked collector must not
-          # stop duration verification or the commit below.
-          python fetch_videos.py || echo "::warning::Collector blocked; duration verification and publication still run"
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python fetch_videos.py || echo "::warning::Own-channel collector deferred; existing videos.json preserved"
+
+      - name: Sweep every official channel uploads playlist (Data API)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python api_collect.py --uploads --budget 400
+
+      - name: Run the group, member, and event search matrix (Data API)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python api_collect.py --search --search-queries 12 --budget 1400
+
+      - name: Recover past missing videos (Data API, resumable window)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          BACKFILL_DAYS: ${{ inputs.backfill_days || 7 }}
+        run: python api_collect.py --backfill --backfill-days "$BACKFILL_DAYS" --budget 2600
 
       - name: Collect official concert, festival, and variety videos
         continue-on-error: true
+        timeout-minutes: 10
         run: python collect_external.py --daily
 
       - name: Repair missing thumbnails
@@ -42,14 +68,26 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python youtube_duration.py --apply --max-requests 200
 
+      - name: Sync playlist keywords from the YouTube Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python sync_playlists.py --apply --max-requests 400 || echo "Playlist sync skipped; existing playlist keywords are preserved"
+
       - name: Commit and push if archive files changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json
+          git add videos.json contents.json youtube_lives.json catalog.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0
           fi
           git commit -m "Update archive videos, external stages, and thumbnails"
-          git push
+          # Another workflow can land a commit while this job runs; rebase and retry
+          # instead of failing the whole run on a non-fast-forward push.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1

@@ -4,6 +4,7 @@ import type { ChartContext } from "./chart-display";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { ReleaseNotesModal } from "./ReleaseNotesModal";
 import {
   IkahiveUniversalPlayer,
@@ -16,6 +17,8 @@ import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
+import { matchesPlaylist, playlistColor, playlistTags, type PlaylistTag } from "./playlists";
+import { originalHashtags, simplifiedDescription } from "./description";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import { DescriptionParser } from "./DescriptionParser";
@@ -585,6 +588,7 @@ export function PlayerInfoPanel({
   onMember,
   onChannel,
   onHashtag,
+  onPlaylist,
   actions,
   compact = false,
   slim = false,
@@ -600,6 +604,7 @@ export function PlayerInfoPanel({
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
   onHashtag: (tag: PlayerHashtag) => void;
+  onPlaylist?: (tag: PlaylistTag) => void;
   actions?: ReactNode;
   compact?: boolean;
   slim?: boolean;
@@ -610,7 +615,10 @@ export function PlayerInfoPanel({
   className?: string;
 }) {
   const title = splitTitleHashtags(video.title).title || video.title;
-  const description = (video.description ?? "").trim();
+  const description = simplifiedDescription(video.description);
+  const hashtags = originalHashtags(video);
+  const duration = formatDuration(video.duration);
+  const summary = (video.summary ?? "").trim();
   const tags = playerHashtags(video);
 
   const tagButtons = tags.map((tag) => {
@@ -645,6 +653,29 @@ export function PlayerInfoPanel({
       </button>
     );
   });
+
+  const playlistButtons = playlistTags(video).map((tag) => (
+    <button
+      key={`playlist-${tag.id}`}
+      type="button"
+      data-kind="playlist"
+      data-playlist-id={tag.id}
+      title={`${tag.title} 재생목록 영상만 보기`}
+      aria-label={`${tag.title} 재생목록 영상만 보기`}
+      onClick={() => onPlaylist?.(tag)}
+      className={`player-keyword-tag player-playlist-tag rounded-full font-medium ${
+        slim && !wrapTags ? "px-2 py-0.5 text-[11px]" : "px-3 py-1 text-xs"
+      }`}
+      style={{ ["--playlist-accent" as string]: playlistColor(tag.id) }}
+    >
+      <span className="player-playlist-tag-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3 w-3">
+          <path d="M2 4h12M2 8h12M2 12h8" strokeLinecap="round" />
+        </svg>
+      </span>
+      {tag.title}
+    </button>
+  ));
 
   if (variant === "shorts") {
     return (
@@ -706,12 +737,23 @@ export function PlayerInfoPanel({
           <time className="text-xs font-semibold text-white/70" dateTime={video.date ?? undefined}>
             {formatDate(video.date)}
           </time>
+          {duration ? (
+            <span className="text-xs font-semibold tabular-nums text-white/60" data-player-duration>
+              {duration}
+            </span>
+          ) : null}
           {youtubeLink}
         </div>
-        {tagButtons.length > 0 ? (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}</div>
+        {tagButtons.length + playlistButtons.length > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
         ) : null}
+        {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
+        {hashtags.length > 0 ? (
+          <div className="mt-2">
+            <HashTags tags={hashtags} />
+          </div>
+        ) : null}
       </section>
     );
   }
@@ -724,14 +766,27 @@ export function PlayerInfoPanel({
     >
       <div className="flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-[16px] leading-6 font-semibold tracking-tight text-[var(--text)] md:text-lg">{title}</h2>
-        <time className="shrink-0 pt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
-          {formatDate(video.date)}
-        </time>
+        <div className="flex shrink-0 items-center gap-2 pt-0.5">
+          <time className="text-[12px] tabular-nums text-[var(--text-muted)]" dateTime={video.date ?? undefined}>
+            {formatDate(video.date)}
+          </time>
+          {duration ? (
+            <span className="text-[12px] tabular-nums text-[var(--text-muted)]" data-player-duration>
+              {duration}
+            </span>
+          ) : null}
+        </div>
       </div>
-      {tags.length > 0 ? (
-        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}</div>
+      {tags.length + playlistButtons.length > 0 ? (
+        <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}{playlistButtons}</div>
       ) : null}
+      {summary ? <p className="player-ai-summary mt-3 line-clamp-3">{summary}</p> : null}
       {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} onSeek={onSeek} /> : null}
+      {hashtags.length > 0 ? (
+        <div className="mt-2.5">
+          <HashTags tags={hashtags} />
+        </div>
+      ) : null}
       {actions ? (
         <div className={compact ? "mt-2.5 border-t border-white/10 pt-2.5" : "mt-3 border-t border-white/10 pt-3"}>{actions}</div>
       ) : null}
@@ -883,6 +938,16 @@ export function MegaphoneMark({ className = "h-2.5 w-2.5", strokeWidth }: { clas
         strokeLinejoin="round"
         d="M2.2 6.1h1.7l5.2-2.7c.5-.3 1.1.1 1.1.6v8c0 .5-.6.9-1.1.6L3.9 9.9H2.2c-.4 0-.7-.3-.7-.7V6.8c0-.4.3-.7.7-.7Zm9.3-.4c.8.5 1.3 1.3 1.3 2.3s-.5 1.8-1.3 2.3V5.7ZM4.4 10.4l.7 2.3c.1.4-.1.8-.5.9l-.7.2c-.4.1-.8-.1-.9-.5L2.3 11c.7-.1 1.4-.3 2.1-.6Z"
       />
+    </svg>
+  );
+}
+
+export function DownloadMark({ className = "h-2.5 w-2.5", strokeWidth }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth ?? 1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4.1" y="1.4" width="7.8" height="13.2" rx="1.9" />
+      <path d="M8 4.6v4.2m0 0L6.2 7m1.8 1.8L9.8 7" />
+      <path d="M6.9 12.3h2.2" />
     </svg>
   );
 }
@@ -1562,7 +1627,7 @@ function eraPlaylistMember(playlist: string | null): string | null {
   return match?.[1] ?? null;
 }
 
-function formatCount(value: number): string {
+export function formatCount(value: number): string {
   return value.toLocaleString("ko-KR");
 }
 
@@ -1872,6 +1937,7 @@ export function Gallery({
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
   const [bucketExclude, setBucketExclude] = useState(false);
   const [playlistFilter, setPlaylistFilter] = useState<QuickPlaylist | null>(null);
+  const [ytPlaylistFilter, setYtPlaylistFilter] = useState<PlaylistTag | null>(null);
   const [pastPlaylist, setPastPlaylist] = useState<EraPlaylist | null>(null);
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
@@ -2022,6 +2088,7 @@ export function Gallery({
           if (!matchesSelectedMembers(video, facetMembers)) return false;
         } else if (!videoInGroup(video, facetGroup)) return false;
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
+        if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
         if (section === "contents" && contentBucket !== "all" && contentBucket !== "notice") {
           if (contentBucket === "past") {
             const inPast = (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
@@ -2639,6 +2706,7 @@ export function Gallery({
         if (month !== "all" && !matchesDate(video.date, year, month)) return false;
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
+        if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
         if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
         return matchesQuery(video, needle);
       });
@@ -3170,6 +3238,21 @@ export function Gallery({
     closePlayerForBrowsing();
   }
 
+  // ALL lifts the group/member filters only; search, year, bucket, playlist and
+  // favourites stay exactly as the viewer left them.
+  function selectAllGroups() {
+    if (isOfficialSection(section) || isHubSection(section)) {
+      setContentGroup("all");
+      setContentMembers([]);
+      setContentGroupOnly(null);
+    } else {
+      setGroup("all");
+      setMembers([]);
+      setGroupOnly(null);
+    }
+    closePlayerForBrowsing();
+  }
+
   function selectGroup(next: GroupFilter) {
     setFavoritesOnly(false);
     setWatchLaterOnly(false);
@@ -3276,8 +3359,26 @@ export function Gallery({
     setYoutubeBucket("all");
     setBerrizBucket("all");
     setContentCategoryFilter(null);
+    setYtPlaylistFilter(null);
     setQuery(tag.value);
     setSearchOpen(true);
+    closePlayerForBrowsing();
+  }
+
+  function jumpToPlaylist(tag: PlaylistTag) {
+    setFavoritesOnly(false);
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setChannelFilter("");
+    setContentBucket("all");
+    setPastPlaylist(null);
+    setShortsBucket("all");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
+    setContentCategoryFilter(null);
+    setPlaylistFilter(null);
+    setQuery("");
+    setYtPlaylistFilter(tag);
     closePlayerForBrowsing();
   }
 
@@ -3530,6 +3631,13 @@ export function Gallery({
       },
     });
   }
+  if (ytPlaylistFilter) {
+    activeFilterChips.push({
+      id: "yt-playlist",
+      label: ytPlaylistFilter.title,
+      onClear: () => setYtPlaylistFilter(null),
+    });
+  }
   if (section === "contents" && contentCategoryFilter) {
     activeFilterChips.push({
       id: "series",
@@ -3678,6 +3786,14 @@ export function Gallery({
     />
   ) : null;
 
+  const listTotal = isHubSection(section)
+    ? pcPremium
+      ? awardRecordCount(awardsArchive, pcScope, pcAwardType)
+      : awardsArchive.awards.length
+    : section === "contents" && contentBucket === "notice" && !bucketExclude
+      ? visibleNotices.length
+      : filtered.length;
+
   if (!viewReady) {
     return <div className="min-h-[100dvh] bg-[#11131F]" />;
   }
@@ -3708,6 +3824,7 @@ export function Gallery({
         categoryShelf={categoryShelf}
         videos={pagedVideos}
         notices={notices}
+        totalCount={listTotal}
         listPage={safeListPage}
         listPageCount={isHubSection(section) ? 1 : listPageCount}
         onListPage={goToListPage}
@@ -3722,6 +3839,8 @@ export function Gallery({
         lastUpdated={lastUpdated}
         themeGlow={themeGlow}
         playerHostRef={playerHostRef}
+playerRef={universalPlayerRef}
+canSeek={section === "contents"}
         playerFrameRef={playerFrameRef}
         liveReplay={liveReplay}
         liveReplayBar={null}
@@ -3744,6 +3863,8 @@ export function Gallery({
         onShelfSelect={selectCategoryShelfItem}
         onChannel={jumpToChannel}
         onHashtag={jumpToHashtag}
+onPlaylistKeyword={jumpToPlaylist}
+onAll={selectAllGroups}
         onClearChannel={() => setChannelFilter("")}
         onPlay={playVideo}
         onClosePlayer={() => closePlayer("back")}
@@ -3894,6 +4015,7 @@ export function Gallery({
                 playing={playing}
                 onGroup={isHubSection(section) ? (next) => selectHubGroup(next === "KiiiKiii" ? "KiiiKiii" : "IVE") : isOfficialSection(section) ? selectContentGroup : selectGroup}
                 onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
+                onAll={selectAllGroups}
               />
               <div className="console-bar">
               <div className="console-category-row">
@@ -4207,9 +4329,6 @@ export function Gallery({
                   >
                     <ClockMark strokeWidth={1.75} />
                   </button>
-                  <p className="console-count shrink-0 whitespace-nowrap" aria-live="polite">
-                    {isHubSection(section) ? "수상 기록 " : ""}총 {formatCount(isHubSection(section) ? (pcPremium ? awardRecordCount(awardsArchive,pcScope,pcAwardType) : awardsArchive.awards.length) : section === "contents" && contentBucket === "notice" && !bucketExclude ? visibleNotices.length : filtered.length)}개
-                  </p>
                   <button
                     type="button"
                     aria-label="업데이트 내역"
@@ -4219,6 +4338,15 @@ export function Gallery({
                   >
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                   </button>
+                  <Link
+                    href="/download"
+                    aria-label="앱 다운로드"
+                    title="앱 다운로드"
+                    className="icon-tool utility-icon download-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 text-[#D5B58B] transition-all hover:border-[#AA8E69] hover:bg-white/15 active:scale-90"
+                  >
+                    <DownloadMark className="h-4 w-4" strokeWidth={1.75} />
+                    <span className="fav-star-tip">앱 다운로드</span>
+                  </Link>
                 </div>
               </div>
               </div>
@@ -4382,6 +4510,7 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                 </div>
@@ -4465,6 +4594,7 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                     actions={
                       <a
@@ -4578,6 +4708,7 @@ export function Gallery({
                     onMember={jumpToBadge}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
+                    onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                   </div>
@@ -4740,6 +4871,7 @@ export function Gallery({
             <ArchiveSectionHead
               tone="video"
               title={sectionListTitle(section)}
+              meta={`총 ${formatCount(listTotal)}개`}
             />
           </div>
         ) : null}
@@ -5387,6 +5519,7 @@ export function GroupMemberPanel({
   playing,
   onGroup,
   onMember,
+  onAll,
   layout = "responsive",
 }: {
   group: GroupFilter;
@@ -5394,10 +5527,24 @@ export function GroupMemberPanel({
   playing: Video | null;
   onGroup: (group: GroupFilter) => void;
   onMember: (name: string) => void;
+  onAll?: () => void;
   layout?: "responsive" | "split";
 }) {
-  return (
-    <div className={layout === "split" ? "mobile-group-panels grid grid-cols-2 gap-2" : "grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4"}>
+  const allActive = group === "all" && selected.length === 0;
+  const allButton = onAll ? (
+    <button
+      type="button"
+      aria-pressed={allActive}
+      aria-label="그룹 전체"
+      title="그룹 전체"
+      onClick={onAll}
+      className={`group-all-pill${allActive ? " is-active" : ""}`}
+    >
+      ALL
+    </button>
+  ) : null;
+  const cards = (
+    <>
       <GroupCard
         title="IVE"
         tone="ive"
@@ -5420,9 +5567,60 @@ export function GroupMemberPanel({
         onGroup={onGroup}
         onMember={onMember}
       />
+    </>
+  );
+  if (layout === "split") {
+    return (
+      <div>
+        <div className="mobile-group-panels grid grid-cols-2 gap-2">{cards}</div>
+        {onAll ? (
+          <div className="mobile-group-all-row">
+            <span className="mobile-group-all-rule" aria-hidden="true" />
+            <button
+              type="button"
+              aria-pressed={allActive}
+              aria-label="그룹 전체"
+              title="그룹 전체"
+              onClick={onAll}
+              className={`mobile-group-all${allActive ? " is-active" : ""}`}
+            >
+              ALL
+            </button>
+            <span className="mobile-group-all-rule" aria-hidden="true" />
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+  return (
+    <div className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-3">
+      <GroupCard
+        title="IVE"
+        tone="ive"
+        names={IVE_MEMBERS}
+        active={group === "IVE"}
+        lit={videoHasSignature(playing, "IVE")}
+        selected={selected}
+        playing={playing}
+        onGroup={onGroup}
+        onMember={onMember}
+      />
+      <div className="flex items-center justify-center">{allButton}</div>
+      <GroupCard
+        title="KiiiKiii"
+        tone="kiki"
+        names={KIIIKIII_MEMBERS}
+        active={group === "KiiiKiii"}
+        lit={videoHasSignature(playing, "KiiiKiii")}
+        selected={selected}
+        playing={playing}
+        onGroup={onGroup}
+        onMember={onMember}
+      />
     </div>
   );
 }
+
 
 function GroupCard({
   title,
@@ -5516,7 +5714,7 @@ function GroupCard({
   );
 }
 
-function HashTags({ tags, limit }: { tags: string[]; limit?: number }) {
+export function HashTags({ tags, limit }: { tags: string[]; limit?: number }) {
   const shown = typeof limit === "number" ? tags.slice(0, limit) : tags;
   return (
     <div className="flex flex-wrap items-center gap-1.5">

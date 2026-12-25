@@ -554,6 +554,25 @@
   color: #cbd5e1;
 }
 
+/* Playlist keywords share the keyword row and its size; only the low-saturation
+   pastel accent marks them as a playlist. The colour comes from the playlist id,
+   so it is identical on every platform and after every reload. */
+.player-keyword-tag[data-kind="playlist"] {
+  color: var(--playlist-accent);
+  border-color: color-mix(in srgb, var(--playlist-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--playlist-accent) 16%, rgb(15 23 42 / 0.72));
+}
+
+.player-playlist-tag-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  color: var(--playlist-accent);
+}
+
 .player-keyword-tag:hover,
 .player-keyword-tag:active {
   border-color: rgb(165 180 252 / 0.45);
@@ -950,21 +969,6 @@
 
 .console-bar .icon-tool.utility-icon:active {
   transform: scale(0.9);
-}
-
-.console-count {
-  display: inline-flex;
-  height: 2.25rem;
-  align-items: center;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 9999px;
-  background: rgb(148 163 184 / 0.12);
-  padding: 0 0.75rem;
-  color: #94a3b8;
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
 .group-card-ive .group-dot,
@@ -4035,3 +4039,183 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 .cinema-action-rail.pc-wide-action-rail { gap: clamp(6px, 1.1vh, 12px); }
 .cinema-action-rail.pc-wide-action-rail .player-fav-btn { width: clamp(36px, 5.5vh, 48px); height: clamp(36px, 5.5vh, 48px); }
 .cinema-action-rail.pc-wide-action-rail .player-fav-btn > svg { width: clamp(16px, 2.5vh, 22px); height: clamp(16px, 2.5vh, 22px); }
+
+/* Mobile web ±10s seek: icon only, no boxed background, 48px touch targets. */
+.mobile-seek-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.125rem;
+}
+
+.mobile-seek-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.mobile-seek-btn:active {
+  color: var(--text);
+  transform: scale(0.94);
+}
+
+/* AI summary: plain prose, never more than three lines, no expand control. */
+.player-ai-summary {
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Phase 1e: the ALL pill sits between the two group panels on PC. */
+.group-all-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 30px;
+  border: 1px solid rgba(213, 181, 139, 0.28);
+  border-radius: 9999px;
+  background: transparent;
+  color: #d5b58b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.78;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.group-all-pill:hover {
+  border-color: rgba(213, 181, 139, 0.5);
+  opacity: 1;
+}
+
+.group-all-pill.is-active {
+  background: #493d30;
+  border-color: #aa8e69;
+  color: #d5b58b;
+  opacity: 1;
+}
+
+/* Mobile web, Android and LAB: ALL under the group images, above the category bar. */
+.mobile-group-all-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.375rem;
+}
+
+.mobile-group-all-rule {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.mobile-group-all {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: transparent;
+  color: rgba(213, 181, 139, 0.72);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.75rem;
+}
+
+.mobile-group-all.is-active {
+  color: #d5b58b;
+}
+
+.mobile-group-all.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: #d5b58b;
+}
+
+/* Download page: one route, night-sky theme, no auto download */
+.download-page {
+  background:
+    radial-gradient(1200px 620px at 50% -10%, rgb(199 210 254 / 0.1), transparent 70%),
+    radial-gradient(700px 420px at 100% 100%, rgb(213 181 139 / 0.08), transparent 70%),
+    var(--bg);
+  min-height: 100dvh;
+}
+.download-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 0.75rem 0 0.5rem;
+  border: 1px solid rgb(199 210 254 / 0.14);
+  border-radius: 9999px;
+  background: rgb(25 28 43 / 0.82);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.download-back:hover { border-color: rgb(213 181 139 / 0.45); color: #f8fafc; }
+.download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgb(199 210 254 / 0.12);
+  border-radius: 16px;
+  background: rgb(25 28 43 / 0.78);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.32), inset 0 1px 0 rgb(199 210 254 / 0.14);
+}
+.download-card h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.download-spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.download-spec dt { font-size: 11px; letter-spacing: 0.06em; color: #94a3b8; text-transform: uppercase; }
+.download-spec dd { margin-top: 0.15rem; font-size: 13.5px; font-weight: 600; color: #f8fafc; overflow-wrap: anywhere; }
+.download-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgb(213 181 139 / 0.55);
+  background: linear-gradient(180deg, #d5b58b, #b9995f);
+  color: #1b1206;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.download-cta.is-pending {
+  border-color: rgb(199 210 254 / 0.16);
+  background: rgb(32 36 54 / 0.92);
+  color: #94a3b8;
+  cursor: default;
+}
+.download-note, .download-hash { font-size: 12px; line-height: 1.6; color: #94a3b8; }
+.download-hash code { font-size: 11px; color: #cbd5e1; overflow-wrap: anywhere; }
+.download-highlights, .download-steps { display: flex; flex-direction: column; gap: 0.4rem; font-size: 13px; color: #e2e8f0; }
+.download-highlights { padding-left: 1.1rem; list-style: disc; }
+.download-steps { padding-left: 1.2rem; list-style: decimal; }
+.mobile-utility-row { min-width: 0; }
+.mobile-utility-row .mobile-bottom-utility { width: 40px; height: 40px; }
+.mobile-download-utility { border: 1px solid rgb(213 181 139 / 0.32); background: rgb(213 181 139 / 0.08); }
+.mobile-download-utility:hover { border-color: rgb(213 181 139 / 0.6); }

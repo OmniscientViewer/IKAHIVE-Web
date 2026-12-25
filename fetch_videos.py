@@ -7,6 +7,7 @@ Only logged-out, public videos from this channel are kept.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -17,6 +18,7 @@ import yt_dlp
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
+from youtube_api import ApiError, BudgetError, Client, api_key, normalize_video_id, parse_duration
 from wonyoung_guard import blocked_wonyoung_record
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_channel, fetch_korean_title
 
@@ -24,6 +26,8 @@ CHANNEL_HANDLE = "@Omniscient_Viewpoint"
 CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw"
 CHANNEL_VIDEOS_URL = f"https://www.youtube.com/{CHANNEL_HANDLE}/videos"
 CHANNEL_STREAMS_URL = f"https://www.youtube.com/{CHANNEL_HANDLE}/streams"
+UPLOADS_PLAYLIST = "UU" + CHANNEL_ID[2:]
+API_BUDGET = int(os.environ.get("YOUTUBE_API_BUDGET", "600"))
 OUTPUT_PATH = Path(__file__).with_name("videos.json")
 UNAVAILABLE_TITLES = {"[private video]", "[deleted video]", "[unavailable video]"}
 
@@ -226,6 +230,60 @@ def fetch_public_video(video_id: str) -> dict | None:
     return info
 
 
+def api_entries(limit: int = 300) -> list[dict]:
+    """Own-channel uploads through the Data API (videos and streams share one list)."""
+    key = api_key()
+    if not key:
+        return []
+    client = Client(key, budget=API_BUDGET)
+    ids: list[str] = []
+    page_token = None
+    while len(ids) < limit:
+        payload = client.playlist_items(UPLOADS_PLAYLIST, max_results=50, page_token=page_token)
+        for item in payload.get("items") or []:
+            video_id = normalize_video_id((item.get("contentDetails") or {}).get("videoId"))
+            if video_id and video_id not in ids:
+                ids.append(video_id)
+        page_token = payload.get("nextPageToken")
+        if not page_token:
+            break
+    details = client.video_details(ids[:limit])
+    entries: list[dict] = []
+    for video_id in ids[:limit]:
+        item = details.get(video_id)
+        if not item:
+            continue
+        snippet = item.get("snippet") or {}
+        status = item.get("status") or {}
+        title = str(snippet.get("title") or "")
+        if is_unavailable_title(title) or status.get("privacyStatus") != "public":
+            print(f"skip non-public: {video_id}", file=sys.stderr)
+            continue
+        entry = {
+            "id": video_id,
+            "title": title,
+            "description": str(snippet.get("description") or ""),
+            "channel": snippet.get("channelTitle"),
+            "channel_id": snippet.get("channelId"),
+            "uploader_id": snippet.get("channelId"),
+            "duration": parse_duration((item.get("contentDetails") or {}).get("duration")),
+        }
+        if not belongs_to_channel(entry):
+            print(f"skip foreign channel: {video_id}", file=sys.stderr)
+            continue
+        entries.append(entry)
+    return entries
+
+
+def ytdlp_entries() -> list[dict]:
+    entries = []
+    for video_id in collect_candidate_ids():
+        info = fetch_public_video(video_id)
+        if info:
+            entries.append(info)
+    return entries
+
+
 def build_record(info: dict) -> dict:
     raw_title = info.get("title") or ""
     if not isinstance(raw_title, str):
@@ -262,15 +320,23 @@ def build_record(info: dict) -> dict:
 
 
 def main() -> None:
+    try:
+        entries = api_entries()
+        source = "youtube-data-api"
+    except (ApiError, BudgetError) as error:
+        print(f"api unavailable: {error}", file=sys.stderr)
+        entries = []
+        source = "api-failed"
+    if not entries:
+        entries = ytdlp_entries()
+        source = "yt-dlp"
     records = []
-    for video_id in collect_candidate_ids():
-        info = fetch_public_video(video_id)
-        if info:
-            record = build_record(info)
-            apply_crosscheck(record, contents=False)
-            if blocked_wonyoung_record(record):
-                continue
-            records.append(record)
+    for info in entries:
+        record = build_record(info)
+        apply_crosscheck(record, contents=False)
+        if blocked_wonyoung_record(record):
+            continue
+        records.append(record)
 
     if len(records) > 0:
         OUTPUT_PATH.write_text(
@@ -284,7 +350,7 @@ def main() -> None:
                 missing += 1
             groups[record["group"] or "(none)"] = groups.get(record["group"] or "(none)", 0) + 1
         rebuild_catalog()
-        print(f"saved {len(records)} videos -> {OUTPUT_PATH}")
+        print(f"saved {len(records)} videos via {source} -> {OUTPUT_PATH}")
         for name, count in sorted(groups.items()):
             print(f"  {name}: {count}")
         if missing:
