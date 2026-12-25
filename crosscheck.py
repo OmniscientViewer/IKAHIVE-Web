@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from classify_contents import resolved_bucket  # noqa: F401
 from classify_contents import COVER_SHOW, FANCAM_TITLE, ORIGINAL_SERIES_TITLE, TEASER_TITLE
 from era_tags import apply_era_tags
 from wonyoung_guard import drop_blocked_wonyoung
@@ -178,7 +179,7 @@ def verified_members(record: dict) -> list[str]:
     if FULL_GROUP_TITLE.search(title) and GROUP_MARK.search(title):
         return sort_members(roster)
     if stored:
-        if bucket in {"MV", "Stage", "Concert"} and _group_complete(record) and set(stored).issubset(set(roster)):
+        if bucket in {"MV", "Stage"} and _group_complete(record) and set(stored).issubset(set(roster)):
             return sort_members(roster)
         return stored
     desc = _description_subset(record)
@@ -190,24 +191,8 @@ def verified_members(record: dict) -> list[str]:
 
 
 def corrected_bucket(record: dict) -> str | None:
-    if record.get("shorts") is True:
-        return record.get("bucket") if isinstance(record.get("bucket"), str) else None
-    title = str(record.get("title") or "")
-    stored = record.get("bucket") if isinstance(record.get("bucket"), str) else None
-    if LEEMUJIN.search(title) or COVER_SHOW.search(title):
-        return "Cover"
-    channel = str(record.get("channel") or "")
-    if stored == "Original contents" and (
-        OWN_SERIES.search(title)
-        or channel.strip() in {"IVE", "KiiiKiii", "아이브", "키키"}
-        or re.search(r"IVE\s*아이브|아이브\s*'|IVE\s*'", title)
-    ):
-        return stored
-    if VARIETY_FIX.search(title) and stored in {None, "Official", "Original contents", "MV", "Concert"}:
-        if FANCAM_TITLE.search(title) or re.search(r"직캠|fancam|퍼포먼스|performance", title, re.IGNORECASE):
-            return stored or "Stage"
-        return "Variety"
-    return stored
+    """Categories come from classify_contents only; this keeps one source of truth."""
+    return resolved_bucket(record)
 
 
 def apply_crosscheck(record: dict, contents: bool = True) -> dict[str, bool]:

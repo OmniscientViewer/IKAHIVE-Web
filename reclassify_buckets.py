@@ -1,4 +1,4 @@
-"""Audit every contents/shorts row and rewrite buckets with the 8-way rules."""
+"""Rewrite every contents/shorts row with the five representative categories."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from classify_contents import BUCKETS, apply_bucket, classify_record
+from classify_contents import BUCKETS, HIDDEN_BUCKETS, apply_bucket, classify_record
 from unified import rebuild_catalog
 
 ROOT = Path(__file__).resolve().parent
@@ -78,7 +78,7 @@ def main() -> None:
     leftover = [
         item.get("id")
         for item in catalog_contents
-        if item.get("bucket") not in BUCKETS
+        if item.get("bucket") not in BUCKETS + HIDDEN_BUCKETS
     ]
     mismatched = []
     catalog_by_id = {item.get("video_id") or item.get("id"): item for item in catalog_contents}
@@ -87,7 +87,7 @@ def main() -> None:
         if item and item.get("bucket") != record.get("bucket"):
             mismatched.append(record.get("video_id"))
 
-    print("=== Contents 8-bucket audit ===")
+    print("=== Contents category audit ===")
     print(f"contents rows: {len(contents)}")
     print(f"unique contents/shorts: {len(unique_contents)}")
     print(f"catalog items: {len(catalog)}")
@@ -98,7 +98,7 @@ def main() -> None:
     print(f"unique items moved: {sum(moves.values())}")
     print("final unique counts:")
     counts = Counter(record.get("bucket") for record in unique_contents)
-    for bucket in BUCKETS:
+    for bucket in BUCKETS + HIDDEN_BUCKETS:
         print(f"  {bucket}: {counts.get(bucket, 0)}")
     print("moves:")
     if not moves:

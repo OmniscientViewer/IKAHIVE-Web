@@ -118,6 +118,7 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  // bottom tab bar no longer repeats three of them for the Android profile.
  assert.doesNotMatch(bottom,/mobile-bottom-utilities/);
  const row=mobile.slice(mobile.indexOf('className="mobile-utility-row'),mobile.indexOf('</div>',mobile.indexOf('mobile-download-utility')));
+ assert.doesNotMatch(row,/label="좋아요"/);
  assert.match(row,/label="나중에 볼 동영상" icon="bookmark"/);
  assert.match(row,/label="최근 시청 기록" icon="clock"/);
  assert.match(row,/label="업데이트 내역" icon="notice"/);

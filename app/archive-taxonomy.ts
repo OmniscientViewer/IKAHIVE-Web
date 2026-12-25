@@ -1,5 +1,32 @@
 import type { ContentBucket, ShortsBucket, YoutubeLiveBucket, BerrizLiveBucket } from "./archive-types";
 
+// One list, one order, one set of English labels for PC web, mobile web,
+// Android QA and the production app. Only the Contents tab shows it.
+export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "stage", label: "Stage" },
+  { id: "original", label: "Original Contents" },
+  { id: "variety", label: "Variety" },
+  { id: "mv", label: "MV" },
+  { id: "cover", label: "Cover" },
+];
+
+// Stored labels, including ones retired in 0.9.31 so old snapshots and cached
+// copies keep rendering instead of losing their category.
+export const BUCKET_FROM_LABEL: Record<string, ContentBucket | undefined> = {
+  Stage: "stage",
+  "Original Contents": "original",
+  "Original contents": "original",
+  Variety: "variety",
+  MV: "mv",
+  "M/V": "mv",
+  Cover: "cover",
+  Concert: "stage",
+  Performance: "stage",
+  "Music Show": "stage",
+  Review: "review",
+};
+
 export const SHORTS_BUCKETS: Array<{ id: ShortsBucket; label: string }> = [
   { id: "all", label: "All" },
   { id: "official", label: "Official / Challenge" },
@@ -31,30 +58,7 @@ export const BERRIZ_LIVE_BUCKETS: Array<{ id: BerrizLiveBucket; label: string }>
   { id: "voice", label: "Voice Only" },
 ];
 
-export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "mv", label: "M/V" },
-  { id: "stage", label: "Stage" },
-  { id: "cover", label: "Cover" },
-  { id: "concert", label: "Concert" },
-  { id: "original", label: "Original Contents" },
-  { id: "variety", label: "Variety" },
-  { id: "official", label: "Official" },
-  { id: "past", label: "과거" },
-];
-
-export const BUCKET_FROM_LABEL: Record<string, Exclude<ContentBucket, "all" | "notice" | "past">> = {
-  Cover: "cover",
-  MV: "mv",
-  Stage: "stage",
-  Concert: "concert",
-  "Original Contents": "original",
-  "Original contents": "original",
-  Variety: "variety",
-  Official: "official",
-};
-
-// The mobile filter sheet adds All and Past separately. Preserve its seven regular categories.
+// Mobile shows the same five categories; nothing is renamed per screen size.
 export const MOBILE_BUCKETS = CONTENT_BUCKETS.filter(
-  (bucket): bucket is { id: Exclude<ContentBucket, "all" | "past">; label: string } => bucket.id !== "all" && bucket.id !== "past",
+  (bucket): bucket is { id: Exclude<ContentBucket, "all">; label: string } => bucket.id !== "all",
 );

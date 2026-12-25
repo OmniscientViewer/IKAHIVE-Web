@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import type { ReleaseNotesData } from "./release-notes";
+import { sectionsForPlatform, type ReleaseNotesData, type ReleasePlatform } from "./release-notes-model";
 import { useBodyScrollLock } from "./scroll-lock";
 
 function formatUpdatedAt(value: string | null, fallback: string | null): string {
@@ -26,12 +26,14 @@ export function ReleaseNotesModal({
   notes,
   archiveCount,
   lastUpdated,
+  platform = "pc",
 }: {
   open: boolean;
   onClose: () => void;
   notes: ReleaseNotesData;
   archiveCount: number;
   lastUpdated: string | null;
+  platform?: Exclude<ReleasePlatform, "common" | "android">;
 }) {
   useBodyScrollLock(open);
 
@@ -92,7 +94,12 @@ export function ReleaseNotesModal({
             {releases.map((release) => (
               <article key={`${release.version}-${release.period}-${release.title}`} className="mt-6 first:mt-0">
                 <h3 className="text-[13px] font-semibold text-[var(--text)]">📅 {release.title || release.period}</h3>
-                {release.sections.map((section) => (
+                {release.pending ? (
+                  <span className="mt-1 inline-flex items-center rounded-full border border-amber-200/40 bg-amber-300/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-amber-100">
+                    출시 예정
+                  </span>
+                ) : null}
+                {sectionsForPlatform(release.sections, platform).map((section) => (
                   <div key={`${release.version}-${section.heading || "items"}`} className="mt-2">
                     {section.heading ? (
                       <p className="text-[13px] font-semibold leading-7 text-[var(--text)]">{section.heading}</p>
@@ -101,7 +108,15 @@ export function ReleaseNotesModal({
                       {section.items.map((item) => (
                         <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-2 leading-7">
                           <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-sky-200/80" />
-                          <span className="min-w-0 flex-1">{item.text}</span>
+                          <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
+                            {item.label ? (
+                              <>
+                                <b className="font-semibold text-[var(--text)]">{item.label}</b>
+                                <span aria-hidden="true"> — </span>
+                              </>
+                            ) : null}
+                            {item.text}
+                          </span>
                         </li>
                       ))}
                     </ul>
