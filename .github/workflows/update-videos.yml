@@ -35,10 +35,6 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python fetch_videos.py || echo "::warning::Own-channel collector deferred; existing videos.json preserved"
 
-      - name: Collect official concert, festival, and variety videos
-        continue-on-error: true
-        run: python collect_external.py --daily
-
       - name: Sweep every official channel uploads playlist (Data API)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -54,6 +50,11 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           BACKFILL_DAYS: ${{ inputs.backfill_days || 7 }}
         run: python api_collect.py --backfill --backfill-days "$BACKFILL_DAYS" --budget 2600
+
+      - name: Collect official concert, festival, and variety videos
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python collect_external.py --daily
 
       - name: Repair missing thumbnails
         run: python scan_repair_thumbnails.py --repair
