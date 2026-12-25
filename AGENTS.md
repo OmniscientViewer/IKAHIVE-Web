@@ -39,6 +39,39 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Music-show and broadcaster channels (`BROADCAST_CHANNELS` in `watch_youtube.py`) carry several artists, so `build_record` detects the group per video and drops off-topic uploads before any watch-page fetch. The batch stops after three blocked fetches to stay inside the job's 150-second budget.
 - WebSub: `https://ikahive.kr` answers 308 to `https://www.ikahive.kr`, and a hub does not follow redirects, so `WEBSUB_CALLBACK_URL` must be the `www` host. `websub.py --verify-callback` fails on a redirect and prints the host to use. `websub-renew.yml` renews leases inside a 36-hour horizon and fails loudly when a secret is missing (the silent version left `repository_dispatch` at zero).
 
+## 콘텐츠 등록 원칙 (영구)
+
+키워드 일치는 **수집 후보를 발견하는 조건일 뿐**, 콘텐츠 등록을 승인하는 근거가 아니다.
+모든 콘텐츠는 IVE 또는 KiiiKiii 및 소속 멤버와의 실질적인 관련성이 확인된 경우에만 등록한다.
+이 원칙은 앞으로의 모든 수집·데이터 수정·기능 개발·배포에 우선한다.
+
+1. **발견과 승인은 다르다.** `collector_queries.py`의 검색어, 채널명, 카테고리는 후보를
+   모으는 데만 쓴다. 등록 여부는 `identity.verify`가 `VERIFIED`로 답할 때만 정해진다.
+2. **기획사명·동명이인·동음이의어·일반 키워드는 근거가 아니다.** `STARSHIP`/`스타쉽`은
+   소속 전체를 업로드하고, `키키`는 일상어이며, `IVE`는 영어 문장 속에서도 나온다.
+   채널 근거는 아티스트 공식 채널과 멤버 개인 채널뿐이다(`CHANNEL_GROUP_TOKENS`,
+   `CHANNEL_MEMBER_TOKENS`). 이 규칙이 2026-12-26 몬스타엑스·기현·엔하이픈 라이브를
+   걸러낸 이유이며 `tests/test_channel_evidence.py`가 고정한다.
+3. **공식 채널은 고유 채널 ID를 우선한다.** 베리즈는 이미 `OPERATOR_CHANNEL_ID`
+   (`UCrc2h8rVQ8reval5l8bYzcw`)로 판정한다(`berriz_source.py`, `app/berriz-source.ts`).
+   나머지 공식 채널도 같은 방식으로 넓히는 것이 목표이며, 이름은 ID가 없는 옛 행의
+   대체 수단으로만 쓴다.
+4. **보존 대상**: 데뷔 이전 활동(IZ\*ONE 등), 타 아티스트와의 협업 무대, 팬 콘텐츠,
+   방송사 직캠. 제목이 다른 아티스트를 함께 부르더라도 우리 그룹·멤버 근거가 본문에
+   있으면 남긴다.
+5. **베리즈 정책 유지**: 운영 채널 이외의 베리즈 다시 보기·편집·클립은 모든 목록에서
+   제외한다(`isBlockedBerrizRow`(웹), `berriz_source.blocked_berriz_record`(수집·감사)).
+6. **오류는 규칙에서 고친다.** 개별 영상 삭제로 끝내지 않고 원인 규칙을 보완하고
+   회귀 테스트를 같은 커밋에 추가한다(`identity.py` + `tests/test_*.py`,
+   `tests/*.test.mjs`).
+7. **네 플랫폼 동일 기준**: PC 웹·모바일 웹은 서버 렌더링 데이터 한 벌을 공유하고,
+   정식·베타 Android는 같은 파이프라인이 만든 스냅샷을 내장한다. 플랫폼별로 판정
+   기준을 따로 두지 않는다.
+8. **자동 수집·자동 공개는 유지한다.** 승인 게이트를 통과한 행은 사람 손을 거치지 않고
+   공개된다. 게이트를 우회하는 예외 경로를 만들지 않는다.
+9. **정상 데이터의 대량 삭제와 불필요한 개편 금지.** 제외는 근거가 확인된 행 단위로
+   하고, `data/identity-excluded.json`에 이유와 함께 남겨 재수집을 막는다.
+
 ## 공식 업데이트 노트 규칙 (누적 관리)
 
 업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
