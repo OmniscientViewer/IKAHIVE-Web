@@ -25014,7 +25014,7 @@
     "group": "KiiiKiii",
     "members": [],
     "category": "MBCdrama",
-    "bucket": "Variety",
+    "bucket": "Review",
     "published_at": "2026-04-11T18:00:00-07:00",
     "thumbnail": "https://i.ytimg.com/vi/dZWkXJzOId0/hqdefault.jpg",
     "title": "[21세기 대군부인] OST PART 2 : 키키(KiiiKiii) ＜Go On＞, MBC 260411 방송",
@@ -46417,8 +46417,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
-      "장원영",
       "리즈"
     ],
     "category": "ASIA ARTIST AWARDS 스타뉴스",
@@ -46430,7 +46428,7 @@
     "url": "https://www.youtube.com/watch?v=X8sM3Ncvvww",
     "video_id": "X8sM3Ncvvww",
     "date": "2025-12-07",
-    "member": "안유진, 장원영, 리즈",
+    "member": "리즈",
     "duration": 481,
     "thumbnail_url": "https://i.ytimg.com/vi/X8sM3Ncvvww/hqdefault.jpg",
     "group_live": null,
@@ -46882,7 +46880,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "장원영",
       "레이"
     ],
     "category": "Golden Disc",
@@ -46894,7 +46891,7 @@
     "url": "https://www.youtube.com/watch?v=hBlaM7Wvt-c",
     "video_id": "hBlaM7Wvt-c",
     "date": "2023-01-07",
-    "member": "가을, 장원영, 레이",
+    "member": "가을, 레이",
     "duration": 434,
     "thumbnail_url": "https://i.ytimg.com/vi/hBlaM7Wvt-c/hqdefault.jpg",
     "group_live": null,
@@ -47532,7 +47529,12 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진"
+      "가을",
+      "안유진",
+      "장원영",
+      "레이",
+      "리즈",
+      "이서"
     ],
     "category": "SBS Entertainment",
     "bucket": "Stage",
@@ -47543,7 +47545,7 @@
     "url": "https://www.youtube.com/watch?v=FR_RboEWP0s",
     "video_id": "FR_RboEWP0s",
     "date": "2024-12-26",
-    "member": "안유진",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "duration": 165,
     "thumbnail_url": "https://i.ytimg.com/vi/FR_RboEWP0s/hqdefault.jpg",
     "group_live": null,
@@ -50399,7 +50401,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "장원영"
     ],
     "category": "아는형님 Knowingbros",
@@ -50411,7 +50412,7 @@
     "url": "https://www.youtube.com/watch?v=W8iARBtH51o",
     "video_id": "W8iARBtH51o",
     "date": "2022-01-01",
-    "member": "안유진, 장원영",
+    "member": "장원영",
     "duration": 61,
     "thumbnail_url": "https://i.ytimg.com/vi/W8iARBtH51o/hqdefault.jpg",
     "group_live": null,
@@ -50623,8 +50624,7 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
-      "장원영"
+      "안유진"
     ],
     "category": "아는형님 Knowingbros",
     "bucket": "Variety",
@@ -50635,7 +50635,7 @@
     "url": "https://www.youtube.com/watch?v=n3fiDXoUDWk",
     "video_id": "n3fiDXoUDWk",
     "date": "2022-01-01",
-    "member": "안유진, 장원영",
+    "member": "안유진",
     "duration": 119,
     "thumbnail_url": "https://i.ytimg.com/vi/n3fiDXoUDWk/hqdefault.jpg",
     "group_live": null,
@@ -115313,7 +115313,12 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진"
+      "가을",
+      "안유진",
+      "장원영",
+      "레이",
+      "리즈",
+      "이서"
     ],
     "category": "IVE STAGE",
     "bucket": "Stage",
@@ -115324,7 +115329,7 @@
     "url": "https://www.youtube.com/watch?v=EfAOKTsZrEY",
     "video_id": "EfAOKTsZrEY",
     "date": "2023-04-17",
-    "member": "안유진",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "duration": 68,
     "thumbnail_url": "https://i.ytimg.com/vi/EfAOKTsZrEY/maxresdefault.jpg",
     "group_live": null,
@@ -120705,7 +120710,12 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "장원영"
+      "가을",
+      "안유진",
+      "장원영",
+      "레이",
+      "리즈",
+      "이서"
     ],
     "category": "IVE STAGE",
     "bucket": "Stage",
@@ -120716,7 +120726,7 @@
     "url": "https://www.youtube.com/watch?v=l3OKgfUxD0U",
     "video_id": "l3OKgfUxD0U",
     "date": "2022-12-16",
-    "member": "장원영",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "duration": 99,
     "thumbnail_url": "https://i.ytimg.com/vi/l3OKgfUxD0U/maxresdefault.jpg",
     "group_live": null,
@@ -143040,7 +143050,7 @@
       "안유진"
     ],
     "category": "IVE SPECIAL CLIP",
-    "bucket": "Variety",
+    "bucket": "Review",
     "published_at": "2026-07-31T05:44:00-07:00",
     "thumbnail": "https://i.ytimg.com/vi/nNQgaWSApdE/maxresdefault.jpg",
     "title": "OST 인기상 - 안유진 (취사병 전설이 되다) [제5회 청룡시리즈어워즈] | KBS 260731 방송",
@@ -144284,7 +144294,7 @@
       "리즈"
     ],
     "category": "IVE SPECIAL CLIP",
-    "bucket": "Original Contents",
+    "bucket": "Review",
     "published_at": "2026-04-16T00:38:42-07:00",
     "thumbnail": "https://i.ytimg.com/vi/AuRiWgdAHF8/maxresdefault.jpg",
     "title": "[Teaser] 리즈 (IVE) - 첫 눈 그날처럼(First Snow, That Day) | 오늘도 매진했습니다(Sold Out On You) OST part 1",
@@ -151984,7 +151994,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "레이"
     ],
     "category": "IVE SPECIAL CLIP",
@@ -151996,7 +152005,7 @@
     "url": "https://www.youtube.com/watch?v=_9MOBr0Oy9E",
     "video_id": "_9MOBr0Oy9E",
     "date": "2025-04-03",
-    "member": "안유진, 레이",
+    "member": "레이",
     "duration": 710,
     "thumbnail_url": "https://i.ytimg.com/vi/_9MOBr0Oy9E/maxresdefault.jpg",
     "group_live": null,
@@ -152409,7 +152418,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "리즈"
     ],
     "category": "tvN D ENT",
@@ -152421,7 +152429,7 @@
     "url": "https://www.youtube.com/watch?v=D9uolrLVY3k",
     "video_id": "D9uolrLVY3k",
     "date": "2025-02-10",
-    "member": "안유진, 리즈",
+    "member": "리즈",
     "duration": 1166,
     "thumbnail_url": "https://i.ytimg.com/vi/D9uolrLVY3k/maxresdefault.jpg",
     "group_live": null,
@@ -158634,7 +158642,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "레이"
     ],
     "category": "IVE SPECIAL CLIP",
@@ -158646,7 +158653,7 @@
     "url": "https://www.youtube.com/watch?v=J4dBXW7ZJSg",
     "video_id": "J4dBXW7ZJSg",
     "date": "2023-10-14",
-    "member": "안유진, 레이",
+    "member": "레이",
     "duration": 1057,
     "thumbnail_url": "https://i.ytimg.com/vi/J4dBXW7ZJSg/maxresdefault.jpg",
     "group_live": null,
@@ -165189,7 +165196,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "이서"
     ],
     "category": "놀라운 토요일 Amazing Saturday",
@@ -165201,7 +165207,7 @@
     "url": "https://www.youtube.com/watch?v=xlShr7Ets0A",
     "video_id": "xlShr7Ets0A",
     "date": "2023-04-09",
-    "member": "안유진, 이서",
+    "member": "이서",
     "duration": 555,
     "thumbnail_url": "https://i.ytimg.com/vi/xlShr7Ets0A/maxresdefault.jpg",
     "group_live": null,
@@ -170763,7 +170769,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "장원영"
     ],
     "category": "IVE SPECIAL CLIP",
@@ -170775,7 +170780,7 @@
     "url": "https://www.youtube.com/watch?v=9gvJen5miS0",
     "video_id": "9gvJen5miS0",
     "date": "2022-08-24",
-    "member": "안유진, 장원영",
+    "member": "장원영",
     "duration": 438,
     "thumbnail_url": "https://i.ytimg.com/vi/9gvJen5miS0/maxresdefault.jpg",
     "group_live": null,
@@ -171502,7 +171507,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "레이",
       "이서"
     ],
@@ -171515,7 +171519,7 @@
     "url": "https://www.youtube.com/watch?v=yjS5fARr6-E",
     "video_id": "yjS5fARr6-E",
     "date": "2022-08-15",
-    "member": "안유진, 레이, 이서",
+    "member": "레이, 이서",
     "duration": 36,
     "thumbnail_url": "https://i.ytimg.com/vi/yjS5fARr6-E/maxresdefault.jpg",
     "group_live": null,
@@ -173809,7 +173813,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "이서"
     ],
     "category": "IVE SPECIAL CLIP",
@@ -173821,7 +173824,7 @@
     "url": "https://www.youtube.com/watch?v=1AIAEi2khwI",
     "video_id": "1AIAEi2khwI",
     "date": "2022-04-16",
-    "member": "안유진, 이서",
+    "member": "이서",
     "duration": 2447,
     "thumbnail_url": "https://i.ytimg.com/vi/1AIAEi2khwI/maxresdefault.jpg",
     "group_live": null,
@@ -174572,8 +174575,7 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "가을",
-      "안유진"
+      "가을"
     ],
     "category": "MBCentertainment",
     "bucket": "Variety",
@@ -174584,7 +174586,7 @@
     "url": "https://www.youtube.com/watch?v=Fsv6MtN-auU",
     "video_id": "Fsv6MtN-auU",
     "date": "2022-04-10",
-    "member": "가을, 안유진",
+    "member": "가을",
     "duration": 305,
     "thumbnail_url": "https://i.ytimg.com/vi/Fsv6MtN-auU/maxresdefault.jpg",
     "group_live": null,
@@ -175536,8 +175538,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "안유진",
-      "장원영",
       "레이",
       "리즈",
       "이서"
@@ -175551,7 +175551,7 @@
     "url": "https://www.youtube.com/watch?v=NrTskRd3NUY",
     "video_id": "NrTskRd3NUY",
     "date": "2022-04-06",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "가을, 레이, 리즈, 이서",
     "duration": 188,
     "thumbnail_url": "https://i.ytimg.com/vi/NrTskRd3NUY/maxresdefault.jpg",
     "group_live": null,
@@ -176207,7 +176207,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "장원영"
     ],
     "category": "아는형님 Knowingbros",
@@ -176219,7 +176218,7 @@
     "url": "https://www.youtube.com/watch?v=86N5NV_z6bs",
     "video_id": "86N5NV_z6bs",
     "date": "2022-01-01",
-    "member": "안유진, 장원영",
+    "member": "장원영",
     "duration": 245,
     "thumbnail_url": "https://i.ytimg.com/vi/86N5NV_z6bs/maxresdefault.jpg",
     "group_live": null,
@@ -176472,7 +176471,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "레이",
       "이서"
     ],
@@ -176485,7 +176483,7 @@
     "url": "https://www.youtube.com/watch?v=Nyihi2UrPv8",
     "video_id": "Nyihi2UrPv8",
     "date": "2021-12-24",
-    "member": "안유진, 레이, 이서",
+    "member": "레이, 이서",
     "duration": 79,
     "thumbnail_url": "https://i.ytimg.com/vi/Nyihi2UrPv8/maxresdefault.jpg",
     "group_live": null,
@@ -176572,8 +176570,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "안유진",
-      "장원영",
       "레이",
       "리즈",
       "이서"
@@ -176587,7 +176583,7 @@
     "url": "https://www.youtube.com/watch?v=mQvOg3Q6wPU",
     "video_id": "mQvOg3Q6wPU",
     "date": "2021-12-24",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "가을, 레이, 리즈, 이서",
     "duration": 26,
     "thumbnail_url": "https://i.ytimg.com/vi/mQvOg3Q6wPU/hqdefault.jpg",
     "group_live": null,
@@ -177549,7 +177545,12 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진"
+      "가을",
+      "안유진",
+      "장원영",
+      "레이",
+      "리즈",
+      "이서"
     ],
     "category": "IVE SPECIAL CLIP",
     "bucket": "Stage",
@@ -177560,7 +177561,7 @@
     "url": "https://www.youtube.com/watch?v=XLLfrlmgPNs",
     "video_id": "XLLfrlmgPNs",
     "date": "2021-12-15",
-    "member": "안유진",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/XLLfrlmgPNs/maxresdefault.jpg",
     "group_live": null,
@@ -177726,7 +177727,12 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "장원영"
+      "가을",
+      "안유진",
+      "장원영",
+      "레이",
+      "리즈",
+      "이서"
     ],
     "category": "IVE SPECIAL CLIP",
     "bucket": "Stage",
@@ -177737,7 +177743,7 @@
     "url": "https://www.youtube.com/watch?v=-FqHvq6vD2g",
     "video_id": "-FqHvq6vD2g",
     "date": "2021-12-15",
-    "member": "장원영",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/-FqHvq6vD2g/maxresdefault.jpg",
     "group_live": null,
@@ -177902,8 +177908,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "안유진",
-      "장원영",
       "레이",
       "리즈",
       "이서"
@@ -177917,7 +177921,7 @@
     "url": "https://www.youtube.com/watch?v=X0Lc0FS3pFg",
     "video_id": "X0Lc0FS3pFg",
     "date": "2021-12-13",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "가을, 레이, 리즈, 이서",
     "duration": 186,
     "thumbnail_url": "https://i.ytimg.com/vi/X0Lc0FS3pFg/maxresdefault.jpg",
     "group_live": null,
@@ -179069,7 +179073,6 @@
     "type": "contents",
     "group": "IVE",
     "members": [
-      "안유진",
       "리즈"
     ],
     "category": "Mhz 므흐즈: MBC RADIO",
@@ -179081,7 +179084,7 @@
     "url": "https://www.youtube.com/watch?v=DiqiAwHhxNs",
     "video_id": "DiqiAwHhxNs",
     "date": "2021-12-06",
-    "member": "안유진, 리즈",
+    "member": "리즈",
     "duration": 116,
     "thumbnail_url": "https://i.ytimg.com/vi/DiqiAwHhxNs/maxresdefault.jpg",
     "group_live": null,
@@ -180990,8 +180993,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "안유진",
-      "장원영",
       "레이",
       "리즈",
       "이서"
@@ -181005,7 +181006,7 @@
     "url": "https://www.youtube.com/watch?v=OpyhppG5hC0",
     "video_id": "OpyhppG5hC0",
     "date": "2021-12-02",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "가을, 레이, 리즈, 이서",
     "duration": 192,
     "thumbnail_url": "https://i.ytimg.com/vi/OpyhppG5hC0/maxresdefault.jpg",
     "group_live": null,
@@ -181025,8 +181026,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "안유진",
-      "장원영",
       "레이",
       "리즈",
       "이서"
@@ -181040,7 +181039,7 @@
     "url": "https://www.youtube.com/watch?v=6r-Jt8Sz39g",
     "video_id": "6r-Jt8Sz39g",
     "date": "2021-12-01",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "가을, 레이, 리즈, 이서",
     "duration": 86,
     "thumbnail_url": "https://i.ytimg.com/vi/6r-Jt8Sz39g/maxresdefault.jpg",
     "group_live": null,
@@ -181060,8 +181059,6 @@
     "group": "IVE",
     "members": [
       "가을",
-      "안유진",
-      "장원영",
       "레이",
       "리즈",
       "이서"
@@ -181075,7 +181072,7 @@
     "url": "https://www.youtube.com/watch?v=XUXYM_gn_1M",
     "video_id": "XUXYM_gn_1M",
     "date": "2021-12-01",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "가을, 레이, 리즈, 이서",
     "duration": 57,
     "thumbnail_url": "https://i.ytimg.com/vi/XUXYM_gn_1M/maxresdefault.jpg",
     "group_live": null,
@@ -181238,7 +181235,7 @@
     "group": "KiiiKiii",
     "members": [],
     "category": "MUSIC VIDEO",
-    "bucket": "Original Contents",
+    "bucket": "Review",
     "published_at": "2026-01-12T05:30:03-08:00",
     "thumbnail": "https://i.ytimg.com/vi/BTlj6Sls7KE/maxresdefault.jpg",
     "title": "KiiiKiii 키키 ‘Delulu' Track Film",
@@ -207540,7 +207537,7 @@
     "group": "KiiiKiii",
     "members": [],
     "category": "DANCING ALONE",
-    "bucket": "Original Contents",
+    "bucket": "Review",
     "published_at": "2025-08-27T06:30:02-07:00",
     "thumbnail": "https://i.ytimg.com/vi/OncJ5v1keww/maxresdefault.jpg",
     "title": "KiiiKiii 키키 ‘딸기게임 (Strawberry Cheesegame)’ Official Lyric Video",
