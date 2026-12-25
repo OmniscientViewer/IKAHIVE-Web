@@ -33,5 +33,15 @@ class BroadcastPrefilterTest(unittest.TestCase):
                 self.assertIsNone(channel["group"])
 
 
+class RssSeverityTest(unittest.TestCase):
+    def test_one_feed_is_a_warning(self):
+        self.assertEqual(watch_youtube.rss_severity(1, 23), "warning")
+        self.assertEqual(watch_youtube.rss_severity(11, 23), "warning")
+
+    def test_a_majority_is_an_error(self):
+        self.assertEqual(watch_youtube.rss_severity(12, 23), "error")
+        self.assertEqual(watch_youtube.rss_severity(23, 23), "error")
+
+
 if __name__ == "__main__":
     unittest.main()

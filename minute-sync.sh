@@ -39,7 +39,7 @@ archive() {
     git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
   fi
   grep -E '^(new [0-9]|added [0-9]|radar (candidates|accepted) )' "$log" >> "$GITHUB_STEP_SUMMARY" || true
-  if grep -Eq '^(::warning::RSS unavailable|::warning::No search results returned|notices failed:)' "$log"; then
+  if grep -Eq '^(::error::RSS unavailable|::warning::No search results returned|notices failed:)' "$log"; then
     echo "::warning::Incomplete archive check"
     failed=1
   fi

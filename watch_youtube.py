@@ -578,6 +578,10 @@ def prepend_records(path: Path, records: list[dict]) -> None:
     path.write_text(original[: start + 1] + inner + "," + rest, encoding="utf-8")
 
 
+def rss_severity(failures: int, total: int) -> str:
+    return "error" if total and failures * 2 > total else "warning"
+
+
 def reliable_feed(channel: dict) -> tuple[dict, list[dict]]:
     for attempt in range(3):
         try:
@@ -606,7 +610,10 @@ def main() -> None:
     elapsed = time.perf_counter() - started
     print(f"rss {elapsed:.3f}s")
     if failures:
-        print(f"::warning::RSS unavailable for {failures}/{len(CHANNELS)} channels")
+        # One feed can 503 at any time; only a majority means the check itself
+        # is broken, and only that should fail the job.
+        level = rss_severity(failures, len(CHANNELS))
+        print(f"::{level}::RSS unavailable for {failures}/{len(CHANNELS)} channels")
 
     contents = load_records(CONTENTS_PATH)
     videos = load_records(VIDEOS_PATH)
