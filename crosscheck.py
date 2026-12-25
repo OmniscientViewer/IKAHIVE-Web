@@ -154,15 +154,19 @@ def verified_members(record: dict) -> list[str]:
     if FULL_GROUP_TITLE.search(title) and GROUP_MARK.search(title):
         return sort_members(roster)
     if stored:
-        if bucket in {"MV", "Stage"} and _group_complete(record) and set(stored).issubset(set(roster)):
-            return sort_members(roster)
-        return stored
+        inside = [name for name in stored if name in roster]
+        if inside:
+            if bucket in {"MV", "Stage"} and _group_complete(record):
+                return sort_members(roster)
+            return inside
     desc = _description_subset(record)
     if desc:
         return desc
     if _group_complete(record):
         return sort_members(roster)
-    return stored
+    # A tag for a member who is not in the row's group is not this row's member
+    # (IVE's 레이 on a KiiiKiii upload), so it never survives the fallback.
+    return [name for name in stored if name in roster]
 
 
 def corrected_bucket(record: dict) -> str | None:

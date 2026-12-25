@@ -106,19 +106,11 @@ def audit_row(record: dict, kind: str) -> identity.Verdict:
     if verdict.ok:
         return verdict
     if verdict.status == identity.PENDING:
-        if verdict.members:
-            # A name that survived the boundary rules names one person (키야,
-            # 이서, 리즈). It is not the group spelling the strict gate wants, so
-            # the row stays published but is reported apart from the rows that
-            # carry group evidence.
-            group = identity.MEMBER_GROUP[verdict.members[0]]
-            return identity.Verdict(
-                identity.VERIFIED,
-                group,
-                verdict.members,
-                ("이름 근거(그룹 표기 없음)",),
-                {**verdict.signals, "weak": True},
-            )
+        # A lone short name (레이, 리즈, 이서, 키야) is a lead, not an
+        # identification: the same spelling belongs to other people and other
+        # words, and the metadata never names the group. The row is held with
+        # its reason so a person can confirm it instead of it being published on
+        # a guess.
         return verdict
     title = str(record.get("title") or "")
     description = str(record.get("description") or record.get("content") or "")
@@ -173,7 +165,9 @@ def correct_members(record: dict, verdict: identity.Verdict) -> dict:
     """Replace an unsupported roster tag with the members the metadata names.
 
     A row tagged with all six members because a previous pass read the category
-    as proof is corrected to the one name its title carries.
+    as proof is corrected to the one name its title carries. Archive tags are
+    otherwise owned by ``crosscheck``, which keeps them inside the row's own
+    roster.
     """
     named = list(verdict.members)
     stored = member_of(record)

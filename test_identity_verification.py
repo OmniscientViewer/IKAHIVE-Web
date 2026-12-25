@@ -218,6 +218,29 @@ class AuditDataTest(unittest.TestCase):
             for member in item.get("members") or []:
                 self.assertIn(member, roster, item["id"])
 
+    def test_members_belong_to_the_rows_group(self):
+        for item in self.catalog:
+            group = str(item.get("group") or "")
+            allowed = identity.GROUP_ROSTER.get(group)
+            if not allowed:
+                continue
+            for member in item.get("members") or []:
+                self.assertIn(member, allowed, f"{item['id']}: {member} is not in {group}")
+
+    def test_a_lone_short_name_is_never_published(self):
+        for item in self.catalog:
+            verdict = identity.verify(
+                str(item.get("title") or ""),
+                str(item.get("content") or ""),
+                str(item.get("channel") or ""),
+            )
+            if verdict.reasons == ("이름 단독 언급, 그룹 근거 없음",):
+                self.assertIn(
+                    (item.get("members") or [None])[0],
+                    ("장원영", "안유진"),
+                    f"{item['id']} is published on a short stage name alone",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
