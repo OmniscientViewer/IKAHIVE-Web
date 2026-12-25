@@ -1,4 +1,10 @@
-"""Berriz LIVE rows must come from the operator channel, on every ingest path."""
+"""Berriz LIVE is archived from the operator channel only, everywhere in IKAHIVE.
+
+The show is the operator's own program, so another channel's version - full,
+subbed, edited, split, clipped or short - is refused in every table and under
+every category. A Berriz row whose source is not established is refused as well,
+and every non-Berriz row from another channel is kept untouched.
+"""
 
 import json
 import tempfile
@@ -99,17 +105,32 @@ class ArchiveSweepTest(unittest.TestCase):
                 f"{row.get('video_id')} {row.get('channel')}",
             )
 
-    def test_the_sweep_judges_the_episode_table_only(self):
-        self.assertEqual(berriz_source.EPISODE_FILES, ("videos.json",))
-        self.assertEqual(set(berriz_source.scan(ROOT)), set())
+    def test_the_sweep_covers_every_content_table(self):
+        self.assertEqual(set(berriz_source.DATASET_FILES),
+                         {"contents.json", "videos.json", "youtube_lives.json"})
 
-    def test_a_foreign_channels_subbed_cut_stays_in_contents(self):
-        """contents.json archives what other channels publish, episodes or not."""
-        clips = [row for row in load("contents.json")
-                 if berriz_source.foreign_berriz_record(row)]
-        self.assertTrue(clips, "the archive holds KiiiKiiiD subbed cuts of Berriz LIVE")
-        for row in clips:
-            self.assertEqual(row["channel"], "KiiiKiiiD")
+    def test_no_berriz_row_from_another_channel_survives_anywhere(self):
+        for name in ("contents.json", "videos.json", "youtube_lives.json", "catalog.json"):
+            for row in load(name):
+                self.assertFalse(
+                    berriz_source.blocked_berriz_record(row),
+                    f"{name}: {row.get('video_id') or row.get('id')} "
+                    f"{row.get('channel')} {row.get('title')}",
+                )
+
+    def test_the_kiiikiiid_subbed_cuts_are_gone(self):
+        ids = {"B0_sIno_Iig", "qLgNYJrqLzA", "j9eAF6hLxCs", "X3uLh-vsATg", "_eOH35riFJ4",
+               "ZFoF079GEQ8", "SlMYMrk-S-A", "_jLxfPRXmeA", "IK92bvhvl8I", "o_EBGeh2KxI",
+               "6bgBLvrVoGU", "kDNrH_xqweg"}
+        for name in ("contents.json", "catalog.json"):
+            stored = {row.get("video_id") or row.get("id") for row in load(name)}
+            self.assertEqual(ids & stored, set(), name)
+
+    def test_another_channels_normal_content_is_kept(self):
+        kept = [row for row in load("contents.json") if row.get("channel") == "KiiiKiiiD"]
+        self.assertTrue(kept, "KiiiKiiiD's non-Berriz uploads stay in the archive")
+        for row in kept:
+            self.assertFalse(berriz_source.blocked_berriz_record(row))
 
 
 class CatalogBuildTest(unittest.TestCase):
@@ -142,14 +163,26 @@ class CatalogBuildTest(unittest.TestCase):
         self.assertEqual([item["id"] for item in items], ["D4asTEZuNI8"])
         self.assertEqual(items[0]["type"], "berriz_live")
 
-    def test_the_same_reupload_in_contents_is_ordinary_content(self):
-        """Only the episode table makes the operator claim."""
-        clip = {**KIIIKIIID_REUPLOAD, "video_id": "yyyyyyyyyyy", "date": "2026-12-24",
-                "category": "KiiiKiiiD"}
-        items = self.build([], [clip])
-        self.assertEqual([item["id"] for item in items], ["yyyyyyyyyyy"])
-        self.assertEqual(items[0]["type"], "contents")
-        self.assertEqual(items[0]["channel"], "KiiiKiiiD")
+    def test_the_same_reupload_is_refused_under_every_category(self):
+        """The category is never the question; the channel is."""
+        for category, video_id in (("KiiiKiiiD", "yyyyyyyyyyy"), ("Variety", "vvvvvvvvvvv"),
+                                   ("Shorts", "sssssssssss"), (None, "nnnnnnnnnnn")):
+            clip = {**KIIIKIIID_REUPLOAD, "video_id": video_id, "date": "2026-12-24",
+                    "category": category}
+            self.assertEqual(self.build([], [clip]), [], category)
+            self.assertEqual(self.build([clip], []), [], category)
+
+    def test_a_berriz_row_without_a_source_is_not_archived(self):
+        unverified = {"video_id": "uuuuuuuuuuu", "title": "240101 무제 || 가을 Berriz Live",
+                      "date": "2026-01-01"}
+        self.assertEqual(self.build([], [unverified]), [])
+        self.assertEqual(self.build([unverified], []), [])
+
+    def test_a_short_from_another_channel_is_refused(self):
+        short = {"video_id": "kkkkkkkkkkk", "title": "Berriz LIVE 가을 직캠 #shorts",
+                 "channel": "KiiiKiiiD", "category": "KiiiKiiiD", "date": "2026-12-24",
+                 "shorts": True}
+        self.assertEqual(self.build([], [short]), [])
 
     def test_a_variety_labelled_reupload_never_becomes_an_episode(self):
         bypass = {**KIIIKIIID_REUPLOAD, "category": "Variety", "video_id": "bbbbbbbbbbb"}
@@ -177,15 +210,17 @@ class PruneTest(unittest.TestCase):
             kept = json.loads((root / "videos.json").read_text(encoding="utf-8"))
             self.assertEqual([row["video_id"] for row in kept], ["D4asTEZuNI8"])
 
-    def test_prune_leaves_the_contents_table_alone(self):
+    def test_prune_also_clears_the_contents_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             clip = {**KIIIKIIID_REUPLOAD, "video_id": "yyyyyyyyyyy", "category": "KiiiKiiiD"}
-            (root / "contents.json").write_text(json.dumps([clip]), encoding="utf-8")
+            ordinary = {"video_id": "ccccccccccc", "title": "IVE 아이브 'ATTITUDE' MV",
+                        "channel": "starshipTV", "category": "MV"}
+            (root / "contents.json").write_text(json.dumps([clip, ordinary]), encoding="utf-8")
             (root / "videos.json").write_text(json.dumps([]), encoding="utf-8")
-            self.assertEqual(berriz_source.prune(root), {})
+            self.assertEqual(berriz_source.prune(root), {"contents.json": 1})
             kept = json.loads((root / "contents.json").read_text(encoding="utf-8"))
-            self.assertEqual([row["video_id"] for row in kept], ["yyyyyyyyyyy"])
+            self.assertEqual([row["video_id"] for row in kept], ["ccccccccccc"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { isForeignBerrizRow } from "./berriz-source";
+import { isBlockedBerrizRow } from "./berriz-source";
 import { loadArchiveContents } from "./contents";
 import type { ContentVideo, NoticePost, Video } from "./archive-types";
 import { PERSONAL_PLAYLISTS } from "./personal-playlists";
@@ -114,11 +114,15 @@ function mapLegacyCatalog(): CatalogItem[] {
     items.push(item);
   };
   for (const video of loadArchiveContents()) {
+    if (isBlockedBerrizRow(video)) continue;
     add(fromVideo(video, isShort(video) ? "shorts" : "contents", video.category));
   }
-  for (const video of loadYoutubeLives()) add(fromVideo(video, "youtube_live", "Youtube Live"));
+  for (const video of loadYoutubeLives()) {
+    if (isBlockedBerrizRow(video)) continue;
+    add(fromVideo(video, "youtube_live", "Youtube Live"));
+  }
   for (const video of readStoredVideos()) {
-    if (isForeignBerrizRow(video)) continue;
+    if (isBlockedBerrizRow(video)) continue;
     add(fromVideo(video, "berriz_live", "Berriz Live"));
   }
   for (const notice of loadArchiveNotices()) add(fromNotice(notice));
@@ -146,7 +150,7 @@ function withPersonalContents(items: CatalogItem[]): CatalogItem[] {
     }
     for (const video of raw) {
       const source = PERSONAL_PLAYLISTS.find(item => item.channelId === video?.channel_id);
-      if (!source || !/^[A-Za-z0-9_-]{11}$/.test(video.video_id) || typeof video.title !== "string" || !video.title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(video.date ?? "")) continue;
+      if (!source || isBlockedBerrizRow({ ...video, channel: source.name }) || !/^[A-Za-z0-9_-]{11}$/.test(video.video_id) || typeof video.title !== "string" || !video.title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(video.date ?? "")) continue;
       const prior = byId.get(video.video_id);
       if (prior && prior.type !== "contents" && prior.type !== "shorts") continue;
       const ownedMembers = [...new Set([source.member, ...(prior?.members ?? []), ...membersOf(video.member)])];

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Video } from "./archive-types";
-import { isForeignBerrizRow, isOperatorChannel } from "./berriz-source";
+import { isBlockedBerrizRow, isOperatorChannel } from "./berriz-source";
 
 const CHANNEL_HANDLE = "@Omniscient_Viewpoint";
 const FALLBACK_CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw";
@@ -36,7 +36,7 @@ const PLATFORM_TOKENS = /berriz|베리즈|live|라이브|youtube|유튜브/gi;
 function readStoredVideos(): Video[] {
   const filePath = path.join(process.cwd(), "videos.json");
   const stored = JSON.parse(readFileSync(filePath, "utf8")) as Video[];
-  return stored.filter(video => !isForeignBerrizRow(video));
+  return stored.filter(video => !isBlockedBerrizRow(video));
 }
 
 function decodeXml(value: string): string {
@@ -241,7 +241,7 @@ export function loadYoutubeLives(): Video[] {
   const filePath = path.join(process.cwd(), "youtube_lives.json");
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as Video[];
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.filter(video => !isBlockedBerrizRow(video)) : [];
   } catch {
     return [];
   }
@@ -253,6 +253,7 @@ export async function loadArchiveVideos(): Promise<Video[]> {
   const incoming: Video[] = [];
 
   for (const video of await fetchRssVideos()) {
+    if (isBlockedBerrizRow(video)) continue;
     if (known.has(video.video_id)) continue;
     if (!(await isPublicVideo(video.video_id))) continue;
     known.add(video.video_id);
