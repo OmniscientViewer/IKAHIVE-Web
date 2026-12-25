@@ -116,6 +116,17 @@
 - 멤버 버튼은 One UI 스쿼클 알약 `rounded-[20px] bg-white/[0.04] border border-white/10`이다. 호버와 선택 시 멤버 시그니처 컬러 틴트와 테두리 글로우가 살아나고, 클릭·터치 시 `transition-all duration-200 active:scale-[0.97]`를 쓴다.
 - 초승달 밤하늘 배경(`#11131F`), 로고, 삼성 One UI 6대 탭, 플레이어 규격, 전 화면 고정 그리드, 데이터 전체는 그대로 보존한다.
 
+## 수집 인물 판별 단일 규칙 (2026.12.26)
+
+- 한 영상이 IVE·KiiiKiii 것인지 판단하는 곳은 `identity.py` 하나다. `member_detect.py`의 경계 규칙 위에 서고, `collect_external.passes_filter` · `detect_group` · `api_records` · `watch_youtube`(RSS·radar) · `audit_identity.py`가 모두 이 판정을 쓴다. 새 수집 경로도 반드시 `identity.verify`를 통과시킨다.
+- 근거는 네 가지뿐이다: 제목·설명·해시태그의 그룹 표기(`IVE`/`아이브`/`KiiiKiii`/`키키`/`스타쉽`), 그룹 공식 채널·멤버 채널, 정식 활동명(안유진·장원영), 출처가 보증하는 그룹 맥락. 이 밖의 추측으로 행을 만들지 않는다.
+- 방송사 채널(SBS·KBS·MBC·Mnet·JTBC·tvN·Netflix·1theK·STUDIO CHOOM 등)은 근거가 아니다. 여러 아티스트를 싣는 채널이라 "공식 채널이 올렸다"는 사실만으로 수집을 확정하지 않는다.
+- 저장된 `category`·`bucket`은 근거가 아니다. `IVE SPECIAL CLIP` 같은 파생 필드를 다시 읽어 IVE로 확정하던 순환 논리를 금지한다.
+- 짧은 이름은 단어 경계와 조사까지 확인한다. `이서진`·`이서현`·`가을비`·`가을 날씨`·`레이저`·`리즈 시절`은 멤버가 아니며, 이름 뒤에 다른 음절이 붙으면 그 언급은 버린다. `표정`·`대군`·`적`처럼 이름을 유지하는 접미사만 예외다.
+- 판정은 `VERIFIED` / `PENDING` / `REJECTED` 세 가지다. 공개 목록에는 `VERIFIED`만 나간다. `PENDING`은 `data/identity-review.json`, `REJECTED`는 `data/identity-excluded.json`에 영상 ID·사유·원본 스냅샷으로 남기고 `unified.build_catalog`가 다시 들이지 않는다. 삭제가 아니라 보류·제외이며, 사람이 확인하면 `python3 audit_identity.py --restore <id> --note "<확인자>"`로 되돌린다(`identity_verified_by` 기록).
+- 무대·퍼포먼스·직캠은 `Stage`/`Cover`/`Concert`, 외부 방송사의 일반 예능·인터뷰는 `Variety`, 소속사 자체 제작 시리즈만 `Original Contents`다. 방송사 업로드에 `Original Contents`를 주지 않는다.
+- 점검 명령: `python3 audit_identity.py`(보고), `--apply`(제외·보류 반영과 카탈로그 재생성), `--show <id>`(개별 판정). 회귀 테스트는 `python3 -m unittest test_identity_verification`이며 CI가 매 PR마다 실행한다.
+
 ## 공지 바 · Music 기본 그룹 · Official 통합 (2026.12.21)
 
 - `Contents` · `Shorts` · `Youtube Live` · `Berriz Live` 목록 상단 타이틀은 상단 메뉴명과 같게 둔다. `아카이브`, `동영상`, `쇼츠` 같은 부가 단어를 붙이지 않는다.

@@ -1,0 +1,169 @@
+"""The identification rule, against the mistakes it exists to stop."""
+
+import json
+import unittest
+from pathlib import Path
+
+import identity
+from member_detect import extract_members, member_mentions
+
+ROOT = Path(__file__).resolve().parent
+
+# The 2026-12-25 SBS batch: 이서진 and 리사, no IVE or KiiiKiii anywhere in the
+# title, description, hashtags, or channel.
+SBS_LEE_SEOJIN = (
+    "리사, 한 번에 지압 스팟 찾아 근육 풀어주는 이서진 마사지에 만족★",
+    "예　능 | 무엇이든 해줄지니 - 비서진 최종회\n본방송 | 12월 25일 금요일 밤 11시 10분\n\n"
+    "#비서진 #리사 #이서진\n\nCopyright ⓒ SBS. All rights reserved.",
+    "SBS Entertainment",
+)
+SBS_KIM_GWANGKYU = (
+    "“잉글리쉬...잘해여?” 김광규, 본인 알아봐 준 리사 어머니와 초밀착 팬미팅!",
+    "예　능 | 무엇이든 해줄지니 - 비서진 최종회\n\n#비서진 #김광규 #이서진",
+    "SBS Entertainment",
+)
+JINNYS_KITCHEN = (
+    "[sub]🧳 EP.2ㅣ막내에겐 인간미, 사장에겐 빙구미를 선사한 악랄한(?) 인물퀴즈ㅣ🧳출장십오야2 X 서진이네",
+    "#이서진 #정유미 #박서준 #최우식 #김태형  #서진이네 #출장십오야2",
+    "채널십오야",
+)
+
+
+class MemberBoundaryTest(unittest.TestCase):
+    def test_another_person_named_lee_seojin_is_not_leeseo(self):
+        for text in (
+            "이서진 마사지에 만족★",
+            "이서진×김광규",
+            "#이서진 #김광규",
+        ):
+            self.assertEqual(extract_members(text), [], text)
+        # A separate appearance of the member next to the other person's name is
+        # still a mention; only the 이서진 reading is dropped.
+        self.assertEqual(extract_members("이서진과 이서가 함께"), ["이서"])
+
+    def test_everyday_words_are_not_members(self):
+        for text in ("가을비 오는 날", "레이저 포인터", "플레이리스트", "리즈시절", "이서연의 노래"):
+            self.assertEqual(extract_members(text), [], text)
+
+    def test_real_mentions_keep_their_particles(self):
+        self.assertEqual(extract_members("이서가 무대에 올랐다"), ["이서"])
+        self.assertEqual(extract_members("이서의 무대"), ["이서"])
+        self.assertEqual(extract_members("키야대군이 부르는 노래"), ["키야"])
+        self.assertEqual(extract_members("장원영이면 생기는 일"), ["장원영"])
+        self.assertEqual(extract_members("유진이는 강철 받쓰"), ["안유진"])
+
+    def test_decomposed_hangul_is_matched(self):
+        import unicodedata
+
+        decomposed = unicodedata.normalize("NFD", "장원영 PICK")
+        self.assertEqual(extract_members(decomposed), ["장원영"])
+
+    def test_mentions_carry_the_surface(self):
+        forms = {mention.surface for mention in member_mentions("LEESEO x 이서")}
+        self.assertIn("LEESEO", forms)
+        self.assertIn("이서", forms)
+
+
+class VerdictTest(unittest.TestCase):
+    def test_reported_sbs_batch_is_rejected(self):
+        for title, description, channel in (SBS_LEE_SEOJIN, SBS_KIM_GWANGKYU, JINNYS_KITCHEN):
+            verdict = identity.verify(title, description, channel)
+            self.assertEqual(verdict.status, identity.REJECTED, title)
+
+    def test_same_programme_with_ive_member_is_kept(self):
+        verdict = identity.verify(
+            "이서진×김광규, ‘my 스타’ 안유진 최애 과실탄산주 마시며 감탄★ | SBS 260109 방송",
+            "예　능 | 내겐 너무 까칠한 매니저 - 비서진 14회\n\n#비서진 #이서진 #김광규",
+            "SBS Entertainment",
+        )
+        self.assertEqual(verdict.status, identity.VERIFIED)
+        self.assertEqual(verdict.group, "IVE")
+        self.assertEqual(verdict.members, ("안유진",))
+
+    def test_group_spelling_is_evidence(self):
+        verdict = identity.verify("IVE 이서 - LOVE DIVE", "", "MBCkpop")
+        self.assertEqual(verdict.status, identity.VERIFIED)
+        self.assertEqual(verdict.members, ("이서",))
+
+    def test_live_give_drive_are_not_ive(self):
+        for word in ("LIVE", "GIVE", "DRIVE", "FIVE", "LIVESTREAM"):
+            self.assertEqual(identity.group_evidence(word), (), word)
+        self.assertEqual(identity.group_evidence("IVE 아이브"), ("IVE",))
+
+    def test_broadcaster_channel_is_not_evidence(self):
+        verdict = identity.verify("오늘의 날씨", "", "SBS Entertainment")
+        self.assertEqual(verdict.status, identity.REJECTED)
+        self.assertTrue(verdict.signals["broadcaster"])
+
+    def test_official_group_channel_is_evidence(self):
+        for channel in ("IVE", "IVEstarship", "KiiiKiii", "official IZ*ONE"):
+            verdict = identity.verify("EP.5", "", channel)
+            self.assertTrue(verdict.ok, channel)
+
+    def test_member_channel_is_evidence(self):
+        verdict = identity.verify("겨울 산책", "", "가을의 온도")
+        self.assertEqual(verdict.status, identity.VERIFIED)
+        self.assertEqual(verdict.members, ("가을",))
+
+    def test_distinct_name_alone_is_enough(self):
+        verdict = identity.verify("딸이 장원영이면 생기는 일", "", "살롱드립")
+        self.assertEqual(verdict.status, identity.VERIFIED)
+
+    def test_short_name_alone_is_pending(self):
+        verdict = identity.verify("아기 호랑이 키야가 부르는 노래", "", "디글 :Diggle")
+        self.assertEqual(verdict.status, identity.PENDING)
+
+    def test_dual_script_and_pair_are_corroboration(self):
+        dual = identity.verify("[최애직캠] LIZ (리즈) – 어른", "#LIZ", "MBCkpop")
+        self.assertEqual(dual.status, identity.VERIFIED)
+        pair = identity.verify("수이X키야의 커버", "", "tvN D ENT")
+        self.assertEqual(pair.status, identity.VERIFIED)
+
+    def test_starship_name_is_house_evidence(self):
+        verdict = identity.verify("출장십오야 X 스타쉽 전국체전 EP 1-1", "", "채널십오야")
+        self.assertEqual(verdict.status, identity.VERIFIED)
+
+    def test_hashtags_count(self):
+        verdict = identity.verify("#비서진 #이서진", "#IVE #이서", "SBS Entertainment")
+        self.assertEqual(verdict.status, identity.VERIFIED)
+        self.assertEqual(verdict.members, ("이서",))
+
+
+class AuditDataTest(unittest.TestCase):
+    """The stored archive must not carry the mistakes the rule refuses."""
+
+    def setUp(self):
+        self.catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        self.by_id = {item["id"]: item for item in self.catalog}
+
+    def test_excluded_rows_are_gone_from_the_catalog(self):
+        excluded = json.loads((ROOT / "data" / "identity-excluded.json").read_text(encoding="utf-8"))
+        for item in excluded["items"]:
+            self.assertNotIn(item["video_id"], self.by_id, item["video_id"])
+            self.assertTrue(item.get("reason"))
+
+    def test_review_rows_are_not_published(self):
+        review = json.loads((ROOT / "data" / "identity-review.json").read_text(encoding="utf-8"))
+        for item in review["items"]:
+            self.assertNotIn(item["video_id"], self.by_id, item["video_id"])
+
+    def test_no_row_is_identified_only_by_a_longer_word(self):
+        for item in self.catalog:
+            blob = f"{item.get('title') or ''}\n{item.get('content') or ''}"
+            readings = identity.blocked_readings(blob)
+            if "이서진" in readings:
+                self.assertNotEqual(
+                    item.get("members"),
+                    ["이서"],
+                    f"{item['id']} is tagged 이서 but only says 이서진",
+                )
+
+    def test_members_are_real_members(self):
+        roster = set(identity.MEMBER_GROUPS)
+        for item in self.catalog:
+            for member in item.get("members") or []:
+                self.assertIn(member, roster, item["id"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -175,7 +175,7 @@ VARIETY_SHOW = re.compile(
     r"라디오|idol\s*radio|아이돌라디오|mbc radio",
     re.IGNORECASE,
 )
-VARIETY_GENERIC = re.compile(r"예능|라디오", re.IGNORECASE)
+VARIETY_GENERIC = re.compile(r"예\s*능|라\s*디\s*오", re.IGNORECASE)
 ALBUM_COVER = re.compile(
     r"album\s*cover|앨범\s*커버|앨범커버|jacket\s*(behind|shoot|cover)|"
     r"자켓\s*(비하인드|촬영|커버)?",
@@ -199,8 +199,42 @@ COVER_DESCRIPTION = re.compile(
 )
 
 
+# Titles carry U+3000 and non-breaking spaces next to ordinary ones; a rule that
+# only knows " " misses "예　능".
+SPACES = re.compile(r"[\u00a0\u3000\u2000-\u200b\s]+")
+
+# Channels that carry many artists. Their uploads are never the agency's own
+# series, so an unknown title there is Variety, not "Original contents".
+BROADCASTER_CHANNEL = re.compile(
+    r"sbs|kbs|mbc|mnet|jtbc|tvn|ena\b|m2\b|1thek|원더케이|studio choom|스튜디오 춤|"
+    r"it'?s live|dingo|딩고|디글|diggle|스브스|kcon|melon|멜론|golden disc|골든디스크|"
+    r"채널십오야|살롱드립|할명수|집대성|아는형님|knowingbros|런닝맨|running man|놀라운 토요일|"
+    r"amazing saturday|놀면 뭐하니|전지적 참견|netflix|넷플릭스|스타뉴스|dispatch|oricon|"
+    r"the first take|오락실|아이돌 라디오|idol radio",
+    re.IGNORECASE,
+)
+
+
+PROGRAM_LINE = re.compile(r"예\s*능\s*[|｜]\s*(.+)")
+
+
+def program_label(title: str, description: str, channel: str) -> str:
+    """The programme a broadcaster clip belongs to, for the category field.
+
+    ``IVE SPECIAL CLIP`` is a series the agency produces; a clip that arrives on
+    a broadcaster's channel is a piece of that programme, so the programme name
+    (or the channel) is the honest category.
+    """
+    match = PROGRAM_LINE.search(description or "")
+    if match:
+        label = match.group(1).splitlines()[0].strip(" -|")
+        if label:
+            return label[:60]
+    return channel or "Official"
+
+
 def _norm(value: str | None) -> str:
-    return (value or "").strip()
+    return SPACES.sub(" ", value or "").strip()
 
 
 def _series_key(series: str | None) -> str:
@@ -342,6 +376,10 @@ def is_variety(title: str, description: str) -> bool:
     description_head = description[:240]
     if VARIETY_SHOW.search(description_head) and not STAGE_TITLE.search(title) and not CONCERT_TITLE.search(title):
         return True
+    # Broadcasters label the genre in the description ("예능 | 프로그램명"), which
+    # is the only field that says so for a clip whose title is just a moment.
+    if VARIETY_GENERIC.search(description_head) and not STAGE_TITLE.search(title) and not CONCERT_TITLE.search(title):
+        return True
     return False
 
 
@@ -412,6 +450,10 @@ def classify_bucket(
         return "Concert"
     if BEHIND_TITLE.search(description_head) and not TEASER_TITLE.search(title_text):
         return "Original contents"
+    if BROADCASTER_CHANNEL.search(channel_text) and channel_text != _norm(group):
+        # A broadcaster's unknown clip is entertainment from that programme, not
+        # a series the agency produced.
+        return "Variety"
     return "Official"
 
 
