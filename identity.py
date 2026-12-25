@@ -93,11 +93,15 @@ AMBIGUOUS_FOLLOWERS = {
 }
 
 # Channels that name a group (or one member) by themselves.
+#
+# The agency is not one of them: it uploads for every act it manages (MONSTA X,
+# CRAVITY, 우주소녀, 기현 …), so its name identifies nobody - the MONSTA X special
+# clips were archived that way. ``키키`` is an everyday word as well, and a channel
+# called 키키 is not the KiiiKiii channel, which is how an ENHYPEN live was filed
+# under the group. For both spellings the row's own text has to carry the proof.
 CHANNEL_GROUP_TOKENS = {
-    IVE: ("ive", "아이브", "ivestarship", "ive official", "ive - topic", "starship and ive",
-          "starship", "스타쉽", "starship entertainment", "스타쉽엔터테인먼트"),
-    KIIIKIII: ("kiiikiii", "키키", "kiii kiii", "kiiikiii - topic", "starship", "스타쉽",
-               "starship entertainment", "스타쉽엔터테인먼트"),
+    IVE: ("ive", "아이브", "ivestarship", "ive official", "ive - topic", "starship and ive"),
+    KIIIKIII: ("kiiikiii", "kiii kiii", "kiiikiii - topic"),
 }
 
 # The agency's own name in a title means the upload is about its artists. The
