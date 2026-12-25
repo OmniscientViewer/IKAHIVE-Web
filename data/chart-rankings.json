@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T12:55:58+09:00",
+  "updated_at": "2026-12-25T13:59:30+09:00",
   "fallback": false,
   "charts": [
     {
@@ -174,7 +174,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-25T12:55:56+09:00",
+      "updated_at": "2026-12-25T13:59:29+09:00",
       "entries": [
         {
           "rank": 20,
