@@ -1,12 +1,12 @@
 {
-  "query_index": 12,
-  "query_at": "2026-12-25T00:54:16Z",
-  "search_at": "2026-12-25T00:54:16Z",
+  "query_index": 24,
+  "query_at": "2026-12-25T01:40:25Z",
+  "search_at": "2026-12-25T01:40:25Z",
   "query_total": 79,
   "backfill": {
     "window_end": "2026-12-25",
-    "query_index": 2,
-    "page_token": "CJYBEAA",
+    "query_index": 4,
+    "page_token": "CJADEAA",
     "queries": [
       "IVE",
       "아이브",
@@ -68,6 +68,6 @@
     ],
     "last_window": "2026-12-19..2026-12-25",
     "completed": false,
-    "updated_at": "2026-12-25T00:54:30Z"
+    "updated_at": "2026-12-25T01:40:38Z"
   }
 }
