@@ -3,6 +3,8 @@ name: Data repair
 # Manual only. Fills missing dates and descriptions, applies the single date
 # rule, writes the hashtag field, and refreshes the duplicate report.
 on:
+  push:
+    branches: [feat/auto-ops-stabilization]
   workflow_dispatch:
 
 permissions:
