@@ -490,7 +490,7 @@ export function MobileView({
           className={
             cinema
               ? "fixed inset-0 z-50 flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-x-hidden overscroll-contain bg-black"
-                : shortsOpen ? "fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col overflow-hidden bg-black"
+                : shortsOpen ? `fixed inset-0 z-50 flex w-full max-w-[100vw] flex-col bg-black ${!androidApp && shortsDetailsOpen ? "overflow-x-hidden overflow-y-auto overscroll-contain" : "overflow-hidden"}`
                 : "fixed inset-x-0 top-0 z-40 w-full max-w-[100vw] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#11131F]"
           }
           style={cinema || shortsOpen ? undefined : { bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
@@ -516,7 +516,7 @@ export function MobileView({
             className={
               cinema
                 ? "relative flex min-h-0 w-full flex-1 flex-col"
-                  : shortsOpen ? "flex min-h-0 flex-1 w-full items-center justify-center gap-2 px-2" : "mx-auto flex w-fit max-w-full items-end"
+                  : shortsOpen ? `flex min-h-0 w-full items-center justify-center gap-2 px-2 ${!androidApp && shortsDetailsOpen ? "shrink-0 py-2" : "flex-1"}` : "mx-auto flex w-fit max-w-full items-end"
             }
           >
           <div className={cinema || shortsOpen ? "contents" : "flex shrink-0 flex-col"}>
@@ -536,7 +536,7 @@ export function MobileView({
             className={
               cinema
                 ? "relative min-h-0 w-full flex-1 bg-black"
-                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${shortsDetailsOpen ? "w-[min(calc(81vw*0.55),calc((100dvh-12rem)*0.55*9/16))]" : "w-[min(81vw,calc((100dvh-12rem)*9/16))] md:w-[min(81vw,315px)]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
+                  : shortsOpen ? `relative flex shrink items-center justify-center overflow-hidden rounded-2xl bg-black max-h-full aspect-[9/16] ${androidApp && shortsDetailsOpen ? "w-[min(190px,calc((100vw-3.75rem)*0.535))]" : "w-[min(265px,calc(100vw-4rem))] md:w-[315px]"}` : "mobile-watch-frame relative aspect-video shrink-0 overflow-hidden rounded-2xl bg-black"
             }
           >
             <div className="h-full w-full">
@@ -647,7 +647,7 @@ export function MobileView({
                 <span className="fav-star-tip">나중에 볼 동영상</span>
               </button>
             </div>
-          {shortsDetailsOpen ? (
+          {androidApp && shortsDetailsOpen ? (
             <div className="shorts-side-details h-[380px] w-[min(165px,calc((100vw-3.75rem)*0.465))] shrink overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#0E1218] p-2.5 text-xs md:h-[560px] md:w-[360px] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-sm">
               <MobilePlayerInfo
                 video={playing}
@@ -777,6 +777,21 @@ export function MobileView({
           ) : null}
           </div>
           </div>
+          {shortsOpen && shortsDetailsOpen && !androidApp ? (
+            <div className="shorts-below-details mx-auto w-full max-w-[560px] shrink-0 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3">
+              <MobilePlayerInfo
+                video={playing}
+                detailsOpen
+                opaque
+                showShortsYoutubeLink
+                onGroup={onGroup}
+                onMember={onMember}
+                onChannel={onChannel}
+                onHashtag={onHashtag}
+                onSeek={onSeekTimestamp}
+              />
+            </div>
+          ) : null}
           {shortsOpen && shortsCommentsOpen ? (
             <MobileShortsCommentPanel comments={videoComments.comments} sessionId={videoComments.sessionId} onAdd={videoComments.addComment} onRemove={videoComments.removeComment} onClose={() => setShortsCommentsOpen(false)} />
           ) : null}

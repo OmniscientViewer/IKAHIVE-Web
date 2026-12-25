@@ -102,8 +102,9 @@ test("mobile ±10s seek is icon-only, 48px, and clamped to the video", () => {
   assert.match(css, /\.mobile-seek-btn \{[^}]*width: 48px;[^}]*height: 48px;[^}]*background: transparent;/);
 });
 
-test("shorts keep a 9:16 portrait frame near 81% of the available width", () => {
-  assert.match(mobile, /aspect-\[9\/16\][^`]*w-\[min\(81vw,calc\(\(100dvh-12rem\)\*9\/16\)\)\]/);
+test("shorts keep a 9:16 portrait frame, and only the Android side panel shrinks it", () => {
+  assert.match(mobile, /aspect-\[9\/16\][^`]*\$\{androidApp && shortsDetailsOpen \? "w-\[min\(190px/);
+  assert.match(mobile, /w-\[min\(265px,calc\(100vw-4rem\)\)\] md:w-\[315px\]/);
 });
 
 test("the WebSub callback verifies its signature before it dispatches anything", () => {

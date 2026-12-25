@@ -61,6 +61,24 @@ export async function verifyShortsControls(base) {
       await page.evaluate(settle);
       await page.evaluate(`window.__ikahiveTestFrame = document.querySelector(${JSON.stringify(iframe)}); true`);
       const initial = await inspect(page, profile, "initial");
+      if (profile === "mobile" || profile === "androidUA") {
+        await page.evaluate(`document.querySelector('button[aria-label="상세 설명"]').click()`);
+        const selector = profile === "mobile" ? ".shorts-below-details" : ".shorts-side-details";
+        await page.waitFor(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
+        await page.evaluate(settle);
+        const layout = await page.evaluate(`(() => {
+          const frame = document.querySelector(${JSON.stringify(iframe)});
+          const details = document.querySelector(${JSON.stringify(selector)});
+          return { below: details.getBoundingClientRect().top >= frame.getBoundingClientRect().bottom - 1,
+            sameFrame: frame === window.__ikahiveTestFrame,
+            wrongPanel: Boolean(document.querySelector(${JSON.stringify(profile === "mobile" ? ".shorts-side-details" : ".shorts-below-details")})) };
+        })()`);
+        assert.equal(layout.sameFrame, true);
+        assert.equal(layout.wrongPanel, false);
+        if (profile === "mobile") assert.equal(layout.below, true, "Mobile web description must sit below Shorts");
+        await page.evaluate(`document.querySelector('button[aria-label="상세 설명"]').click()`);
+        await page.waitFor(`!document.querySelector(${JSON.stringify(selector)})`);
+      }
       if (profile !== "androidUA") {
         for (const state of [-1, 1, 3, 2, 1, 0]) {
           await sendState(page, {event: "onStateChange", info: state});
