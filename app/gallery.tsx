@@ -1693,18 +1693,6 @@ export function youtubeOriginalUrl(video: { video_id: string; url?: string | nul
   return `https://www.youtube.com/watch?v=${video.video_id}`;
 }
 
-export async function copyTextToClipboard(value: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(value);
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = value;
-    document.body.appendChild(field);
-    field.select();
-    document.execCommand("copy");
-    field.remove();
-  }
-}
 
 export function isFreshUpload(
   video: { date: string | null; published_at?: string | null },
