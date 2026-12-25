@@ -14,7 +14,10 @@
     "playable": true,
     "bucket": "Official",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=6JKKErbCTbA"
+    "url": "https://www.youtube.com/watch?v=6JKKErbCTbA",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-25T00:14:21Z"
   },
   {
     "date": null,
@@ -31,7 +34,10 @@
     "playable": true,
     "bucket": "Official",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=hGaoI7tW_rI"
+    "url": "https://www.youtube.com/watch?v=hGaoI7tW_rI",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-25T00:14:21Z"
   },
   {
     "date": null,
