@@ -99,13 +99,17 @@ class ArchiveSweepTest(unittest.TestCase):
                 f"{row.get('video_id')} {row.get('channel')}",
             )
 
-    def test_the_contents_tables_never_carry_an_operator_title_shape(self):
-        for name in ("contents.json", "youtube_lives.json"):
-            for row in load(name):
-                self.assertFalse(
-                    berriz_source.is_berriz_title(row.get("title")),
-                    f"{name}: {row.get('video_id')} {row.get('title')}",
-                )
+    def test_the_sweep_judges_the_episode_table_only(self):
+        self.assertEqual(berriz_source.EPISODE_FILES, ("videos.json",))
+        self.assertEqual(set(berriz_source.scan(ROOT)), set())
+
+    def test_a_foreign_channels_subbed_cut_stays_in_contents(self):
+        """contents.json archives what other channels publish, episodes or not."""
+        clips = [row for row in load("contents.json")
+                 if berriz_source.foreign_berriz_record(row)]
+        self.assertTrue(clips, "the archive holds KiiiKiiiD subbed cuts of Berriz LIVE")
+        for row in clips:
+            self.assertEqual(row["channel"], "KiiiKiiiD")
 
 
 class CatalogBuildTest(unittest.TestCase):
@@ -138,9 +142,18 @@ class CatalogBuildTest(unittest.TestCase):
         self.assertEqual([item["id"] for item in items], ["D4asTEZuNI8"])
         self.assertEqual(items[0]["type"], "berriz_live")
 
-    def test_the_variety_bypass_never_reaches_the_catalog(self):
+    def test_the_same_reupload_in_contents_is_ordinary_content(self):
+        """Only the episode table makes the operator claim."""
+        clip = {**KIIIKIIID_REUPLOAD, "video_id": "yyyyyyyyyyy", "date": "2026-12-24",
+                "category": "KiiiKiiiD"}
+        items = self.build([], [clip])
+        self.assertEqual([item["id"] for item in items], ["yyyyyyyyyyy"])
+        self.assertEqual(items[0]["type"], "contents")
+        self.assertEqual(items[0]["channel"], "KiiiKiiiD")
+
+    def test_a_variety_labelled_reupload_never_becomes_an_episode(self):
         bypass = {**KIIIKIIID_REUPLOAD, "category": "Variety", "video_id": "bbbbbbbbbbb"}
-        items = self.build([], [bypass])
+        items = self.build([bypass], [])
         self.assertEqual(items, [])
 
     def test_ordinary_contents_are_untouched(self):
@@ -163,6 +176,16 @@ class PruneTest(unittest.TestCase):
             self.assertEqual(removed, {"videos.json": 1})
             kept = json.loads((root / "videos.json").read_text(encoding="utf-8"))
             self.assertEqual([row["video_id"] for row in kept], ["D4asTEZuNI8"])
+
+    def test_prune_leaves_the_contents_table_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clip = {**KIIIKIIID_REUPLOAD, "video_id": "yyyyyyyyyyy", "category": "KiiiKiiiD"}
+            (root / "contents.json").write_text(json.dumps([clip]), encoding="utf-8")
+            (root / "videos.json").write_text(json.dumps([]), encoding="utf-8")
+            self.assertEqual(berriz_source.prune(root), {})
+            kept = json.loads((root / "contents.json").read_text(encoding="utf-8"))
+            self.assertEqual([row["video_id"] for row in kept], ["yyyyyyyyyyy"])
 
 
 if __name__ == "__main__":

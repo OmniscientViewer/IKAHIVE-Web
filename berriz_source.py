@@ -12,6 +12,11 @@ accepted only with the operator channel id. ``UCrc2h8rVQ8reval5l8bYzcw`` is
 authoritative. A record without an id falls back to the operator channel name,
 which is how the rows written before the id was stored stay valid.
 
+Only the episode table is judged. ``contents.json`` is a different claim: it
+archives what other channels publish about our groups, so KiiiKiiiD's own
+subbed cuts of Berriz LIVE (``[SUB] 260706 KiiiKiii Berriz LIVE, ...``) are
+legitimate rows there and must stay.
+
 Run ``python3 berriz_source.py`` for the archive-wide sweep, add ``--prune`` to
 remove the rows it reports.
 """
@@ -38,7 +43,7 @@ OPERATOR_NAMES = frozenset(
 # ``YYMMDD 제목 || 멤버 Berriz Live`` is the operator's own title grammar.
 OPERATOR_TITLE = re.compile(r"^\d{6}\s*.+?\|\|.+$")
 BERRIZ_WORD = re.compile(r"berriz|베리즈", re.IGNORECASE)
-DATASET_FILES = ("videos.json", "contents.json", "youtube_lives.json")
+EPISODE_FILES = ("videos.json",)
 
 
 def _text(value: object) -> str:
@@ -101,9 +106,9 @@ def drop_foreign_berriz(records: list[dict]) -> tuple[list[dict], int]:
 
 
 def scan(root: Path = ROOT) -> dict[str, list[dict]]:
-    """Every foreign Berriz LIVE row in the archive, keyed by the file holding it."""
+    """Every foreign Berriz LIVE episode row, keyed by the file holding it."""
     found: dict[str, list[dict]] = {}
-    for name in DATASET_FILES:
+    for name in EPISODE_FILES:
         path = root / name
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -118,7 +123,7 @@ def scan(root: Path = ROOT) -> dict[str, list[dict]]:
 
 def prune(root: Path = ROOT) -> dict[str, int]:
     removed: dict[str, int] = {}
-    for name in DATASET_FILES:
+    for name in EPISODE_FILES:
         path = root / name
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))

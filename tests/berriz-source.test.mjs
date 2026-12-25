@@ -80,11 +80,17 @@ test("every Berriz LIVE row in the archive names the operator channel", () => {
   assert.equal(catalog.length, videos.length, "the Berriz LIVE tab must keep every real episode");
 });
 
-test("no other table smuggles an operator title shape from another channel", () => {
-  for (const file of ["contents.json", "youtube_lives.json"]) {
-    for (const row of loadJson(file)) {
-      assert.ok(!isBerrizTitle(row.title), `${file}: ${row.video_id} ${row.title}`);
-    }
+test("the Contents archive keeps another channel's subbed cuts", () => {
+  // contents.json archives what other channels publish about our groups, so a
+  // [SUB] ... Berriz LIVE cut from KiiiKiiiD belongs there and is not an episode.
+  const clips = loadJson("contents.json").filter(row => isForeignBerrizRow(row));
+  assert.ok(clips.length > 0, "the archive holds KiiiKiiiD subbed cuts");
+  const catalog = loadJson("catalog.json");
+  for (const clip of clips) {
+    assert.equal(clip.channel, "KiiiKiiiD");
+    const item = catalog.find(entry => entry.id === clip.video_id);
+    assert.ok(item, `${clip.video_id} must stay in the catalog`);
+    assert.notEqual(item.type, "berriz_live");
   }
 });
 
@@ -93,14 +99,24 @@ test("the site catalog drops an injected re-upload and keeps every real episode"
   const contents = loadJson("contents.json");
   const scratch = mkdtempSync(path.join(tmpdir(), "ikahive-berriz-"));
   for (const entry of readdirSync(root)) {
-    if (["node_modules", ".next", ".git", "videos.json", "contents.json", ".agent_tmp"].includes(entry)) continue;
+    // catalog.json is left out so loadCatalog builds from the archive files, which
+    // is the path this test needs to exercise.
+    if (["node_modules", ".next", ".git", "videos.json", "contents.json", "catalog.json", ".agent_tmp"].includes(entry)) continue;
     symlinkSync(path.join(root, entry), path.join(scratch, entry));
   }
   writeFileSync(path.join(scratch, "videos.json"), JSON.stringify([...videos, REUPLOAD]));
-  // The same re-upload re-filed as a Variety contents row is the bypass case.
+  // The same re-upload re-filed as a contents row is ordinary content, not an episode.
   writeFileSync(
     path.join(scratch, "contents.json"),
-    JSON.stringify([...contents, { ...REUPLOAD, video_id: "yyyyyyyyyyy" }]),
+    JSON.stringify([...contents, {
+      ...REUPLOAD,
+      video_id: "yyyyyyyyyyy",
+      group: "KiiiKiii",
+      member: "가을",
+      category: "KiiiKiiiD",
+      published_at: "2026-12-24T20:00:00+09:00",
+      duration: 3600,
+    }]),
   );
 
   const cwd = process.cwd();
@@ -121,15 +137,17 @@ test("the site catalog drops an injected re-upload and keeps every real episode"
     "the re-upload must not become an episode",
   );
   assert.ok(!catalog.some(item => item.id === REUPLOAD.video_id), "the re-upload must not appear at all");
-  assert.ok(!catalog.some(item => item.id === "yyyyyyyyyyy"), "the Variety re-filing must not appear either");
+  const refiled = catalog.find(item => item.id === "yyyyyyyyyyy");
+  assert.ok(refiled, "the contents row must still be archived");
+  assert.equal(refiled.type, "contents", "it must not claim to be an episode");
   assert.ok(catalog.length > contents.length, "ordinary contents must still be in the catalog");
 });
 
 test("the render path and the RSS sync call the guard", () => {
   const catalog = read("app/catalog.ts");
   assert.match(catalog, /import \{ isForeignBerrizRow \} from "\.\/berriz-source"/);
-  assert.equal(catalog.match(/if \(isForeignBerrizRow\(video\)\) continue;/g)?.length, 3,
-    "contents, youtube_lives and videos.json all go through the guard");
+  assert.equal(catalog.match(/if \(isForeignBerrizRow\(video\)\) continue;/g)?.length, 1,
+    "only the episode table goes through the guard");
   const sync = read("app/youtube-sync.ts");
   assert.match(sync, /stored\.filter\(video => !isForeignBerrizRow\(video\)\)/);
   assert.match(sync, /if \(externalId && isOperatorChannel\(externalId\)\) return externalId;/);
@@ -143,14 +161,15 @@ test("every collector applies the same channel rule", () => {
   assert.match(collector, /"channel_id": info\.get\("channel_id"\)/);
   const watcher = read("watch_youtube.py");
   assert.match(watcher, /if owner_id and not is_operator_channel\(owner_id\):/);
-  assert.match(watcher, /if foreign_berriz_record\(record\):/);
-  const radar = read("collect_external.py");
-  assert.match(radar, /if foreign_berriz_record\(record\):/);
-  const api = read("api_records.py");
-  assert.match(api, /if foreign_berriz_record\(record\):/);
+  assert.match(watcher, /if destination == "videos" and foreign_berriz_record\(record\):/);
+  // contents.json archives other channels' clips, so neither the radar nor the
+  // Data API backfill may drop a row for the channel it came from.
+  for (const file of ["collect_external.py", "api_records.py"]) {
+    assert.ok(!read(file).includes("foreign_berriz_record"), `${file} must not judge the channel`);
+  }
   const unified = read("unified.py");
-  assert.equal(unified.match(/blocked_wonyoung_record\(record\) or foreign_berriz_record\(record\)/g)?.length, 3,
-    "contents, youtube_lives and videos.json are filtered when the catalog is built");
+  assert.equal(unified.match(/blocked_wonyoung_record\(record\) or foreign_berriz_record\(record\)/g)?.length, 1,
+    "only the episode table is filtered when the catalog is built");
   assert.match(unified, /kept, foreign = drop_foreign_berriz\(kept\)/);
 });
 

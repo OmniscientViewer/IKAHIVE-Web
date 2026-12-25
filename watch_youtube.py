@@ -800,7 +800,7 @@ def main() -> None:
         if blocked_wonyoung_record(record):
             print(f"skip blocked wonyoung: {record['video_id']} {record['title']}", file=sys.stderr)
             continue
-        if foreign_berriz_record(record):
+        if destination == "videos" and foreign_berriz_record(record):
             print(f"skip foreign berriz: {record['video_id']} {record['title']}", file=sys.stderr)
             continue
         grouped[destination].append(record)

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from berriz_source import foreign_berriz_record
 from classify_contents import apply_bucket
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
@@ -130,7 +129,5 @@ def build_api_record(item: dict) -> dict | None:
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
     if blocked_wonyoung_record(record):
-        return None
-    if foreign_berriz_record(record):
         return None
     return record

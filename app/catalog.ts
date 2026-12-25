@@ -114,13 +114,9 @@ function mapLegacyCatalog(): CatalogItem[] {
     items.push(item);
   };
   for (const video of loadArchiveContents()) {
-    if (isForeignBerrizRow(video)) continue;
     add(fromVideo(video, isShort(video) ? "shorts" : "contents", video.category));
   }
-  for (const video of loadYoutubeLives()) {
-    if (isForeignBerrizRow(video)) continue;
-    add(fromVideo(video, "youtube_live", "Youtube Live"));
-  }
+  for (const video of loadYoutubeLives()) add(fromVideo(video, "youtube_live", "Youtube Live"));
   for (const video of readStoredVideos()) {
     if (isForeignBerrizRow(video)) continue;
     add(fromVideo(video, "berriz_live", "Berriz Live"));
