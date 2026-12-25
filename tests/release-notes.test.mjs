@@ -78,6 +78,53 @@ test("PC sees common and PC sections only", () => {
   assert.equal(scopes.includes("android"), false);
 });
 
+test("every shell that lost the entries claims the removal as common work", () => {
+  const release = notes.releases.find((entry) => entry.period === "2026.12.25");
+  for (const platform of ["pc", "mobile", "android"]) {
+    const labels = sectionsForPlatform(release.sections, platform).flatMap((section) => section.items.map((item) => item.label));
+    assert.ok(labels.includes("YouTube 보기"), `${platform} lost the same button`);
+    assert.ok(labels.includes("좋아요·공유"), `${platform} lost the same entries`);
+  }
+  const youtube = release.sections.flatMap((section) => section.items).find((item) => item.label === "YouTube 보기");
+  assert.equal(release.sections.find((section) => section.items.includes(youtube)).platform, "common");
+});
+
+test("the Shorts original behaves differently on web and in the app", () => {
+  const release = notes.releases.find((entry) => entry.period === "2026.12.24");
+  const item = (platform) =>
+    sectionsForPlatform(release.sections, platform).flatMap((section) => section.items).find((entry) => entry.label === "쇼츠 원본");
+  assert.equal(item("pc"), undefined, "the PC console opens the original inline, not through a note");
+  assert.match(item("mobile").text, /YouTube에서 열립니다/);
+  assert.match(item("android").text, /앱 안에서/);
+});
+
+test("playback recovery is a scope-corrected common feature", () => {
+  const release = notes.releases.find((entry) => entry.period === "2026.12.24");
+  const common = release.sections.find((section) => (section.platform ?? "common") === "common");
+  assert.ok(common.items.some((item) => item.label === "재생 오류"), "PC, mobile web and Android all recover");
+  const pcOnly = release.sections.filter((section) => section.platform === "pc").flatMap((section) => section.items.map((item) => item.label));
+  assert.equal(pcOnly.includes("재생 오류"), false, "recovery is not a PC-only claim");
+});
+
+test("the newest release stays unpublished until every platform ships it", () => {
+  assert.equal(notes.releases[0].period, "2026.12.25");
+  assert.equal(notes.releases[0].pending, true, "pending releases carry the 출시 예정 flag");
+  for (const release of notes.releases.slice(1)) assert.notEqual(release.pending, true);
+});
+
+test("no feature sentence is published twice", () => {
+  const seen = new Map();
+  for (const release of notes.releases) {
+    for (const section of release.sections) {
+      for (const item of section.items) {
+        const key = `${item.label}::${item.text}`;
+        assert.equal(seen.has(key), false, `duplicate note: ${key}`);
+        seen.set(key, release.period);
+      }
+    }
+  }
+});
+
 test("mobile web never claims a PC-only change and keeps its own", () => {
   const release = notes.releases.find((entry) => entry.period === "2026.12.24");
   const shown = sectionsForPlatform(release.sections, "mobile");

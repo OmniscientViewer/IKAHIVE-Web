@@ -16,6 +16,8 @@ export type ReleaseNote = {
   version: string;
   title: string;
   period: string;
+  /** True until the release is live on every platform it names. */
+  pending?: boolean;
   sections: ReleaseNoteSection[];
 };
 

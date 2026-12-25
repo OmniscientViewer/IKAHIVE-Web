@@ -94,6 +94,11 @@ export function ReleaseNotesModal({
             {releases.map((release) => (
               <article key={`${release.version}-${release.period}-${release.title}`} className="mt-6 first:mt-0">
                 <h3 className="text-[13px] font-semibold text-[var(--text)]">📅 {release.title || release.period}</h3>
+                {release.pending ? (
+                  <span className="mt-1 inline-flex items-center rounded-full border border-amber-200/40 bg-amber-300/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-amber-100">
+                    출시 예정
+                  </span>
+                ) : null}
                 {sectionsForPlatform(release.sections, platform).map((section) => (
                   <div key={`${release.version}-${section.heading || "items"}`} className="mt-2">
                     {section.heading ? (

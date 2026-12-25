@@ -66,6 +66,22 @@ test("web shorts use one native playback UI and only Android retains the legacy 
   assert.match(player, /playbackError !== null \?/);
 });
 
+test("playback recovery retries everywhere and leaves for YouTube only when the video still exists", () => {
+  assert.match(player, /const RECOVERABLE_PLAYBACK_ERRORS = new Set\(\[2, 5, 101, 150\]\)/);
+  const start = player.indexOf("{playbackError !== null ?");
+  const overlay = player.slice(start, player.indexOf("{useLegacyShortsOverlay ? (", start));
+  assert.match(overlay, /다시 시도/, "retry is always offered after a failure");
+  assert.match(overlay, /\{RECOVERABLE_PLAYBACK_ERRORS\.has\(playbackError\) \? \(\s*<a[\s\S]*?YouTube에서 보기/, "the original link is gated by the error code");
+  assert.match(overlay, /playbackError === 100 \? "영상을 찾을 수 없습니다\."/, "a removed video is reported as missing");
+  assert.match(player, /if \(state === 1\) \{\s*setPlaybackError\(null\)/, "normal playback clears the overlay");
+});
+
+test("the mobile shell drives the same player component as the PC console", () => {
+  assert.match(gallery, /const modalPlayer = playing \? \(\s*<IkahiveUniversalPlayer/);
+  assert.match(gallery, /modalPlayer=\{modalPlayer\}/, "the mobile shell receives that player");
+  assert.match(mobile, /modalPlayer: ReactNode;/);
+});
+
 test("shorts original YouTube link sits with description keywords on PC and mobile web", () => {
   assert.match(gallery, /function ShortsYoutubeLink\(/);
   assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
