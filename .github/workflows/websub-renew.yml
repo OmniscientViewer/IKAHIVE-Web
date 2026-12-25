@@ -3,8 +3,6 @@ name: WebSub renew
 on:
   schedule:
     - cron: "0 3 * * *"
-  push:
-    branches: [feat/auto-ops-stabilization]
   workflow_dispatch:
 
 permissions:

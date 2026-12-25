@@ -18,12 +18,16 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HUB_URL = "https://pubsubhubbub.appspot.com/subscribe"
+# Vercel redirects the apex to this host with a 308, and a hub rejects that, so
+# the callback has to be named with the host that answers directly.
+CANONICAL_HOST = "www.ikahive.kr"
 TOPIC = "https://www.youtube.com/xml/feeds/videos.xml?channel_id={channel_id}"
 ROOT = Path(__file__).resolve().parent
 CHANNELS_PATH = ROOT / "data" / "youtube-channels.json"
@@ -122,7 +126,14 @@ def post(body: bytes, opener=urllib.request.urlopen, timeout: int = 20) -> int:
         return response.status
 
 
-def verify_callback(callback: str, verify_token: str = "", timeout: int = 20) -> dict:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """The hub treats a redirect as a failed verification, so we must too."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D102
+        return None
+
+
+def verify_callback(callback: str, verify_token: str = "", timeout: int = 20, opener=None) -> dict:
     """Ask our own endpoint to echo a challenge, exactly as the hub will."""
     challenge = f"ikahive-{int(now_utc().timestamp())}"
     query = urllib.parse.urlencode({
@@ -133,13 +144,21 @@ def verify_callback(callback: str, verify_token: str = "", timeout: int = 20) ->
     })
     url = f"{callback}{'&' if '?' in callback else '?'}{query}"
     request = urllib.request.Request(url, headers={"User-Agent": "IKAHIVE-WebSub"})
+    opener = opener or urllib.request.build_opener(_NoRedirect)
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with opener.open(request, timeout=timeout) as response:
             body = response.read().decode("utf-8", "replace").strip()
             status = response.status
+            location = response.headers.get("Location") if hasattr(response, "headers") else None
+    except urllib.error.HTTPError as error:
+        # A 3xx lands here: the hub will not follow it, so the lease would fail.
+        location = error.headers.get("Location") if error.headers else None
+        return {"ok": False, "status": error.code, "redirect": location, "url": callback,
+                "error": f"callback answered {error.code}" + (f" -> {location}" if location else "")}
     except Exception as error:  # noqa: BLE001 - the caller reports the reason
         return {"ok": False, "error": str(error), "url": callback}
-    return {"ok": status == 200 and body == challenge, "status": status, "echo": body[:60], "url": callback}
+    return {"ok": status == 200 and body == challenge, "status": status, "echo": body[:60],
+            "redirect": location, "url": callback}
 
 
 def main(argv=None) -> int:
@@ -164,6 +183,8 @@ def main(argv=None) -> int:
             print("WEBSUB_CALLBACK_URL must be a public https URL", file=sys.stderr)
             return 2
         result = verify_callback(callback, verify_token)
+        if result.get("redirect"):
+            result["hint"] = f"use https://{CANONICAL_HOST}/api/youtube-hub; the apex answers with a redirect"
         print(json.dumps(result, ensure_ascii=False))
         return 0 if result.get("ok") else 1
 

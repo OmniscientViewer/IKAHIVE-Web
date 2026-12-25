@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -9,9 +10,10 @@ import websub
 
 
 class FakeResponse:
-    def __init__(self, status, body=""):
+    def __init__(self, status, body="", headers=None):
         self.status = status
         self._body = body.encode("utf-8")
+        self.headers = headers or {}
 
     def read(self):
         return self._body
@@ -21,6 +23,31 @@ class FakeResponse:
 
     def __exit__(self, *args):
         return False
+
+
+class EchoOpener:
+    """Answers like the live route: echoes whatever challenge it was sent."""
+
+    def __init__(self):
+        self.url = None
+
+    def open(self, request, timeout=0):
+        self.url = request.full_url
+        challenge = request.full_url.split("hub.challenge=")[1].split("&")[0]
+        return FakeResponse(200, challenge)
+
+
+class FakeOpener:
+    def __init__(self, response=None, error=None):
+        self.response = response
+        self.error = error
+        self.url = None
+
+    def open(self, request, timeout=0):
+        self.url = request.full_url
+        if self.error:
+            raise self.error
+        return self.response
 
 
 class LeaseTest(unittest.TestCase):
@@ -75,31 +102,31 @@ class LeaseTest(unittest.TestCase):
 
 
 class CallbackTest(unittest.TestCase):
+    def challenge_of(self, url: str) -> str:
+        return url.split("hub.challenge=")[1].split("&")[0]
+
     def test_echo_means_the_callback_works(self):
-        seen = {}
-
-        def opener(request, timeout=0):
-            seen["url"] = request.full_url
-            challenge = request.full_url.split("hub.challenge=")[1].split("&")[0]
-            return FakeResponse(200, challenge)
-
-        original = websub.urllib.request.urlopen
-        websub.urllib.request.urlopen = opener
-        try:
-            result = websub.verify_callback("https://ikahive.kr/api/youtube-hub")
-        finally:
-            websub.urllib.request.urlopen = original
-        self.assertTrue(result["ok"])
-        self.assertIn("hub.topic=", seen["url"])
+        opener = EchoOpener()
+        result = websub.verify_callback("https://www.ikahive.kr/api/youtube-hub", opener=opener)
+        self.assertTrue(result["ok"], result)
+        self.assertIn("hub.topic=", opener.url)
 
     def test_wrong_echo_fails(self):
-        original = websub.urllib.request.urlopen
-        websub.urllib.request.urlopen = lambda request, timeout=0: FakeResponse(200, "not-the-challenge")
-        try:
-            result = websub.verify_callback("https://ikahive.kr/api/youtube-hub")
-        finally:
-            websub.urllib.request.urlopen = original
+        opener = FakeOpener(response=FakeResponse(200, "not-the-challenge"))
+        result = websub.verify_callback("https://www.ikahive.kr/api/youtube-hub", opener=opener)
         self.assertFalse(result["ok"])
+
+    def test_a_redirect_is_a_failure(self):
+        # The live apex answers 308 to https://www.ikahive.kr; a hub rejects that.
+        error = urllib.error.HTTPError(
+            "https://ikahive.kr/api/youtube-hub", 308, "Permanent Redirect",
+            {"Location": "https://www.ikahive.kr/api/youtube-hub"}, None,
+        )
+        opener = FakeOpener(error=error)
+        result = websub.verify_callback("https://ikahive.kr/api/youtube-hub", opener=opener)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["status"], 308)
+        self.assertIn("www.ikahive.kr", result["redirect"])
 
 
 if __name__ == "__main__":
