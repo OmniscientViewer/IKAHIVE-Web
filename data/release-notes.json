@@ -1,11 +1,27 @@
 {
   "status": {
-    "archive_count": 6290,
-    "updated_at": "2026-12-25T23:05:32+09:00",
+    "archive_count": 6293,
+    "updated_at": "2026-12-26T00:27:35+09:00",
     "auto_sync": "24H Auto-Sync Active",
-    "pending_added": 118
+    "pending_added": 0
   },
   "releases": [
+    {
+      "version": "auto",
+      "title": "자동 수집 업데이트 (2026.12.26)",
+      "period": "2026.12.26",
+      "sections": [
+        {
+          "heading": "[Major Updates · 주요 업데이트]",
+          "items": [
+            {
+              "label": "2026.12.26",
+              "text": "신규 영상·라이브 121편을 자동 수집해 총 아카이빙 6293편으로 반영."
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "2026.12.25",
       "title": "2026.12.25 공통 정보·기능 통일 (PC · 모바일 웹 · Android)",
