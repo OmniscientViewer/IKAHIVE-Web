@@ -95,12 +95,24 @@ def enqueue(entries, source: str, reason: str = "") -> int:
             "first_seen": iso_now(),
             "last_seen": iso_now(),
             "attempts": 0,
+            "state": "pending",
             "source": source,
             "reason": reason,
         }
         added += 1
     save_queue(list(queue.values()))
     return added
+
+
+def prune(known_ids) -> int:
+    """Drop ids that reached the archive by another path. Nothing else is lost."""
+    known = {str(video_id) for video_id in known_ids}
+    queue = load_queue()
+    remaining = [item for item in queue if item["video_id"] not in known]
+    removed = len(queue) - len(remaining)
+    if removed:
+        save_queue(remaining)
+    return removed
 
 
 def drain(client, budget: int = 100, contents=None, dry_run: bool = False,
@@ -181,6 +193,7 @@ def drain(client, budget: int = 100, contents=None, dry_run: bool = False,
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--status", action="store_true")
+    parser.add_argument("--prune", action="store_true", help="drop ids already in the archive")
     parser.add_argument("--drain", action="store_true")
     parser.add_argument("--enqueue-json", help="JSON array of {video_id,title,channel} to queue")
     parser.add_argument("--source", default="manual")
@@ -207,6 +220,10 @@ def main(argv=None) -> int:
         stats = drain(client, budget=args.budget, dry_run=args.dry_run,
                       min_interval_minutes=args.min_interval)
         print(json.dumps(stats, ensure_ascii=False))
+        return 0
+    if args.prune:
+        records = load_records(CONTENTS_PATH)
+        print(json.dumps({"pruned": prune([record.get("video_id") for record in records])}, ensure_ascii=False))
         return 0
     queue = load_queue()
     states = {}

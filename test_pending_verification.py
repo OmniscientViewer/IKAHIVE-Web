@@ -87,6 +87,11 @@ class PendingVerificationTest(unittest.TestCase):
         self.assertEqual(stats["skipped_known"], 1)
         self.assertEqual(stats["added"], 0)
 
+    def test_prune_drops_only_archived_ids(self):
+        pending.enqueue([{"video_id": "aaaaaaaaaaa"}, {"video_id": "bbbbbbbbbbb"}], "test")
+        self.assertEqual(pending.prune(["aaaaaaaaaaa"]), 1)
+        self.assertEqual([item["video_id"] for item in pending.load_queue()], ["bbbbbbbbbbb"])
+
     def test_budget_caps_the_number_of_calls(self):
         ids = [{"video_id": f"{index:011d}"} for index in range(120)]
         pending.enqueue(ids, "test")
