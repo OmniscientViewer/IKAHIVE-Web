@@ -13,6 +13,10 @@ async function openHome(page, profile) {
     await emulate(page, { width: 390, height: 844, mobile: true, userAgent: UA.mobile });
   }
   await page.goto(BASE);
+  if (profile === "mobile") {
+    await page.waitFor("Boolean(document.querySelector('[data-mobile-app-guide]'))", 30000);
+    await page.evaluate("document.querySelector('a[href=\"/?view=archive\"]').click()");
+  }
   await page.waitFor("Boolean(document.querySelector('[role=tab][data-tab=contents]'))", 30000);
   await page.waitFor(
     "Boolean(document.querySelector('.video-card, .archive-list-card, .mobile-shell, [data-tab=awards]'))",

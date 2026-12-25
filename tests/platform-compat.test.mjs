@@ -1,4 +1,5 @@
 import test from "node:test";
+import { shouldShowAppGuide } from "../app/mobile-web-policy.ts";
 import assert from "node:assert/strict";
 import { detectAndroidApp, detectPhoneView, watchPlatform, watchLandscape, watchElementSize } from "../app/platform.ts";
 import { readStoredText, writeStoredText, readStoredJson, writeStoredJson, storedStrings, storedTimestamps, storedProgress, newLocalId } from "../app/browser-storage.ts";
@@ -195,4 +196,15 @@ test("duplicate overlay cleanup cannot unlock another active overlay", () => {
     stopTwo();
     assert.equal(document.body.style.overflow,"");
   } finally { if (previous === undefined) delete globalThis.document; else globalThis.document = previous; }
+});
+
+test("mobile browser homepage shows app guide without blocking web archive, deep links, PC or Android app", () => {
+  assert.equal(shouldShowAppGuide("Mozilla Android Mobile", {}), true);
+  assert.equal(shouldShowAppGuide("iPhone Mobile Safari", {}), true);
+  assert.equal(shouldShowAppGuide("Mozilla Chrome Windows", {}), false);
+  assert.equal(shouldShowAppGuide("Mozilla Android Mobile IKAHIVE-Android/2.0", {}), false);
+  assert.equal(shouldShowAppGuide("Mozilla Android Mobile IKAHIVE-NEXT/0.9.24", {}), false);
+  assert.equal(shouldShowAppGuide("Mozilla Android Mobile", {view:"archive"}), false);
+  assert.equal(shouldShowAppGuide("Mozilla Android Mobile", {v:"abcdefghijk"}), false);
+  assert.equal(shouldShowAppGuide("Mozilla Android Mobile", {tab:"shorts"}), false);
 });

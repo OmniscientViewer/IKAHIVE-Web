@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { cache } from "react";
+import { headers } from "next/headers";
+import { shouldShowAppGuide } from "./mobile-web-policy";
 import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
@@ -128,11 +130,29 @@ export default async function HomePage({
     year?: string | string[];
     q?: string | string[];
     channel?: string | string[];
+    view?: string | string[];
   }>;
 }) {
+  const params = await searchParams;
+  const userAgent = (await headers()).get("user-agent") ?? "";
+  if (shouldShowAppGuide(userAgent, params)) {
+    return (
+      <main data-mobile-app-guide className="mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-6 px-6 py-10">
+        <header>
+          <h1 className="text-3xl font-bold tracking-tight">IKAHIVE</h1>
+          <p className="mt-2 text-sm text-slate-400">IVE · KiiiKiii Archiving</p>
+        </header>
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h2 className="text-lg font-semibold">모바일 서비스 안내</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">모바일 전용 웹의 신규 개발을 종료합니다. Android 앱과 PC 웹은 계속 운영됩니다.</p>
+          <a href="/download" className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-[#bca4f4] px-4 font-semibold text-[#141023]">Android 앱 안내</a>
+          <a href="/?view=archive" className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-4 text-sm">기존 웹에서 계속 열람</a>
+        </section>
+      </main>
+    );
+  }
   const { catalog, videos, contents, youtubeLives } = await loadHomeArchive();
   const notices = catalogNotices(catalog);
-  const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);
   const initialTab = tabFromParams(params.tab);
   const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives, ...notices]);
