@@ -18,7 +18,7 @@ def search_payload(*video_ids: str) -> dict:
     return {"items": [
         {"id": {"videoId": video_id},
          "snippet": {"title": f"IVE stage {video_id}", "channelTitle": "SBSKPOP",
-                     "channelId": "UC1", "description": "", "publishedAt": "2026-12-25T00:00:00Z"}}
+                     "channelId": "UCS_hnpJLQTvBkqALgapi_4g", "description": "", "publishedAt": "2026-12-25T00:00:00Z"}}
         for video_id in video_ids
     ]}
 

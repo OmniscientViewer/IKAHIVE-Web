@@ -36,6 +36,7 @@ class DateContractTest(unittest.TestCase):
         item = {
             "id": "aaaaaaaaaaa",
             "snippet": {"title": "IVE 아이브 'REBEL HEART'", "channelTitle": "IVE",
+                        "channelId": "UC-Fnix71vRP64WXeo0ikd0Q",
                         "description": "#IVE", "publishedAt": "2026-12-24T15:30:00Z"},
             "contentDetails": {"duration": "PT3M12S"},
             "status": {"privacyStatus": "public"},

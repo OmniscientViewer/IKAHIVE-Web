@@ -20,8 +20,10 @@ from pathlib import Path
 
 import yt_dlp
 
+import channel_registry
 from classify_contents import apply_bucket
 import identity
+import quarantine
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
 from crosscheck import apply_crosscheck
@@ -518,6 +520,12 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         or candidate.get("channel")
         or ""
     )
+    channel_id = str(
+        details.get("channelId")
+        or micro.get("ownerChannelId")
+        or candidate.get("channel_id")
+        or ""
+    ).strip()
     verdict = detection(title, description, channel)
     if not passes_filter(title, description, channel):
         if verdict.status == identity.PENDING:
@@ -526,6 +534,16 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         return None
     group = verdict.group
     if not group:
+        return None
+    if not channel_id:
+        # The player hid the owner, so the Data API has to settle it before this
+        # row may be published; the pending queue keeps it until then.
+        identity.note_pending(candidate["video_id"], title, channel, description=description,
+                              source="collect_external", verdict=verdict)
+        return None
+    if not channel_registry.is_publishable(channel_id):
+        quarantine.hold_video(candidate["video_id"], channel_registry.quarantine_reason(channel_id),
+                              channel_id=channel_id, channel=channel, source="collect_external", title=title)
         return None
     published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or "")
     if not published or not description or not channel:
@@ -560,9 +578,11 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         "title": title,
         "member": format_members(members),
         "group": ", ".join(groups),
-        "category": channel or "Official",
+        "category": channel_registry.label_of(channel_id, channel) or channel,
         "channel": channel,
         "video_id": video_id,
+        "channel_id": channel_id,
+        "source_kind": channel_registry.classify(channel_id),
         "duration": duration_seconds(details, candidate.get("duration")),
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,

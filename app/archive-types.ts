@@ -36,6 +36,8 @@ export type BerrizLiveBucket = "all" | "solo" | "unit" | "voice";
 export type ContentVideo = Video & {
   category: string;
   bucket?: string | null;
+  /** "official" or "external", decided by the uploader's channel id. */
+  source_kind?: string | null;
 };
 
 export type NoticePost = {

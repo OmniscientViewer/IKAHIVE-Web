@@ -22,7 +22,7 @@ def video_item(video_id: str, *, title: str, channel: str = "SBS Entertainment",
                privacy: str = "public", description: str = "2026 SBS 가요대전") -> dict:
     return {
         "id": video_id,
-        "snippet": {"title": title, "channelTitle": channel, "channelId": "UC1",
+        "snippet": {"title": title, "channelTitle": channel, "channelId": "UCmjNKt6kITwaZTqvWuaSPLg",
                     "description": description, "publishedAt": published},
         "contentDetails": {"duration": duration},
         "status": {"privacyStatus": privacy},
@@ -303,7 +303,7 @@ class BackfillReserveTest(CollectorTestCase):
                             search_items=[{"id": {"videoId": "NEWVIDEO001"},
                                            "snippet": {"title": item["snippet"]["title"],
                                                        "channelTitle": "SBS Entertainment",
-                                                       "channelId": "UC1",
+                                                       "channelId": "UCmjNKt6kITwaZTqvWuaSPLg",
                                                        "publishedAt": "2026-12-24T15:00:00Z"}}],
                             budget=300)
         collector = api_collect.Collector(client)

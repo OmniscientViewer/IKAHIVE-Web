@@ -10,6 +10,7 @@ def api_item(video_id: str, title: str, published: str = "2026-12-24T15:30:00Z")
     return {
         "id": video_id,
         "snippet": {"title": title, "channelTitle": "SBSKPOP X INKIGAYO",
+                    "channelId": "UCS_hnpJLQTvBkqALgapi_4g",
                     "description": "#IVE", "publishedAt": published},
         "contentDetails": {"duration": "PT3M12S"},
         "status": {"privacyStatus": "public"},
