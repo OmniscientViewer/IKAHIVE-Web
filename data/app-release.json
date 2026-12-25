@@ -2,13 +2,14 @@
   "status": "approved",
   "version": "1.0.0",
   "released_at": "2026-12-25",
-  "size_bytes": 12620138,
-  "sha256": "0a625d11ac4b4e95902d0670b1aa6bf6dbb7b3f5179365f6ea8f04af21a47689",
+  "size_bytes": 12621026,
+  "sha256": "c46f1407527d19c86e8709236d4fb5af65e9fa44754e0b17b8dbb7ee4511e87d",
   "url": "https://ikahive.kr/downloads/IKAHIVE-Android-1.0.0.apk",
   "highlights": [
+    "실행할 때마다 운영 사이트의 최신 아카이브를 확인해, 앱을 다시 설치하지 않아도 새 영상이 반영됩니다.",
     "베리즈 라이브는 운영 채널 아카이브만 표시됩니다.",
     "다른 채널의 베리즈 전체·자막·편집·분할·쇼츠 버전은 모든 목록에서 제외됩니다.",
-    "영상 6,102개를 담았습니다."
+    "기존 앱 위에 그대로 덮어 설치되는 빌드입니다(versionCode 53)."
   ],
   "note_ko": "정식 1.0.0 버전입니다. 기존 앱 위에 덮어 설치됩니다."
 }
