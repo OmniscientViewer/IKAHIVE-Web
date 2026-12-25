@@ -1,5 +1,57 @@
 [
   {
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T08:01:37Z",
+    "title": "[#2026MAMA] izna | ALL MOMENTS",
+    "member": null,
+    "group": "KiiiKiii",
+    "category": "Mnet K-POP",
+    "channel": "Mnet K-POP",
+    "video_id": "bhRDxPE28Zc",
+    "duration": 719,
+    "thumbnail_url": "https://i.ytimg.com/vi/bhRDxPE28Zc/hqdefault.jpg",
+    "description": "izna's all moments at 2026 MAMA AWARDS ✨\n\n00:04 Red Carpet\n03:34 izna X KiiiKiii - The Boys + 라비앙로즈(La Vie en Rose)\n05:01 izna X KiiiKiii - METRONOME (MAMA Ver.)\n07:29 아이오아이 (나영, 유정, 전소미) X izna X KiiiKiii - 갑자기\n\n\nMOVE THE STARS,\nA MUSIC INTERSTELLAR\n2026 MAMA AWARDS\n\n#MAMAAWARDS #2026MAMAAWARDS",
+    "description_hashtags": [
+      "#2026MAMA",
+      "#MAMAAWARDS",
+      "#2026MAMAAWARDS"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-25T06:00:57Z",
+    "bucket": "Concert",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=bhRDxPE28Zc"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "이서 (IVE) x 규진 (NMIXX) x 미나미 (RESCENE) - 주문 - MIROTIC (원곡: 동방신기) (2008) #2026SBS가요대전",
+    "member": "이서",
+    "group": "IVE",
+    "category": "IVE SPECIAL CLIP",
+    "video_id": "WHBO5jQANlc",
+    "duration": 168,
+    "thumbnail_url": "https://i.ytimg.com/vi/WHBO5jQANlc/hqdefault.jpg",
+    "description": "#2026SBS가요대전 #리센느 #rescene #아이브 #ive #엔믹스 #nmixx\n\n예　능 | 2026 SBS 가요대전 30th\n녹    화 | 12월 24일 [목] ~ 12월 25일 [금] 일산 킨텍스\n본방송 | 12월 24일 [목] 오후 4시 30분, 12월 25일 [금] 오후 5시 30분\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📌 추천 콘텐츠 보러가기!\n\n스브스엔터:    / @sbsenter.official  \n스브스드라마:     / @sbsdrama.official  \nSBS Story:    / @sbsstory.official  \n달리:    / @sbs_dali   \n우와비:    / sbswowvideo  \n애니멀봐:    / @sbsanimal  \n빽드:    / @bbackd  \n빽능:    / @bbackent  \n\n📌 공식 홈페이지: https://www.sbs.co.kr/\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nCopyright Ⓒ SBS. All rights reserved. 무단 전재, 재배포 및 AI학습 이용 금지",
+    "description_hashtags": [
+      "#2026SBS가요대전",
+      "#리센느",
+      "#rescene",
+      "#아이브",
+      "#ive",
+      "#엔믹스",
+      "#nmixx"
+    ],
+    "channel": "SBS Entertainment",
+    "bucket": "Concert",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WHBO5jQANlc",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-25T06:00:56Z"
+  },
+  {
     "date": "2026-12-25",
     "published_at": "2026-12-25T01:00:36Z",
     "title": "[2026 TMA] 키키축제... 영원히...",
