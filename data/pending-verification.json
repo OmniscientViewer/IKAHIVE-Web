@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T06:01:00Z",
+ "updated_at": "2026-12-25T07:20:21Z",
  "count": 208,
  "items": [
   {
@@ -9,10 +9,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "WpxpzAcLeUU",
@@ -21,10 +21,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "WrBEvDwMAV0",
@@ -33,10 +33,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "XKe106WAyYg",
@@ -45,10 +45,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "XM72dORQ4Y8",
@@ -57,10 +57,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "XTbYKHR--H4",
@@ -69,10 +69,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "YGautMvl7bQ",
@@ -81,10 +81,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "YLr9eLn2QwU",
@@ -93,10 +93,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "YP66gknUniQ",
@@ -105,10 +105,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "YxMKlpgv5Po",
@@ -117,10 +117,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ZIi9I4G7Lok",
@@ -129,10 +129,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ZpQOQdyH2KQ",
@@ -141,10 +141,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_5eQHs4Y0aU",
@@ -153,10 +153,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_5lNpOMKWtU",
@@ -165,10 +165,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_E9ZHH9R7o4",
@@ -177,10 +177,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_I42IDSvk5o",
@@ -189,10 +189,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_riA1c3V3mg",
@@ -201,10 +201,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_suHjKhAFDg",
@@ -213,10 +213,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "_wIr16sxqNg",
@@ -225,10 +225,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "aUK7dh5ITYs",
@@ -237,10 +237,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "aUgaXs3F62M",
@@ -249,10 +249,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "aUkcCFyOnwg",
@@ -261,10 +261,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "adpnAn0IbM4",
@@ -273,10 +273,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "b2tM4bt4v24",
@@ -285,10 +285,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "b34zCT9PiOA",
@@ -297,10 +297,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "b7-yE9xAWgg",
@@ -309,10 +309,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "bI3iwAffRE0",
@@ -321,10 +321,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "bN62P4ufxQQ",
@@ -333,10 +333,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "bTbpXTCas40",
@@ -345,10 +345,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "bapXTmgjitc",
@@ -357,10 +357,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:57Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "biFqFHsuFEo",
@@ -369,10 +369,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "bkmh-2hB8Qc",
@@ -381,10 +381,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "btvCJ_MqKeY",
@@ -393,10 +393,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "c07pqLxYttM",
@@ -405,10 +405,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "c0p-04Lvap4",
@@ -417,10 +417,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "c4hb0541Rps",
@@ -429,10 +429,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "cM7XFBBPtps",
@@ -441,10 +441,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "cZdPSFYaXzA",
@@ -453,10 +453,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ceGXF7zTk1Y",
@@ -465,10 +465,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ciN87rw4IN8",
@@ -477,10 +477,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "cxhM_vshYIk",
@@ -489,10 +489,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "dGCQce7S7o8",
@@ -501,10 +501,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "dVYHKW1faLQ",
@@ -513,10 +513,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "dfoVHgCziHU",
@@ -525,10 +525,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "djML5JW7a6o",
@@ -537,10 +537,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "dnBJkoO0dIY",
@@ -549,10 +549,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "drZWTRuu0O0",
@@ -561,10 +561,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "dzzr9ZukNwA",
@@ -573,10 +573,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "e0qFfPwyXJY",
@@ -585,10 +585,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "eDctxMxWXRE",
@@ -597,10 +597,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "eLUhkyQm2UA",
@@ -609,10 +609,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ePb8LTw2UTc",
@@ -621,10 +621,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "eaNfjCvDiHY",
@@ -633,10 +633,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ef-Ps1bxlSo",
@@ -645,10 +645,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "elMi0Fei_KI",
@@ -657,10 +657,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "emCE-p5fDc0",
@@ -669,10 +669,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "esSEA6yqLcg",
@@ -681,10 +681,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "f2LpX7fkNFo",
@@ -693,10 +693,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "f9LbbxIJPLo",
@@ -705,10 +705,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fIbSx-htVQA",
@@ -717,10 +717,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fOY8xCFTKac",
@@ -729,10 +729,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fXUGOntmedM",
@@ -741,10 +741,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fZU0fJOQu7o",
@@ -753,10 +753,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "faPLy3Ki3K4",
@@ -765,10 +765,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fe6nlbAibS0",
@@ -777,10 +777,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fgEk5FQCUsw",
@@ -789,10 +789,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "fsWCQ74YejY",
@@ -801,10 +801,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "g4eTiRwkv5E",
@@ -813,10 +813,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "g50TUYlMOJk",
@@ -825,10 +825,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "gXmjU42H2eQ",
@@ -837,10 +837,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "gbkeAU4A91M",
@@ -849,10 +849,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "gnaaQYEZGcQ",
@@ -861,10 +861,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "gqVNaKiGIJY",
@@ -873,10 +873,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "gx6BjZYMtws",
@@ -885,10 +885,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "hmF8U9s0JLc",
@@ -897,10 +897,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "hx7gf_iUf2c",
@@ -909,10 +909,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "iJWmDOh2nqs",
@@ -921,10 +921,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "iLwY9RooHkA",
@@ -933,10 +933,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "iPcev3CDMmk",
@@ -945,10 +945,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "iSUjBhF_HSU",
@@ -957,10 +957,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "iVfhfm5guhg",
@@ -969,10 +969,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "iY1sYCi_NSw",
@@ -981,10 +981,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "icHbi3jUOCw",
@@ -993,10 +993,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ijd22LLpFqM",
@@ -1005,10 +1005,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ilb4_GTA4GY",
@@ -1017,10 +1017,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ilpLqhHe_iI",
@@ -1029,10 +1029,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "ixu96J7PNg0",
@@ -1041,10 +1041,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "izt5p6dgypw",
@@ -1053,10 +1053,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "j5ouTW1E2TE",
@@ -1065,10 +1065,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "j9J_M0C_O74",
@@ -1077,10 +1077,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "jAjpIpM2qNA",
@@ -1089,10 +1089,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "jAwIsFGWmnM",
@@ -1101,10 +1101,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "jQxzOURZsao",
@@ -1113,10 +1113,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "jrpSCNj6GYs",
@@ -1125,10 +1125,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "jsqAnqOOR5U",
@@ -1137,10 +1137,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "k2zPE_f0XF4",
@@ -1149,10 +1149,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "k3xS6y6zoZA",
@@ -1161,10 +1161,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "k75DDPwXzJk",
@@ -1173,10 +1173,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "k9z0fU2cMdQ",
@@ -1185,10 +1185,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 1,
+   "attempts": 2,
    "source": "audit-2026-12-25",
    "reason": "filtered",
-   "checked_at": "2026-12-25T06:00:58Z"
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "kFUSQpUmT-Y",
@@ -1197,9 +1197,10 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 0,
+   "attempts": 1,
    "source": "audit-2026-12-25",
-   "reason": "unverified-metadata"
+   "reason": "filtered",
+   "checked_at": "2026-12-25T07:20:21Z"
   },
   {
    "video_id": "kOmGFPf2cnc",
@@ -2390,5 +2391,5 @@
    "reason": "unverified-metadata"
   }
  ],
- "last_drain_at": "2026-12-25T06:01:00Z"
+ "last_drain_at": "2026-12-25T07:20:21Z"
 }
