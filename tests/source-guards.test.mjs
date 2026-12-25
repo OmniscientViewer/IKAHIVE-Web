@@ -72,7 +72,9 @@ test("shorts original YouTube link sits with description keywords on PC and mobi
   assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
   assert.match(mobile, /\{tagButtons\}\{playlistButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
-  assert.match(mobile, /shorts-action-rail[^"]*"[^>]*>\s*\{androidApp \? \(\s*<a/);
+  // No self-made YouTube view button anywhere: the rail starts with the detail toggle.
+  assert.doesNotMatch(mobile, /youtube-logo-btn/);
+  assert.match(mobile, /shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2\.5"[\s\S]{0,400}aria-label="상세 설명"/);
 });
 
 test("shorts always use the portrait layout regardless of title or saved PC wide preference", () => {
@@ -126,4 +128,16 @@ test("the collector keeps the Data API first and the scraper as a fallback", () 
   assert.match(collector, /class Collector/);
   assert.match(collector, /def backfill/);
   assert.match(collector, /YOUTUBE_API_KEY is not set; API discovery skipped/);
+});
+
+test("self-made like, share and YouTube view entry points stay removed on web", () => {
+  for (const source of [gallery, mobile]) {
+    assert.doesNotMatch(source, /aria-label="좋아요"/);
+    assert.doesNotMatch(source, /aria-label="링크 복사"/);
+    assert.doesNotMatch(source, /archive-favorites/);
+    assert.doesNotMatch(source, /toggleFavorite|favoriteSet|onFavorites/);
+  }
+  // Only the short-original bridge and notice source links may reach YouTube.
+  assert.doesNotMatch(gallery, /youtube\.com\/watch\?v=\$\{playing\.video_id\}/);
+  assert.match(gallery, /function ShortsYoutubeLink\(/);
 });

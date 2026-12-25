@@ -153,7 +153,6 @@ export function sectionListTitle(section: SectionTab) {
 
 type ProgressMap = Record<string, { time: number; duration: number }>;
 
-const FAVORITES_KEY = "archive-favorites";
 const WATCH_LATER_KEY = "archive-watch-later";
 const PROGRESS_KEY = "archive-progress";
 const RECENT_KEY = "archive-recent";
@@ -759,20 +758,6 @@ export function PlayerInfoPanel({
   }
 
   if (slim || variant === "watch") {
-    const youtubeLink = (
-      <a
-        href={`https://www.youtube.com/watch?v=${video.video_id}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        title="YouTube에서 보기"
-        aria-label="YouTube에서 보기"
-        className="inline-flex items-center"
-        onClick={(event) => event.stopPropagation()}
-        onPointerDown={(event) => event.stopPropagation()}
-      >
-        <YoutubePlayMark />
-      </a>
-    );
     const descriptionBlock = description ? (
       <PlayerDetails key={video.video_id} text={description} hashtags={hashtags} youtube onSeek={onSeek} />
     ) : (
@@ -796,7 +781,6 @@ export function PlayerInfoPanel({
               {duration}
             </span>
           ) : null}
-          {youtubeLink}
         </div>
         {tagButtons.length + playlistButtons.length > 0 ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
@@ -1813,7 +1797,6 @@ type ListHistoryState = {
   contentBucket?: ContentBucket;
   shortsBucket?: ShortsBucket;
   contentCategoryFilter?: string | null;
-  favoritesOnly?: boolean;
   watchLaterOnly?: boolean;
   recentOnly?: boolean;
   sort?: SortOrder;
@@ -2015,7 +1998,6 @@ export function Gallery({
     if (!pcWideReady) return;
     try { window.localStorage.setItem("ikahive.pcWide", String(pcWide)); } catch {}
   }, [pcWide, pcWideReady]);
-  const [pcCopyError, setPcCopyError] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [channelFilter, setChannelFilter] = useState(initialChannel);
   const [searchOpen, setSearchOpen] = useState(Boolean(initialQuery));
@@ -2024,10 +2006,8 @@ export function Gallery({
   const [yearOpen, setYearOpen] = useState(false);
   const [playlistOpen, setPlaylistOpen] = useState(false);
   const [listPage, setListPage] = useState(1);
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [watchLaterOnly, setWatchLaterOnly] = useState(false);
   const [recentOnly, setRecentOnly] = useState(false);
-  const [favorites, setFavorites] = useState<string[]>([]);
   const [watchLater, setWatchLater] = useState<string[]>([]);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [recentAt, setRecentAt] = useState<RecentAtMap>({});
@@ -2097,8 +2077,6 @@ export function Gallery({
   const liveReplay = Boolean(playing && youtubeLives.some((video) => video.video_id === playing.video_id));
   const catalog = isHubSection(section) ? uniqueContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [linkCopied, setLinkCopied] = useState(false);
-  const linkToastTimer = useRef<number | null>(null);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
     onScroll();
@@ -2250,10 +2228,8 @@ export function Gallery({
     [section, contentBucket, bucketExclude, officialContents, notices, contentGroup],
   );
 
-  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
   useEffect(() => {
-    setFavorites(storedStrings(readJson(FAVORITES_KEY)));
     setWatchLater(storedStrings(readJson(WATCH_LATER_KEY)));
     setRecentIds(() => {
       const recentResult = readStoredJson("localStorage", RECENT_KEY);
@@ -2751,7 +2727,6 @@ export function Gallery({
                 });
       const list = source.filter((video) => {
         if (recentOnly && !recentIds.includes(video.video_id)) return false;
-        if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
         if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
         if (contentMembers.length > 0) {
           if (!matchesSelectedMembers(video, contentMembers)) return false;
@@ -2771,7 +2746,6 @@ export function Gallery({
     }
     const list = liveVideos.filter((video) => {
       if (recentOnly && !recentIds.includes(video.video_id)) return false;
-      if (favoritesOnly && !favoriteSet.has(video.video_id)) return false;
       if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
       if (section === "youtube" && youtubeBucket !== "all") {
         const matched = classifyYoutubeLive(video) === youtubeBucket;
@@ -2820,8 +2794,6 @@ export function Gallery({
     query,
     channelFilter,
     sort,
-    favoritesOnly,
-    favoriteSet,
     watchLaterOnly,
     watchLaterSet,
     recentOnly,
@@ -2862,7 +2834,6 @@ export function Gallery({
     query,
     channelFilter,
     sort,
-    favoritesOnly,
     watchLaterOnly,
     recentOnly,
     shortsBucket,
@@ -2937,7 +2908,6 @@ export function Gallery({
     setSort("newest");
     setYearOpen(false);
     setPlaylistOpen(false);
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setListPage(1);
@@ -2972,7 +2942,6 @@ export function Gallery({
     setSearchOpen(false);
     setSort("newest");
     setYearOpen(false);
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setListPage(1);
@@ -2989,7 +2958,6 @@ export function Gallery({
   function selectSection(next: SectionTab) {
     setSection(next);
     setQuery("");
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
@@ -3051,7 +3019,6 @@ export function Gallery({
   }
 
   function selectContentGroup(next: GroupFilter) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (contentGroup === next && contentMembers.length === 0) {
@@ -3074,7 +3041,6 @@ export function Gallery({
   }
 
   function selectHubGroup(next: "IVE" | "KiiiKiii") {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setContentGroup(next);
@@ -3087,7 +3053,6 @@ export function Gallery({
   }
 
   function selectHubMember(name: string | null) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setContentGroupOnly(null);
@@ -3105,7 +3070,6 @@ export function Gallery({
 
   function selectContentMember(name: string) {
     const nextGroup = memberGroup(name);
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setContentGroupOnly(null);
@@ -3130,7 +3094,6 @@ export function Gallery({
   }
 
   function selectPastPlaylist(next: EraPlaylist | null) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (!next) {
@@ -3163,8 +3126,7 @@ export function Gallery({
       setYear("all");
       setChannelFilter("");
       setQuery("");
-      setFavoritesOnly(false);
-      setWatchLaterOnly(false);
+        setWatchLaterOnly(false);
       setRecentOnly(false);
     }
     if (owner && contentMembers.length > 0 && contentMembers.some((member) => member !== owner)) {
@@ -3177,7 +3139,6 @@ export function Gallery({
 
   function selectContentBucket(next: ContentBucket) {
     if (next === "past" && contentGroup !== "IVE") return;
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (next !== "all" && next === contentBucket) {
@@ -3196,7 +3157,6 @@ export function Gallery({
   }
 
   function selectShortsBucket(next: ShortsBucket) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (next !== "all" && next === shortsBucket) {
@@ -3211,7 +3171,6 @@ export function Gallery({
   }
 
   function selectYoutubeBucket(next: YoutubeLiveBucket) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (next !== "all" && next === youtubeBucket) {
@@ -3226,7 +3185,6 @@ export function Gallery({
   }
 
   function selectBerrizBucket(next: BerrizLiveBucket) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (next !== "all" && next === berrizBucket) {
@@ -3241,7 +3199,6 @@ export function Gallery({
   }
 
   function selectContentCategory(name: string) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setContentCategoryFilter((current) => (current === name ? null : name));
@@ -3256,22 +3213,8 @@ export function Gallery({
     selectContentCategory(name);
   }
 
-  function selectFavorites() {
-    setFavoritesOnly((value) => !value);
-    setWatchLaterOnly(false);
-    setRecentOnly(false);
-    setGroup("all");
-    setMembers([]);
-    setGroupOnly(null);
-    setContentGroup("all");
-    setContentMembers([]);
-    setContentGroupOnly(null);
-    if (!isMobileViewport) closePlayer();
-  }
-
   function selectWatchLater() {
     setWatchLaterOnly((value) => !value);
-    setFavoritesOnly(false);
     setRecentOnly(false);
     setGroup("all");
     setMembers([]);
@@ -3284,7 +3227,6 @@ export function Gallery({
 
   function selectRecent() {
     setRecentOnly((value) => !value);
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setGroup("all");
     setMembers([]);
@@ -3308,7 +3250,6 @@ export function Gallery({
   }
 
   function selectGroup(next: GroupFilter) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (group === next && members.length === 0) {
@@ -3326,7 +3267,6 @@ export function Gallery({
 
   function selectMember(name: string) {
     const nextGroup = memberGroup(name);
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setGroupOnly(null);
@@ -3349,8 +3289,7 @@ export function Gallery({
         selectContentGroup(name);
         return;
       }
-      setFavoritesOnly(false);
-      setWatchLaterOnly(false);
+        setWatchLaterOnly(false);
       setRecentOnly(false);
       setContentCategoryFilter(name);
       closePlayerForBrowsing();
@@ -3358,8 +3297,7 @@ export function Gallery({
     }
     const nextGroup = memberGroup(name);
     if (nextGroup) {
-      setFavoritesOnly(false);
-      setWatchLaterOnly(false);
+        setWatchLaterOnly(false);
       setRecentOnly(false);
       setGroup(nextGroup);
       setGroupOnly(null);
@@ -3373,7 +3311,6 @@ export function Gallery({
   }
 
   function jumpToChannel(name: string) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setChannelFilter(name);
@@ -3403,7 +3340,6 @@ export function Gallery({
         return;
       }
     }
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setChannelFilter("");
@@ -3420,7 +3356,6 @@ export function Gallery({
   }
 
   function jumpToPlaylist(tag: PlaylistTag) {
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setChannelFilter("");
@@ -3457,8 +3392,7 @@ export function Gallery({
       contentBucket,
       shortsBucket,
       contentCategoryFilter,
-      favoritesOnly,
-      watchLaterOnly,
+        watchLaterOnly,
       recentOnly,
       sort,
     };
@@ -3568,14 +3502,6 @@ export function Gallery({
 
   const { canPlayPrev, canPlayNext } = playbackNeighbors(playing ? filtered : [], playing?.video_id);
 
-  function toggleFavorite(videoId: string) {
-    setFavorites((current) => {
-      const next = current.includes(videoId) ? current.filter((id) => id !== videoId) : [...current, videoId];
-      writeJson(FAVORITES_KEY, next);
-      return next;
-    });
-  }
-
   function toggleWatchLater(videoId: string) {
     setWatchLater((current) => {
       const next = current.includes(videoId) ? current.filter((id) => id !== videoId) : [...current, videoId];
@@ -3608,7 +3534,6 @@ export function Gallery({
     setYear("all");
     setQuery("");
     setChannelFilter("");
-    setFavoritesOnly(false);
     setWatchLaterOnly(false);
     setRecentOnly(false);
     setYearOpen(false);
@@ -3716,13 +3641,6 @@ export function Gallery({
       onClear: () => setYear("all"),
     });
   }
-  if (favoritesOnly) {
-    activeFilterChips.push({
-      id: "favorites",
-      label: "좋아요",
-      onClear: () => setFavoritesOnly(false),
-    });
-  }
   if (watchLaterOnly) {
     activeFilterChips.push({
       id: "watch-later",
@@ -3774,34 +3692,11 @@ export function Gallery({
     clearProgressFor([videoId]);
   }
 
-  function clearFavoriteHistory() {
-    if (!window.confirm("좋아요 목록을 비울까요?")) return;
-    setFavorites([]);
-    writeJson(FAVORITES_KEY, []);
-  }
-
   function clearWatchLaterHistory() {
     if (!window.confirm("나중에 볼 동영상 목록을 비울까요?")) return;
     setWatchLater([]);
     writeJson(WATCH_LATER_KEY, []);
   }
-
-  async function sharePlayingVideo() {
-    if (!playing) return;
-    if (pcPremium) {
-      try { await navigator.clipboard.writeText(youtubeOriginalUrl(playing)); } catch { setPcCopyError(true); return; }
-    } else void copyTextToClipboard(youtubeOriginalUrl(playing));
-    setPcCopyError(false);
-    setLinkCopied(true);
-    if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
-    linkToastTimer.current = window.setTimeout(() => setLinkCopied(false), 1500);
-  }
-
-  useEffect(() => {
-    return () => {
-      if (linkToastTimer.current) window.clearTimeout(linkToastTimer.current);
-    };
-  }, []);
 
   const modalPlayerStart = (() => {
     if (!playing) return 0;
@@ -3893,8 +3788,6 @@ export function Gallery({
         onListPage={goToListPage}
         playing={playing}
         viewingNotice={viewingNotice}
-        favorites={favorites}
-        favoritesOnly={favoritesOnly}
         recentOnly={recentOnly}
         watchLater={watchLater}
         watchLaterOnly={watchLaterOnly}
@@ -3935,15 +3828,12 @@ onAll={selectAllGroups}
         onNextVideo={() => playAdjacent(1)}
         canPlayPrev={canPlayPrev}
         canPlayNext={canPlayNext}
-        onToggleFavorite={toggleFavorite}
-        onFavorites={selectFavorites}
         onToggleWatchLater={toggleWatchLater}
         onWatchLater={selectWatchLater}
         onRecent={selectRecent}
         onClearRecent={clearRecentHistory}
         onRemoveRecent={removeRecentHistory}
         recentAt={recentAt}
-        onShareYoutube={sharePlayingVideo}
         onOpenNotice={(notice) => {
           setPlaying(null);
           setViewingNotice(notice);
@@ -3970,7 +3860,6 @@ onAll={selectAllGroups}
         lastUpdated={lastUpdated}
         platform="mobile"
       />
-      <CopyLinkToast show={linkCopied} mobile />
       <RecentClearDialog
         open={recentClearOpen}
         onCancel={() => setRecentClearOpen(false)}
@@ -4203,15 +4092,10 @@ onAll={selectAllGroups}
                     {activeFilterChips.map((chip) => (
                       <span
                         key={chip.id}
-                        className={`active-filter-chip${chip.id === "favorites" ? " is-favorite" : ""}${chip.id === "watch-later" ? " is-watch-later" : ""}${bucketExclude && (chip.id === "bucket" || chip.id === "shorts-bucket" || chip.id === "youtube-bucket" || chip.id === "berriz-bucket") ? " is-except" : ""}`}
-                        title={chip.id === "favorites" ? "좋아요" : chip.id === "watch-later" ? "나중에 볼 동영상" : undefined}
+                        className={`active-filter-chip${chip.id === "watch-later" ? " is-watch-later" : ""}${bucketExclude && (chip.id === "bucket" || chip.id === "shorts-bucket" || chip.id === "youtube-bucket" || chip.id === "berriz-bucket") ? " is-except" : ""}`}
+                        title={chip.id === "watch-later" ? "나중에 볼 동영상" : undefined}
                       >
-                        {chip.id === "favorites" ? (
-                          <span className="fav-star-chip" aria-hidden="true">
-                            <HeartMark filled className="h-3.5 w-3.5" />
-                            <span className="fav-star-tip">좋아요</span>
-                          </span>
-                        ) : chip.id === "watch-later" ? (
+                        {chip.id === "watch-later" ? (
                           <span className="watch-later-chip" aria-hidden="true">
                             <BookmarkMark filled className="h-3.5 w-3.5" />
                             <span className="fav-star-tip">나중에 볼 동영상</span>
@@ -4237,11 +4121,7 @@ onAll={selectAllGroups}
                           type="button"
                           className="active-filter-clear"
                           aria-label={
-                            chip.id === "favorites"
-                              ? "좋아요 필터 해제"
-                              : chip.id === "watch-later"
-                                ? "나중에 볼 동영상 필터 해제"
-                                : `${chip.label} 필터 해제`
+                            chip.id === "watch-later" ? "나중에 볼 동영상 필터 해제" : `${chip.label} 필터 해제`
                           }
                           onClick={chip.onClear}
                         >
@@ -4365,17 +4245,6 @@ onAll={selectAllGroups}
                 <div className="flex shrink-0 items-center justify-self-end gap-2">
                   <button
                     type="button"
-                    aria-label="좋아요"
-                    aria-pressed={favoritesOnly}
-                    title="좋아요"
-                    onClick={selectFavorites}
-                    className={`icon-tool utility-icon fav-star-btn flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${favoritesOnly ? "is-active" : ""}`}
-                  >
-                    <HeartMark filled={favoritesOnly} className="h-4 w-4" strokeWidth={1.75} />
-                    <span className="fav-star-tip">좋아요</span>
-                  </button>
-                  <button
-                    type="button"
                     aria-label="나중에 볼 동영상"
                     aria-pressed={watchLaterOnly}
                     title="나중에 볼 동영상"
@@ -4494,29 +4363,6 @@ onAll={selectAllGroups}
                   </button>
                   <button
                     type="button"
-                    aria-label="좋아요"
-                    aria-pressed={favoriteSet.has(playing.video_id)}
-                    title="좋아요"
-                    onClick={() => toggleFavorite(playing.video_id)}
-                    className={`fav-star-btn player-fav-btn ${
-                      favoriteSet.has(playing.video_id) ? "is-active" : ""
-                    }`}
-                  >
-                    <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
-                    <span className="fav-star-tip">좋아요</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="링크 복사"
-                    title="공유"
-                    onClick={sharePlayingVideo}
-                    className="player-fav-btn"
-                  >
-                    <ShareMark className="h-4 w-4" />
-                    <span className="fav-star-tip">공유</span>
-                  </button>
-                  <button
-                    type="button"
                     aria-label="나중에 볼 동영상"
                     aria-pressed={watchLaterSet.has(playing.video_id)}
                     title="나중에 볼 동영상"
@@ -4590,7 +4436,6 @@ onAll={selectAllGroups}
                   <PlayerHomeLogo onClick={resetHomeFromLogo} />
                   <PlayerCloseButton onClick={() => closePlayer("back")} />
                 </div>
-                {pcPremium && pcCopyError && <p role="status">링크 복사 실패 · 주소 표시줄에서 직접 복사하세요.</p>}
                 <div className={section === "shorts" ? undefined : "grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3.5"}>
                 <div
                   ref={liveReplay ? playerFrameRef : undefined}
@@ -4640,19 +4485,6 @@ onAll={selectAllGroups}
                     onHashtag={jumpToHashtag}
                     onPlaylist={jumpToPlaylist}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
-                    actions={
-                      <a
-                        href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="유튜브에서 직접 보기"
-                        title="YouTube 보기"
-                        className="youtube-logo-btn player-fav-btn"
-                      >
-                        <YoutubeLogoMark />
-                        <span className="fav-star-tip">YouTube 보기</span>
-                      </a>
-                    }
                   />
                 </div>
                 )}
@@ -4667,29 +4499,6 @@ onAll={selectAllGroups}
                         <span className="fav-star-tip">{pcWide ? "기본 화면" : "대형 화면"}</span>
                       </button>
                     )}
-                    <button
-                      type="button"
-                      aria-label="좋아요"
-                      aria-pressed={favoriteSet.has(playing.video_id)}
-                      title="좋아요"
-                      onClick={() => toggleFavorite(playing.video_id)}
-                      className={`fav-star-btn player-fav-btn ${
-                        favoriteSet.has(playing.video_id) ? "is-active" : ""
-                      }`}
-                    >
-                      <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
-                      <span className="fav-star-tip">좋아요</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="링크 복사"
-                      title="링크 복사"
-                      onClick={sharePlayingVideo}
-                      className="player-fav-btn"
-                    >
-                      <ShareMark className="h-4 w-4" />
-                      <span className="fav-star-tip">링크 복사</span>
-                    </button>
                     <button
                       type="button"
                       aria-label="나중에 볼 동영상"
@@ -4754,19 +4563,6 @@ onAll={selectAllGroups}
                     >
                       <button
                         type="button"
-                        aria-label="좋아요"
-                        aria-pressed={favoriteSet.has(playing.video_id)}
-                        title="좋아요"
-                        onClick={() => toggleFavorite(playing.video_id)}
-                        className={`fav-star-btn inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
-                          favoriteSet.has(playing.video_id) ? "is-active" : ""
-                        }`}
-                      >
-                        <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
-                        좋아요
-                      </button>
-                      <button
-                        type="button"
                         aria-label="나중에 볼 동영상"
                         aria-pressed={watchLaterSet.has(playing.video_id)}
                         title="나중에 볼 동영상"
@@ -4778,27 +4574,6 @@ onAll={selectAllGroups}
                         <BookmarkMark filled={watchLaterSet.has(playing.video_id)} className="h-[16px] w-[16px]" />
                         나중에 볼 동영상
                       </button>
-                      <button
-                        type="button"
-                        aria-label="링크 복사"
-                        title="링크 복사"
-                        onClick={sharePlayingVideo}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)]"
-                      >
-                        <ShareMark className="h-[16px] w-[16px]" />
-                        링크 복사
-                      </button>
-                      <a
-                        href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="유튜브에서 직접 보기"
-                        title="YouTube 보기"
-                        className="youtube-logo-btn player-fav-btn"
-                      >
-                        <YoutubeLogoMark />
-                        <span className="fav-star-tip">YouTube 보기</span>
-                      </a>
                       <button
                         type="button"
                         onClick={() => playAdjacent(-1)}
@@ -4844,40 +4619,34 @@ onAll={selectAllGroups}
             />
         ) : (
           <>
-        {recentOnly || favoritesOnly || watchLaterOnly ? (
+        {watchLaterOnly ? (
           <div className="mb-5 flex items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-col gap-1">
-              {favoritesOnly ? (
-                <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
-                  좋아요는 현재 브라우저에 자동 저장됩니다
-                </p>
-              ) : null}
-              {watchLaterOnly ? (
-                <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
-                  나중에 볼 동영상은 현재 브라우저에 자동 저장됩니다
-                </p>
-              ) : null}
-            </div>
-            {recentOnly ? (
-              <button
-                type="button"
-                aria-label="전체 기록 비우기"
-                title="전체 기록 비우기"
-                onClick={clearRecentHistory}
-                disabled={recentIds.length === 0}
-                className="icon-tool utility-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 text-[var(--text-muted)] transition-all hover:border-white/25 hover:bg-white/15 hover:text-[var(--text)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                <TrashMark />
-              </button>
-            ) : favoritesOnly || watchLaterOnly ? (
-              <button
-                type="button"
-                onClick={favoritesOnly ? clearFavoriteHistory : clearWatchLaterHistory}
-                className="shrink-0 text-[13px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
-              >
-                기록 비우기
-              </button>
-            ) : null}
+            <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
+              나중에 볼 동영상은 현재 브라우저에 자동 저장됩니다
+            </p>
+            <button
+              type="button"
+              onClick={clearWatchLaterHistory}
+              className="shrink-0 text-[13px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
+            >
+              기록 비우기
+            </button>
+          </div>
+        ) : recentOnly ? (
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <p className="text-[12px] tracking-tight text-[var(--text-muted)]">
+              최근 시청 기록은 현재 브라우저에 자동 저장됩니다
+            </p>
+            <button
+              type="button"
+              aria-label="전체 기록 비우기"
+              title="전체 기록 비우기"
+              onClick={clearRecentHistory}
+              disabled={recentIds.length === 0}
+              className="icon-tool utility-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 text-[var(--text-muted)] transition-all hover:border-white/25 hover:bg-white/15 hover:text-[var(--text)] active:scale-90 disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <TrashMark />
+            </button>
           </div>
         ) : null}
 
@@ -4893,7 +4662,6 @@ onAll={selectAllGroups}
 
         {filtered.length === 0 ? (
           <EmptyArchive
-            favoritesOnly={favoritesOnly}
             watchLaterOnly={watchLaterOnly}
             recentOnly={recentOnly}
             onShowAll={resetFilters}
@@ -4966,17 +4734,6 @@ onAll={selectAllGroups}
                       <span className="ml-2 inline-flex shrink-0 items-center gap-1">
                         <button
                           type="button"
-                          aria-label="좋아요"
-                          aria-pressed={favoriteSet.has(video.video_id)}
-                          title="좋아요"
-                          onClick={() => toggleFavorite(video.video_id)}
-                          className={`fav-star-btn player-fav-btn h-8 w-8 ${favoriteSet.has(video.video_id) ? "is-active" : ""}`}
-                        >
-                          <LikeHeart filled={favoriteSet.has(video.video_id)} className="h-4 w-4" />
-                          <span className="fav-star-tip">좋아요</span>
-                        </button>
-                        <button
-                          type="button"
                           aria-label="나중에 볼 동영상"
                           aria-pressed={watchLaterSet.has(video.video_id)}
                           title="나중에 볼 동영상"
@@ -5044,7 +4801,6 @@ onAll={selectAllGroups}
       lastUpdated={lastUpdated}
       platform="pc"
     />
-    <CopyLinkToast show={linkCopied} />
     <RecentClearDialog
       open={recentClearOpen}
       onCancel={() => setRecentClearOpen(false)}
@@ -5887,52 +5643,7 @@ export function HeartMark({
   );
 }
 
-export function LikeHeart({
-  filled,
-  className = "h-4 w-4",
-}: {
-  filled: boolean;
-  className?: string;
-}) {
-  const [popping, setPopping] = useState(false);
-  const wasFilled = useRef(filled);
 
-  useEffect(() => {
-    if (filled && !wasFilled.current) {
-      setPopping(true);
-      const timer = window.setTimeout(() => setPopping(false), 200);
-      wasFilled.current = filled;
-      return () => window.clearTimeout(timer);
-    }
-    wasFilled.current = filled;
-  }, [filled]);
-
-  return (
-    <HeartMark
-      filled={filled}
-      outlined={filled}
-      className={`${className}${filled ? " text-rose-500 fill-rose-500" : ""}${popping ? " like-heart-pop" : ""}`}
-    />
-  );
-}
-
-export function ShareMark({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-    </svg>
-  );
-}
 
 export function HomeMark({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -6031,14 +5742,6 @@ export function NewThumbBadge({
   );
 }
 
-export function CopyLinkToast({ show, mobile = false }: { show: boolean; mobile?: boolean }) {
-  if (!show) return null;
-  return (
-    <div className={`copy-link-toast toast-in ${mobile ? "is-mobile" : ""}`} role="status" aria-live="polite">
-      링크가 복사되었습니다
-    </div>
-  );
-}
 
 export function BookmarkMark({
   filled = false,
@@ -6111,7 +5814,7 @@ function RecentClearDialog({
           시청 기록을 모두 삭제할까요?
         </h2>
         <p className="mt-2 text-[13px] leading-5 text-[#94A3B8]">
-          최근 기록만 비웁니다. 좋아요, 나중에 볼 동영상, 재생목록과 영상 데이터는 그대로 남습니다.
+          최근 기록만 비웁니다. 나중에 볼 동영상, 재생목록과 영상 데이터는 그대로 남습니다.
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <button
@@ -6153,21 +5856,17 @@ export function SearchMark({ className = "h-5 w-5", strokeWidth = 2 }: { classNa
 }
 
 function EmptyArchive({
-  favoritesOnly,
   watchLaterOnly,
   recentOnly,
   onShowAll,
   fallback,
 }: {
-  favoritesOnly: boolean;
   watchLaterOnly: boolean;
   recentOnly: boolean;
   onShowAll: () => void;
   fallback: string;
 }) {
-  const message = favoritesOnly
-    ? "좋아요한 영상이 없습니다."
-    : watchLaterOnly
+  const message = watchLaterOnly
       ? "나중에 볼 동영상이 없습니다."
       : recentOnly
         ? "최근 시청한 영상이 없습니다."
@@ -6175,7 +5874,7 @@ function EmptyArchive({
   return (
     <div className="surface-card rounded-2xl border border-dashed px-6 py-16 text-center">
       <p className="text-sm text-[var(--text-secondary)]">{message}</p>
-      {favoritesOnly || watchLaterOnly || recentOnly ? (
+      {watchLaterOnly || recentOnly ? (
         <button
           type="button"
           onClick={onShowAll}

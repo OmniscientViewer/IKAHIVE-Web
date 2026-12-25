@@ -10,14 +10,11 @@ import Link from "next/link";
 import {
   BookmarkMark,
   DownloadMark,
-  HeartMark,
-  LikeHeart,
   MegaphoneMark,
   NewThumbBadge,
   playerHashtags,
   type PlayerHashtag,
   SearchMark,
-  ShareMark,
   ShortsOriginalLink,
   ShortsYoutubeLink,
   ThumbBadge,
@@ -106,8 +103,6 @@ export function MobileView({
   onListPage,
   playing,
   viewingNotice,
-  favorites,
-  favoritesOnly,
   recentOnly,
   watchLater,
   watchLaterOnly,
@@ -148,15 +143,12 @@ export function MobileView({
   onNextVideo,
   canPlayPrev,
   canPlayNext,
-  onToggleFavorite,
-  onFavorites,
   onToggleWatchLater,
   onWatchLater,
   onRecent,
   onClearRecent,
   onRemoveRecent,
   recentAt,
-  onShareYoutube,
   onOpenNotice,
   onCloseNotice,
   onReset,
@@ -200,8 +192,6 @@ export function MobileView({
   onListPage: (page: number) => void;
   playing: Video | null;
   viewingNotice: NoticePost | null;
-  favorites: string[];
-  favoritesOnly: boolean;
   recentOnly: boolean;
   watchLater: string[];
   watchLaterOnly: boolean;
@@ -242,15 +232,12 @@ export function MobileView({
   onNextVideo: () => void;
   canPlayPrev: boolean;
   canPlayNext: boolean;
-  onToggleFavorite: (videoId: string) => void;
-  onFavorites: () => void;
   onToggleWatchLater: (videoId: string) => void;
   onWatchLater: () => void;
   onRecent: () => void;
   onClearRecent: () => void;
   onRemoveRecent: (videoId: string) => void;
   recentAt: RecentAtMap;
-  onShareYoutube: () => void;
   onOpenNotice: (notice: NoticePost) => void;
   onCloseNotice: () => void;
   onReset: () => void;
@@ -275,7 +262,6 @@ export function MobileView({
   const [homeRefreshKey, setHomeRefreshKey] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [sheet, setSheet] = useState<SheetTarget>(null);
-  const [copied, setCopied] = useState(false);
   const lastScrollY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
@@ -284,9 +270,8 @@ export function MobileView({
   const videoComments = useVideoComments(playing?.video_id ?? null);
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
-  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
-  const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !favoritesOnly && !watchLaterOnly && !recentOnly;
+  const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const [miniId,setMiniId]=useState<string|null>(null);
   const [corner,setCorner]=useState(0);
@@ -427,35 +412,7 @@ export function MobileView({
 
   useBodyScrollLock(Boolean((stickyPlayer) || filterOpen || sheet));
 
-  function shareUrl(videoId: string) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("v", videoId);
-    url.searchParams.set("tab", section);
-    return url.toString();
-  }
-
-  async function copyLink(videoId: string) {
-    const value = shareUrl(videoId);
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const field = document.createElement("textarea");
-      field.value = value;
-      document.body.appendChild(field);
-      field.select();
-      document.execCommand("copy");
-      field.remove();
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
-  }
-
-  function handleTab(next: SectionTab | "favorites" | "watchLater" | "recent") {
-    if (next === "favorites") {
-      if (favoritesOnly) window.scrollTo({ top: 0, behavior: "smooth" });
-      else onFavorites();
-      return;
-    }
+  function handleTab(next: SectionTab | "watchLater" | "recent") {
     if (next === "watchLater") {
       if (watchLaterOnly) window.scrollTo({ top: 0, behavior: "smooth" });
       else onWatchLater();
@@ -470,7 +427,7 @@ export function MobileView({
       onReset();
       return;
     }
-    if (!favoritesOnly && !watchLaterOnly && !recentOnly && section === next) {
+    if (!watchLaterOnly && !recentOnly && section === next) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -576,18 +533,6 @@ export function MobileView({
             <div
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
-              {androidApp ? (
-                <a
-                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="유튜브에서 직접 보기"
-                  className="youtube-logo-btn player-fav-btn"
-                >
-                  <YoutubeLogoMark />
-                  <span className="fav-star-tip">YouTube 보기</span>
-                </a>
-              ) : null}
               <button
                 type="button"
                 aria-label="상세 설명"
@@ -604,19 +549,6 @@ export function MobileView({
               >
                 ⋮
               </button>
-              <button
-                type="button"
-                aria-label="좋아요"
-                aria-pressed={favoriteSet.has(playing.video_id)}
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`fav-star-btn player-fav-btn ${
-                  favoriteSet.has(playing.video_id) ? "is-active" : ""
-                }`}
-              >
-                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
-                <span className="fav-star-tip">좋아요</span>
-              </button>
               <ShortsCommentButton
                 count={videoComments.comments.length}
                 open={shortsCommentsOpen}
@@ -628,16 +560,6 @@ export function MobileView({
                   })
                 }
               />
-              <button
-                type="button"
-                aria-label="링크 복사"
-                title="공유"
-                onClick={onShareYoutube}
-                className="player-fav-btn"
-              >
-                <ShareMark className="h-4 w-4" />
-                <span className="fav-star-tip">공유</span>
-              </button>
               <button
                 type="button"
                 aria-label="나중에 볼 동영상"
@@ -674,30 +596,8 @@ export function MobileView({
 </>) : null}
           {!cinema && !shortsOpen ? (
             <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
-              <button
-                type="button"
-                aria-label="좋아요"
-                title="좋아요"
-                onClick={() => onToggleFavorite(playing.video_id)}
-                className={`fav-star-btn player-fav-btn ${
-                  favoriteSet.has(playing.video_id) ? "is-active" : ""
-                }`}
-              >
-                <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-4 w-4" />
-                <span className="fav-star-tip">좋아요</span>
-              </button>
               {androidApp ? null : (
                 <>
-              <button
-                type="button"
-                aria-label="링크 복사"
-                title="링크 복사"
-                onClick={onShareYoutube}
-                className="player-fav-btn"
-              >
-                <ShareMark className="h-4 w-4" />
-                <span className="fav-star-tip">링크 복사</span>
-              </button>
               <button
                 type="button"
                 aria-label="나중에 볼 동영상"
@@ -899,7 +799,6 @@ export function MobileView({
           </div>
         </div>
         <div className="mobile-utility-row mt-2 flex items-center justify-end gap-1.5" role="group" aria-label="공통 기능">
-          <UtilityTabButton active={favoritesOnly} label="좋아요" icon="heart" filled={favoritesOnly} onClick={() => handleTab("favorites")} />
           <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
           <UtilityTabButton active={recentOnly} label="최근 시청 기록" icon="clock" onClick={() => handleTab("recent")} />
           <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
@@ -1189,9 +1088,7 @@ export function MobileView({
         ) : null}
         {listVideos.length === 0 ? (
           <p className="py-16 text-center text-[13px] text-slate-400">
-            {favoritesOnly
-              ? "좋아요한 영상이 없습니다."
-              : watchLaterOnly
+            {watchLaterOnly
                 ? "나중에 볼 동영상이 없습니다."
                 : recentOnly
                   ? "최근 시청한 영상이 없습니다."
@@ -1214,11 +1111,9 @@ export function MobileView({
                       <VideoCard
                         video={video}
                         section={section}
-                        favorite={favoriteSet.has(video.video_id)}
                         watchLater={watchLaterSet.has(video.video_id)}
                         onPlay={() => openVideo(video)}
                         onMore={() => setSheet({ kind: "video", video })}
-                        onToggleFavorite={() => onToggleFavorite(video.video_id)}
                         onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
                         onRemoveRecent={() => onRemoveRecent(video.video_id)}
                       />
@@ -1235,11 +1130,9 @@ export function MobileView({
                 <VideoCard
                   video={video}
                   section={section}
-                  favorite={favoriteSet.has(video.video_id)}
                   watchLater={watchLaterSet.has(video.video_id)}
                   onPlay={() => openVideo(video)}
                   onMore={() => setSheet({ kind: "video", video })}
-                  onToggleFavorite={() => onToggleFavorite(video.video_id)}
                   onToggleWatchLater={() => onToggleWatchLater(video.video_id)}
                   onRemoveRecent={recentOnly ? () => onRemoveRecent(video.video_id) : undefined}
                 />
@@ -1282,11 +1175,11 @@ export function MobileView({
       >
         <div className="mobile-bottom-bar flex h-14 shrink-0 items-stretch">
           <div className="grid min-w-0 flex-1 grid-cols-5">
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
-            <TabButton active={!favoritesOnly && !watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
           </div>
         </div>
       </nav>
@@ -1457,24 +1350,11 @@ export function MobileView({
               <>
                 <p className="mb-3 line-clamp-2 text-[14px] font-semibold">{splitTitleHashtags(sheet.video.title).title || sheet.video.title}</p>
                 <SheetAction
-                  label={favoriteSet.has(sheet.video.video_id) ? "좋아요 해제" : "좋아요"}
-                  onClick={() => onToggleFavorite(sheet.video.video_id)}
-                >
-                  <HeartMark filled={favoriteSet.has(sheet.video.video_id)} className="h-4 w-4" />
-                </SheetAction>
-                <SheetAction
                   label={watchLaterSet.has(sheet.video.video_id) ? "나중에 보기에서 삭제" : "나중에 보기"}
                   onClick={() => onToggleWatchLater(sheet.video.video_id)}
                 >
                   <BookmarkMark filled={watchLaterSet.has(sheet.video.video_id)} className="h-4 w-4" />
                 </SheetAction>
-                <SheetAction
-                  label="YouTube에서 열기"
-                  href={`https://www.youtube.com/watch?v=${sheet.video.video_id}`}
-                >
-                  <YoutubeLogoMark />
-                </SheetAction>
-                <SheetAction label={copied ? "복사됨" : "링크 복사"} onClick={() => copyLink(sheet.video.video_id)} />
               </>
             ) : (
               <>
@@ -1607,20 +1487,6 @@ function MobilePlayerInfo({
     </button>
   ));
 
-  const youtubeLink = (
-    <a
-      href={`https://www.youtube.com/watch?v=${video.video_id}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      title="YouTube에서 보기"
-      aria-label="YouTube에서 보기"
-      className="inline-flex items-center"
-      onClick={(event) => event.stopPropagation()}
-      onPointerDown={(event) => event.stopPropagation()}
-    >
-      <YoutubePlayMark />
-    </a>
-  );
   const descriptionBlock = description ? (
     <PlayerDetails
       key={video.video_id}
@@ -1654,7 +1520,6 @@ function MobilePlayerInfo({
                 {duration}
               </span>
             ) : null}
-            {youtubeLink}
           </div>
           {tagButtons.length + playlistButtons.length > 0 ? (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
@@ -1702,21 +1567,17 @@ function MobilePlayerInfo({
 function VideoCard({
   video,
   section,
-  favorite,
   watchLater,
   onPlay,
   onMore,
-  onToggleFavorite,
   onToggleWatchLater,
   onRemoveRecent,
 }: {
   video: Video;
   section: SectionTab;
-  favorite: boolean;
   watchLater: boolean;
   onPlay: () => void;
   onMore: () => void;
-  onToggleFavorite: () => void;
   onToggleWatchLater: () => void;
   onRemoveRecent?: () => void;
 }) {
@@ -1738,15 +1599,6 @@ function VideoCard({
       <div className="mt-1 flex items-center text-[11px] text-[#94A3B8]">
         <VideoMetaLine video={video} section={section} className="min-w-0 flex-1 truncate text-[11px] text-[#94A3B8]" />
         <span className="ml-2 flex shrink-0 items-center">
-          <button
-            type="button"
-            aria-label="좋아요"
-            title="좋아요"
-            onClick={onToggleFavorite}
-            className={`fav-star-btn flex h-8 w-8 items-center justify-center ${favorite ? "is-active" : "text-slate-400"}`}
-          >
-            <LikeHeart filled={favorite} className="h-4 w-4" />
-          </button>
           <button
             type="button"
             aria-label="나중에 볼 동영상"
@@ -1924,7 +1776,7 @@ function TabButton({
   active: boolean;
   label: string;
   lines?: [string, string];
-  icon: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark";
+  icon: "contents" | "shorts" | "live" | "berriz" | "awards" | "bookmark";
   filled?: boolean;
   onClick: () => void;
 }) {
@@ -1932,8 +1784,8 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      aria-label={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : label}
-      title={icon === "heart" ? "좋아요" : icon === "bookmark" ? "나중에 볼 동영상" : undefined}
+      aria-label={icon === "bookmark" ? "나중에 볼 동영상" : label}
+      title={icon === "bookmark" ? "나중에 볼 동영상" : undefined}
       className={`mobile-bottom-tab relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
         active ? "text-white" : "text-slate-400"
       }`}
@@ -1962,7 +1814,7 @@ function UtilityTabButton({
 }: {
   active: boolean;
   label: string;
-  icon: "heart" | "bookmark" | "notice" | "clock";
+  icon: "bookmark" | "notice" | "clock";
   filled?: boolean;
   onClick: () => void;
 }) {
@@ -1973,7 +1825,7 @@ function UtilityTabButton({
       aria-label={label}
       title={label}
       className={`mobile-bottom-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "heart" ? "bg-[#f4a8b8]/15 text-[#f4a8b8]" : icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : icon === "clock" ? "bg-white/12 text-white" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
+        active ? (icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : icon === "clock" ? "bg-white/12 text-white" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}
@@ -1986,13 +1838,10 @@ function TabIcon({
   name,
   filled = false,
 }: {
-  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "heart" | "bookmark" | "clock";
+  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "bookmark" | "clock";
   filled?: boolean;
 }) {
   const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
-  if (name === "heart") {
-    return <HeartMark filled={filled} className={className} />;
-  }
   if (name === "bookmark") {
     return <BookmarkMark filled={filled} className={className} />;
   }
