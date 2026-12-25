@@ -100,6 +100,8 @@ def apply_fields(records: list[dict], fields: dict[str, dict], limit: int) -> di
         if not patch:
             continue
         changed = False
+        if not record.get("published_at") and patch.get("published_at"):
+            record["published_at"] = iso_instant(patch["published_at"]) or patch["published_at"]
         if not record.get("date") and patch.get("published_at"):
             record["date"] = kst_date(patch["published_at"])
             record["published_at"] = iso_instant(patch["published_at"]) or patch["published_at"]

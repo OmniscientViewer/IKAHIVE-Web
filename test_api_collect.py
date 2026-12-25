@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 import api_collect
+import api_records
 import youtube_api as api
 
 
@@ -129,6 +130,15 @@ class RecordTest(CollectorTestCase):
         upcoming = video_item("I0jBR1dg2AY", title="안유진 화이트")
         upcoming["liveStreamingDetails"] = {"scheduledStartTime": "2026-12-31T00:00:00Z"}
         self.assertIsNone(api_collect.build_api_record(upcoming))
+
+    def test_a_running_stream_is_not_archived(self):
+        # A live red carpet reports PT0S until it ends; the archive keeps only
+        # finished videos, so the row is picked up on a later sweep instead.
+        collector = api_collect.Collector(FakeClient())
+        collector.add_candidate({"video_id": "muZvPT0U-u8"})
+        client = FakeClient(videos={"muZvPT0U-u8": video_item(
+            "muZvPT0U-u8", title="2026 GAYO DAEJEON 30 - DAY 2 Red Carpet", duration="PT0S")})
+        self.assertIsNone(api_records.build_api_record(client.videos["muZvPT0U-u8"]))
 
     def test_unrelated_titles_are_filtered(self):
         self.assertIsNone(api_collect.build_api_record(
@@ -347,7 +357,8 @@ class DurationProvenanceTest(CollectorTestCase):
         self.assertTrue(record["duration_verified_at"].endswith("Z"))
 
     def test_zero_length_premiere_keeps_no_fake_duration(self):
+        # A stream that has not ended reports P0D. Archiving it would put a row
+        # without a duration in the archive, so it waits for a later sweep.
         record = api_collect.build_api_record(
             video_item("I0jBR1dg2AY", title="안유진 - 화이트", duration="P0D"))
-        self.assertIsNone(record["duration"])
-        self.assertNotIn("duration_state", record)
+        self.assertIsNone(record)
