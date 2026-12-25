@@ -56,6 +56,42 @@ function cleanTag(token: string): string | null {
   return /[\p{L}\p{N}_]/u.test(body) ? body : null;
 }
 
+function stripHashtags(text: string, hashtags: string[]): string {
+  let out = text;
+  for (const tag of [...hashtags].sort((a, b) => b.length - a.length)) {
+    out = out.replace(new RegExp(`${tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}_])`, "gu"), "");
+  }
+  return out;
+}
+
+// Berriz Live streams publish nothing but hashtags and the channel handle. The
+// cards print the hashtags as chips, so the body keeps only the rest and says
+// why it is short; prose descriptions are passed through untouched.
+export function descriptionTagOnly(
+  text: string,
+  hashtags: string[],
+): { body: string; note: boolean } {
+  const source = (text ?? "").trim();
+  if (!source) return { body: source, note: false };
+  const everyTag = source.match(/#[\p{L}\p{N}_-]+/gu) ?? [];
+  if (everyTag.length === 0) return { body: source, note: false };
+  const proseLeft = everyTag
+    .sort((a, b) => b.length - a.length)
+    .reduce((rest, tag) => stripHashtags(rest, [tag]), source)
+    .replace(/@[\w.-]+/g, " ")
+    .replace(/https?:\/\/\S+|www\.\S+/g, " ")
+    .trim();
+  // Tags without a chip (a bare year, for example) stay in the body so nothing
+  // the channel published disappears from the screen.
+  const leftover = stripHashtags(source, hashtags)
+    .split("\n")
+    .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
+    .filter((line, index, lines) => line || (index > 0 && index < lines.length - 1))
+    .join("\n")
+    .trim();
+  return { body: leftover, note: !/[\p{L}\p{N}]/u.test(proseLeft) };
+}
+
 // Only hashtags that exist in the original title or description are shown, in
 // their original spelling, without duplicates. Nothing is invented.
 export function originalHashtags(video: { description?: string | null; title?: string | null }): string[] {

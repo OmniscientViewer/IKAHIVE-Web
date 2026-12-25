@@ -18,7 +18,7 @@ import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
 import { matchesPlaylist, playlistColor, playlistTags, type PlaylistTag } from "./playlists";
-import { originalHashtags, simplifiedDescription } from "./description";
+import { descriptionTagOnly, originalHashtags, simplifiedDescription } from "./description";
 import type { ShortsOriginal, ShortsOriginals } from "./shorts-originals";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
@@ -536,6 +536,10 @@ export function PlayerDetails({
 
   const shownTags = open ? hashtags : hashtags.slice(0, HASHTAG_PREVIEW_LIMIT);
   const hasMore = overflows || hashtags.length > HASHTAG_PREVIEW_LIMIT;
+  // The chips carry the hashtags, so a hashtag-only description keeps just the
+  // handle and says so, while a description with real text stays verbatim.
+  const tagOnly = descriptionTagOnly(text, hashtags);
+  const body = tagOnly.body;
 
   return (
     <div className={youtube ? "mt-2.5 border-t border-white/10 pt-2.5" : compact ? "mt-2.5" : "mt-3"}>
@@ -548,8 +552,16 @@ export function PlayerDetails({
             : `whitespace-pre-wrap break-words text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-4"}`
         }
       >
-        <DescriptionParser text={text} onSeek={onSeek} />
+        <DescriptionParser text={body} onSeek={onSeek} />
       </p>
+      {tagOnly.note ? (
+        <p
+          data-description-note
+          className={`mt-1.5 text-[11px] leading-4 ${youtube ? "text-white/50" : "text-[var(--text-muted)]"}`}
+        >
+          YouTube 원본 설명은 해시태그로만 구성되어 있습니다.
+        </p>
+      ) : null}
       {shownTags.length > 0 ? (
         <div className="mt-2 min-w-0" data-description-hashtags>
           <HashTags tags={shownTags} />

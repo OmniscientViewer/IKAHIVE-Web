@@ -10,7 +10,7 @@ const hook = registerHooks({
     return n(s, c);
   },
 });
-const { simplifiedDescription, originalHashtags } = await import("../app/description.ts");
+const { descriptionTagOnly, simplifiedDescription, originalHashtags } = await import("../app/description.ts");
 hook.deregister();
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -64,4 +64,24 @@ test("cleanup never empties a description that carried real content", () => {
   assert.equal(simplifiedDescription(text), "안녕하세요. 이번 영상은 무대 비하인드입니다.");
   assert.equal(simplifiedDescription(""), "");
   assert.equal(simplifiedDescription(null), "");
+});
+
+test("a hashtag-only description hands the tags to the chips and keeps the rest", () => {
+  const text = "#ive #아이브 #gaeul #가을 #berriz #live\n@IVEstarship";
+  const shown = descriptionTagOnly(text, originalHashtags({ description: text }));
+  assert.deepEqual(shown, { body: "@IVEstarship", note: true });
+});
+
+test("a longer tag never hides behind a shorter one", () => {
+  const text = "#christmas #christmaseve #크리스마스이브";
+  const shown = descriptionTagOnly(text, originalHashtags({ description: text }));
+  assert.equal(shown.body, "");
+  assert.equal(shown.note, true);
+});
+
+test("text mixed with hashtags keeps its words and drops only the chips", () => {
+  const text = "261224 메리크리스마스❤️\n#ive #아이브";
+  const shown = descriptionTagOnly(text, originalHashtags({ description: text }));
+  assert.equal(shown.body, "261224 메리크리스마스❤️");
+  assert.equal(shown.note, false);
 });

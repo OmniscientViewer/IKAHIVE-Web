@@ -16,7 +16,7 @@ const hook = registerHooks({
     return n(s, c);
   },
 });
-const { simplifiedDescription, originalHashtags } = await import("../app/description.ts");
+const { descriptionTagOnly, simplifiedDescription, originalHashtags } = await import("../app/description.ts");
 hook.deregister();
 
 const videos = loadJson("videos.json");
@@ -62,4 +62,25 @@ test("a Berriz description with an original text is never blank in the client", 
 test("an official account mention survives the display cleanup", () => {
   const shown = simplifiedDescription("@IVEstarship");
   assert.equal(shown, "@IVEstarship");
+});
+
+test("every Berriz description still shows its handle and states the hashtag-only source", () => {
+  for (const video of videos) {
+    const tags = originalHashtags({ title: video.title, description: video.description });
+    const shown = descriptionTagOnly(simplifiedDescription(video.description), tags);
+    assert.equal(shown.note, true, `${video.video_id} should be reported as hashtag-only`);
+    if (shown.body) {
+      assert.match(shown.body, /@[A-Za-z0-9._-]+|#\S/, `${video.video_id} kept nothing at all`);
+    }
+    for (const tag of tags) {
+      assert.ok(!shown.body.includes(tag), `${video.video_id} repeats the chip ${tag} in the body`);
+    }
+  }
+});
+
+test("a description with real text keeps every line and gets no hashtag note", () => {
+  const text = "#아이브\nIVE THE 1ST WORLD TOUR 안내\n공연 시간 18:00";
+  const shown = descriptionTagOnly(text, ["#아이브"]);
+  assert.equal(shown.note, false);
+  assert.equal(shown.body, "IVE THE 1ST WORLD TOUR 안내\n공연 시간 18:00");
 });
