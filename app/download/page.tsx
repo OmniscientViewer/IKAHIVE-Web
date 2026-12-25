@@ -43,7 +43,7 @@ export default function DownloadPage() {
           </div>
           <div>
             <dt>업데이트</dt>
-            <dd>{release.approved ? release.releasedAt : "-"}</dd>
+            <dd>{release.approved && release.releasedAt ? `${release.releasedAt} (KST)` : "-"}</dd>
           </div>
           <div>
             <dt>파일 크기</dt>
@@ -85,7 +85,7 @@ export default function DownloadPage() {
           <li>기존 IKAHIVE 앱이 설치되어 있으면 데이터와 설정이 그대로 유지됩니다.</li>
         </ol>
         <p className="download-note">
-          QA·LAB 검증용 빌드는 이 페이지에서 제공하지 않습니다. 다운로드는 자동으로 시작되지 않으며, 버튼을 누를 때만 진행됩니다.
+          다운로드는 자동으로 시작되지 않습니다. 아래 다운로드 버튼을 누를 때만 내려받습니다.
         </p>
       </section>
     </main>

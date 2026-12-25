@@ -12,7 +12,7 @@ export type AppRelease = {
   noteKo: string;
 };
 
-const PENDING_NOTE = "운영 배포 승인 후 운영 APK 정보가 이 파일에 기록됩니다.";
+const PENDING_NOTE = "정식 버전을 준비하고 있습니다. 공개되면 이 페이지에서 바로 내려받을 수 있습니다.";
 
 const PENDING: AppRelease = {
   approved: false,
