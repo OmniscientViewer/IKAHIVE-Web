@@ -135,25 +135,29 @@ def drain(client, budget: int = 100, contents=None, dry_run: bool = False,
         if (print_key := title_fingerprint(record))
     }
     shorts_ids = load_shorts_ids()
-    limit = max(0, min(budget, len(queue) * 1 + 1))  # 1 unit per 50 ids
+    # A row that used up its attempts is settled: checking it again would spend
+    # a unit every hour forever for an answer that will not change.
+    open_items = [item for item in queue if (item.get("state") or "pending") == "pending"]
+    stats["settled"] = len(queue) - len(open_items)
+    limit = max(0, min(budget, len(open_items) * 1 + 1))  # 1 unit per 50 ids
     checked_ids: list[str] = []
     records: list[dict] = []
-    remaining: list[dict] = []
-    ids = [item["video_id"] for item in queue]
+    ids = [item["video_id"] for item in open_items]
+    remaining: list[dict] = [item for item in queue if item["video_id"] not in set(ids)]
     units = 0
     for start in range(0, len(ids), BATCH):
         if units >= limit:
-            remaining.extend(queue[start:])
+            remaining.extend(open_items[start:])
             break
         batch = ids[start : start + BATCH]
         try:
             details = client.video_details(batch)
         except Exception as error:  # noqa: BLE001 - keep the queue intact on failure
             print(f"pending drain stopped: {error}", file=sys.stderr)
-            remaining.extend(queue[start:])
+            remaining.extend(open_items[start:])
             break
         units += 1
-        for item in queue[start : start + BATCH]:
+        for item in open_items[start : start + BATCH]:
             checked_ids.append(item["video_id"])
             item["attempts"] = int(item.get("attempts") or 0) + 1
             item["checked_at"] = iso_now()

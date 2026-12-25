@@ -77,6 +77,18 @@ class PendingVerificationTest(unittest.TestCase):
         self.assertEqual(len(queue), 1)
         self.assertEqual(queue[0]["state"], "unverifiable")
 
+    def test_a_settled_row_costs_no_units(self):
+        pending.enqueue([{"video_id": "ddddddddddd"}], "test")
+        client = FakeClient({})
+        for _ in range(pending.MAX_ATTEMPTS):
+            pending.drain(client, budget=10)
+        calls = len(client.batches)
+        stats = pending.drain(client, budget=10)
+        self.assertEqual(len(client.batches), calls)
+        self.assertEqual(stats["settled"], 1)
+        self.assertEqual(stats["checked"], 0)
+        self.assertEqual([item["video_id"] for item in pending.load_queue()], ["ddddddddddd"])
+
     def test_known_video_is_not_added_twice(self):
         pending.CONTENTS_PATH.write_text(json.dumps([{
             "video_id": "aaaaaaaaaaa", "title": "IVE 아이브 'REBEL HEART'", "date": "2026-12-25",
