@@ -28,6 +28,7 @@ from pathlib import Path
 import collector_queries
 import youtube_api
 from api_records import build_api_record
+from berriz_source import foreign_berriz_record, is_operator_channel
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety, program_label
 from crosscheck import apply_crosscheck
 from date_contract import iso_instant, kst_date
@@ -482,6 +483,12 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     )
 
     if channel["kind"] == "berriz":
+        # The feed is fetched by channel id, but the row is labelled Berriz LIVE
+        # only if the video itself belongs to that same channel.
+        owner_id = details.get("channelId") or micro.get("externalChannelId")
+        if owner_id and not is_operator_channel(owner_id):
+            print(f"skip foreign berriz: {entry['video_id']} ({owner_id})", file=sys.stderr)
+            return None
         parsed = parse_berriz_title(title)
         if parsed:
             members = merge_members(parsed["members"], extract_members(description, parsed["group"]))
@@ -495,6 +502,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "thumbnail_url": thumbnail,
                 "group_live": parsed["group_live"],
                 "channel": channel_name,
+                "channel_id": owner_id,
             }
         else:
             member, group, group_live = member_fields(title, description, None)
@@ -508,6 +516,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "thumbnail_url": thumbnail,
                 "group_live": group_live,
                 "channel": channel_name,
+                "channel_id": owner_id,
             }
         record["published_at"] = instant
         return "videos", record
@@ -790,6 +799,9 @@ def main() -> None:
         apply_crosscheck(record, contents=destination == "contents")
         if blocked_wonyoung_record(record):
             print(f"skip blocked wonyoung: {record['video_id']} {record['title']}", file=sys.stderr)
+            continue
+        if foreign_berriz_record(record):
+            print(f"skip foreign berriz: {record['video_id']} {record['title']}", file=sys.stderr)
             continue
         grouped[destination].append(record)
         print(f"add {destination}: {record['video_id']} {record['title']}")

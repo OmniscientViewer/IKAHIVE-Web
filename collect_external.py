@@ -20,6 +20,7 @@ from pathlib import Path
 
 import yt_dlp
 
+from berriz_source import foreign_berriz_record
 from classify_contents import apply_bucket
 import identity
 from date_contract import iso_instant, kst_date
@@ -575,6 +576,9 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
     if blocked_wonyoung_record(record):
+        return None
+    if foreign_berriz_record(record):
+        print(f"skip foreign berriz: {video_id} ({channel})", file=sys.stderr)
         return None
     return record
 
