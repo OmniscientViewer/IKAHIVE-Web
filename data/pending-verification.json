@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T16:47:51Z",
+ "updated_at": "2026-12-25T16:48:55Z",
  "count": 208,
  "items": [
   {
@@ -2699,7 +2699,7 @@
    "channel": "{'handle': '@SBSenter.official', 'channel_id': 'UCmjNKt6kITwaZTqvWuaSPLg', 'group': None, 'kind': 'broadcast'}",
    "description": "예　능 | 무엇이든 해줄지니 - 비서진 최종회\n본방송 | 12월 25일 금요일 밤 11시 10분\n\n#비서진 #리사 #이서진\n\nCopyright ⓒ SBS. All rights reserved.\n무단 전재, 재배포 및 AI학습 이용 금지",
    "first_seen": "2026-12-25T16:45:53Z",
-   "last_seen": "2026-12-25T16:47:51Z",
+   "last_seen": "2026-12-25T16:48:55Z",
    "attempts": 0,
    "state": "pending",
    "source": "rss",
