@@ -109,10 +109,11 @@ test("playback recovery is a scope-corrected common feature", () => {
   assert.equal(pcOnly.includes("재생 오류"), false, "recovery is not a PC-only claim");
 });
 
-test("the newest release stays unpublished until every platform ships it", () => {
-  assert.equal(notes.releases[0].period, "2026.12.25");
-  assert.equal(notes.releases[0].pending, true, "pending releases carry the 출시 예정 flag");
-  for (const release of notes.releases.slice(1)) assert.notEqual(release.pending, true);
+test("the published 1.0.0 release precedes older pending work", () => {
+  assert.equal(notes.releases[0].period, "2026.12.26");
+  assert.equal(notes.releases[0].version, "1.0.0");
+  assert.equal(notes.releases[0].pending, false);
+  for (const release of notes.releases.filter((entry) => entry.period !== "2026.12.25")) assert.notEqual(release.pending, true);
 });
 
 test("no feature sentence is published twice", () => {
