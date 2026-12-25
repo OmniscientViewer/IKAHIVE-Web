@@ -147,6 +147,16 @@ def main(argv: list[str] | None = None) -> int:
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size} bytes)")
 
+    # The archive only needs the uploader per video; the rest of the audit is for
+    # the human review that decides which channels are allowed.
+    compact = {
+        "generated_at": payload["generated_at"],
+        "videos": {vid: {"channel_id": row["channel_id"], "channel": row["channel"]} for vid, row in videos.items()},
+    }
+    map_path = ROOT / "data" / "uploader-map.json"
+    map_path.write_text(json.dumps(compact, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"wrote {map_path} ({map_path.stat().st_size} bytes)")
+
     for entry in by_channel:
         print(f"  {entry['videos']:5d}  {entry['channel_id']}  {entry['title']}  {entry['handle']}")
     return 0

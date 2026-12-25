@@ -388,7 +388,7 @@ export function videoCategoryMeta(video: Video, section: SectionTab): { label: s
     const label = CONTENT_BUCKETS.find((item) => item.id === bucket)?.label ?? "Review";
     return { label, color: META_CATEGORY_COLORS[bucket] ?? META_CATEGORY_COLORS.review };
   }
-  return { label: "Official", color: META_CATEGORY_COLORS.official };
+  return { label: "기타", color: META_CATEGORY_COLORS.review };
 }
 
 export function VideoMetaLine({
@@ -1415,12 +1415,26 @@ function isBroadcasterName(name: string): boolean {
   return /KBS|Mnet|MBC|SBS|M2|1theK|JTBC|tvN|멜론|Melon/i.test(name);
 }
 
+/** The publisher kind every row in this shelf agrees on, when they all agree. */
+function shelfSourceKind(contents: ContentVideo[], name: string): string | null {
+  const kinds = new Set(
+    contents.filter((item) => item.category === name).map((item) => item.source_kind ?? ""),
+  );
+  return kinds.size === 1 ? [...kinds][0] || null : null;
+}
+
 function shelfSectionTitle(
   bucket: Exclude<ContentBucket, "all">,
   name: string,
   contents: ContentVideo[],
 ): string {
-  if (bucket === "notice" || OFFICIAL_CHANNEL_NAMES.has(name)) {
+  if (bucket === "notice") {
+    return "공식 채널";
+  }
+  if (shelfSourceKind(contents, name) === "external") {
+    return isBroadcasterName(name) ? "방송국" : "외부 채널";
+  }
+  if (OFFICIAL_CHANNEL_NAMES.has(name)) {
     return "공식 채널";
   }
   if (bucket === "original") {

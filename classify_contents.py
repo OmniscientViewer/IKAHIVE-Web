@@ -322,7 +322,7 @@ def program_label(title: str, description: str, channel: str) -> str:
         label = match.group(1).splitlines()[0].strip(" -|")
         if label:
             return label[:60]
-    return channel or "Official"
+    return channel
 
 
 def _norm(value: str | None) -> str:

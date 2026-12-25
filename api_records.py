@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+import channel_registry
+import quarantine
 from classify_contents import apply_bucket
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
@@ -77,6 +79,11 @@ def build_api_record(item: dict) -> dict | None:
         return None
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return None  # upcoming premiere: nothing to archive yet
+    channel_id = str(snippet.get("channelId") or "").strip()
+    if not channel_registry.is_publishable(channel_id):
+        quarantine.hold_video(video_id, channel_registry.quarantine_reason(channel_id),
+                              channel_id=channel_id, channel=channel, source="api", title=title)
+        return None
     verdict = identity.verify(title, description, channel)
     if not passes_filter(title, description, channel):
         if verdict.status == identity.PENDING:
@@ -113,10 +120,11 @@ def build_api_record(item: dict) -> dict | None:
         "title": title,
         "member": format_members(members),
         "group": ", ".join(groups),
-        "category": channel or "Official",
+        "category": channel_registry.label_of(channel_id, channel) or channel,
         "channel": channel,
         "video_id": video_id,
-        "channel_id": snippet.get("channelId"),
+        "channel_id": channel_id,
+        "source_kind": channel_registry.classify(channel_id),
         "duration": seconds,
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,
