@@ -62,7 +62,7 @@ def channel_record(item: dict) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=str(OUT_PATH))
-    parser.add_argument("--budget", type=int, default=900)
+    parser.add_argument("--budget", type=int, default=400)
     parser.add_argument("--limit", type=int, default=0, help="stop after this many ids (smoke run)")
     args = parser.parse_args(argv)
 
