@@ -54,17 +54,17 @@ export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "awards"
 export type RecentAtMap = Record<string, number>;
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
 export type SortOrder = "newest" | "oldest";
+// The five representative categories plus the "all" view. "notice" is the
+// notice strip and "review" is held for a human, so neither is a menu entry.
 export type ContentBucket =
   | "all"
-  | "mv"
   | "stage"
-  | "cover"
-  | "concert"
   | "original"
   | "variety"
-  | "official"
-  | "notice"
-  | "past";
+  | "mv"
+  | "cover"
+  | "review"
+  | "notice";
 
 export const IVE_MEMBERS = ["가을", "안유진", "장원영", "레이", "리즈", "이서"] as const;
 export const KIIIKIII_MEMBERS = ["이솔", "지유", "수이", "하음", "키야"] as const;

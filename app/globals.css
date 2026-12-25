@@ -3882,7 +3882,9 @@ select {
 
 .mobile-shell .series-shelf-pill,
 .mobile-shell .content-bucket-pill {
-  min-height: 2.5rem;
+  /* same 36px pill as the PC console so the chips read as one control */
+  min-height: 2.25rem;
+  height: 2.25rem;
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
@@ -4211,6 +4213,6 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 .download-highlights { padding-left: 1.1rem; list-style: disc; }
 .download-steps { padding-left: 1.2rem; list-style: decimal; }
 .mobile-utility-row { min-width: 0; }
-.mobile-utility-row .mobile-bottom-utility { width: 40px; height: 40px; }
+.mobile-utility-row .mobile-bottom-utility { width: 32px; height: 32px; }
 .mobile-download-utility { border: 1px solid rgb(213 181 139 / 0.32); background: rgb(213 181 139 / 0.08); }
 .mobile-download-utility:hover { border-color: rgb(213 181 139 / 0.6); }

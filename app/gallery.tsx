@@ -363,10 +363,9 @@ const META_CATEGORY_COLORS: Record<string, string> = {
   mv: "#be185d",
   stage: "#1d4ed8",
   cover: "#a21caf",
-  concert: "#c2410c",
   original: "#047857",
   variety: "#0f766e",
-  official: "#4338ca",
+  review: "#64748b",
   notice: "#b45309",
   youtube: "#dc2626",
   berriz: "#be123c",
@@ -386,8 +385,8 @@ export function videoCategoryMeta(video: Video, section: SectionTab): { label: s
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
     const bucket = classifyContent(video as ContentVideo);
-    const label = CONTENT_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official";
-    return { label, color: META_CATEGORY_COLORS[bucket] ?? META_CATEGORY_COLORS.official };
+    const label = CONTENT_BUCKETS.find((item) => item.id === bucket)?.label ?? "Review";
+    return { label, color: META_CATEGORY_COLORS[bucket] ?? META_CATEGORY_COLORS.review };
   }
   return { label: "Official", color: META_CATEGORY_COLORS.official };
 }
@@ -1060,10 +1059,9 @@ type ThumbKind =
   | "mv"
   | "stage"
   | "cover"
-  | "concert"
   | "original"
   | "variety"
-  | "official"
+  | "review"
   | "notice"
   | "shorts"
   | "shorts-official"
@@ -1077,10 +1075,9 @@ const THUMB_LABELS: Record<ThumbKind, string> = {
   mv: "MV",
   stage: "Stage",
   cover: "Cover",
-  concert: "Concert",
   original: "Original Contents",
   variety: "Variety",
-  official: "Official",
+  review: "Review",
   notice: "Notice",
   shorts: "Shorts",
   "shorts-official": "Official / Challenge",
@@ -1162,32 +1159,12 @@ function ThumbMark({ kind }: { kind: ThumbKind }) {
       </svg>
     );
   }
-  if (kind === "concert") {
-    return (
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M5.1 2.1h5.8v1.3c1.3.3 2.3 1.4 2.3 2.8 0 1.8-1.6 3.1-3.5 3.3V11h1.7v1.3H4.6V11h1.7V9.5C4.4 9.3 2.8 8 2.8 6.2c0-1.4 1-2.5 2.3-2.8V2.1Zm1.3 1.3v.8c.5.1.9.4 1.2.8h.8c.3-.4.7-.7 1.2-.8v-.8H6.4ZM4.1 6.2c0 1.2 1.1 2.1 2.5 2.1h2.8c1.4 0 2.5-.9 2.5-2.1S10.8 4.1 9.4 4.1H6.6C5.2 4.1 4.1 5 4.1 6.2ZM7.3 12.3h1.4v1.6H7.3v-1.6Z"
-        />
-      </svg>
-    );
-  }
   if (kind === "variety") {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
         <path
           fill="currentColor"
           d="M2.2 3.1h8.3c.6 0 1.1.5 1.1 1.1v5.1c0 .6-.5 1.1-1.1 1.1H7.2L5.4 12H4.1l.7-1.6H2.2c-.6 0-1.1-.5-1.1-1.1V4.2c0-.6.5-1.1 1.1-1.1Zm10.4 2.2 2.2-1.2v6.3l-2.2-1.2V5.3ZM8 5.2c.9 0 1.6.7 1.6 1.6v1.3c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6V6.8c0-.9.7-1.6 1.6-1.6Z"
-        />
-      </svg>
-    );
-  }
-  if (kind === "official") {
-    return (
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M8 1.3 9.5 2l1.7-.2.8 1.5 1.5.8-.2 1.7.7 1.5-.7 1.5.2 1.7-1.5.8-.8 1.5-1.7-.2L8 14.7 6.5 14l-1.7.2-.8-1.5-1.5-.8.2-1.7L2 8.7l.7-1.5-.2-1.7 1.5-.8.8-1.5 1.7.2L8 1.3Zm2.5 5.1L7.2 9.7 5.5 8l.8-.8 1 1 2.5-2.5.7.7Z"
         />
       </svg>
     );
@@ -1224,7 +1201,7 @@ export function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
     return classifyContent(video as ContentVideo);
   }
-  return "official";
+  return "review";
 }
 
 function contentCategory(video: Video): string | null {
@@ -1277,14 +1254,24 @@ const VARIETY_SHOW =
   /컬투쇼|가요광장|살롱드립|salon drip|차쥐뿔|할명수|halmyungsoo|집대성|zip daesung|리무진서비스|leemujin service|킬링보이스|잇츠라이브|it's live|its live|스튜디오 춤|studio choom|인간극장|idol human theater|아는 형님|아는형님|knowing bros|놀라운 토요일|amazing\s*saturday|놀토|런닝맨|running man|지구오락실|earth arcade|우주떡집|space rice cake|space rice|space tteok|woozoo tteok|워크맨|workdol|워크돌|주간아이돌|weekly idol|주간아|weekly playlist|위플플|놀면 뭐하니|hangout with yoo|놀뭐|전참시|전지적 참견|사장님 귀는 당나귀|boss in the mirror|집 나가면 개호강|냉장고를 부탁해|최강야구|크레이지 리치 코리안|crazy rich koreans|더 시즌즈|the seasons|유퀴즈|youquiz|복면가왕|굿모닝\s*fm|정오의 희망곡|친한친구|the first take|1thek|1thekillpo|원더킬포|be original|unfiltered cam|stage break|스테이지브레이크|dance society|댄스 소사이어티|citypop car live|시티팝 카 라이브|kollabo project|콜라보 프로젝트|아이돌등판|\biddp\b|출장십오야|game\s*caterers|gamecaterers|hangoutwithyoo|k-?909|jtbc\s*뉴스|뉴스룸|즐거움송|tvn joy|라디오|idol\s*radio|아이돌라디오|mbc radio/i;
 const VARIETY_GENERIC = /예능|라디오/i;
 
-export function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
+export type ContentCategory = Exclude<ContentBucket, "all" | "notice">;
+
+/**
+ * The category stored with the row is the answer; the pipeline in
+ * classify_contents.py wrote it for every platform. The title rules below only
+ * run for rows that predate that contract, so an old cached copy still renders.
+ */
+export function classifyContent(video: ContentVideo): ContentCategory {
   if (isPersonalPlaylist(video.category) && video.channel === video.category) return "original";
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
-  if (stored) return stored;
-  if (video.category.trim().toLowerCase() === "notice" || video.bucket === "Notice") return "official";
+  if (stored && stored !== "notice" && stored !== "all") return stored;
+  if ((video.bucket ?? "").trim().toLowerCase() === "notice" || video.category.trim().toLowerCase() === "notice") {
+    return "review";
+  }
 
   const title = video.title ?? "";
   const description = video.description ?? "";
+  const channel = video.channel ?? "";
   const playlist = video.category.trim().toLowerCase();
 
   const isTeaser = TEASER_TITLE.test(title);
@@ -1300,65 +1287,53 @@ export function classifyContent(video: ContentVideo): Exclude<ContentBucket, "al
     !ALBUM_COVER.test(description.slice(0, 160)) &&
     ((!VARIETY_SHOW.test(title) && !/weekly idol|주간아이돌/i.test(title)) || weeklyPlaylistClip);
 
-  if (titleCover || (!COVER_TITLE.test(title) && descriptionCover && !isBehind && !isDance && !isTeaser && !albumCover && !magazineCover) || (weeklyPlaylistClip && /원곡/.test(`${title}\n${description.slice(0, 240)}`) && !isBehind && !isDance)) {
+  const broadcastStage =
+    MUSIC_SHOW_TITLE.test(title) || FANCAM_TITLE.test(title) || PERFORMANCE_SHOW.test(title);
+  const varietyProgramme = VARIETY_SHOW.test(title);
+  const concertStage = CONCERT_TITLE.test(title) && !/quiz|퀴즈/i.test(title);
+
+  if (!isTeaser && !isBehind && !isDance && (broadcastStage || (concertStage && !varietyProgramme))) {
+    return "stage";
+  }
+  if (
+    !varietyProgramme &&
+    (titleCover ||
+      (!COVER_TITLE.test(title) && descriptionCover && !isBehind && !isDance && !isTeaser && !albumCover && !magazineCover) ||
+      (weeklyPlaylistClip && /원곡/.test(`${title}\n${description.slice(0, 240)}`) && !isBehind && !isDance))
+  ) {
     return "cover";
   }
   if (
     !isTeaser &&
     !isBehind &&
     !/reaction|리액션|making|메이킹|sketch|concept film|coming soon|spoiler|acceptance|수상|찍어봄|watch the mv|뮤비 설명|watching the mv/i.test(title) &&
+    !varietyProgramme &&
     (MV_TITLE.test(title) ||
-      (PERFORMANCE_VIDEO.test(title) && !STAGE_TITLE.test(title) && !CONCERT_TITLE.test(title)) ||
       (MV_SERIES.has(playlist) &&
         !MV_PLAYLIST_EXCLUDE.test(title) &&
         /music video|뮤직비디오|\bM\s*\/\s*V\b|\bMV\b/i.test(description)))
   ) {
     return "mv";
   }
-  if (isBehind) return "original";
-  if (isDance) return "official";
-  if (CONCERT_TITLE.test(title) && /performance|무대|직캠|fancam|winner|수상/i.test(title) && !isBehind) return "concert";
-  if (VARIETY_SHOW.test(title) || INTERVIEW_TITLE.test(title)) return "variety";
-  if (ORIGINAL_SERIES_TITLE.test(title)) return "original";
-  if (
-    !isBehind &&
-    !isDance &&
-    !isTeaser &&
-    !INTERVIEW_TITLE.test(title) &&
-    !VARIETY_SHOW.test(title) &&
-    !MUSIC_SHOW_TITLE.test(title) &&
-    !/quiz|퀴즈/i.test(title) &&
-    (!ORIGINAL_SERIES_TITLE.test(title) || /fan concert|팬콘|팬\s*콘서트|콘서트|concert/i.test(title)) &&
-    (CONCERT_TITLE.test(title) || CONCERT_TITLE.test(video.category) || CONCERT_SERIES.has(playlist))
-  ) {
-    return "concert";
-  }
-  if (
-    !isDance &&
-    !isBehind &&
-    !isTeaser &&
-    !VARIETY_SHOW.test(title) &&
-    !INTERVIEW_TITLE.test(title) &&
-    !(CONCERT_TITLE.test(title) && !MUSIC_SHOW_TITLE.test(title)) &&
-    (MUSIC_SHOW_TITLE.test(title) || FANCAM_TITLE.test(title) || (STAGE_SERIES.has(playlist) && !CONCERT_TITLE.test(title) && !ORIGINAL_SERIES_TITLE.test(title)))
-  ) {
-    return "stage";
-  }
-  if (VARIETY_SHOW.test(title) || INTERVIEW_TITLE.test(title) || (VARIETY_GENERIC.test(title) && !STAGE_TITLE.test(title)) || (VARIETY_SHOW.test(description.slice(0, 240)) && !STAGE_TITLE.test(title) && !CONCERT_TITLE.test(title))) {
-    return "variety";
-  }
-  if (ORIGINAL_TITLE.test(title) || ORIGINAL_TITLE.test(video.category) || ORIGINAL_SERIES.has(playlist)) {
+  if (isBehind || isDance || isTeaser || ORIGINAL_TITLE.test(title) || ORIGINAL_SERIES.has(playlist)) {
     return "original";
   }
-  const descriptionHead = description.slice(0, 240);
-  if (VARIETY_SHOW.test(descriptionHead) && !STAGE_TITLE.test(title)) return "variety";
-  if (STAGE_TITLE.test(descriptionHead) && !isDance && !isTeaser && !CONCERT_TITLE.test(title)) return "stage";
-  if (CONCERT_TITLE.test(descriptionHead) && !isDance && !isTeaser && !STAGE_TITLE.test(title) && !/quiz|퀴즈/i.test(title)) {
-    return "concert";
+  if (varietyProgramme || INTERVIEW_TITLE.test(title) || (VARIETY_GENERIC.test(title) && !broadcastStage)) {
+    return "variety";
   }
-  if (BEHIND_TITLE.test(descriptionHead) && !isTeaser) return "original";
-  return "official";
+  if (OFFICIAL_CHANNELS.has(channel.trim().toLowerCase())) return "original";
+  if (channel.trim()) return "variety";
+  return "review";
 }
+
+const OFFICIAL_CHANNELS = new Set(
+  ["IVE", "KiiiKiii", "STARSHIP", "STARSHIPTV", "STARSHIP TV", "KLAP ENTERTAINMENT", "official IZ*ONE", "IVE - Topic", "KiiiKiii - Topic", "Sony Music (Japan)", "가을의 온도", "따라해볼레이", "샾잉 #ing"].map((name) =>
+    name.toLowerCase(),
+  ),
+);
+
+const PERFORMANCE_SHOW =
+  /리무진\s*서비스|leemujin service|더\s*시즌즈|the seasons|잇츠\s*라이브|it'?s\s*live|스튜디오\s*춤|studio choom|the first take|킬링보이스|killing voice|비긴어게인|begin again|be origin|dingo|딩고|뮤플리|muple/i;
 
 function bucketLabel(bucket: ContentBucket): string | null {
   if (bucket === "all") return null;
@@ -1378,9 +1353,7 @@ function categoriesFor(contents: ContentVideo[], group: GroupFilter, bucket: Con
   const rest: string[] = [];
   for (const item of contents) {
     if (group !== "all" && item.group !== group) continue;
-    if (bucket === "past") {
-      if (!(item.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist))) continue;
-    } else if (bucket !== "all" && classifyContent(item) !== bucket) continue;
+    if (bucket !== "all" && classifyContent(item) !== bucket) continue;
     if (isHiddenOwnChannel(item.category)) continue;
     if (ive.includes(item.category) || kiki.includes(item.category) || rest.includes(item.category)) continue;
     if (item.group === "IVE") ive.push(item.category);
@@ -1412,12 +1385,10 @@ const FIRST_TIER_BY_BUCKET: Record<Exclude<ContentBucket, "all">, string[]> = {
   mv: ["IVE", "KiiiKiii", "STARSHIP", "MV", "MUSIC VIDEO", "IVE SPECIAL CLIP"],
   stage: ["IVE STAGE", "KK'stage", "KBS WORLD TV", "Mnet K-POP", "KBS Kpop", "MBCkpop"],
   cover: ["IVE SPECIAL CLIP", "DIVE INTO IVE", "IVE STAGE", "KiiiPlay", "KBS Kpop", "KBS WORLD TV"],
-  concert: ["IVE STAGE", "IVE", "IVE SPECIAL CLIP", "KK'stage", "Golden Disc", "KCON official"],
   original: ["IVE SPECIAL CLIP", "IVE ON", "KiiiPoiiint", "1,2,3 IVE", "IVE LOG", "키키팡팡"],
   variety: ["IVE SPECIAL CLIP", "IVE STAGE", "JTBC Voyage", "샾잉 #ing", "디글 :Diggle", "it's Live"],
-  official: ["IVE", "KiiiKiii", "STARSHIP", "MV", "DANCE ARCHIVE", "KBS Kpop"],
   notice: ["IVE", "KiiiKiii"],
-  past: [],
+  review: [],
 };
 
 const OFFICIAL_CHANNEL_NAMES = new Set(["IVE", "KiiiKiii", "STARSHIP", "IVE STAGE", "KK'stage"]);
@@ -1463,16 +1434,11 @@ function shelfSectionTitle(
     if (isBroadcasterName(name)) return "방송국";
     return "기타";
   }
-  if (bucket === "concert") {
-    if (isBroadcasterName(name)) return "방송국";
-    if (/Disc|KCON|AWARD|FesTiiival|festival|가요/i.test(name)) return "시상식 · 페스티벌";
-    return "공식 채널 · 시리즈";
-  }
   if (bucket === "variety") {
     if (OFFICIAL_CHANNEL_NAMES.has(name) || OFFICIAL_SERIES_NAMES.has(name)) return "공식 채널 · 시리즈";
     return "예능 · 방송";
   }
-  if (bucket === "mv" || bucket === "cover" || bucket === "official") {
+  if (bucket === "mv" || bucket === "cover") {
     if (OFFICIAL_SERIES_NAMES.has(name)) return "공식 시리즈";
     if (isBroadcasterName(name)) return "방송국";
     return "기타";
@@ -1486,7 +1452,7 @@ export function buildCategoryShelf(
   group: GroupFilter,
   bucket: ContentBucket,
 ): CategoryShelfData | null {
-  if (bucket === "all" || bucket === "past") return null;
+  if (bucket === "all") return null;
   const counts = new Map<string, number>();
   if (bucket === "notice") {
     for (const notice of notices) {
@@ -1647,12 +1613,10 @@ const BUCKET_SEARCH_ALIASES: Record<string, string[]> = {
   mv: ["MV", "M/V", "뮤비", "뮤직비디오"],
   stage: ["Stage", "무대"],
   cover: ["Cover", "커버"],
-  concert: ["Concert", "콘서트", "공연"],
   original: ["Original Contents", "Original contents", "오리지널", "자체컨텐츠"],
   variety: ["Variety", "예능"],
-  official: ["Official", "공식"],
   notice: ["Notice", "공지"],
-  past: ["과거"],
+  review: ["Review"],
 };
 
 function searchExtras(video: Video): string[] {
@@ -1990,7 +1954,6 @@ export function Gallery({
   const [bucketExclude, setBucketExclude] = useState(false);
   const [playlistFilter, setPlaylistFilter] = useState<QuickPlaylist | null>(null);
   const [ytPlaylistFilter, setYtPlaylistFilter] = useState<PlaylistTag | null>(null);
-  const [pastPlaylist, setPastPlaylist] = useState<EraPlaylist | null>(null);
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
   const [berrizBucket, setBerrizBucket] = useState<BerrizLiveBucket>("all");
@@ -2135,11 +2098,7 @@ export function Gallery({
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
         if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
         if (section === "contents" && contentBucket !== "all" && contentBucket !== "notice") {
-          if (contentBucket === "past") {
-            const inPast = (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
-            if (bucketExclude ? inPast : !inPast) return false;
-            if (!bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
-          } else if ("category" in video) {
+          if ("category" in video) {
             const matched = classifyContent(video as ContentVideo) === contentBucket;
             if (bucketExclude ? matched : !matched) return false;
           }
@@ -2162,7 +2121,6 @@ export function Gallery({
     liveVideos,
     facetMembers,
     facetGroup,
-    pastPlaylist,
     playlistFilter,
     pcPremium, awardsArchive, pcScope, mvViews,
     shortsBucket,
@@ -2178,16 +2136,9 @@ export function Gallery({
     });
     for (const bucket of CONTENT_BUCKETS) {
       if (bucket.id === "all") continue;
-      if (bucket.id === "past" && contentGroup !== "IVE") continue;
       if (bucket.id === "notice") {
         if (notices.some((notice) => videoInGroup(notice, contentGroup) && (year === "all" || notice.date?.startsWith(year)))) {
           enabled.add("notice");
-        }
-        continue;
-      }
-      if (bucket.id === "past") {
-        if (scoped.some((video) => (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist)))) {
-          enabled.add("past");
         }
         continue;
       }
@@ -2217,7 +2168,6 @@ export function Gallery({
     if (!enabledContentBuckets.has(contentBucket)) {
       setContentBucket("all");
       setBucketExclude(false);
-      setPastPlaylist(null);
     }
   }, [section, contentBucket, enabledContentBuckets]);
 
@@ -2269,11 +2219,9 @@ export function Gallery({
 
   useEffect(() => {
     if (contentGroup === "IVE") return;
-    if (contentBucket === "past") setContentBucket("all");
-    if (pastPlaylist) setPastPlaylist(null);
     if (playlistFilter) setPlaylistFilter(null);
     if (playlistOpen) setPlaylistOpen(false);
-  }, [contentGroup, contentBucket, pastPlaylist, playlistFilter, playlistOpen]);
+  }, [contentGroup, playlistFilter, playlistOpen]);
 
   useEffect(() => {
     if ((section === "awards") && contentGroup === "all") {
@@ -2728,12 +2676,7 @@ export function Gallery({
               })
           : contentBucket === "all" || (contentBucket === "notice" && bucketExclude)
             ? room
-            : contentBucket === "past"
-              ? room.filter((video) => {
-                  const inPast = (video.playlists ?? []).some((name) => ERA_PLAYLISTS.includes(name as EraPlaylist));
-                  return bucketExclude ? !inPast : inPast;
-                })
-              : room.filter((video) => {
+            : room.filter((video) => {
                   const matched = classifyContent(video) === contentBucket;
                   return bucketExclude ? !matched : matched;
                 });
@@ -2748,7 +2691,6 @@ export function Gallery({
         if (channelFilter && videoChannelName(video) !== channelFilter) return false;
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
         if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
-        if (contentBucket === "past" && !bucketExclude && pastPlaylist && !(video.playlists ?? []).includes(pastPlaylist)) return false;
         return matchesQuery(video, needle);
       });
       if (recentOnly) {
@@ -2796,7 +2738,6 @@ export function Gallery({
     contentBucket,
     bucketExclude,
     playlistFilter,
-    pastPlaylist,
     shortsBucket,
     youtubeBucket,
     berrizBucket,
@@ -2839,7 +2780,6 @@ export function Gallery({
     contentBucket,
     bucketExclude,
     playlistFilter,
-    pastPlaylist,
     contentCategoryFilter,
     year,
     month,
@@ -2908,7 +2848,6 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setBucketExclude(false);
-    setPastPlaylist(null);
     setPlaylistFilter(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
@@ -2943,7 +2882,6 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setBucketExclude(false);
-    setPastPlaylist(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
     setBerrizBucket("all");
@@ -2975,7 +2913,6 @@ export function Gallery({
     setYearOpen(false);
     setContentBucket("all");
     setBucketExclude(false);
-    setPastPlaylist(null);
     setPlaylistFilter(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
@@ -2995,11 +2932,9 @@ export function Gallery({
       setContentMembers(officialMembers);
       setContentGroupOnly(null);
       if (group !== "IVE") {
-        setPastPlaylist(null);
         setPlaylistFilter(null);
       }
     } else if (toOfficial && contentGroup !== "IVE") {
-      setPastPlaylist(null);
       setPlaylistFilter(null);
     }
     if (next === "awards") {
@@ -3013,9 +2948,7 @@ export function Gallery({
   }
 
   function clearPastScope() {
-    setContentBucket((current) => (current === "past" ? "all" : current));
     setBucketExclude(false);
-    setPastPlaylist(null);
     setPlaylistFilter(null);
     setPlaylistOpen(false);
   }
@@ -3094,34 +3027,13 @@ export function Gallery({
     const currentGroup = contentMembers[0] ? memberGroup(contentMembers[0]) : null;
     let nextMembers =
       nextGroup && currentGroup && currentGroup !== nextGroup ? [name] : toggleMemberName(contentMembers, name);
-    const playlistOwner = eraPlaylistMember(pastPlaylist) ?? quickPlaylistOwner(playlistFilter);
+    const playlistOwner = quickPlaylistOwner(playlistFilter);
     if (playlistOwner && nextMembers.length > 0 && !nextMembers.includes(playlistOwner)) {
       nextMembers = [name];
-      if (eraPlaylistMember(pastPlaylist) && eraPlaylistMember(pastPlaylist) !== name) setPastPlaylist(null);
       if (quickPlaylistOwner(playlistFilter) && quickPlaylistOwner(playlistFilter) !== name) setPlaylistFilter(null);
     }
     if (isPersonalPlaylist(playlistFilter) && !nextMembers.includes(quickPlaylistOwner(playlistFilter)!)) setPlaylistFilter(null);
     setContentMembers(nextMembers);
-    closePlayerForBrowsing();
-  }
-
-  function selectPastPlaylist(next: EraPlaylist | null) {
-    setWatchLaterOnly(false);
-    setRecentOnly(false);
-    if (!next) {
-      setPastPlaylist(null);
-      closePlayerForBrowsing();
-      return;
-    }
-    const owner = eraPlaylistMember(next);
-    setContentGroup("IVE");
-    setContentBucket("past");
-    setBucketExclude(false);
-    setPastPlaylist(next);
-    if (owner && contentMembers.length > 0 && contentMembers.some((member) => member !== owner)) {
-      setContentMembers([owner]);
-    }
-    if (playlistFilter && playlistFilter !== next) setPlaylistFilter(null);
     closePlayerForBrowsing();
   }
 
@@ -3145,25 +3057,21 @@ export function Gallery({
       setContentGroup("IVE");
       setContentMembers([owner]);
     }
-    if (next && pastPlaylist && pastPlaylist !== next) setPastPlaylist(null);
     closePlayerForBrowsing();
   }
 
   function selectContentBucket(next: ContentBucket) {
-    if (next === "past" && contentGroup !== "IVE") return;
     setWatchLaterOnly(false);
     setRecentOnly(false);
     if (next !== "all" && next === contentBucket) {
       setContentBucket("all");
       setBucketExclude(false);
-      setPastPlaylist(null);
       setContentCategoryFilter(null);
       closePlayerForBrowsing();
       return;
     }
     setContentBucket(next);
     setBucketExclude(false);
-    if (next !== "past") setPastPlaylist(null);
     setContentCategoryFilter(null);
     closePlayerForBrowsing();
   }
@@ -3356,7 +3264,6 @@ export function Gallery({
     setRecentOnly(false);
     setChannelFilter("");
     setContentBucket("all");
-    setPastPlaylist(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
     setBerrizBucket("all");
@@ -3372,7 +3279,6 @@ export function Gallery({
     setRecentOnly(false);
     setChannelFilter("");
     setContentBucket("all");
-    setPastPlaylist(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
     setBerrizBucket("all");
@@ -3537,7 +3443,6 @@ export function Gallery({
     setContentGroupOnly(null);
     setContentBucket("all");
     setBucketExclude(false);
-    setPastPlaylist(null);
     setPlaylistFilter(null);
     setShortsBucket("all");
     setYoutubeBucket("all");
@@ -3586,7 +3491,6 @@ export function Gallery({
       onClear: () => {
         setContentBucket("all");
         setBucketExclude(false);
-        setPastPlaylist(null);
         setContentCategoryFilter(null);
       },
     });
@@ -3783,7 +3687,6 @@ export function Gallery({
         members={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
         bucketExclude={bucketExclude}
-        pastPlaylist={pastPlaylist}
         playlistFilter={playlistFilter}
         shortsBucket={shortsBucket}
         youtubeBucket={youtubeBucket}
@@ -3822,7 +3725,6 @@ canSeek={section === "contents"}
         onMember={isHubSection(section) ? (name) => selectHubMember(name) : isOfficialSection(section) ? selectContentMember : selectMember}
         onBucket={selectContentBucket}
         onToggleCategoryExclude={toggleCategoryExclude}
-        onPastPlaylist={selectPastPlaylist}
         onPlaylist={selectPlaylistFilter}
         onShortsBucket={selectShortsBucket}
         onYoutubeBucket={selectYoutubeBucket}
@@ -3989,7 +3891,7 @@ onAll={selectAllGroups}
               <div className="console-category-pills">
               {section === "contents" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
-                  {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || contentGroup === "IVE").map((bucket) => (
+                  {CONTENT_BUCKETS.map((bucket) => (
                     <button
                       key={bucket.id}
                       type="button"
@@ -3997,52 +3899,6 @@ onAll={selectAllGroups}
                       disabled={bucket.id !== "all" && !enabledContentBuckets.has(bucket.id)}
                       onClick={() => selectContentBucket(bucket.id)}
                       className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                    >
-                      {bucket.label}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-              {section === "shorts" ? (
-                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="쇼츠 분류">
-                  {SHORTS_BUCKETS.map((bucket) => (
-                    <button
-                      key={bucket.id}
-                      type="button"
-                        aria-pressed={shortsBucket === bucket.id}
-                        disabled={bucket.id !== "all" && !enabledShortsBuckets.has(bucket.id)}
-                        onClick={() => selectShortsBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                    >
-                      {bucket.label}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-              {section === "youtube" ? (
-                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="유튜브 라이브 분류">
-                  {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
-                    <button
-                      key={bucket.id}
-                      type="button"
-                      aria-pressed={youtubeBucket === bucket.id}
-                      onClick={() => selectYoutubeBucket(bucket.id)}
-                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                    >
-                      {bucket.label}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-              {section === "berriz" ? (
-                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="베리즈 라이브 분류">
-                  {BERRIZ_LIVE_BUCKETS.map((bucket) => (
-                    <button
-                      key={bucket.id}
-                      type="button"
-                      aria-pressed={berrizBucket === bucket.id}
-                      onClick={() => selectBerrizBucket(bucket.id)}
-                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                     >
                       {bucket.label}
                     </button>
@@ -4083,21 +3939,6 @@ onAll={selectAllGroups}
                 </button>
               </div>
               </div>
-              {section === "contents" && contentGroup === "IVE" && contentBucket === "past" ? (
-                <div className="content-bucket-bar mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="과거 멤버 재생목록">
-                  {ERA_PLAYLISTS.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      aria-pressed={pastPlaylist === item}
-                      onClick={() => selectPastPlaylist(pastPlaylist === item ? null : item)}
-                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${pastPlaylist === item ? "is-active theme-glow-active" : ""}`}
-                    >
-                      {eraPlaylistLabel(item)}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
               {activeFilterChips.length > 0 ? (
                 <div className="active-filter-bar" role="region" aria-label="적용 중인 필터">
                   <div className="active-filter-chips">
