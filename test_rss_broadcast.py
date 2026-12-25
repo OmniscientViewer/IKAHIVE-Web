@@ -45,3 +45,30 @@ class RssSeverityTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PublishedInstantTest(unittest.TestCase):
+    """The calendar day groups the site; the instant is what measures arrival."""
+
+    def build(self, publish_date, kind="broadcast"):
+        entry = {
+            "video_id": "Eb7LfphXmgc",
+            "title": "IVE(아이브) - Looks Can Kill",
+            "channel": {"kind": kind, "handle": "@SBSKPOP_INKIGAYO", "group": None},
+            "description": "IVE 아이브",
+            "published": publish_date,
+            "thumbnail_url": "https://i.ytimg.com/vi/Eb7LfphXmgc/hqdefault.jpg",
+        }
+        player = {
+            "details": {"title": "IVE(아이브) - Looks Can Kill", "shortDescription": "IVE 아이브",
+                        "author": "SBSKPOP X INKIGAYO"},
+            "micro": {"publishDate": publish_date},
+        }
+        return watch_youtube.build_record(entry, player)
+
+    def test_record_keeps_the_instant_next_to_the_kst_day(self):
+        built = self.build("2026-12-24T17:13:36Z")
+        self.assertIsNotNone(built)
+        destination, record = built
+        self.assertEqual(destination, "contents")
+        self.assertEqual(record["date"], "2026-12-25")
+        self.assertEqual(record["published_at"], "2026-12-24T17:13:36Z")

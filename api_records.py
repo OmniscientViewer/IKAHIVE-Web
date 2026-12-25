@@ -66,6 +66,8 @@ def build_api_record(item: dict) -> dict | None:
         if member_group not in groups:
             groups.append(member_group)
     seconds = parse_duration(details.get("duration"))
+    if not seconds:
+        return None  # still streaming: no length yet, and the archive needs one
     record = {
         "date": published,
         "published_at": iso_instant(stamp) or published,

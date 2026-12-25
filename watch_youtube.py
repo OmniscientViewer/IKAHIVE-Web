@@ -30,7 +30,7 @@ import youtube_api
 from api_records import build_api_record
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety
 from crosscheck import apply_crosscheck
-from date_contract import kst_date
+from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
 from collect_external import (
     build_record as build_radar_record,
@@ -467,7 +467,11 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     description = details.get("shortDescription")
     if not isinstance(description, str) or not description.strip():
         description = entry["description"]
-    published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or entry["published"])
+    stamp = micro.get("publishDate") or micro.get("uploadDate") or entry["published"]
+    published = iso_date(stamp)
+    # The calendar day is what the site groups by, but the exact instant is what
+    # tells us how long a video took to arrive, so both are kept.
+    instant = iso_instant(stamp) or published
     duration = duration_seconds(details)
     thumbnail = clean_thumbnail(
         ((details.get("thumbnail") or {}).get("thumbnails") or [{}])[-1].get("url") or entry["thumbnail_url"],
@@ -502,6 +506,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "group_live": group_live,
                 "channel": channel_name,
             }
+        record["published_at"] = instant
         return "videos", record
 
     group = channel["group"]
@@ -526,6 +531,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         broadcast = micro.get("liveBroadcastDetails") or {}
         return "youtube_lives", {
             "date": iso_date(broadcast.get("startTimestamp")) or published,
+            "published_at": iso_instant(broadcast.get("startTimestamp")) or instant,
             "title": title,
             "member": member,
             "group": resolved_group,
@@ -559,6 +565,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         record["group"] = resolved_group
     if blocked_wonyoung_record(record):
         return None
+    record["published_at"] = instant
     return "contents", record
 
 
