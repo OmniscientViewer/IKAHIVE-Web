@@ -1,9 +1,11 @@
-// The Berriz LIVE tab must never show another channel's re-upload.
+// Berriz LIVE is archived from the operator's channel and from nowhere else.
 //
-// Every row in videos.json is rendered as an operator Berriz LIVE episode, and
-// the RSS sync can prepend more at request time. Neither the label nor the feed
-// proves the owner, so the operator channel id is checked here as well, in the
-// one place both the PC and the mobile web read their video list from.
+// Any other channel's version of the show - full, subbed, edited, split, clipped
+// or short - stays out of IKAHIVE in every table and under every category, so a
+// re-upload cannot reach the site by re-filing itself as Variety or Contents.
+// The channel decides, not the title or the table: the operator id is
+// authoritative, the channel name is the fallback for rows written before the id
+// was stored, and a Berriz row whose source is not established is refused too.
 // Keep in step with berriz_source.py.
 
 export const OPERATOR_CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw";
@@ -32,17 +34,27 @@ export function isBerrizTitle(title?: string | null): boolean {
   return text.length > 0 && (BERRIZ_WORD.test(text) || OPERATOR_TITLE.test(text));
 }
 
-// The category is deliberately not consulted: a re-upload that re-files itself
-// under Variety is the case this rule exists for.
-export function isForeignBerrizRow(row: {
+type SourceRow = {
   title?: string | null;
   channel?: string | null;
   channel_id?: string | null;
-}): boolean {
+};
+
+// The category is deliberately not consulted: a re-upload that re-files itself
+// under Variety, Contents or Shorts is the case this rule exists for.
+export function isForeignBerrizRow(row: SourceRow): boolean {
   if (!isBerrizTitle(row.title)) return false;
-  if (!(row.channel_id ?? "").trim() && !(row.channel ?? "").trim()) {
-    // Nothing to judge here; the collector that wrote the row owns the decision.
-    return false;
-  }
+  if (!(row.channel_id ?? "").trim() && !(row.channel ?? "").trim()) return false;
   return !isOperatorChannel(row.channel_id, row.channel);
+}
+
+// A Berriz row with no id and no channel name proves nothing about who published
+// it, so it is not archived until the source is confirmed.
+export function isUnverifiedBerrizRow(row: SourceRow): boolean {
+  if (!isBerrizTitle(row.title)) return false;
+  return !(row.channel_id ?? "").trim() && !(row.channel ?? "").trim();
+}
+
+export function isBlockedBerrizRow(row: SourceRow): boolean {
+  return isForeignBerrizRow(row) || isUnverifiedBerrizRow(row);
 }

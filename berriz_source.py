@@ -1,21 +1,18 @@
-"""Berriz LIVE rows may only come from the operator's own channel.
+"""Berriz LIVE is archived from the operator's channel and from nowhere else.
 
-Every record in ``videos.json`` is shown as a Berriz LIVE episode, but the table
-is fed by several collectors: the operator uploads sweep, the RSS watcher, the
-keyword radar and the Data API backfill. The label therefore says nothing about
-where a video came from, and a keyword search or a mistyped feed can hand back
-another channel's re-upload. The archive then advertises that re-upload as an
-operator Berriz LIVE episode, on the PC site and in both Android apps.
+The show is the operator's own program, so IKAHIVE keeps it only as the operator
+published it. Any other channel's version - full episode, subbed cut, an edited
+or split version, a clip or a short - is out of scope, in every table and under
+every category. A re-upload that re-files itself as Variety, Contents or Shorts
+is the case this module exists for, and the category is never consulted.
 
-The rule enforced here is the channel, not the wording: a Berriz LIVE title is
-accepted only with the operator channel id. ``UCrc2h8rVQ8reval5l8bYzcw`` is
-authoritative. A record without an id falls back to the operator channel name,
-which is how the rows written before the id was stored stay valid.
-
-Only the episode table is judged. ``contents.json`` is a different claim: it
-archives what other channels publish about our groups, so KiiiKiiiD's own
-subbed cuts of Berriz LIVE (``[SUB] 260706 KiiiKiii Berriz LIVE, ...``) are
-legitimate rows there and must stay.
+The tables cannot decide this on their own. ``videos.json`` is fed by four
+collectors (uploads sweep, RSS watcher, keyword radar, Data API backfill), and
+``contents.json`` mixes operator uploads with other channels' clips, so a title
+is not evidence of ownership either. The channel decides: ``UCrc2h8rVQ8reval5l8bYzcw``
+is authoritative, with the operator channel name as the fallback for the rows
+written before the id was stored. A Berriz title whose source is not established
+is refused as well - it must not be archived until the channel is confirmed.
 
 Run ``python3 berriz_source.py`` for the archive-wide sweep, add ``--prune`` to
 remove the rows it reports.
@@ -43,7 +40,7 @@ OPERATOR_NAMES = frozenset(
 # ``YYMMDD 제목 || 멤버 Berriz Live`` is the operator's own title grammar.
 OPERATOR_TITLE = re.compile(r"^\d{6}\s*.+?\|\|.+$")
 BERRIZ_WORD = re.compile(r"berriz|베리즈", re.IGNORECASE)
-EPISODE_FILES = ("videos.json",)
+DATASET_FILES = ("contents.json", "videos.json", "youtube_lives.json")
 
 
 def _text(value: object) -> str:
@@ -74,31 +71,49 @@ def is_berriz_title(title: object) -> bool:
     return bool(BERRIZ_WORD.search(text) or OPERATOR_TITLE.match(text))
 
 
-def foreign_berriz_record(record: dict) -> bool:
-    """A Berriz LIVE row that does not belong to the operator channel.
-
-    The category is deliberately not consulted: a re-upload that re-files
-    itself under Variety is the case this rule exists for.
-    """
-    if not isinstance(record, dict):
-        return False
-    if not is_berriz_title(record.get("title")):
-        return False
+def _source(record: dict) -> tuple[str, str]:
     channel_id = record.get("channel_id") or record.get("channelId")
     channel = record.get("channel") or record.get("channel_name")
-    if not _text(channel_id) and not _text(channel):
-        # Nothing to judge: a Berriz row only reaches this table through a feed
-        # fetched by the operator's channel id, so an unattributed row is left
-        # alone rather than silently deleting a real episode.
+    return _text(channel_id), _text(channel)
+
+
+def foreign_berriz_record(record: dict) -> bool:
+    """A Berriz LIVE row published by a channel other than the operator's.
+
+    The category is deliberately not consulted: a re-upload that re-files
+    itself under Variety, Contents or Shorts is the case this rule exists for.
+    """
+    if not isinstance(record, dict) or not is_berriz_title(record.get("title")):
+        return False
+    channel_id, channel = _source(record)
+    if not channel_id and not channel:
         return False
     return not is_operator_channel(channel_id, channel)
 
 
-def drop_foreign_berriz(records: list[dict]) -> tuple[list[dict], int]:
+def unverified_berriz_record(record: dict) -> bool:
+    """A Berriz LIVE row whose source is not established.
+
+    Neither an id nor a channel name is on the record, so nothing shows that the
+    operator published it. It stays out of the archive until the channel is
+    confirmed, rather than being trusted because of the table it landed in.
+    """
+    if not isinstance(record, dict) or not is_berriz_title(record.get("title")):
+        return False
+    channel_id, channel = _source(record)
+    return not channel_id and not channel
+
+
+def blocked_berriz_record(record: dict) -> bool:
+    """Any Berriz LIVE row IKAHIVE must not archive, whatever its category."""
+    return foreign_berriz_record(record) or unverified_berriz_record(record)
+
+
+def drop_blocked_berriz(records: list[dict]) -> tuple[list[dict], int]:
     kept: list[dict] = []
     removed = 0
     for record in records:
-        if foreign_berriz_record(record):
+        if blocked_berriz_record(record):
             removed += 1
             continue
         kept.append(record)
@@ -106,16 +121,16 @@ def drop_foreign_berriz(records: list[dict]) -> tuple[list[dict], int]:
 
 
 def scan(root: Path = ROOT) -> dict[str, list[dict]]:
-    """Every foreign Berriz LIVE episode row, keyed by the file holding it."""
+    """Every Berriz LIVE row that must not be archived, keyed by the file holding it."""
     found: dict[str, list[dict]] = {}
-    for name in EPISODE_FILES:
+    for name in DATASET_FILES:
         path = root / name
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
         records = payload if isinstance(payload, list) else payload.get("items") or []
-        bad = [record for record in records if foreign_berriz_record(record)]
+        bad = [record for record in records if blocked_berriz_record(record)]
         if bad:
             found[name] = bad
     return found
@@ -123,14 +138,14 @@ def scan(root: Path = ROOT) -> dict[str, list[dict]]:
 
 def prune(root: Path = ROOT) -> dict[str, int]:
     removed: dict[str, int] = {}
-    for name in EPISODE_FILES:
+    for name in DATASET_FILES:
         path = root / name
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
         records = payload if isinstance(payload, list) else payload.get("items") or []
-        kept, count = drop_foreign_berriz(records)
+        kept, count = drop_blocked_berriz(records)
         if not count:
             continue
         path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -146,10 +161,10 @@ def main(argv: list[str]) -> int:
         return 0
     found = scan()
     if not found:
-        print("no foreign Berriz LIVE rows")
+        print("no foreign or unverified Berriz LIVE rows")
         return 0
     for name, records in found.items():
-        print(f"{name}: {len(records)} foreign Berriz LIVE rows")
+        print(f"{name}: {len(records)} Berriz LIVE rows that must not be archived")
         for record in records[:20]:
             print(f"  {record.get('video_id') or record.get('id')} | {record.get('channel')} | "
                   f"{_text(record.get('title'))[:70]}")

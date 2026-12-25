@@ -28,7 +28,7 @@ from pathlib import Path
 import collector_queries
 import youtube_api
 from api_records import build_api_record
-from berriz_source import foreign_berriz_record, is_operator_channel
+from berriz_source import blocked_berriz_record, is_operator_channel
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety, program_label
 from crosscheck import apply_crosscheck
 from date_contract import iso_instant, kst_date
@@ -800,7 +800,7 @@ def main() -> None:
         if blocked_wonyoung_record(record):
             print(f"skip blocked wonyoung: {record['video_id']} {record['title']}", file=sys.stderr)
             continue
-        if destination == "videos" and foreign_berriz_record(record):
+        if blocked_berriz_record(record):
             print(f"skip foreign berriz: {record['video_id']} {record['title']}", file=sys.stderr)
             continue
         grouped[destination].append(record)

@@ -31,7 +31,8 @@ function tsHooks() {
 }
 
 const guardHooks = tsHooks();
-const { isForeignBerrizRow, isOperatorChannel, isBerrizTitle } = await import("../app/berriz-source.ts");
+const { isBlockedBerrizRow, isForeignBerrizRow, isOperatorChannel, isBerrizTitle, isUnverifiedBerrizRow } =
+  await import("../app/berriz-source.ts");
 guardHooks.deregister();
 
 test("only the operator channel id is accepted", () => {
@@ -58,6 +59,14 @@ test("the guard rejects a KiiiKiiiD re-upload and keeps operator episodes", () =
   );
 });
 
+test("a Berriz row whose source is not established is refused too", () => {
+  assert.equal(isUnverifiedBerrizRow({ title: "260101 || 가을 Berriz Live" }), true);
+  assert.equal(isForeignBerrizRow({ title: "260101 || 가을 Berriz Live" }), false);
+  assert.equal(isBlockedBerrizRow({ title: "260101 || 가을 Berriz Live" }), true);
+  assert.equal(isBlockedBerrizRow({ title: "260101 || 가을 Berriz Live", channel: OPERATOR_NAME }), false);
+  assert.equal(isBlockedBerrizRow({ title: "260101 || 가을 Berriz Live", channel_id: OPERATOR_ID }), false);
+});
+
 test("ordinary videos and shorts are not touched", () => {
   for (const title of ["IVE 아이브 'ATTITUDE' MV", "가을 직캠 #Shorts", "241224 음악중심 무대", ""]) {
     assert.equal(isBerrizTitle(title), false, title);
@@ -80,18 +89,26 @@ test("every Berriz LIVE row in the archive names the operator channel", () => {
   assert.equal(catalog.length, videos.length, "the Berriz LIVE tab must keep every real episode");
 });
 
-test("the Contents archive keeps another channel's subbed cuts", () => {
-  // contents.json archives what other channels publish about our groups, so a
-  // [SUB] ... Berriz LIVE cut from KiiiKiiiD belongs there and is not an episode.
-  const clips = loadJson("contents.json").filter(row => isForeignBerrizRow(row));
-  assert.ok(clips.length > 0, "the archive holds KiiiKiiiD subbed cuts");
-  const catalog = loadJson("catalog.json");
-  for (const clip of clips) {
-    assert.equal(clip.channel, "KiiiKiiiD");
-    const item = catalog.find(entry => entry.id === clip.video_id);
-    assert.ok(item, `${clip.video_id} must stay in the catalog`);
-    assert.notEqual(item.type, "berriz_live");
+test("no Berriz row from another channel survives in any table", () => {
+  for (const file of ["contents.json", "videos.json", "youtube_lives.json", "catalog.json"]) {
+    for (const row of loadJson(file)) {
+      assert.equal(isBlockedBerrizRow(row), false,
+        `${file}: ${row.video_id ?? row.id} ${row.channel} ${row.title}`);
+    }
   }
+});
+
+test("the KiiiKiiiD subbed cuts are gone and their other uploads stay", () => {
+  const removed = ["B0_sIno_Iig", "qLgNYJrqLzA", "j9eAF6hLxCs", "X3uLh-vsATg", "_eOH35riFJ4",
+    "ZFoF079GEQ8", "SlMYMrk-S-A", "_jLxfPRXmeA", "IK92bvhvl8I", "o_EBGeh2KxI",
+    "6bgBLvrVoGU", "kDNrH_xqweg"];
+  for (const file of ["contents.json", "catalog.json"]) {
+    const stored = new Set(loadJson(file).map(row => row.video_id ?? row.id));
+    assert.deepEqual(removed.filter(id => stored.has(id)), [], file);
+  }
+  const kept = loadJson("contents.json").filter(row => row.channel === "KiiiKiiiD");
+  assert.ok(kept.length > 0, "KiiiKiiiD's non-Berriz uploads are untouched");
+  for (const row of kept) assert.equal(isBlockedBerrizRow(row), false, row.title);
 });
 
 test("the site catalog drops an injected re-upload and keeps every real episode", async () => {
@@ -105,18 +122,25 @@ test("the site catalog drops an injected re-upload and keeps every real episode"
     symlinkSync(path.join(root, entry), path.join(scratch, entry));
   }
   writeFileSync(path.join(scratch, "videos.json"), JSON.stringify([...videos, REUPLOAD]));
-  // The same re-upload re-filed as a contents row is ordinary content, not an episode.
   writeFileSync(
     path.join(scratch, "contents.json"),
-    JSON.stringify([...contents, {
-      ...REUPLOAD,
-      video_id: "yyyyyyyyyyy",
-      group: "KiiiKiii",
-      member: "가을",
-      category: "KiiiKiiiD",
-      published_at: "2026-12-24T20:00:00+09:00",
-      duration: 3600,
-    }]),
+    JSON.stringify([
+      ...contents,
+      // same re-upload re-filed under the channel's own category
+      { ...REUPLOAD, video_id: "yyyyyyyyyyy", group: "KiiiKiii", member: "가을",
+        category: "KiiiKiiiD", published_at: "2026-12-24T20:00:00+09:00", duration: 3600 },
+      // same re-upload re-filed as a short
+      { ...REUPLOAD, video_id: "sssssssssss", group: "KiiiKiii", member: "가을",
+        category: "KiiiKiiiD", published_at: "2026-12-24T20:00:00+09:00", duration: 60, shorts: true },
+      // Berriz title with no channel at all
+      { video_id: "uuuuuuuuuuu", title: "240101 무제 || 가을 Berriz Live", group: "IVE",
+        member: "가을", category: "Variety", date: "2026-01-01",
+        published_at: "2026-01-01T20:00:00+09:00", duration: 3600 },
+      // an ordinary upload from the same channel must survive
+      { video_id: "ccccccccccc", title: "KiiiKiii Behind", channel: "KiiiKiiiD", group: "KiiiKiii",
+        member: "지유", category: "KiiiKiiiD", date: "2026-12-24",
+        published_at: "2026-12-24T20:00:00+09:00", duration: 600 },
+    ]),
   );
 
   const cwd = process.cwd();
@@ -137,19 +161,19 @@ test("the site catalog drops an injected re-upload and keeps every real episode"
     "the re-upload must not become an episode",
   );
   assert.ok(!catalog.some(item => item.id === REUPLOAD.video_id), "the re-upload must not appear at all");
-  const refiled = catalog.find(item => item.id === "yyyyyyyyyyy");
-  assert.ok(refiled, "the contents row must still be archived");
-  assert.equal(refiled.type, "contents", "it must not claim to be an episode");
-  assert.ok(catalog.length > contents.length, "ordinary contents must still be in the catalog");
+  assert.ok(!catalog.some(item => item.id === "yyyyyyyyyyy"),
+    "re-filing it as a contents row must not help either");
+  assert.ok(!catalog.some(item => item.id === "uuuuuuuuuuu"), "an unattributed Berriz row stays out");
+  assert.ok(catalog.some(item => item.id === "ccccccccccc"), "ordinary contents are untouched");
 });
 
 test("the render path and the RSS sync call the guard", () => {
   const catalog = read("app/catalog.ts");
-  assert.match(catalog, /import \{ isForeignBerrizRow \} from "\.\/berriz-source"/);
-  assert.equal(catalog.match(/if \(isForeignBerrizRow\(video\)\) continue;/g)?.length, 1,
-    "only the episode table goes through the guard");
+  assert.match(catalog, /import \{ isBlockedBerrizRow \} from "\.\/berriz-source"/);
+  assert.equal(catalog.match(/if \(isBlockedBerrizRow\(video\)\) continue;/g)?.length, 3,
+    "contents, youtube_lives and videos.json all go through the guard");
   const sync = read("app/youtube-sync.ts");
-  assert.match(sync, /stored\.filter\(video => !isForeignBerrizRow\(video\)\)/);
+  assert.match(sync, /stored\.filter\(video => !isBlockedBerrizRow\(video\)\)/);
   assert.match(sync, /if \(externalId && isOperatorChannel\(externalId\)\) return externalId;/);
   assert.match(sync, /if \(canonical && isOperatorChannel\(canonical\)\) return canonical;/);
   assert.match(sync, /if \(entryChannel && !isOperatorChannel\(entryChannel\)\) continue;/);
@@ -157,20 +181,20 @@ test("the render path and the RSS sync call the guard", () => {
 
 test("every collector applies the same channel rule", () => {
   const collector = read("fetch_videos.py");
-  assert.match(collector, /if foreign_berriz_record\(record\):/);
+  assert.match(collector, /if blocked_berriz_record\(record\):/);
   assert.match(collector, /"channel_id": info\.get\("channel_id"\)/);
   const watcher = read("watch_youtube.py");
   assert.match(watcher, /if owner_id and not is_operator_channel\(owner_id\):/);
-  assert.match(watcher, /if destination == "videos" and foreign_berriz_record\(record\):/);
-  // contents.json archives other channels' clips, so neither the radar nor the
-  // Data API backfill may drop a row for the channel it came from.
+  assert.match(watcher, /if blocked_berriz_record\(record\):/);
+  // the radar and the Data API backfill feed contents.json, so they must refuse
+  // a blocked Berriz row too instead of judging only the episode feed
   for (const file of ["collect_external.py", "api_records.py"]) {
-    assert.ok(!read(file).includes("foreign_berriz_record"), `${file} must not judge the channel`);
+    assert.match(read(file), /if blocked_wonyoung_record\(record\) or blocked_berriz_record\(record\):/, file);
   }
   const unified = read("unified.py");
-  assert.equal(unified.match(/blocked_wonyoung_record\(record\) or foreign_berriz_record\(record\)/g)?.length, 1,
-    "only the episode table is filtered when the catalog is built");
-  assert.match(unified, /kept, foreign = drop_foreign_berriz\(kept\)/);
+  assert.equal(unified.match(/blocked_wonyoung_record\(record\) or blocked_berriz_record\(record\)/g)?.length, 3,
+    "contents, youtube_lives and videos.json are filtered when the catalog is built");
+  assert.match(unified, /kept, blocked = drop_blocked_berriz\(kept\)/);
 });
 
 test("the Python and TypeScript guards agree on the operator channel", () => {

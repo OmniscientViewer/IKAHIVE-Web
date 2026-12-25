@@ -18,6 +18,7 @@ from collect_external import detect_group, passes_filter
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import hq_thumbnail
+from berriz_source import blocked_berriz_record
 from wonyoung_guard import blocked_wonyoung_record
 from youtube_api import parse_duration
 from youtube_duration import SOURCE, VERIFIED
@@ -128,6 +129,6 @@ def build_api_record(item: dict) -> dict | None:
         record["duration_verified_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
-    if blocked_wonyoung_record(record):
+    if blocked_wonyoung_record(record) or blocked_berriz_record(record):
         return None
     return record

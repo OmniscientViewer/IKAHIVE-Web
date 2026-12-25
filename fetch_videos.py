@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yt_dlp
 
-from berriz_source import foreign_berriz_record
+from berriz_source import blocked_berriz_record
 from crosscheck import apply_crosscheck
 from description_hashtags import original_hashtags
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
@@ -341,7 +341,7 @@ def main() -> None:
         apply_crosscheck(record, contents=False)
         if blocked_wonyoung_record(record):
             continue
-        if foreign_berriz_record(record):
+        if blocked_berriz_record(record):
             print(f"skip foreign berriz: {record['video_id']} ({record.get('channel_id')})",
                   file=sys.stderr)
             continue
