@@ -1337,7 +1337,7 @@
   background: rgb(255 255 255 / 0.1);
 }
 
-.icon-tool.utility-icon.is-active:not(.fav-star-btn):not(.watch-later-btn) {
+.icon-tool.utility-icon.is-active:not(.watch-later-btn) {
   border-color: rgb(125 211 252 / 0.55);
   background: rgb(125 211 252 / 0.16);
   color: #e0f2fe;
@@ -1346,55 +1346,18 @@
     0 0 12px rgb(125 211 252 / 0.28);
 }
 
-.fav-star-btn,
 .watch-later-btn {
   position: relative;
   overflow: visible;
 }
 
-.icon-tool.fav-star-btn.is-active,
-.player-fav-btn.is-active,
-.active-filter-chip.is-favorite {
+.player-fav-btn.is-active {
   color: #f4a8b8;
   border-color: rgb(244 168 184 / 0.42);
   background: rgb(244 168 184 / 0.12);
   box-shadow:
     0 0 12px rgb(244 168 184 / 0.28),
     0 0 10px rgb(251 207 232 / 0.16);
-}
-
-.fav-star-btn.is-active,
-.fav-star-btn.player-fav-btn.is-active {
-  color: #f43f5e;
-  border-color: rgb(244 63 94 / 0.28);
-  background: transparent;
-  box-shadow: none;
-}
-
-.like-heart-pop {
-  transform-origin: center;
-  animation: like-heart-pop 200ms ease-out;
-}
-
-@keyframes like-heart-pop {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.icon-tool.fav-star-btn.is-active {
-  border: 1px solid rgb(244 168 184 / 0.42);
-  border-radius: 9999px;
-}
-
-.icon-tool.fav-star-btn.is-active:hover {
-  color: #f4a8b8;
 }
 
 .icon-tool.watch-later-btn.is-active,
@@ -1472,21 +1435,17 @@
   filter: drop-shadow(0 0 6px rgb(196 181 253 / 0.45)) drop-shadow(0 0 4px rgb(226 232 240 / 0.28));
 }
 
-.active-filter-chip.is-favorite,
 .active-filter-chip.is-watch-later {
   position: relative;
   overflow: visible;
   padding-left: 0.55rem;
 }
 
-.active-filter-chip.is-favorite .fav-star-tip,
 .active-filter-chip.is-watch-later .fav-star-tip {
   bottom: auto;
   top: calc(100% + 0.4rem);
 }
 
-.active-filter-chip.is-favorite:hover .fav-star-tip,
-.active-filter-chip.is-favorite:focus-within .fav-star-tip,
 .active-filter-chip.is-watch-later:hover .fav-star-tip,
 .active-filter-chip.is-watch-later:focus-within .fav-star-tip {
   opacity: 1;
@@ -1514,9 +1473,6 @@
   transition: opacity 200ms ease;
 }
 
-.fav-star-btn:hover .fav-star-tip,
-.fav-star-btn:focus .fav-star-tip,
-.fav-star-btn:focus-visible .fav-star-tip,
 .watch-later-btn:hover .fav-star-tip,
 .watch-later-btn:focus .fav-star-tip,
 .watch-later-btn:focus-visible .fav-star-tip {
