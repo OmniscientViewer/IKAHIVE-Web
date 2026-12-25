@@ -9,3 +9,5 @@ __pycache__/
 .env
 .env.*
 data/rss-failures.json
+public/app-snapshot.json
+public/app-version.json
