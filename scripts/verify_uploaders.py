@@ -18,12 +18,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from youtube_api import ApiError, Client, api_key, parse_duration
-
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from youtube_api import ApiError, Client, api_key, parse_duration  # noqa: E402
 SOURCES = ("contents.json", "videos.json", "youtube_lives.json")
 OUT_PATH = ROOT / "data" / "uploader-audit.json"
 
