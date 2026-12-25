@@ -24,7 +24,8 @@
     "url": "https://www.youtube.com/watch?v=Eb7LfphXmgc",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T06:16:19Z"
+    "duration_verified_at": "2026-12-25T06:16:19Z",
+    "published_at": "2026-12-25"
   },
   {
     "date": "2026-12-08",
@@ -76,7 +77,8 @@
     "url": "https://www.youtube.com/watch?v=WHBO5jQANlc",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T06:00:56Z"
+    "duration_verified_at": "2026-12-25T06:00:56Z",
+    "published_at": "2026-12-25"
   },
   {
     "date": "2026-12-25",
