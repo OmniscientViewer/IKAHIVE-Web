@@ -14,6 +14,7 @@ from description_hashtags import original_hashtags
 from crosscheck import apply_archive_crosscheck
 from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
+from berriz_source import drop_foreign_berriz, foreign_berriz_record
 from wonyoung_guard import blocked_wonyoung_record, drop_blocked_wonyoung
 
 ROOT = Path(__file__).resolve().parent
@@ -151,7 +152,7 @@ def build_catalog() -> list[dict]:
             continue
         add(video_item(record, "youtube_live", "Youtube live"))
     for record in load_records(VIDEOS_PATH):
-        if blocked_wonyoung_record(record):
+        if blocked_wonyoung_record(record) or foreign_berriz_record(record):
             continue
         add(video_item(record, "berriz_live", "Berriz live"))
     for record in load_records(NOTICES_PATH):
@@ -164,6 +165,9 @@ def rebuild_catalog() -> int:
     for path in (CONTENTS_PATH, VIDEOS_PATH, YOUTUBE_LIVES_PATH):
         records = load_records(path)
         kept, removed = drop_blocked_wonyoung(records)
+        if path == VIDEOS_PATH:
+            kept, foreign = drop_foreign_berriz(kept)
+            removed = removed or foreign
         if removed:
             path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     apply_contents_tags()

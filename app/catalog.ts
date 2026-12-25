@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { isForeignBerrizRow } from "./berriz-source";
 import { loadArchiveContents } from "./contents";
 import type { ContentVideo, NoticePost, Video } from "./archive-types";
 import { PERSONAL_PLAYLISTS } from "./personal-playlists";
@@ -116,7 +117,10 @@ function mapLegacyCatalog(): CatalogItem[] {
     add(fromVideo(video, isShort(video) ? "shorts" : "contents", video.category));
   }
   for (const video of loadYoutubeLives()) add(fromVideo(video, "youtube_live", "Youtube Live"));
-  for (const video of readStoredVideos()) add(fromVideo(video, "berriz_live", "Berriz Live"));
+  for (const video of readStoredVideos()) {
+    if (isForeignBerrizRow(video)) continue;
+    add(fromVideo(video, "berriz_live", "Berriz Live"));
+  }
   for (const notice of loadArchiveNotices()) add(fromNotice(notice));
   return items;
 }

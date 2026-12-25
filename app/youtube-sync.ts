@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Video } from "./archive-types";
+import { isForeignBerrizRow, isOperatorChannel } from "./berriz-source";
 
 const CHANNEL_HANDLE = "@Omniscient_Viewpoint";
 const FALLBACK_CHANNEL_ID = "UCrc2h8rVQ8reval5l8bYzcw";
@@ -34,7 +35,8 @@ const PLATFORM_TOKENS = /berriz|베리즈|live|라이브|youtube|유튜브/gi;
 
 function readStoredVideos(): Video[] {
   const filePath = path.join(process.cwd(), "videos.json");
-  return JSON.parse(readFileSync(filePath, "utf8")) as Video[];
+  const stored = JSON.parse(readFileSync(filePath, "utf8")) as Video[];
+  return stored.filter(video => !isForeignBerrizRow(video));
 }
 
 function decodeXml(value: string): string {
@@ -170,10 +172,12 @@ async function resolveChannelId(): Promise<string> {
   if (!html) return FALLBACK_CHANNEL_ID;
 
   const externalId = html.match(/"externalId":"(UC[\w-]+)"/)?.[1];
-  if (externalId) return externalId;
+  if (externalId && isOperatorChannel(externalId)) return externalId;
 
   const canonical = html.match(/https:\/\/www\.youtube\.com\/channel\/(UC[\w-]+)/)?.[1];
-  return canonical ?? FALLBACK_CHANNEL_ID;
+  if (canonical && isOperatorChannel(canonical)) return canonical;
+  // A consent page or a renamed handle can answer with somebody else's id.
+  return FALLBACK_CHANNEL_ID;
 }
 
 async function isPublicVideo(videoId: string): Promise<boolean> {
@@ -200,6 +204,8 @@ function parseRssEntries(xml: string): Video[] {
     const videoId = tagValue(entry, "yt:videoId");
     const rawTitle = tagValue(entry, "title") ?? tagValue(entry, "media:title");
     if (!videoId || seen.has(videoId) || isUnavailableTitle(rawTitle)) continue;
+    const entryChannel = tagValue(entry, "yt:channelId");
+    if (entryChannel && !isOperatorChannel(entryChannel)) continue;
     seen.add(videoId);
 
     const parsed = rawTitle ? parseTitle(rawTitle) : null;

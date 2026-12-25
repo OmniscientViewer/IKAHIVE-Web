@@ -115,6 +115,7 @@ def build_api_record(item: dict) -> dict | None:
         "category": channel or "Official",
         "channel": channel,
         "video_id": video_id,
+        "channel_id": snippet.get("channelId"),
         "duration": seconds,
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,
