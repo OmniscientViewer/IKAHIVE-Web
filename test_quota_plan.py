@@ -12,8 +12,8 @@ class QuotaPlanTest(unittest.TestCase):
 
     def test_every_job_is_counted_once_per_day(self):
         self.assertEqual(set(quota_plan.JOBS), {
-            "radar", "uploads", "search", "backfill", "duration", "playlists",
-            "pending", "pending_hourly", "repair",
+            "radar", "uploads", "search", "backfill", "fast_uploads", "duration",
+            "playlists", "pending", "pending_hourly", "repair",
         })
         for name, job in quota_plan.JOBS.items():
             self.assertGreater(job["runs_per_day"], 0, name)

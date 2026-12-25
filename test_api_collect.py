@@ -226,6 +226,32 @@ class CursorTest(CollectorTestCase):
         self.assertFalse(self.paths["CURSOR_PATH"].exists())
 
 
+class FastUploadScopeTest(CollectorTestCase):
+    """The ten-minute uploads check must touch only the handles it was given:
+    every extra handle is a unit, and an unresolved one is a wasted lookup."""
+
+    def test_handles_restrict_the_scan(self):
+        seen = []
+        collector = api_collect.Collector(FakeClient(), dry_run=True)
+        collector.channel_uploads = lambda handles, per_channel=50: seen.extend(handles)
+        saved_collector, saved_key = api_collect.Collector, api_collect.api_key
+        api_collect.Collector = lambda client, dry_run=False: collector
+        api_collect.api_key = lambda environ=None: "test-key"
+        try:
+            api_collect.main(["--uploads", "--handles", "@IVEstarship,@KiiiKiii_starship"])
+        finally:
+            api_collect.Collector, api_collect.api_key = saved_collector, saved_key
+        self.assertEqual(seen, ["@IVEstarship", "@KiiiKiii_starship"])
+
+
+class FastUploadRegistryTest(unittest.TestCase):
+    def test_the_fast_path_handles_are_resolved(self):
+        registry = json.loads((api_collect.ROOT / "data" / "youtube-channels.json").read_text(encoding="utf-8"))
+        for handle in ("@IVEstarship", "@KiiiKiii_starship"):
+            entry = registry.get(handle) or {}
+            self.assertTrue(entry.get("uploads"), f"{handle} has no uploads playlist in the registry")
+
+
 class BackfillReserveTest(CollectorTestCase):
     def test_backfill_stops_before_spending_the_details_reserve(self):
         client = FakeClient(budget=2600)
