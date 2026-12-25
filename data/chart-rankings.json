@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-26T00:46:09+09:00",
+  "updated_at": "2026-12-26T01:47:42+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-26T00:46:06+09:00",
+      "updated_at": "2026-12-26T01:47:39+09:00",
       "entries": [
         {
-          "rank": 28,
-          "change": "same",
-          "delta": 0,
+          "rank": 27,
+          "change": "up",
+          "delta": 1,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
@@ -20,39 +20,42 @@
           "history": [
             27,
             29,
-            28
+            28,
+            27
           ]
         },
         {
-          "rank": 91,
-          "change": "down",
-          "delta": 4,
+          "rank": 79,
+          "change": "up",
+          "delta": 12,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 87,
+          "previous_rank": 91,
           "history": [
             81,
             85,
             86,
             85,
             87,
-            91
+            91,
+            79
           ]
         },
         {
-          "rank": 98,
-          "change": "down",
-          "delta": 3,
+          "rank": 83,
+          "change": "up",
+          "delta": 15,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 95,
+          "previous_rank": 98,
           "history": [
             95,
-            98
+            98,
+            83
           ]
         }
       ]
@@ -61,7 +64,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-26T00:46:07+09:00",
+      "updated_at": "2026-12-26T01:47:40+09:00",
       "entries": [
         {
           "rank": 59,
@@ -102,7 +105,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-26T00:46:08+09:00",
+      "updated_at": "2026-12-26T01:47:41+09:00",
       "entries": [
         {
           "rank": 24,
@@ -160,7 +163,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-26T00:46:09+09:00",
+      "updated_at": "2026-12-26T01:47:41+09:00",
       "entries": [
         {
           "rank": 20,
