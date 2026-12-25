@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T10:30:54Z",
+ "updated_at": "2026-12-25T11:46:03Z",
  "count": 207,
  "items": [
   {
@@ -1192,10 +1192,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "jQxzOURZsao",
@@ -1204,10 +1205,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "jrpSCNj6GYs",
@@ -1216,10 +1218,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "jsqAnqOOR5U",
@@ -1228,10 +1231,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "k2zPE_f0XF4",
@@ -1240,10 +1244,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "k3xS6y6zoZA",
@@ -1252,10 +1257,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "k75DDPwXzJk",
@@ -1264,10 +1270,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "k9z0fU2cMdQ",
@@ -1276,10 +1283,11 @@
    "description": "",
    "first_seen": "2026-12-25T03:02:23Z",
    "last_seen": "2026-12-25T03:02:23Z",
-   "attempts": 3,
+   "attempts": 4,
    "source": "audit-2026-12-25",
-   "reason": "filtered",
-   "checked_at": "2026-12-25T08:22:54Z"
+   "reason": "off-topic",
+   "checked_at": "2026-12-25T11:46:03Z",
+   "state": "rejected"
   },
   {
    "video_id": "kFUSQpUmT-Y",
@@ -2686,5 +2694,5 @@
    "state": "rejected"
   }
  ],
- "last_drain_at": "2026-12-25T10:30:54Z"
+ "last_drain_at": "2026-12-25T11:46:03Z"
 }
