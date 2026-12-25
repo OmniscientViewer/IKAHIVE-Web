@@ -54,6 +54,18 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 - 실패하면 마지막 정상 캐시를 유지하고, 필요하면 GitHub 원본 경로로 되돌아간다.
 - 이 파일을 손으로 고치지 않는다. 데이터는 원본 JSON에서만 바뀐다.
 
+## 업로더 신원이 분류의 유일한 근거
+
+행의 `category`는 "어떤 시리즈인가"이고, 그 시리즈가 공식인지는 **업로더 채널 id**가 정한다. 채널 이름이나 행에 적힌 이름으로 추정하지 않는다.
+
+- `data/uploader-map.json`: `video_id → {channel_id, channel}`. `scripts/verify_uploaders.py`가 YouTube `videos.list`의 `snippet.channelId`로 채운다.
+- `channel_registry.py`: `OFFICIAL_CHANNELS`(11), `EXTERNAL_CHANNELS`(206), `QUARANTINED_CHANNELS`(19). 목록에 없는 채널은 격리 대상이다.
+- `scripts/classify_uploaders.py`: 업로더 맵과 registry로 `category`·`channel`·`source_kind`를 다시 쓰고, 격리 행은 `data/quarantine.json`으로 옮긴다. `--apply` 없이 실행하면 계획만 출력한다.
+- `api_records.build_api_record`와 `collect_external.py`는 registry에 없는 업로더를 발행하지 않는다. 채널 id를 모르면 `identity.note_pending`, 금지 채널이면 `quarantine.hold_video`.
+- 외부(방송국·외부 채널) 행의 `category`는 그 채널의 실제 이름이다. `IVE STAGE`·`KK'stage` 같은 공식 시리즈 이름은 공식 업로더 행에만 남는다.
+- 새 채널을 추가할 때는 `data/uploader-audit.json`의 실제 채널 제목을 확인하고, 팬 채널·사칭·다른 아티스트는 `QUARANTINED_CHANNELS`에 둔다. 격리된 행은 채널을 등록하면 `classify_uploaders.py --apply`로 되살아난다.
+- 지켜야 할 계약: `test_channel_registry.py` (공개 행의 업로더, 격리 누출, 수집기 게이트).
+
 ## 공식 업데이트 노트 규칙 (누적 관리)
 
 업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
