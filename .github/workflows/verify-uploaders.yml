@@ -1,0 +1,63 @@
+name: Verify uploaders
+
+# Manual only. Records the uploader YouTube reports for every archived video, so
+# classification can follow the publisher instead of a channel name someone
+# typed. Read-only against the archive; the result is a data file for review.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Stop after this many ids (0 = whole archive)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-uploaders
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the daily quota plan fits the free tier
+        run: python quota_plan.py --check
+
+      - name: Record the uploader of every archived video
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/verify_uploaders.py --limit "${{ inputs.limit }}"
+
+      - name: Show the uploader table
+        run: python -c "import json;d=json.load(open('data/uploader-audit.json'));print(json.dumps(d['summary'],ensure_ascii=False,indent=1)[:4000])"
+
+      - name: Upload the audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: uploader-audit
+          path: data/uploader-audit.json
+          retention-days: 30
+
+      - name: Commit the audit to an audit branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audit/uploaders
+          git add data/uploader-audit.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Record the uploader of every archived video"
+          git push --force origin audit/uploaders
