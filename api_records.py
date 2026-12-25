@@ -27,6 +27,37 @@ def published_date(value: str | None) -> str | None:
     return kst_date(value)
 
 
+# Why an item could not become a record. The queue needs this split: a private
+# video or an off-topic title will answer the same way forever, while a premiere
+# or a running stream simply has no length yet.
+PERMANENT_REJECTIONS = frozenset({"private", "off-topic", "no-date"})
+RETRYABLE_REJECTIONS = frozenset({"upcoming", "no-duration"})
+
+
+def rejection_reason(item: dict) -> str | None:
+    """``None`` when a record can be built, else why it cannot."""
+    snippet = item.get("snippet") or {}
+    details = item.get("contentDetails") or {}
+    status = item.get("status") or {}
+    live = item.get("liveStreamingDetails") or {}
+    title = str(snippet.get("title") or "").strip()
+    description = str(snippet.get("description") or "")
+    channel = str(snippet.get("channelTitle") or "").strip()
+    if not item.get("id") or not title:
+        return "off-topic"
+    if status.get("privacyStatus") not in {None, "public"}:
+        return "private"
+    if live.get("scheduledStartTime") and not live.get("actualStartTime"):
+        return "upcoming"
+    if not passes_filter(title, description, channel) or not detect_group(title, description, channel):
+        return "off-topic"
+    if not published_date(snippet.get("publishedAt")):
+        return "no-date"
+    if not parse_duration(details.get("duration")):
+        return "no-duration"
+    return None
+
+
 def build_api_record(item: dict) -> dict | None:
     snippet = item.get("snippet") or {}
     details = item.get("contentDetails") or {}

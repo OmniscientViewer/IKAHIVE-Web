@@ -60,6 +60,11 @@ CHANNELS_PATH = ROOT / "data" / "youtube-channels.json"
 CURSOR_PATH = ROOT / "data" / "collector-cursor.json"
 
 QUERY_MATRIX = collector_queries.QUERY_MATRIX
+
+# Share of one search run that goes to the keyword dictionary instead of the
+# event matrix. The dictionary rotates slowly by design; three searches a day
+# walk it end to end inside a season without taking a unit from the events.
+EXTENDED_SHARE = 3
 BACKFILL_QUERIES = collector_queries.BACKFILL_QUERIES
 
 # Discovery is cheap per id but expensive per call (search.list is 100 units), while
@@ -140,34 +145,51 @@ class Collector:
             return
         self.candidates.setdefault(video_id, candidate)
 
-    def channel_uploads(self, handles, per_channel: int = 50) -> None:
+    def channel_uploads(self, handles, per_channel: int = 50) -> dict[str, str]:
+        """Read each channel's uploads playlist and report what actually ran.
+
+        The caller needs to know which channels were measured, so a partial
+        sweep (budget stop, one channel error) is never reported as complete.
+        """
         registry = load_json(CHANNELS_PATH, {})
-        for handle in handles:
+        outcomes: dict[str, str] = {}
+        pending = list(handles)
+        while pending:
+            handle = pending.pop(0)
             entry = registry.get(handle) or {}
-            channel_id = entry.get("id")
             playlist = entry.get("uploads")
             try:
                 if not playlist:
                     info = self.client.channel(handle=handle)
                     if not info:
                         print(f"channel skip: {handle} not found")
+                        outcomes[handle] = "missing"
                         continue
-                    channel_id = info.get("id")
                     playlist = uploads_playlist(info)
-                    registry[handle] = {"id": channel_id, "uploads": playlist, "resolved_at": iso_now()}
+                    registry[handle] = {
+                        "id": info.get("id"),
+                        "uploads": playlist,
+                        "resolved_at": iso_now(),
+                    }
                 payload = self.client.playlist_items(playlist, max_results=per_channel)
             except BudgetError as error:
                 print(f"budget stop in uploads: {error}")
+                outcomes[handle] = "budget"
+                for rest in pending:
+                    outcomes[rest] = "budget"
                 break
             except ApiError as error:
                 print(f"channel error {handle}: {error}")
+                outcomes[handle] = "error"
                 continue
             items = payload.get("items") or []
             for item in items:
                 self.add_candidate(candidate_from_playlist_item(item))
+            outcomes[handle] = "checked"
             print(f"uploads {handle}: items {len(items)} new_ids {self.stats['new_ids']}")
         if not self.dry_run:
             save_json(CHANNELS_PATH, registry)
+        return outcomes
 
     def search_matrix(self, limit: int = 3, max_results: int = 25, min_interval: int = 0) -> dict:
         cursor = load_json(CURSOR_PATH, {})
@@ -176,9 +198,25 @@ class Collector:
             return cursor
         now_ts = time.time()
         last_run = cursor.get("query_last_run") if isinstance(cursor.get("query_last_run"), dict) else {}
-        queries = collector_queries.next_queries(limit, last_run, now_ts, QUERY_MATRIX)
+        net_last = cursor.get("net_last_run") if isinstance(cursor.get("net_last_run"), dict) else {}
+        # The extended net takes the tail of the same budget, so the keyword
+        # dictionary never costs a unit the event queries were promised.
+        # Only a wide run shares: the two-query radar tick is the event lane and
+        # keeps every unit it was planned with.
+        wide = limit >= 2 * EXTENDED_SHARE and bool(collector_queries.EXTENDED_QUERIES)
+        net_limit = EXTENDED_SHARE if wide else 0
+        core_limit = limit - net_limit
+        planned = [
+            (query, "core") for query in collector_queries.next_queries(core_limit, last_run, now_ts, QUERY_MATRIX)
+        ]
+        planned += [
+            (query, "extended")
+            for query in collector_queries.next_queries(net_limit, net_last, now_ts, pool="extended")
+        ]
         ran = []
-        for query in queries:
+        ran_core: list[str] = []
+        ran_net: list[str] = []
+        for query, pool in planned:
             if not self._discovery_allowed():
                 self._reserve_note("search")
                 break
@@ -194,10 +232,13 @@ class Collector:
             for item in items:
                 self.add_candidate(candidate_from_search(item))
             ran.append(f"{query}:{len(items)}")
+            (ran_core if pool == "core" else ran_net).append(query)
         if not self.dry_run:
-            cursor.update({"query_last_run": collector_queries.mark_run(last_run, queries[: len(ran)], now_ts),
+            cursor.update({"query_last_run": collector_queries.mark_run(last_run, ran_core, now_ts),
+                           "net_last_run": collector_queries.mark_run(net_last, ran_net, now_ts),
                            "query_at": iso_now(), "search_at": iso_now(),
-                           "query_total": len(QUERY_MATRIX)})
+                           "query_total": len(QUERY_MATRIX),
+                           "net_total": len(collector_queries.EXTENDED_QUERIES)})
             save_json(CURSOR_PATH, cursor)
         print(f"search ran {len(ran)} queries: {', '.join(ran) or 'none'}")
         return cursor

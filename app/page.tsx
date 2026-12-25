@@ -6,6 +6,7 @@ import { type ContentVideo, type SectionTab, type Video } from "./archive-types"
 import { GalleryLoader } from "./gallery-loader";
 import { loadAwardsArchive, loadMvViews, loadChartContext } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
+import { loadShortsOriginals } from "./shorts-originals";
 import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
 
@@ -150,6 +151,7 @@ export default async function HomePage({
         releaseNotes={releaseNotes}
         awardsArchive={loadAwardsArchive()}
         mvViews={loadMvViews()}
+        shortsOriginals={loadShortsOriginals()}
         chartContext={loadChartContext()}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
