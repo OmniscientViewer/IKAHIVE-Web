@@ -40,6 +40,7 @@ from shorts_tabs import apply_shorts_flag, load_shorts_ids
 from unified import rebuild_catalog
 from watch_youtube import prepend_records
 from youtube_api import (
+    COST,
     ApiError,
     BudgetError,
     Client,
@@ -59,6 +60,12 @@ CURSOR_PATH = ROOT / "data" / "collector-cursor.json"
 
 QUERY_MATRIX = collector_queries.QUERY_MATRIX
 BACKFILL_QUERIES = collector_queries.BACKFILL_QUERIES
+
+# Discovery is cheap per id but expensive per call (search.list is 100 units), while
+# saving what it finds costs one videos.list batch per 50 ids. Keeping this much back
+# means a run that spends its whole discovery budget can still publish its findings
+# instead of throwing them away at the details step.
+DETAILS_RESERVE_UNITS = 100
 
 OFFICIAL_HANDLES = (
     "@IVEstarship", "@KiiiKiii_official", "@KiiiKiii_starship", "@Omniscient_Viewpoint",
@@ -101,6 +108,13 @@ class Collector:
         self.candidates: dict[str, dict] = {}
         self.stats = {"seen": 0, "new_ids": 0, "rejected": 0, "duplicate_title": 0, "added": 0}
         self.added: list[dict] = []
+
+    def _discovery_allowed(self) -> bool:
+        return self.client.remaining >= COST["search"] + DETAILS_RESERVE_UNITS
+
+    def _reserve_note(self, step: str) -> None:
+        print(f"{step} stops with {self.client.remaining} units left "
+              f"(keeping {DETAILS_RESERVE_UNITS} for details)")
 
     @staticmethod
     def _interval_elapsed(stamp, minutes: int, now=None) -> bool:
@@ -162,6 +176,9 @@ class Collector:
         index = int(cursor.get("query_index") or 0) % len(QUERY_MATRIX)
         ran = []
         for _ in range(limit):
+            if not self._discovery_allowed():
+                self._reserve_note("search")
+                break
             query = QUERY_MATRIX[index % len(QUERY_MATRIX)]
             try:
                 payload = self.client.search(query, max_results=max_results)
@@ -201,6 +218,9 @@ class Collector:
         query_index = int(state.get("query_index") or 0)
         pages = 0
         while query_index < len(queries):
+            if not self._discovery_allowed():
+                self._reserve_note("backfill")
+                break
             query = queries[query_index]
             try:
                 payload = self.client.search(query, max_results=max_results, page_token=page_token,

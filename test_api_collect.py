@@ -29,22 +29,37 @@ def video_item(video_id: str, *, title: str, channel: str = "SBS Entertainment",
 
 
 class FakeClient:
-    def __init__(self, videos=None, search_items=None, upload_items=None):
+    def __init__(self, videos=None, search_items=None, upload_items=None, budget=10_000,
+                 page_token=None):
         self.videos = videos or {}
         self.search_items = search_items or []
         self.upload_items = upload_items or []
         self.used = 0
-        self.budget = 10_000
+        self.budget = budget
         self.calls = 0
         self.searches: list[str] = []
+        self.page_token = page_token
+        self.pages: list[str | None] = []
+
+    @property
+    def remaining(self):
+        return max(0, self.budget - self.used)
 
     def video_details(self, video_ids):
+        self.used += api.COST["videos"]
+        self.calls += 1
         return {vid: self.videos[vid] for vid in video_ids if vid in self.videos}
 
     def search(self, query, max_results=25, page_token=None, published_after=None,
                published_before=None, order="date", channel_id=None):
+        self.used += api.COST["search"]
+        self.calls += 1
         self.searches.append(query)
-        return {"items": self.search_items}
+        self.pages.append(page_token)
+        payload = {"items": self.search_items}
+        if self.page_token:
+            payload["nextPageToken"] = self.page_token
+        return payload
 
     def playlist_items(self, playlist_id, max_results=50, page_token=None):
         return {"items": self.upload_items}
@@ -205,6 +220,75 @@ class CursorTest(CollectorTestCase):
         self.assertEqual(self.contents(), [])
         collector.search_matrix(limit=1)
         self.assertFalse(self.paths["CURSOR_PATH"].exists())
+
+
+class BackfillReserveTest(CollectorTestCase):
+    def test_backfill_stops_before_spending_the_details_reserve(self):
+        client = FakeClient(budget=2600)
+        api_collect.Collector(client).backfill(window_days=7)
+        self.assertEqual(client.used, 2500)
+        self.assertGreaterEqual(client.remaining, api_collect.DETAILS_RESERVE_UNITS)
+
+    def test_search_stops_before_spending_the_details_reserve(self):
+        client = FakeClient(budget=450)
+        api_collect.Collector(client).search_matrix(limit=12)
+        self.assertEqual(client.used, 300)
+        self.assertGreaterEqual(client.remaining, api_collect.DETAILS_RESERVE_UNITS)
+
+    def test_a_reserved_run_still_publishes_what_it_found(self):
+        item = video_item("NEWVIDEO001", title="안유진 - 화이트 (White) (원곡 : 핑클)🎵")
+        client = FakeClient(videos={"NEWVIDEO001": item},
+                            search_items=[{"id": {"videoId": "NEWVIDEO001"},
+                                           "snippet": {"title": item["snippet"]["title"],
+                                                       "channelTitle": "SBS Entertainment",
+                                                       "channelId": "UC1",
+                                                       "publishedAt": "2026-12-24T15:00:00Z"}}],
+                            budget=300)
+        collector = api_collect.Collector(client)
+        collector.backfill(window_days=7)
+        self.assertEqual(client.used, 200)
+        self.assertEqual(collector.publish(), 1)
+        self.assertEqual([row["video_id"] for row in self.contents()], ["NEWVIDEO001"])
+
+
+class BackfillCursorTest(CollectorTestCase):
+    def test_cursor_advances_query_by_query_and_keeps_the_window(self):
+        cursor_path = self.paths["CURSOR_PATH"]
+        cursor_path.write_text(json.dumps({"backfill": {"window_end": "2026-12-20",
+                                                        "query_index": 0, "page_token": None}}),
+                               encoding="utf-8")
+        client = FakeClient(budget=400)
+        api_collect.Collector(client).backfill(window_days=7)
+        cursor = json.loads(cursor_path.read_text(encoding="utf-8"))["backfill"]
+        self.assertEqual(cursor["query_index"], 3)
+        self.assertEqual(cursor["window_end"], "2026-12-20")
+        self.assertFalse(cursor["completed"])
+
+    def test_page_token_is_stored_so_the_next_run_resumes_mid_query(self):
+        cursor_path = self.paths["CURSOR_PATH"]
+        cursor_path.write_text(json.dumps({"backfill": {"window_end": "2026-12-20",
+                                                        "query_index": 0, "page_token": None}}),
+                               encoding="utf-8")
+        client = FakeClient(budget=300, page_token="CAoQAA")
+        api_collect.Collector(client).backfill(window_days=7)
+        cursor = json.loads(cursor_path.read_text(encoding="utf-8"))["backfill"]
+        self.assertEqual(cursor["query_index"], 0)
+        self.assertEqual(cursor["page_token"], "CAoQAA")
+
+        resumed = FakeClient(budget=300)
+        api_collect.Collector(resumed).backfill(window_days=7)
+        self.assertEqual(resumed.pages[0], "CAoQAA")
+
+    def test_finished_window_moves_the_cursor_back_one_window(self):
+        cursor_path = self.paths["CURSOR_PATH"]
+        cursor_path.write_text(json.dumps({"backfill": {"window_end": "2026-12-20",
+                                                        "query_index": 0, "page_token": None,
+                                                        "queries": ["IVE"]}}),
+                               encoding="utf-8")
+        api_collect.Collector(FakeClient(budget=10_000)).backfill(window_days=7)
+        cursor = json.loads(cursor_path.read_text(encoding="utf-8"))["backfill"]
+        self.assertTrue(cursor["completed"])
+        self.assertEqual(cursor["window_end"], "2026-12-13")
 
 
 class MatrixTest(unittest.TestCase):
