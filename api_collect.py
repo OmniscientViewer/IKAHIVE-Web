@@ -1,0 +1,328 @@
+"""Collect IVE / KiiiKiii videos through the official YouTube Data API.
+
+Three discovery paths run against one shared unit budget:
+
+  uploads  the uploads playlist of every official channel (1 unit per 50 items)
+  search   the group / member / event query matrix (100 units per query, rotated
+           across runs so a 5-minute schedule stays inside the daily quota)
+  backfill one date window per run, paging to the end, resumable via a cursor
+
+RSS stays the near-real-time source in ``watch_youtube.py``; this module is the
+open-ended discovery that a scraper cannot do on hosted runners.
+
+    python3 api_collect.py --uploads --search --budget 900
+    python3 api_collect.py --backfill --budget 2500 --dry-run
+    python3 api_collect.py --status
+
+Duplicate protection is structural: a video id that exists anywhere in the
+archive is never re-added, and a new id whose (channel, date, normalized title)
+already exists is skipped, so repeated runs are idempotent.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import collector_queries
+from api_records import build_api_record
+from collect_external import (
+    fill_thumbnail,
+    known_fingerprints,
+    known_ids,
+    load_records,
+    title_fingerprint,
+)
+from shorts_tabs import apply_shorts_flag, load_shorts_ids
+from unified import rebuild_catalog
+from watch_youtube import prepend_records
+from youtube_api import (
+    ApiError,
+    BudgetError,
+    Client,
+    api_key,
+    candidate_from_playlist_item,
+    candidate_from_search,
+    uploads_playlist,
+)
+
+ROOT = Path(__file__).resolve().parent
+CONTENTS_PATH = ROOT / "contents.json"
+VIDEOS_PATH = ROOT / "videos.json"
+YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
+CATALOG_PATH = ROOT / "catalog.json"
+CHANNELS_PATH = ROOT / "data" / "youtube-channels.json"
+CURSOR_PATH = ROOT / "data" / "collector-cursor.json"
+
+QUERY_MATRIX = collector_queries.QUERY_MATRIX
+BACKFILL_QUERIES = collector_queries.BACKFILL_QUERIES
+
+OFFICIAL_HANDLES = (
+    "@IVEstarship", "@KiiiKiii_official", "@KiiiKiii_starship", "@Omniscient_Viewpoint",
+    "@SBSenter.official", "@SBSKPOP", "@SBSKPOP_INKIGAYO", "@SBSKPOP_ZOOM",
+    "@MBCkpop", "@KBSKpop", "@KBSWORLD", "@Mnet", "@MnetMAMA", "@M2",
+    "@STUDIOCHOOM", "@dingomusic", "@itsLiveOfficial", "@The_FirstTake",
+    "@KCONofficial", "@SBScatch", "@kbsworldtv", "@Lollapalooza", "@SUMMERSONIC",
+    "@TEO_universe", "@ZIP_DS", "@youngji_boxmedia", "@GoldenDiscAwards",
+)
+
+
+def load_json(path: Path, default):
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def iso_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class Collector:
+    def __init__(self, client: Client, dry_run: bool = False):
+        self.client = client
+        self.dry_run = dry_run
+        self.contents = load_records(CONTENTS_PATH)
+        self.videos = load_records(VIDEOS_PATH)
+        self.lives = load_records(YOUTUBE_LIVES_PATH)
+        self.known = known_ids(self.contents, self.videos, self.lives)
+        self.prints = known_fingerprints(self.contents, self.videos, self.lives)
+        self.shorts_ids = load_shorts_ids()
+        self.candidates: dict[str, dict] = {}
+        self.stats = {"seen": 0, "new_ids": 0, "rejected": 0, "duplicate_title": 0, "added": 0}
+        self.added: list[dict] = []
+
+    @staticmethod
+    def _interval_elapsed(stamp, minutes: int, now=None) -> bool:
+        """True when ``stamp`` is missing, unreadable, or older than ``minutes``."""
+        if not minutes:
+            return True
+        try:
+            previous = datetime.strptime(str(stamp), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return True
+        current = now or datetime.now(timezone.utc)
+        return (current - previous) >= timedelta(minutes=minutes)
+
+    # -- discovery ---------------------------------------------------------
+
+    def add_candidate(self, candidate: dict | None) -> None:
+        if not candidate:
+            return
+        video_id = candidate["video_id"]
+        self.stats["seen"] += 1
+        if video_id in self.known:
+            return
+        self.candidates.setdefault(video_id, candidate)
+
+    def channel_uploads(self, handles, per_channel: int = 50) -> None:
+        registry = load_json(CHANNELS_PATH, {})
+        for handle in handles:
+            entry = registry.get(handle) or {}
+            channel_id = entry.get("id")
+            playlist = entry.get("uploads")
+            try:
+                if not playlist:
+                    info = self.client.channel(handle=handle)
+                    if not info:
+                        print(f"channel skip: {handle} not found")
+                        continue
+                    channel_id = info.get("id")
+                    playlist = uploads_playlist(info)
+                    registry[handle] = {"id": channel_id, "uploads": playlist, "resolved_at": iso_now()}
+                payload = self.client.playlist_items(playlist, max_results=per_channel)
+            except BudgetError as error:
+                print(f"budget stop in uploads: {error}")
+                break
+            except ApiError as error:
+                print(f"channel error {handle}: {error}")
+                continue
+            items = payload.get("items") or []
+            for item in items:
+                self.add_candidate(candidate_from_playlist_item(item))
+            print(f"uploads {handle}: items {len(items)} new_ids {self.stats['new_ids']}")
+        if not self.dry_run:
+            save_json(CHANNELS_PATH, registry)
+
+    def search_matrix(self, limit: int = 3, max_results: int = 25, min_interval: int = 0) -> dict:
+        cursor = load_json(CURSOR_PATH, {})
+        if min_interval and not self._interval_elapsed(cursor.get("search_at"), min_interval):
+            print(f"search skipped: last run was under {min_interval} minutes ago")
+            return cursor
+        index = int(cursor.get("query_index") or 0) % len(QUERY_MATRIX)
+        ran = []
+        for _ in range(limit):
+            query = QUERY_MATRIX[index % len(QUERY_MATRIX)]
+            try:
+                payload = self.client.search(query, max_results=max_results)
+            except BudgetError as error:
+                print(f"budget stop in search: {error}")
+                break
+            except ApiError as error:
+                print(f"search error {query}: {error}")
+                index += 1
+                continue
+            items = payload.get("items") or []
+            for item in items:
+                self.add_candidate(candidate_from_search(item))
+            ran.append(f"{query}:{len(items)}")
+            index += 1
+        if not self.dry_run:
+            cursor.update({"query_index": index % len(QUERY_MATRIX), "query_at": iso_now(),
+                           "search_at": iso_now(), "query_total": len(QUERY_MATRIX)})
+            save_json(CURSOR_PATH, cursor)
+        print(f"search ran {len(ran)} queries: {', '.join(ran) or 'none'}")
+        return cursor
+
+    def backfill(self, window_days: int = 7, max_results: int = 50) -> dict:
+        cursor = load_json(CURSOR_PATH, {})
+        state = cursor.get("backfill") or {}
+        today = date.today()
+        end = state.get("window_end") or today.isoformat()
+        try:
+            end_date = date.fromisoformat(end)
+        except ValueError:
+            end_date = today
+        start_date = max(date(2019, 1, 1), end_date - timedelta(days=window_days - 1))
+        after = f"{start_date.isoformat()}T00:00:00Z"
+        before = f"{(end_date + timedelta(days=1)).isoformat()}T00:00:00Z"
+        page_token = state.get("page_token") if state.get("window_end") == end else None
+        queries = state.get("queries") or list(BACKFILL_QUERIES)
+        query_index = int(state.get("query_index") or 0)
+        pages = 0
+        while query_index < len(queries):
+            query = queries[query_index]
+            try:
+                payload = self.client.search(query, max_results=max_results, page_token=page_token,
+                                             published_after=after, published_before=before)
+            except BudgetError as error:
+                print(f"budget stop in backfill: {error}")
+                break
+            except ApiError as error:
+                print(f"backfill error {query}: {error}")
+                query_index += 1
+                page_token = None
+                continue
+            for item in payload.get("items") or []:
+                self.add_candidate(candidate_from_search(item))
+            pages += 1
+            page_token = payload.get("nextPageToken")
+            if not page_token:
+                query_index += 1
+            print(f"backfill {start_date}..{end_date} {query}: page {pages} "
+                  f"new_ids {self.stats['new_ids']}")
+        done = query_index >= len(queries)
+        if not self.dry_run:
+            cursor["backfill"] = {
+                "window_end": (start_date - timedelta(days=1)).isoformat() if done else end,
+                "query_index": 0 if done else query_index,
+                "page_token": None if done else page_token,
+                "queries": list(BACKFILL_QUERIES),
+                "last_window": f"{start_date.isoformat()}..{end_date.isoformat()}",
+                "completed": done,
+                "updated_at": iso_now(),
+            }
+            save_json(CURSOR_PATH, cursor)
+        return cursor["backfill"]
+
+    # -- publication -------------------------------------------------------
+
+    def publish(self) -> int:
+        if not self.candidates:
+            print("candidates 0")
+            return 0
+        ids = list(self.candidates)
+        self.stats["new_ids"] = len(ids)
+        details: dict[str, dict] = {}
+        try:
+            details = self.client.video_details(ids)
+        except BudgetError as error:
+            print(f"budget stop in details: {error}")
+        except ApiError as error:
+            print(f"details error: {error}")
+        for video_id, candidate in self.candidates.items():
+            item = details.get(video_id)
+            if item is None:
+                continue
+            record = build_api_record(item)
+            if not record:
+                self.stats["rejected"] += 1
+                continue
+            fingerprint = title_fingerprint(record)
+            if record["video_id"] in self.known or (fingerprint and fingerprint in self.prints):
+                self.stats["duplicate_title"] += 1
+                continue
+            apply_shorts_flag(record, self.shorts_ids)
+            fill_thumbnail(record)
+            self.added.append(record)
+            self.known.add(record["video_id"])
+            if fingerprint:
+                self.prints.add(fingerprint)
+            print(f"add {record['video_id']} {record['date']} {record['channel']} | {record['title'][:70]}")
+        self.stats["added"] = len(self.added)
+        if self.dry_run or not self.added:
+            return 0
+        prepend_records(CONTENTS_PATH, self.added)
+        rebuild_catalog()
+        return len(self.added)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--uploads", action="store_true", help="scan official channel uploads")
+    parser.add_argument("--search", action="store_true", help="run the rotating query matrix")
+    parser.add_argument("--backfill", action="store_true", help="walk one historical date window")
+    parser.add_argument("--budget", type=int, default=900, help="unit budget for this run")
+    parser.add_argument("--search-queries", type=int, default=3, help="matrix queries this run")
+    parser.add_argument("--min-interval", type=int, default=0,
+                        help="skip search when the last one was under N minutes ago")
+    parser.add_argument("--per-channel", type=int, default=50)
+    parser.add_argument("--backfill-days", type=int, default=7)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--status", action="store_true")
+    args = parser.parse_args(argv)
+
+    if args.status:
+        cursor = load_json(CURSOR_PATH, {})
+        print(json.dumps({"cursor": cursor, "channels": len(load_json(CHANNELS_PATH, {}))},
+                         ensure_ascii=False, indent=2))
+        return 0
+
+    key = api_key()
+    if not key:
+        print("YOUTUBE_API_KEY is not set; API discovery skipped and existing data preserved")
+        return 0
+    client = Client(key, budget=args.budget)
+    collector = Collector(client, dry_run=args.dry_run)
+    try:
+        if args.uploads or not (args.search or args.backfill):
+            collector.channel_uploads(OFFICIAL_HANDLES, per_channel=args.per_channel)
+        if args.search:
+            collector.search_matrix(limit=args.search_queries, min_interval=args.min_interval)
+        if args.backfill:
+            collector.backfill(window_days=args.backfill_days)
+    except ApiError as error:
+        print(f"api error: {error}")
+    added = collector.publish()
+    print(json.dumps({
+        "units_used": client.used,
+        "budget": client.budget,
+        "calls": client.calls,
+        "added": added,
+        **collector.stats,
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

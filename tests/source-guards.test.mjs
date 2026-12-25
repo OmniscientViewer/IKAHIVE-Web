@@ -105,3 +105,24 @@ test("mobile ±10s seek is icon-only, 48px, and clamped to the video", () => {
 test("shorts keep a 9:16 portrait frame near 81% of the available width", () => {
   assert.match(mobile, /aspect-\[9\/16\][^`]*w-\[min\(81vw,calc\(\(100dvh-12rem\)\*9\/16\)\)\]/);
 });
+
+test("the WebSub callback verifies its signature before it dispatches anything", () => {
+  const hub = readFileSync(path.join(root, "app/api/youtube-hub/route.ts"), "utf8");
+  assert.match(hub, /timingSafeEqual/);
+  assert.match(hub, /x-hub-signature-256/);
+  assert.ok(hub.indexOf("signatureMatches(body, signature)") < hub.indexOf("/dispatches"),
+    "the dispatch must happen only after the signature check");
+  assert.match(hub, /hub\.challenge/);
+});
+
+test("the collector keeps the Data API first and the scraper as a fallback", () => {
+  const watcher = readFileSync(path.join(root, "watch_youtube.py"), "utf8");
+  const radar = watcher.match(/def latest_keyword_uploads[\s\S]*?\n\n\n/);
+  assert.ok(radar, "latest_keyword_uploads missing");
+  assert.ok(radar[0].indexOf("api_keyword_uploads") < radar[0].indexOf("youtube.com/results"),
+    "the Data API path must run before the HTML scraper");
+  const collector = readFileSync(path.join(root, "api_collect.py"), "utf8");
+  assert.match(collector, /class Collector/);
+  assert.match(collector, /def backfill/);
+  assert.match(collector, /YOUTUBE_API_KEY is not set; API discovery skipped/);
+});

@@ -11,6 +11,15 @@ on:
       - 'test_live_metrics.py'
       - 'youtube_duration.py'
       - 'test_youtube_duration.py'
+      - 'youtube_api.py'
+      - 'api_collect.py'
+      - 'api_records.py'
+      - 'collector_queries.py'
+      - 'fetch_videos.py'
+      - 'watch_youtube.py'
+      - 'test_youtube_api.py'
+      - 'test_api_collect.py'
+      - 'test_radar_api.py'
       - 'src/**'
       - 'public/**'
       - 'scripts/**'
@@ -50,7 +59,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify chart artist identity
-        run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration
+        run: python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api
       - name: Install locked dependencies
         run: npm ci
       - name: Validate archive snapshot

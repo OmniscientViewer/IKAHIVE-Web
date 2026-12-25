@@ -13,6 +13,7 @@ Existing archive records are left byte-for-byte in place.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -21,9 +22,12 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
+import collector_queries
+import youtube_api
+from api_records import build_api_record
 from classify_contents import apply_bucket, is_behind, is_cover, is_variety
 from crosscheck import apply_crosscheck
 from collect_external import (
@@ -647,9 +651,75 @@ def main() -> None:
 
 
 RADAR_QUERIES = ("IVE", "아이브", "KiiiKiii", "키키")
+RADAR_CURSOR_PATH = ROOT / "data" / "collector-cursor.json"
+RADAR_MIN_INTERVAL = int(os.environ.get("RADAR_MIN_INTERVAL_MINUTES", "60"))
+RADAR_BUDGET = int(os.environ.get("RADAR_BUDGET", "250"))
+RADAR_QUERIES_PER_RUN = int(os.environ.get("RADAR_QUERIES_PER_RUN", "2"))
+
+
+def _radar_cursor() -> dict:
+    try:
+        parsed = json.loads(RADAR_CURSOR_PATH.read_text(encoding="utf-8"))
+        return parsed if isinstance(parsed, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _radar_cursor_save(cursor: dict) -> None:
+    RADAR_CURSOR_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RADAR_CURSOR_PATH.write_text(json.dumps(cursor, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _radar_interval_elapsed(stamp: object, minutes: int) -> bool:
+    if not minutes:
+        return True
+    try:
+        previous = datetime.strptime(str(stamp), "%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError):
+        return True
+    elapsed = datetime.now(timezone.utc).replace(tzinfo=None) - previous
+    return elapsed.total_seconds() >= minutes * 60
+
+
+def api_keyword_uploads(limit: int) -> list[dict] | None:
+    """Data API discovery; ``None`` means "no key, use the scraper"."""
+    key = youtube_api.api_key()
+    if not key:
+        return None
+    cursor = _radar_cursor()
+    if not _radar_interval_elapsed(cursor.get("radar_at"), RADAR_MIN_INTERVAL):
+        print(f"radar api idle: last search was under {RADAR_MIN_INTERVAL} minutes ago")
+        return []
+    client = youtube_api.Client(key, budget=RADAR_BUDGET)
+    index = int(cursor.get("radar_index") or 0) % len(collector_queries.QUERY_MATRIX)
+    found: dict[str, dict] = {}
+    ran: list[str] = []
+    for _ in range(RADAR_QUERIES_PER_RUN):
+        query = collector_queries.QUERY_MATRIX[index % len(collector_queries.QUERY_MATRIX)]
+        try:
+            payload = client.search(query, max_results=limit)
+        except (youtube_api.BudgetError, youtube_api.ApiError) as error:
+            print(f"radar api stop: {error}")
+            break
+        items = payload.get("items") or []
+        for item in items:
+            candidate = youtube_api.candidate_from_search(item)
+            if candidate and candidate["video_id"] not in found:
+                found[candidate["video_id"]] = candidate
+        ran.append(f"{query}:{len(items)}")
+        index += 1
+    if ran:
+        cursor.update({"radar_index": index % len(collector_queries.QUERY_MATRIX),
+                       "radar_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+        _radar_cursor_save(cursor)
+    print(f"radar api queries {len(ran)} units {client.used}: {', '.join(ran) or 'none'}")
+    return list(found.values())
 
 
 def latest_keyword_uploads(limit: int) -> list[dict]:
+    from_api = api_keyword_uploads(limit)
+    if from_api is not None:
+        return from_api
     found: dict[str, dict] = {}
     for query in RADAR_QUERIES:
         encoded = urllib.parse.quote(query)
@@ -704,6 +774,19 @@ def fill_upload_date(record: dict, value: str | None) -> None:
         record["date"] = published
 
 
+def api_video_details(video_ids: list[str]) -> dict[str, dict]:
+    """``videos.list`` for radar candidates, so no watch page is ever fetched."""
+    key = youtube_api.api_key()
+    if not key or not video_ids:
+        return {}
+    client = youtube_api.Client(key, budget=int(os.environ.get("RADAR_DETAIL_BUDGET", "20")))
+    try:
+        return client.video_details(video_ids)
+    except (youtube_api.BudgetError, youtube_api.ApiError) as error:
+        print(f"radar details skipped: {error}")
+        return {}
+
+
 def scan_appearance_radar(dry_run: bool = False) -> int:
     contents = load_records(CONTENTS_PATH)
     videos = load_records(VIDEOS_PATH)
@@ -715,18 +798,25 @@ def scan_appearance_radar(dry_run: bool = False) -> int:
     candidates = latest_keyword_uploads(40)
     pending = [item for item in candidates if item["video_id"] not in seen]
     print(f"radar candidates {len(candidates)} pending {len(pending)}")
+    details = api_video_details([item["video_id"] for item in pending])
     added: list[dict] = []
     rejected = 0
     skipped = 0
     shorts_ids = load_shorts_ids()
     for candidate in pending:
-        player = fetch_radar_player(candidate["video_id"])
-        record = build_radar_record(candidate, player)
-        if not record or not passes_filter(record["title"], record.get("description") or "", record.get("channel") or ""):
+        item = details.get(candidate["video_id"])
+        if item is not None:
+            record = build_api_record(item)
+        else:
+            player = fetch_radar_player(candidate["video_id"])
+            record = build_radar_record(candidate, player)
+            if record:
+                fill_upload_date(record, candidate.get("upload_date"))
+        if not record or not passes_filter(record["title"], record.get("description") or "",
+                                           record.get("channel") or ""):
             rejected += 1
             print(f"radar reject: {candidate['video_id']} {candidate['title']}")
             continue
-        fill_upload_date(record, candidate.get("upload_date"))
         fingerprint = radar_title_fingerprint(record)
         group_print = title_fingerprint(
             {

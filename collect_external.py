@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yt_dlp
@@ -24,6 +24,7 @@ from classify_contents import apply_bucket
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
+from youtube_duration import PLAYER_SOURCE, VERIFIED
 from unified import hq_thumbnail, rebuild_catalog
 from wonyoung_guard import blocked_wonyoung_record
 from youtube_kr import KR_ACCEPT_LANGUAGE, fetch_korean_title, korean_player_request
@@ -574,6 +575,10 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         "description": description,
         "playable": bool((player or {}).get("playable")),
     }
+    if isinstance(record.get("duration"), int) and record["duration"] > 0:
+        record["duration_state"] = VERIFIED
+        record["duration_source"] = PLAYER_SOURCE
+        record["duration_verified_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
     if blocked_wonyoung_record(record):

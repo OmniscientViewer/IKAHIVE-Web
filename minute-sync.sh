@@ -27,7 +27,7 @@ archive() {
   fi
   # Authoritative durations (Data API); a failed lookup keeps the last verified value.
   timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)

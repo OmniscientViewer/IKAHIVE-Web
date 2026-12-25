@@ -1,0 +1,52 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+const REPO = "OmniscientViewer/IKAHIVE-Web";
+const HUB_SECRET = process.env.YOUTUBE_HUB_SECRET || "";
+const DISPATCH_TOKEN = process.env.GITHUB_DISPATCH_TOKEN || "";
+
+// WebSub replaces nothing: the five-minute RSS poll stays the ingest path. A
+// verified push only asks GitHub to run that poll right away, so a new upload
+// reaches the archive in seconds instead of waiting for the next tick.
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const challenge = url.searchParams.get("hub.challenge");
+  const topic = url.searchParams.get("hub.topic");
+  const mode = url.searchParams.get("hub.mode");
+  if (!challenge) return new Response("missing hub.challenge", { status: 400 });
+  if (mode === "denied") return new Response("subscription denied", { status: 200 });
+  if (topic && !/^https:\/\/www\.youtube\.com\/xml\/feeds\/videos\.xml\?channel_id=[\w-]{24}$/.test(topic)) {
+    return new Response("unexpected topic", { status: 400 });
+  }
+  return new Response(challenge, { status: 200, headers: { "Content-Type": "text/plain" } });
+}
+
+function signatureMatches(body: string, header: string | null, secret = HUB_SECRET): boolean {
+  if (!secret || !header) return false;
+  const [algorithm, digest] = header.split("=");
+  if (!digest || (algorithm !== "sha1" && algorithm !== "sha256")) return false;
+  const expected = createHmac(algorithm, secret).update(body, "utf8").digest("hex");
+  const given = Buffer.from(digest, "hex");
+  const wanted = Buffer.from(expected, "hex");
+  return given.length === wanted.length && timingSafeEqual(given, wanted);
+}
+
+export async function POST(request: Request) {
+  const body = await request.text();
+  const signature = request.headers.get("x-hub-signature-256") || request.headers.get("x-hub-signature");
+  if (!signatureMatches(body, signature)) return new Response("bad signature", { status: 401 });
+  const entries = [...body.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(match => match[1]);
+  if (!DISPATCH_TOKEN) return new Response("dispatch token missing", { status: 503 });
+  const dispatch = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${DISPATCH_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "IKAHIVE-WebSub",
+    },
+    body: JSON.stringify({ event_type: "youtube-push", client_payload: { videos: entries.slice(0, 20) } }),
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null);
+  if (!dispatch?.ok) return new Response("dispatch failed", { status: 502 });
+  return new Response(null, { status: 204 });
+}
