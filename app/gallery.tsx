@@ -36,10 +36,6 @@ import {
   matchesVideoQuery,
 } from "./search";
 import {
-  RegularCommentSection,
-  ShortsCommentButton,
-  ShortsCommentDrawer,
-  useVideoComments,
 } from "./comments";
 import { detectAndroidApp, detectPhoneView, watchPlatform } from "./platform";
 import { readStoredJson, writeStoredJson, isStoredRecord, storedStrings, storedTimestamps, storedProgress } from "./browser-storage";
@@ -508,44 +504,64 @@ export function playerHashtags(video: Video, _section?: SectionTab): PlayerHasht
   return tags;
 }
 
-function PlayerDescription({
+// Collapsed detail: at most four original hashtag chips and four body lines.
+// One toggle reveals both, so the chip row never steals lines from the body.
+export const HASHTAG_PREVIEW_LIMIT = 4;
+export const DESCRIPTION_PREVIEW_LINES = 4;
+
+export function PlayerDetails({
   text,
+  hashtags = [],
   compact = false,
   youtube = false,
+  forceOpen = false,
   onSeek,
 }: {
   text: string;
+  hashtags?: string[];
   compact?: boolean;
   youtube?: boolean;
+  forceOpen?: boolean;
   onSeek?: (time: number) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(forceOpen);
   const [overflows, setOverflows] = useState(false);
   const textRef = useRef<HTMLParagraphElement | null>(null);
 
   useLayoutEffect(() => {
     const node = textRef.current;
     if (!node) return;
-    setOpen(false);
+    setOpen(forceOpen);
     setOverflows(node.scrollHeight > node.clientHeight + 1);
-  }, [text]);
+  }, [text, hashtags.length, forceOpen]);
+
+  const shownTags = open ? hashtags : hashtags.slice(0, HASHTAG_PREVIEW_LIMIT);
+  const hasMore = overflows || hashtags.length > HASHTAG_PREVIEW_LIMIT;
 
   return (
     <div className={youtube ? "mt-2.5 border-t border-white/10 pt-2.5" : compact ? "mt-2.5" : "mt-3"}>
       <p
         ref={textRef}
+        data-description-body
         className={
           youtube
-            ? `whitespace-pre-line text-xs leading-relaxed text-white/80 md:text-sm ${open ? "" : "line-clamp-3"}`
-            : `whitespace-pre-wrap text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-3"}`
+            ? `whitespace-pre-line break-words text-xs leading-relaxed text-white/80 md:text-sm ${open ? "" : "line-clamp-4"}`
+            : `whitespace-pre-wrap break-words text-[13px] leading-6 text-[var(--text-secondary)] ${open ? "" : "line-clamp-4"}`
         }
       >
         <DescriptionParser text={text} onSeek={onSeek} />
       </p>
-      {overflows ? (
+      {shownTags.length > 0 ? (
+        <div className="mt-2 min-w-0" data-description-hashtags>
+          <HashTags tags={shownTags} />
+        </div>
+      ) : null}
+      {hasMore ? (
         <div className={`mt-1.5 flex ${youtube ? "justify-start" : "justify-end"}`}>
           <button
             type="button"
+            aria-expanded={open}
+            data-player-details-toggle
             onClick={(event) => {
               event.stopPropagation();
               setOpen((value) => !value);
@@ -731,7 +747,7 @@ export function PlayerInfoPanel({
         </div>
         {original ? <ShortsOriginalLink original={original} onOpen={onOpenOriginal} /> : null}
         {description ? (
-          <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
+          <PlayerDetails key={video.video_id} text={description} youtube onSeek={onSeek} />
         ) : (
           <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed text-white/80 md:text-sm">
             등록된 상세 설명이 없습니다.
@@ -758,7 +774,7 @@ export function PlayerInfoPanel({
       </a>
     );
     const descriptionBlock = description ? (
-      <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
+      <PlayerDetails key={video.video_id} text={description} hashtags={hashtags} youtube onSeek={onSeek} />
     ) : (
       <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm">
         등록된 상세 설명이 없습니다.
@@ -787,7 +803,7 @@ export function PlayerInfoPanel({
         ) : null}
         {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
-        {hashtags.length > 0 ? (
+        {description ? null : hashtags.length > 0 ? (
           <div className="mt-2">
             <HashTags tags={hashtags} />
           </div>
@@ -819,8 +835,9 @@ export function PlayerInfoPanel({
         <div className={`${compact ? "mt-2.5" : "mt-3"} flex flex-wrap items-center gap-1.5`}>{tagButtons}{playlistButtons}</div>
       ) : null}
       {summary ? <p className="player-ai-summary mt-3 line-clamp-3">{summary}</p> : null}
-      {description ? <PlayerDescription key={video.video_id} text={description} compact={compact} onSeek={onSeek} /> : null}
-      {hashtags.length > 0 ? (
+      {description ? (
+        <PlayerDetails key={video.video_id} text={description} hashtags={hashtags} compact={compact} onSeek={onSeek} />
+      ) : hashtags.length > 0 ? (
         <div className="mt-2.5">
           <HashTags tags={hashtags} />
         </div>
@@ -2019,9 +2036,7 @@ export function Gallery({
   const [playing, setPlaying] = useState<Video | null>(
     () => initialBerriz ?? initialYoutube ?? initialContent,
   );
-  const videoComments = useVideoComments(playing?.video_id ?? null);
   const [shortsDetailsOpen, setShortsDetailsOpen] = useState(false);
-  const [shortsCommentsOpen, setShortsCommentsOpen] = useState(false);
   const [shortsStarted, setShortsStarted] = useState(false);
   const [shortsMetaVisible, setShortsMetaVisible] = useState(false);
   const [playerChromeVisible, setPlayerChromeVisible] = useState(true);
@@ -2469,7 +2484,6 @@ export function Gallery({
 
   useEffect(() => {
     setShortsDetailsOpen(false);
-    setShortsCommentsOpen(false);
     setShortsStarted(false);
     setShortsMetaVisible(false);
     setPlayerChromeVisible(true);
@@ -2485,7 +2499,7 @@ export function Gallery({
       const frame = playerHostRef.current?.querySelector("iframe");
       if (frame) frame.style.pointerEvents = "auto";
     };
-    if (!playing || !playerActive || shortsCommentsOpen) {
+    if (!playing || !playerActive) {
       setShortsMetaVisible(Boolean(playing && section === "shorts" && shortsStarted));
       setPlayerChromeVisible(true);
       setPlayerHoverShield(false);
@@ -2551,7 +2565,7 @@ export function Gallery({
       window.removeEventListener("touchmove", revealChrome);
       setFrameInteractive(true);
     };
-  }, [playing, section, isMobileViewport, playerActive, shortsCommentsOpen]);
+  }, [playing, section, isMobileViewport, playerActive]);
 
   useEffect(() => {
     // MobileView owns its own modal lock; a second lock blocks mini-player browsing.
@@ -3954,6 +3968,7 @@ onAll={selectAllGroups}
         notes={releaseNotes}
         archiveCount={archiveCount}
         lastUpdated={lastUpdated}
+        platform="mobile"
       />
       <CopyLinkToast show={linkCopied} mobile />
       <RecentClearDialog
@@ -4471,11 +4486,7 @@ onAll={selectAllGroups}
                     aria-pressed={shortsDetailsOpen}
                     title="상세 설명"
                     onClick={() =>
-                      setShortsDetailsOpen((open) => {
-                        const next = !open;
-                        if (next) setShortsCommentsOpen(false);
-                        return next;
-                      })
+                      setShortsDetailsOpen((open) => !open)
                     }
                     className={`player-fav-btn ${shortsDetailsOpen ? "is-active" : ""}`}
                   >
@@ -4494,17 +4505,6 @@ onAll={selectAllGroups}
                     <LikeHeart filled={favoriteSet.has(playing.video_id)} className="h-[17px] w-[17px]" />
                     <span className="fav-star-tip">좋아요</span>
                   </button>
-                  <ShortsCommentButton
-                    count={videoComments.comments.length}
-                    open={shortsCommentsOpen}
-                    onClick={() => {
-                      setShortsCommentsOpen((open) => {
-                        const next = !open;
-                        if (next) setShortsDetailsOpen(false);
-                        return next;
-                      });
-                    }}
-                  />
                   <button
                     type="button"
                     aria-label="링크 복사"
@@ -4569,15 +4569,6 @@ onAll={selectAllGroups}
                 </div>
                 ) : null}
                 </div>
-                {shortsCommentsOpen ? (
-                  <ShortsCommentDrawer
-                    comments={videoComments.comments}
-                    sessionId={videoComments.sessionId}
-                    onAdd={videoComments.addComment}
-                    onRemove={videoComments.removeComment}
-                    onClose={() => setShortsCommentsOpen(false)}
-                  />
-                ) : null}
               </section>
             </div>
           ) : (
@@ -4664,17 +4655,6 @@ onAll={selectAllGroups}
                     }
                   />
                 </div>
-                )}
-                {section === "shorts" ? null : (
-                  <div className="cinema-watch-comments cinema-player-frame col-start-1 row-start-3 mt-3 w-full">
-                    <RegularCommentSection
-                      className="w-full rounded-xl bg-white/[0.04] p-4"
-                      comments={videoComments.comments}
-                      sessionId={videoComments.sessionId}
-                      onAdd={videoComments.addComment}
-                      onRemove={videoComments.removeComment}
-                    />
-                  </div>
                 )}
                 {section === "shorts" ? null : (
                   <div className={`cinema-action-rail col-start-2 row-start-1 flex shrink-0 flex-col items-center justify-end gap-2.5 self-end ${pcPremium && pcWide ? "pc-wide-action-rail" : ""}`}>
@@ -4787,18 +4767,6 @@ onAll={selectAllGroups}
                       </button>
                       <button
                         type="button"
-                        aria-label="댓글"
-                        aria-pressed={shortsCommentsOpen}
-                        title="댓글"
-                        onClick={() => setShortsCommentsOpen((open) => !open)}
-                        className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[12px] font-medium text-[var(--text)] ${
-                          shortsCommentsOpen ? "is-active" : ""
-                        }`}
-                      >
-                        댓글 {videoComments.comments.length > 0 ? videoComments.comments.length : ""}
-                      </button>
-                      <button
-                        type="button"
                         aria-label="나중에 볼 동영상"
                         aria-pressed={watchLaterSet.has(playing.video_id)}
                         title="나중에 볼 동영상"
@@ -4848,14 +4816,6 @@ onAll={selectAllGroups}
                         다음 영상 ›
                       </button>
                     </div>
-                    {shortsCommentsOpen ? (
-                      <RegularCommentSection
-                        comments={videoComments.comments}
-                        sessionId={videoComments.sessionId}
-                        onAdd={videoComments.addComment}
-                        onRemove={videoComments.removeComment}
-                      />
-                    ) : null}
                     </div>
                   ) : null}
                 </div>
@@ -5082,6 +5042,7 @@ onAll={selectAllGroups}
       notes={releaseNotes}
       archiveCount={archiveCount}
       lastUpdated={lastUpdated}
+      platform="pc"
     />
     <CopyLinkToast show={linkCopied} />
     <RecentClearDialog

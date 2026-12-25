@@ -28,7 +28,7 @@ import {
   CategoryShelf,
   PlayerHomeLogo,
   GroupMemberPanel,
-  HashTags,
+  PlayerDetails,
   TrashMark,
   recentDayKey,
   recentDayLabel,
@@ -43,7 +43,6 @@ import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import { originalHashtags, simplifiedDescription } from "./description";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
-import { DescriptionParser } from "./DescriptionParser";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
@@ -1557,17 +1556,6 @@ function MobilePlayerInfo({
   const duration = formatDuration(video.duration);
   const summary = (video.summary ?? "").trim();
   const tags = playerHashtags(video);
-  const [open, setOpen] = useState(false);
-  const [overflows, setOverflows] = useState(false);
-  const textRef = useRef<HTMLParagraphElement | null>(null);
-
-  useEffect(() => {
-    const node = textRef.current;
-    if (!node) return;
-    setOpen(false);
-    setOverflows(node.scrollHeight > node.clientHeight + 1);
-  }, [description, video.video_id]);
-
   const tagButtons = tags.map((tag) => {
     const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
     return (
@@ -1633,28 +1621,19 @@ function MobilePlayerInfo({
       <YoutubePlayMark />
     </a>
   );
-  const descriptionBlock = (
-    <>
-      <p
-        ref={textRef}
-        className={`mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm ${open || detailsOpen ? "" : "line-clamp-3"}`}
-      >
-        {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
-      </p>
-      {overflows ? (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            setOpen((value) => !value);
-          }}
-          onPointerDown={(event) => event.stopPropagation()}
-          className="mt-1.5 text-sm font-semibold text-white/90 transition hover:text-white"
-        >
-          {open ? "간략히" : "...더보기"}
-        </button>
-      ) : null}
-    </>
+  const descriptionBlock = description ? (
+    <PlayerDetails
+      key={video.video_id}
+      text={description}
+      hashtags={hashtags}
+      youtube
+      forceOpen={detailsOpen}
+      onSeek={onSeek}
+    />
+  ) : (
+    <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm">
+      등록된 상세 설명이 없습니다.
+    </p>
   );
 
   if (watchLayout) {
@@ -1682,11 +1661,6 @@ function MobilePlayerInfo({
           ) : null}
           {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
           {descriptionBlock}
-          {hashtags.length > 0 ? (
-            <div className="mt-2">
-              <HashTags tags={hashtags} />
-            </div>
-          ) : null}
         </section>
       </div>
     );
@@ -1719,11 +1693,6 @@ function MobilePlayerInfo({
         {original ? <ShortsOriginalLink original={original} onOpen={onOpenOriginal} /> : null}
         {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
-        {hashtags.length > 0 ? (
-          <div className="mt-2">
-            <HashTags tags={hashtags} />
-          </div>
-        ) : null}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}
       </section>
     </div>

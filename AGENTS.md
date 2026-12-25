@@ -38,3 +38,26 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - A blocked or undated watch page is never a reason to drop a video: it goes to `data/pending-verification.json` and `pending_verification.py --drain` settles it through `videos.list` (1 unit per 50 ids). The 5-minute job drains at most once an hour with `--min-interval 60 --budget 2`. A row that used its six attempts is settled as `unverifiable` and is never queried again, so a permanent queue costs nothing.
 - Music-show and broadcaster channels (`BROADCAST_CHANNELS` in `watch_youtube.py`) carry several artists, so `build_record` detects the group per video and drops off-topic uploads before any watch-page fetch. The batch stops after three blocked fetches to stay inside the job's 150-second budget.
 - WebSub: `https://ikahive.kr` answers 308 to `https://www.ikahive.kr`, and a hub does not follow redirects, so `WEBSUB_CALLBACK_URL` must be the `www` host. `websub.py --verify-callback` fails on a redirect and prints the host to use. `websub-renew.yml` renews leases inside a 36-hour horizon and fails loudly when a secret is missing (the silent version left `repository_dispatch` at zero).
+
+## 공식 업데이트 노트 규칙 (누적 관리)
+
+업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
+Android 앱은 이 파일 하나를 읽고, 플랫폼별로 다른 노트 파일을 새로 만들지 않는다.
+
+- **표시 범위**: 각 항목의 `platform` 값이 `common`이면 모든 플랫폼, `pc`·`mobile`·
+  `android`이면 해당 플랫폼에만 보인다. 웹은 `sectionsForPlatform()`(app/release-notes.ts),
+  앱은 `releaseSectionsForApp()`(index.html)이 같은 규칙을 구현한다.
+- **형식**: `label`은 기능명(굵게), `text`는 사용자가 이해할 수 있는 한 문장. 분류는
+  신규 기능 · 시청 환경 · 화면 및 사용성 · 콘텐츠 및 데이터 · 자동 수집 및 동기화 ·
+  안정성 개선 · Android 앱 가운데 해당하는 것만 쓴다.
+- **날짜**: KST 기준 `YYYY.MM.DD`, 최신 항목이 배열 맨 앞. 같은 날짜의 관련 변경은
+  한 릴리스로 합치고, 새 날짜를 만들기 전에 기존 날짜를 먼저 확인한다.
+- **공개 제외**: 중간 개발 과정, QA·LAB 빌드 번호, 커밋 해시·PR·Issue 번호, API 할당량,
+  테스트 개수, 인증서·서명·권한 정보, 픽셀·여백 수정, 폐기·원복된 기능, 미배포 기능,
+  일상적인 자동 수집 기록. 내부 기록은 커밋과 PR 설명에 그대로 남긴다.
+- **배포 기준**: 실제 운영에 반영된 뒤에만 항목을 쓴다. 웹은 main 배포, 앱은 정식 배포
+  (소유자 승인) 이후이며, Android 항목은 정식 버전이 공개되면 버전을 함께 적는다.
+- **중복 금지**: 같은 기능을 여러 번 고쳤으면 하나의 항목으로 합쳐 최종 동작만 적는다.
+- **검증**: `tests/release-notes.test.mjs`가 형식·분류·플랫폼 범위·금지 항목을, 앱 쪽
+  `tests/release-notes.test.cjs`가 같은 원본의 렌더링을 검사한다. 규칙을 바꾸려면 두
+  테스트를 함께 고친다.

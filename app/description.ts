@@ -7,6 +7,11 @@ const SNS_WORDS = /(instagram|twitter|x\.com|facebook|tiktok|weibo|threads|naver
 
 const URL_ONLY = /^(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)(?:https?:\/\/\S+|www\.\S+|@[\w.-]+)(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)$/u;
 
+// A line that only names an official account carries information a viewer may
+// want (who ran the stream or posted the clip), so it is not promo clutter. The
+// Android client has always shown it; the web now matches.
+const MENTION_ONLY = /^(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)(?:@[\w.-]+)(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)$/u;
+
 function normalizeLine(line: string): string {
   return line.replace(/\s+/g, " ").replace(/[·•|｜:：\-–—]+$/g, "").trim().toLowerCase();
 }
@@ -14,6 +19,7 @@ function normalizeLine(line: string): string {
 function isPromoLine(line: string): boolean {
   const text = line.trim();
   if (!text) return false;
+  if (MENTION_ONLY.test(text)) return false;
   if (URL_ONLY.test(text)) return true;
   const hasLink = /https?:\/\/|www\.|@[\w.-]{2,}/.test(text);
   if (hasLink && SNS_WORDS.test(text)) return true;
