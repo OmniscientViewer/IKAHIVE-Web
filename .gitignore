@@ -10,3 +10,4 @@ __pycache__/
 .env.*
 data/rss-failures.json
 public/app-snapshot.json
+public/app-version.json

@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
+import os from "node:os";
+import fs from "node:fs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const { build, validate, versionOf, SOURCES } = await import("../scripts/build_app_snapshot.mjs");
+const { build, validate, versionOf, write, SOURCES } = await import("../scripts/build_app_snapshot.mjs");
 
 const snapshot = build(root);
 
@@ -76,4 +78,19 @@ test("shorts links only point at rows the snapshot contains", () => {
   files.shorts_originals = { links: { sssssssss01: { video_id: "eeeeeeeeee1", title: "x" } } };
   const { problems } = validate(files, new Set());
   assert.equal(problems.filter(line => line.startsWith("shorts_originals")).length, 2, problems.join("\n"));
+});
+
+test("the published files carry the archive and a version the app can poll", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ikahive-snapshot-"));
+  try {
+    const { snapshot } = write(root, dir);
+    const version = JSON.parse(fs.readFileSync(path.join(dir, "app-version.json"), "utf8"));
+    const archive = JSON.parse(fs.readFileSync(path.join(dir, "app-snapshot.json"), "utf8"));
+    assert.equal(version.version, snapshot.version);
+    assert.equal(archive.version, snapshot.version);
+    assert.deepEqual(version.counts, snapshot.counts);
+    assert.ok(fs.statSync(path.join(dir, "app-version.json")).size < 400, "the probe stays tiny");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

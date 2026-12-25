@@ -100,12 +100,24 @@ export function build(root) {
   };
 }
 
+export function write(root, publicDir = path.join(root, "public")) {
+  const snapshot = build(root);
+  mkdirSync(publicDir, { recursive: true });
+  const body = JSON.stringify(snapshot);
+  writeFileSync(path.join(publicDir, "app-snapshot.json"), body);
+  // A few dozen bytes the app asks for on every launch: the archive itself is
+  // only fetched when this number moves.
+  writeFileSync(path.join(publicDir, "app-version.json"), JSON.stringify({
+    schema: 1,
+    version: snapshot.version,
+    counts: snapshot.counts,
+    generated_at: snapshot.generated_at,
+  }));
+  return { snapshot, bytes: body.length };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const root = path.resolve(import.meta.dirname, "..");
-  const snapshot = build(root);
-  const target = path.join(root, "public", "app-snapshot.json");
-  mkdirSync(path.dirname(target), { recursive: true });
-  const body = JSON.stringify(snapshot);
-  writeFileSync(target, body);
-  console.log(`app snapshot ${snapshot.version} -> ${path.relative(root, target)} (${(body.length / 1048576).toFixed(1)} MB, ${snapshot.counts.contents} contents / ${snapshot.counts.youtube_lives} lives / ${snapshot.counts.videos} berriz)`);
+  const { snapshot, bytes } = write(root);
+  console.log(`app snapshot ${snapshot.version} -> public/app-snapshot.json (${(bytes / 1048576).toFixed(1)} MB, ${snapshot.counts.contents} contents / ${snapshot.counts.youtube_lives} lives / ${snapshot.counts.videos} berriz)`);
 }
