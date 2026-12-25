@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 import api_collect
+import collector_queries
 import api_records
 import youtube_api as api
 
@@ -214,6 +215,27 @@ class CursorTest(CollectorTestCase):
         client2 = FakeClient()
         api_collect.Collector(client2).search_matrix(limit=2)
         self.assertEqual(client2.searches, list(api_collect.QUERY_MATRIX[3:5]))
+
+    def test_wide_search_shares_the_tail_with_the_keyword_net(self):
+        client = FakeClient()
+        api_collect.Collector(client).search_matrix(limit=10)
+        self.assertEqual(len(client.searches), 10)
+        core = client.searches[: 10 - api_collect.EXTENDED_SHARE]
+        net = client.searches[10 - api_collect.EXTENDED_SHARE :]
+        self.assertEqual(core, list(api_collect.QUERY_MATRIX[: len(core)]))
+        self.assertTrue(all(query in collector_queries.EXTENDED_QUERIES for query in net))
+        cursor = json.loads(self.paths["CURSOR_PATH"].read_text(encoding="utf-8"))
+        self.assertEqual(sorted(cursor["net_last_run"]), sorted(net))
+        self.assertEqual(cursor["net_total"], len(collector_queries.EXTENDED_QUERIES))
+        # The two cursors stay apart, so the net never ages a core query.
+        self.assertEqual(set(cursor["query_last_run"]), set(core))
+
+    def test_narrow_search_keeps_every_unit_for_the_core_matrix(self):
+        client = FakeClient()
+        api_collect.Collector(client).search_matrix(limit=2)
+        self.assertEqual(client.searches, list(api_collect.QUERY_MATRIX[:2]))
+        cursor = json.loads(self.paths["CURSOR_PATH"].read_text(encoding="utf-8"))
+        self.assertEqual(cursor["net_last_run"], {})
 
     def test_search_prefers_the_stalest_query(self):
         stale = "SBS 가요대전 IVE"

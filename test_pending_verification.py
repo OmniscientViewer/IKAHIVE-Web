@@ -89,6 +89,43 @@ class PendingVerificationTest(unittest.TestCase):
         self.assertEqual(stats["checked"], 0)
         self.assertEqual([item["video_id"] for item in pending.load_queue()], ["ddddddddddd"])
 
+    def test_off_topic_answer_settles_after_one_unit(self):
+        pending.enqueue([{"video_id": "eeeeeeeeeee"}], "test")
+        off_topic = api_item("eeeeeeeeeee", "Another group's stage")
+        off_topic["snippet"]["description"] = ""
+        off_topic["snippet"]["channelTitle"] = "MUSIC SHOW"
+        client = FakeClient({"eeeeeeeeeee": off_topic})
+        stats = pending.drain(client, budget=10)
+        self.assertEqual(stats["rejected"], 1)
+        self.assertEqual(stats["checked"], 1)
+        queue = pending.load_queue()
+        self.assertEqual(queue[0]["state"], "rejected")
+        self.assertEqual(queue[0]["reason"], "off-topic")
+        calls = len(client.batches)
+        pending.drain(client, budget=10)
+        self.assertEqual(len(client.batches), calls, "a settled id must not be re-read")
+
+    def test_running_stream_stays_queued_until_it_has_a_length(self):
+        pending.enqueue([{"video_id": "fffffffffff"}], "test")
+        live = api_item("fffffffffff", "IVE 아이브 'REBEL HEART' LIVE")
+        live["contentDetails"] = {"duration": "P0D"}
+        client = FakeClient({"fffffffffff": live})
+        stats = pending.drain(client, budget=10)
+        self.assertEqual(stats["rejected"], 0)
+        self.assertEqual(stats["kept"], 1)
+        queue = pending.load_queue()
+        self.assertEqual(queue[0]["state"], "pending")
+        self.assertEqual(queue[0]["reason"], "no-duration")
+
+    def test_never_checked_ids_are_asked_before_the_retries(self):
+        ids = [f"{index:011d}" for index in range(60)]
+        pending.enqueue([{"video_id": video_id} for video_id in ids], "test")
+        pending.drain(FakeClient({}), budget=1)  # 50 ids, all fail, all now carry attempts
+        client = FakeClient({})
+        pending.drain(client, budget=1)
+        self.assertEqual(client.batches[0][:10], ids[50:],
+                         "the queue must move past the ids that already failed")
+
     def test_known_video_is_not_added_twice(self):
         pending.CONTENTS_PATH.write_text(json.dumps([{
             "video_id": "aaaaaaaaaaa", "title": "IVE 아이브 'REBEL HEART'", "date": "2026-12-25",

@@ -114,5 +114,38 @@ class PayloadTest(unittest.TestCase):
         self.assertEqual(payload["links"]["a0000000001"]["verified_at"], "2026-12-25T00:00:00Z")
 
 
+class DriftTest(unittest.TestCase):
+    def test_a_fresh_map_has_no_drift(self):
+        rows = [short(video_id="a0000000001", title="IVE - LOVE DIVE"), full(video_id="full0000001", title="IVE - LOVE DIVE")]
+        stored = shorts_original.build_payload(rows, shorts_original.build_links(rows))
+        fresh = shorts_original.build_payload(rows, shorts_original.build_links(rows))
+        self.assertEqual(shorts_original.drift(rows, stored, fresh), [])
+
+    def test_a_link_to_a_removed_video_is_reported(self):
+        rows = [short(video_id="a0000000001", title="IVE - LOVE DIVE"), full(video_id="full0000001", title="IVE - LOVE DIVE")]
+        stored = shorts_original.build_payload(rows, shorts_original.build_links(rows))
+        fresh = shorts_original.build_payload(rows, shorts_original.build_links(rows))
+        problems = shorts_original.drift([rows[0]], stored, fresh)
+        self.assertTrue(any("not in the archive" in line for line in problems), problems)
+
+    def test_a_link_to_another_short_is_reported(self):
+        rows = [short(video_id="a0000000001", title="IVE - LOVE DIVE"), full(video_id="full0000001", title="IVE - LOVE DIVE")]
+        stored = shorts_original.build_payload(rows, shorts_original.build_links(rows))
+        rows[1]["shorts"] = True
+        rows[1]["duration"] = 25
+        problems = shorts_original.drift(rows, stored, stored)
+        self.assertTrue(any("itself a short" in line for line in problems), problems)
+
+    def test_the_committed_map_matches_the_archive(self):
+        import json
+        from pathlib import Path
+
+        rows = json.loads((Path(__file__).resolve().parent / "contents.json").read_text(encoding="utf-8"))
+        stored = json.loads((Path(__file__).resolve().parent / "data" / "shorts-originals.json").read_text(encoding="utf-8"))
+        fresh = shorts_original.build_payload(rows, shorts_original.build_links(rows))
+        self.assertEqual(shorts_original.drift(rows, stored, fresh), [],
+                         "run shorts_original.py --apply")
+
+
 if __name__ == "__main__":
     unittest.main()

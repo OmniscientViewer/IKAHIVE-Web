@@ -37,6 +37,9 @@ jobs:
       - name: Verify the daily quota plan fits the free tier
         run: python quota_plan.py --check
 
+      - name: Extend the keyword dictionary from the archive
+        run: python keyword_dictionary.py --apply
+
       - name: Fetch latest uploads
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -56,7 +59,12 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           BACKFILL_DAYS: ${{ inputs.backfill_days || 7 }}
-        run: python api_collect.py --backfill --backfill-days "$BACKFILL_DAYS" --budget 2000
+        run: python api_collect.py --backfill --backfill-days "$BACKFILL_DAYS" --budget 1400
+
+      - name: Audit the year-end shows against the broadcaster uploads
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python event_audit.py --year-end --budget 20 || echo "::warning::Event audit deferred; the queue keeps what it found"
 
       - name: Collect official concert, festival, and variety videos
         continue-on-error: true
@@ -98,7 +106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/duplicate-report.json data/shorts-originals.json
+          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0

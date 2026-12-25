@@ -112,13 +112,51 @@ def build_payload(rows: list[dict], links: dict[str, dict]) -> dict:
     }
 
 
+def comparable(links: dict[str, dict]) -> dict[str, tuple[str, str]]:
+    """The part of a link that must survive a refresh; the stamps move."""
+    return {key: (str(item.get("video_id")), str(item.get("source"))) for key, item in (links or {}).items()}
+
+
+def drift(rows: list[dict], stored: dict, fresh: dict) -> list[str]:
+    """Every way the committed map can be wrong, newest first."""
+    problems: list[str] = []
+    index = {row["video_id"]: row for row in rows if row.get("video_id")}
+    if comparable(stored.get("links")) != comparable(fresh.get("links")):
+        old, new = comparable(stored.get("links")), comparable(fresh.get("links"))
+        for key in sorted(set(old) | set(new)):
+            if old.get(key) != new.get(key):
+                problems.append(f"link {key}: stored {old.get(key)} != rebuilt {new.get(key)}")
+    for key, item in (stored.get("links") or {}).items():
+        if key not in index:
+            problems.append(f"link {key}: the short is no longer in the archive")
+            continue
+        target = index.get(str(item.get("video_id")))
+        if target is None:
+            problems.append(f"link {key}: target {item.get('video_id')} is not in the archive")
+        elif is_short(target):
+            problems.append(f"link {key}: target {item.get('video_id')} is itself a short")
+    return problems
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="rewrite the link file")
     parser.add_argument("--status", action="store_true", help="print the current counts")
+    parser.add_argument("--check", action="store_true", help="fail if the link file is stale or points at nothing")
     parser.add_argument("--contents", type=Path, default=CONTENTS_PATH)
     parser.add_argument("--out", type=Path, default=LINKS_PATH)
     args = parser.parse_args(argv)
+
+    if args.check:
+        rows = json.loads(args.contents.read_text(encoding="utf-8"))
+        stored = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}
+        problems = drift(rows, stored, build_payload(rows, build_links(rows)))
+        for line in problems[:20]:
+            print(line, file=sys.stderr)
+        print(json.dumps({"shorts": sum(1 for row in rows if is_short(row)),
+                          "linked": len(stored.get("links") or {}),
+                          "problems": len(problems)}, ensure_ascii=False))
+        return 1 if problems else 0
 
     rows = json.loads(args.contents.read_text(encoding="utf-8"))
     if args.status or not args.apply:

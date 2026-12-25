@@ -27,6 +27,9 @@ jobs:
       - name: Install yt-dlp
         run: pip install yt-dlp
 
+      - name: Verify the daily quota plan fits the free tier
+        run: python quota_plan.py --check
+
       - name: Refresh official MV view counts
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

@@ -1,0 +1,174 @@
+"""The three ingest paths must agree, and the free tier must be enforced.
+
+RSS, WebSub-pushed discovery and the Data API all end in the same archive row.
+This module drives each path with canned payloads and asserts the contract, then
+checks the wiring that keeps the whole thing inside the free quota:
+
+* every workflow that spends units runs ``quota_plan.py --check`` first;
+* the daily run extends the keyword dictionary and audits the year-end shows;
+* the Shorts link map is regenerated and committed with the archive.
+
+Nothing here touches the network: the fakes stand in for YouTube, and the
+assertions are about what our code does with the answer.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+import api_records
+import quota_plan
+import watch_youtube
+import websub
+from scripts import rss_fallback
+
+ROOT = Path(__file__).resolve().parent
+WORKFLOWS = ROOT / ".github" / "workflows"
+
+# The row every client reads. A path that drops one of these breaks the site and
+# the Android app at the same time, which is why it is asserted, not assumed.
+PLAYER = {
+    "details": {"lengthSeconds": "192", "isLiveContent": False},
+    "micro": {"ownerChannelName": "SBSKPOP X INKIGAYO"},
+}
+
+RECORD_KEYS = {
+    "date", "title", "member", "group", "video_id", "duration", "thumbnail_url", "channel",
+}
+
+
+def rss_entry(video_id: str = "SdBmvapMpUE", title: str = "IVE 아이브 'REBEL HEART'") -> dict:
+    return {
+        "video_id": video_id,
+        "title": title,
+        "description": "IVE 아이브 'REBEL HEART' MV",
+        "published": "2026-12-25T10:00:00+00:00",
+        "thumbnail_url": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+        "channel": {"handle": "@SBSKPOP", "channel_id": "UCS_hnpJLQTvBkqALgapi_4g",
+                    "group": None, "kind": "broadcast"},
+    }
+
+
+def api_item(video_id: str = "SdBmvapMpUE", title: str = "IVE 아이브 'REBEL HEART'") -> dict:
+    return {
+        "id": video_id,
+        "snippet": {"title": title, "channelTitle": "SBSKPOP X INKIGAYO", "description": "IVE 아이브",
+                    "publishedAt": "2026-12-25T10:00:00Z"},
+        "contentDetails": {"duration": "PT3M12S"},
+        "status": {"privacyStatus": "public"},
+    }
+
+
+class RecordContractTest(unittest.TestCase):
+    def test_rss_row_carries_the_contract(self):
+        built = watch_youtube.build_record(rss_entry(), PLAYER)
+        self.assertIsNotNone(built)
+        bucket, record = built
+        self.assertEqual(bucket, "contents")
+        self.assertTrue(RECORD_KEYS <= set(record), RECORD_KEYS - set(record))
+
+    def test_api_row_carries_the_same_contract(self):
+        record = api_records.build_api_record(api_item())
+        self.assertIsNotNone(record)
+        self.assertTrue(RECORD_KEYS <= set(record), RECORD_KEYS - set(record))
+
+    def test_both_paths_agree_on_the_fields_that_identify_a_row(self):
+        _, rss = watch_youtube.build_record(rss_entry(), PLAYER)
+        api = api_records.build_api_record(api_item())
+        for key in ("video_id", "title", "date", "group"):
+            self.assertEqual(rss[key], api[key], key)
+
+
+class FallbackRoutingTest(unittest.TestCase):
+    def test_rss_fallback_reads_the_uploads_playlist_through_the_api_collector(self):
+        source = (ROOT / "scripts" / "rss_fallback.py").read_text(encoding="utf-8")
+        self.assertIn("channel_uploads", source, "the fallback must reuse the API collector, not a second parser")
+        self.assertNotIn("build_record", source, "a second record builder would drift from api_records")
+
+    def test_fallback_only_covers_the_channels_rss_refused(self):
+        payload = {
+            "status": "partial",
+            "total": 3,
+            "channels": [{"handle": "@SBSKPOP", "channel_id": "UCS_hnpJLQTvBkqALgapi_4g"}],
+        }
+        self.assertEqual(rss_fallback.handles_of(payload), ["@SBSKPOP"])
+        self.assertEqual(rss_fallback.handles_of({"status": "ok", "channels": []}), [])
+
+    def test_websub_push_is_the_same_discovery_as_the_radar(self):
+        # A push names a channel; the watcher then reads that channel's feed, so
+        # the pushed path cannot invent a record shape of its own.
+        self.assertTrue(callable(websub.form_body))
+        source = (ROOT / "watch_youtube.py").read_text(encoding="utf-8")
+        self.assertIn("repository_dispatch", (WORKFLOWS / "auto-sync.yml").read_text(encoding="utf-8"))
+        self.assertIn("youtube-push", (WORKFLOWS / "auto-sync.yml").read_text(encoding="utf-8"))
+
+
+class QuotaEnforcementTest(unittest.TestCase):
+    def spending_workflows(self) -> dict[str, str]:
+        found = {}
+        for path in sorted(WORKFLOWS.glob("*.yml")):
+            text = path.read_text(encoding="utf-8")
+            if re.search(r"YOUTUBE_API_KEY|--budget", text):
+                found[path.name] = text
+        return found
+
+    def test_every_spending_workflow_checks_the_plan_first(self):
+        spending = self.spending_workflows()
+        self.assertIn("update-videos.yml", spending)
+        self.assertIn("auto-sync.yml", spending)
+        for name, text in spending.items():
+            self.assertIn("quota_plan.py --check", text, f"{name} spends units without checking the plan")
+
+    def test_the_plan_stays_under_the_free_tier(self):
+        report = quota_plan.check()
+        self.assertTrue(report["ok"], report)
+        self.assertLessEqual(report["planned"], quota_plan.DAILY_CAP - quota_plan.MARGIN)
+        self.assertEqual(sum(report["jobs"].values()), report["planned"])
+
+    def test_the_runtime_client_stops_at_its_budget(self):
+        source = (ROOT / "youtube_api.py").read_text(encoding="utf-8")
+        self.assertIn("class BudgetError", source)
+        self.assertIn("def spend", source)
+
+    def test_each_job_cap_matches_the_workflow_that_spends_it(self):
+        update = (WORKFLOWS / "update-videos.yml").read_text(encoding="utf-8")
+        self.assertIn("--search-queries 10 --budget 1000", update)
+        self.assertIn("--backfill --backfill-days", update)
+        self.assertEqual(quota_plan.JOBS["search"]["budget"], 1000)
+        self.assertIn("--budget 20", update)  # event audit
+        self.assertEqual(quota_plan.JOBS["event_audit"]["budget"], 20)
+
+
+class DailyPipelineWiringTest(unittest.TestCase):
+    def setUp(self):
+        self.daily = (WORKFLOWS / "update-videos.yml").read_text(encoding="utf-8")
+        self.auto = (WORKFLOWS / "auto-sync.yml").read_text(encoding="utf-8")
+
+    def test_the_dictionary_is_regenerated_and_committed(self):
+        self.assertIn("keyword_dictionary.py --apply", self.daily)
+        self.assertIn("data/keyword-dictionary.json", self.daily)
+
+    def test_the_year_end_shows_are_audited(self):
+        self.assertIn("event_audit.py --year-end", self.daily)
+
+    def test_the_shorts_link_map_is_regenerated_and_committed(self):
+        self.assertIn("shorts_original.py --apply", self.daily)
+        self.assertIn("data/shorts-originals.json", self.daily)
+
+    def test_the_queue_is_drained_on_both_cadences(self):
+        self.assertIn("pending_verification.py --drain", self.daily)
+        minute = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
+        self.assertIn("pending_verification.py --drain", minute)
+        self.assertIn("minute-sync.sh", self.auto)
+
+    def test_the_dictionary_is_fresh_against_the_archive(self):
+        import keyword_dictionary
+
+        self.assertEqual(keyword_dictionary.main(["--check"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

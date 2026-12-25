@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from api_records import build_api_record
+from api_records import PERMANENT_REJECTIONS, build_api_record, rejection_reason
 from collect_external import fill_thumbnail, known_ids, load_records, title_fingerprint
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
 from unified import rebuild_catalog
@@ -119,7 +119,8 @@ def drain(client, budget: int = 100, contents=None, dry_run: bool = False,
           min_interval_minutes: int = 0) -> dict:
     """Verify queued ids through ``videos.list`` and archive what passes."""
     queue = load_queue()
-    stats = {"queued": len(queue), "checked": 0, "added": 0, "kept": 0, "skipped_known": 0}
+    stats = {"queued": len(queue), "checked": 0, "added": 0, "kept": 0, "skipped_known": 0,
+             "rejected": 0, "settled": 0}
     if not queue:
         return stats
     if not drain_due(min_interval_minutes):
@@ -138,6 +139,13 @@ def drain(client, budget: int = 100, contents=None, dry_run: bool = False,
     # A row that used up its attempts is settled: checking it again would spend
     # a unit every hour forever for an answer that will not change.
     open_items = [item for item in queue if (item.get("state") or "pending") == "pending"]
+    # Never-checked ids go first. Sorting by the stored order alone let the same
+    # hundred rows that kept failing be re-read every hour while the tail of the
+    # queue was never asked about at all.
+    open_items.sort(key=lambda item: (int(item.get("attempts") or 0),
+                                      str(item.get("checked_at") or ""),
+                                      str(item.get("first_seen") or ""),
+                                      item["video_id"]))
     stats["settled"] = len(queue) - len(open_items)
     limit = max(0, min(budget, len(open_items) * 1 + 1))  # 1 unit per 50 ids
     checked_ids: list[str] = []
@@ -164,8 +172,15 @@ def drain(client, budget: int = 100, contents=None, dry_run: bool = False,
             detail = details.get(item["video_id"])
             record = build_api_record(detail) if detail else None
             if not record:
-                item["reason"] = "no-details" if not detail else "filtered"
-                if item["attempts"] < MAX_ATTEMPTS:
+                reason = "no-details" if not detail else (rejection_reason(detail) or "filtered")
+                item["reason"] = reason
+                if reason in PERMANENT_REJECTIONS:
+                    # The API will answer the same way forever; settling now is
+                    # what stops an unverifiable id from spending units weekly.
+                    item["state"] = "rejected"
+                    stats["rejected"] = stats.get("rejected", 0) + 1
+                    remaining.append(item)
+                elif item["attempts"] < MAX_ATTEMPTS:
                     remaining.append(item)
                 else:
                     item["state"] = "unverifiable"

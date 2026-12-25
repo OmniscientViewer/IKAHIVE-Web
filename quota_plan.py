@@ -32,12 +32,17 @@ JOBS = {
     "fast_uploads": {"runs_per_day": 40, "budget": 6, "detail": 0, "workflow": "auto-sync"},
     # Channels whose RSS feed answered 503, read through the uploads playlist
     # instead. One unit per channel, at most once an hour.
-    "rss_fallback": {"runs_per_day": 24, "budget": 22, "detail": 0, "workflow": "auto-sync"},
+    "rss_fallback": {"runs_per_day": 24, "budget": 21, "detail": 0, "workflow": "auto-sync"},
     "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
     "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
     "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},
     "pending_hourly": {"runs_per_day": 24, "budget": 2, "detail": 0, "workflow": "auto-sync"},
-    "repair": {"runs_per_day": 1, "budget": 10, "detail": 0, "workflow": "update-videos"},
+    "repair": {"runs_per_day": 1, "budget": 8, "detail": 0, "workflow": "update-videos"},
+    # 19 official MVs fit one videos.list call; the hourly refresh is 1 unit.
+    "mv_views": {"runs_per_day": 24, "budget": 1, "detail": 0, "workflow": "sync-mv-views"},
+    # The three December shows are audited against the broadcaster uploads
+    # playlists, a page at a time, and the gaps go to the verification queue.
+    "event_audit": {"runs_per_day": 1, "budget": 20, "detail": 0, "workflow": "update-videos"},
 }
 
 
