@@ -133,6 +133,7 @@ def _append_major_collection(notes: dict, day: str, added: int, count: int) -> b
         0,
         {
             "version": "auto",
+            "internal": True,
             "title": f"자동 수집 업데이트 ({day})",
             "period": day,
             "sections": [

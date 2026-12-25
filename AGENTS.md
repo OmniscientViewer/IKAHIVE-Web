@@ -38,3 +38,51 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - A blocked or undated watch page is never a reason to drop a video: it goes to `data/pending-verification.json` and `pending_verification.py --drain` settles it through `videos.list` (1 unit per 50 ids). The 5-minute job drains at most once an hour with `--min-interval 60 --budget 2`. A row that used its six attempts is settled as `unverifiable` and is never queried again, so a permanent queue costs nothing.
 - Music-show and broadcaster channels (`BROADCAST_CHANNELS` in `watch_youtube.py`) carry several artists, so `build_record` detects the group per video and drops off-topic uploads before any watch-page fetch. The batch stops after three blocked fetches to stay inside the job's 150-second budget.
 - WebSub: `https://ikahive.kr` answers 308 to `https://www.ikahive.kr`, and a hub does not follow redirects, so `WEBSUB_CALLBACK_URL` must be the `www` host. `websub.py --verify-callback` fails on a redirect and prints the host to use. `websub-renew.yml` renews leases inside a 36-hour horizon and fails loudly when a secret is missing (the silent version left `repository_dispatch` at zero).
+
+## 공식 업데이트 노트 규칙 (누적 관리)
+
+업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
+Android 앱은 이 파일 하나를 읽고, 플랫폼별로 다른 노트 파일을 새로 만들지 않는다.
+
+- **표시 범위**: 각 항목의 `platform` 값이 `common`이면 모든 플랫폼, `pc`·`mobile`·
+  `android`이면 해당 플랫폼에만 보인다. 웹은 `sectionsForPlatform()`(app/release-notes.ts),
+  앱은 `releaseSectionsForApp()`(index.html)이 같은 규칙을 구현한다.
+- **형식**: `label`은 기능명(굵게), `text`는 사용자가 이해할 수 있는 한 문장. 분류는
+  신규 기능 · 시청 환경 · 화면 및 사용성 · 콘텐츠 및 데이터 · 자동 수집 및 동기화 ·
+  안정성 개선 · Android 앱 가운데 해당하는 것만 쓴다.
+- **날짜**: KST 기준 `YYYY.MM.DD`, 최신 항목이 배열 맨 앞. 같은 날짜의 관련 변경은
+  한 릴리스로 합치고, 새 날짜를 만들기 전에 기존 날짜를 먼저 확인한다.
+- **공개 제외**: 중간 개발 과정, QA·LAB 빌드 번호, 커밋 해시·PR·Issue 번호, API 할당량,
+  테스트 개수, 인증서·서명·권한 정보, 픽셀·여백 수정, 폐기·원복된 기능, 미배포 기능,
+  일상적인 자동 수집 기록. 내부 기록은 커밋과 PR 설명에 그대로 남긴다.
+- **배포 기준**: 실제 운영에 반영된 뒤에만 항목을 쓴다. 웹은 main 배포, 앱은 정식 배포
+  (소유자 승인) 이후이며, Android 항목은 정식 버전이 공개되면 버전을 함께 적는다.
+- **중복 금지**: 같은 기능을 여러 번 고쳤으면 하나의 항목으로 합쳐 최종 동작만 적는다.
+- **플랫폼 판정**: 같은 변경이 여러 화면에 적용되면 `common`이다(예: 좋아요·공유·자체
+  YouTube 보기 제거, 재생 오류 복구). 동작 자체가 다르면 플랫폼 항목으로 나눠 적는다
+  (예: 쇼츠 원본은 웹에서 YouTube로 열리고, 앱은 앱 안에서 재생한다).
+- **출시 예정**: 아직 운영에 반영되지 않은 릴리스는 `pending: true`로 두고 화면에
+  "출시 예정"으로 표시한다. 웹 main 배포와 앱 정식 배포가 끝나면 플래그를 지운다.
+- **근거 없는 구간**: 저장소 첫 커밋 이전(Beta 0.1~0.9.8)은 확인 가능한 이력이 없으므로
+  노트에 쓰지 않는다. 앱의 중간 QA 빌드는 개별 릴리스가 아니라 사용자 체감 기능 단위로
+  묶어 날짜에 귀속한다.
+- **검증**: `tests/release-notes.test.mjs`가 형식·분류·플랫폼 범위·금지 항목을, 앱 쪽
+  `tests/release-notes.test.cjs`가 같은 원본의 렌더링을 검사한다. 규칙을 바꾸려면 두
+  테스트를 함께 고친다.
+
+## 2026.12.29 출시 동결 (0.9.29 QA 기준)
+
+- 동결 대상: Chart & Awards 메뉴와 웹 데이터 연동, 좋아요·공유·자체 YouTube 보기 제거,
+  베리즈 설명란, 해시태그 4개·본문 4줄, PC 자체 댓글 제거, 쇼츠 원본 연결, 기존 사용자
+  데이터 보존, 공용 업데이트 노트. 다시 개발하지 않는다.
+- Chart & Awards의 두 줄 라벨(`Chart &` / `Awards`)은 모바일 폭에 맞춘 기존 형태다.
+- Android에는 자체 댓글 영역이 없다. 새로 만들지 않는다.
+- 이번 출시에서 허용되는 변경은 업데이트 노트 정비, 재생 오류 복구 범위 정정, 문서 정정,
+  버전·스냅샷 갱신뿐이다. 새 디자인·신규 기능·플레이어 재설계·별도 저장소나 DB는 금지한다.
+
+
+- Identity is one gate: `identity.py` decides whether an upload belongs to IVE or KiiiKiii, and every ingest path (`collect_external.passes_filter`/`detect_group`, `api_records`, `watch_youtube` RSS + radar, `pending_verification`) goes through it. Evidence is a group spelling with real word boundaries (`(?<![A-Za-z])IVE(?![A-Za-z])`, so LIVE/GIVE/DRIVE/FIVE are not IVE), an official group/member channel, or a full unmistakable name; a broadcaster channel and the stored `category` are never evidence. `test_identity_verification.py` pins the rules, including the 2026-12-25 SBS `무엇이든 해줄지니` batch (이서진 + 리사) that used to enter the archive as IVE/이서.
+- Korean member names need the *right* boundary too, not just the left one: `member_detect.surface_allowed` accepts a name only when what follows it is a particle chain (`이서가`, `키야는`, `유진이는`) or a name-keeping suffix (`레이적`, `키야대군`), so 이서진/이서현/가을비/가을 날씨/레이저/리즈 시절 never match. Titles arrive in NFD as well, so matching normalises to NFC first.
+- `identity.verify` answers `VERIFIED`, `PENDING` or `REJECTED`, and only `VERIFIED` is published. Held rows go to `data/identity-review.json`, refused rows to `data/identity-excluded.json` with reason and a full record snapshot; `unified.build_catalog` drops ids listed as excluded. Restore a row a person confirmed with `python3 audit_identity.py --restore <id> --note "<who>"`, which stamps `identity_verified_by` on the row — that is the only way past the gate, and it is per id.
+- `python3 audit_identity.py` re-checks the whole archive (report), `--apply` writes the exclusions/holds, corrects roster tags that no evidence supports and rebuilds the catalog, `--show <id>` prints one decision. Run it after any change to the identification rule; `test_identity_verification.AuditDataTest` fails when an excluded or held id is published again.
+- Classification follows the source: a broadcaster upload is never `Original contents` (it is `Variety`, or Stage/Cover/Concert when those match) and never carries an agency series name as its category — `classify_contents.program_label` fills the programme name instead. `VARIETY_GENERIC` tolerates the `예　능` spelling broadcasters use (U+3000).

@@ -25,7 +25,7 @@ import {
   CategoryShelf,
   PlayerHomeLogo,
   GroupMemberPanel,
-  HashTags,
+  PlayerDetails,
   TrashMark,
   recentDayKey,
   recentDayLabel,
@@ -40,9 +40,7 @@ import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import { originalHashtags, simplifiedDescription } from "./description";
 import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
-import { DescriptionParser } from "./DescriptionParser";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
-import { OneUiDock } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
 import { ListPager } from "./list-pager";
 import { SafeThumbnail } from "./SafeThumbnail";
@@ -63,12 +61,10 @@ const BUCKET_COLORS: Record<Exclude<ContentBucket, "all">, string> = {
   mv: "#be185d",
   stage: "#1d4ed8",
   cover: "#a21caf",
-  concert: "#c2410c",
   original: "#047857",
   variety: "#0f766e",
-  official: "#4338ca",
+  review: "#64748b",
   notice: "#b45309",
-  past: "#7c3aed",
 };
 
 type SheetTarget =
@@ -88,7 +84,6 @@ export function MobileView({
   members,
   contentBucket,
   bucketExclude,
-  pastPlaylist,
   playlistFilter,
   shortsBucket,
   youtubeBucket,
@@ -127,7 +122,6 @@ export function MobileView({
   onAll,
   onBucket,
   onToggleCategoryExclude,
-  onPastPlaylist,
   onPlaylist,
   onShortsBucket,
   onYoutubeBucket,
@@ -177,7 +171,6 @@ export function MobileView({
   members: string[];
   contentBucket: ContentBucket;
   bucketExclude: boolean;
-  pastPlaylist: EraPlaylist | null;
   playlistFilter: QuickPlaylist | null;
   shortsBucket: ShortsBucket;
   youtubeBucket: YoutubeLiveBucket;
@@ -216,7 +209,6 @@ export function MobileView({
   onAll?: () => void;
   onBucket: (bucket: ContentBucket) => void;
   onToggleCategoryExclude: () => void;
-  onPastPlaylist: (playlist: EraPlaylist | null) => void;
   onPlaylist: (playlist: QuickPlaylist | null) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
   onYoutubeBucket: (bucket: YoutubeLiveBucket) => void;
@@ -309,17 +301,13 @@ export function MobileView({
         : group === "KiiiKiii"
           ? KIIIKIII_MEMBERS
           : [];
-  const pastScopeVisible = group === "IVE";
-  const bucketLabel = contentBucket === "past" ? "과거" : MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
+  const bucketLabel = MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
   const activeFilters = [
     section === "contents" && contentBucket !== "all" && bucketLabel
       ? { key: "bucket", label: bucketExclude ? `-${bucketLabel}` : bucketLabel, except: bucketExclude, clear: () => onBucket("all"), toggle: onToggleCategoryExclude }
       : null,
     (section === "contents" || section === "shorts") && playlistFilter
       ? { key: "playlist", label: `[${eraPlaylistLabel(playlistFilter)}]`, clear: () => onPlaylist(null) }
-      : null,
-    section === "contents" && pastPlaylist
-      ? { key: "past-playlist", label: eraPlaylistLabel(pastPlaylist), clear: () => onPastPlaylist(null) }
       : null,
     section === "shorts" && shortsBucket !== "all"
       ? {
@@ -534,18 +522,6 @@ export function MobileView({
             <div
               className="shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2.5"
             >
-              {androidApp ? (
-                <a
-                  href={`https://www.youtube.com/watch?v=${playing.video_id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="유튜브에서 직접 보기"
-                  className="youtube-logo-btn player-fav-btn"
-                >
-                  <YoutubeLogoMark />
-                  <span className="fav-star-tip">YouTube 보기</span>
-                </a>
-              ) : null}
               <button
                 type="button"
                 aria-label="상세 설명"
@@ -607,8 +583,10 @@ export function MobileView({
           ) : null}
 
 </>) : null}
-          {!cinema && !shortsOpen && !androidApp ? (
+          {!cinema && !shortsOpen ? (
             <div className="cinema-action-rail ml-2 flex shrink-0 flex-col items-center justify-end gap-1">
+              {androidApp ? null : (
+                <>
               <button
                 type="button"
                 aria-label="나중에 볼 동영상"
@@ -629,7 +607,7 @@ export function MobileView({
                 disabled={!canPlayPrev}
                 className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
               >
-                ↑
+                {androidApp ? "‹" : "↑"}
                 <span className="fav-star-tip">이전 영상</span>
               </button>
               <button
@@ -640,9 +618,11 @@ export function MobileView({
                 disabled={!canPlayNext}
                 className="player-fav-btn disabled:cursor-not-allowed disabled:opacity-35"
               >
-                ↓
+                {androidApp ? "›" : "↓"}
                 <span className="fav-star-tip">다음 영상</span>
               </button>
+                </>
+              )}
             </div>
           ) : null}
           </div>
@@ -772,6 +752,19 @@ export function MobileView({
             </span>
           </button>
           <div className="flex shrink-0 items-center gap-1">
+            <div className="mobile-utility-row flex items-center gap-0.5" role="group" aria-label="공통 기능">
+              <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
+              <UtilityTabButton active={recentOnly} label="최근 시청 기록" icon="clock" onClick={() => handleTab("recent")} />
+              <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
+              <Link
+                href="/download"
+                aria-label="앱 다운로드"
+                title="앱 다운로드"
+                className="mobile-bottom-utility mobile-download-utility relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#D5B58B]"
+              >
+                <DownloadMark className="h-[18px] w-[18px]" strokeWidth={1.7} />
+              </Link>
+            </div>
             <button
               type="button"
               aria-label={searchOpen ? "검색 닫기" : "검색"}
@@ -807,19 +800,6 @@ export function MobileView({
             </button>
           </div>
         </div>
-        <div className="mobile-utility-row mt-2 flex items-center justify-end gap-1.5" role="group" aria-label="공통 기능">
-          <UtilityTabButton active={watchLaterOnly} label="나중에 볼 동영상" icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
-          <UtilityTabButton active={recentOnly} label="최근 시청 기록" icon="clock" onClick={() => handleTab("recent")} />
-          <UtilityTabButton active={false} label="업데이트 내역" icon="notice" onClick={onOpenReleaseNotes} />
-          <Link
-            href="/download"
-            aria-label="앱 다운로드"
-            title="앱 다운로드"
-            className="mobile-bottom-utility mobile-download-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#D5B58B]"
-          >
-            <DownloadMark className="h-[18px] w-[18px]" strokeWidth={1.7} />
-          </Link>
-        </div>
         {searchOpen ? (
           <div className="flex h-10 items-center rounded-full border border-white/10 bg-white/5 px-2.5">
             <label className="sr-only" htmlFor="mobile-archive-search">
@@ -843,10 +823,6 @@ export function MobileView({
           </div>
         ) : null}
 
-        <div className="flex justify-center overflow-x-auto">
-          <OneUiDock section={section} onSection={onSection} compact />
-        </div>
-
         <GroupMemberPanel
           layout="split"
           group={group}
@@ -863,60 +839,14 @@ export function MobileView({
               <div className="console-category-pills">
                 {section === "contents" ? (
                   <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="컨텐츠 분류">
-                    {CONTENT_BUCKETS.filter((bucket) => bucket.id !== "past" || group === "IVE").map((bucket) => (
+                    {CONTENT_BUCKETS.map((bucket) => (
                       <button
                         key={bucket.id}
                         type="button"
                         aria-pressed={contentBucket === bucket.id}
                         disabled={bucket.id !== "all" && !enabledContentBuckets.includes(bucket.id)}
                         onClick={() => onBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      >
-                        {bucket.label}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-                {section === "shorts" ? (
-                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="쇼츠 분류">
-                    {SHORTS_BUCKETS.map((bucket) => (
-                      <button
-                        key={bucket.id}
-                        type="button"
-                        aria-pressed={shortsBucket === bucket.id}
-                        disabled={bucket.id !== "all" && !enabledShortsBuckets.includes(bucket.id)}
-                        onClick={() => onShortsBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${shortsBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      >
-                        {bucket.label}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-                {section === "youtube" ? (
-                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="유튜브 라이브 분류">
-                    {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
-                      <button
-                        key={bucket.id}
-                        type="button"
-                        aria-pressed={youtubeBucket === bucket.id}
-                        onClick={() => onYoutubeBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
-                      >
-                        {bucket.label}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-                {section === "berriz" ? (
-                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label="베리즈 라이브 분류">
-                    {BERRIZ_LIVE_BUCKETS.map((bucket) => (
-                      <button
-                        key={bucket.id}
-                        type="button"
-                        aria-pressed={berrizBucket === bucket.id}
-                        onClick={() => onBerrizBucket(bucket.id)}
-                        className={`content-bucket-pill glass-pill h-10 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                        className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                       >
                         {bucket.label}
                       </button>
@@ -961,16 +891,6 @@ export function MobileView({
             </div>
           </div>
         )}
-
-        {section === "contents" && pastScopeVisible && contentBucket === "past" ? (
-          <div className="mobile-chip-row flex h-10 items-center gap-1.5 overflow-x-auto">
-            {ERA_PLAYLISTS.map((item) => (
-              <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
-                {eraPlaylistLabel(item)}
-              </FilterChip>
-            ))}
-          </div>
-        ) : null}
 
         {activeFilters.length > 0 ? (
           <div className="mobile-chip-row flex h-8 items-center gap-1.5 overflow-x-auto">
@@ -1098,10 +1018,10 @@ export function MobileView({
         {listVideos.length === 0 ? (
           <p className="py-16 text-center text-[13px] text-slate-400">
             {watchLaterOnly
-              ? "나중에 볼 동영상이 없습니다."
-              : recentOnly
-                ? "최근 시청한 영상이 없습니다."
-                : "조건에 맞는 영상이 없습니다."}
+                ? "나중에 볼 동영상이 없습니다."
+                : recentOnly
+                  ? "최근 시청한 영상이 없습니다."
+                  : "조건에 맞는 영상이 없습니다."}
           </p>
         ) : recentOnly ? (
           <div className="recent-history">
@@ -1183,12 +1103,12 @@ export function MobileView({
         aria-label="모바일 하단 메뉴"
       >
         <div className="mobile-bottom-bar flex h-14 shrink-0 items-stretch">
-          <div className="grid min-w-0 flex-1 grid-cols-5">
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" onClick={() => handleTab("contents")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" onClick={() => handleTab("shorts")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" onClick={() => handleTab("youtube")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" onClick={() => handleTab("berriz")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" onClick={() => handleTab("awards")} />
+          <div className="grid min-w-0 flex-1 grid-cols-5" role="tablist" aria-label="상위 메뉴">
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" tabId="contents" onClick={() => handleTab("contents")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" tabId="shorts" onClick={() => handleTab("shorts")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" tabId="youtube" onClick={() => handleTab("youtube")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" tabId="berriz" onClick={() => handleTab("berriz")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" tabId="awards" onClick={() => handleTab("awards")} />
           </div>
         </div>
       </nav>
@@ -1205,52 +1125,8 @@ export function MobileView({
               </button>
             </div>
 
-            {section === "shorts" ? (
-              <FilterSection title="쇼츠 카테고리">
-                {SHORTS_BUCKETS.map((bucket) => (
-                  <FilterChip
-                    key={bucket.id}
-                    active={shortsBucket === bucket.id}
-                    disabled={bucket.id !== "all" && !enabledShortsBuckets.includes(bucket.id)}
-                    color={bucket.id === "all" ? undefined : SHORTS_BUCKET_COLORS[bucket.id]}
-                    onClick={() => onShortsBucket(bucket.id)}
-                  >
-                    {bucket.label}
-                  </FilterChip>
-                ))}
-              </FilterSection>
-            ) : null}
-
-            {section === "youtube" ? (
-              <FilterSection title="Youtube Live">
-                {YOUTUBE_LIVE_BUCKETS.map((bucket) => (
-                  <FilterChip
-                    key={bucket.id}
-                    active={youtubeBucket === bucket.id}
-                    onClick={() => onYoutubeBucket(bucket.id)}
-                  >
-                    {bucket.label}
-                  </FilterChip>
-                ))}
-              </FilterSection>
-            ) : null}
-
-            {section === "berriz" ? (
-              <FilterSection title="Berriz Live">
-                {BERRIZ_LIVE_BUCKETS.map((bucket) => (
-                  <FilterChip
-                    key={bucket.id}
-                    active={berrizBucket === bucket.id}
-                    onClick={() => onBerrizBucket(bucket.id)}
-                  >
-                    {bucket.label}
-                  </FilterChip>
-                ))}
-              </FilterSection>
-            ) : null}
-
             {section === "contents" ? (
-              <FilterSection title="8대 카테고리">
+              <FilterSection title="카테고리">
                 <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
                   All
                 </FilterChip>
@@ -1265,30 +1141,10 @@ export function MobileView({
                     {bucket.label}
                   </FilterChip>
                 ))}
-                {pastScopeVisible ? (
-                  <FilterChip
-                    active={contentBucket === "past"}
-                    disabled={!enabledContentBuckets.includes("past")}
-                    color={BUCKET_COLORS.past}
-                    onClick={() => onBucket("past")}
-                  >
-                    과거
-                  </FilterChip>
-                ) : null}
               </FilterSection>
             ) : null}
 
-            {section === "contents" && pastScopeVisible && contentBucket === "past" ? (
-              <FilterSection title="과거 멤버">
-                {ERA_PLAYLISTS.map((item) => (
-                  <FilterChip key={item} active={pastPlaylist === item} onClick={() => onPastPlaylist(pastPlaylist === item ? null : item)}>
-                    {eraPlaylistLabel(item)}
-                  </FilterChip>
-                ))}
-              </FilterSection>
-            ) : null}
-
-            {(section === "contents" || section === "shorts") && pastScopeVisible ? (
+            {(section === "contents" || section === "shorts") ? (
               <FilterSection title="빠른 재생목록">
                 <FilterChip active={playlistFilter === null} onClick={() => onPlaylist(null)}>
                   All
@@ -1364,12 +1220,6 @@ export function MobileView({
                 >
                   <BookmarkMark filled={watchLaterSet.has(sheet.video.video_id)} className="h-4 w-4" />
                 </SheetAction>
-                <SheetAction
-                  label="YouTube에서 열기"
-                  href={`https://www.youtube.com/watch?v=${sheet.video.video_id}`}
-                >
-                  <YoutubeLogoMark />
-                </SheetAction>
               </>
             ) : (
               <>
@@ -1391,7 +1241,8 @@ export function MobileView({
         .mobile-chip-row::-webkit-scrollbar { display: none; }
         .mobile-shell .thumb-badge,
         .mobile-shell .thumb-badge-new,
-        .mobile-shell .type-capsule { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        .mobile-shell .type-capsule,
+        .copy-link-toast.is-mobile { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
         .mobile-shell .thumb-badge-new.is-compact {
           border: 1px solid #fff !important;
           background: #fb7185 !important;
@@ -1450,17 +1301,6 @@ function MobilePlayerInfo({
   const duration = formatDuration(video.duration);
   const summary = (video.summary ?? "").trim();
   const tags = playerHashtags(video);
-  const [open, setOpen] = useState(false);
-  const [overflows, setOverflows] = useState(false);
-  const textRef = useRef<HTMLParagraphElement | null>(null);
-
-  useEffect(() => {
-    const node = textRef.current;
-    if (!node) return;
-    setOpen(false);
-    setOverflows(node.scrollHeight > node.clientHeight + 1);
-  }, [description, video.video_id]);
-
   const tagButtons = tags.map((tag) => {
     const memberAccent = tag.kind === "member" ? signatureColor(tag.value) : null;
     return (
@@ -1512,42 +1352,19 @@ function MobilePlayerInfo({
     </button>
   ));
 
-  const youtubeLink = (
-    <a
-      href={`https://www.youtube.com/watch?v=${video.video_id}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      title="YouTube에서 보기"
-      aria-label="YouTube에서 보기"
-      className="inline-flex items-center"
-      onClick={(event) => event.stopPropagation()}
-      onPointerDown={(event) => event.stopPropagation()}
-    >
-      <YoutubePlayMark />
-    </a>
-  );
-  const descriptionBlock = (
-    <>
-      <p
-        ref={textRef}
-        className={`mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm ${open || detailsOpen ? "" : "line-clamp-3"}`}
-      >
-        {description ? <DescriptionParser text={description} onSeek={onSeek} /> : "등록된 상세 설명이 없습니다."}
-      </p>
-      {overflows ? (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            setOpen((value) => !value);
-          }}
-          onPointerDown={(event) => event.stopPropagation()}
-          className="mt-1.5 text-sm font-semibold text-white/90 transition hover:text-white"
-        >
-          {open ? "간략히" : "...더보기"}
-        </button>
-      ) : null}
-    </>
+  const descriptionBlock = description ? (
+    <PlayerDetails
+      key={video.video_id}
+      text={description}
+      hashtags={hashtags}
+      youtube
+      forceOpen={detailsOpen}
+      onSeek={onSeek}
+    />
+  ) : (
+    <p className="mt-2.5 border-t border-white/10 pt-2.5 text-xs leading-relaxed whitespace-pre-line text-white/80 md:text-sm">
+      등록된 상세 설명이 없습니다.
+    </p>
   );
 
   if (watchLayout) {
@@ -1568,18 +1385,12 @@ function MobilePlayerInfo({
                 {duration}
               </span>
             ) : null}
-            {youtubeLink}
           </div>
           {tagButtons.length + playlistButtons.length > 0 ? (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">{tagButtons}{playlistButtons}</div>
           ) : null}
           {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
           {descriptionBlock}
-          {hashtags.length > 0 ? (
-            <div className="mt-2">
-              <HashTags tags={hashtags} />
-            </div>
-          ) : null}
         </section>
       </div>
     );
@@ -1612,11 +1423,6 @@ function MobilePlayerInfo({
         {original ? <ShortsOriginalLink original={original} onOpen={onOpenOriginal} /> : null}
         {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
-        {hashtags.length > 0 ? (
-          <div className="mt-2">
-            <HashTags tags={hashtags} />
-          </div>
-        ) : null}
         {actions ? <div className="mobile-player-actions mt-2.5">{actions}</div> : null}
       </section>
     </div>
@@ -1738,18 +1544,17 @@ function splitTitleHashtags(raw: string): { title: string; tags: string[] } {
   return { title: raw.replace(/(^|\s)#[^\s#]+/g, " ").replace(/\s+/g, " ").trim(), tags: [] };
 }
 
-function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "past"> {
+function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "notice"> {
   const stored = video.bucket ? BUCKET_FROM_LABEL[video.bucket] : undefined;
-  if (stored) return stored;
-  if ((video.category ?? "").trim().toLowerCase() === "notice" || video.bucket === "Notice") return "official";
+  if (stored && stored !== "notice" && stored !== "all") return stored;
   const category = (video.category ?? "").toLowerCase();
-  if (category.includes("mv") || category.includes("music video")) return "mv";
+  if (category === "notice") return "review";
+  if (category.includes("music video")) return "mv";
   if (category.includes("stage")) return "stage";
   if (category.includes("cover")) return "cover";
-  if (category.includes("concert")) return "concert";
   if (category.includes("original")) return "original";
   if (category.includes("variety")) return "variety";
-  return "official";
+  return "review";
 }
 
 function categoryKind(video: Video, section: SectionTab): { label: string; color: string } {
@@ -1762,10 +1567,10 @@ function categoryKind(video: Video, section: SectionTab): { label: string; color
   }
   if ("category" in video && typeof (video as ContentVideo).category === "string") {
     const bucket = classifyContent(video as ContentVideo);
-    const label = MOBILE_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official";
-    return { label, color: BUCKET_COLORS[bucket] };
+    const label = MOBILE_BUCKETS.find((item) => item.id === bucket)?.label ?? "Review";
+    return { label, color: BUCKET_COLORS[bucket] ?? BUCKET_COLORS.review };
   }
-  return { label: "Official", color: BUCKET_COLORS.official };
+  return { label: "Review", color: BUCKET_COLORS.review };
 }
 
 function FilterSection({ title, children }: { title: string; children: React.ReactNode }) {
@@ -1830,6 +1635,7 @@ function TabButton({
   lines,
   icon,
   filled = false,
+  tabId,
   onClick,
 }: {
   active: boolean;
@@ -1837,12 +1643,16 @@ function TabButton({
   lines?: [string, string];
   icon: "contents" | "shorts" | "live" | "berriz" | "awards" | "bookmark";
   filled?: boolean;
+  tabId?: string;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      role={tabId ? "tab" : undefined}
+      data-tab={tabId}
+      aria-selected={tabId ? active : undefined}
       aria-label={icon === "bookmark" ? "나중에 볼 동영상" : label}
       title={icon === "bookmark" ? "나중에 볼 동영상" : undefined}
       className={`mobile-bottom-tab relative flex h-full w-full min-w-0 shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold ${
@@ -1883,8 +1693,8 @@ function UtilityTabButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className={`mobile-bottom-utility relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-        active ? (icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
+      className={`mobile-bottom-utility relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+        active ? (icon === "bookmark" ? "bg-[#c4b5fd]/15 text-[#c4b5fd]" : icon === "clock" ? "bg-white/12 text-white" : "bg-sky-300/15 text-sky-200") : "text-slate-400"
       }`}
     >
       {active ? <span className="absolute top-0.5 h-1 w-1 rounded-full bg-current" aria-hidden="true" /> : null}

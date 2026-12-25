@@ -18,6 +18,7 @@ from wonyoung_guard import blocked_wonyoung_record, drop_blocked_wonyoung
 
 ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = ROOT / "catalog.json"
+EXCLUDED_PATH = ROOT / "data" / "identity-excluded.json"
 CONTENTS_PATH = ROOT / "contents.json"
 VIDEOS_PATH = ROOT / "videos.json"
 YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
@@ -118,9 +119,19 @@ def notice_item(record: dict) -> dict:
     }
 
 
+def excluded_ids() -> set[str]:
+    """Ids the identity audit removed. They must never come back by accident."""
+    try:
+        payload = json.loads(EXCLUDED_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    items = payload.get("items") if isinstance(payload, dict) else payload
+    return {str(item.get("video_id")) for item in (items or []) if isinstance(item, dict) and item.get("video_id")}
+
+
 def build_catalog() -> list[dict]:
     items: list[dict] = []
-    seen: set[str] = set()
+    seen: set[str] = excluded_ids()
 
     def add(item: dict) -> None:
         item_id = item.get("id")

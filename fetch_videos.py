@@ -16,6 +16,7 @@ from pathlib import Path
 import yt_dlp
 
 from crosscheck import apply_crosscheck
+from description_hashtags import original_hashtags
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import maxres_thumbnail, rebuild_catalog
 from youtube_api import ApiError, BudgetError, Client, api_key, normalize_video_id, parse_duration
@@ -309,6 +310,8 @@ def build_record(info: dict) -> dict:
     return {
         "date": parsed["date"],
         "title": raw_title,
+        "description": description.strip(),
+        "description_hashtags": original_hashtags(raw_title, description),
         "member": format_members(members),
         "group": ", ".join(groups) if groups else None,
         "group_live": bool(parsed.get("group_live")),

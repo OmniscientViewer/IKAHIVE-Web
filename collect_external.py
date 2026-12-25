@@ -21,6 +21,7 @@ from pathlib import Path
 import yt_dlp
 
 from classify_contents import apply_bucket
+import identity
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
 from crosscheck import apply_crosscheck
@@ -268,21 +269,17 @@ def known_fingerprints(*lists: list[dict]) -> set[tuple[str, str, str]]:
 
 
 def mentions_ive(text: str) -> bool:
-    if IVE_WORD.search(text) or IVE_NAME.search(text):
-        return True
-    if any(name in text for name in IVE_DISTINCT_MEMBERS):
-        return True
-    if any(name in text for name in IVE_AMBIGUOUS_MEMBERS) and (
-        IVE_WORD.search(text) or IVE_NAME.search(text) or any(name in text for name in IVE_DISTINCT_MEMBERS)
-    ):
-        return True
-    return False
+    """Kept for callers that only ask about a group spelling (boundary-safe)."""
+    return identity.IVE in identity.group_evidence(text)
 
 
 def mentions_kiki(text: str) -> bool:
-    if KIKI_NAME.search(text):
-        return True
-    return any(name in text for name in KIKI_MEMBERS)
+    return identity.KIIIKIII in identity.group_evidence(text)
+
+
+def detection(title: str, description: str, channel: str) -> identity.Verdict:
+    """The shared identification layer: group, members, and the reason."""
+    return identity.verify(title, description, channel)
 
 
 OFFICIAL_CHANNEL_EXACT = {
@@ -376,29 +373,30 @@ def official_channel(channel: str) -> bool:
 
 
 def detect_group(title: str, description: str, channel: str) -> str | None:
-    blob = f"{title}\n{description}\n{channel}"
-    ive = mentions_ive(blob)
-    kiki = mentions_kiki(blob)
-    if ive and kiki:
-        return "IVE, KiiiKiii"
-    if ive:
-        return "IVE"
-    if kiki:
-        return "KiiiKiii"
-    return None
+    """Group for a candidate, only when the identification is verified."""
+    verdict = detection(title, description, channel)
+    return verdict.group if verdict.ok else None
 
 
 def passes_filter(title: str, description: str, channel: str) -> bool:
-    blob = f"{title}\n{description}"
+    """Is this upload about IVE or KiiiKiii?
+
+    Two separate questions, in order:
+
+    1. *Is the source plausible?* A fan edit is refused, and the channel has to
+       be one the archive recognises. This never proves the group.
+    2. *Is the person identified?* ``identity.verify`` asks for a group spelling,
+       an official channel, or a full unambiguous name. A short member name on
+       its own is PENDING, not a pass — that is the rule that rejected the SBS
+       ``무엇이든 해줄지니`` clips, whose only "IVE" signal was 이서진.
+    """
     if UNOFFICIAL_TITLE.search(title):
         return False
-    if FALSE_IVE.search(title) and not (IVE_WORD.search(blob) or IVE_NAME.search(blob) or KIKI_NAME.search(blob)):
-        if not mentions_ive(blob) and not mentions_kiki(blob):
-            return False
-    group = detect_group(title, description, channel)
-    if not group:
+    verdict = detection(title, description, channel)
+    if not verdict.ok:
         return False
-    return official_channel(channel)
+    channel_group, _member = identity.channel_identity(channel)
+    return bool(channel_group) or official_channel(channel)
 
 
 def extract_entries(url: str, playlist_end: int) -> list[dict]:
@@ -519,9 +517,13 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         or candidate.get("channel")
         or ""
     )
+    verdict = detection(title, description, channel)
     if not passes_filter(title, description, channel):
+        if verdict.status == identity.PENDING:
+            identity.note_pending(candidate["video_id"], title, channel,
+                                  description=description, source="collect_external", verdict=verdict)
         return None
-    group = detect_group(title, description, channel)
+    group = verdict.group
     if not group:
         return None
     published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or "")

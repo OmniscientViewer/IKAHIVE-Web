@@ -8,15 +8,22 @@ test("shared roster order preserves both group panels", () => {
   assert.deepEqual(IVE_MEMBERS, ["가을", "안유진", "장원영", "레이", "리즈", "이서"]);
   assert.deepEqual(KIIIKIII_MEMBERS, ["이솔", "지유", "수이", "하음", "키야"]);
 });
-test("PC and mobile content categories preserve IDs, labels and ordering", () => {
+test("PC and mobile content categories are one English list", () => {
   assert.deepEqual(CONTENT_BUCKETS.map(({id,label})=>[id,label]), [
-    ["all","All"],["mv","M/V"],["stage","Stage"],["cover","Cover"],["concert","Concert"],
-    ["original","Original Contents"],["variety","Variety"],["official","Official"],["past","과거"],
+    ["all","All"],["stage","Stage"],["original","Original Contents"],
+    ["variety","Variety"],["mv","MV"],["cover","Cover"],
   ]);
-  assert.deepEqual(MOBILE_BUCKETS.map(({id})=>id), ["mv","stage","cover","concert","original","variety","official"]);
+  assert.deepEqual(MOBILE_BUCKETS.map(({id})=>id), ["stage","original","variety","mv","cover"]);
   assert.equal(BUCKET_FROM_LABEL["Original contents"], "original");
   assert.equal(BUCKET_FROM_LABEL["Original Contents"], "original");
   assert.equal(BUCKET_FROM_LABEL.MV, "mv");
+});
+test("retired labels resolve instead of breaking an old snapshot", () => {
+  assert.equal(BUCKET_FROM_LABEL.Concert, "stage");
+  assert.equal(BUCKET_FROM_LABEL.Performance, "stage");
+  assert.equal(BUCKET_FROM_LABEL["Music Show"], "stage");
+  assert.equal(BUCKET_FROM_LABEL.Review, "review");
+  assert.equal(BUCKET_FROM_LABEL.Official, undefined);
 });
 test("shorts and live categories retain existing labels", () => {
   assert.deepEqual(SHORTS_BUCKETS.map(({id,label})=>[id,label]), [

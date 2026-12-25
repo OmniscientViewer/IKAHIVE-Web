@@ -7,6 +7,11 @@ const SNS_WORDS = /(instagram|twitter|x\.com|facebook|tiktok|weibo|threads|naver
 
 const URL_ONLY = /^(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)(?:https?:\/\/\S+|www\.\S+|@[\w.-]+)(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)$/u;
 
+// A line that only names an official account carries information a viewer may
+// want (who ran the stream or posted the clip), so it is not promo clutter. The
+// Android client has always shown it; the web now matches.
+const MENTION_ONLY = /^(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)(?:@[\w.-]+)(?:[\s\p{Emoji_Presentation}\p{Extended_Pictographic}]*)$/u;
+
 function normalizeLine(line: string): string {
   return line.replace(/\s+/g, " ").replace(/[·•|｜:：\-–—]+$/g, "").trim().toLowerCase();
 }
@@ -14,6 +19,7 @@ function normalizeLine(line: string): string {
 function isPromoLine(line: string): boolean {
   const text = line.trim();
   if (!text) return false;
+  if (MENTION_ONLY.test(text)) return false;
   if (URL_ONLY.test(text)) return true;
   const hasLink = /https?:\/\/|www\.|@[\w.-]{2,}/.test(text);
   if (hasLink && SNS_WORDS.test(text)) return true;
@@ -48,6 +54,42 @@ function cleanTag(token: string): string | null {
   const body = token.replace(/^#/, "").replace(/[.,!?)\]}"'”’]+$/g, "").trim();
   if (!body || /^\d+$/.test(body)) return null;
   return /[\p{L}\p{N}_]/u.test(body) ? body : null;
+}
+
+function stripHashtags(text: string, hashtags: string[]): string {
+  let out = text;
+  for (const tag of [...hashtags].sort((a, b) => b.length - a.length)) {
+    out = out.replace(new RegExp(`${tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}_])`, "gu"), "");
+  }
+  return out;
+}
+
+// Berriz Live streams publish nothing but hashtags and the channel handle. The
+// cards print the hashtags as chips, so the body keeps only the rest and says
+// why it is short; prose descriptions are passed through untouched.
+export function descriptionTagOnly(
+  text: string,
+  hashtags: string[],
+): { body: string; note: boolean } {
+  const source = (text ?? "").trim();
+  if (!source) return { body: source, note: false };
+  const everyTag = source.match(/#[\p{L}\p{N}_-]+/gu) ?? [];
+  if (everyTag.length === 0) return { body: source, note: false };
+  const proseLeft = everyTag
+    .sort((a, b) => b.length - a.length)
+    .reduce((rest, tag) => stripHashtags(rest, [tag]), source)
+    .replace(/@[\w.-]+/g, " ")
+    .replace(/https?:\/\/\S+|www\.\S+/g, " ")
+    .trim();
+  // Tags without a chip (a bare year, for example) stay in the body so nothing
+  // the channel published disappears from the screen.
+  const leftover = stripHashtags(source, hashtags)
+    .split("\n")
+    .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
+    .filter((line, index, lines) => line || (index > 0 && index < lines.length - 1))
+    .join("\n")
+    .trim();
+  return { body: leftover, note: !/[\p{L}\p{N}]/u.test(proseLeft) };
 }
 
 // Only hashtags that exist in the original title or description are shown, in

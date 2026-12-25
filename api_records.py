@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from classify_contents import apply_bucket
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
+import identity
 from collect_external import detect_group, passes_filter
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
@@ -31,7 +32,7 @@ def published_date(value: str | None) -> str | None:
 # video or an off-topic title will answer the same way forever, while a premiere
 # or a running stream simply has no length yet.
 PERMANENT_REJECTIONS = frozenset({"private", "off-topic", "no-date"})
-RETRYABLE_REJECTIONS = frozenset({"upcoming", "no-duration"})
+RETRYABLE_REJECTIONS = frozenset({"upcoming", "no-duration", "needs-review"})
 
 
 def rejection_reason(item: dict) -> str | None:
@@ -50,7 +51,9 @@ def rejection_reason(item: dict) -> str | None:
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return "upcoming"
     if not passes_filter(title, description, channel) or not detect_group(title, description, channel):
-        return "off-topic"
+        # A short member name with no group evidence is not a rejection; it is a
+        # question for review (see ``identity.PENDING``).
+        return "needs-review" if identity.verify(title, description, channel).status == identity.PENDING else "off-topic"
     if not published_date(snippet.get("publishedAt")):
         return "no-date"
     if not parse_duration(details.get("duration")):
@@ -73,9 +76,13 @@ def build_api_record(item: dict) -> dict | None:
         return None
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return None  # upcoming premiere: nothing to archive yet
+    verdict = identity.verify(title, description, channel)
     if not passes_filter(title, description, channel):
+        if verdict.status == identity.PENDING:
+            identity.note_pending(video_id, title, channel, description=description,
+                                  source="api", verdict=verdict)
         return None
-    group = detect_group(title, description, channel)
+    group = verdict.group
     if not group:
         return None
     stamp = snippet.get("publishedAt")

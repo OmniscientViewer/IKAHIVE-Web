@@ -26,6 +26,11 @@ function postYoutubeCommand(frame: HTMLIFrameElement | null, func: string, args:
   frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
 }
 
+// YouTube IFrame API error codes where the video still exists, so leaving for
+// youtube.com is a real recovery: 2 bad parameter, 5 player error, 101/150 embed
+// refused. 100 (removed or private) has nothing left to open.
+const RECOVERABLE_PLAYBACK_ERRORS = new Set([2, 5, 101, 150]);
+
 function formatClock(seconds: number) {
   const total = Math.max(0, Math.floor(seconds || 0));
   const mins = Math.floor(total / 60);
@@ -269,10 +274,12 @@ export const IkahiveUniversalPlayer = forwardRef<
         />
         {playbackError !== null ? (
           <div role="alert" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/90 p-4 text-center text-sm text-white">
-            <p>영상을 재생할 수 없습니다.</p>
+            <p>{playbackError === 100 ? "영상을 찾을 수 없습니다." : "영상을 재생할 수 없습니다."}</p>
             <div className="flex flex-wrap justify-center gap-2">
               <button type="button" className="rounded-full border border-white/30 px-4 py-2" onClick={() => { setPlaybackError(null); lastStateRef.current = -1; setJump(prev => ({ videoId, start: Math.max(0, Math.floor(timeRef.current)), nonce: (prev?.nonce ?? 0) + 1 })); }}>다시 시도</button>
-              <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+              {RECOVERABLE_PLAYBACK_ERRORS.has(playbackError) ? (
+                <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+              ) : null}
             </div>
           </div>
         ) : null}
