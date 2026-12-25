@@ -28,7 +28,7 @@ from pathlib import Path
 import collector_queries
 import youtube_api
 from api_records import build_api_record
-from classify_contents import apply_bucket, is_behind, is_cover, is_variety
+from classify_contents import apply_bucket, is_behind, is_cover, is_variety, program_label
 from crosscheck import apply_crosscheck
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
@@ -550,7 +550,12 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "title": title,
         "member": member,
         "group": resolved_group,
-        "category": personal_series or infer_category(group, title),
+        "category": personal_series
+        or (
+            program_label(title, description if isinstance(description, str) else "", channel_name or "")
+            if channel.get("kind") == "broadcast"
+            else infer_category(group, title)
+        ),
         "video_id": entry["video_id"],
         "duration": duration,
         "thumbnail_url": thumbnail,

@@ -11,7 +11,8 @@ from classify_contents import resolved_bucket  # noqa: F401
 from classify_contents import COVER_SHOW, FANCAM_TITLE, ORIGINAL_SERIES_TITLE, TEASER_TITLE
 from era_tags import apply_era_tags
 from wonyoung_guard import drop_blocked_wonyoung
-from member_detect import MEMBER_GROUP, UNIT_ALIASES, format_members, sort_members
+import identity
+from member_detect import MEMBER_GROUP, UNIT_ALIASES, format_members, member_mentions, sort_members
 
 ROOT = Path(__file__).resolve().parent
 CONTENTS_PATH = ROOT / "contents.json"
@@ -21,28 +22,6 @@ LIVES_PATH = ROOT / "youtube_lives.json"
 IVE_MEMBERS = ("가을", "안유진", "장원영", "레이", "리즈", "이서")
 KIKI_MEMBERS = ("이솔", "지유", "수이", "하음", "키야")
 IZONE_IVE = ("안유진", "장원영")
-PARTICLE = r"(?:이|가|은|는|을|를|의|와|과|도|만|랑|이랑|님|씨|아|야)?"
-
-NAME_PATTERNS = {
-    "안유진": re.compile(
-        rf"(?:안유진|AN\s*YU[\s-]*JIN|ANYUJIN|(?<![A-Za-z])YUJIN(?![A-Za-z])|(?<![가-힣])유진(?!한)){PARTICLE}",
-        re.IGNORECASE,
-    ),
-    "장원영": re.compile(
-        rf"(?:장원영|JANG\s*WON[\s-]*YOUNG|JANGWONYOUNG|WONYOUNG|(?<![가-힣])원영){PARTICLE}",
-        re.IGNORECASE,
-    ),
-    "가을": re.compile(rf"(?:(?<![가-힣])가을(?!감성)|GAEUL){PARTICLE}", re.IGNORECASE),
-    "레이": re.compile(rf"(?:(?<![가-힣])레이(?!스)|(?<![A-Za-z])REI(?![A-Za-z])){PARTICLE}", re.IGNORECASE),
-    "리즈": re.compile(rf"(?:(?<![가-힣])리즈(?!시절)|(?<![A-Za-z])LIZ(?![A-Za-z])){PARTICLE}", re.IGNORECASE),
-    "이서": re.compile(rf"(?:(?<![가-힣])이서(?!진)|LEESEO|LEE\s*SEO){PARTICLE}", re.IGNORECASE),
-    "이솔": re.compile(rf"(?:(?<![가-힣])이솔|LEESOL|LEE\s*SOL){PARTICLE}", re.IGNORECASE),
-    "지유": re.compile(rf"(?:(?<![가-힣])지유|JIYU|JI\s*YU){PARTICLE}", re.IGNORECASE),
-    "수이": re.compile(rf"(?:(?<![가-힣])수이|(?<![A-Za-z])SUI(?![A-Za-z])){PARTICLE}", re.IGNORECASE),
-    "하음": re.compile(rf"(?:(?<![가-힣])하음|HAUM){PARTICLE}", re.IGNORECASE),
-    "키야": re.compile(rf"(?:(?<![가-힣])키야|(?<![A-Za-z])KYA(?![A-Za-z])){PARTICLE}", re.IGNORECASE),
-}
-
 SEASON_GAEUL = re.compile(
     r"가을\s*(날씨|이면|바람|하늘|냄새|감성|코디|패션|신상|휴가)|만추",
     re.IGNORECASE,
@@ -84,7 +63,7 @@ def _group(record: dict) -> str:
 
 
 def _izone(record: dict) -> bool:
-    blob = f"{record.get('title') or ''} {record.get('channel') or ''} {record.get('category') or ''}"
+    blob = "\n".join(str(record.get(key) or "") for key in ("title", "description", "content", "channel"))
     return bool(IZONE_MARK.search(blob))
 
 
@@ -100,31 +79,28 @@ def _clean(text: str) -> str:
     return text.replace("한유진", " ").replace("이서진", " ")
 
 
+def _evidence(record: dict) -> tuple[str, ...]:
+    """Group evidence from the source fields only.
+
+    ``category`` is excluded on purpose: it is derived from the row, so reading
+    "IVE SPECIAL CLIP" as proof of IVE let every row prove itself.
+    """
+    return identity.group_evidence(
+        "\n".join(
+            str(record.get(key) or "")
+            for key in ("title", "description", "content", "channel", "channel_name", "uploader")
+        )
+    )
+
+
 def detect_members(text: str, record: dict) -> list[str]:
+    """Members named in ``text``, with the shared Korean boundaries enforced."""
     if not text:
         return []
-    cleaned = _clean(text)
-    found: list[str] = []
-    for match in UNIT_PATTERN.finditer(cleaned):
-        for name in UNIT_MEMBERS[match.group(0)]:
-            if name not in found:
-                found.append(name)
-    for name, pattern in NAME_PATTERNS.items():
-        if not pattern.search(cleaned):
-            continue
-        if name == "가을":
-            if SEASON_GAEUL.search(cleaned) and not re.search(r"아이브\s*가을|GAEUL", cleaned, re.IGNORECASE):
-                continue
-            other_ive = any(NAME_PATTERNS[other].search(cleaned) for other in IVE_MEMBERS if other != "가을")
-            if not (
-                GROUP_MARK.search(cleaned)
-                or GROUP_MARK.search(str(record.get("title") or ""))
-                or "GAEUL" in cleaned.upper()
-                or other_ive
-            ):
-                continue
-        if name not in found:
-            found.append(name)
+    roster = set(_roster(record))
+    found = [mention.member for mention in member_mentions(text) if mention.member in roster]
+    if "가을" in found and SEASON_GAEUL.search(text) and not re.search(r"아이브\s*가을|GAEUL", text, re.IGNORECASE):
+        found.remove("가을")
     return sort_members(found)
 
 
@@ -158,8 +134,7 @@ def _group_complete(record: dict) -> bool:
     if _solo_focus(record) or detect_members(title, record):
         return False
     bucket = str(record.get("bucket") or "")
-    blob = f"{title} {record.get('channel') or ''} {record.get('category') or ''}"
-    if bucket in {"MV", "Stage", "Concert", "Original contents"} and GROUP_MARK.search(blob):
+    if bucket in {"MV", "Stage", "Concert", "Original contents"} and _evidence(record):
         return True
     if OWN_SERIES.search(title) or ORIGINAL_SERIES_TITLE.search(title) or GROUP_MV.search(title):
         return True
