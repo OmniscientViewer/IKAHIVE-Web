@@ -21,6 +21,8 @@ from pathlib import Path
 import yt_dlp
 
 from classify_contents import apply_bucket
+from date_contract import iso_instant, kst_date
+from description_hashtags import original_hashtags
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from shorts_tabs import apply_shorts_flag, load_shorts_ids
@@ -195,20 +197,8 @@ def normalize_title(title: str | None) -> str:
 
 
 def iso_date(value: str | None) -> str | None:
-    if not value:
-        return None
-    raw = value.strip()
-    if DATE_RE.match(raw[:10]) and (len(raw) == 10 or raw[10] in "T "):
-        try:
-            return datetime.fromisoformat(raw.replace("Z", "+00:00")).date().isoformat()
-        except ValueError:
-            return raw[:10]
-    if len(raw) == 8 and raw.isdigit():
-        try:
-            return datetime.strptime(raw, "%Y%m%d").date().isoformat()
-        except ValueError:
-            return None
-    return None
+    """The Asia/Seoul day of a stamp, a compact date, or a bare date."""
+    return kst_date(value)
 
 
 def channel_key(record: dict) -> str:
@@ -563,7 +553,7 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
     video_id = candidate["video_id"]
     record = {
         "date": published,
-        "published_at": micro.get("publishDate") or micro.get("uploadDate") or published,
+        "published_at": iso_instant(micro.get("publishDate") or micro.get("uploadDate")) or published,
         "title": title,
         "member": format_members(members),
         "group": ", ".join(groups),
@@ -573,6 +563,7 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         "duration": duration_seconds(details, candidate.get("duration")),
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,
+        "description_hashtags": original_hashtags(title, description),
         "playable": bool((player or {}).get("playable")),
     }
     if isinstance(record.get("duration"), int) and record["duration"] > 0:
@@ -701,6 +692,7 @@ def main() -> None:
     skipped_title = 0
     skipped_filter = 0
     skipped_unplayable = 0
+    held: list[dict] = []
     shorts_ids = load_shorts_ids()
     for candidate in pending:
         player = players.get(candidate["video_id"])
@@ -710,6 +702,10 @@ def main() -> None:
         record = build_record(candidate, player)
         if not record or not record.get("date"):
             skipped_filter += 1
+            if player is None or (record and not record.get("date")):
+                # The watch page was blocked or came back without a date, so the
+                # video may well be ours. Keep it for the API to settle.
+                held.append(candidate)
             continue
         fingerprint = title_fingerprint(record)
         if candidate["video_id"] in existing_ids or (fingerprint and fingerprint in existing_prints):
@@ -721,6 +717,10 @@ def main() -> None:
         if fingerprint:
             existing_prints.add(fingerprint)
 
+    if held:
+        import pending_verification
+
+        print(f"held {pending_verification.enqueue(held, 'yt-dlp', 'player-blocked')} for API verification")
     if added:
         contents = added + contents
     save_records(CONTENTS_PATH, contents)

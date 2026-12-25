@@ -57,7 +57,7 @@ class RadarApiTest(unittest.TestCase):
         self.assertEqual([call.args[0] for call in self.client.search.call_args_list],
                          list(collector_queries.QUERY_MATRIX[:2]))
         cursor = json.loads(self.cursor_path.read_text(encoding="utf-8"))
-        self.assertEqual(cursor["radar_index"], 2)
+        self.assertEqual(sorted(cursor["query_last_run"]), sorted(collector_queries.QUERY_MATRIX[:2]))
         self.assertIn("radar_at", cursor)
 
     def test_the_gate_blocks_a_second_run_inside_the_interval(self):

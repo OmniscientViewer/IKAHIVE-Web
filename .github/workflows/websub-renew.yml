@@ -1,0 +1,72 @@
+name: WebSub renew
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: websub-renew
+  cancel-in-progress: false
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the callback secrets are configured
+        env:
+          WEBSUB_CALLBACK_URL: ${{ secrets.WEBSUB_CALLBACK_URL }}
+          YOUTUBE_HUB_SECRET: ${{ secrets.YOUTUBE_HUB_SECRET }}
+        run: |
+          missing=0
+          if [ -z "$WEBSUB_CALLBACK_URL" ]; then
+            echo "::error::WEBSUB_CALLBACK_URL is not set (expected https://ikahive.kr/api/youtube-hub)"
+            missing=1
+          fi
+          if [ -z "$YOUTUBE_HUB_SECRET" ]; then
+            echo "::error::YOUTUBE_HUB_SECRET is not set; the hub will reject an unsigned lease"
+            missing=1
+          fi
+          exit "$missing"
+
+      - name: Prove the callback answers a hub challenge
+        env:
+          WEBSUB_CALLBACK_URL: ${{ secrets.WEBSUB_CALLBACK_URL }}
+          WEBSUB_VERIFY_TOKEN: ${{ secrets.WEBSUB_VERIFY_TOKEN }}
+        run: python3 websub.py --verify-callback
+
+      - name: Renew leases that expire soon
+        env:
+          WEBSUB_CALLBACK_URL: ${{ secrets.WEBSUB_CALLBACK_URL }}
+          YOUTUBE_HUB_SECRET: ${{ secrets.YOUTUBE_HUB_SECRET }}
+          WEBSUB_VERIFY_TOKEN: ${{ secrets.WEBSUB_VERIFY_TOKEN }}
+        run: python3 websub.py --renew --all
+
+      - name: Record the lease state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/websub-leases.json
+          if git diff --cached --quiet; then
+            echo "Lease state unchanged."
+            exit 0
+          fi
+          git commit -m "Renew WebSub leases"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1

@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -173,13 +174,14 @@ class Collector:
         if min_interval and not self._interval_elapsed(cursor.get("search_at"), min_interval):
             print(f"search skipped: last run was under {min_interval} minutes ago")
             return cursor
-        index = int(cursor.get("query_index") or 0) % len(QUERY_MATRIX)
+        now_ts = time.time()
+        last_run = cursor.get("query_last_run") if isinstance(cursor.get("query_last_run"), dict) else {}
+        queries = collector_queries.next_queries(limit, last_run, now_ts, QUERY_MATRIX)
         ran = []
-        for _ in range(limit):
+        for query in queries:
             if not self._discovery_allowed():
                 self._reserve_note("search")
                 break
-            query = QUERY_MATRIX[index % len(QUERY_MATRIX)]
             try:
                 payload = self.client.search(query, max_results=max_results)
             except BudgetError as error:
@@ -187,16 +189,15 @@ class Collector:
                 break
             except ApiError as error:
                 print(f"search error {query}: {error}")
-                index += 1
                 continue
             items = payload.get("items") or []
             for item in items:
                 self.add_candidate(candidate_from_search(item))
             ran.append(f"{query}:{len(items)}")
-            index += 1
         if not self.dry_run:
-            cursor.update({"query_index": index % len(QUERY_MATRIX), "query_at": iso_now(),
-                           "search_at": iso_now(), "query_total": len(QUERY_MATRIX)})
+            cursor.update({"query_last_run": collector_queries.mark_run(last_run, queries[: len(ran)], now_ts),
+                           "query_at": iso_now(), "search_at": iso_now(),
+                           "query_total": len(QUERY_MATRIX)})
             save_json(CURSOR_PATH, cursor)
         print(f"search ran {len(ran)} queries: {', '.join(ran) or 'none'}")
         return cursor

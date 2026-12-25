@@ -114,7 +114,9 @@ class RecordTest(CollectorTestCase):
         item = video_item("I0jBR1dg2AY", title="안유진 - 화이트 (White) (원곡 : 핑클)🎵")
         record = api_collect.build_api_record(item)
         self.assertEqual(record["video_id"], "I0jBR1dg2AY")
-        self.assertEqual(record["date"], "2026-12-24")
+        # The archive stores the Seoul day and keeps the exact upload instant.
+        self.assertEqual(record["date"], "2026-12-25")
+        self.assertEqual(record["published_at"], "2026-12-24T15:00:00Z")
         self.assertEqual(record["duration"], 192)
         self.assertEqual(record["group"], "IVE")
         self.assertEqual(record["member"], "안유진")
@@ -149,7 +151,7 @@ class DedupeTest(CollectorTestCase):
     def test_same_title_channel_date_is_one_record(self):
         self.paths["CONTENTS_PATH"].write_text(json.dumps([{
             "video_id": "AAAAAAAAAAA", "title": "안유진 - 화이트 (White)",
-            "channel": "SBS Entertainment", "date": "2026-12-24", "group": "IVE",
+            "channel": "SBS Entertainment", "date": "2026-12-25", "group": "IVE",
         }], ensure_ascii=False), encoding="utf-8")
         client = FakeClient(videos={"BBBBBBBBBBB": video_item("BBBBBBBBBBB", title="안유진 - 화이트 (White)")})
         collector = api_collect.Collector(client)
@@ -190,12 +192,12 @@ class DedupeTest(CollectorTestCase):
 
 
 class CursorTest(CollectorTestCase):
-    def test_search_rotates_and_wraps(self):
+    def test_search_runs_the_queries_that_waited_longest(self):
         client = FakeClient()
         collector = api_collect.Collector(client)
         collector.search_matrix(limit=3)
         cursor = json.loads(self.paths["CURSOR_PATH"].read_text(encoding="utf-8"))
-        self.assertEqual(cursor["query_index"], 3)
+        self.assertEqual(sorted(cursor["query_last_run"]), sorted(api_collect.QUERY_MATRIX[:3]))
         self.assertEqual(cursor["query_total"], len(api_collect.QUERY_MATRIX))
         self.assertEqual(len(client.searches), 3)
 
@@ -203,14 +205,16 @@ class CursorTest(CollectorTestCase):
         api_collect.Collector(client2).search_matrix(limit=2)
         self.assertEqual(client2.searches, list(api_collect.QUERY_MATRIX[3:5]))
 
-    def test_cursor_wraps_at_the_end(self):
-        self.paths["CURSOR_PATH"].write_text(json.dumps(
-            {"query_index": len(api_collect.QUERY_MATRIX) - 1}), encoding="utf-8")
+    def test_search_prefers_the_stalest_query(self):
+        stale = "SBS 가요대전 IVE"
+        cursor = {"query_last_run": {query: 2_000_000_000.0 for query in api_collect.QUERY_MATRIX}}
+        cursor["query_last_run"][stale] = 1_000_000_000.0
+        self.paths["CURSOR_PATH"].write_text(json.dumps(cursor), encoding="utf-8")
         client = FakeClient()
-        api_collect.Collector(client).search_matrix(limit=2)
-        self.assertEqual(client.searches, [api_collect.QUERY_MATRIX[-1], api_collect.QUERY_MATRIX[0]])
-        cursor = json.loads(self.paths["CURSOR_PATH"].read_text(encoding="utf-8"))
-        self.assertEqual(cursor["query_index"], 1)
+        api_collect.Collector(client).search_matrix(limit=1)
+        self.assertEqual(client.searches, [stale])
+        saved = json.loads(self.paths["CURSOR_PATH"].read_text(encoding="utf-8"))
+        self.assertGreater(saved["query_last_run"][stale], 1_000_000_000.0)
 
     def test_dry_run_writes_no_archive_and_no_cursor(self):
         client = FakeClient(videos={"I0jBR1dg2AY": video_item("I0jBR1dg2AY", title="안유진 - 화이트")})

@@ -38,12 +38,18 @@ jobs:
       - name: Install yt-dlp
         run: pip install yt-dlp
 
+      - name: Check the daily quota plan fits the free tier
+        if: github.ref == 'refs/heads/main'
+        run: python quota_plan.py --check
+
       - name: Check the archive every minute
         if: github.ref == 'refs/heads/main'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           RADAR_MIN_INTERVAL_MINUTES: "60"
-          RADAR_BUDGET: "250"
+          # Kept in step with quota_plan.py: 2 searches (200) + details (10).
+          RADAR_BUDGET: "200"
+          RADAR_DETAIL_BUDGET: "10"
           RADAR_QUERIES_PER_RUN: "2"
         run: bash minute-sync.sh archive
 

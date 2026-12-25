@@ -38,3 +38,55 @@ EVENT_QUERIES = (
 QUERY_MATRIX = GROUP_QUERIES + MEMBER_QUERIES + EVENT_QUERIES
 
 BACKFILL_QUERIES = GROUP_QUERIES + EVENT_QUERIES
+
+# Broadcast stages, fancams and award shows are the uploads the official
+# channels never carry, so they are due more often than another sweep of a group
+# name. Each kind has a target interval; a query is picked when it is the most
+# overdue relative to its own interval, so nothing is starved while events lead.
+KIND_INTERVAL_HOURS = {"event": 36, "member": 96, "group": 168}
+KIND_OF = (
+    {query: "group" for query in GROUP_QUERIES}
+    | {query: "member" for query in MEMBER_QUERIES}
+    | {query: "event" for query in EVENT_QUERIES}
+)
+
+
+def kind_of(query: str) -> str:
+    return KIND_OF.get(query, "event")
+
+
+def overdue_ratio(query: str, last_run: dict, now: float) -> float:
+    """Age divided by the kind's interval. Higher runs first; never run wins."""
+    try:
+        stamp = float(last_run.get(query) or 0)
+    except (TypeError, ValueError):
+        stamp = 0.0
+    if not stamp:
+        return float("inf")
+    age_hours = max(0.0, (now - stamp) / 3600)
+    return age_hours / KIND_INTERVAL_HOURS[kind_of(query)]
+
+
+def next_queries(count: int, last_run: dict, now: float, matrix=None) -> list[str]:
+    """The ``count`` most overdue queries, one per pick."""
+    pool = list(matrix or QUERY_MATRIX)
+    order = {query: index for index, query in enumerate(pool)}
+    pool.sort(key=lambda query: (-overdue_ratio(query, last_run, now), order[query]))
+    return pool[:max(0, count)]
+
+
+def mark_run(last_run: dict, queries, stamp: float) -> dict:
+    updated = dict(last_run or {})
+    for query in queries:
+        updated[query] = stamp
+    return updated
+
+
+def coverage_report(last_run: dict, now: float) -> list[tuple[str, str, float | None]]:
+    """Per-query age in hours, for the status command and the tests."""
+    rows = []
+    for query in QUERY_MATRIX:
+        stamp = last_run.get(query)
+        age = None if not stamp else max(0.0, (now - float(stamp)) / 3600)
+        rows.append((kind_of(query), query, age))
+    return rows

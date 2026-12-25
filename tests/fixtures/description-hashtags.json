@@ -1,0 +1,97 @@
+[
+ {
+  "input": {
+   "title": "IVE 아이브 'REBEL HEART' MV",
+   "description": "#IVE #아이브 #REBELHEART"
+  },
+  "expected": [
+   "#IVE",
+   "#아이브",
+   "#REBELHEART"
+  ]
+ },
+ {
+  "input": {
+   "title": "KiiiKiii 키키 'I DO ME'",
+   "description": "안녕하세요 #KiiiKiii #키키\n#2026"
+  },
+  "expected": [
+   "#KiiiKiii",
+   "#키키"
+  ]
+ },
+ {
+  "input": {
+   "title": "no tags here",
+   "description": "구독과 좋아요 부탁드립니다 https://youtu.be/abc#frag"
+  },
+  "expected": []
+ },
+ {
+  "input": {
+   "title": "#1 위",
+   "description": "#123 #456 #IVE"
+  },
+  "expected": [
+   "#IVE"
+  ]
+ },
+ {
+  "input": {
+   "title": "",
+   "description": "#IVE, #아이브. #IVE! (#KiiiKiii)"
+  },
+  "expected": [
+   "#IVE",
+   "#아이브",
+   "#KiiiKiii"
+  ]
+ },
+ {
+  "input": {
+   "title": "stage",
+   "description": "http://x.com/#anchor #진짜태그"
+  },
+  "expected": [
+   "#진짜태그"
+  ]
+ },
+ {
+  "input": {
+   "title": "emoji 🎄 #IVE",
+   "description": "#🎄 #Christmas"
+  },
+  "expected": [
+   "#IVE",
+   "#Christmas"
+  ]
+ },
+ {
+  "input": {
+   "title": "중복",
+   "description": "#IVE #ive #IVE"
+  },
+  "expected": [
+   "#IVE"
+  ]
+ },
+ {
+  "input": {
+   "title": "url",
+   "description": "www.example.com/#hash #real"
+  },
+  "expected": [
+   "#real"
+  ]
+ },
+ {
+  "input": {
+   "title": "colon",
+   "description": "시간:12:30 #IVE: #끝"
+  },
+  "expected": [
+   "#IVE:",
+   "#끝"
+  ]
+ }
+]
