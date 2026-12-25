@@ -649,12 +649,29 @@ def main() -> None:
     grouped: dict[str, list[dict]] = {"contents": [], "videos": [], "youtube_lives": []}
     held: list[dict] = []
     shorts_ids = load_shorts_ids()
+    fetches = 0
+    blocked_streak = 0
     for entry in fresh:
+        channel = entry.get("channel") or {}
+        if channel.get("kind") == "broadcast" and not detect_group(
+            entry["title"], entry.get("description") or "", ""
+        ):
+            # A music show uploads for many artists; if neither the title nor the
+            # description names our groups there is nothing here, and no reason to
+            # spend a watch-page fetch on it.
+            print(f"skip off-topic: {entry['video_id']} {entry['title']}")
+            continue
+        if fetches >= MAX_PLAYER_FETCHES or blocked_streak >= BLOCKED_STREAK_LIMIT:
+            held.append(entry)
+            continue
+        fetches += 1
         player = fetch_player(entry["video_id"])
         if player is None:
             print(f"skip unplayable: {entry['video_id']} {entry['title']}", file=sys.stderr)
+            blocked_streak += 1
             held.append(entry)
             continue
+        blocked_streak = 0
         built = build_record(entry, player)
         if not built:
             continue
@@ -690,6 +707,12 @@ def main() -> None:
     rebuild_catalog()
     scan_appearance_radar(dry_run="--radar-test" in sys.argv)
 
+
+# The 5-minute job has a 150-second budget for the whole check. A blocked watch
+# page fails fast, but a run of them means YouTube is refusing this runner, so
+# the rest of the batch goes to the API instead of burning the budget.
+MAX_PLAYER_FETCHES = int(os.environ.get("MAX_PLAYER_FETCHES", "30"))
+BLOCKED_STREAK_LIMIT = 3
 
 RADAR_QUERIES = ("IVE", "아이브", "KiiiKiii", "키키")
 RADAR_CURSOR_PATH = ROOT / "data" / "collector-cursor.json"
