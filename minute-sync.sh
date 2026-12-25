@@ -41,13 +41,26 @@ archive() {
     timeout 60 python pending_verification.py --drain --budget 2 --min-interval 60 \
       || echo "::warning::Held-candidate verification deferred"
   fi
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json
+  # Whatever the feeds could not answer is read through the API instead, at
+  # most once an hour and inside a fixed budget. A channel covered by neither
+  # path fails the tick: partial collection is reported, never assumed.
+  fallback_log="$RUNNER_TEMP/rss-fallback.log"
+  if timeout 120 python scripts/rss_fallback.py --apply \
+    --budget "${RSS_FALLBACK_BUDGET:-22}" --min-interval 60 --per-channel 5 > "$fallback_log" 2>&1; then
+    tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
+  else
+    tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
+    echo "::error::RSS fallback left channels unmeasured (see $fallback_log)"
+    failed=1
+  fi
+  python3 shorts_original.py --apply > /dev/null || echo "::warning::Shorts original links deferred"
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/shorts-originals.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
   fi
   grep -E '^(new [0-9]|added [0-9]|radar (candidates|accepted) )' "$log" >> "$GITHUB_STEP_SUMMARY" || true
-  if grep -Eq '^(::error::RSS unavailable|::warning::No search results returned|notices failed:)' "$log"; then
+  if grep -Eq '^(::warning::No search results returned|notices failed:)' "$log"; then
     echo "::warning::Incomplete archive check"
     failed=1
   fi

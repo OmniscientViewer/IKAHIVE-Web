@@ -140,34 +140,51 @@ class Collector:
             return
         self.candidates.setdefault(video_id, candidate)
 
-    def channel_uploads(self, handles, per_channel: int = 50) -> None:
+    def channel_uploads(self, handles, per_channel: int = 50) -> dict[str, str]:
+        """Read each channel's uploads playlist and report what actually ran.
+
+        The caller needs to know which channels were measured, so a partial
+        sweep (budget stop, one channel error) is never reported as complete.
+        """
         registry = load_json(CHANNELS_PATH, {})
-        for handle in handles:
+        outcomes: dict[str, str] = {}
+        pending = list(handles)
+        while pending:
+            handle = pending.pop(0)
             entry = registry.get(handle) or {}
-            channel_id = entry.get("id")
             playlist = entry.get("uploads")
             try:
                 if not playlist:
                     info = self.client.channel(handle=handle)
                     if not info:
                         print(f"channel skip: {handle} not found")
+                        outcomes[handle] = "missing"
                         continue
-                    channel_id = info.get("id")
                     playlist = uploads_playlist(info)
-                    registry[handle] = {"id": channel_id, "uploads": playlist, "resolved_at": iso_now()}
+                    registry[handle] = {
+                        "id": info.get("id"),
+                        "uploads": playlist,
+                        "resolved_at": iso_now(),
+                    }
                 payload = self.client.playlist_items(playlist, max_results=per_channel)
             except BudgetError as error:
                 print(f"budget stop in uploads: {error}")
+                outcomes[handle] = "budget"
+                for rest in pending:
+                    outcomes[rest] = "budget"
                 break
             except ApiError as error:
                 print(f"channel error {handle}: {error}")
+                outcomes[handle] = "error"
                 continue
             items = payload.get("items") or []
             for item in items:
                 self.add_candidate(candidate_from_playlist_item(item))
+            outcomes[handle] = "checked"
             print(f"uploads {handle}: items {len(items)} new_ids {self.stats['new_ids']}")
         if not self.dry_run:
             save_json(CHANNELS_PATH, registry)
+        return outcomes
 
     def search_matrix(self, limit: int = 3, max_results: int = 25, min_interval: int = 0) -> dict:
         cursor = load_json(CURSOR_PATH, {})

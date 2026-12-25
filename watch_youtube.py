@@ -21,7 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -53,6 +53,9 @@ CONTENTS_PATH = ROOT / "contents.json"
 VIDEOS_PATH = ROOT / "videos.json"
 YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
 SHORTS_IDS_PATH = ROOT / "shorts_ids.json"
+RSS_FAILURES_PATH = ROOT / "data" / "rss-failures.json"
+# Consecutive feed failures that mean "this runner is throttled", not "one feed broke".
+BREAKER_AFTER = 6
 SHORTS_TITLE = re.compile(r"#shorts?\b", re.IGNORECASE)
 
 ATOM = "http://www.w3.org/2005/Atom"
@@ -585,14 +588,86 @@ def prepend_records(path: Path, records: list[dict]) -> None:
     path.write_text(original[: start + 1] + inner + "," + rest, encoding="utf-8")
 
 
-def rss_severity(failures: int, total: int) -> str:
-    return "error" if total and failures * 2 > total else "warning"
+def rss_status(ok: int, failed: int, deferred: int) -> str:
+    """How much of the feed list this tick actually measured.
+
+    ``deferred`` channels were never requested (the breaker tripped), so they
+    count as unmeasured rather than as failures.
+    """
+    total = ok + failed + deferred
+    if not total or not (failed + deferred):
+        return "ok"
+    # Down means the feeds told us nothing at all; anything else still collected
+    # something, and the missing channels go to the API fallback.
+    return "down" if ok == 0 else "partial"
 
 
-def reliable_feed(channel: dict) -> tuple[dict, list[dict]]:
+def feed_outcome(channel: dict, fetch=None) -> tuple[dict, tuple[dict, list[dict]] | None, str | None]:
+    try:
+        return channel, reliable_feed(channel, fetch), None
+    except (OSError, ValueError, ET.ParseError) as error:
+        return channel, None, str(error)
+
+
+def collect_feeds(
+    channels=None,
+    fetch=None,
+    workers: int = 3,
+    breaker: int = BREAKER_AFTER,
+) -> tuple[list[tuple[dict, list[dict]]], list[dict], list[dict]]:
+    """Fetch every feed, but stop spending requests once the outage is clear.
+
+    A throttled runner gets 503 from every channel, so walking the whole list
+    only burns time and requests. After ``breaker`` consecutive failures the
+    remaining channels are reported as deferred: nobody measured them.
+    """
+    channels = CHANNELS if channels is None else channels
+    fetch = fetch or fetch_feed
+    feeds: list[tuple[dict, list[dict]]] = []
+    failed: list[dict] = []
+    deferred: list[dict] = []
+    streak = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0, len(channels), workers):
+            wave = channels[start : start + workers]
+            for channel, feed, error in pool.map(lambda item: feed_outcome(item, fetch), wave):
+                if feed is not None:
+                    feeds.append(feed)
+                    streak = 0
+                    continue
+                failed.append({"handle": channel["handle"], "channel_id": channel["channel_id"], "error": error})
+                streak += 1
+            if streak >= breaker:
+                deferred = [
+                    {"handle": channel["handle"], "channel_id": channel["channel_id"]}
+                    for channel in channels[start + workers :]
+                ]
+                break
+    return feeds, failed, deferred
+
+
+def write_rss_failures(path: Path, feeds, failed, deferred) -> dict:
+    payload = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "total": len(feeds) + len(failed) + len(deferred),
+        "ok": len(feeds),
+        "failed": len(failed),
+        "deferred": len(deferred),
+        "status": rss_status(len(feeds), len(failed), len(deferred)),
+        "channels": [
+            {"handle": item["handle"], "channel_id": item["channel_id"]} for item in failed + deferred
+        ],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def reliable_feed(channel: dict, fetch=None) -> tuple[dict, list[dict]]:
+    fetch = fetch or fetch_feed
     for attempt in range(3):
         try:
-            feed = fetch_feed(channel)
+            feed = fetch(channel)
             if not feed[1]:
                 raise ValueError("empty RSS feed")
             return feed
@@ -604,23 +679,32 @@ def reliable_feed(channel: dict) -> tuple[dict, list[dict]]:
 
 def main() -> None:
     started = time.perf_counter()
-    feeds: list[tuple[dict, list[dict]]] = []
-    failures = 0
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(reliable_feed, channel) for channel in CHANNELS]
-        for future in as_completed(futures):
-            try:
-                feeds.append(future.result())
-            except (OSError, ValueError, ET.ParseError) as error:
-                failures += 1
-                print(f"rss failed: {error}", file=sys.stderr)
+    feeds, failed, deferred = collect_feeds()
     elapsed = time.perf_counter() - started
     print(f"rss {elapsed:.3f}s")
-    if failures:
-        # One feed can 503 at any time; only a majority means the check itself
-        # is broken, and only that should fail the job.
-        level = rss_severity(failures, len(CHANNELS))
-        print(f"::{level}::RSS unavailable for {failures}/{len(CHANNELS)} channels")
+    health = write_rss_failures(RSS_FAILURES_PATH, feeds, failed, deferred)
+    for item in failed:
+        print(f"rss failed: {item['handle']} {item['error']}", file=sys.stderr)
+    if health["status"] != "ok":
+        # Partial means some channels were measured; down means the feed list is
+        # unusable. Either way the missing channels are handed to the API
+        # fallback, and the run is only clean if that fallback covers them.
+        level = "error" if health["status"] == "down" else "warning"
+        print(
+            f"::{level}::RSS unavailable for {health['failed']} of {health['total']} channels"
+            f" ({health['deferred']} deferred)"
+        )
+    print(
+        json.dumps(
+            {
+                "rss_ok": health["ok"],
+                "rss_failed": health["failed"],
+                "rss_deferred": health["deferred"],
+                "rss_status": health["status"],
+            },
+            ensure_ascii=False,
+        )
+    )
 
     contents = load_records(CONTENTS_PATH)
     videos = load_records(VIDEOS_PATH)

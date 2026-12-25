@@ -19,6 +19,7 @@ import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
 import { matchesPlaylist, playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import { originalHashtags, simplifiedDescription } from "./description";
+import type { ShortsOriginal, ShortsOriginals } from "./shorts-originals";
 import type { ReleaseNotesData } from "./release-notes";
 import { SafeThumbnail } from "./SafeThumbnail";
 import { DescriptionParser } from "./DescriptionParser";
@@ -582,6 +583,38 @@ export function ShortsYoutubeLink({ videoId }: { videoId: string }) {
   );
 }
 
+export function ShortsOriginalLink({
+  original,
+  onOpen,
+  className,
+}: {
+  original: ShortsOriginal;
+  onOpen?: (videoId: string) => void;
+  className?: string;
+}) {
+  return (
+    <a
+      data-shorts-full-link
+      href={`/?v=${encodeURIComponent(original.video_id)}`}
+      title={original.title}
+      aria-label={`원본 영상: ${original.title}`}
+      className={`shorts-original-link mt-2 flex w-full min-w-0 items-center gap-1.5 text-xs font-medium text-white/75 transition hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400 ${className ?? ""}`}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (!onOpen) return;
+        event.preventDefault();
+        onOpen(original.video_id);
+      }}
+      onPointerDown={(event) => event.stopPropagation()}
+    >
+      <svg viewBox="0 0 8 10" aria-hidden="true" className="h-2.5 w-2 shrink-0" fill="currentColor">
+        <path d="M0 0l8 5-8 5z" />
+      </svg>
+      <span className="min-w-0 flex-1 truncate">{original.title}</span>
+    </a>
+  );
+}
+
 export function PlayerInfoPanel({
   video,
   onGroup,
@@ -595,6 +628,8 @@ export function PlayerInfoPanel({
   detailsOpen = false,
   wrapTags = false,
   variant,
+  original,
+  onOpenOriginal,
   onSeek,
   className,
 }: {
@@ -611,6 +646,8 @@ export function PlayerInfoPanel({
   detailsOpen?: boolean;
   wrapTags?: boolean;
   variant?: "watch" | "shorts";
+  original?: ShortsOriginal | null;
+  onOpenOriginal?: (videoId: string) => void;
   onSeek?: (time: number) => void;
   className?: string;
 }) {
@@ -692,6 +729,7 @@ export function PlayerInfoPanel({
           {tagButtons}
           <ShortsYoutubeLink videoId={video.video_id} />
         </div>
+        {original ? <ShortsOriginalLink original={original} onOpen={onOpenOriginal} /> : null}
         {description ? (
           <PlayerDescription key={video.video_id} text={description} youtube onSeek={onSeek} />
         ) : (
@@ -1872,6 +1910,7 @@ export function Gallery({
   awardsArchive,
   mvViews,
   chartContext,
+  shortsOriginals,
   initialVideoId,
   initialTab,
   initialGroup,
@@ -1891,6 +1930,7 @@ export function Gallery({
   awardsArchive: AwardsArchive;
   mvViews: MvViews;
   chartContext: ChartContext;
+  shortsOriginals: ShortsOriginals;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
@@ -3487,6 +3527,15 @@ export function Gallery({
     setPlaying(video);
   }
 
+  function openOriginalVideo(videoId: string) {
+    const target =
+      videos.find((item) => item.video_id === videoId) ??
+      youtubeLives.find((item) => item.video_id === videoId) ??
+      contents.find((item) => item.video_id === videoId) ??
+      null;
+    if (target) playVideo(target);
+  }
+
   function stopPcShortsPlayback() {
     shortsPlayRequestedRef.current = false;
     setShortsStarted(false);
@@ -3895,6 +3944,8 @@ onAll={selectAllGroups}
         mvViews={mvViews}
         chartContext={chartContext}
         hubVideos={uniqueContents}
+        shortsOriginals={shortsOriginals}
+        onOpenOriginal={openOriginalVideo}
         androidApp={isAndroidApp}
       />
       <ReleaseNotesModal
@@ -4511,6 +4562,8 @@ onAll={selectAllGroups}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
                     onPlaylist={jumpToPlaylist}
+                    original={shortsOriginals[playing.video_id] ?? null}
+                    onOpenOriginal={openOriginalVideo}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                 </div>
@@ -4709,6 +4762,8 @@ onAll={selectAllGroups}
                     onChannel={jumpToChannel}
                     onHashtag={jumpToHashtag}
                     onPlaylist={jumpToPlaylist}
+                    original={shortsOriginals[playing.video_id] ?? null}
+                    onOpenOriginal={openOriginalVideo}
                     onSeek={(time) => universalPlayerRef.current?.seek(time)}
                   />
                   </div>

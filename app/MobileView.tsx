@@ -4,6 +4,7 @@ import type { ChartContext } from "./chart-display";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBodyScrollLock } from "./scroll-lock";
+import type { ShortsOriginal, ShortsOriginals } from "./shorts-originals";
 import { watchLandscape, watchElementSize } from "./platform";
 import Link from "next/link";
 import {
@@ -17,6 +18,7 @@ import {
   type PlayerHashtag,
   SearchMark,
   ShareMark,
+  ShortsOriginalLink,
   ShortsYoutubeLink,
   ThumbBadge,
   thumbKindFor,
@@ -168,6 +170,8 @@ export function MobileView({
   mvViews,
   chartContext,
   hubVideos,
+  shortsOriginals,
+  onOpenOriginal,
   androidApp = false,
 }: {
   section: SectionTab;
@@ -260,6 +264,8 @@ export function MobileView({
   mvViews: MvViews;
   chartContext: ChartContext;
   hubVideos: Video[];
+  shortsOriginals?: ShortsOriginals;
+  onOpenOriginal?: (videoId: string) => void;
   androidApp?: boolean;
 }) {
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -654,6 +660,8 @@ export function MobileView({
                 detailsOpen
                 opaque
                 showShortsYoutubeLink={!androidApp}
+                original={shortsOriginals?.[playing.video_id] ?? null}
+                onOpenOriginal={onOpenOriginal}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -784,6 +792,8 @@ export function MobileView({
                 detailsOpen
                 opaque
                 showShortsYoutubeLink
+                original={shortsOriginals?.[playing.video_id] ?? null}
+                onOpenOriginal={onOpenOriginal}
                 onGroup={onGroup}
                 onMember={onMember}
                 onChannel={onChannel}
@@ -1516,6 +1526,8 @@ function MobilePlayerInfo({
   watchLayout = false,
   opaque = false,
   showShortsYoutubeLink = false,
+  original,
+  onOpenOriginal,
   onGroup,
   onMember,
   onChannel,
@@ -1529,6 +1541,8 @@ function MobilePlayerInfo({
   watchLayout?: boolean;
   opaque?: boolean;
   showShortsYoutubeLink?: boolean;
+  original?: ShortsOriginal | null;
+  onOpenOriginal?: (videoId: string) => void;
   onGroup: (group: "IVE" | "KiiiKiii") => void;
   onMember: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -1702,6 +1716,7 @@ function MobilePlayerInfo({
             {showShortsYoutubeLink ? <ShortsYoutubeLink videoId={video.video_id} /> : null}
           </div>
         ) : null}
+        {original ? <ShortsOriginalLink original={original} onOpen={onOpenOriginal} /> : null}
         {summary ? <p className="player-ai-summary mt-2 line-clamp-3">{summary}</p> : null}
         {descriptionBlock}
         {hashtags.length > 0 ? (

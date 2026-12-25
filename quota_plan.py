@@ -26,10 +26,13 @@ JOBS = {
     "uploads": {"runs_per_day": 1, "budget": 400, "detail": 0, "workflow": "update-videos"},
     "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
     "backfill": {"runs_per_day": 1, "budget": 1400, "detail": 0, "workflow": "update-videos"},
-    # New uploads before old history: two group channels every ten minutes costs
-    # two playlist reads plus one details read, and keeps official uploads
-    # visible in ten minutes instead of waiting for the hourly search.
-    "fast_uploads": {"runs_per_day": 144, "budget": 4, "detail": 0, "workflow": "auto-sync"},
+    # New uploads before old history: two group channels on every second tick
+    # cost three playlist reads per run (measured cadence: about 40 runs a day,
+    # not the 144 a five-minute cron would suggest).
+    "fast_uploads": {"runs_per_day": 40, "budget": 6, "detail": 0, "workflow": "auto-sync"},
+    # Channels whose RSS feed answered 503, read through the uploads playlist
+    # instead. One unit per channel, at most once an hour.
+    "rss_fallback": {"runs_per_day": 24, "budget": 22, "detail": 0, "workflow": "auto-sync"},
     "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
     "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
     "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},
