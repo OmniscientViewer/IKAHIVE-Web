@@ -56,6 +56,7 @@ def api_item(video_id: str = "SdBmvapMpUE", title: str = "IVE 아이브 'REBEL H
     return {
         "id": video_id,
         "snippet": {"title": title, "channelTitle": "SBSKPOP X INKIGAYO", "description": "IVE 아이브",
+                    "channelId": "UCS_hnpJLQTvBkqALgapi_4g",
                     "publishedAt": "2026-12-25T10:00:00Z"},
         "contentDetails": {"duration": "PT3M12S"},
         "status": {"privacyStatus": "public"},
