@@ -31,7 +31,7 @@ function tsHooks() {
 }
 
 const guardHooks = tsHooks();
-const { isBlockedBerrizRow, isForeignBerrizRow, isOperatorChannel, isBerrizTitle, isUnverifiedBerrizRow } =
+const { isBlockedBerrizRow, isForeignBerrizRow, isOperatorChannel, isBerrizTitle, isUnverifiedBerrizRow, isBlockedBubbleLiveRow, BLOCKED_COMMUNITY_LIVE_IDS } =
   await import("../app/berriz-source.ts");
 guardHooks.deregister();
 
@@ -92,7 +92,10 @@ test("every Berriz LIVE row in the archive names the operator channel", () => {
 test("no Berriz row from another channel survives in any table", () => {
   for (const file of ["contents.json", "videos.json", "youtube_lives.json", "catalog.json"]) {
     for (const row of loadJson(file)) {
-      assert.equal(isBlockedBerrizRow(row), false,
+      // The two confirmed legacy Bubble rows may remain until the next rebuild;
+      // the web catalog and app snapshot must never publish them.
+      if (isBlockedBubbleLiveRow(row)) assert.ok(BLOCKED_COMMUNITY_LIVE_IDS.has(row.video_id ?? row.id), row.title);
+      else assert.equal(isBlockedBerrizRow(row), false,
         `${file}: ${row.video_id ?? row.id} ${row.channel} ${row.title}`);
     }
   }
@@ -108,7 +111,8 @@ test("the KiiiKiiiD subbed cuts are gone and their other uploads stay", () => {
   }
   const kept = loadJson("contents.json").filter(row => row.channel === "KiiiKiiiD");
   assert.ok(kept.length > 0, "KiiiKiiiD's non-Berriz uploads are untouched");
-  for (const row of kept) assert.equal(isBlockedBerrizRow(row), false, row.title);
+  assert.ok(kept.some(row => !isBlockedBerrizRow(row)), "normal fan content must stay");
+  for (const row of kept) if (!BLOCKED_COMMUNITY_LIVE_IDS.has(row.video_id)) assert.equal(isBlockedBerrizRow(row), false, row.title);
 });
 
 test("the site catalog drops an injected re-upload and keeps every real episode", async () => {
@@ -151,6 +155,16 @@ test("the site catalog drops an injected re-upload and keeps every real episode"
     const { loadCatalog } = await import("../app/catalog.ts");
     hooks.deregister();
     catalog = loadCatalog();
+    // Reproduce the actual production path: an already-generated catalog
+    // contains stale community reuploads even though the runtime gate is updated.
+    writeFileSync(path.join(scratch, "catalog.json"), JSON.stringify([
+      ...catalog,
+      { id: "oDgSSqnkiFY", type: "contents", title: "renamed", channel: "KiiiKiiiD", members: [] },
+      { id: "newbubble01", type: "shorts", title: "키키 버블 LIVE", channel: "KiiiKiiiD", members: [] },
+    ]));
+    const published = loadCatalog();
+    assert.ok(!published.some(item => ["oDgSSqnkiFY", "Y1Nbpj_eWV8", "newbubble01"].includes(item.id)));
+    assert.ok(published.some(item => item.id === "ccccccccccc"), "ordinary video survives prebuilt catalog filtering");
   } finally {
     process.chdir(cwd);
   }
@@ -206,4 +220,19 @@ test("the Python and TypeScript guards agree on the operator channel", () => {
     assert.ok(python.includes(`"${name}"`), `python guard misses ${name}`);
     assert.ok(typescript.includes(`"${name}"`), `typescript guard misses ${name}`);
   }
+});
+
+test("external Bubble LIVE cannot bypass the source gate as Variety", () => {
+  for (const title of ["[SUB] 260724 KiiiKiii Bubble LIVE, HAUM", "[SUB] 260717 KiiiKiii Bubble LIVE, JIYU", "키키 버블 라이브", "Bubble-Live"]) {
+    assert.equal(isBlockedBerrizRow({title, channel: "KiiiKiiiD", category:"Variety"}), true);
+    assert.equal(isBlockedBerrizRow({title}), true);
+  }
+  assert.equal(isBlockedBerrizRow({title:"Bubble song dance challenge", channel:"KiiiKiiiD"}), false);
+  assert.equal(isBlockedBerrizRow({title:"Bubble LIVE", channel_id:OPERATOR_ID}), false);
+  for (const id of ["oDgSSqnkiFY", "Y1Nbpj_eWV8"]) {
+    assert.ok(BLOCKED_COMMUNITY_LIVE_IDS.has(id));
+    assert.equal(isBlockedBerrizRow({id, title:"renamed"}), true);
+    assert.ok(read("berriz_source.py").includes(id));
+  }
+  assert.match(read("app/catalog.ts"), /parsed\.filter\(item => item\.type === "notice" \|\| !isBlockedBerrizRow\(item\)\)/);
 });

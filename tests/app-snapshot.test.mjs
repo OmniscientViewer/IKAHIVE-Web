@@ -94,3 +94,10 @@ test("the published files carry the archive and a version the app can poll", () 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("confirmed Bubble LIVE ids remain excluded in every app snapshot", () => {
+  for (const id of ["oDgSSqnkiFY", "Y1Nbpj_eWV8"]) {
+    assert.ok(snapshot.excluded.includes(id), id);
+    for (const key of ["contents", "videos", "youtube_lives"]) assert.ok(!snapshot.files[key].some(row => row.video_id === id), key);
+  }
+});
