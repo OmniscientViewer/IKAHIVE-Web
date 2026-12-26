@@ -216,6 +216,55 @@
   animation: logo-twilight-shimmer 500ms ease-out;
 }
 
+/* Only the desktop main header: keep the mobile and player logos unchanged.
+   An opaque, continuous background avoids a separate blurred compositing layer. */
+.pc-premium > header {
+  background: linear-gradient(180deg, #1e2432 0%, #11131f 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.pc-premium > header > div {
+  padding-block: 0.75rem 0.85rem;
+}
+
+.pc-premium .site-logo-stage {
+  width: min(100%, 26rem);
+  padding: 0.45rem 1.6rem 0.55rem;
+}
+
+.pc-premium .site-logo-stage .site-logo-orbit,
+.pc-premium .site-logo-stage .site-logo-starlight {
+  width: min(96vw, 26rem);
+  height: 6.5rem;
+}
+
+.pc-premium .site-logo-stage .site-logo-copy {
+  padding-block: 0.15rem 0.1rem;
+  background: transparent;
+  filter: none;
+}
+
+.pc-premium .site-logo-stage .site-logo-sub {
+  margin-top: 0.25rem;
+  font-size: 12px;
+}
+
+.pc-premium .site-logo-stage .site-logo-wordmark,
+.pc-premium .site-logo-stage:hover .site-logo-wordmark {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffffff;
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+  font-weight: 800 !important;
+  -webkit-text-stroke: 0.5px #d1d5db;
+  text-shadow: none;
+  filter: none;
+  animation: none;
+}
+
 @keyframes logo-twilight-shimmer {
   from {
     background-position: 120% 0;
@@ -4172,3 +4221,99 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 .mobile-utility-row .mobile-bottom-utility { width: 32px; height: 32px; }
 .mobile-download-utility { border: 1px solid rgb(213 181 139 / 0.32); background: rgb(213 181 139 / 0.08); }
 .mobile-download-utility:hover { border-color: rgb(213 181 139 / 0.6); }
+
+/* PC inline header: reuse the existing five-tab dock and both group panels. */
+.pc-premium > header > .pc-header-inline {
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding-block: 0.65rem;
+}
+
+.pc-premium .pc-header-nav {
+  flex: 0 0 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.pc-premium .pc-header-nav .oneui-dock {
+  max-width: none;
+}
+
+.pc-premium .pc-header-nav .oneui-dock .oneui-tab {
+  height: 3rem;
+  border-radius: 16px;
+  padding: 0.25rem;
+  gap: 0.2rem;
+}
+
+.pc-premium .pc-header-nav .oneui-dock-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.pc-premium .pc-header-nav .oneui-tab-label {
+  font-size: 12px;
+}
+
+.pc-premium .pc-archive-controls {
+  padding-top: 0.9rem;
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .pc-premium .pc-archive-controls .group-card {
+    border-radius: 20px;
+  }
+  .pc-premium .pc-archive-controls .group-tile {
+    height: 2.5rem;
+  }
+  .pc-premium .pc-archive-controls .group-card > div:last-child {
+    padding-block: 0.5rem;
+    gap: 0.35rem;
+  }
+  .pc-premium .pc-archive-controls .member-pill {
+    height: 2.15rem;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pc-premium > header > .pc-header-inline {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .pc-premium .pc-header-inline .site-logo-stage {
+    flex: 0 0 13rem;
+    width: 13rem;
+    padding: 0.15rem 0.5rem;
+  }
+
+  .pc-premium .pc-header-inline .site-logo-wordmark,
+  .pc-premium .pc-header-inline .site-logo-stage:hover .site-logo-wordmark {
+    font-size: 1.7rem;
+  }
+
+  .pc-premium .pc-header-inline .site-logo-sub {
+    font-size: 10px;
+    margin-top: 0.15rem;
+  }
+
+  .pc-premium .pc-header-inline .site-logo-orbit,
+  .pc-premium .pc-header-inline .site-logo-starlight {
+    width: 13.75rem;
+    height: 4.25rem;
+  }
+
+  .pc-premium .pc-header-nav {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .pc-premium .pc-header-nav .oneui-dock .oneui-tab {
+    height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+}
