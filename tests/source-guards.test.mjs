@@ -157,3 +157,36 @@ test("self-made like, share and YouTube view entry points stay removed on web", 
   assert.doesNotMatch(gallery, /youtube\.com\/watch\?v=\$\{playing\.video_id\}/);
   assert.match(gallery, /function ShortsYoutubeLink\(/);
 });
+
+test("desktop header wordmark is crisp without changing mobile or player branding", () => {
+  assert.match(gallery, /const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;/);
+  const rule = css.match(/\.pc-premium \.site-logo-stage \.site-logo-wordmark,\s*\.pc-premium \.site-logo-stage:hover \.site-logo-wordmark \{([^}]+)\}/);
+  assert.ok(rule, "desktop-only header wordmark rule missing");
+  for (const declaration of ["background: none;", "background-clip: border-box;", "color: #ffffff;", "font-size: clamp(1.65rem, 4vw, 2.3rem);", "-webkit-text-stroke: 0.5px #d1d5db;", "filter: none;", "animation: none;"]) {
+    assert.ok(rule[1].includes(declaration), declaration);
+  }
+  assert.match(css, /\.mobile-logo-wordmark \{[^}]*filter: drop-shadow/);
+  assert.match(css, /\.mobile-logo-wordmark:hover \{[^}]*animation: logo-twilight-shimmer 500ms/);
+  assert.match(css, /\.player-home-logo:focus-visible \.player-home-logo-word \{[^}]*animation: logo-twilight-shimmer 500ms/);
+});
+
+test("PC header keeps a compact logo composition and no backdrop blur", () => {
+  const header = css.match(/\.pc-premium > header \{([^}]+)\}/);
+  assert.ok(header, "PC-only header rule missing");
+  assert.match(header[1], /background: linear-gradient\(180deg, #1e2432 0%, #11131f 100%\)/);
+  assert.match(header[1], /backdrop-filter: none;/);
+  assert.match(css, /\.pc-premium > header > div \{[^}]*padding-block: 0.75rem 0.85rem;/);
+  assert.match(css, /\.pc-premium \.site-logo-stage \{[^}]*width: min\(100%, 26rem\);/);
+  assert.match(css, /\.pc-premium \.site-logo-stage \.site-logo-starlight \{[^}]*height: 6.5rem;/);
+});
+
+test("PC inline header moves only the existing dock and preserves group panel and focus behavior", () => {
+  assert.match(gallery, /\{pcPremium && !focusMode \? \(\s*<div id="archive-explorer" className="pc-header-nav flex justify-center">\s*<OneUiDock section=\{section\} onSection=\{selectSection\}/);
+  assert.match(gallery, /\{!pcPremium \? \(\s*<div id="archive-explorer" className="flex justify-center">\s*<OneUiDock/);
+  assert.match(gallery, /grid-cols-1 gap-2 md:grid-cols-\[1fr_auto_1fr\]/);
+  assert.match(gallery, /const topRow = names.slice\(0, 3\);\s*const bottomRow = names.slice\(3\);/);
+  assert.match(css, /\.pc-premium > header > \.pc-header-inline \{\s*flex-wrap: wrap;/);
+  assert.match(css, /@media \(min-width: 1024px\) \{\s*\.pc-premium > header > \.pc-header-inline \{\s*flex-wrap: nowrap;/);
+  assert.match(css, /\.pc-premium \.pc-header-nav \.oneui-dock \.oneui-tab \{[^}]*flex-direction: row;/);
+  assert.match(css, /\.pc-premium \.pc-header-inline \.site-logo-stage:hover \.site-logo-wordmark \{[^}]*font-size: 1.7rem;/);
+});
