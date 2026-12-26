@@ -55,7 +55,7 @@ def refresh(root: Path, client=None, *, check=False):
                 evidence[vid] = {"channel_id": cid, "channel": label}
                 map_changed = True
             else:
-                label = old["channel"]
+                label = str(old["channel"]).strip()
             updates = {"channel_id": cid, "source_kind": kind}
             if not row.get("channel"):
                 updates["channel"] = label
