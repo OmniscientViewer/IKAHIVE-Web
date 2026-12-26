@@ -66,6 +66,17 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 - 새 채널을 추가할 때는 `data/uploader-audit.json`의 실제 채널 제목을 확인하고, 팬 채널·사칭·다른 아티스트는 `QUARANTINED_CHANNELS`에 둔다. 격리된 행은 채널을 등록하면 `classify_uploaders.py --apply`로 되살아난다.
 - 지켜야 할 계약: `test_channel_registry.py` (공개 행의 업로더, 격리 누출, 수집기 게이트).
 
+## 영상 관련성도 함께 증명해야 공개한다
+
+업로더가 공식이어도 그 영상이 이 아카이브의 그룹에 관한 것인지는 별개다. 방송국은 자기 편성표의 모든 가수를 올리고, 소속사는 관리하는 모든 팀의 영상을 올린다. 그래서 `relevance.py`가 행마다 근거를 다시 확인한다.
+
+- 통과 근거는 행 자체에 있어야 한다: 제목·해시태그의 그룹 표기, 제목의 멤버 이름, 설명의 멤버 이름, 또는 이전 검증에서 남은 멤버 태그. `스타쉽`/`STARSHIP` 표기는 소속사 이름이므로 두 그룹 근거로 쓰지 않는다.
+- 여러 팀이 올라오는 공식 채널(`publisher_kind`가 `agency`·`distributor`)은 채널 자체를 근거로 인정하지 않는다. 아티스트·멤버·아카이브·다른 아티스트 채널만 자기 카탈로그를 근거로 삼는다.
+- 첫 해시태그가 같은 회차는 시리즈로 보고, 그 시리즈의 다른 행이 증명한 사실을 재사용한다. 시리즈 근거는 공개 여부만 정하고 그룹 지정에는 쓰지 않는다(같은 프로그램이라도 회차마다 출연진이 다르다).
+- 근거가 없는 행은 삭제하지 않고 `data/quarantine.json`으로 옮긴다. `scripts/fix_classification.py`가 그룹·멤버·격리를 한 번에 정리하고, 손으로 읽어야 하는 예외는 `data/relevance-review.json`에 이유와 함께 남긴다.
+- `scripts/verify_relevance.py`가 공개 행 전체를 검사하며, `web-validation.yml`이 이를 실패 조건으로 삼는다. `test_relevance.py`가 규칙을 고정한다.
+- `publisher_kind`는 `channel_registry.publisher_kind()`가 정하고 `classify_uploaders.py`가 행에 기록한다(`artist`·`agency`·`label`·`member`·`archive`·`other-artist`·`distributor`·`external`). 앱은 이 값을 읽어 "Official" 표시를 정하며, 이름으로 추정하지 않는다.
+
 ## 공식 업데이트 노트 규칙 (누적 관리)
 
 업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
@@ -113,3 +124,20 @@ Android 앱은 이 파일 하나를 읽고, 플랫폼별로 다른 노트 파일
 - `identity.verify` answers `VERIFIED`, `PENDING` or `REJECTED`, and only `VERIFIED` is published. Held rows go to `data/identity-review.json`, refused rows to `data/identity-excluded.json` with reason and a full record snapshot; `unified.build_catalog` drops ids listed as excluded. Restore a row a person confirmed with `python3 audit_identity.py --restore <id> --note "<who>"`, which stamps `identity_verified_by` on the row — that is the only way past the gate, and it is per id.
 - `python3 audit_identity.py` re-checks the whole archive (report), `--apply` writes the exclusions/holds, corrects roster tags that no evidence supports and rebuilds the catalog, `--show <id>` prints one decision. Run it after any change to the identification rule; `test_identity_verification.AuditDataTest` fails when an excluded or held id is published again.
 - Classification follows the source: a broadcaster upload is never `Original contents` (it is `Variety`, or Stage/Cover/Concert when those match) and never carries an agency series name as its category — `classify_contents.program_label` fills the programme name instead. `VARIETY_GENERIC` tolerates the `예　능` spelling broadcasters use (U+3000).
+
+## Beta channel and playback audit (2026-12-26)
+
+- `scripts/verify_playability.py` + `playability-audit.yml` check every row against the
+  Data API: private/deleted rows go to `data/quarantine.json`, uploads with embedding
+  disabled stay in the archive as `playback: "youtube_only"` with `playback_reason`, and
+  the response's `published_at` replaces guessed dates. Run it with `--report-only`
+  first; `--apply` writes the rows.
+- `build_app_snapshot.mjs` stamps `channel` (`beta` on a preview build or when
+  `IKAHIVE_CHANNEL=beta`), `sourceCommit`, `contentHash` and `held`. The beta app
+  refuses anything not stamped `beta`.
+- `.github/workflows/beta-feed.yml` publishes that snapshot at the root of the
+  `beta-data` branch, which raw.githubusercontent.com serves without Vercel's SSO
+  protection: `https://raw.githubusercontent.com/OmniscientViewer/IKAHIVE-Web/beta-data/app-version.json`.
+  Vercel preview URLs 302 to SSO, so they are not usable from a device.
+- `workflow_dispatch` only reaches workflows already on the default branch; to run a
+  new workflow before it merges, give it a push trigger on a scratch branch.

@@ -98,7 +98,7 @@ test("no Berriz row from another channel survives in any table", () => {
   }
 });
 
-test("the KiiiKiiiD subbed cuts are gone and their other uploads stay", () => {
+test("the KiiiKiiiD re-upload channel is held whole", () => {
   const removed = ["B0_sIno_Iig", "qLgNYJrqLzA", "j9eAF6hLxCs", "X3uLh-vsATg", "_eOH35riFJ4",
     "ZFoF079GEQ8", "SlMYMrk-S-A", "_jLxfPRXmeA", "IK92bvhvl8I", "o_EBGeh2KxI",
     "6bgBLvrVoGU", "kDNrH_xqweg"];
@@ -106,9 +106,15 @@ test("the KiiiKiiiD subbed cuts are gone and their other uploads stay", () => {
     const stored = new Set(loadJson(file).map(row => row.video_id ?? row.id));
     assert.deepEqual(removed.filter(id => stored.has(id)), [], file);
   }
+  // A later device run showed the same channel posting official showcase streams
+  // and paid Bubble lives, so the whole channel is now quarantined: a re-upload
+  // channel cannot be trusted per title.
   const kept = loadJson("contents.json").filter(row => row.channel === "KiiiKiiiD");
-  assert.ok(kept.length > 0, "KiiiKiiiD's non-Berriz uploads are untouched");
-  for (const row of kept) assert.equal(isBlockedBerrizRow(row), false, row.title);
+  assert.deepEqual(kept, [], "no KiiiKiiiD re-upload is published");
+  const held = new Set(loadJson("data/quarantine.json").items.map(entry => entry.video_id));
+  for (const id of ["oDgSSqnkiFY", "Y1Nbpj_eWV8", "yQfrhbhxe40", "du_c5fpRuxk"]) {
+    assert.ok(held.has(id), `${id} is held with a reason`);
+  }
 });
 
 test("the site catalog drops an injected re-upload and keeps every real episode", async () => {

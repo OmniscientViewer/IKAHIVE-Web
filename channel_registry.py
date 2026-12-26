@@ -33,17 +33,17 @@ QUARANTINE = "quarantine"
 
 # channel_id -> (kind, group or None, label, handle)
 OFFICIAL_CHANNELS: dict[str, dict] = {
-    "UC-Fnix71vRP64WXeo0ikd0Q": {"group": "IVE", "label": "IVE", "handle": "@ivestarship"},
-    "UCaHwGJXFb28TekZMf7iFg5Q": {"group": "KiiiKiii", "label": "KiiiKiii", "handle": "@kiiikiii_starship"},
-    "UC_4Y1QqJr60C5Z7-eQWy-mw": {"group": "IVE", "label": "IVE - Topic", "handle": ""},
-    "UCfCiP0obFQZOB6fJqN-eF8A": {"group": "KiiiKiii", "label": "KiiiKiii - Topic", "handle": ""},
-    "UCuual7Iwv7s-hiZWsdyTqyg": {"group": "IVE", "label": "IVEVEVO", "handle": "@iveofficialvevo"},
-    "UCe_oTYByLWQYCUmgmOMU_xw": {"group": "IVE", "label": "official IZ*ONE", "handle": "@officializone"},
-    "UCYDmx2Sfpnaxg488yBpZIGg": {"group": None, "label": "STARSHIP", "handle": "@starship_official"},
-    "UCCy_q-N7F2FOIZ6ZggHIAKg": {"group": "IVE", "label": "Sony Music (Japan)", "handle": "@sonymusicjapan"},
-    "UC4ZF3-w9ENwXTczPPZG6fng": {"group": "IVE", "label": "따라해볼레이", "handle": "@follow_rei"},
-    "UCEfXdXf6rDt-X59JjrpeenA": {"group": "IVE", "label": "가을의 온도", "handle": "@gaeul_mood"},
-    "UCrc2h8rVQ8reval5l8bYzcw": {"group": None, "label": "전지적시청자의시점", "handle": "@omniscient_viewpoint"},
+    "UC-Fnix71vRP64WXeo0ikd0Q": {"group": "IVE", "label": "IVE", "handle": "@ivestarship", "kind": "artist"},
+    "UCaHwGJXFb28TekZMf7iFg5Q": {"group": "KiiiKiii", "label": "KiiiKiii", "handle": "@kiiikiii_starship", "kind": "artist"},
+    "UC_4Y1QqJr60C5Z7-eQWy-mw": {"group": "IVE", "label": "IVE - Topic", "handle": "", "kind": "label"},
+    "UCfCiP0obFQZOB6fJqN-eF8A": {"group": "KiiiKiii", "label": "KiiiKiii - Topic", "handle": "", "kind": "label"},
+    "UCuual7Iwv7s-hiZWsdyTqyg": {"group": "IVE", "label": "IVEVEVO", "handle": "@iveofficialvevo", "kind": "label"},
+    "UCe_oTYByLWQYCUmgmOMU_xw": {"group": "IVE", "label": "official IZ*ONE", "handle": "@officializone", "kind": "other-artist"},
+    "UCYDmx2Sfpnaxg488yBpZIGg": {"group": None, "label": "STARSHIP", "handle": "@starship_official", "kind": "agency"},
+    "UCCy_q-N7F2FOIZ6ZggHIAKg": {"group": "IVE", "label": "Sony Music (Japan)", "handle": "@sonymusicjapan", "kind": "distributor"},
+    "UC4ZF3-w9ENwXTczPPZG6fng": {"group": "IVE", "label": "따라해볼레이", "handle": "@follow_rei", "kind": "member"},
+    "UCEfXdXf6rDt-X59JjrpeenA": {"group": "IVE", "label": "가을의 온도", "handle": "@gaeul_mood", "kind": "member"},
+    "UCrc2h8rVQ8reval5l8bYzcw": {"group": None, "label": "전지적시청자의시점", "handle": "@omniscient_viewpoint", "kind": "archive"},
 }
 
 # Channels that carry many artists. They stay, they are just never official.
@@ -111,9 +111,6 @@ EXTERNAL_CHANNELS: dict[str, str] = {
     "UCUyfkq9e9ZfPzxOW5WQ9rzQ": "MMTG 문명특급",
     # web shows, radio and press
     "UC64aGo-8uz1dndBAB3VtL2w": "집대성",
-    # Kept by an earlier review: only its Berriz re-uploads are blocked, its own
-    # cuts stay (see tests/berriz-source.test.mjs).
-    "UCCAWHeiy1vOexwlLVz_lHWw": "KiiiKiiiD",
     "UCRMA_Nb5VF-YoWApSVeXPVA": "디글 클래식 :Diggle Classic",
     "UCwx6n_4OcLgzAGdty0RWCoA": "워크맨-Workman",
     "UCDIB1DOwPPe58M2fHPyVVDA": "올스",
@@ -281,6 +278,7 @@ QUARANTINED_CHANNELS: dict[str, str] = {
     "UCZvCP6sWj75MwpUP4LVtpNw": "다른 아티스트 (MONSTA X)",
     "UC98Dpw8CHzoPuEYbL9SnXWQ": "다른 아티스트 (M:USB)",
     "UC4Jxwum4U7lwpgdyPX0NvvA": "다른 아티스트 (IDID)",
+    "UCCAWHeiy1vOexwlLVz_lHWw": "팬 재업로드 (@kiiikiiid): 공식 쇼케이스와 유료 Bubble LIVE 재업로드",
 }
 
 
@@ -319,6 +317,14 @@ def label_of(channel_id: str | None, fallback: str = "") -> str:
     if entry:
         return entry["label"]
     return EXTERNAL_CHANNELS.get(key) or fallback
+
+
+def publisher_kind(channel_id: str | None) -> str:
+    """How an official channel is official: artist, agency, label, distributor, member, archive or other-artist."""
+    entry = OFFICIAL_CHANNELS.get((channel_id or "").strip())
+    if entry:
+        return str(entry.get("kind") or "artist")
+    return "external" if is_publishable(channel_id) else "blocked"
 
 
 def registry_size() -> dict[str, int]:

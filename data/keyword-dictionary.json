@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-25",
+ "generated_at": "2026-12-26",
  "cap": 120,
  "family_caps": {
   "event": 30,
@@ -25,721 +25,721 @@
    "query": "뮤직뱅크 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Looks Can Kill IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Mirror Mirror IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE アイヴ",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "안유진 장원영",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 광고",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "아이브 데뷔 전",
    "kind": "predebut",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "뮤직뱅크 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "WhyKiiiKiii KiiiKiii",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "SNAKESKIN IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 日本",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "유진 원영",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 화보",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE predebut",
    "kind": "predebut",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "음악중심 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "슬픈 짠맛 IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "CRUMBS IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 日本語",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "YUJIN WONYOUNG",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE CF",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii 데뷔 전",
    "kind": "predebut",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "음악중심 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "첫 눈 그날처럼 IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Girls Girls Girls IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 中国",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "가을 레이",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 모델",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii predebut",
    "kind": "predebut",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "엠카운트다운 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Go On KiiiKiii",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Glow Motion IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 中文",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "GAEUL REI",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii 광고",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "PRODUCE 48 장원영",
    "kind": "predebut",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "엠카운트다운 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "REVIVE+ IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Ever2Late! KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 台湾",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "리즈 이서",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii 화보",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "안유진 초등학교",
    "kind": "predebut",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "가요대전 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Delulu Pack KiiiKiii",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Hey Hi KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE 香港",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "LIZ LEESEO",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii CF",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "가요대전 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE SECRET IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Pop Off Pop Off KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE ไทย",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "지유 이솔",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii 모델",
    "kind": "ad",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "가요대제전 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "DANCING ALONE KiiiKiii",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "SWEET SOUR KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE Indonesia",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "JIYU LEESOL",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "가요대제전 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Heavy Love IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Candy Pink Magic Hole Flip Phone KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE Philippines",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "수이 하음 키야",
    "kind": "combo",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "MAMA IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Sunny Day IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Blue Hour KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE español",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "MAMA KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "UNCUT GEM KiiiKiii",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "BLACKHOLE IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE português",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "페스티벌 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE EMPATHY IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "BANG BANG IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii キキ",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "페스티벌 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "IVE SWITCH IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Hush IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii 日本",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "가요대축제 IVE",
-   "kind": "event",
-   "source": "title-scan",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "All Night IVE",
-   "kind": "album",
-   "source": "music-archive",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "Stuck In Your Head IVE",
-   "kind": "song",
-   "source": "music-archive",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "KiiiKiii 中国",
-   "kind": "multilingual",
-   "source": "seed",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "가요대축제 KiiiKiii",
-   "kind": "event",
-   "source": "title-scan",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "I'VE MINE IVE",
-   "kind": "album",
-   "source": "music-archive",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "Fireworks IVE",
-   "kind": "song",
-   "source": "music-archive",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "KiiiKiii 台湾",
-   "kind": "multilingual",
-   "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "MMA IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
-   "query": "I've IVE IVE",
+   "query": "All Night IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
-   "query": "HOT COFFEE IVE",
+   "query": "Stuck In Your Head IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
-   "query": "KiiiKiii ไทย",
+   "query": "KiiiKiii 中国",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "MMA KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
+  },
+  {
+   "query": "I'VE MINE IVE",
+   "kind": "album",
+   "source": "music-archive",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "Fireworks IVE",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "KiiiKiii 台湾",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "가요대축제 IVE",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "I've IVE IVE",
+   "kind": "album",
+   "source": "music-archive",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "HOT COFFEE IVE",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "KiiiKiii ไทย",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "가요대축제 KiiiKiii",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-26"
   },
   {
    "query": "After LIKE IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Odd IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii Indonesia",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "인기가요 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "LOVE DIVE IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Super ICY IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii Philippines",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "인기가요 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "ELEVEN IVE",
    "kind": "album",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Unreal IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "KiiiKiii español",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "AAA IVE",
-   "kind": "event",
-   "source": "title-scan",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "In Your Heart IVE",
-   "kind": "song",
-   "source": "music-archive",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "ユジン IVE",
-   "kind": "multilingual",
-   "source": "seed",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "AAA KiiiKiii",
-   "kind": "event",
-   "source": "title-scan",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "Force IVE",
-   "kind": "song",
-   "source": "music-archive",
-   "added": "2026-12-25"
-  },
-  {
-   "query": "ウォニョン IVE",
-   "kind": "multilingual",
-   "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "골든디스크 IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
-   "query": "Delulu KiiiKiii",
+   "query": "In Your Heart IVE",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
-   "query": "ガウル IVE",
+   "query": "ユジン IVE",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "골든디스크 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
+  },
+  {
+   "query": "Force IVE",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "ウォニョン IVE",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "AAA IVE",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "Delulu KiiiKiii",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "ガウル IVE",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-26"
+  },
+  {
+   "query": "AAA KiiiKiii",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-26"
   },
   {
    "query": "404 KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "イソ KiiiKiii",
    "kind": "multilingual",
    "source": "seed",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "TMA IVE",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Underdogs KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "TMA KiiiKiii",
    "kind": "event",
    "source": "title-scan",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   },
   {
    "query": "Mungnyang KiiiKiii",
    "kind": "song",
    "source": "music-archive",
-   "added": "2026-12-25"
+   "added": "2026-12-26"
   }
  ]
 }

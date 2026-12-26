@@ -94,3 +94,24 @@ test("the published files carry the archive and a version the app can poll", () 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("the snapshot says which channel built it and what it hashes to", async () => {
+  const { channelOf, commitOf, contentHashOf } = await import("../scripts/build_app_snapshot.mjs");
+  assert.equal(channelOf({}), "production", "a plain build is production");
+  assert.equal(channelOf({ VERCEL_ENV: "preview" }), "beta", "a preview deployment is the beta channel");
+  assert.equal(channelOf({ VERCEL_ENV: "preview", IKAHIVE_CHANNEL: "production" }), "production");
+  assert.equal(commitOf({ VERCEL_GIT_COMMIT_SHA: "A".repeat(40) }), "a".repeat(40));
+  assert.equal(commitOf({ VERCEL_GIT_COMMIT_SHA: "main" }), "", "a ref name is not a revision");
+  assert.match(contentHashOf({ a: [1] }), /^[a-f0-9]{64}$/);
+  assert.notEqual(contentHashOf({ a: [1] }), contentHashOf({ a: [2] }));
+  assert.match(snapshot.contentHash, /^[a-f0-9]{64}$/);
+  assert.ok(["production", "beta"].includes(snapshot.channel));
+});
+
+test("the snapshot names every held row so a device cannot resurrect it", () => {
+  const quarantined = JSON.parse(fs.readFileSync(path.join(root, "data/quarantine.json"), "utf8"));
+  const expected = quarantined.items.map(item => item.video_id).sort();
+  assert.deepEqual(snapshot.held, expected);
+  const published = new Set(snapshot.files.contents.map(row => row.video_id));
+  assert.deepEqual(snapshot.held.filter(id => published.has(id)), [], "a held row is never published");
+});

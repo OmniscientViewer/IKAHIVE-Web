@@ -111,9 +111,9 @@ def classify(item: dict | None, missing: bool = False) -> dict:
 
 
 def fetch_page(ids: list[str], api_key: str, timeout: int = 25, retries: int = 3,
-               opener=urllib.request.urlopen) -> dict:
+               opener=urllib.request.urlopen, parts: str = "contentDetails,status,liveStreamingDetails") -> dict:
     query = urllib.parse.urlencode({
-        "part": "contentDetails,status,liveStreamingDetails",
+        "part": parts,
         "id": ",".join(ids),
         "maxResults": str(BATCH_SIZE),
         "key": api_key,
