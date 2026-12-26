@@ -216,6 +216,18 @@
   animation: logo-twilight-shimmer 500ms ease-out;
 }
 
+/* Only the desktop main header: keep the mobile and player logos unchanged. */
+.pc-premium .site-logo-stage .site-logo-wordmark,
+.pc-premium .site-logo-stage:hover .site-logo-wordmark {
+  background: none;
+  color: #ffffff;
+  font-weight: 800 !important;
+  -webkit-text-stroke: 0.5px #d1d5db;
+  text-shadow: none;
+  filter: none;
+  animation: none;
+}
+
 @keyframes logo-twilight-shimmer {
   from {
     background-position: 120% 0;

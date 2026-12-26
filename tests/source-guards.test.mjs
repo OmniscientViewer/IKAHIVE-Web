@@ -157,3 +157,15 @@ test("self-made like, share and YouTube view entry points stay removed on web", 
   assert.doesNotMatch(gallery, /youtube\.com\/watch\?v=\$\{playing\.video_id\}/);
   assert.match(gallery, /function ShortsYoutubeLink\(/);
 });
+
+test("desktop header wordmark is crisp without changing mobile or player branding", () => {
+  assert.match(gallery, /const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;/);
+  const rule = css.match(/\.pc-premium \.site-logo-stage \.site-logo-wordmark,\s*\.pc-premium \.site-logo-stage:hover \.site-logo-wordmark \{([^}]+)\}/);
+  assert.ok(rule, "desktop-only header wordmark rule missing");
+  for (const declaration of ["background: none;", "color: #ffffff;", "-webkit-text-stroke: 0.5px #d1d5db;", "filter: none;", "animation: none;"]) {
+    assert.ok(rule[1].includes(declaration), declaration);
+  }
+  assert.match(css, /\.mobile-logo-wordmark \{[^}]*filter: drop-shadow/);
+  assert.match(css, /\.mobile-logo-wordmark:hover \{[^}]*animation: logo-twilight-shimmer 500ms/);
+  assert.match(css, /\.player-home-logo:focus-visible \.player-home-logo-word \{[^}]*animation: logo-twilight-shimmer 500ms/);
+});
