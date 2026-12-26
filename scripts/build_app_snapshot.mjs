@@ -2,6 +2,7 @@
 // One file the Android apps can pull instead of seven raw sources: the archive
 // the web already verified, plus a version the app compares before downloading.
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { BLOCKED_COMMUNITY_LIVE_IDS, isBlockedBubbleLiveRow } from "../app/berriz-source.ts";
@@ -76,13 +77,25 @@ export function versionOf(files, excluded = []) {
   return hash.digest("hex").slice(0, 40);
 }
 
-export function build(root) {
+function sourceCommit(root, options) {
+  if (options.sourceCommit) return options.sourceCommit;
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA;
+  try { return execFileSync("git", ["-C", root, "rev-parse", "HEAD"], {encoding:"utf8",stdio:["ignore","pipe","ignore"]}).trim(); } catch { return ""; }
+}
+export function build(root, options = {}) {
   const files = {};
   for (const [key, name] of SOURCES) files[key] = readJson(root, name);
   const excluded = excludedIds(root);
+  // Held and rejected IDs are both explicit removals, never silent omission.
+  for (const name of ["data/quarantine.json", "data/identity-review.json"]) {
+    const payload = readJson(root, name);
+    for (const row of (Array.isArray(payload) ? payload : payload.items || [])) {
+      if (VIDEO_ID.test(String(row.video_id || ""))) excluded.add(row.video_id);
+    }
+  }
   // The confirmed IDs must stay excluded even after the next source sweep prunes them.
   for (const id of BLOCKED_COMMUNITY_LIVE_IDS) excluded.add(id);
-  const communityExcluded = new Set(BLOCKED_COMMUNITY_LIVE_IDS);
+  const communityExcluded = new Set(excluded);
   for (const key of ["youtube_lives", "videos", "contents"]) {
     for (const row of files[key]) {
       if (isBlockedBubbleLiveRow(row)) { communityExcluded.add(row.video_id); excluded.add(row.video_id); }
@@ -106,6 +119,9 @@ export function build(root) {
   };
   return {
     schema: 1,
+    channel: options.channel ?? (process.env.VERCEL_ENV === "preview" ? "beta" : "production"),
+    sourceCommit: sourceCommit(root, options),
+    contentHash: createHash("sha256").update(JSON.stringify({ files, excluded: [...excluded].sort() })).digest("hex"),
     version: versionOf(files, excluded),
     // The app keeps rows an upstream drops, so a refused row has to be named
     // explicitly or it would survive in the installed archive forever.
@@ -116,8 +132,8 @@ export function build(root) {
   };
 }
 
-export function write(root, publicDir = path.join(root, "public")) {
-  const snapshot = build(root);
+export function write(root, publicDir = path.join(root, "public"), options = {}) {
+  const snapshot = build(root, options);
   mkdirSync(publicDir, { recursive: true });
   const body = JSON.stringify(snapshot);
   writeFileSync(path.join(publicDir, "app-snapshot.json"), body);
@@ -126,6 +142,9 @@ export function write(root, publicDir = path.join(root, "public")) {
   writeFileSync(path.join(publicDir, "app-version.json"), JSON.stringify({
     schema: 1,
     version: snapshot.version,
+    channel: snapshot.channel,
+    sourceCommit: snapshot.sourceCommit,
+    contentHash: snapshot.contentHash,
     counts: snapshot.counts,
     generated_at: snapshot.generated_at,
   }));

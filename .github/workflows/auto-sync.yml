@@ -19,11 +19,35 @@ permissions:
   contents: write
 
 concurrency:
-  group: youtube-auto-sync
+  group: youtube-auto-sync-${{ github.event_name == 'repository_dispatch' && 'websub' || 'recovery' }}
   cancel-in-progress: false
 
 jobs:
+  websub:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install yt-dlp
+      - name: Ingest only dispatched video IDs
+        env:
+          WEBSUB_VIDEO_IDS: ${{ toJSON(github.event.client_payload.videos) }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: bash scripts/websub_ingest.sh
+      - name: Publish verified data immediately
+        if: always() && !cancelled()
+        run: bash scripts/publish_content_feed.sh
   watch:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'repository_dispatch'
     timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
@@ -35,6 +59,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Install yt-dlp
         run: pip install yt-dlp
 
@@ -52,9 +79,12 @@ jobs:
           RADAR_DETAIL_BUDGET: "10"
           RADAR_QUERIES_PER_RUN: "2"
         run: bash minute-sync.sh archive
+      - name: Recover any missed content publication
+        if: always() && !cancelled()
+        run: bash scripts/publish_content_feed.sh
 
   metrics:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
