@@ -1,4 +1,4 @@
-"""Berriz LIVE is archived from the operator's channel and from nowhere else.
+"""Berriz and Bubble LIVE reuploads are archived only from the operator's channel.
 
 The show is the operator's own program, so IKAHIVE keeps it only as the operator
 published it. Any other channel's version - full episode, subbed cut, an edited
@@ -40,6 +40,9 @@ OPERATOR_NAMES = frozenset(
 # ``YYMMDD 제목 || 멤버 Berriz Live`` is the operator's own title grammar.
 OPERATOR_TITLE = re.compile(r"^\d{6}\s*.+?\|\|.+$")
 BERRIZ_WORD = re.compile(r"berriz|베리즈", re.IGNORECASE)
+# Confirmed external community LIVE reuploads; IDs stay excluded even after pruning.
+BLOCKED_COMMUNITY_LIVE_IDS = frozenset({"oDgSSqnkiFY", "Y1Nbpj_eWV8"})
+BUBBLE_LIVE_WORD = re.compile(r"(?<![A-Za-z])bubble[\s_-]*(?:live(?![A-Za-z])|라이브)|버블[\s_-]*(?:라이브|live(?![A-Za-z]))", re.IGNORECASE)
 DATASET_FILES = ("contents.json", "videos.json", "youtube_lives.json")
 
 
@@ -104,9 +107,20 @@ def unverified_berriz_record(record: dict) -> bool:
     return not channel_id and not channel
 
 
+def blocked_bubble_live_record(record: dict) -> bool:
+    """Block proven external Bubble LIVE reuploads, independent of category."""
+    if not isinstance(record, dict):
+        return False
+    if _text(record.get("video_id") or record.get("id")) in BLOCKED_COMMUNITY_LIVE_IDS:
+        return True
+    if not BUBBLE_LIVE_WORD.search(_text(record.get("title"))):
+        return False
+    return not is_operator_channel(*_source(record))
+
+
 def blocked_berriz_record(record: dict) -> bool:
-    """Any Berriz LIVE row IKAHIVE must not archive, whatever its category."""
-    return foreign_berriz_record(record) or unverified_berriz_record(record)
+    """Shared legacy gate: refuse external Berriz and Bubble LIVE reuploads."""
+    return foreign_berriz_record(record) or unverified_berriz_record(record) or blocked_bubble_live_record(record)
 
 
 def drop_blocked_berriz(records: list[dict]) -> tuple[list[dict], int]:
@@ -121,7 +135,7 @@ def drop_blocked_berriz(records: list[dict]) -> tuple[list[dict], int]:
 
 
 def scan(root: Path = ROOT) -> dict[str, list[dict]]:
-    """Every Berriz LIVE row that must not be archived, keyed by the file holding it."""
+    """Every blocked community LIVE row, keyed by the file holding it."""
     found: dict[str, list[dict]] = {}
     for name in DATASET_FILES:
         path = root / name
@@ -161,10 +175,10 @@ def main(argv: list[str]) -> int:
         return 0
     found = scan()
     if not found:
-        print("no foreign or unverified Berriz LIVE rows")
+        print("no foreign or unverified community LIVE rows")
         return 0
     for name, records in found.items():
-        print(f"{name}: {len(records)} Berriz LIVE rows that must not be archived")
+        print(f"{name}: {len(records)} community LIVE rows that must not be archived")
         for record in records[:20]:
             print(f"  {record.get('video_id') or record.get('id')} | {record.get('channel')} | "
                   f"{_text(record.get('title'))[:70]}")

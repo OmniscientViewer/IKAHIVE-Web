@@ -111,7 +111,7 @@ EXTERNAL_CHANNELS: dict[str, str] = {
     "UCUyfkq9e9ZfPzxOW5WQ9rzQ": "MMTG 문명특급",
     # web shows, radio and press
     "UC64aGo-8uz1dndBAB3VtL2w": "집대성",
-    # Kept by an earlier review: only its Berriz re-uploads are blocked, its own
+    # Kept by an earlier review: external Berriz and Bubble LIVE re-uploads are blocked, its own
     # cuts stay (see tests/berriz-source.test.mjs).
     "UCCAWHeiy1vOexwlLVz_lHWw": "KiiiKiiiD",
     "UCRMA_Nb5VF-YoWApSVeXPVA": "디글 클래식 :Diggle Classic",

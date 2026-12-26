@@ -45,7 +45,7 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 
 - `scripts/build_app_snapshot.mjs`가 `public/app-snapshot.json`을 만든다. `npm run build`가 `npm run check` 다음에 실행하므로, 데이터 커밋 → 배포마다 새 파일이 올라간다.
 - 파일 구조: `{ schema: 1, version, excluded, files: { youtube_lives, videos, contents, charts, awards, mv, shorts_originals } }`. `version`은 파일 내용과 제외 목록의 sha256 앞 40자다.
-- `files`는 웹이 이미 검증해 발행한 원본 그대로다. 앱은 이걸 받아 자기 `prepare()`로 한 번 더 거른다(베리즈 운영 채널 규칙, 그룹·멤버 확인).
+- `files`는 웹이 이미 검증해 발행한 원본 그대로다. 단, 외부 Bubble LIVE 재업로드는 원본 데이터 정리가 끝나기 전에도 발행 시점에 제외한다. 확인된 ID `oDgSSqnkiFY`, `Y1Nbpj_eWV8`은 원본에서 정리된 이후에도 `excluded`에 유지한다. 앱은 이걸 받아 자기 `prepare()`로 한 번 더 거른다(베리즈 운영 채널 규칙, 그룹·멤버 확인).
 - `excluded`는 `data/identity-excluded.json`의 id 목록이다. 앱은 원본에서 사라진 행을 보관하는데, 감사에서 거부된 행까지 보관하지 않도록 이 목록을 함께 내려보낸다.
 - 생성기가 막는 것: 잘못된 video id, 중복 id, IVE·KiiiKiii가 아닌 그룹, 재생시간 0, 빈 차트·시상식·MV, 아카이브에 없는 쇼츠 링크. 걸리면 빌드가 실패하므로 앱에 검증 안 된 행이 내려가지 않는다. 발행일이 없는 행은 경고만 남기고 통과시킨다(웹도 날짜 없이 노출한다).
 - 생성기는 `public/app-version.json`(175바이트)도 함께 쓴다. 앱은 실행할 때 이 파일만 확인하고, 적힌 버전이 자기 캐시와 같으면 6MB 아카이브를 받지 않는다.
