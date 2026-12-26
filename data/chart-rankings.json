@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T05:40:14+09:00",
+  "updated_at": "2026-12-27T06:38:24+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-27T05:40:09+09:00",
+      "updated_at": "2026-12-27T06:38:20+09:00",
       "entries": [
         {
           "rank": 19,
@@ -65,7 +65,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-27T05:40:10+09:00",
+      "updated_at": "2026-12-27T06:38:21+09:00",
       "entries": [
         {
           "rank": 50,
@@ -85,30 +85,31 @@
           ]
         },
         {
-          "rank": 83,
-          "change": "up",
-          "delta": 2,
+          "rank": 84,
+          "change": "down",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 85,
+          "previous_rank": 83,
           "history": [
             84,
             84,
             85,
-            83
+            83,
+            84
           ]
         },
         {
-          "rank": 89,
-          "change": "down",
+          "rank": 87,
+          "change": "up",
           "delta": 2,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 87,
+          "previous_rank": 89,
           "history": [
             92,
             90,
@@ -117,7 +118,8 @@
             89,
             88,
             87,
-            89
+            89,
+            87
           ]
         }
       ]
@@ -126,7 +128,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-27T05:40:12+09:00",
+      "updated_at": "2026-12-27T06:38:22+09:00",
       "entries": [
         {
           "rank": 39,
@@ -187,7 +189,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-27T05:40:13+09:00",
+      "updated_at": "2026-12-27T06:38:23+09:00",
       "entries": [
         {
           "rank": 20,
@@ -237,7 +239,7 @@
       "id": "bugs",
       "name": "Bugs",
       "source": "https://music.bugs.co.kr/chart",
-      "updated_at": "2026-12-27T05:40:14+09:00",
+      "updated_at": "2026-12-27T06:38:24+09:00",
       "entries": [
         {
           "rank": 25,
