@@ -12,7 +12,7 @@ class QuotaPlanTest(unittest.TestCase):
 
     def test_every_job_is_counted_once_per_day(self):
         self.assertEqual(set(quota_plan.JOBS), {
-            "radar", "uploads", "search", "backfill", "fast_uploads", "rss_fallback",
+            "radar", "websub", "uploads", "search", "backfill", "fast_uploads", "rss_fallback",
             "duration", "playlists", "pending", "pending_hourly", "repair", "event_audit", "mv_views",
         })
         for name, job in quota_plan.JOBS.items():

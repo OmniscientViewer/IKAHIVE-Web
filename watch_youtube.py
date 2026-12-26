@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import collector_queries
+import channel_registry
 import youtube_api
 from api_records import build_api_record
 from berriz_source import blocked_berriz_record, is_operator_channel
@@ -272,11 +273,13 @@ def fetch_feed(channel: dict) -> tuple[dict, list[dict]]:
             thumbnail_node = group.find("media:thumbnail", NS)
             if thumbnail_node is not None:
                 thumbnail = thumbnail_node.attrib.get("url")
-        if not video_id or title.lower() in UNAVAILABLE_TITLES:
+        owner_id = (entry.findtext("yt:channelId", default="", namespaces=NS) or "").strip()
+        if not video_id or owner_id != channel["channel_id"] or title.lower() in UNAVAILABLE_TITLES:
             continue
         entries.append(
             {
                 "video_id": video_id,
+                "owner_id": owner_id,
                 "title": title,
                 "published": published,
                 "description": description,
@@ -460,6 +463,10 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     channel = entry["channel"]
     details = (player or {}).get("details") or {}
     micro = (player or {}).get("micro") or {}
+    owner_id = details.get("channelId") or micro.get("externalChannelId") or entry.get("owner_id")
+    if owner_id != channel.get("channel_id") or not channel_registry.is_publishable(owner_id):
+        return None
+    source_kind = channel_registry.classify(owner_id)
     title = details.get("title") or entry["title"] or ""
     if not isinstance(title, str) or not title or title.lower() in UNAVAILABLE_TITLES:
         return None
@@ -485,7 +492,6 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
     if channel["kind"] == "berriz":
         # The feed is fetched by channel id, but the row is labelled Berriz LIVE
         # only if the video itself belongs to that same channel.
-        owner_id = details.get("channelId") or micro.get("externalChannelId")
         if owner_id and not is_operator_channel(owner_id):
             print(f"skip foreign berriz: {entry['video_id']} ({owner_id})", file=sys.stderr)
             return None
@@ -519,6 +525,7 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "channel_id": owner_id,
             }
         record["published_at"] = instant
+        record["source_kind"] = source_kind
         return "videos", record
 
     group = channel["group"]
@@ -552,6 +559,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
             "thumbnail_url": thumbnail,
             "group_live": group_live,
             "channel": channel_name,
+            "channel_id": owner_id,
+            "source_kind": source_kind,
         }
 
     record = {
@@ -571,6 +580,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
         "description": description if isinstance(description, str) else "",
         "description_hashtags": original_hashtags(title, description if isinstance(description, str) else ""),
         "channel": channel_name,
+        "channel_id": owner_id,
+        "source_kind": source_kind,
     }
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
