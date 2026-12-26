@@ -216,11 +216,47 @@
   animation: logo-twilight-shimmer 500ms ease-out;
 }
 
-/* Only the desktop main header: keep the mobile and player logos unchanged. */
+/* Only the desktop main header: keep the mobile and player logos unchanged.
+   An opaque, continuous background avoids a separate blurred compositing layer. */
+.pc-premium > header {
+  background: linear-gradient(180deg, #1e2432 0%, #11131f 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.pc-premium > header > div {
+  padding-block: 1.5rem 1.75rem;
+}
+
+.pc-premium .site-logo-stage {
+  width: min(100%, 32rem);
+  padding: 1.05rem 2.6rem 1.4rem;
+}
+
+.pc-premium .site-logo-stage .site-logo-orbit,
+.pc-premium .site-logo-stage .site-logo-starlight {
+  width: min(96vw, 32rem);
+  height: 10.8rem;
+}
+
+.pc-premium .site-logo-stage .site-logo-copy {
+  background: transparent;
+  filter: none;
+}
+
+.pc-premium .site-logo-stage .site-logo-sub {
+  margin-top: 0.5rem;
+  font-size: 13px;
+}
+
 .pc-premium .site-logo-stage .site-logo-wordmark,
 .pc-premium .site-logo-stage:hover .site-logo-wordmark {
   background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
   color: #ffffff;
+  font-size: clamp(1.85rem, 4.8vw, 2.8rem);
   font-weight: 800 !important;
   -webkit-text-stroke: 0.5px #d1d5db;
   text-shadow: none;
