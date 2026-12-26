@@ -226,28 +226,29 @@
 }
 
 .pc-premium > header > div {
-  padding-block: 1.5rem 1.75rem;
+  padding-block: 0.75rem 0.85rem;
 }
 
 .pc-premium .site-logo-stage {
-  width: min(100%, 32rem);
-  padding: 1.05rem 2.6rem 1.4rem;
+  width: min(100%, 26rem);
+  padding: 0.45rem 1.6rem 0.55rem;
 }
 
 .pc-premium .site-logo-stage .site-logo-orbit,
 .pc-premium .site-logo-stage .site-logo-starlight {
-  width: min(96vw, 32rem);
-  height: 10.8rem;
+  width: min(96vw, 26rem);
+  height: 6.5rem;
 }
 
 .pc-premium .site-logo-stage .site-logo-copy {
+  padding-block: 0.15rem 0.1rem;
   background: transparent;
   filter: none;
 }
 
 .pc-premium .site-logo-stage .site-logo-sub {
-  margin-top: 0.5rem;
-  font-size: 13px;
+  margin-top: 0.25rem;
+  font-size: 12px;
 }
 
 .pc-premium .site-logo-stage .site-logo-wordmark,
@@ -256,7 +257,7 @@
   -webkit-background-clip: border-box;
   background-clip: border-box;
   color: #ffffff;
-  font-size: clamp(1.85rem, 4.8vw, 2.8rem);
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
   font-weight: 800 !important;
   -webkit-text-stroke: 0.5px #d1d5db;
   text-shadow: none;

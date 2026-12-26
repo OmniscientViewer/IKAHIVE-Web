@@ -162,7 +162,7 @@ test("desktop header wordmark is crisp without changing mobile or player brandin
   assert.match(gallery, /const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;/);
   const rule = css.match(/\.pc-premium \.site-logo-stage \.site-logo-wordmark,\s*\.pc-premium \.site-logo-stage:hover \.site-logo-wordmark \{([^}]+)\}/);
   assert.ok(rule, "desktop-only header wordmark rule missing");
-  for (const declaration of ["background: none;", "background-clip: border-box;", "color: #ffffff;", "font-size: clamp(1.85rem, 4.8vw, 2.8rem);", "-webkit-text-stroke: 0.5px #d1d5db;", "filter: none;", "animation: none;"]) {
+  for (const declaration of ["background: none;", "background-clip: border-box;", "color: #ffffff;", "font-size: clamp(1.65rem, 4vw, 2.3rem);", "-webkit-text-stroke: 0.5px #d1d5db;", "filter: none;", "animation: none;"]) {
     assert.ok(rule[1].includes(declaration), declaration);
   }
   assert.match(css, /\.mobile-logo-wordmark \{[^}]*filter: drop-shadow/);
@@ -175,7 +175,7 @@ test("PC header keeps a compact logo composition and no backdrop blur", () => {
   assert.ok(header, "PC-only header rule missing");
   assert.match(header[1], /background: linear-gradient\(180deg, #1e2432 0%, #11131f 100%\)/);
   assert.match(header[1], /backdrop-filter: none;/);
-  assert.match(css, /\.pc-premium > header > div \{[^}]*padding-block: 1.5rem 1.75rem;/);
-  assert.match(css, /\.pc-premium \.site-logo-stage \{[^}]*width: min\(100%, 32rem\);/);
-  assert.match(css, /\.pc-premium \.site-logo-stage \.site-logo-starlight \{[^}]*height: 10.8rem;/);
+  assert.match(css, /\.pc-premium > header > div \{[^}]*padding-block: 0.75rem 0.85rem;/);
+  assert.match(css, /\.pc-premium \.site-logo-stage \{[^}]*width: min\(100%, 26rem\);/);
+  assert.match(css, /\.pc-premium \.site-logo-stage \.site-logo-starlight \{[^}]*height: 6.5rem;/);
 });
