@@ -1,0 +1,45 @@
+name: Stage verified Android Prod71 download
+on:
+  push:
+    branches: ['release/stage-prod71-download']
+permissions:
+  contents: write
+jobs:
+  assemble-download:
+    if: github.ref == 'refs/heads/release/stage-prod71-download'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reassemble and validate the signed, byte-identical APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '3e18314380c8d04441f3f0211258986ccaecabe6'
+          test -s staging/prod71/part-1.bin
+          test -s staging/prod71/part-2.bin
+          apk="$RUNNER_TEMP/IKAHIVE-Android-1.0.0.apk"
+          cat staging/prod71/part-1.bin staging/prod71/part-2.bin > "$apk"
+          test "$(stat -c %s "$apk")" = '12680990'
+          printf '%s  %s\n' '475cfee6b2158bcfab3032e76791acfa739bd4f99461081b41ddf1856359f9da' "$apk" | sha256sum -c -
+          unzip -tq "$apk"
+          release="$RUNNER_TEMP/prod71-release"
+          git worktree add -b 'release/prod71-download' "$release" '3e18314380c8d04441f3f0211258986ccaecabe6'
+          cp "$apk" "$release/public/downloads/IKAHIVE-Android-1.0.0.apk"
+          cp staging/prod71/app-release.json "$release/data/app-release.json"
+          cp staging/prod71/app-release.sha256 "$release/public/downloads/IKAHIVE-Android-1.0.0.apk.sha256"
+          cd "$release"
+          (cd public/downloads && sha256sum -c IKAHIVE-Android-1.0.0.apk.sha256)
+          node --test tests/app-release.test.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/app-release.json public/downloads/IKAHIVE-Android-1.0.0.apk public/downloads/IKAHIVE-Android-1.0.0.apk.sha256
+          git diff --cached --stat
+          git commit -m 'Publish verified Prod71 Android download candidate'
+          test "$(git rev-parse HEAD^)" = '3e18314380c8d04441f3f0211258986ccaecabe6'
+          git push origin HEAD:refs/heads/release/prod71-download
