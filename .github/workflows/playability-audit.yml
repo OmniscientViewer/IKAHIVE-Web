@@ -5,6 +5,8 @@ name: Playability audit
 # records the answer. Nothing here runs on a schedule: the daily collector already
 # spends the quota, and a second automatic consumer would compete with it.
 on:
+  push:
+    branches: ['audit/playability']
   workflow_dispatch:
     inputs:
       apply:
@@ -53,9 +55,17 @@ jobs:
         run: |
           python scripts/verify_playability.py \
             --ids "${{ inputs.ids }}" \
-            --limit "${{ inputs.limit }}" \
-            --max-requests "${{ inputs.max_requests }}" \
+            --limit "${{ inputs.limit || '0' }}" \
+            --max-requests "${{ inputs.max_requests || '140' }}" \
             ${{ inputs.apply && '--apply' || '--report-only' }}
+
+      - name: Keep the audit report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playability-report
+          path: data/playability.json
+          if-no-files-found: warn
 
       - name: Rebuild the derived files
         if: ${{ inputs.apply }}
