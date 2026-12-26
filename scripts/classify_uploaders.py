@@ -4,7 +4,9 @@
 the three source files and does four things:
 
 * every row gets the verified ``channel_id`` and ``channel`` it was published
-  under, plus ``source_kind`` (``official`` or ``external``);
+  under, plus ``source_kind`` (``official`` or ``external``) and
+  ``publisher_kind`` (artist, agency, label, member, archive, other-artist or
+  external);
 * a row published by a broadcaster, show, magazine, brand or distributor keeps its
   place but takes that publisher as its ``category``, so no shelf calls it official;
 * a row from a fan edit, an impostor, another artist, or a channel nobody has
@@ -121,6 +123,10 @@ def main(argv: list[str] | None = None) -> int:
             if channel:
                 row["channel"] = channel
             row["source_kind"] = kind
+            # How the channel is official (artist, agency, label, member, archive,
+            # other-artist) or "external". The apps read this instead of guessing
+            # from the channel name.
+            row["publisher_kind"] = registry.publisher_kind(channel_id)
             bucket = normalize_shorts_bucket(row, kind)
             if bucket:
                 report[f"{name}:shorts_bucket"] += 1

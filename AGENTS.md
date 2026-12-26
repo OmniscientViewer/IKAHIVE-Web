@@ -66,6 +66,17 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 - 새 채널을 추가할 때는 `data/uploader-audit.json`의 실제 채널 제목을 확인하고, 팬 채널·사칭·다른 아티스트는 `QUARANTINED_CHANNELS`에 둔다. 격리된 행은 채널을 등록하면 `classify_uploaders.py --apply`로 되살아난다.
 - 지켜야 할 계약: `test_channel_registry.py` (공개 행의 업로더, 격리 누출, 수집기 게이트).
 
+## 영상 관련성도 함께 증명해야 공개한다
+
+업로더가 공식이어도 그 영상이 이 아카이브의 그룹에 관한 것인지는 별개다. 방송국은 자기 편성표의 모든 가수를 올리고, 소속사는 관리하는 모든 팀의 영상을 올린다. 그래서 `relevance.py`가 행마다 근거를 다시 확인한다.
+
+- 통과 근거는 행 자체에 있어야 한다: 제목·해시태그의 그룹 표기, 제목의 멤버 이름, 설명의 멤버 이름, 또는 이전 검증에서 남은 멤버 태그. `스타쉽`/`STARSHIP` 표기는 소속사 이름이므로 두 그룹 근거로 쓰지 않는다.
+- 여러 팀이 올라오는 공식 채널(`publisher_kind`가 `agency`·`distributor`)은 채널 자체를 근거로 인정하지 않는다. 아티스트·멤버·아카이브·다른 아티스트 채널만 자기 카탈로그를 근거로 삼는다.
+- 첫 해시태그가 같은 회차는 시리즈로 보고, 그 시리즈의 다른 행이 증명한 사실을 재사용한다. 시리즈 근거는 공개 여부만 정하고 그룹 지정에는 쓰지 않는다(같은 프로그램이라도 회차마다 출연진이 다르다).
+- 근거가 없는 행은 삭제하지 않고 `data/quarantine.json`으로 옮긴다. `scripts/fix_classification.py`가 그룹·멤버·격리를 한 번에 정리하고, 손으로 읽어야 하는 예외는 `data/relevance-review.json`에 이유와 함께 남긴다.
+- `scripts/verify_relevance.py`가 공개 행 전체를 검사하며, `web-validation.yml`이 이를 실패 조건으로 삼는다. `test_relevance.py`가 규칙을 고정한다.
+- `publisher_kind`는 `channel_registry.publisher_kind()`가 정하고 `classify_uploaders.py`가 행에 기록한다(`artist`·`agency`·`label`·`member`·`archive`·`other-artist`·`distributor`·`external`). 앱은 이 값을 읽어 "Official" 표시를 정하며, 이름으로 추정하지 않는다.
+
 ## 공식 업데이트 노트 규칙 (누적 관리)
 
 업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·

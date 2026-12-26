@@ -28,6 +28,9 @@ from collect_predebut import (
     shorts_bucket_for,
     snapshot_existing,
 )
+import channel_registry
+import quarantine
+import relevance
 from crosscheck import apply_crosscheck
 from era_tags import apply_era_tags
 from member_detect import format_members, merge_members
@@ -42,11 +45,6 @@ YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
 CATALOG_PATH = ROOT / "catalog.json"
 REPORT_PATH = ROOT / "izone_shorts_collect_report.json"
 
-HIDDEN_CHANNEL = re.compile(r"전지적시청자의시점|omniscient", re.IGNORECASE)
-FAN_CHANNEL = re.compile(
-    r"forever|craze|topic|입덕|영원|형선고|블루지니|wizone|pd48|1분아이즈원|라이브클립|모든것|아이즈원쇼|아이즈원&|팬",
-    re.IGNORECASE,
-)
 UNOFFICIAL = re.compile(
     r"비공식|unofficial|fan\s*made|팬메이드|교차편집|stage mix|교차\s*편집|"
     r"color coded|가사 영상|lyrics video|reaction|리액션",
@@ -55,26 +53,6 @@ UNOFFICIAL = re.compile(
 PRODUCE_X = re.compile(r"PRODUCE\s*X\s*101|프로듀스\s*X", re.IGNORECASE)
 YUJIN = re.compile(r"안유진|AN\s*YU\s*JIN|ANYUJIN", re.IGNORECASE)
 WONYOUNG = re.compile(r"장원영|JANG\s*WON\s*YOUNG|JANGWONYOUNG|WONYOUNG", re.IGNORECASE)
-STRICT_OFFICIAL = (
-    "official iz*one",
-    "iz*one",
-    "mnet",
-    "m2",
-    "kbs",
-    "sbs",
-    "mbc",
-    "jtbc",
-    "tvn",
-    "starship",
-    "스타쉽",
-    "1thek",
-    "원더케이",
-    "studio choom",
-    "스튜디오 춤",
-    "dingo",
-    "딩고",
-    "kcon",
-)
 
 SHORTS_TABS = (
     "https://www.youtube.com/@officialIZONE/shorts",
@@ -116,14 +94,6 @@ CHANNEL_SEARCHES = (
 )
 
 
-def official_channel(channel: str) -> bool:
-    lowered = re.sub(r"\s+", " ", (channel or "").strip().lower())
-    if not lowered or HIDDEN_CHANNEL.search(lowered) or FAN_CHANNEL.search(lowered):
-        return False
-    if lowered in {"iz*one", "izone", "아이즈원", "official iz*one"}:
-        return True
-    return any(token in lowered for token in STRICT_OFFICIAL)
-
 
 def yujin_or_wonyoung(text: str) -> list[str]:
     found: list[str] = []
@@ -134,16 +104,17 @@ def yujin_or_wonyoung(text: str) -> list[str]:
     return found
 
 
-def featured_members(title: str, description: str, channel: str) -> list[str]:
+def featured_members(title: str, description: str, channel_id: str) -> list[str]:
     named = yujin_or_wonyoung(f"{title}\n{description}")
     if named:
         return named
     if other_member_solo(title, description):
         return []
-    lowered = (channel or "").lower()
-    official_izone = lowered in {"iz*one", "izone", "아이즈원", "official iz*one"} or "official iz" in lowered
-    if official_izone and not any(name.lower() in (title or "").lower() for name in OTHER_IZONE):
-        return ["안유진", "장원영"]
+    # Only the group's own channel may stand in for a cast list; a broadcaster's
+    # show is not evidence that these two members were the ones on camera.
+    if channel_registry.publisher_kind(channel_id) == "other-artist":
+        if not any(name.lower() in (title or "").lower() for name in OTHER_IZONE):
+            return ["안유진", "장원영"]
     return []
 
 
@@ -198,14 +169,23 @@ def build_short_record(candidate: dict, player: dict | None, probe: dict) -> dic
     if not isinstance(description, str):
         description = str(candidate.get("description") or "")
     channel = str(details.get("author") or micro.get("ownerChannelName") or candidate.get("channel") or "")
+    channel_id = str(details.get("channelId") or micro.get("channelId") or "").strip()
     published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or "")
     if not published or not channel or not title:
         return None
     if published >= "2021-12-01":
         return None
-    if UNOFFICIAL.search(title) or PRODUCE_X.search(title) or not official_channel(channel):
+    if UNOFFICIAL.search(title) or PRODUCE_X.search(title):
         return None
-    members = featured_members(title, description, channel)
+    if not channel_id:
+        quarantine.hold_video(video_id, "업로더 채널 id를 확인할 수 없음", channel=channel,
+                              source="izone-shorts", title=title)
+        return None
+    if not channel_registry.is_publishable(channel_id):
+        quarantine.hold_video(video_id, channel_registry.quarantine_reason(channel_id),
+                              channel_id=channel_id, channel=channel, source="izone-shorts", title=title)
+        return None
+    members = featured_members(title, description, channel_id)
     if not members:
         return None
     if other_member_solo(title, description) and not yujin_or_wonyoung(f"{title}\n{description}"):
@@ -216,9 +196,11 @@ def build_short_record(candidate: dict, player: dict | None, probe: dict) -> dic
         "title": title,
         "member": format_members(merge_members(members)),
         "group": "IVE",
-        "category": channel,
+        "category": channel_registry.label_of(channel_id, channel) or channel,
         "channel": channel,
         "video_id": video_id,
+        "channel_id": channel_id,
+        "source_kind": channel_registry.classify(channel_id),
         "duration": None,
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,
@@ -227,6 +209,11 @@ def build_short_record(candidate: dict, player: dict | None, probe: dict) -> dic
         "shorts": True,
         "bucket": "Official",
     }
+    verdict = relevance.check(record)
+    if not verdict.relevant:
+        quarantine.hold_video(video_id, verdict.reason, channel_id=channel_id, channel=channel,
+                              source="izone-shorts", title=title, row=record)
+        return None
     apply_crosscheck(record, contents=True)
     raw_duration = details.get("lengthSeconds")
     if isinstance(raw_duration, str) and raw_duration.isdigit():

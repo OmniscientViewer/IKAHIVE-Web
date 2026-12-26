@@ -33,17 +33,17 @@ QUARANTINE = "quarantine"
 
 # channel_id -> (kind, group or None, label, handle)
 OFFICIAL_CHANNELS: dict[str, dict] = {
-    "UC-Fnix71vRP64WXeo0ikd0Q": {"group": "IVE", "label": "IVE", "handle": "@ivestarship"},
-    "UCaHwGJXFb28TekZMf7iFg5Q": {"group": "KiiiKiii", "label": "KiiiKiii", "handle": "@kiiikiii_starship"},
-    "UC_4Y1QqJr60C5Z7-eQWy-mw": {"group": "IVE", "label": "IVE - Topic", "handle": ""},
-    "UCfCiP0obFQZOB6fJqN-eF8A": {"group": "KiiiKiii", "label": "KiiiKiii - Topic", "handle": ""},
-    "UCuual7Iwv7s-hiZWsdyTqyg": {"group": "IVE", "label": "IVEVEVO", "handle": "@iveofficialvevo"},
-    "UCe_oTYByLWQYCUmgmOMU_xw": {"group": "IVE", "label": "official IZ*ONE", "handle": "@officializone"},
-    "UCYDmx2Sfpnaxg488yBpZIGg": {"group": None, "label": "STARSHIP", "handle": "@starship_official"},
-    "UCCy_q-N7F2FOIZ6ZggHIAKg": {"group": "IVE", "label": "Sony Music (Japan)", "handle": "@sonymusicjapan"},
-    "UC4ZF3-w9ENwXTczPPZG6fng": {"group": "IVE", "label": "따라해볼레이", "handle": "@follow_rei"},
-    "UCEfXdXf6rDt-X59JjrpeenA": {"group": "IVE", "label": "가을의 온도", "handle": "@gaeul_mood"},
-    "UCrc2h8rVQ8reval5l8bYzcw": {"group": None, "label": "전지적시청자의시점", "handle": "@omniscient_viewpoint"},
+    "UC-Fnix71vRP64WXeo0ikd0Q": {"group": "IVE", "label": "IVE", "handle": "@ivestarship", "kind": "artist"},
+    "UCaHwGJXFb28TekZMf7iFg5Q": {"group": "KiiiKiii", "label": "KiiiKiii", "handle": "@kiiikiii_starship", "kind": "artist"},
+    "UC_4Y1QqJr60C5Z7-eQWy-mw": {"group": "IVE", "label": "IVE - Topic", "handle": "", "kind": "label"},
+    "UCfCiP0obFQZOB6fJqN-eF8A": {"group": "KiiiKiii", "label": "KiiiKiii - Topic", "handle": "", "kind": "label"},
+    "UCuual7Iwv7s-hiZWsdyTqyg": {"group": "IVE", "label": "IVEVEVO", "handle": "@iveofficialvevo", "kind": "label"},
+    "UCe_oTYByLWQYCUmgmOMU_xw": {"group": "IVE", "label": "official IZ*ONE", "handle": "@officializone", "kind": "other-artist"},
+    "UCYDmx2Sfpnaxg488yBpZIGg": {"group": None, "label": "STARSHIP", "handle": "@starship_official", "kind": "agency"},
+    "UCCy_q-N7F2FOIZ6ZggHIAKg": {"group": "IVE", "label": "Sony Music (Japan)", "handle": "@sonymusicjapan", "kind": "distributor"},
+    "UC4ZF3-w9ENwXTczPPZG6fng": {"group": "IVE", "label": "따라해볼레이", "handle": "@follow_rei", "kind": "member"},
+    "UCEfXdXf6rDt-X59JjrpeenA": {"group": "IVE", "label": "가을의 온도", "handle": "@gaeul_mood", "kind": "member"},
+    "UCrc2h8rVQ8reval5l8bYzcw": {"group": None, "label": "전지적시청자의시점", "handle": "@omniscient_viewpoint", "kind": "archive"},
 }
 
 # Channels that carry many artists. They stay, they are just never official.
@@ -319,6 +319,14 @@ def label_of(channel_id: str | None, fallback: str = "") -> str:
     if entry:
         return entry["label"]
     return EXTERNAL_CHANNELS.get(key) or fallback
+
+
+def publisher_kind(channel_id: str | None) -> str:
+    """How an official channel is official: artist, agency, label, distributor, member, archive or other-artist."""
+    entry = OFFICIAL_CHANNELS.get((channel_id or "").strip())
+    if entry:
+        return str(entry.get("kind") or "artist")
+    return "external" if is_publishable(channel_id) else "blocked"
 
 
 def registry_size() -> dict[str, int]:
