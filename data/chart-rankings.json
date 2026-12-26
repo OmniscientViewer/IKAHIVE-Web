@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T06:38:24+09:00",
+  "updated_at": "2026-12-27T07:38:47+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-27T06:38:20+09:00",
+      "updated_at": "2026-12-27T07:38:43+09:00",
       "entries": [
         {
           "rank": 19,
@@ -40,9 +40,9 @@
           ]
         },
         {
-          "rank": 69,
-          "change": "same",
-          "delta": 0,
+          "rank": 68,
+          "change": "up",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -56,7 +56,8 @@
             77,
             79,
             85,
-            69
+            69,
+            68
           ]
         }
       ]
@@ -65,7 +66,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-27T06:38:21+09:00",
+      "updated_at": "2026-12-27T07:38:44+09:00",
       "entries": [
         {
           "rank": 50,
@@ -86,13 +87,13 @@
         },
         {
           "rank": 84,
-          "change": "down",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 83,
+          "previous_rank": 84,
           "history": [
             84,
             84,
@@ -103,13 +104,13 @@
         },
         {
           "rank": 87,
-          "change": "up",
-          "delta": 2,
+          "change": "same",
+          "delta": 0,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 89,
+          "previous_rank": 87,
           "history": [
             92,
             90,
@@ -128,7 +129,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-27T06:38:22+09:00",
+      "updated_at": "2026-12-27T07:38:46+09:00",
       "entries": [
         {
           "rank": 39,
@@ -189,7 +190,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-27T06:38:23+09:00",
+      "updated_at": "2026-12-27T07:38:46+09:00",
       "entries": [
         {
           "rank": 20,
