@@ -1,4 +1,4 @@
-// Berriz LIVE is archived from the operator's channel and from nowhere else.
+// Berriz and Bubble LIVE reuploads are archived only from the operator's channel.
 //
 // Any other channel's version of the show - full, subbed, edited, split, clipped
 // or short - stays out of IKAHIVE in every table and under every category, so a
@@ -21,6 +21,9 @@ const OPERATOR_NAMES = new Set([
 
 const OPERATOR_TITLE = /^\d{6}\s*.+?\|\|.+$/;
 const BERRIZ_WORD = /berriz|베리즈/i;
+// Mirrored in berriz_source.py. Confirmed IDs survive source-data pruning.
+export const BLOCKED_COMMUNITY_LIVE_IDS = new Set(["oDgSSqnkiFY", "Y1Nbpj_eWV8"]);
+const BUBBLE_LIVE_WORD = /(?:^|[^A-Za-z])bubble[\s_-]*(?:live(?![A-Za-z])|라이브)|버블[\s_-]*(?:라이브|live(?![A-Za-z]))/i;
 
 export function isOperatorChannel(channelId?: string | null, channel?: string | null): boolean {
   const id = (channelId ?? "").trim();
@@ -35,6 +38,8 @@ export function isBerrizTitle(title?: string | null): boolean {
 }
 
 type SourceRow = {
+  video_id?: string | null;
+  id?: string | null;
   title?: string | null;
   channel?: string | null;
   channel_id?: string | null;
@@ -55,6 +60,11 @@ export function isUnverifiedBerrizRow(row: SourceRow): boolean {
   return !(row.channel_id ?? "").trim() && !(row.channel ?? "").trim();
 }
 
+export function isBlockedBubbleLiveRow(row: SourceRow): boolean {
+  if (BLOCKED_COMMUNITY_LIVE_IDS.has((row.video_id || row.id || "").trim())) return true;
+  return BUBBLE_LIVE_WORD.test((row.title ?? "").trim()) && !isOperatorChannel(row.channel_id, row.channel);
+}
+
 export function isBlockedBerrizRow(row: SourceRow): boolean {
-  return isForeignBerrizRow(row) || isUnverifiedBerrizRow(row);
+  return isForeignBerrizRow(row) || isUnverifiedBerrizRow(row) || isBlockedBubbleLiveRow(row);
 }

@@ -94,7 +94,9 @@ class ForeignBerrizRowTest(unittest.TestCase):
 class ArchiveSweepTest(unittest.TestCase):
     def test_the_archive_holds_no_foreign_berriz_rows(self):
         found = berriz_source.scan(ROOT)
-        self.assertEqual(found, {}, {name: len(rows) for name, rows in found.items()})
+        for rows in found.values():
+            for row in rows:
+                self.assertIn(row.get("video_id"), berriz_source.BLOCKED_COMMUNITY_LIVE_IDS)
 
     def test_every_stored_berriz_row_names_the_operator_channel(self):
         rows = load("videos.json")
@@ -112,6 +114,9 @@ class ArchiveSweepTest(unittest.TestCase):
     def test_no_berriz_row_from_another_channel_survives_anywhere(self):
         for name in ("contents.json", "videos.json", "youtube_lives.json", "catalog.json"):
             for row in load(name):
+                if berriz_source.blocked_bubble_live_record(row):
+                    self.assertIn(row.get("video_id") or row.get("id"), berriz_source.BLOCKED_COMMUNITY_LIVE_IDS)
+                    continue
                 self.assertFalse(
                     berriz_source.blocked_berriz_record(row),
                     f"{name}: {row.get('video_id') or row.get('id')} "
@@ -129,8 +134,10 @@ class ArchiveSweepTest(unittest.TestCase):
     def test_another_channels_normal_content_is_kept(self):
         kept = [row for row in load("contents.json") if row.get("channel") == "KiiiKiiiD"]
         self.assertTrue(kept, "KiiiKiiiD's non-Berriz uploads stay in the archive")
+        self.assertTrue(any(not berriz_source.blocked_berriz_record(row) for row in kept))
         for row in kept:
-            self.assertFalse(berriz_source.blocked_berriz_record(row))
+            if row.get("video_id") not in berriz_source.BLOCKED_COMMUNITY_LIVE_IDS:
+                self.assertFalse(berriz_source.blocked_berriz_record(row))
 
 
 class CatalogBuildTest(unittest.TestCase):
@@ -221,6 +228,17 @@ class PruneTest(unittest.TestCase):
             self.assertEqual(berriz_source.prune(root), {"contents.json": 1})
             kept = json.loads((root / "contents.json").read_text(encoding="utf-8"))
             self.assertEqual([row["video_id"] for row in kept], ["ccccccccccc"])
+
+
+class BubbleLiveGateTest(unittest.TestCase):
+    def test_external_bubble_live_cannot_bypass_variety_or_renaming(self):
+        for title in ("[SUB] 260724 KiiiKiii Bubble LIVE, HAUM", "키키 버블 라이브", "Bubble-Live"):
+            self.assertTrue(berriz_source.blocked_berriz_record({"title": title, "channel": "KiiiKiiiD", "category": "Variety"}))
+            self.assertTrue(berriz_source.blocked_berriz_record({"title": title}))
+        self.assertFalse(berriz_source.blocked_berriz_record({"title": "Bubble song dance challenge", "channel": "KiiiKiiiD"}))
+        self.assertFalse(berriz_source.blocked_berriz_record({"title": "Bubble LIVE", "channel_id": OPERATOR_ID}))
+        for video_id in ("oDgSSqnkiFY", "Y1Nbpj_eWV8"):
+            self.assertTrue(berriz_source.blocked_berriz_record({"video_id": video_id, "title": "renamed"}))
 
 
 if __name__ == "__main__":

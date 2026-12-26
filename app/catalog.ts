@@ -176,7 +176,7 @@ export function loadCatalog(): CatalogItem[] {
   const filePath = path.join(process.cwd(), "catalog.json");
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CatalogItem[];
-    if (Array.isArray(parsed) && parsed.length > 0) return withPersonalContents(parsed);
+    if (Array.isArray(parsed) && parsed.length > 0) return withPersonalContents(parsed.filter(item => item.type === "notice" || !isBlockedBerrizRow(item)));
   } catch {
     /* fall back to the preserved archive files */
   }

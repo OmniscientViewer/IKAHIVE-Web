@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { BLOCKED_COMMUNITY_LIVE_IDS, isBlockedBubbleLiveRow } from "../app/berriz-source.ts";
 
 export const SOURCES = [
   ["youtube_lives", "youtube_lives.json"],
@@ -79,6 +80,21 @@ export function build(root) {
   const files = {};
   for (const [key, name] of SOURCES) files[key] = readJson(root, name);
   const excluded = excludedIds(root);
+  // The confirmed IDs must stay excluded even after the next source sweep prunes them.
+  for (const id of BLOCKED_COMMUNITY_LIVE_IDS) excluded.add(id);
+  const communityExcluded = new Set(BLOCKED_COMMUNITY_LIVE_IDS);
+  for (const key of ["youtube_lives", "videos", "contents"]) {
+    for (const row of files[key]) {
+      if (isBlockedBubbleLiveRow(row)) { communityExcluded.add(row.video_id); excluded.add(row.video_id); }
+    }
+  }
+  for (const key of ["youtube_lives", "videos", "contents"]) {
+    files[key] = files[key].filter(row => !communityExcluded.has(row.video_id));
+  }
+  const links = files.shorts_originals?.links;
+  if (links && typeof links === "object") {
+    files.shorts_originals = { ...files.shorts_originals, links: Object.fromEntries(Object.entries(links).filter(([id, link]) => !communityExcluded.has(id) && !communityExcluded.has(link?.video_id))) };
+  }
   const { problems, warnings } = validate(files, excluded);
   if (problems.length) throw new Error(`app snapshot rejected (${problems.length}):\n  ${problems.slice(0, 20).join("\n  ")}`);
   for (const warning of warnings) console.warn(`warning: ${warning}`);
