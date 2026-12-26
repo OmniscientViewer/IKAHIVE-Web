@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { cache } from "react";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { validVersion } from "./live-content";
 import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
@@ -138,11 +141,19 @@ export default async function HomePage({
   const initialTab = tabFromParams(params.tab);
   const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives, ...notices]);
   const releaseNotes = loadReleaseNotes();
+  // The generated build manifest is the starting version, not a dependency on
+  // a successful network check. Development builds may not have it yet.
+  let bundledVersion;
+  try {
+    const value: unknown = JSON.parse(readFileSync(path.join(process.cwd(), "public/app-version.json"), "utf8"));
+    if (validVersion(value)) bundledVersion = value;
+  } catch {}
 
   return (
     <>
       <SyncRefresh version={process.env.VERCEL_GIT_COMMIT_SHA || "local"} />
       <GalleryLoader
+        bundledVersion={bundledVersion}
         videos={videos}
         contentsTransport={packArchiveContents(contents)}
         youtubeLives={youtubeLives}
