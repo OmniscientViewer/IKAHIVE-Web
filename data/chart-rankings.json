@@ -1,50 +1,51 @@
 {
-  "updated_at": "2026-12-26T11:51:14+09:00",
+  "updated_at": "2026-12-26T12:49:59+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-26T11:51:10+09:00",
+      "updated_at": "2026-12-26T12:49:55+09:00",
       "entries": [
         {
           "rank": 22,
-          "change": "up",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 23,
+          "previous_rank": 22,
           "history": [
             23,
             22
           ]
         },
         {
-          "rank": 82,
+          "rank": 77,
           "change": "up",
-          "delta": 7,
+          "delta": 5,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 89,
+          "previous_rank": 82,
           "history": [
             89,
-            82
+            82,
+            77
           ]
         },
         {
           "rank": 83,
-          "change": "up",
-          "delta": 5,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 88,
+          "previous_rank": 83,
           "history": [
             88,
             83
@@ -56,20 +57,35 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-26T11:51:11+09:00",
+      "updated_at": "2026-12-26T12:49:56+09:00",
       "entries": [
         {
-          "rank": 60,
+          "rank": 58,
           "change": "up",
-          "delta": 4,
+          "delta": 2,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 64,
+          "previous_rank": 60,
           "history": [
             64,
-            60
+            60,
+            58
+          ]
+        },
+        {
+          "rank": 98,
+          "change": "new",
+          "delta": 0,
+          "title": "BANG BANG",
+          "artist": "IVE",
+          "group": "IVE",
+          "artist_verified": true,
+          "previous_rank": 98,
+          "history": [
+            98,
+            98
           ]
         }
       ]
@@ -78,7 +94,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-26T11:51:12+09:00",
+      "updated_at": "2026-12-26T12:49:57+09:00",
       "entries": [
         {
           "rank": 39,
@@ -139,7 +155,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-26T11:51:13+09:00",
+      "updated_at": "2026-12-26T12:49:58+09:00",
       "entries": [
         {
           "rank": 20,
