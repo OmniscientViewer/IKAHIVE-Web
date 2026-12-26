@@ -274,7 +274,7 @@ export const IkahiveUniversalPlayer = forwardRef<
         />
         {playbackError !== null ? (
           <div role="alert" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/90 p-4 text-center text-sm text-white">
-            <p>{playbackError === 100 ? "영상을 찾을 수 없습니다." : "영상을 재생할 수 없습니다."}</p>
+            <p>{playbackError === 100 ? "영상을 찾을 수 없습니다." : "영상을 재생할 수 없습니다."}{` (오류 ${playbackError})`}</p>
             <div className="flex flex-wrap justify-center gap-2">
               <button type="button" className="rounded-full border border-white/30 px-4 py-2" onClick={() => { setPlaybackError(null); lastStateRef.current = -1; setJump(prev => ({ videoId, start: Math.max(0, Math.floor(timeRef.current)), nonce: (prev?.nonce ?? 0) + 1 })); }}>다시 시도</button>
               {RECOVERABLE_PLAYBACK_ERRORS.has(playbackError) ? (
