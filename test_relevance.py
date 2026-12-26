@@ -201,3 +201,54 @@ class IngestGateTest(unittest.TestCase):
                            description="아이브와 함께하는 펩시"))
         self.assertIsNotNone(record)
         self.assertIn("IVE", record["group"])
+
+
+class DeviceReportTest(unittest.TestCase):
+    """The five rows the Galaxy S23+ run surfaced, as a fixed contract."""
+
+    FAN_BUBBLE = "UCCAWHeiy1vOexwlLVz_lHWw"
+
+    def rows(self):
+        data = {}
+        for name in ("contents.json", "videos.json", "youtube_lives.json"):
+            for row in json.loads((ROOT / name).read_text(encoding="utf-8")):
+                data[row["video_id"]] = row
+        return data
+
+    def held(self):
+        payload = json.loads((ROOT / "data" / "quarantine.json").read_text(encoding="utf-8"))
+        return {item["video_id"]: item for item in payload["items"]}
+
+    def test_the_2016_word_game_and_the_multitap_clip_are_held(self):
+        rows, held = self.rows(), self.held()
+        for video_id in ("VFR8f2mo6jk", "-bPGTJWeoUo"):
+            self.assertNotIn(video_id, rows)
+            self.assertIn(video_id, held)
+            self.assertTrue(held[video_id]["reason"].strip())
+
+    def test_paid_bubble_reuploads_are_held(self):
+        rows, held = self.rows(), self.held()
+        for video_id in ("oDgSSqnkiFY", "Y1Nbpj_eWV8"):
+            self.assertNotIn(video_id, rows, "a paid Bubble LIVE repost must not be listed")
+            self.assertIn(video_id, held)
+
+    def test_the_reupload_channel_is_quarantined_with_its_own_reason(self):
+        self.assertEqual(channel_registry.classify(self.FAN_BUBBLE), channel_registry.QUARANTINE)
+        self.assertIn("재업로드", channel_registry.quarantine_reason(self.FAN_BUBBLE))
+
+    def test_a_paid_live_repost_is_refused_on_any_outside_channel(self):
+        verdict = relevance.check(row(channel_id=KBS_KPOP, channel="KBS Kpop",
+                                     title="[SUB] 260724 KiiiKiii Bubble LIVE, HAUM"))
+        self.assertFalse(verdict.relevant)
+        self.assertIn("Bubble", verdict.reason)
+
+    def test_ordinary_broadcast_mention_of_a_paid_ad_is_kept(self):
+        verdict = relevance.check(row(channel_id=KBS_KPOP, channel="KBS Kpop",
+                                     title="키키의 이름으로 매점가요 랭킹을 접수하겠다 #유료광고포함 #인기가요"))
+        self.assertTrue(verdict.relevant)
+
+    def test_the_mirotic_broadcast_clips_are_still_archived(self):
+        rows = self.rows()
+        for video_id in ("Eb7LfphXmgc", "WHBO5jQANlc"):
+            self.assertIn(video_id, rows, "a broadcaster clip is archived, not dropped")
+            self.assertEqual(rows[video_id]["source_kind"], channel_registry.EXTERNAL)

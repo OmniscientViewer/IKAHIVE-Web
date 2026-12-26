@@ -1,0 +1,83 @@
+name: Playability audit
+
+# Manual only. Asks the YouTube Data API what the official player can do with each
+# row - public, unlisted, private, deleted, embeddable, blocked in Korea - and
+# records the answer. Nothing here runs on a schedule: the daily collector already
+# spends the quota, and a second automatic consumer would compete with it.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Write the archive (hold private/deleted rows, mark youtube_only)"
+        type: boolean
+        default: false
+      ids:
+        description: "Comma separated ids instead of the whole archive"
+        type: string
+        default: ""
+      limit:
+        description: "Check at most this many rows (0 = all)"
+        type: string
+        default: "0"
+      max_requests:
+        description: "API request budget (50 ids each)"
+        type: string
+        default: "140"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: playability-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the daily quota plan fits the free tier
+        run: python quota_plan.py --check
+
+      - name: Ask the Data API about playback
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python scripts/verify_playability.py \
+            --ids "${{ inputs.ids }}" \
+            --limit "${{ inputs.limit }}" \
+            --max-requests "${{ inputs.max_requests }}" \
+            ${{ inputs.apply && '--apply' || '--report-only' }}
+
+      - name: Rebuild the derived files
+        if: ${{ inputs.apply }}
+        run: |
+          python unified.py
+          python keyword_dictionary.py --apply
+          npm run data:status || true
+
+      - name: Commit the audit
+        if: ${{ inputs.apply }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contents.json videos.json youtube_lives.json catalog.json data/playability.json data/quarantine.json data/keyword-dictionary.json data/release-notes.json
+          if git diff --cached --quiet; then
+            echo "Nothing to record."
+            exit 0
+          fi
+          git commit -m "Record what the Data API says about playback"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1

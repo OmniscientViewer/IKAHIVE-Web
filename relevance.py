@@ -43,6 +43,13 @@ MULTI_ACT_KINDS = frozenset({"agency", "distributor"})
 # group itself stay even though the identity pipeline only knows IVE and KiiiKiii.
 IZONE_RE = re.compile(r"iz\s*\*?\s*one|izone|아이즈원|アイズワン", re.IGNORECASE)
 
+# Paid subscription platforms (Bubble, FROMM, Weverse DM) publish to the fan who
+# pays, not to YouTube. A clip whose title stamps the paid live's date (260724) and
+# names the member is a re-upload of something the archive must not redistribute.
+PAID_PLATFORM_RE = re.compile(r"\bbubble\b|버블\s*(?:live|라이브)|fromm|프롬\s*(?:라이브|메시지)|weverse\s*dm", re.IGNORECASE)
+DATE_STAMP_RE = re.compile(r"(?<!\d)\d{6}(?!\d)")
+MEMBER_WORD_RE = re.compile(r"지유|이솔|수이|하음|키야")
+
 # Only names that cannot also be an ordinary word are treated as cast proof in a
 # title; 가을 (autumn) and 레이 (a loanword) need the group name beside them.
 DISTINCT_MEMBERS = ("안유진", "장원영")
@@ -83,6 +90,15 @@ def named_groups(row: dict) -> set[str]:
     a cast list or a description can only add.
     """
     return direct_groups(str(row.get("title") or "")) | direct_groups(row_tags(row))
+
+
+def paid_content_rip(row: dict) -> bool:
+    """A paid live (Bubble/FROMM/Weverse DM) reposted by an outside channel."""
+    title = str(row.get("title") or "")
+    if not (PAID_PLATFORM_RE.search(title) and DATE_STAMP_RE.search(title)):
+        return False
+    named = direct_groups(title) or MEMBER_WORD_RE.search(title) or member_names(title)
+    return bool(named)
 
 
 def row_tags(row: dict) -> str:
@@ -159,6 +175,8 @@ def check(row: dict, series: dict[str, set[str]] | None = None) -> Verdict:
         return Verdict(True, STRONG, (), "official channel publishes its own work")
     if kind not in (channel_registry.OFFICIAL, channel_registry.EXTERNAL):
         return Verdict(False, NONE, (), "channel is not approved for publication")
+    if kind == channel_registry.EXTERNAL and paid_content_rip(row):
+        return Verdict(False, NONE, (), "유료 구독 콘텐츠(Bubble/FROMM/Weverse DM)를 재업로드한 영상")
     verdict = evidence(row)
     if verdict.relevant:
         return verdict

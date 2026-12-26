@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 import berriz_source
+import channel_registry
 import unified
 
 ROOT = Path(__file__).resolve().parent
@@ -126,11 +127,13 @@ class ArchiveSweepTest(unittest.TestCase):
             stored = {row.get("video_id") or row.get("id") for row in load(name)}
             self.assertEqual(ids & stored, set(), name)
 
-    def test_another_channels_normal_content_is_kept(self):
+    def test_a_reupload_channel_is_held_whole(self):
+        # The channel also reposted official showcase streams and paid Bubble
+        # lives, so the id is quarantined rather than judged title by title.
         kept = [row for row in load("contents.json") if row.get("channel") == "KiiiKiiiD"]
-        self.assertTrue(kept, "KiiiKiiiD's non-Berriz uploads stay in the archive")
-        for row in kept:
-            self.assertFalse(berriz_source.blocked_berriz_record(row))
+        self.assertEqual(kept, [], "no KiiiKiiiD re-upload is published")
+        self.assertEqual(channel_registry.classify("UCCAWHeiy1vOexwlLVz_lHWw"),
+                         channel_registry.QUARANTINE)
 
 
 class CatalogBuildTest(unittest.TestCase):

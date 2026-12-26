@@ -111,9 +111,6 @@ EXTERNAL_CHANNELS: dict[str, str] = {
     "UCUyfkq9e9ZfPzxOW5WQ9rzQ": "MMTG 문명특급",
     # web shows, radio and press
     "UC64aGo-8uz1dndBAB3VtL2w": "집대성",
-    # Kept by an earlier review: only its Berriz re-uploads are blocked, its own
-    # cuts stay (see tests/berriz-source.test.mjs).
-    "UCCAWHeiy1vOexwlLVz_lHWw": "KiiiKiiiD",
     "UCRMA_Nb5VF-YoWApSVeXPVA": "디글 클래식 :Diggle Classic",
     "UCwx6n_4OcLgzAGdty0RWCoA": "워크맨-Workman",
     "UCDIB1DOwPPe58M2fHPyVVDA": "올스",
@@ -281,6 +278,7 @@ QUARANTINED_CHANNELS: dict[str, str] = {
     "UCZvCP6sWj75MwpUP4LVtpNw": "다른 아티스트 (MONSTA X)",
     "UC98Dpw8CHzoPuEYbL9SnXWQ": "다른 아티스트 (M:USB)",
     "UC4Jxwum4U7lwpgdyPX0NvvA": "다른 아티스트 (IDID)",
+    "UCCAWHeiy1vOexwlLVz_lHWw": "팬 재업로드 (@kiiikiiid): 공식 쇼케이스와 유료 Bubble LIVE 재업로드",
 }
 
 

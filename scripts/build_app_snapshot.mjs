@@ -22,6 +22,29 @@ export function readJson(root, name) {
   return JSON.parse(readFileSync(path.join(root, name), "utf8"));
 }
 
+function heldIds(root) {
+  try {
+    const payload = readJson(root, "data/quarantine.json");
+    const items = Array.isArray(payload) ? payload : payload.items || [];
+    return items.map(item => String(item.video_id)).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+// Which deployment produced this file. A preview build is the beta channel: the
+// beta app refuses anything else, so production data can never replace it.
+export function channelOf(env = process.env) {
+  const forced = String(env.IKAHIVE_CHANNEL || "").trim();
+  if (forced === "beta" || forced === "production") return forced;
+  return String(env.VERCEL_ENV || "").trim() === "preview" ? "beta" : "production";
+}
+
+export function commitOf(env = process.env) {
+  const sha = String(env.VERCEL_GIT_COMMIT_SHA || env.GIT_COMMIT || env.IKAHIVE_SOURCE_COMMIT || "").trim();
+  return /^[a-f0-9]{40}$/i.test(sha) ? sha.toLowerCase() : "";
+}
+
 function excludedIds(root) {
   const trail = readJson(root, "data/identity-excluded.json");
   const items = Array.isArray(trail) ? trail : trail.items || [];
@@ -68,6 +91,10 @@ export function validate(files, excluded) {
   return { problems, warnings };
 }
 
+export function contentHashOf(files) {
+  return createHash("sha256").update(JSON.stringify(files)).digest("hex");
+}
+
 export function versionOf(files, excluded = []) {
   const hash = createHash("sha256");
   for (const [key] of SOURCES) hash.update(key).update("\u0000").update(JSON.stringify(files[key] ?? null)).update("\u0000");
@@ -91,9 +118,15 @@ export function build(root) {
   return {
     schema: 1,
     version: versionOf(files, excluded),
+    channel: channelOf(),
+    sourceCommit: commitOf(),
+    contentHash: contentHashOf(files),
     // The app keeps rows an upstream drops, so a refused row has to be named
     // explicitly or it would survive in the installed archive forever.
     excluded: [...excluded].sort(),
+    // Relevance and playability refusals travel too: a stale copy on a device must
+    // not resurrect a row the archive has since held.
+    held: heldIds(root).sort(),
     generated_at: new Date().toISOString(),
     counts,
     files,
@@ -110,6 +143,9 @@ export function write(root, publicDir = path.join(root, "public")) {
   writeFileSync(path.join(publicDir, "app-version.json"), JSON.stringify({
     schema: 1,
     version: snapshot.version,
+    channel: snapshot.channel,
+    sourceCommit: snapshot.sourceCommit,
+    contentHash: snapshot.contentHash,
     counts: snapshot.counts,
     generated_at: snapshot.generated_at,
   }));
