@@ -8,6 +8,7 @@ const hook = registerHooks({resolve(s,c,n) {
 }});
 const { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist } = await import("../app/personal-playlists.ts");
 const { loadCatalog, catalogContents } = await import("../app/catalog.ts");
+const { isBlockedBerrizRow, BLOCKED_COMMUNITY_LIVE_IDS } = await import("../app/berriz-source.ts");
 hook.deregister();
 const { matchesVideoQuery } = await import("../app/search.ts");
 const rows = JSON.parse(readFileSync(new URL("../data/personal-contents.json", import.meta.url)));
@@ -47,7 +48,14 @@ test("catalog merges the verified snapshot by video ID and retains legacy guest 
   const combined=loadCatalog();
   const ids=new Set(combined.map(item=>item.id));
   assert.equal(ids.size,combined.length);
-  assert.ok(base.every(item=>ids.has(item.id)));
+  for (const item of base) {
+    if (item.type !== "notice" && isBlockedBerrizRow(item)) {
+      assert.ok(!ids.has(item.id), `Blocked community live retained: ${item.id}`);
+    } else {
+      assert.ok(ids.has(item.id), `Allowed archive item lost: ${item.id}`);
+    }
+  }
+  for (const id of BLOCKED_COMMUNITY_LIVE_IDS) assert.ok(!ids.has(id), `Confirmed external reupload retained: ${id}`);
   const content=catalogContents(combined);
   for (const row of rows) {
     const video=content.find(v=>v.video_id===row.video_id);
