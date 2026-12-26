@@ -8,7 +8,7 @@ changes=$(git diff --name-only "$base" HEAD) || exit 1
 [[ -n $changes ]] || exit 1
 while IFS= read -r path; do
   case "$path" in
-    contents.json|videos.json|youtube_lives.json|catalog.json|shorts_ids.json|data/shorts-originals.json|data/collector-cursor.json|data/youtube-channels.json|data/pending-verification.json|data/quarantine.json|data/identity-review.json|data/identity-excluded.json|data/websub-quota.json) ;;
+    contents.json|videos.json|youtube_lives.json|catalog.json|shorts_ids.json|data/shorts-originals.json|data/collector-cursor.json|data/youtube-channels.json|data/pending-verification.json|data/quarantine.json|data/identity-review.json|data/identity-excluded.json|data/websub-quota.json|data/uploader-map.json) ;;
     *) exit 1 ;;
   esac
 done <<< "$changes"

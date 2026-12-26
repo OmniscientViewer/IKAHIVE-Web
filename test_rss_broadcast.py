@@ -115,13 +115,13 @@ class PublishedInstantTest(unittest.TestCase):
         entry = {
             "video_id": "Eb7LfphXmgc",
             "title": "IVE(아이브) - Looks Can Kill",
-            "channel": {"kind": kind, "handle": "@SBSKPOP_INKIGAYO", "group": None},
+            "channel": {"kind": kind, "handle": "@SBSKPOP_INKIGAYO", "group": None, "channel_id": "UCS_hnpJLQTvBkqALgapi_4g"},
             "description": "IVE 아이브",
             "published": publish_date,
             "thumbnail_url": "https://i.ytimg.com/vi/Eb7LfphXmgc/hqdefault.jpg",
         }
         player = {
-            "details": {"title": "IVE(아이브) - Looks Can Kill", "shortDescription": "IVE 아이브",
+            "details": {"channelId": "UCS_hnpJLQTvBkqALgapi_4g", "title": "IVE(아이브) - Looks Can Kill", "shortDescription": "IVE 아이브",
                         "author": "SBSKPOP X INKIGAYO"},
             "micro": {"publishDate": publish_date},
         }

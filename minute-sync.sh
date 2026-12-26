@@ -54,7 +54,8 @@ archive() {
     failed=1
   fi
   python3 shorts_original.py --apply > /dev/null || echo "::warning::Shorts original links deferred"
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/shorts-originals.json
+  python scripts/refresh_uploader_map.py
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/shorts-originals.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)

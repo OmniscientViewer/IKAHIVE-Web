@@ -17,6 +17,7 @@ for attempt in 1 2 3; do
   git fetch --depth=1 origin "$branch"
   previous=$(git rev-parse FETCH_HEAD)
   git worktree add --detach "$work/archive" "$archive"
+  python "$root/scripts/refresh_uploader_map.py" --root "$work/archive" --check
   # Build both channels from the SAME immutable source, with the same validator.
   node "$root/scripts/publish_content_feed.mjs" "$work/archive" "$work/out" "$archive"
   git show "$previous:app-version.json" > "$work/previous-beta.json" || echo '{}' > "$work/previous-beta.json"

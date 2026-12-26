@@ -109,7 +109,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json
+          python scripts/refresh_uploader_map.py
+          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json
           if git diff --cached --quiet; then
             echo "No video updates."
             exit 0
