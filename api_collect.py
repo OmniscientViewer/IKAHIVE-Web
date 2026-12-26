@@ -299,7 +299,7 @@ class Collector:
 
     # -- publication -------------------------------------------------------
 
-    def publish(self) -> int:
+    def publish(self, *, event_only: bool = False) -> int:
         if not self.candidates:
             print("candidates 0")
             return 0
@@ -315,6 +315,11 @@ class Collector:
         for video_id, candidate in self.candidates.items():
             item = details.get(video_id)
             if item is None:
+                continue
+            # The push shortcut is for ordinary uploads. The established RSS path
+            # still classifies operator Berriz and live/premiere records.
+            if event_only and (item.get("liveStreamingDetails") or
+                               (item.get("snippet") or {}).get("channelId") == "UCrc2h8rVQ8reval5l8bYzcw"):
                 continue
             record = build_api_record(item)
             if not record:
