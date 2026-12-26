@@ -923,7 +923,9 @@
     "url": "https://www.youtube.com/watch?v=icOBSbI6-_k",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-26T10:44:12Z"
+    "duration_verified_at": "2026-12-26T10:44:12Z",
+    "channel_id": "UCM3jwNRfl5-W8VzgT6DsaEQ",
+    "source_kind": "external"
   },
   {
     "date": "2026-12-26",
@@ -950,7 +952,9 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-26T10:44:12Z"
+    "duration_verified_at": "2026-12-26T10:44:12Z",
+    "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+    "source_kind": "official"
   },
   {
     "date": "2026-12-26",
@@ -978,7 +982,9 @@
     "url": "https://www.youtube.com/watch?v=2zsWlxQccbE",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-26T10:44:12Z"
+    "duration_verified_at": "2026-12-26T10:44:12Z",
+    "channel_id": "UCM3jwNRfl5-W8VzgT6DsaEQ",
+    "source_kind": "external"
   },
   {
     "date": "2026-12-26",
@@ -1006,7 +1012,9 @@
     "url": "https://www.youtube.com/watch?v=w8XBN5Fz9d8",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-26T10:44:12Z"
+    "duration_verified_at": "2026-12-26T10:44:12Z",
+    "channel_id": "UCM3jwNRfl5-W8VzgT6DsaEQ",
+    "source_kind": "external"
   },
   {
     "date": "2026-12-26",
@@ -1034,7 +1042,9 @@
     "shorts_bucket": "Official / Challenge",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-26T10:13:40Z"
+    "duration_verified_at": "2026-12-26T10:13:40Z",
+    "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+    "source_kind": "official"
   },
   {
     "date": "2026-08-25",
