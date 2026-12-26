@@ -8,6 +8,11 @@ name: Beta data feed
 on:
   push:
     branches: ['beta-data']
+  schedule:
+    # The feed exists so a test device receives newly collected videos without a new
+    # APK. A schedule is what keeps that true: without it the branch only ever
+    # republished the data it already had, so the app polled a feed that never moved.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +35,23 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # This branch carries the workflow, not the archive: the data files it was
+      # cloned with age as soon as main collects. Copy the archive main has verified
+      # so the feed always describes the same videos the site does.
+      - name: Copy the archive main has verified
+        run: |
+          set -euo pipefail
+          for file in youtube_lives.json videos.json contents.json \
+            data/chart-rankings.json data/awards-archive.json data/mv-views.json \
+            data/shorts-originals.json data/quarantine.json; do
+            mkdir -p "$(dirname "$file")"
+            if ! curl -fsSL "https://raw.githubusercontent.com/OmniscientViewer/IKAHIVE-Web/main/$file" -o "$file"; then
+              echo "missing on main: $file"
+              rm -f "$file"
+            fi
+          done
+          node -e "const c=require('./contents.json');console.log('contents rows',c.length)"
 
       - name: Build the beta snapshot
         env:
