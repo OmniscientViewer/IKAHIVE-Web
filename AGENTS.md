@@ -124,3 +124,20 @@ Android 앱은 이 파일 하나를 읽고, 플랫폼별로 다른 노트 파일
 - `identity.verify` answers `VERIFIED`, `PENDING` or `REJECTED`, and only `VERIFIED` is published. Held rows go to `data/identity-review.json`, refused rows to `data/identity-excluded.json` with reason and a full record snapshot; `unified.build_catalog` drops ids listed as excluded. Restore a row a person confirmed with `python3 audit_identity.py --restore <id> --note "<who>"`, which stamps `identity_verified_by` on the row — that is the only way past the gate, and it is per id.
 - `python3 audit_identity.py` re-checks the whole archive (report), `--apply` writes the exclusions/holds, corrects roster tags that no evidence supports and rebuilds the catalog, `--show <id>` prints one decision. Run it after any change to the identification rule; `test_identity_verification.AuditDataTest` fails when an excluded or held id is published again.
 - Classification follows the source: a broadcaster upload is never `Original contents` (it is `Variety`, or Stage/Cover/Concert when those match) and never carries an agency series name as its category — `classify_contents.program_label` fills the programme name instead. `VARIETY_GENERIC` tolerates the `예　능` spelling broadcasters use (U+3000).
+
+## Beta channel and playback audit (2026-12-26)
+
+- `scripts/verify_playability.py` + `playability-audit.yml` check every row against the
+  Data API: private/deleted rows go to `data/quarantine.json`, uploads with embedding
+  disabled stay in the archive as `playback: "youtube_only"` with `playback_reason`, and
+  the response's `published_at` replaces guessed dates. Run it with `--report-only`
+  first; `--apply` writes the rows.
+- `build_app_snapshot.mjs` stamps `channel` (`beta` on a preview build or when
+  `IKAHIVE_CHANNEL=beta`), `sourceCommit`, `contentHash` and `held`. The beta app
+  refuses anything not stamped `beta`.
+- `.github/workflows/beta-feed.yml` publishes that snapshot at the root of the
+  `beta-data` branch, which raw.githubusercontent.com serves without Vercel's SSO
+  protection: `https://raw.githubusercontent.com/OmniscientViewer/IKAHIVE-Web/beta-data/app-version.json`.
+  Vercel preview URLs 302 to SSO, so they are not usable from a device.
+- `workflow_dispatch` only reaches workflows already on the default branch; to run a
+  new workflow before it merges, give it a push trigger on a scratch branch.
