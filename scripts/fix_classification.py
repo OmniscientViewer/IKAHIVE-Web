@@ -47,10 +47,16 @@ def canonical(groups) -> str:
 def decide_groups(row: dict) -> tuple[str, str]:
     """(group, reason) the row itself proves. A show's proof never picks a group:
     two episodes of one programme can star different groups."""
+    named = relevance.named_groups(row)
+    if named:
+        return canonical(named), "title or hashtag names the group"
     verdict = relevance.evidence(row)
     if verdict.groups:
-        return canonical(verdict.groups), verdict.reason
-    return "", ""
+        # A cast list or a description can only confirm a group, never retire one,
+        # so a joint stage keeps both entries it was published with.
+        stored = [group.strip() for group in str(row.get("group") or "").split(",") if group.strip()]
+        return canonical(stored + list(verdict.groups)), verdict.reason
+    return canonical(row.get("group") or ""), "kept the stored group"
 
 
 def main(argv=None) -> int:

@@ -76,6 +76,15 @@ def series_key(row: dict) -> str:
     return next((tag for tag in tags if tag.startswith("#") and len(tag) > 4 and tag not in GENERIC_TAGS), "")
 
 
+def named_groups(row: dict) -> set[str]:
+    """Groups the row names in its title or its own hashtags.
+
+    This is a claim about the subject, so it can both add and drop a group;
+    a cast list or a description can only add.
+    """
+    return direct_groups(str(row.get("title") or "")) | direct_groups(row_tags(row))
+
+
 def row_tags(row: dict) -> str:
     return " ".join(str(tag) for tag in row.get("description_hashtags") or [] if isinstance(tag, str))
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T05:30:45Z",
+  "updated_at": "2026-12-26T05:47:06Z",
   "count": 44,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
@@ -1419,7 +1419,7 @@
       "channel": "집대성",
       "source": "contents.json",
       "title": "[EN/JP] 도플갱어 ⭐︎쉽 케이윌 이사님과의 미러전 | 집대성 ep.10",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2024-06-14",
         "published_at": "2024-06-14T09:17:57Z",
@@ -1446,7 +1446,8 @@
         "bucket": "Variety",
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=47YICvRd2BU",
-        "source_kind": "external"
+        "source_kind": "external",
+        "publisher_kind": "external"
       }
     },
     {
@@ -1456,7 +1457,7 @@
       "channel": "STARSHIP",
       "source": "contents.json",
       "title": "[홍보영상] 2026 스타쉽 글로벌 오디션",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2025-12-26",
         "published_at": "2025-12-26T06:00:15Z",
@@ -1478,7 +1479,8 @@
         "bucket": "Original Contents",
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=GkBmkNEDSe4",
-        "source_kind": "official"
+        "source_kind": "official",
+        "publisher_kind": "agency"
       }
     },
     {
@@ -1488,7 +1490,7 @@
       "channel": "채널십오야",
       "source": "contents.json",
       "title": "🧳🚀EP 2-2 | 우주소녀 vs 크래비티, 팀전 딸기게임 | 🧳🚀출장십오야 X 스타쉽 전국체전",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2025-11-13",
         "published_at": "2025-11-13T00:00:33Z",
@@ -1510,7 +1512,8 @@
         "bucket": "Variety",
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=NAyhyvSHiLo",
-        "source_kind": "external"
+        "source_kind": "external",
+        "publisher_kind": "external"
       }
     },
     {
@@ -1520,7 +1523,7 @@
       "channel": "STARSHIP",
       "source": "contents.json",
       "title": "#우주소녀 #WJSN 다영의 스타쉽 공개 오디션 보러 가는 날 #Shorts",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2022-10-26",
         "published_at": "2022-10-26T06:00:05Z",
@@ -1547,7 +1550,8 @@
         "shorts": true,
         "url": "https://www.youtube.com/shorts/OU8LqKk5S5w",
         "shorts_bucket": "Official / Challenge",
-        "source_kind": "official"
+        "source_kind": "official",
+        "publisher_kind": "agency"
       }
     },
     {
@@ -1557,7 +1561,7 @@
       "channel": "STARSHIP",
       "source": "contents.json",
       "title": "CRAVITY 크래비티 'LOUDER' MV",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2026-09-30",
         "published_at": "2026-09-30T09:00:10Z",
@@ -1584,7 +1588,8 @@
         "bucket": "MV",
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=f_aCSvutjwA",
-        "source_kind": "official"
+        "source_kind": "official",
+        "publisher_kind": "agency"
       }
     },
     {
@@ -1594,7 +1599,7 @@
       "channel": "STARSHIP",
       "source": "contents.json",
       "title": "[응원영상] 2019 스타쉽x펩시 여름 공개 오디션 with 김지원",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2019-05-22",
         "published_at": "2019-05-22T05:00:02-07:00",
@@ -1623,7 +1628,8 @@
         "duration_verified_at": "2026-12-24T14:15:55Z",
         "description_hashtags": [],
         "channel_id": "UCYDmx2Sfpnaxg488yBpZIGg",
-        "source_kind": "official"
+        "source_kind": "official",
+        "publisher_kind": "agency"
       }
     },
     {
@@ -1633,7 +1639,7 @@
       "channel": "SBS Radio 에라오",
       "source": "contents.json",
       "title": "[FULL] 전 여친 언니 결혼식 축가를 부르러 갈 확률은🎤😂..? 개그맨 이재율, 남호연, 스페셜 DJ 강승윤 보는 라디오 | 두시탈출 컬투쇼 | 251128",
-      "held_at": "2026-12-26T05:30:45Z",
+      "held_at": "2026-12-26T05:47:06Z",
       "row": {
         "date": "2025-11-28",
         "published_at": "2025-11-27T23:00:08-08:00",
@@ -1664,7 +1670,8 @@
           "#균디"
         ],
         "channel_id": "UCAmff0euQRf6RwVlbB8PLMw",
-        "source_kind": "external"
+        "source_kind": "external",
+        "publisher_kind": "external"
       }
     }
   ]
