@@ -179,3 +179,14 @@ test("PC header keeps a compact logo composition and no backdrop blur", () => {
   assert.match(css, /\.pc-premium \.site-logo-stage \{[^}]*width: min\(100%, 26rem\);/);
   assert.match(css, /\.pc-premium \.site-logo-stage \.site-logo-starlight \{[^}]*height: 6.5rem;/);
 });
+
+test("PC inline header moves only the existing dock and preserves group panel and focus behavior", () => {
+  assert.match(gallery, /\{pcPremium && !focusMode \? \(\s*<div id="archive-explorer" className="pc-header-nav flex justify-center">\s*<OneUiDock section=\{section\} onSection=\{selectSection\}/);
+  assert.match(gallery, /\{!pcPremium \? \(\s*<div id="archive-explorer" className="flex justify-center">\s*<OneUiDock/);
+  assert.match(gallery, /grid-cols-1 gap-2 md:grid-cols-\[1fr_auto_1fr\]/);
+  assert.match(gallery, /const topRow = names.slice\(0, 3\);\s*const bottomRow = names.slice\(3\);/);
+  assert.match(css, /\.pc-premium > header > \.pc-header-inline \{\s*flex-wrap: wrap;/);
+  assert.match(css, /@media \(min-width: 1024px\) \{\s*\.pc-premium > header > \.pc-header-inline \{\s*flex-wrap: nowrap;/);
+  assert.match(css, /\.pc-premium \.pc-header-nav \.oneui-dock \.oneui-tab \{[^}]*flex-direction: row;/);
+  assert.match(css, /\.pc-premium \.pc-header-inline \.site-logo-stage:hover \.site-logo-wordmark \{[^}]*font-size: 1.7rem;/);
+});

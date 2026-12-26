@@ -3797,7 +3797,7 @@ onAll={selectAllGroups}
         ref={headerRef}
         className="relative z-10 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card)] backdrop-blur-xl"
       >
-        <div className="relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10">
+        <div className={`relative mx-auto box-border flex w-full max-w-full items-center justify-center overflow-visible px-4 pt-2 pb-2 sm:max-w-5xl sm:px-6 md:pt-9 md:pb-10 ${pcPremium && !focusMode ? "pc-header-inline" : ""}`}>
           <button
             type="button"
             onClick={resetHomeFromLogo}
@@ -3871,15 +3871,22 @@ onAll={selectAllGroups}
               </span>
             </span>
           </button>
+          {pcPremium && !focusMode ? (
+            <div id="archive-explorer" className="pc-header-nav flex justify-center">
+              <OneUiDock section={section} onSection={selectSection} />
+            </div>
+          ) : null}
         </div>
       </header>
 
         {focusMode ? null : (
           <div className="relative z-30 box-border w-full max-w-full overflow-visible border-b border-[var(--header-line)] bg-[var(--header)] pb-6 backdrop-blur-xl">
-            <div className={`mx-auto flex box-border w-full max-w-full flex-col gap-6 px-4 pt-6 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
-              <div id="archive-explorer" className="flex justify-center">
-                <OneUiDock section={section} onSection={selectSection} />
-              </div>
+            <div className={`pc-archive-controls mx-auto flex box-border w-full max-w-full flex-col gap-6 px-4 pt-6 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
+              {!pcPremium ? (
+                <div id="archive-explorer" className="flex justify-center">
+                  <OneUiDock section={section} onSection={selectSection} />
+                </div>
+              ) : null}
               <GroupMemberPanel
                 group={isOfficialSection(section) || isHubSection(section) ? contentGroup : group}
                 selected={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
