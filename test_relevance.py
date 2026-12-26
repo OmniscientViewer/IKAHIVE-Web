@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import api_records
 import channel_registry
 import collect_izone_shorts
 import relevance
@@ -160,3 +161,43 @@ class SeriesEvidenceTest(unittest.TestCase):
                "description_hashtags": ["#Shorts"], "channel": "KBS Kpop",
                "channel_id": "UC_kbs", "group": "IVE"}
         self.assertEqual(relevance.series_key(row), "")
+
+
+class IngestGateTest(unittest.TestCase):
+    """A held video does not come back, and an agency name proves nothing at ingest."""
+
+    def _item(self, video_id, title, channel_id="UCmjNKt6kITwaZTqvWuaSPLg",
+              channel="SBS Entertainment", description="2026 SBS 가요대전"):
+        return {
+            "id": video_id,
+            "snippet": {"title": title, "channelTitle": channel, "channelId": channel_id,
+                        "description": description, "publishedAt": "2026-12-24T15:00:00Z"},
+            "contentDetails": {"duration": "PT3M12S"},
+            "status": {"privacyStatus": "public"},
+            "liveStreamingDetails": {},
+        }
+
+    def tearDown(self):
+        api_records._held = None
+
+    def test_a_held_video_is_not_built_again(self):
+        api_records._held = {"abcdefghijk"}
+        self.assertIsNone(api_records.build_api_record(self._item("abcdefghijk", "IVE 아이브 무대")))
+
+    def test_agency_channel_name_is_not_group_evidence(self):
+        with mock.patch.object(channel_registry, "classify", return_value=channel_registry.OFFICIAL), \
+             mock.patch.object(channel_registry, "publisher_kind", return_value="agency"), \
+             mock.patch.object(api_records, "held_ids", return_value=set()):
+            record = api_records.build_api_record(
+                self._item("bbbbbbbbbbb", "CRAVITY 크래비티 'LOUDER' MV", channel="STARSHIP"))
+        self.assertIsNone(record, "an agency upload about another act must not be published")
+
+    def test_agency_upload_about_the_group_is_kept(self):
+        with mock.patch.object(channel_registry, "classify", return_value=channel_registry.OFFICIAL), \
+             mock.patch.object(channel_registry, "publisher_kind", return_value="agency"), \
+             mock.patch.object(api_records, "held_ids", return_value=set()):
+            record = api_records.build_api_record(
+                self._item("ccccccccccc", "[펩시 X 아이브] 펩제라로 즐겨봐! 15s", channel="STARSHIP",
+                           description="아이브와 함께하는 펩시"))
+        self.assertIsNotNone(record)
+        self.assertIn("IVE", record["group"])

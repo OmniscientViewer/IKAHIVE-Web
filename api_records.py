@@ -16,6 +16,7 @@ from classify_contents import apply_bucket
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
 import identity
+import relevance
 from collect_external import detect_group, passes_filter
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
@@ -64,6 +65,17 @@ def rejection_reason(item: dict) -> str | None:
     return None
 
 
+_held: set[str] | None = None
+
+
+def held_ids() -> set[str]:
+    """Ids the archive already refused, loaded once per run."""
+    global _held
+    if _held is None:
+        _held = quarantine.held_ids()
+    return _held
+
+
 def build_api_record(item: dict) -> dict | None:
     snippet = item.get("snippet") or {}
     details = item.get("contentDetails") or {}
@@ -80,11 +92,16 @@ def build_api_record(item: dict) -> dict | None:
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return None  # upcoming premiere: nothing to archive yet
     channel_id = str(snippet.get("channelId") or "").strip()
+    if video_id in held_ids():
+        return None  # already refused; a re-upload does not clear the verdict
     if not channel_registry.is_publishable(channel_id):
         quarantine.hold_video(video_id, channel_registry.quarantine_reason(channel_id),
                               channel_id=channel_id, channel=channel, source="api", title=title)
         return None
-    verdict = identity.verify(title, description, channel)
+    # An agency or distributor uploads for every act it represents, so its own name
+    # never proves which group the video is about.
+    name_evidence = "" if channel_registry.publisher_kind(channel_id) in relevance.MULTI_ACT_KINDS else channel
+    verdict = identity.verify(title, description, name_evidence)
     if not passes_filter(title, description, channel):
         if verdict.status == identity.PENDING:
             identity.note_pending(video_id, title, channel, description=description,
@@ -111,6 +128,20 @@ def build_api_record(item: dict) -> dict | None:
         member_group = MEMBER_GROUP[member]
         if member_group not in groups:
             groups.append(member_group)
+    relevance_row = {
+        "video_id": video_id,
+        "title": title,
+        "description": description,
+        "channel": channel,
+        "channel_id": channel_id,
+        "group": ", ".join(groups),
+        "member": format_members(members),
+    }
+    relevance_verdict = relevance.check(relevance_row)
+    if not relevance_verdict.relevant:
+        quarantine.hold_video(video_id, relevance_verdict.reason, channel_id=channel_id,
+                              channel=channel, source="api-relevance", title=title)
+        return None
     seconds = parse_duration(details.get("duration"))
     if not seconds:
         return None  # still streaming: no length yet, and the archive needs one
