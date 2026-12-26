@@ -5653,14 +5653,14 @@ function RecentClearDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="h-10 rounded-full border border-white/10 bg-white/5 px-4 text-[13px] font-semibold text-slate-200"
+            className="sm:order-2 h-10 rounded-full border border-white/10 bg-white/5 px-4 text-[13px] font-semibold text-slate-200"
           >
             취소
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="h-10 rounded-full border border-pink-400/35 bg-pink-500/10 px-4 text-[13px] font-bold text-white shadow-[0_0_12px_rgba(244,114,182,0.18)]"
+            className="sm:order-1 h-10 rounded-full border border-pink-400/35 bg-pink-500/10 px-4 text-[13px] font-bold text-white shadow-[0_0_12px_rgba(244,114,182,0.18)]"
           >
             삭제
           </button>
