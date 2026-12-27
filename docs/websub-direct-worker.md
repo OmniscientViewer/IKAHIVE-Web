@@ -8,6 +8,15 @@ and publication (including a validated no-op); any other response or timeout
 falls back to the existing GitHub dispatch. GitHub still stores the canonical
 archive and paired beta/production feeds. No separate database or APK is needed.
 
+## Isolated pre-deployment test
+
+Run `python scripts/test_websub_direct_replay.py` from a committed checkout.
+It creates temporary local main and beta-data refs, supplies synthetic API and
+Shorts responses, runs the unchanged collector gates and publishes both channels.
+No production Git transport or real YouTube API call is used. The replay checks
+a normal video, a Short, a Berriz video, deduplicated retry, one reservation,
+existing data preservation, and the matching snapshot/manifest pairs.
+
 ## Prerequisites (not part of a preview)
 
 - A trusted **always-on Linux host** with Git, Python 3.12 and Node 24, and
@@ -59,5 +68,6 @@ uses a non-blocking checkout lock, and returns 503 on contention, error or
 timeout. The webhook waits at most 27 seconds before existing dispatch fallback.
 A timed-out worker can have already reserved an API unit or committed validated
 data; recovery reads latest main, and reservations/IDs remain deduplicated at
-the existing Git-backed gates. External notifications and HTTP caches can still
+the existing Git-backed gates. External Shorts format checks are also kept intact rather than guessing the
+video type when a source is slow. External notifications and HTTP caches can still
 delay visibility; 60 seconds is a target, never a guaranteed SLA.
