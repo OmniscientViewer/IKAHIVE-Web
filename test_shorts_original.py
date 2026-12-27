@@ -147,5 +147,26 @@ class DriftTest(unittest.TestCase):
                          "run shorts_original.py --apply")
 
 
+class StableRefreshTest(unittest.TestCase):
+    def test_an_unchanged_refresh_does_not_rewrite_the_verified_stamp(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        rows = [
+            short(description="full: https://www.youtube.com/watch?v=full0000001"),
+            full(video_id="full0000001", title="IVE - REBEL HEART"),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            contents = Path(folder) / "contents.json"
+            links = Path(folder) / "links.json"
+            contents.write_text(json.dumps(rows), encoding="utf-8")
+            shorts_original.main(["--apply", "--contents", str(contents), "--out", str(links)])
+            first = links.read_text(encoding="utf-8")
+            shorts_original.main(["--apply", "--contents", str(contents), "--out", str(links)])
+            second = links.read_text(encoding="utf-8")
+        self.assertEqual(first, second, "a timestamp-only refresh must not create a commit")
+
+
 if __name__ == "__main__":
     unittest.main()

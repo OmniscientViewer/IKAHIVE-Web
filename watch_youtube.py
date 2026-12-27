@@ -509,6 +509,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "group_live": parsed["group_live"],
                 "channel": channel_name,
                 "channel_id": owner_id,
+                "description": description if isinstance(description, str) else "",
+                "description_hashtags": original_hashtags(title, description if isinstance(description, str) else ""),
             }
         else:
             member, group, group_live = member_fields(title, description, None)
@@ -523,6 +525,8 @@ def build_record(entry: dict, player: dict | None) -> tuple[str, dict] | None:
                 "group_live": group_live,
                 "channel": channel_name,
                 "channel_id": owner_id,
+                "description": description if isinstance(description, str) else "",
+                "description_hashtags": original_hashtags(title, description if isinstance(description, str) else ""),
             }
         record["published_at"] = instant
         record["source_kind"] = source_kind

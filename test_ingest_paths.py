@@ -86,6 +86,29 @@ class RecordContractTest(unittest.TestCase):
 
 
 
+class BerrizRssDescriptionTest(unittest.TestCase):
+    def test_berriz_rss_row_keeps_the_description_and_hashtags(self):
+        entry = {
+            "video_id": "bt2UulRQD0c",
+            "title": "261227 👭🐶 || 이솔,지유,수이 Berriz Live",
+            "description": "",
+            "published": "2026-12-27T09:29:05+00:00",
+            "thumbnail_url": "https://i.ytimg.com/vi/bt2UulRQD0c/hqdefault.jpg",
+            "channel": {"handle": "@Omniscient_Viewpoint", "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+                        "group": "KiiiKiii", "kind": "berriz"},
+        }
+        player = {
+            "details": {"channelId": "UCrc2h8rVQ8reval5l8bYzcw", "lengthSeconds": "2027", "isLiveContent": False,
+                        "shortDescription": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #berriz #live \n@KiiiKiii_starship"},
+            "micro": {"ownerChannelName": "전지적시청자의시점"},
+        }
+        bucket, record = watch_youtube.build_record(entry, player)
+        self.assertEqual(bucket, "videos")
+        self.assertEqual(record["description"], player["details"]["shortDescription"])
+        self.assertEqual(record["description_hashtags"],
+                         ["#kiiikiii", "#키키", "#leesol", "#이솔", "#jiyu", "#지유", "#sui", "#수이", "#berriz", "#live"])
+
+
 class EventLaneTest(unittest.TestCase):
     def test_finished_berriz_event_is_published_while_a_live_waits(self):
         import api_collect
@@ -170,6 +193,12 @@ class FallbackRoutingTest(unittest.TestCase):
     def test_fast_upload_lane_covers_the_berriz_operator(self):
         source = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
         self.assertIn("@Omniscient_Viewpoint", source.split("api_collect.py --uploads")[0])
+
+    def test_missing_descriptions_are_backfilled_before_the_catalog_rebuild(self):
+        source = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
+        self.assertIn("scripts/backfill_missing_descriptions.py --apply", source)
+        self.assertLess(source.index("scripts/backfill_missing_descriptions.py --apply"),
+                        source.index("from unified import rebuild_catalog"))
 
     def test_websub_push_is_the_same_discovery_as_the_radar(self):
         # A push names a channel; the watcher then reads that channel's feed, so
