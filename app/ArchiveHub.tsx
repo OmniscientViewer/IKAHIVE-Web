@@ -1,7 +1,6 @@
 "use client";
 
-import { useText, useLanguage } from "./language";
-import { localKeyword, localTitle } from "./content-locales.mjs";
+import { useText } from "./language";
 
 import { MelonMark, SpotifyMark } from "./PlatformMarks";
 
@@ -810,7 +809,6 @@ export function AwardsArchiveView({
   pcScope?: PcScope; pcAwardType?: AwardType; onPcAwardType?: (value: AwardType) => void;
 }) {
   const ui = useText();
-  const language = useLanguage();
   const needle = query.trim().toLowerCase();
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
@@ -934,12 +932,12 @@ export function AwardsArchiveView({
                       <button type="button" title={ui(hoverTitle)} onClick={() => playItem(item.query, item.video_id)}>
                         <span className="hub-ceremony-meta">
                           <span className="tabular-nums text-xs text-white/50">{item.date.replaceAll("-", ".")}</span>
-                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{localKeyword(item.ceremony, language)}</span>
+                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{item.ceremony}</span>
                         </span>
                         <span className="hub-ceremony-awards">
                           {items.map((award) => (
                             <span key={`${award.award}-${award.work}`} className="text-sm font-semibold text-white">
-                              {localTitle(ceremonyAwardPart(award), language)}
+                              {ceremonyAwardPart(award)}
                             </span>
                           ))}
                         </span>
@@ -947,7 +945,7 @@ export function AwardsArchiveView({
                       <span className="hub-ceremony-side">
                         {items.length > 1 ? <span className="hub-ceremony-multi">{items.length}{ui("관왕")}</span> : null}
                         <YoutubePlayButton
-                          label={`${localKeyword(item.ceremony, language)} ${items.length > 1 ? `${items.length} ${ui("관왕")}` : localKeyword(item.award, language)} ${ui("무대 영상 재생")}`}
+                          label={`${item.ceremony} ${items.length > 1 ? `${items.length} ${ui("관왕")}` : item.award} ${ui("무대 영상 재생")}`}
                           title={ui(hoverTitle)}
                           onPlay={() => playItem(item.query, item.video_id)}
                         />
@@ -978,16 +976,16 @@ export function AwardsArchiveView({
                       <button type="button" title={ui(hoverTitle)} onClick={() => playItem(item.query, item.video_id)}>
                         <span className="hub-ceremony-meta">
                           <span className="tabular-nums text-xs text-white/50">{item.date.replaceAll("-", ".")}</span>
-                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{localKeyword(item.program, language)}</span>
+                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{item.program}</span>
                         </span>
                         <span className="hub-ceremony-awards">
-                          <span className="text-sm font-semibold text-white">{ui("1위 -")} {localKeyword(item.song, language)}</span>
+                          <span className="text-sm font-semibold text-white">{ui("1위 -")} {item.song}</span>
                           <span className="text-xs text-white/45">{ui("출처:")} {musicShowSource(item.program, item.source)}</span>
                         </span>
                       </button>
                       <span className="hub-ceremony-side">
                         <YoutubePlayButton
-                          label={`${localKeyword(item.program, language)} ${localKeyword(item.song, language)} ${ui("1위 무대 영상 재생")}`}
+                          label={`${item.program} ${item.song} ${ui("1위 무대 영상 재생")}`}
                           title={ui(hoverTitle)}
                           onPlay={() => playItem(item.query, item.video_id)}
                         />

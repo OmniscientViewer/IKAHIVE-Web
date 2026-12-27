@@ -1,17 +1,17 @@
 "use client";
 
-import { useText, useLanguage } from "./language";
+import { useText } from "./language";
 
 import { useEffect } from "react";
 import { sectionsForPlatform, type ReleaseNotesData, type ReleasePlatform } from "./release-notes-model";
 import { useBodyScrollLock } from "./scroll-lock";
 
-function formatUpdatedAt(value: string | null, fallback: string | null, language: string): string {
+function formatUpdatedAt(value: string | null, fallback: string | null): string {
   const raw = value || fallback;
   if (!raw) return "업데이트 대기";
   const date = new Date(raw);
   if (Number.isNaN(date.getTime())) return raw.replaceAll("-", ".");
-  return new Intl.DateTimeFormat(language, {
+  return new Intl.DateTimeFormat("ko", {
     timeZone: "Asia/Seoul",
     year: "numeric",
     month: "2-digit",
@@ -38,7 +38,6 @@ export function ReleaseNotesModal({
   platform?: Exclude<ReleasePlatform, "common" | "android">;
 }) {
   const ui = useText();
-  const language = useLanguage();
   useBodyScrollLock(open);
 
   useEffect(() => {
@@ -59,7 +58,7 @@ export function ReleaseNotesModal({
   const latest = releases[0];
   const latestLabel = latest?.period || latest?.version || "v1.0";
   const total = archiveCount || notes.status.archive_count;
-  const updatedAt = ui(formatUpdatedAt(notes.status.updated_at, lastUpdated, language));
+  const updatedAt = ui(formatUpdatedAt(notes.status.updated_at, lastUpdated));
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6">
@@ -91,7 +90,7 @@ export function ReleaseNotesModal({
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 text-[13px] leading-7 break-keep text-[var(--text-muted)] sm:px-5">
           <section className="border-b border-white/10 py-4">
             <p className="rounded-xl border border-sky-200/20 bg-sky-300/8 px-3 py-2 text-[12px] leading-7 text-sky-50">
-              {ui("{n}편 · 마지막 자동 업데이트", total.toLocaleString(language))} {updatedAt} · {notes.status.auto_sync}
+              {ui("{n}편 · 마지막 자동 업데이트", total.toLocaleString("ko"))} {updatedAt} · {notes.status.auto_sync}
             </p>
           </section>
           <section className="border-b border-white/10 py-4">
@@ -113,7 +112,7 @@ export function ReleaseNotesModal({
                         <li key={`${section.heading}-${item.label}-${item.text}`} className="flex items-start gap-2 leading-7">
                           <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-sky-200/80" />
                           <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
-                            {item.label && (language === "ko" || ui(item.text) === item.text) ? (
+                            {item.label ? (
                               <>
                                 <b className="font-semibold text-[var(--text)]">{item.label}</b>
                                 <span aria-hidden="true"> — </span>
@@ -130,7 +129,7 @@ export function ReleaseNotesModal({
             ))}
           </section>
           <section className="py-4">
-            {language === "ko" && <p className="text-[12px] leading-7 text-slate-300">{notes.disclaimer_ko}</p>}
+            {<p className="text-[12px] leading-7 text-slate-300">{notes.disclaimer_ko}</p>}
             <p className="mt-2 text-[12px] leading-7 text-slate-300">{notes.disclaimer}</p>
           </section>
         </div>

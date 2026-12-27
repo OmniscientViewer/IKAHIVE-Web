@@ -1,4 +1,4 @@
-import { LanguagePicker, LocalText } from "../language";
+import { LocalText } from "../language";
 import type { Metadata } from "next";
 import { loadAppRelease } from "./app-release";
 import { DownloadBackLink } from "./DownloadBackLink";
@@ -18,7 +18,7 @@ export default function DownloadPage() {
   const release = loadAppRelease();
   return (
     <main className="download-page mx-auto flex min-h-screen w-full max-w-[720px] flex-col gap-4 px-4 py-6 text-[var(--text)]">
-      <div className="flex items-center justify-between"><DownloadBackLink /><LanguagePicker /></div>
+      <div className="flex items-center justify-between"><DownloadBackLink /></div>
 
       <header className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- the icon route streams a generated PNG, so next/image adds no value */}
