@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "messages": {
     "언어": [
       "Language",
@@ -2281,6 +2281,86 @@
     "공식 M/V": [
       "Official MV",
       "公式MV"
+    ],
+    "플레이어": [
+      "Player",
+      "プレーヤー"
+    ],
+    "시청 화면": [
+      "Watch screen",
+      "視聴画面"
+    ],
+    "제목·채널·날짜·설명을 한 카드로 묶어 읽기 쉽게 했습니다.": [
+      "The title, channel, date and description are grouped into one readable card.",
+      "タイトル・チャンネル・日付・説明を1枚のカードにまとめ、読みやすくしました。"
+    ],
+    "전체 화면 방향": [
+      "Fullscreen orientation",
+      "全画面の向き"
+    ],
+    "영상별로 선택한 화면 방향을 기억합니다.": [
+      "Remembers the selected orientation for each video.",
+      "動画ごとに選択した画面の向きを記憶します。"
+    ],
+    "설명 카드": [
+      "Description card",
+      "説明カード"
+    ],
+    "원본 설명과 해시태그를 함께 보여 주고 더보기로 펼칩니다.": [
+      "Shows the original description and hashtags together, expandable on demand.",
+      "元の説明とハッシュタグをまとめて表示し、もっと見るで展開できます。"
+    ],
+    "차트 추이": [
+      "Chart trends",
+      "チャート推移"
+    ],
+    "시청 기록": [
+      "Watch history",
+      "再生履歴"
+    ],
+    "모바일 레이아웃": [
+      "Mobile layout",
+      "モバイルレイアウト"
+    ],
+    "미니 플레이어": [
+      "Mini player",
+      "ミニプレーヤー"
+    ],
+    "수집 안정성": [
+      "Collection reliability",
+      "収集の安定性"
+    ],
+    "데이터 검증": [
+      "Data verification",
+      "データ検証"
+    ],
+    "모바일 플레이어": [
+      "Mobile player",
+      "モバイルプレーヤー"
+    ],
+    "키보드 이동": [
+      "Keyboard seeking",
+      "キーボード操作"
+    ],
+    "탭 구성": [
+      "Tab layout",
+      "タブ構成"
+    ],
+    "그룹·멤버 필터": [
+      "Group and member filters",
+      "グループ・メンバー絞り込み"
+    ],
+    "썸네일": [
+      "Thumbnail",
+      "サムネイル"
+    ],
+    "IKAHIVE 아카이브": [
+      "IKAHIVE archive",
+      "IKAHIVEアーカイブ"
+    ],
+    "자동 수집": [
+      "Automatic collection",
+      "自動収集"
     ]
   },
   "terms": [
