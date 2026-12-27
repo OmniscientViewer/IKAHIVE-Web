@@ -11,3 +11,5 @@ __pycache__/
 data/rss-failures.json
 public/app-snapshot.json
 public/app-version.json
+
+.agent_tmp/

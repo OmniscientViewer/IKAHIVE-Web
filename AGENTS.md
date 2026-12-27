@@ -113,3 +113,14 @@ Android 앱은 이 파일 하나를 읽고, 플랫폼별로 다른 노트 파일
 - `identity.verify` answers `VERIFIED`, `PENDING` or `REJECTED`, and only `VERIFIED` is published. Held rows go to `data/identity-review.json`, refused rows to `data/identity-excluded.json` with reason and a full record snapshot; `unified.build_catalog` drops ids listed as excluded. Restore a row a person confirmed with `python3 audit_identity.py --restore <id> --note "<who>"`, which stamps `identity_verified_by` on the row — that is the only way past the gate, and it is per id.
 - `python3 audit_identity.py` re-checks the whole archive (report), `--apply` writes the exclusions/holds, corrects roster tags that no evidence supports and rebuilds the catalog, `--show <id>` prints one decision. Run it after any change to the identification rule; `test_identity_verification.AuditDataTest` fails when an excluded or held id is published again.
 - Classification follows the source: a broadcaster upload is never `Original contents` (it is `Variety`, or Stage/Cover/Concert when those match) and never carries an agency series name as its category — `classify_contents.program_label` fills the programme name instead. `VARIETY_GENERIC` tolerates the `예　능` spelling broadcasters use (U+3000).
+
+
+## Moments (photo archive, `feature/moments-preview`)
+
+- `/moments`, `/moments/IVE`, `/moments/KiiiKiii` are a separate route and data set. Do not wire them to the video catalog, YouTube collectors, `/app-snapshot.json` or the release-notes pipeline.
+- `data/moments/photos.json` (schema 1) + `permission-registry.json` + `sources.json` are the only sources. `data_mode=preview` means synthetic stills with `preview: true`, `post_url: null`, `grant-preview-*` grants. A live build refuses preview grants, placeholder bytes, resized source URLs and missing `https` post URLs.
+- `app/moments/moments-contract.ts` mirrors `scripts/moments/model.py`; `scripts/moments/fixtures/contract-cases.json` is run by both sides (Python `test_permissions`, Node `moments-data.test.mjs`). Change both together.
+- `scripts/moments/verify.py` re-hashes every original/thumb, then `scripts/moments/refresh.py` writes `data/moments/verification.json` and runs `scripts/moments_snapshot.mjs` for `public/moments-snapshot.json` + `public/moments-version.json`. Never hand-edit those files.
+- `npm run moments:check` = typecheck + 25 Node contracts + 37 Python tests + verify + snapshot. Browser evidence: `CHROME_NO_SANDBOX=1 npm run moments:e2e` (use `localhost`, not `127.0.0.1`, for Next dev). HTTP: `npm run moments:smoke`.
+- `app/moments/moments.css` stays scoped to `.moments-root`; never redefine `:root`/`body`/`--bg-*`/`--text-*`. The only main-site edit is the `MOMENTS` entry link in `app/gallery.tsx`.
+- Official grants stay `pending-review` until the owner confirms each account. Do not activate them, collect live photos, merge to `main` or deploy production before approval.

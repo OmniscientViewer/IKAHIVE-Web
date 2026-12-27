@@ -1,0 +1,21 @@
+{
+  "account": "IVE",
+  "account_name": "IVE · BERRIZ",
+  "posts": [
+    {
+      "id": "berriz-preview-001",
+      "url": "https://berriz.ai/post/berriz-preview-001",
+      "published_at": "2026-12-21T10:00:00+09:00",
+      "body": "레이 · 리즈, BERRIZ 독점 비하인드 #IVE #REI #LIZ",
+      "images": [
+        {
+          "id": "berriz-img-001",
+          "url": "https://cdn.berriz.ai/media/preview-01.jpg",
+          "width": 1440,
+          "height": 1920,
+          "alt": "레이"
+        }
+      ]
+    }
+  ]
+}

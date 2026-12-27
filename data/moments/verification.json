@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-27T04:11:34.148097+00:00",
+  "data_mode": "preview",
+  "ok": true,
+  "posts": 27,
+  "verified_posts": 27,
+  "images": 79,
+  "groups": {
+    "IVE": 13,
+    "KiiiKiii": 14
+  },
+  "sources": {
+    "instagram": 13,
+    "x": 8,
+    "berriz": 6
+  },
+  "members": {
+    "수이": 5,
+    "이솔": 5,
+    "지유": 5,
+    "키야": 5,
+    "하음": 5,
+    "가을": 4,
+    "레이": 4,
+    "리즈": 4,
+    "안유진": 4,
+    "이서": 4,
+    "장원영": 4
+  },
+  "duplicate_images": [],
+  "pending_grants": [
+    "grant-ive-berriz-official",
+    "grant-kiiikiii-berriz-official",
+    "grant-ive-instagram-official",
+    "grant-kiiikiii-instagram-official",
+    "grant-ive-x-official",
+    "grant-kiiikiii-x-official"
+  ],
+  "failures": [],
+  "warnings": [
+    {
+      "id": "dataset",
+      "reason": "preview dataset: not publishable as live content"
+    }
+  ]
+}

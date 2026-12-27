@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-26",
+  "sources": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "accent": "#E1306C",
+      "host": "instagram.com",
+      "official_accounts": [
+        {
+          "group": "IVE",
+          "account": "ivestarship",
+          "url": "https://www.instagram.com/ivestarship/",
+          "handle_verified": false,
+          "permission_grant": "grant-ive-instagram-official"
+        },
+        {
+          "group": "KiiiKiii",
+          "account": "kiii_kiii",
+          "url": "https://www.instagram.com/kiii_kiii/",
+          "handle_verified": false,
+          "permission_grant": "grant-kiiikiii-instagram-official"
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "accent": "#0F1419",
+      "host": "x.com",
+      "official_accounts": [
+        {
+          "group": "IVE",
+          "account": "IVEstarship",
+          "url": "https://x.com/IVEstarship",
+          "handle_verified": false,
+          "permission_grant": "grant-ive-x-official"
+        },
+        {
+          "group": "KiiiKiii",
+          "account": "KiiiKiii",
+          "url": "https://x.com/KiiiKiii",
+          "handle_verified": false,
+          "permission_grant": "grant-kiiikiii-x-official"
+        }
+      ]
+    },
+    {
+      "id": "berriz",
+      "label": "Berriz",
+      "accent": "#FF4D6D",
+      "host": "berriz.ai",
+      "official_accounts": [
+        {
+          "group": "IVE",
+          "account": "IVE",
+          "url": "https://berriz.ai/",
+          "handle_verified": false,
+          "permission_grant": "grant-ive-berriz-official"
+        },
+        {
+          "group": "KiiiKiii",
+          "account": "KiiiKiii",
+          "url": "https://berriz.ai/",
+          "handle_verified": false,
+          "permission_grant": "grant-kiiikiii-berriz-official"
+        }
+      ]
+    }
+  ]
+}

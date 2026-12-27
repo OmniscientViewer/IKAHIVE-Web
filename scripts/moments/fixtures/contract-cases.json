@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "name": "preview row, active preview grant",
+      "mode": "preview",
+      "post": {
+        "id": "mom-instagram-ive-previewcase",
+        "preview": true,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": null,
+        "source_ref": "preview-case",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-preview",
+        "media": [
+          {
+            "id": "img-preview-01",
+            "alt": "프리뷰 스틸",
+            "original": {
+              "path": "/moments-media/preview/original-01.svg",
+              "width": 1200,
+              "height": 1500,
+              "bytes": 2000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/svg+xml",
+              "transcoded": false,
+              "placeholder": true,
+              "source_url": null
+            },
+            "thumb": {
+              "path": "/moments-media/preview/thumb-01.svg",
+              "width": 360,
+              "height": 450,
+              "bytes": 900,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/svg+xml"
+            }
+          }
+        ],
+        "verification": {
+          "status": "preview",
+          "checked_at": "2026-12-26T22:00:00+09:00",
+          "method": "preview-placeholder",
+          "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-preview",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "preview-placeholder",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://github.com/OmniscientViewer/IKAHIVE-Web/blob/feature/moments-preview/docs/MOMENTS-PREVIEW-DATA.md",
+          "verified_at": "2026-12-26",
+          "expires_at": "2099-01-31",
+          "reviewer": "preview-seed",
+          "account_verified": false
+        }
+      ],
+      "expected": {
+        "permission": "preview",
+        "admitted": true
+      }
+    },
+    {
+      "name": "preview row cannot go live",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-previewcase",
+        "preview": true,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": null,
+        "source_ref": "preview-case",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-preview",
+        "media": [
+          {
+            "id": "img-preview-01",
+            "alt": "프리뷰 스틸",
+            "original": {
+              "path": "/moments-media/preview/original-01.svg",
+              "width": 1200,
+              "height": 1500,
+              "bytes": 2000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/svg+xml",
+              "transcoded": false,
+              "placeholder": true,
+              "source_url": null
+            },
+            "thumb": {
+              "path": "/moments-media/preview/thumb-01.svg",
+              "width": 360,
+              "height": 450,
+              "bytes": 900,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/svg+xml"
+            }
+          }
+        ],
+        "verification": {
+          "status": "preview",
+          "checked_at": "2026-12-26T22:00:00+09:00",
+          "method": "preview-placeholder",
+          "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-preview",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "preview-placeholder",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://github.com/OmniscientViewer/IKAHIVE-Web/blob/feature/moments-preview/docs/MOMENTS-PREVIEW-DATA.md",
+          "verified_at": "2026-12-26",
+          "expires_at": "2099-01-31",
+          "reviewer": "preview-seed",
+          "account_verified": false
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "preview row must not claim a post url",
+      "mode": "preview",
+      "post": {
+        "id": "mom-instagram-ive-previewcase",
+        "preview": true,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Cfake/",
+        "source_ref": "preview-case",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-preview",
+        "media": [
+          {
+            "id": "img-preview-01",
+            "alt": "프리뷰 스틸",
+            "original": {
+              "path": "/moments-media/preview/original-01.svg",
+              "width": 1200,
+              "height": 1500,
+              "bytes": 2000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/svg+xml",
+              "transcoded": false,
+              "placeholder": true,
+              "source_url": null
+            },
+            "thumb": {
+              "path": "/moments-media/preview/thumb-01.svg",
+              "width": 360,
+              "height": 450,
+              "bytes": 900,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/svg+xml"
+            }
+          }
+        ],
+        "verification": {
+          "status": "preview",
+          "checked_at": "2026-12-26T22:00:00+09:00",
+          "method": "preview-placeholder",
+          "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-preview",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "preview-placeholder",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://github.com/OmniscientViewer/IKAHIVE-Web/blob/feature/moments-preview/docs/MOMENTS-PREVIEW-DATA.md",
+          "verified_at": "2026-12-26",
+          "expires_at": "2099-01-31",
+          "reviewer": "preview-seed",
+          "account_verified": false
+        }
+      ],
+      "expected": {
+        "permission": "preview",
+        "admitted": false
+      }
+    },
+    {
+      "name": "verified live row",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "verified",
+        "admitted": true
+      }
+    },
+    {
+      "name": "pending grant",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "pending-review",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "expired grant",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2020-01-01",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "account mismatch",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "someoneelse",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "unconfirmed official handle",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": false
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "member scope too narrow",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": [
+              "이서"
+            ]
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "other group member tagged",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영",
+          "키야"
+        ],
+        "caption": "장원영 · 키야 셀카 #IVE #WONYOUNG #KIYA",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG",
+          "#KIYA"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "tagged member has no evidence",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "겨울 화보 비하인드 #IVE",
+        "hashtags": [
+          "#IVE"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "rejected",
+        "admitted": false
+      }
+    },
+    {
+      "name": "transcoded original",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": true,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "verified",
+        "admitted": false
+      }
+    },
+    {
+      "name": "resized source url",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/s640x640/original-01.jpg?stp=dst-jpg_e35_s640x640"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "verified",
+        "admitted": false
+      }
+    },
+    {
+      "name": "thumbnail is not smaller",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T09:10:00+09:00",
+        "date": "2026-12-24",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "verified",
+        "admitted": false
+      }
+    },
+    {
+      "name": "wrong asia-seoul day",
+      "mode": "live",
+      "post": {
+        "id": "mom-instagram-ive-casetest",
+        "preview": false,
+        "source": "instagram",
+        "account": "ivestarship",
+        "account_name": "IVE OFFICIAL",
+        "post_url": "https://www.instagram.com/p/Ccase1/",
+        "source_ref": "Ccase1",
+        "posted_at": "2026-12-24T00:30:00+09:00",
+        "date": "2026-12-23",
+        "group": "IVE",
+        "members": [
+          "장원영"
+        ],
+        "caption": "장원영 겨울 화보 #IVE #WONYOUNG",
+        "hashtags": [
+          "#IVE",
+          "#WONYOUNG"
+        ],
+        "permission_ref": "grant-test-live",
+        "media": [
+          {
+            "id": "img-case-01",
+            "alt": "장원영 겨울 화보",
+            "original": {
+              "path": "/moments-media/case/original-01.jpg",
+              "width": 1440,
+              "height": 1800,
+              "bytes": 400000,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "mime": "image/jpeg",
+              "transcoded": false,
+              "placeholder": false,
+              "source_url": "https://scontent.cdninstagram.com/v/t51/original-01.jpg"
+            },
+            "thumb": {
+              "path": "/moments-media/case/thumb-01.jpg",
+              "width": 360,
+              "height": 450,
+              "bytes": 24000,
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "mime": "image/jpeg"
+            }
+          }
+        ],
+        "verification": {
+          "status": "verified",
+          "checked_at": "2026-12-24T10:00:00+09:00",
+          "method": "instagram-graph-api",
+          "evidence": "https://www.instagram.com/p/Ccase1/"
+        }
+      },
+      "grants": [
+        {
+          "id": "grant-test-live",
+          "source": "instagram",
+          "account": "ivestarship",
+          "basis": "official-account",
+          "status": "active",
+          "scope": {
+            "groups": [
+              "IVE"
+            ],
+            "members": []
+          },
+          "evidence": "https://www.instagram.com/ivestarship/",
+          "verified_at": "2026-12-26",
+          "expires_at": "2027-06-30",
+          "reviewer": "owner",
+          "account_verified": true
+        }
+      ],
+      "expected": {
+        "permission": "verified",
+        "admitted": false
+      }
+    }
+  ]
+}

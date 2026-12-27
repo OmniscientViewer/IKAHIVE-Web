@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-27T03:40:14.058052+00:00",
+  "source": "instagram",
+  "group": "IVE",
+  "permission_ref": "grant-ive-instagram-official",
+  "dry_run": true,
+  "rejected": [
+    {
+      "id": "mom-instagram-ive-cpreviewive1",
+      "reasons": [
+        "grant is pending-review",
+        "grant needs the reviewer who confirmed it",
+        "official account is not confirmed by the platform API"
+      ]
+    },
+    {
+      "id": "mom-instagram-ive-cpreviewive2",
+      "reasons": [
+        "grant is pending-review",
+        "grant needs the reviewer who confirmed it",
+        "official account is not confirmed by the platform API"
+      ]
+    }
+  ],
+  "accepted": [],
+  "ok": true,
+  "finished_at": "2026-12-27T03:40:14.062977+00:00"
+}

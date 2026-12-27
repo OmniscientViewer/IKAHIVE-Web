@@ -107,7 +107,7 @@ const SYNONYM_GROUPS = [
   ["지락실", "지구오락실", "earth arcade"],
 ] as const;
 
-const MEMBER_ALIASES: Record<string, string[]> = {
+export const MEMBER_ALIASES: Record<string, string[]> = {
   안유진: ["안유진", "Yujin", "ユジン"],
   가을: ["가을", "Gaeul", "ガウル"],
   레이: ["레이", "Rei", "レイ"],
@@ -121,7 +121,7 @@ const MEMBER_ALIASES: Record<string, string[]> = {
   키야: ["키야", "Kya"],
 };
 
-const GROUP_ALIASES: Record<string, string[]> = {
+export const GROUP_ALIASES: Record<string, string[]> = {
   IVE: ["아이브", "IVE", "アイヴ"],
   KiiiKiii: ["키키", "KiiiKiii", "キキ"],
 };

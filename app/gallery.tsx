@@ -3871,6 +3871,14 @@ onAll={selectAllGroups}
               </span>
             </span>
           </button>
+          <a
+            href="/moments"
+            className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-3 z-40 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-chip)] px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[var(--text-secondary)] shadow-[var(--shadow-card)] backdrop-blur-xl transition hover:border-[var(--edge-top)] hover:text-[var(--text)] sm:absolute sm:bottom-auto sm:right-4 sm:top-1/2 sm:z-20 sm:-translate-y-1/2"
+            aria-label="IKAHIVE Moments — IVE · KiiiKiii photo archive"
+          >
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#E6C48A]" aria-hidden="true" />
+            MOMENTS
+          </a>
           {pcPremium && !focusMode ? (
             <div id="archive-explorer" className="pc-header-nav flex justify-center">
               <OneUiDock section={section} onSection={selectSection} />
