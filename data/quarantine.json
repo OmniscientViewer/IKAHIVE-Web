@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T18:17:08Z",
-  "count": 496,
+  "updated_at": "2026-12-27T19:32:37Z",
+  "count": 537,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -2980,15 +2980,6 @@
       "held_at": "2026-12-27T12:07:56Z"
     },
     {
-      "video_id": "j7vYYm0J_gg",
-      "reason": "미등록 채널",
-      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
-      "channel": "스타신드롬",
-      "source": "api",
-      "title": "[아이브 장원영] 2021 vs 2026 '연말 무대' 변천사 ~ing",
-      "held_at": "2026-12-27T12:07:56Z"
-    },
-    {
       "video_id": "HG-7S9WtVGg",
       "reason": "미등록 채널",
       "channel_id": "UCquUvk68G-0CZGxvGeOrCDA",
@@ -4204,15 +4195,6 @@
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
-      "video_id": "53w3dWc5rSU",
-      "reason": "미등록 채널",
-      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
-      "channel": "Luckyyy",
-      "source": "api",
-      "title": "[4K] 261213 아이브 리즈 (IVE LIZ) ' REBEL HEART '-MUSIC BANK GLOBAL FESTIVAL IN TOKYO",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
       "video_id": "NCBQOAixAgc",
       "reason": "미등록 채널",
       "channel_id": "UCMja9Gkzg6hoIFwpEwefOGw",
@@ -4888,15 +4870,6 @@
       "held_at": "2026-12-27T15:46:02Z"
     },
     {
-      "video_id": "h6NNM4M7kTA",
-      "reason": "미등록 채널",
-      "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
-      "channel": "하츄몽",
-      "source": "api",
-      "title": "아이브 일레븐 직캠, 199만 리즈와 4위 장원영의 이틀 뒤 순위 | IVE ELEVEN – Wonyoung vs. Liz",
-      "held_at": "2026-12-27T15:46:02Z"
-    },
-    {
       "video_id": "_iOffYyMzWo",
       "reason": "미등록 채널",
       "channel_id": "UCEcM0_YJfu79fby_snhbfkg",
@@ -5518,15 +5491,6 @@
       "held_at": "2026-12-27T18:17:08Z"
     },
     {
-      "video_id": "DhefUn1neSE",
-      "reason": "미등록 채널",
-      "channel_id": "UC319zUbgsJDEmgrAmSYNu7g",
-      "channel": "아이돌씬 IDOL SCENE",
-      "source": "api",
-      "title": "몇 살 장원영이 제일 예쁨!? #장원영 #아이브 #IVE",
-      "held_at": "2026-12-27T18:17:08Z"
-    },
-    {
       "video_id": "8JimOcuDluE",
       "reason": "미등록 채널",
       "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
@@ -5588,6 +5552,411 @@
       "source": "api",
       "title": "드디어 잡힌 시간차 안무 풀샷 엠카 1위 무대 #A2OLITE #에이투오라이트 #NEON",
       "held_at": "2026-12-27T18:17:08Z"
+    },
+    {
+      "video_id": "oMn4XnvApCU",
+      "reason": "미등록 채널",
+      "channel_id": "UCV2HH4eiNPgW-81nvV-VQcQ",
+      "channel": "기록용",
+      "source": "api",
+      "title": "261018 KiiiKiii (키키) - Pop Off Pop Off | NOL FESTIVAL",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "5OiUihq1w6w",
+      "reason": "미등록 채널",
+      "channel_id": "UCI6SvujdEJkE-yNTcrbBowg",
+      "channel": "dansynkpop",
+      "source": "api",
+      "title": "[입덕직캠] 키키 키야 직캠 4K '404 (New Era)' (KiiiKiii KYA FanCam) | @MCOUNTDOWN_2026.2.5 #kiiikiii #kya #kpop",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "vl3aDNykPTw",
+      "reason": "미등록 채널",
+      "channel_id": "UCYvzLTVqie8QLVwTeQa6WxQ",
+      "channel": "tec9 cam",
+      "source": "api",
+      "title": "Hearts2hearts Kiiikiii Tuide M Countdown 260827",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "nKd2yafUMvU",
+      "reason": "미등록 채널",
+      "channel_id": "UCB6CyGIe38K6bLSyKL7IMag",
+      "channel": "과카볶음면",
+      "source": "api",
+      "title": "특이한 파트 전공이라는 키키 이솔 #shorts #キキ #kiiikiii",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "A-op2EeK-ZU",
+      "reason": "미등록 채널",
+      "channel_id": "UCrmlkvC0c_-zMDvitVeFNpA",
+      "channel": "띠아모키키",
+      "source": "api",
+      "title": "키키로 데뷔해서 다행이야❤️🫳 #키키 #kiiikiii",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "bBEAgyZK6fI",
+      "reason": "미등록 채널",
+      "channel_id": "UCS-V0Wwm9LpP6-O-H_JsuoA",
+      "channel": "KPOP Stage LIVE 안안 安安",
+      "source": "api",
+      "title": "[4K60FPS]KiiiKiii - Candy Pink Magic Hole FlipPhone + Pop Off Pop Off | UHD TJB SBS inkigayo 260816",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "vCKuJzwKwjI",
+      "reason": "미등록 채널",
+      "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+      "channel": "하츄몽",
+      "source": "api",
+      "title": "아이브 직캠, 뮤뱅 1위 가을과 3위 안유진의 2일 뒤 순위 | IVE Off The Record – Gaeul vs. AnYujin",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "76j9tqs8qTE",
+      "reason": "미등록 채널",
+      "channel_id": "UCucEvnJ3aZCs4dzHiqSeQPw",
+      "channel": "댓걸",
+      "source": "api",
+      "title": "말없이 올린 사진에 좋아요 249만 (아이브(IVE) - 장원영)",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "ThMpJFXfrSc",
+      "reason": "미등록 채널",
+      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+      "channel": "어쩐지 아이돌",
+      "source": "api",
+      "title": "아이브 여섯 명이 똑같은 파트를 하면 표정이 이렇게 다름 #아이브 #장원영 #리즈 #뮤직뱅크",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "37Cku-yTlgw",
+      "reason": "미등록 채널",
+      "channel_id": "UCy8cMsbXq3acYhtKr_STEoA",
+      "channel": "For your moments",
+      "source": "api",
+      "title": "YUJIN’s “Kitsch” Close-Ups | IVE Live",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "x2Wh_jaSHZg",
+      "reason": "미등록 채널",
+      "channel_id": "UCkr7b7_gBitv4uYK6c4z8AQ",
+      "channel": "사이다",
+      "source": "api",
+      "title": "장원영 빨간 의상 무대 | 뮤직뱅크 4K #Shorts",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "qPoqmA4RiMA",
+      "reason": "미등록 채널",
+      "channel_id": "UC0qiMFqVFnkqPUWpQX21rnw",
+      "channel": "推しの10秒",
+      "source": "api",
+      "title": "【IVE】リズが歌ってる横でウォニョンがこっそり…",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "wqeW8_mcwgc",
+      "reason": "미등록 채널",
+      "channel_id": "UC3hP2g-w_hKG3kihrZlYXqg",
+      "channel": "K-BEYOND",
+      "source": "api",
+      "title": "Why Does IVE Stop for Photos on Their Way to Work?",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "j7vYYm0J_gg",
+      "reason": "미등록 채널",
+      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
+      "channel": "스타신드롬",
+      "source": "api",
+      "title": "[아이브 장원영] 2021 vs 2026 '연말 무대' 변천사 ~ing",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "f6EGfp2rpRg",
+      "reason": "미등록 채널",
+      "channel_id": "UCdv2u8ZgCOmb1ZPgbi4iKVw",
+      "channel": "Bibi 🎬\nK-pop edit",
+      "source": "api",
+      "title": "IVE 아이브 - LOOKS CAN KILL FanCam2 Music Bank261023",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "zBDrE0bk-08",
+      "reason": "미등록 채널",
+      "channel_id": "UCdv2u8ZgCOmb1ZPgbi4iKVw",
+      "channel": "Bibi 🎬\nK-pop edit",
+      "source": "api",
+      "title": "IVE 아이브 - LOOKS CAN KILL FanCam1 Music Bank261023",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "DhefUn1neSE",
+      "reason": "미등록 채널",
+      "channel_id": "UC319zUbgsJDEmgrAmSYNu7g",
+      "channel": "아이돌씬 IDOL SCENE",
+      "source": "api",
+      "title": "몇 살 장원영이 제일 예쁨!? #장원영 #아이브 #IVE",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "gPpbmfK0ehg",
+      "reason": "미등록 채널",
+      "channel_id": "UCQYK3rKs4CvRrfEtIHqJq3g",
+      "channel": "또케이팝",
+      "source": "api",
+      "title": "아이브 쌩얼 1등은 누구?",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "h6NNM4M7kTA",
+      "reason": "미등록 채널",
+      "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+      "channel": "하츄몽",
+      "source": "api",
+      "title": "아이브 일레븐 직캠, 199만 리즈와 4위 장원영의 이틀 뒤 순위 | IVE ELEVEN – Wonyoung vs. Liz",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "2HLMKV19-yo",
+      "reason": "미등록 채널",
+      "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+      "channel": "RARP",
+      "source": "api",
+      "title": "261213 아이브 안유진 'Looks Can Kill' 직캠",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "9NFm3NDK5eQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+      "channel": "RARP",
+      "source": "api",
+      "title": "261213 아이브 이서 'Looks Can Kill' 직캠",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "3OT1pctW67M",
+      "reason": "미등록 채널",
+      "channel_id": "UC6omqicgGTL5zI-5aWT81EA",
+      "channel": "픽스타",
+      "source": "api",
+      "title": "뮤뱅 결방 대신 축제한 날, 베스티 1위 브레이크 댄스 폼 ㄷㄷ🔥 #베스티 #연애의조건 #쇼츠",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "SzrmjliEjG4",
+      "reason": "미등록 채널",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "source": "api",
+      "title": "[4K] 261213 아이브 리즈 (IVE LIZ) ' LOOKS CAN KILL '--MUSIC BANK GLOBAL FESTIVAL IN TOKYO",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "kRx5uYsTdfs",
+      "reason": "미등록 채널",
+      "channel_id": "UCG_ybyFrrssSL8zDvI0L7MA",
+      "channel": "셀럽모드",
+      "source": "api",
+      "title": "아이브 이서 X 리즈 둘다 에겐인줄 알았는데..(뮤직뱅크 글로벌 페스티벌)",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "kKZVkHqA_pw",
+      "reason": "미등록 채널",
+      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
+      "channel": "kirei",
+      "source": "api",
+      "title": "261213 MUSIC BANK GLOBAL FESTIVAL in JAPAN IVE REI 아이브 레이 직캠 - 'Looks Can Kill'",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "W3Hlke4D07g",
+      "reason": "미등록 채널",
+      "channel_id": "UCQYK3rKs4CvRrfEtIHqJq3g",
+      "channel": "또케이팝",
+      "source": "api",
+      "title": "일본뮤뱅 걸그룹 풀캠 1등은?",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "53w3dWc5rSU",
+      "reason": "미등록 채널",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "source": "api",
+      "title": "[4K] 261213 아이브 리즈 (IVE LIZ) ' REBEL HEART '-MUSIC BANK GLOBAL FESTIVAL IN TOKYO",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "oXzJj2Mb_Lw",
+      "reason": "미등록 채널",
+      "channel_id": "UC3acShbbqSMwC53K_yTkNmg",
+      "channel": "Stan Moment",
+      "source": "api",
+      "title": "대기하면서 아이브 무대에 고개 끄덕이는 스키즈 #아이브 #스트레이키즈",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "3VpIBM6qWvc",
+      "reason": "미등록 채널",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "source": "api",
+      "title": "[4K] 261213 아이브 리즈 (IVE LIZ) \"Merry-Chri\"（Cover BOA) -MUSIC BANK GLOBAL FESTIVAL IN TOKYO",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "mmqns6lvQxg",
+      "reason": "미등록 채널",
+      "channel_id": "UCJ1bKXbDbzLU2Xx6fYBnGOQ",
+      "channel": "𝐀𝐥𝐫𝐢𝐠𝐡𝐭",
+      "source": "api",
+      "title": "[4K]261213 IVE 안유진(ANYUJIN)-‘Looks Can Kill’ at MUSIC BANK GLOBAL FESTIVAL IN JAPAN 4K팬캠 FANCAM",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "7P1KuTFpX7Q",
+      "reason": "미등록 채널",
+      "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+      "channel": "tetora",
+      "source": "api",
+      "title": "[8K] 261213 IVE 아이브 'BANG BANG' + 'XOXZ' + 'Stuck In Your Head' Full Cam｜MUSIC BANK GLOBAL FESTIVAL",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "6S-DpUbFAvk",
+      "reason": "미등록 채널",
+      "channel_id": "UC5ykfhwt5qbjKmoxhv3KJ6A",
+      "channel": "jaden marko",
+      "source": "api",
+      "title": "261213 IVE Music Bank Global Festival 2026 뮤직뱅크 글로벌 페스티벌 in JAPAN ミュージックバンク",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "LBExUSaHJMM",
+      "reason": "미등록 채널",
+      "channel_id": "UCnMfuBS9Ec3ZLnLlHluTmzw",
+      "channel": "아이돌모음zip",
+      "source": "api",
+      "title": "아이브 장원영 옆에만 서면 꼭 하는 행동",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "eIzCwb-_N8w",
+      "reason": "미등록 채널",
+      "channel_id": "UCeiWEtbroEXNXznCrVdO2Bw",
+      "channel": "왜저랩",
+      "source": "api",
+      "title": "연말 대형 시상식 MC 자리를 장원영이 싹쓸이하는 진짜 이유",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "W2nKuN7GXuk",
+      "reason": "미등록 채널",
+      "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+      "channel": "tetora",
+      "source": "api",
+      "title": "[8K] 261213 IVE 아이브 'Looks Can Kill' + 'REBEL HEART' Full Cam | MUSIC BANK GLOBAL FESTIVAL",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "p43ArElQVFc",
+      "reason": "미등록 채널",
+      "channel_id": "UCXmknsMXjobvM1FXN_gvR3A",
+      "channel": "04直井 怜(なおい れい)",
+      "source": "api",
+      "title": "261213 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 레이 IVE REI #IVE #REI #アイヴ #レイ#아이브 #레이 #SHORTS",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "bGdN2lY01zE",
+      "reason": "미등록 채널",
+      "channel_id": "UCK0Cw8r7yodVE5_7exUf14w",
+      "channel": "03안유진",
+      "source": "api",
+      "title": "261213 MUSICBANK GLOBAL FESTIVAL JAPAN 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "h8ncIrTSnAU",
+      "reason": "미등록 채널",
+      "channel_id": "UC_KUu9MdvPEFoCeNFE5FhZQ",
+      "channel": "Shutterbugs 케이팝",
+      "source": "api",
+      "title": "어제자 비오는 날 뮤직뱅크 MC 보는 IVE 원영",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "kx4J8QEYGxM",
+      "reason": "미등록 채널",
+      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+      "channel": "Luz Liz",
+      "source": "api",
+      "title": "[4K] 261213 아이브 원영 (IVE Wonyoung) - 'REBEL HEART' 직캠 (IVE Wonyoung FOCUS Fancam) | 뮤직뱅크 글로벌 페스티벌",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "De3TAcIkm_c",
+      "reason": "미등록 채널",
+      "channel_id": "UC_I0ekFV0UAX6fEA5QYg9Kw",
+      "channel": "POOH",
+      "source": "api",
+      "title": "[4K]261213 IVE(아이브) MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "2prdJff6ATA",
+      "reason": "미등록 채널",
+      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+      "channel": "Luz Liz",
+      "source": "api",
+      "title": "[4K] 261213 아이브 원영 (IVE Wonyoung) - 'Looks Can Kill' 직캠 (IVE Wonyoung FOCUS Fancam) | 뮤직뱅크 글로벌 페스티벌",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "qmB7yZ7X-Zs",
+      "reason": "미등록 채널",
+      "channel_id": "UCOiinyHRFkoDPlzVZxYwvuA",
+      "channel": "unsaku",
+      "source": "api",
+      "title": "[4K] IVE \"REBEL HEART\" 2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 20261213",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "isnkVdh_HYc",
+      "reason": "미등록 채널",
+      "channel_id": "UCXmknsMXjobvM1FXN_gvR3A",
+      "channel": "04直井 怜(なおい れい)",
+      "source": "api",
+      "title": "261213 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "UOZlkFBPO0U",
+      "reason": "미등록 채널",
+      "channel_id": "UCOiinyHRFkoDPlzVZxYwvuA",
+      "channel": "unsaku",
+      "source": "api",
+      "title": "[4K] IVE \"Looks Can Kill\" 2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 20261213",
+      "held_at": "2026-12-27T19:32:37Z"
+    },
+    {
+      "video_id": "iM7mIat4MlM",
+      "reason": "미등록 채널",
+      "channel_id": "UC8m4EY6EyqAe9UPilkX7i9A",
+      "channel": "𝘽𝙡𝙪𝙚𝙃𝙤𝙪𝙧",
+      "source": "api",
+      "title": "[4K] 261213 리센느 미나미 뮤직뱅크 글로벌 페스티벌 “만찬가” 직캠 (RESCENE MINAMI FANCAM)",
+      "held_at": "2026-12-27T19:32:37Z"
     }
   ]
 }
