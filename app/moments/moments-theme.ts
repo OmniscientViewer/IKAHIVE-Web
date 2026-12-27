@@ -18,9 +18,8 @@ export function nextTheme(theme: MomentsTheme): MomentsTheme {
   return theme === "dark" ? "light" : "dark";
 }
 
-export function resolveLocale(stored: unknown, language: string | undefined): MomentsLocale {
-  if (stored === "ko" || stored === "en") return stored;
-  return language?.toLowerCase().startsWith("ko") ? "ko" : language ? "en" : "ko";
+export function resolveLocale(stored: unknown): MomentsLocale {
+  return stored === "en" ? "en" : "ko";
 }
 
 export function nextLocale(locale: MomentsLocale): MomentsLocale {

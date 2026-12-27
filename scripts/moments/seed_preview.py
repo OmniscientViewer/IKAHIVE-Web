@@ -110,7 +110,7 @@ def _escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def still_svg(width: int, height: int, group: str, source: str, tint: str, index: int, caption: str, compact: bool = False) -> str:
+def still_svg(width: int, height: int, group: str, source: str, tint: str, index: int, caption: str, compact: bool = False, serial: str = "") -> str:
     accent, deep = GROUP_COLORS[group]
     motif = ["circle", "bar", "arc"][index % 3]
     art = {
@@ -121,7 +121,8 @@ def still_svg(width: int, height: int, group: str, source: str, tint: str, index
         "arc": f'<path d="M{width * 0.1:.0f} {height * 0.9:.0f} Q {width * 0.5:.0f} {height * 0.05:.0f} {width * 0.94:.0f} {height * 0.86:.0f}" fill="none" stroke="{tint}" stroke-width="{width * 0.12:.0f}" opacity="0.4"/>'
         f'<circle cx="{width * 0.5:.0f}" cy="{height * 0.5:.0f}" r="{width * 0.18:.0f}" fill="{accent}" opacity="0.4"/>',
     }[motif]
-    label = _escape(caption[:64])
+    label = f"{group.upper()} · {source.upper()}"
+    sample = serial.upper() if serial else f"PREVIEW STILL · SAMPLE {index + 1:02d}"
     scale = width / 1200
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 1200 1500" role="img">
 <defs>
@@ -138,7 +139,7 @@ def still_svg(width: int, height: int, group: str, source: str, tint: str, index
 <text x="72" y="96" font-size="26" letter-spacing="9" opacity="0.72">IKAHIVE MOMENTS</text>
 <text x="72" y="136" font-size="20" letter-spacing="5" opacity="0.5">{_escape(SOURCES[source]['label'].upper())} · PREVIEW STILL</text>
 {'' if compact else f'<text x="72" y="1310" font-size="34" font-weight="600" opacity="0.82">{label}</text>'}
-{'' if compact else f'<text x="72" y="1368" font-size="24" letter-spacing="4" opacity="0.5">{group.upper()} · SAMPLE {index + 1:02d}</text>'}
+<text x="72" y="1368" font-size="22" letter-spacing="4" opacity="0.5">{sample}</text>
 <text x="72" y="1424" font-size="19" letter-spacing="3" opacity="0.34">NOT A REAL PHOTO — PERMISSION NOT YET GRANTED</text>
 </g>
 <g opacity="0.16" fill="none" stroke="#F8FAFC" stroke-width="{max(1, 2 * scale):.0f}">
@@ -226,8 +227,8 @@ def write_media(dataset: dict[str, Any]) -> None:
         for index, image in enumerate(post["media"]):
             original = image["original"]
             thumb = image["thumb"]
-            original_bytes = still_svg(1200, 1500, post["group"], post["source"], tint, index, post["caption"]).encode("utf-8")
-            thumb_bytes = still_svg(360, 450, post["group"], post["source"], tint, index, post["caption"], compact=True).encode("utf-8")
+            original_bytes = still_svg(1200, 1500, post["group"], post["source"], tint, index, post["caption"], serial=f"{slug}-{index + 1:02d}").encode("utf-8")
+            thumb_bytes = still_svg(360, 450, post["group"], post["source"], tint, index, post["caption"], compact=True, serial=f"{slug}-{index + 1:02d}").encode("utf-8")
             (ROOT / "public" / original["path"].lstrip("/")).write_bytes(original_bytes)
             (ROOT / "public" / thumb["path"].lstrip("/")).write_bytes(thumb_bytes)
             original["bytes"] = len(original_bytes)

@@ -1,0 +1,73 @@
+name: Moments preview refresh
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moments-preview-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: guard
+        name: Check the Moments data is on this branch
+        run: |
+          if [ ! -f data/moments/photos.json ]; then
+            echo "::notice::Moments data is not on this branch yet; nothing to refresh."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Verify stored bytes and posts
+        if: steps.guard.outputs.skip != 'true'
+        run: python3 -m scripts.moments.verify --write
+
+      - name: Refresh the snapshot
+        if: steps.guard.outputs.skip != 'true'
+        run: python3 -m scripts.moments.refresh --mode auto --write
+
+      - name: Moments contracts
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          node --test tests/moments-data.test.mjs tests/moments-ui.test.mjs
+          python3 -m unittest discover -s scripts/moments/tests -t . -v
+
+      - name: Commit verification and snapshot
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          git config user.name "ikahive-moments-bot"
+          git config user.email "moments-bot@users.noreply.github.com"
+          git add data/moments/verification.json public/moments-snapshot.json public/moments-version.json
+          if git diff --cached --quiet; then
+            echo "no snapshot changes"
+            exit 0
+          fi
+          git commit -m "Refresh Moments snapshot"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase
+          done
+          exit 1

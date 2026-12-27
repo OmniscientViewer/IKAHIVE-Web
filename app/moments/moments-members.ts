@@ -34,6 +34,7 @@ export const MOMENTS_MEMBERS: MomentsMember[] = [
 ];
 
 const MEMBER_BY_NAME = new Map(MOMENTS_MEMBERS.map((member) => [member.name, member]));
+const ENGLISH_TO_MEMBER = new Map(MOMENTS_MEMBERS.map((member) => [member.english.toLowerCase(), member.name]));
 
 export const GROUP_META: Record<
   MomentsGroup,
@@ -93,7 +94,7 @@ for (const [member, aliases] of Object.entries(MEMBER_ALIASES)) {
 export function canonicalMember(value: string): string | null {
   const key = value.trim().toLowerCase();
   if (!key) return null;
-  return MEMBER_BY_NAME.get(key)?.name ?? ALIAS_TO_MEMBER.get(key) ?? null;
+  return MEMBER_BY_NAME.get(key)?.name ?? ENGLISH_TO_MEMBER.get(key) ?? ALIAS_TO_MEMBER.get(key) ?? null;
 }
 
 const PARTICLES = [

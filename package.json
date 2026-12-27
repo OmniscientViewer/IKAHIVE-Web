@@ -6,7 +6,7 @@
     "build": "npm run check && npm run snapshot:app && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit --incremental false",
-    "test": "node --test tests/data-integrity.test.mjs tests/berriz-source.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/chart-display.test.mjs tests/duration-format.test.mjs tests/duration-coverage.test.mjs tests/playlist-keywords.test.mjs tests/description-display.test.mjs tests/all-groups.test.mjs tests/description-hashtags-contract.test.mjs tests/youtube-hub-route.test.mjs tests/shorts-originals.test.mjs tests/berriz-live-descriptions.test.mjs tests/release-notes.test.mjs tests/app-release.test.mjs tests/app-snapshot.test.mjs",
+    "test": "node --test tests/data-integrity.test.mjs tests/berriz-source.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/chart-display.test.mjs tests/duration-format.test.mjs tests/duration-coverage.test.mjs tests/playlist-keywords.test.mjs tests/description-display.test.mjs tests/all-groups.test.mjs tests/description-hashtags-contract.test.mjs tests/youtube-hub-route.test.mjs tests/shorts-originals.test.mjs tests/berriz-live-descriptions.test.mjs tests/release-notes.test.mjs tests/app-release.test.mjs tests/app-snapshot.test.mjs tests/moments-data.test.mjs tests/moments-ui.test.mjs",
     "test:scale": "node tests/scale-synthetic.mjs",
     "test:e2e": "node tests/e2e-regression.mjs",
     "test:phase1": "node tests/e2e-regression.mjs",
@@ -20,7 +20,8 @@
     "moments:snapshot": "node scripts/moments_snapshot.mjs",
     "moments:test": "node --test tests/moments-*.test.mjs && python3 -m unittest discover -s scripts/moments/tests -t . -v",
     "moments:check": "npm run typecheck && npm run moments:test && npm run moments:verify && npm run moments:snapshot",
-    "moments:smoke": "node tests/moments-smoke.mjs"
+    "moments:smoke": "node tests/moments-smoke.mjs",
+    "moments:e2e": "CHROME_NO_SANDBOX=1 node tests/moments-e2e.mjs"
   },
   "dependencies": {
     "@vidstack/react": "1.15.7",

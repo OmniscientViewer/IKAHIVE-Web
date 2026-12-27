@@ -44,7 +44,12 @@ export function MomentsApp({ catalog, meta, initialGroup }: MomentsAppProps) {
     const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? true;
     setTheme(resolveTheme(storedTheme.ok ? storedTheme.value : null, prefersDark));
     const storedLocale = readStoredText("localStorage", LOCALE_KEY);
-    setLocale(resolveLocale(storedLocale.ok ? storedLocale.value : null, navigator.language));
+    setLocale(resolveLocale(storedLocale.ok ? storedLocale.value : null));
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-moments-ready", "1");
+    return () => document.documentElement.removeAttribute("data-moments-ready");
   }, []);
 
   useEffect(() => {

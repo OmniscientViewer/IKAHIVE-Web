@@ -1188,6 +1188,7 @@ html[data-moments-theme="light"] .moments-brand h1 span {
   background: rgba(5, 6, 11, 0.97);
   color: #f7f9ff;
   backdrop-filter: blur(20px);
+  overflow: hidden;
   animation: moments-fade 0.24s ease both;
 }
 
@@ -1263,17 +1264,19 @@ html[data-moments-theme="light"] .moments-brand h1 span {
 .moments-viewer-stage {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   min-height: 0;
   padding: 10px clamp(46px, 7vw, 96px);
-  overflow: auto;
+  overflow: hidden;
   touch-action: pan-y;
 }
 
 .moments-viewer-stage img {
   display: block;
   max-width: min(100%, 1100px);
-  max-height: 62vh;
+  max-height: min(58vh, 100%);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1286,6 +1289,7 @@ html[data-moments-theme="light"] .moments-brand h1 span {
 
 .moments-viewer-stage.is-zoomed {
   cursor: zoom-out;
+  overflow: auto;
 }
 
 .moments-viewer-fallback {
@@ -1393,9 +1397,16 @@ html[data-moments-theme="light"] .moments-brand h1 span {
   padding: 2px 7px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f7f9ff;
   font-size: 0.56rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.moments-viewer .moments-card-member {
+  color: #f7f9ff;
+  background: color-mix(in srgb, var(--member-color) 30%, transparent);
+  border-color: color-mix(in srgb, var(--member-color) 58%, transparent);
 }
 
 .moments-viewer-file {
@@ -1855,9 +1866,12 @@ html[data-moments-theme="light"] .moments-brand h1 span {
   .moments-hero-collage { width: 52%; }
   .moments-hero:not([data-active-group="all"]) .moments-hero-pane[data-expanded="false"] .moments-hero-members { display: none; }
   .moments-grid { column-count: 2; }
-  .moments-viewer-info { grid-template-columns: 1fr; }
-  .moments-viewer-stage { padding: 8px 46px; }
-  .moments-viewer-stage img { max-height: 48vh; }
+  .moments-viewer { display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; }
+  .moments-viewer::-webkit-scrollbar { display: none; }
+  .moments-viewer-top { position: sticky; top: 0; z-index: 3; background: rgba(5, 6, 11, 0.92); backdrop-filter: blur(12px); }
+  .moments-viewer-stage { flex: 0 0 auto; padding: 8px 44px; }
+  .moments-viewer-stage img { max-height: 46vh; }
+  .moments-viewer-info { grid-template-columns: 1fr; padding-bottom: 28px; }
   .moments-viewer-file dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .moments-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
