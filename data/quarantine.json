@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T09:59:26Z",
-  "count": 138,
+  "updated_at": "2026-12-27T11:00:06Z",
+  "count": 193,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -2366,6 +2366,501 @@
       "source": "api",
       "title": "250727 [4K] 키키(KiiiKiii) - DANCING ALONE 신곡 선공개 @ 2025가요대전SUMMER",
       "held_at": "2026-12-27T09:59:26Z"
+    },
+    {
+      "video_id": "9yd-g--dMbw",
+      "reason": "미등록 채널",
+      "channel_id": "UCT2k4zwypzboeHa1LMZi0EQ",
+      "channel": "핫이슈 1분컷",
+      "source": "api",
+      "title": "도쿄돔 다음은 '6만 7천 석', 아이브의 도전 #Shorts",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "juzw_w3KhWU",
+      "reason": "미등록 채널",
+      "channel_id": "UCYD9D3tI0IrDq2KZIezvlWw",
+      "channel": "돌랑이",
+      "source": "api",
+      "title": "여돌로만 보는 골든디스크 아티스트 대상 후보",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "Y851Dcy1rec",
+      "reason": "미등록 채널",
+      "channel_id": "UC2ktqOdW1YEQV03OUOO-hDQ",
+      "channel": "녕앤온리",
+      "source": "api",
+      "title": "[아이브(IVE)] 아이브 연말결산",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "lcu7yvTKtKg",
+      "reason": "미등록 채널",
+      "channel_id": "UCWc1upxyUQFWByte08HTGLA",
+      "channel": "웃긴 테레비",
+      "source": "api",
+      "title": "비주얼부터 퍼포먼스까지 레전드 찍었던 IVE (아이브) 골디 대상 퍼포먼스",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "b7OXv8AjhUw",
+      "reason": "미등록 채널",
+      "channel_id": "UCVuxy9Zy807z1N48GbkIpdQ",
+      "channel": "Yumiiii",
+      "source": "api",
+      "title": "golden disc awards 2026 IVE ATEEZ NCTWISH",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "2fGMOj52Ahc",
+      "reason": "미등록 채널",
+      "channel_id": "UCkFg79WCuz7uDQRYDRCYQSw",
+      "channel": "real_chy",
+      "source": "api",
+      "title": "IVE ✨“REBEL HEART”✨💖💖💖 #아이브 #골든디스크어워즈",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "F7wx80iUzJU",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "IVE 아이브 수상 소감 모음🏆Reaction[Stray Kids ENHYPEN LE SSERAFIM ZEROBASEONE CORTIS NCT WISH ]/GDA2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "c7kmBmqmqlw",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "BLACKPINK JENNIE  제니 수상 소감 모음🏆Reaction[Stray Kids ATEEZ IVE Le Sserafim CORTIS NCT WISH TWS]/GDA2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "cr7SHUFMugM",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "IVE(아이브) 레드카펫 가로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "ef92D8Og9vU",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "[4K] IVE(아이브) 레드카펫 세로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "es9qQnBGVYs",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "IVE(아이브) 「Intro + 삐빅 (♥beats) + REBEL HEART」 가로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "7KfCcSxeZJU",
+      "reason": "미등록 채널",
+      "channel_id": "UCY9QGuU9mBLBp_OCRNKeVSw",
+      "channel": "K-POPIT 케이팝잇",
+      "source": "api",
+      "title": "아이브(IVE) 골든디스크어워즈 레드카펫｜The 40th Golden Disc Awards",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "_WRscceHtgI",
+      "reason": "미등록 채널",
+      "channel_id": "UCPb8KwcCPAvOtpdIyfxwl0Q",
+      "channel": "阿吉",
+      "source": "api",
+      "title": "IVE - 'Intro + 삐빅 (♥beats) + REBEL HEART' 260110 golden disc awards",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "h2lfFIHYtz0",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "CLOSE YOUR EYES stage reaction [IVE  LE SSERAFIM ZEROBASEONE ALLDAY PROJECT CORTIS]/ GDA 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "GiDsTwigVBE",
+      "reason": "미등록 채널",
+      "channel_id": "UCHvxPNyZctDF65F8ahlgpYA",
+      "channel": "아이돌탐정",
+      "source": "api",
+      "title": "키 차이 때문에 레드카펫에서 화제 됐던 '아이브'",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "1RH3UbeVeIY",
+      "reason": "미등록 채널",
+      "channel_id": "UCHd_FJS7Q0XQYqRWzuRT66g",
+      "channel": "다시듣기",
+      "source": "api",
+      "title": "골든디스크에 빡친 스타쉽 #아이브",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "cFztvWFFk4g",
+      "reason": "미등록 채널",
+      "channel_id": "UCfH-9wt91R71FxU9NI-iozw",
+      "channel": "Narrative",
+      "source": "api",
+      "title": "260110 아이브 안유진 'REBEL HEART' 골든디스크 Golden Disc Awards IVE ANYUJIN 직캠 FANCAM",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "MZAzcg1pHx0",
+      "reason": "미등록 채널",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "[IVE/(안)유진] 도입부부터 심장 저격한 유진이 치어리딩",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "LFntXZUqJO8",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "키키 KiiiKiii stage reaction [IVE Stray Kids ENHYPEN ZEROBASEONE]/ GDA 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "d1VjPIFuiTk",
+      "reason": "미등록 채널",
+      "channel_id": "UCswveoUJm6wTEAgTPH9R1yA",
+      "channel": "souffle",
+      "source": "api",
+      "title": "[4K] 260110 IVE LIZ 아이브 리즈 - REBEL HEART FANCAM @2026 GOLDEN DISC AWARDS",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "ybvUa_mP-RI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCeSwEnY8743G-CRkV-q-nA",
+      "channel": "901Percent_",
+      "source": "api",
+      "title": "260110 아이브 안유진 - 삐빅 (♥beats) Focus IVE ANYUJIN｜Golden Disc AWARDS 골든디스크 GDA",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "PM7Ns1Q6njE",
+      "reason": "미등록 채널",
+      "channel_id": "UCswveoUJm6wTEAgTPH9R1yA",
+      "channel": "souffle",
+      "source": "api",
+      "title": "[4K] 260110 IVE LIZ 아이브 리즈 - 삐빅 (💙beats) FANCAM @2026 GOLDEN DISC AWARDS",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "BaK11EuUvkY",
+      "reason": "미등록 채널",
+      "channel_id": "UCkFg79WCuz7uDQRYDRCYQSw",
+      "channel": "real_chy",
+      "source": "api",
+      "title": "✨IVE “삐빅（♥beats）”✨💖💖💖 #아이브 #골든디스크어워즈",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "26yyMaskIyY",
+      "reason": "미등록 채널",
+      "channel_id": "UChcBunjjGC1paxEfsbR9yMQ",
+      "channel": "레이다 - IVE ENG Sub & 日本語字幕",
+      "source": "api",
+      "title": "인간 폭죽 쏘는 아이브 레블 하트 제40회 골든 디스크 어워즈 치어리더 버전",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "fQYRtSntxD8",
+      "reason": "미등록 채널",
+      "channel_id": "UCIiqvqF6jatoM2uYt1V-xUw",
+      "channel": "27anzhwtt_🍞",
+      "source": "api",
+      "title": "[4K] 260110 Golden Disc Awards IVE  - '삐빅 (♥beats)' FANCAM",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "pXlHNKYEBGw",
+      "reason": "미등록 채널",
+      "channel_id": "UCfH-9wt91R71FxU9NI-iozw",
+      "channel": "Narrative",
+      "source": "api",
+      "title": "260110 아이브 장원영 '삐빅 (♥beats)' 골든디스크 Golden Disc Awards IVE JANGWONYOUNG 직캠 FANCAM",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "djwQo1s6Rvk",
+      "reason": "미등록 채널",
+      "channel_id": "UCyUEqajkVIGSwvZVw7NfD-Q",
+      "channel": "luluboi 🤠",
+      "source": "api",
+      "title": "Best Digital Song Nominees 🏆 PART 3",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "JuwJUPNCKlc",
+      "reason": "미등록 채널",
+      "channel_id": "UCBAVIut4PSIYUEmhYlsyl4Q",
+      "channel": "Kpop_Lens",
+      "source": "api",
+      "title": "제2의 뉴진스… KiiiKiii? The Next NewJeans… KiiiKiii?",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "wFQjCXsc2hI",
+      "reason": "미등록 채널",
+      "channel_id": "UC0n1IsepDq0nvXayXx0RYhA",
+      "channel": "Kpopisthefuture",
+      "source": "api",
+      "title": "KiiiKiii - GROUNDWORK HITC LA",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "zwuAR7US97w",
+      "reason": "미등록 채널",
+      "channel_id": "UCSPmHwNpeF_wfPUQmUGoSAw",
+      "channel": "wa1keres",
+      "source": "api",
+      "title": "KiiiKiii - 깊은 밤을 날아서 (2) - 40th Golden Disc Awards",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "c8_oH5AiVkU",
+      "reason": "미등록 채널",
+      "channel_id": "UCSPmHwNpeF_wfPUQmUGoSAw",
+      "channel": "wa1keres",
+      "source": "api",
+      "title": "KiiiKiii - 깊은 밤을 날아서 (1) - 40th Golden Disc Awards",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "G-SgtDnooiI",
+      "reason": "미등록 채널",
+      "channel_id": "UCKzU0pYOJzVnEecdwbNstrw",
+      "channel": "GOLDEN BRO REACTS",
+      "source": "api",
+      "title": "KiiiKiii 키키 '404 (New Era)' MV | REACTION",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "insb1bKYoc4",
+      "reason": "미등록 채널",
+      "channel_id": "UCo1-YcJkYyN3i9qB-zgPWdg",
+      "channel": "Taco-KPOP-Life",
+      "source": "api",
+      "title": "260110 KiiiKiii - I DO ME | 2026골든디스크어워즈 The 40th Golden Disc Award",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "Y8WFm_lD4kw",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "키키 KiiiKiii '깊은 밤을 날아서' reaction [JENNIE Stray Kids ATEEZ NCT WISH izna]/ GDA 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "o5d0p3rRQkk",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii 키야 이솔, 골든 디스크",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "j0pvYChThoY",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii 하음 수이, 서로 다른 매력",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "nYaMOtVYQoc",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii, 깊은 밤을 날아서(이문세)",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "I3x-epSy1Kk",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii 지유, 단발 머리 걔",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "dPggynWNyQg",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii(키키) 「GROUNDWORK + I DO ME」 가로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "K82pgNhjXNc",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "[4K] KiiiKiii(키키) 레드카펫 세로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "_8Hf6sUeUn0",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii(키키) 「깊은 밤을 날아서(원곡:이문세)」 가로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "sq8uO2p1cOI",
+      "reason": "미등록 채널",
+      "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+      "channel": "THE IDOL × Nikon",
+      "source": "api",
+      "title": "KiiiKiii(키키) 레드카펫 가로 직캠 | Golden Disc Awards(골든디스크 어워즈) 2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "HIbUheLDk0s",
+      "reason": "미등록 채널",
+      "channel_id": "UCY9QGuU9mBLBp_OCRNKeVSw",
+      "channel": "K-POPIT 케이팝잇",
+      "source": "api",
+      "title": "키키(KiiiKiii) 골든디스크어워즈 레드카펫｜The 40th Golden Disc Awards",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "ijQfDSX6Ecs",
+      "reason": "미등록 채널",
+      "channel_id": "UCPb8KwcCPAvOtpdIyfxwl0Q",
+      "channel": "阿吉",
+      "source": "api",
+      "title": "KiiiKiii - '깊은 밤을 날아서' 260110 golden disc awards",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "f1p-ew6LTxM",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "이즈나 'Be My Baby'(Wonder Girls cover) reaction [ATEEZ ENHYPEN KiiiKiii ALLDAY PROJECT ARrC]/GDA2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "ISZanbpxUGM",
+      "reason": "미등록 채널",
+      "channel_id": "UCVOnkPoRG1WVq9ENxBf_lZw",
+      "channel": "KPOP GILOG 기록🎥",
+      "source": "api",
+      "title": "KiiiKiii(키키)NEXT GENERATION獎得獎感言 (260110_The 40th Golden Disc Awards)",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "6ig5rLSl_fM",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "투어스 '봄날'(BTS cover) reaction [ATEEZ ENHYPEN KiiiKiii ALLDAY PROJECT CLOSE YOUR EYES ARrC]/GDA2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "J0kodcPrumA",
+      "reason": "미등록 채널",
+      "channel_id": "UCTiO_lBOHJNVb3k4r9EDXpA",
+      "channel": "MJ",
+      "source": "api",
+      "title": "KiiiKiii(키키) - I DO ME _ 260110 The 40th Golden Disc Awards #kiiikiii #키키",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "tCwiIRzxjAo",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "이즈나 izna stage reaction [ENHYPEN LE SSERAFIM MONSTA X ZB1 NCT WISH CORTIS ALLDAY PROJECT]/GDA2026",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "9Sv3cbhfWV8",
+      "reason": "미등록 채널",
+      "channel_id": "UCKxj0NMO_sZee9BJzsw1Vmw",
+      "channel": "叫我啊MUR",
+      "source": "api",
+      "title": "KiiiKiii  GROUNDWORK & I DO ME & Fly through the midnight  Golden Disc Awards (GDA)2026.01.10",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "bwBWvo5Be_E",
+      "reason": "미등록 채널",
+      "channel_id": "UC3ciOyY5l4wOb3T23TA5ksA",
+      "channel": "Cya🐧",
+      "source": "api",
+      "title": "20260110 Idols reaction to KiiiKiii",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "p_QyIPlbk-s",
+      "reason": "미등록 채널",
+      "channel_id": "UCZk8M-8-8ncnAfLUmfD8jbA",
+      "channel": "王66",
+      "source": "api",
+      "title": "KiiiKiii (키키)-깊은 밤을 날아서         Golden Disc 金唱片",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "1n4_hf3MrUU",
+      "reason": "미등록 채널",
+      "channel_id": "UCd9silakBDvlKYUSnSn-1fw",
+      "channel": "Anny's Daily",
+      "source": "api",
+      "title": "260110 깊은 밤을 날아서 - KiiiKiii (키키) cover | Golden Disc Awards 2026 in Taiwan",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "WnWQ0i4wyZs",
+      "reason": "미등록 채널",
+      "channel_id": "UCC5bcb4cqHmJvcBJ1jJmQpw",
+      "channel": "pistachioph",
+      "source": "api",
+      "title": "260110 | 4K | KiiiKiii 키키 '깊은 밤을 날아서' | 2026 Golden Disc Awards 제40회 골든디스크 FanCam 직캠",
+      "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "KG1CmW9mOaw",
+      "reason": "미등록 채널",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "260110 키키 KiiiKiii - I DO ME dance break 지유 JIYU focus / GDA",
+      "held_at": "2026-12-27T11:00:06Z"
     }
   ]
 }
