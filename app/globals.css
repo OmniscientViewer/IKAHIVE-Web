@@ -4369,5 +4369,5 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 }
 html:lang(en) .mobile-shell .mobile-group-panels .member-pill { font-size: clamp(9px, 2.6vw, 12px); }
 @media (max-width: 440px) {
-  html:lang(en) .mobile-group-panels .member-dot, html:lang(ja) .mobile-group-panels .member-dot { display: none; }
+  html:lang(en) .mobile-group-panels .member-dot { display: none; }
 }

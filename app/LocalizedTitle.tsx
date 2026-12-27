@@ -6,7 +6,7 @@ import { useLanguage } from "./language";
 import type { Language } from "./messages";
 
 type Session = { translate(text: string): Promise<string> };
-type Pair = { sourceLanguage: "ko"; targetLanguage: "en" | "ja" };
+type Pair = { sourceLanguage: "ko"; targetLanguage: "en" };
 type TranslatorAPI = {
   availability(pair: Pair): Promise<string>;
   create(pair: Pair): Promise<Session>;
@@ -37,7 +37,7 @@ export function TranslationPack() {
   const [state, setState] = useState("");
   useEffect(() => {
     setState("");
-    if (language === "ko" || !api()) return;
+    if (language !== "en" || !api()) return;
     let active = true;
     api()!.availability({sourceLanguage: "ko", targetLanguage: language})
       .then(value => { if (active && value === "downloadable") setState(language); })
@@ -55,7 +55,7 @@ export function TranslationPack() {
         setState("");
       } catch { setState("retry-" + language); }
     }}>
-    {busy ? "…" : language === "ja" ? "タイトル翻訳用の言語パックをダウンロード" : "Download language pack for titles"}
+    {busy ? "…" : "Download language pack for titles"}
   </button>;
 }
 

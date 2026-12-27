@@ -14,7 +14,7 @@ for (const row of terms) {
 }
 // Song aliases apply to standalone tags only. Never rewrite a quoted song.
 for (const [ko, name] of [["해야","HEYA"], ["일레븐","ELEVEN"], ["댄싱얼론","DANCING ALONE"], ["배디","Baddie"], ["아이엠","I AM"], ["애프터라이크","After LIKE"], ["러브다이브","LOVE DIVE"]]) {
-  chips.set(ko, [ko, name, name]);
+  chips.set(ko, [ko, name]);
 }
 const live = new Map(livePhrases.map(row => [key(row[0]), row]));
 function pattern(keys) {
@@ -26,16 +26,15 @@ const livePattern = pattern(live.keys());
 const termPattern = pattern(aliases.keys());
 const hangul = /[가-힣]/;
 
-const pick = (row, lang) => row[lang === "ja" ? 2 : 1];
+const pick = (row) => row[1];
 
-function ordinal(n, lang) {
-  if (lang === "ja") return "第" + n + "回";
+function ordinal(n) {
   const suffix = /1[123]$/.test(n) ? "th" : ["th","st","nd","rd"][Number(n) % 10] || "th";
   return n + suffix;
 }
 
 export function localTag(raw, lang) {
-  if (lang === "ko") return raw;
+  if (lang !== "en") return raw;
   const prefix = raw.startsWith("#") ? "#" : "";
   const body = raw.slice(prefix.length);
   const core = body.match(/^([\p{L}\p{N}_-]+)([^\p{L}\p{N}_-]+)$/u);
@@ -46,17 +45,17 @@ export function localTag(raw, lang) {
     return prefix + year + station + localTag(show, lang) + (suffix === "썸머" ? localTag(suffix, lang) : suffix);
   }
   const award = body.match(/^제(\d+)회골든디스크어워즈$/);
-  if (award) return prefix + ordinal(award[1], lang) + localTag("골든디스크어워즈", lang);
+  if (award) return prefix + ordinal(award[1]) + localTag("골든디스크어워즈", lang);
   const decorated = body.match(/^(SBS|MBC|KBS|20[0-9]{2})?([가-힣]+)([48]K|썸머)?$/i);
   if (decorated && (decorated[1] || decorated[3])) {
     const match = chips.get(compact(decorated[2]));
-    if (match) return prefix + (decorated[1] || "") + pick(match, lang).replace(/[^\p{L}\p{N}_-]+/gu, "") + (decorated[3] || "");
+    if (match) return prefix + (decorated[1] || "") + pick(match).replace(/[^\p{L}\p{N}_-]+/gu, "") + (decorated[3] || "");
   }
   const row = chips.get(compact(body));
-  if (row) return prefix + pick(row, lang).replace(/[^\p{L}\p{N}_-]+/gu, "");
+  if (row) return prefix + pick(row).replace(/[^\p{L}\p{N}_-]+/gu, "");
   return prefix + body.split("_").map(part => {
     const match = chips.get(compact(part));
-    return match ? pick(match, lang).replace(/[^\p{L}\p{N}_-]+/gu, "") : part;
+    return match ? pick(match).replace(/[^\p{L}\p{N}_-]+/gu, "") : part;
   }).join("_");
 }
 
@@ -75,22 +74,21 @@ export function translatedTags(tags, lang) {
 }
 
 export function localKeyword(raw, lang) {
-  if (lang === "ko") return raw;
+  if (lang !== "en") return raw;
   const row = chips.get(compact(raw));
-  if (row) return pick(row, lang);
+  if (row) return pick(row);
   return localTitle(raw, lang, false);
 }
 
-// Translate known phrases at whole-word boundaries. Do not turn 레이저 into
-// Rei저, or 라이브 into a match for 아이브. Protect quotes, URLs and handles.
+// Translate known phrases at whole-word boundaries. Protect quotes, URLs and handles.
 export function localTitle(raw, lang, isLive = false) {
-  if (!raw || lang === "ko") return raw;
+  if (!raw || lang !== "en") return raw;
   let s = raw.normalize("NFC");
 
   if (isLive) {
     s = s.replace(livePattern, (word, i, value) => {
       if (hangul.test(value[i-1] || "") || hangul.test(value[i+word.length] || "")) return word;
-      return pick(live.get(key(word)), lang);
+      return pick(live.get(key(word)));
     });
   }
   const parts = s.split(/(https?:\/\/\S+|@[\w.-]+|#[\p{L}\p{N}_-]+|‘[^’]+’|'[^']+'|"[^"]+"|“[^”]+”)/gu);
@@ -98,32 +96,29 @@ export function localTitle(raw, lang, isLive = false) {
     if (index % 2) return part.startsWith("#") ? localTag(part, lang) : part;
     let value = part.replace(titlePattern, (word, i, text) => {
       if (hangul.test(text[i-1] || "") || hangul.test(text[i+word.length] || "")) return word;
-      return pick(titles.get(key(word)), lang);
+      return pick(titles.get(key(word)));
     });
-    value = value.replace(/\b(IVE|KiiiKiii)\s*\((아이브(?: アイヴ)?|키키(?: キキ)?)\)/gi,
+    value = value.replace(/\b(IVE|KiiiKiii)\s*\((아이브|키키)\)/gi,
       (all, artist, ko) => key(artist) === (ko.startsWith("아이브") ? "ive" : "kiiikiii") ? artist : all);
     value = value.replace(/(?<![가-힣])(아이브|키키|안유진|장원영|이서|가을|레이|리즈|수이|이솔|키야|지유|하음)의(?=\s)/g,
-      (_, name) => pick(aliases.get(name), lang) + (lang === "ja" ? "の" : "’s"));
+      (_, name) => pick(aliases.get(name)) + "’s");
     value = value
-      .replace(/(IVE|KiiiKiii)의(?=\s)/gi, lang === "ja" ? "$1の" : "$1’s")
-      .replace(/(IVE|KiiiKiii) 편(?![가-힣])/gi, lang === "ja" ? "$1編" : "$1 Special")
-      .replace(/제(\d+)회/g, (_, n) => ordinal(n, lang))
-      .replace(/(\d+)(회|화|편|탄)(?![가-힣])/g, (_, n, unit) =>
-        lang === "ja" ? "第" + n + (unit === "회" ? "回" : "話") : (/편|탄/.test(unit) ? "Part " : "Ep. ") + n)
-      .replace(/(\d+)월\s*호/g, (_, n) => lang === "ja" ? n + "月号" : "Issue " + n)
+      .replace(/(IVE|KiiiKiii)의(?=\s)/gi, "$1’s")
+      .replace(/(IVE|KiiiKiii) 편(?![가-힣])/gi, "$1 Special")
+      .replace(/제(\d+)회/g, (_, n) => ordinal(n))
+      .replace(/(\d+)(회|화|편|탄)(?![가-힣])/g, (_, n, unit) => (/편|탄/.test(unit) ? "Part " : "Ep. ") + n)
+      .replace(/(\d+)월\s*호/g, (_, n) => "Issue " + n)
       .replace(/(\d+)월(?=\s|$)/g, (all, n) => {
         const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[Number(n)-1];
-        return month ? lang === "ja" ? n + "月" : month : all;
+        return month || all;
       })
-      .replace(/(\d+)주\s*차/g, (_, n) => lang === "ja" ? n + "週目" : "Week " + n)
+      .replace(/(\d+)주\s*차/g, (_, n) => "Week " + n)
       .replace(/(?<![가-힣])해야\s*\(HEYA\)/gi, "HEYA")
       .replace(/(IVE\s*[-–]?\s*)해야(?=[♪ ,]|$)/gi, "$1HEYA");
     value = value.replace(termPattern, (word, i, text) => {
       if (hangul.test(text[i-1] || "") || hangul.test(text[i+word.length] || "")) return word;
-      return pick(aliases.get(key(word)), lang);
+      return pick(aliases.get(key(word)));
     });
-    if (lang === "ja") value = value.replace(/\b(Music Shows?|Variety Shows|Radio Shows|Event Shows|Fullcam|Facecam|Fancam|Interview|Behind The Scenes|Pre-Debut|Choreography)\b/gi,
-      text => chips.get(compact(text))?.[2] ?? text);
     return value.replace(/\b(After LIKE|ELEVEN|Baddie|I AM|LOVE DIVE|Kitsch|ILLIT|Into the New World)\s*\(\1\)/gi, "$1").replace(/\b(IVE|KiiiKiii|IZ\*ONE)\s+\1\b/gi,"$1");
   }).join("");
 }

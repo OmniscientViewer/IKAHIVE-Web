@@ -509,7 +509,7 @@ function searchHaystack(video: SearchableVideo, extras: string[]): string {
   const localizedTags = new Set<string>();
   for (const tag of description.match(/#[\p{L}\p{N}_-]+/gu) ?? []) {
     if (!/[가-힣]/.test(tag)) continue;
-    for (const lang of ["en", "ja"]) {
+    for (const lang of ["en"]) {
       const label = localTag(tag, lang);
       if (label !== tag) localizedTags.add(label);
     }
@@ -517,7 +517,7 @@ function searchHaystack(video: SearchableVideo, extras: string[]): string {
   const haystack = [
     ...localizedTags,
     sourceText,
-    ...["en", "ja"].map(lang => localTitle(video.title, lang, live)).filter(t => t !== video.title),
+    ...["en"].map(lang => localTitle(video.title, lang, live)).filter(t => t !== video.title),
     date,
     compactDate,
     compactDate.slice(2),

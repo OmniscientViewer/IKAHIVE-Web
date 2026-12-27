@@ -1600,7 +1600,7 @@ export function CategoryShelf({
               open ? "is-active" : ""
             }`}
           >
-            {language === "ja" ? "すべて表示" : language === "en" ? "Show all" : "전체 보기"} (+{data.overflowCount}) ▾
+            {language === "en" ? "Show all" : "전체 보기"} (+{data.overflowCount}) ▾
           </button>
         ) : null}
       </div>
@@ -5142,7 +5142,7 @@ function HoverPreviewThumb({
 
 // Keys are the original roster names, independent of the displayed language.
 const MEMBER_EMOJI: Record<(typeof IVE_MEMBERS)[number] | (typeof KIIIKIII_MEMBERS)[number], string> = {
-  가을: "🐿️", 안유진: "🐶", 장원영: "🐰", 레이: "🦆", 리즈: "🐱", 이서: "🐯",
+  가을: "🐿️", 안유진: "🐶", 장원영: "🐰", 레이: "🐥", 리즈: "🐱", 이서: "🐯",
   이솔: "🦋", 지유: "🐌", 수이: "🦩", 하음: "🐮", 키야: "💥",
 };
 

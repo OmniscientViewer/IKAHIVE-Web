@@ -24,7 +24,7 @@ function Change({delta,music}:{delta:number|null;music:boolean}){
 function ChartGraph({row,music,range,cursor,setCursor}:{row:Pick<DisplayTrack,"points">;music:boolean;range:number;cursor:number|null;setCursor:(value:number|null)=>void}){
   const ui = useText();
   const language = useLanguage();
-  const format = language === "ko" ? koreanFormat : (n: number, mv: boolean) => mv ? number(n) + ui("회") : language === "ja" ? number(n) + "位" : "#" + number(n);
+  const format = language === "ko" ? koreanFormat : (n: number, mv: boolean) => mv ? number(n) + ui("회") : "#" + number(n);
   const all=sortedPoints(row.points,music);
   const last=all.at(-1);
   if(!last)return <p className="ikh-empty">{ui("추이 수집 시각이 기록되지 않았습니다.")}</p>;
@@ -83,7 +83,7 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:Pick<DisplayTrack,"p
 export function Trend({group,music=false,context,representativeViews,mvRows,seriesOverride,renderPlay}:{group:string;music?:boolean;context?:ChartContext;representativeViews?:MvViews;mvRows?:DisplayTrack[];seriesOverride?:MvPulseSeries[];renderPlay?:(row:DisplayTrack)=>ReactNode}){
   const ui = useText();
   const language = useLanguage();
-  const format = language === "ko" ? koreanFormat : (n: number, mv: boolean) => mv ? number(n) + ui("회") : language === "ja" ? number(n) + "位" : "#" + number(n);
+  const format = language === "ko" ? koreanFormat : (n: number, mv: boolean) => mv ? number(n) + ui("회") : "#" + number(n);
   const {series,error,now}=usePulse();
   const [platformChoice,setPlatform]=useState<string|null>(null);
   const [song,setSong]=useState("");

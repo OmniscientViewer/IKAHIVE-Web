@@ -11,6 +11,10 @@ function readLanguage(): Language {
   if (manual) return manual;
   try {
     const saved = localStorage.getItem(key);
+    if (saved === "ja") {
+      localStorage.setItem(key, "ko");
+      return "ko";
+    }
     if (isLanguage(saved)) return saved;
   } catch { /* Storage may be blocked. The session still works. */ }
   return preferredLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]);
@@ -77,7 +81,6 @@ export function LanguagePicker() {
       </svg>
       <select aria-label={label} value={language} onChange={event => choose(event.currentTarget.value)}>
         <option lang="ko" value="ko">한국어</option>
-        <option lang="ja" value="ja">日本語</option>
         <option lang="en" value="en">English</option>
       </select>
     </label>
