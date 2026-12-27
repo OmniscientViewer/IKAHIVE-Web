@@ -173,9 +173,28 @@ class VerdictTest(unittest.TestCase):
         pair = identity.verify("수이X키야의 커버", "", "tvN D ENT")
         self.assertEqual(pair.status, identity.VERIFIED)
 
-    def test_starship_name_is_house_evidence(self):
+    def test_agency_name_is_not_group_evidence(self):
+        for text in ("스타쉽", "STARSHIP", "https://twitter.com/CRAVITYstarship"):
+            self.assertEqual(identity.group_evidence(text), (), text)
         verdict = identity.verify("출장십오야 X 스타쉽 전국체전 EP 1-1", "", "채널십오야")
-        self.assertEqual(verdict.status, identity.VERIFIED)
+        self.assertFalse(verdict.ok)
+
+    def test_other_artist_mv_from_shared_agency_is_not_ours(self):
+        title = "CRAVITY 크래비티 'LOUDER' MV"
+        desc = "CRAVITY Official X: https://twitter.com/CRAVITYstarship\n#CRAVITY #크래비티 #LOUDER"
+        verdict = identity.verify(title, desc, "STARSHIP")
+        self.assertEqual(verdict.status, identity.REJECTED)
+        self.assertIsNone(verdict.group)
+        from collect_external import passes_filter, detect_group
+        self.assertFalse(passes_filter(title, desc, "STARSHIP", "UCYDmx2Sfpnaxg488yBpZIGg"))
+        self.assertIsNone(detect_group(title, desc, "STARSHIP"))
+
+    def test_real_group_and_collaboration_survive_agency_name(self):
+        desc = "STARSHIP SQUARE: https://www.starship-square.com"
+        self.assertEqual(identity.verify("IVE 아이브 MV", desc, "STARSHIP").group, "IVE")
+        self.assertEqual(identity.verify("KiiiKiii 키키 MV", desc, "STARSHIP").group, "KiiiKiii")
+        self.assertEqual(identity.verify("IVE & KiiiKiii 합동 무대", desc, "STARSHIP").group, "IVE, KiiiKiii")
+        self.assertEqual(identity.verify("EP.5", desc, "IVE").group, "IVE")
 
     def test_hashtags_count(self):
         verdict = identity.verify("#비서진 #이서진", "#IVE #이서", "SBS Entertainment")
@@ -195,6 +214,20 @@ class AuditDataTest(unittest.TestCase):
         for item in excluded["items"]:
             self.assertNotIn(item["video_id"], self.by_id, item["video_id"])
             self.assertTrue(item.get("reason"))
+
+    def test_shared_agency_false_positives_stay_out_of_public_data(self):
+        blocked = {"f_aCSvutjwA", "OU8LqKk5S5w", "uEzvMdqsjcs"}
+        excluded = json.loads((ROOT / "data" / "identity-excluded.json").read_text(encoding="utf-8"))
+        self.assertTrue(blocked <= {item["video_id"] for item in excluded["items"]})
+        raw = json.loads((ROOT / "contents.json").read_text(encoding="utf-8"))
+        self.assertFalse(blocked & {item["video_id"] for item in raw})
+        self.assertFalse(blocked & self.by_id.keys())
+
+    def test_single_group_rows_remain_in_the_right_group(self):
+        for video_id in ("4jNiUvFo_6k", "kxGZ6ncd_10", "9-jGz8eWooQ", "WC3KwNbB3uE",
+                         "hAAyUPIlBzg", "mL4k8UTCVGs", "kmxWELStX0g"):
+            self.assertEqual(self.by_id[video_id]["group"], "IVE", video_id)
+        self.assertEqual(self.by_id["52XC0azbqv4"]["group"], "KiiiKiii")
 
     def test_review_rows_are_not_published(self):
         review = json.loads((ROOT / "data" / "identity-review.json").read_text(encoding="utf-8"))

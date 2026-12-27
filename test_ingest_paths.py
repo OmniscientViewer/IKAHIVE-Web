@@ -78,6 +78,21 @@ class RecordContractTest(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertTrue(RECORD_KEYS <= set(record), RECORD_KEYS - set(record))
 
+    def test_shared_agency_cravity_mv_rejected_by_api_and_rss(self):
+        video_id = "f_aCSvutjwA"
+        title = "CRAVITY 크래비티 'LOUDER' MV"
+        description = "CRAVITY Official X: https://twitter.com/CRAVITYstarship\n#CRAVITY #크래비티 #LOUDER"
+        channel_id = "UCYDmx2Sfpnaxg488yBpZIGg"
+        api = api_item(video_id, title)
+        api["snippet"].update(channelId=channel_id, channelTitle="STARSHIP", description=description)
+        self.assertIsNone(api_records.build_api_record(api))
+        self.assertEqual(api_records.rejection_reason(api), "off-topic")
+        entry = rss_entry(video_id, title)
+        entry.update(description=description, channel={"handle": "@starship_official", "channel_id": channel_id, "group": None, "kind": "broadcast"})
+        player = {"details": {"channelId": channel_id, "lengthSeconds": "186"},
+                  "micro": {"ownerChannelName": "STARSHIP"}}
+        self.assertIsNone(watch_youtube.build_record(entry, player))
+
     def test_both_paths_agree_on_the_fields_that_identify_a_row(self):
         _, rss = watch_youtube.build_record(rss_entry(), PLAYER)
         api = api_records.build_api_record(api_item())
