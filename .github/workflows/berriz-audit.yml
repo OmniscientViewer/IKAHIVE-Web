@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check the daily API quota plan
+        run: python quota_plan.py --check
       - name: Walk the complete operator uploads playlist
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

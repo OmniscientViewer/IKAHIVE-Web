@@ -44,6 +44,8 @@ JOBS = {
     # The three December shows are audited against the broadcaster uploads
     # playlists, a page at a time, and the gaps go to the verification queue.
     "event_audit": {"runs_per_day": 1, "budget": 20, "detail": 0, "workflow": "update-videos"},
+    # Optional release check: twenty pages of the operator uploads playlist.
+    "berriz_audit": {"runs_per_day": 1, "budget": 20, "detail": 0, "workflow": "berriz-audit"},
 }
 
 
