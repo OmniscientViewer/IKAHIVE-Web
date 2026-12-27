@@ -109,10 +109,13 @@ test("playback recovery is a scope-corrected common feature", () => {
   assert.equal(pcOnly.includes("재생 오류"), false, "recovery is not a PC-only claim");
 });
 
-test("the published 1.0.0 release precedes older pending work", () => {
-  assert.equal(notes.releases[0].period, "2026.12.26");
-  assert.equal(notes.releases[0].version, "1.0.0");
+test("the latest approved Android release has the corresponding published notes", () => {
+  const manifest = JSON.parse(readFileSync(path.join(root, "data/app-release.json"), "utf8"));
+  assert.equal(manifest.status, "approved");
+  assert.equal(notes.releases[0].period, manifest.released_at.replaceAll("-", "."));
+  assert.equal(notes.releases[0].version, manifest.version);
   assert.equal(notes.releases[0].pending, false);
+  assert.ok(notes.releases.some((entry) => entry.period === "2026.12.26" && entry.version === "1.0.0" && entry.pending === false), "preserve the original public release");
   for (const release of notes.releases.filter((entry) => entry.period !== "2026.12.25")) assert.notEqual(release.pending, true);
 });
 

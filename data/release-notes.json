@@ -7,6 +7,48 @@
   },
   "releases": [
     {
+      "version": "1.0.3",
+      "period": "2026.12.27",
+      "title": "2026.12.27 IKAHIVE 1.0.3 다국어 및 동기화 개선",
+      "pending": false,
+      "sections": [
+        {
+          "heading": "화면 및 사용성",
+          "platform": "common",
+          "items": [
+            {
+              "label": "언어 설정",
+              "text": "한국어와 영어를 지원하며 기존 일본어 설정은 한국어로 전환됩니다."
+            },
+            {
+              "label": "멤버 이모지",
+              "text": "레이의 멤버 표시를 🐥로 통일했습니다."
+            }
+          ]
+        },
+        {
+          "heading": "자동 수집 및 동기화",
+          "platform": "common",
+          "items": [
+            {
+              "label": "콘텐츠 갱신",
+              "text": "검증된 콘텐츠 발행 데이터를 확인하고 변경된 목록을 갱신합니다."
+            }
+          ]
+        },
+        {
+          "heading": "Android 앱",
+          "platform": "android",
+          "items": [
+            {
+              "label": "정식 1.0.3",
+              "text": "기존 앱을 지우지 않고 새 정식 버전으로 업데이트할 수 있습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "auto",
       "internal": true,
       "title": "자동 수집 업데이트 (2026.12.27)",
