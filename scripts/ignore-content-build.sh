@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Vercel exit 0 = skip, 1 = build. Any uncertainty or non-content change builds normally.
+# Keep publishing /app-snapshot.json for installed production apps until all clients migrate.
+[[ ${IKAHIVE_SKIP_CONTENT_BUILDS:-} == 1 ]] || exit 1
 [[ ${VERCEL_ENV:-} == production ]] || exit 1
 base=${VERCEL_GIT_PREVIOUS_SHA:-}
 [[ $base =~ ^[0-9a-f]{40}$ ]] || exit 1
