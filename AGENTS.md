@@ -39,6 +39,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Music-show and broadcaster channels (`BROADCAST_CHANNELS` in `watch_youtube.py`) carry several artists, so `build_record` detects the group per video and drops off-topic uploads before any watch-page fetch. The batch stops after three blocked fetches to stay inside the job's 150-second budget.
 - WebSub: `https://ikahive.kr` answers 308 to `https://www.ikahive.kr`, and a hub does not follow redirects, so `WEBSUB_CALLBACK_URL` must be the `www` host. `websub.py --verify-callback` fails on a redirect and prints the host to use. `websub-renew.yml` renews leases inside a 36-hour horizon and fails loudly when a secret is missing (the silent version left `repository_dispatch` at zero).
 
+## Berriz uploads and the 60-second path
+
+- The operator channel (`@Omniscient_Viewpoint`, `UCrc2h8rVQ8reval5l8bYzcw`) is part of the every-second fast upload sweep in `minute-sync.sh`, and the Data API fallback writes its episodes to `videos.json` through `api_records.build_berriz_record`, never to `contents.json`. The record keeps the original description and hashtags and records `description_source: youtube-data-api`; a missing `snippet.description` is an incomplete lookup, not an empty description.
+- The WebSub lane commits `contents.json`, `videos.json`, and `youtube_lives.json`; a Berriz event reaches the API collector, then `videos.json`, then the independent feed/publication path without a website build.
+- `scripts/audit_berriz_uploads.py --check` pages the complete uploads playlist and compares it with the operator rows in `videos.json`; `--repair` sends gaps through the normal API collector. The current archive has 161/161 operator uploads.
+- Archive additions, catalog rebuilds, and cursor/channel writes use a temporary file plus `os.replace`; publication retries are bounded at three attempts and keep the last good data when all lose.
+- `websub-renew.yml` resubscribes every channel daily (`--force`) because a lease can look healthy while the hub has silently stopped pushing.
+
 ## 앱 데이터 동기화 계약 (`/app-snapshot.json`)
 
 Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱신한다. 그 통로가 이 저장소가 배포하는 단일 파일이다.
