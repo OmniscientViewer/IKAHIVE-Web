@@ -1,5 +1,7 @@
 "use client";
 
+import { useText } from "../../../app/language";
+
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 
 export type IkahivePlayerHandle = {
@@ -72,6 +74,7 @@ export const IkahiveUniversalPlayer = forwardRef<
   { videoId, title, shorts = false, legacyAndroidShortsControls = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
+  const ui = useText();
   // Web Shorts must have exactly one owner of playback chrome: YouTube itself.
   // Keep the existing Android WebView presentation isolated until native QA.
   const useLegacyShortsOverlay = shorts && legacyAndroidShortsControls;
@@ -274,11 +277,11 @@ export const IkahiveUniversalPlayer = forwardRef<
         />
         {playbackError !== null ? (
           <div role="alert" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/90 p-4 text-center text-sm text-white">
-            <p>{playbackError === 100 ? "영상을 찾을 수 없습니다." : "영상을 재생할 수 없습니다."}</p>
+            <p>{ui(playbackError === 100 ? "영상을 찾을 수 없습니다." : "영상을 재생할 수 없습니다.")}</p>
             <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" className="rounded-full border border-white/30 px-4 py-2" onClick={() => { setPlaybackError(null); lastStateRef.current = -1; setJump(prev => ({ videoId, start: Math.max(0, Math.floor(timeRef.current)), nonce: (prev?.nonce ?? 0) + 1 })); }}>다시 시도</button>
+              <button type="button" className="rounded-full border border-white/30 px-4 py-2" onClick={() => { setPlaybackError(null); lastStateRef.current = -1; setJump(prev => ({ videoId, start: Math.max(0, Math.floor(timeRef.current)), nonce: (prev?.nonce ?? 0) + 1 })); }}>{ui("다시 시도")}</button>
               {RECOVERABLE_PLAYBACK_ERRORS.has(playbackError) ? (
-                <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+                <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">{ui("YouTube에서 보기")}</a>
               ) : null}
             </div>
           </div>
@@ -297,8 +300,8 @@ export const IkahiveUniversalPlayer = forwardRef<
           >
             <button
               type="button"
-              aria-label={shortsPaused ? "재생" : "일시정지"}
-              title={shortsPaused ? "재생" : "일시정지"}
+              aria-label={shortsPaused ? ui("재생") : ui("일시정지")}
+              title={shortsPaused ? ui("재생") : ui("일시정지")}
               onClick={(event) => {
                 event.stopPropagation();
                 if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
@@ -321,7 +324,7 @@ export const IkahiveUniversalPlayer = forwardRef<
             </div>
             <button
               type="button"
-              aria-label="재생 위치"
+              aria-label={ui("재생 위치")}
               className={`absolute inset-x-0 bottom-0 h-3 ${
                 shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
               }`}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useText } from "./language";
+
 import type { SectionTab } from "./archive-types";
 
 const TABS: Array<{ id: SectionTab; label: string; from: string; to: string }> = [
@@ -48,22 +50,23 @@ export function OneUiDock({
   onSection: (section: SectionTab) => void;
   compact?: boolean;
 }) {
+  const ui = useText();
   return (
-    <div className={`oneui-dock ${compact ? "is-compact" : ""}`} role="tablist" aria-label="상위 메뉴">
+    <div className={`oneui-dock ${compact ? "is-compact" : ""}`} role="tablist" aria-label={ui("상위 메뉴")}>
       {TABS.map((tab) => (
         <button
           key={tab.id}
           type="button"
           role="tab"
           aria-selected={section === tab.id}
-          aria-label={tab.label}
-          title={tab.label}
+          aria-label={ui(tab.label)}
+          title={ui(tab.label)}
           onClick={() => onSection(tab.id)}
           data-tab={tab.id}
           className={`oneui-tab ${section === tab.id ? "is-active" : ""}`}
         >
           <DockIcon id={tab.id} from={tab.from} to={tab.to} />
-          <span className="oneui-tab-label">{tab.label}</span>
+          <span className="oneui-tab-label">{ui(tab.label)}</span>
         </button>
       ))}
     </div>
