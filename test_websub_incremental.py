@@ -12,3 +12,13 @@ class WebSubIncrementalTest(unittest.TestCase):
             self.assertEqual(collect('["Ax9e4D-BMUM"]', Mock()), 1)
             instance.add_candidate.assert_called_once_with({'video_id':'Ax9e4D-BMUM'})
             instance.publish.assert_called_once_with(event_only=True)
+
+    def test_api_error_propagates_for_event_only_collection(self):
+        from api_collect import Collector
+        from youtube_api import ApiError
+        client = Mock()
+        client.video_details.side_effect = ApiError("API unavailable")
+        c = Collector(client)
+        c.add_candidate({"video_id": "zzzzzzzzzzz"})
+        with self.assertRaises(ApiError):
+            c.publish(event_only=True)
