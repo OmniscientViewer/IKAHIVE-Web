@@ -1,8 +1,7 @@
 "use client";
 
-import { LocalizedTitle, TranslationPack } from "./LocalizedTitle";
-import { localKeyword, localTitle } from "./content-locales.mjs";
-import { useLanguage, useText, LanguagePicker } from "./language";
+import { LocalizedTitle } from "./LocalizedTitle";
+import { useText } from "./language";
 
 import type { ChartContext } from "./chart-display";
 
@@ -251,7 +250,6 @@ export function MobileView({
   onOpenOriginal?: (videoId: string) => void;
   androidApp?: boolean;
 }) {
-  const language = useLanguage();
   const ui = useText();
   const [headerHidden, setHeaderHidden] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -313,7 +311,7 @@ export function MobileView({
       ? { key: "bucket", label: bucketExclude ? `-${bucketLabel}` : bucketLabel, except: bucketExclude, clear: () => onBucket("all"), toggle: onToggleCategoryExclude }
       : null,
     (section === "contents" || section === "shorts") && playlistFilter
-      ? { key: "playlist", label: `[${localKeyword(eraPlaylistLabel(playlistFilter), language)}]`, clear: () => onPlaylist(null) }
+      ? { key: "playlist", label: `[${eraPlaylistLabel(playlistFilter)}]`, clear: () => onPlaylist(null) }
       : null,
     section === "shorts" && shortsBucket !== "all"
       ? {
@@ -343,7 +341,7 @@ export function MobileView({
         }
       : null,
     contentCategoryFilter
-      ? { key: "series", label: localKeyword(contentCategoryFilter, language), clear: () => onCategory(contentCategoryFilter) }
+      ? { key: "series", label: contentCategoryFilter, clear: () => onCategory(contentCategoryFilter) }
       : null,
     channelFilter ? { key: "channel", label: ui("채널: {n}", channelFilter), clear: onClearChannel } : null,
     year !== "all" ? { key: "year", label: year, clear: () => onYear("all") } : null,
@@ -499,7 +497,7 @@ export function MobileView({
             <div className="h-full w-full">
               <div
                 ref={playerHostRef}
-                title={localTitle(playing.title, language, section === "berriz" || section === "youtube")}
+                title={playing.title}
                 className="flex h-full w-full items-center justify-center"
                 onPointerDown={() => {
                   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -715,7 +713,7 @@ export function MobileView({
         } ${headerHidden && (!stickyPlayer) ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="mobile-chrome flex flex-col gap-2 px-3 pt-1.5 pb-2">
-        <div className="ikh-language-row flex min-h-11 items-center justify-between gap-2">
+        <div className="ikh-top-row flex min-h-11 items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => {
@@ -762,7 +760,6 @@ export function MobileView({
           </button>
           <div className="flex shrink-0 items-center gap-1">
             <div className="mobile-utility-row flex items-center gap-0.5" role="group" aria-label={ui("공통 기능")}>
-              <LanguagePicker />
               <UtilityTabButton active={watchLaterOnly} label={ui("나중에 볼 동영상")} icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
               <UtilityTabButton active={recentOnly} label={ui("최근 시청 기록")} icon="clock" onClick={() => handleTab("recent")} />
               <UtilityTabButton active={false} label={ui("업데이트 내역")} icon="notice" onClick={onOpenReleaseNotes} />
@@ -882,13 +879,13 @@ export function MobileView({
               {(section === "contents" || section === "shorts") && group === "IVE" ? (
                 <div className="relative shrink-0">
                   <button type="button" aria-expanded={playlistOpen} onClick={() => setPlaylistOpen((open) => !open)} className={`toolbar-text h-10 whitespace-nowrap text-xs ${playlistFilter ? "is-active" : ""}`}>
-                    {playlistFilter ? `[${localKeyword(eraPlaylistLabel(playlistFilter), language)}]` : ui("재생목록")} ▾
+                    {playlistFilter ? `[${eraPlaylistLabel(playlistFilter)}]` : ui("재생목록")} ▾
                   </button>
                   {playlistOpen ? (
                     <div className="absolute top-[calc(100%+0.35rem)] left-0 z-50 max-h-56 min-w-[11.5rem] overflow-y-auto rounded-xl border border-white/10 bg-[#181B2C] py-1 shadow-2xl" role="menu" aria-label={ui("빠른 재생목록")}>
                       <button type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(null); setPlaylistOpen(false); }}>All</button>
                       {quickPlaylists(members).map((item) => (
-                        <button key={item} type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(item); setPlaylistOpen(false); }}>[{localKeyword(eraPlaylistLabel(item), language)}]</button>
+                        <button key={item} type="button" className="flex min-h-10 w-full items-center px-3 text-left text-[14px] text-slate-100" onClick={() => { onPlaylist(item); setPlaylistOpen(false); }}>[{eraPlaylistLabel(item)}]</button>
                       ))}
                     </div>
                   ) : null}
@@ -998,13 +995,12 @@ export function MobileView({
               : null}
           {activeFilters.map((item) => (
             <button key={item.key} type="button" className="rounded-full border border-white/15 px-2 py-1" onClick={item.clear}>
-              {item.key === "year" ? ui("적용 연도: {n}", item.label) : item.key === "bucket" || item.key.includes("bucket") ? ui("적용 분류: {n}", localKeyword(item.label, language)) : localKeyword(item.label, language)} ×
+              {item.key === "year" ? ui("적용 연도: {n}", item.label) : item.key === "bucket" || item.key.includes("bucket") ? ui("적용 분류: {n}", item.label) : item.label} ×
             </button>
           ))}
         </div>
         ) : null}
         <div className="archive-video-panel">
-            <TranslationPack />
           <ArchiveSectionHead
             tone="video"
             title={ui(sectionListTitle(section))}
@@ -1162,7 +1158,7 @@ export function MobileView({
                 </FilterChip>
                 {quickPlaylists(members).map((item) => (
                   <FilterChip key={item} active={playlistFilter === item} onClick={() => onPlaylist(item)}>
-                    [{localKeyword(eraPlaylistLabel(item), language)}]
+                    [{eraPlaylistLabel(item)}]
                   </FilterChip>
                 ))}
               </FilterSection>
@@ -1172,7 +1168,7 @@ export function MobileView({
               <FilterSection title={ui("자체 컨텐츠 시리즈")}>
                 {contentCategories.map((name) => (
                   <FilterChip key={name} active={contentCategoryFilter === name} onClick={() => onCategory(name)}>
-                    {localKeyword(name, language)}
+                    {name}
                   </FilterChip>
                 ))}
               </FilterSection>
@@ -1308,7 +1304,6 @@ function MobilePlayerInfo({
   onSeek?: (time: number) => void;
   actions?: ReactNode;
 }) {
-  const language = useLanguage();
   const ui = useText();
   const title = splitTitleHashtags(video.title).title || video.title;
   const description = simplifiedDescription(video.description);
@@ -1342,7 +1337,7 @@ function MobilePlayerInfo({
         style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
       >
         <span className="player-keyword-tag-dot" aria-hidden="true" />
-        {localKeyword(tag.label, language)}
+        {tag.label}
       </button>
     );
   });
@@ -1352,8 +1347,8 @@ function MobilePlayerInfo({
       type="button"
       data-kind="playlist"
       data-playlist-id={tag.id}
-      title={ui("{n} 재생목록 영상만 보기", localKeyword(tag.title, language))}
-      aria-label={ui("{n} 재생목록 영상만 보기", localKeyword(tag.title, language))}
+      title={ui("{n} 재생목록 영상만 보기", tag.title)}
+      aria-label={ui("{n} 재생목록 영상만 보기", tag.title)}
       onClick={() => onPlaylistKeyword?.(tag)}
       className="player-keyword-tag player-playlist-tag rounded-full px-2 py-0.5 text-[11px] font-medium"
       style={{ ["--playlist-accent" as string]: playlistColor(tag.id) }}
@@ -1363,7 +1358,7 @@ function MobilePlayerInfo({
           <path d="M2 4h12M2 8h12M2 12h8" strokeLinecap="round" />
         </svg>
       </span>
-      {localKeyword(tag.title, language)}
+      {tag.title}
     </button>
   ));
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useText, useLanguage } from "./language";
+import { useText } from "./language";
 import {useMemo,useState,type ReactNode,type PointerEvent} from "react";
 import {usePulse} from "./sync-refresh";
 import {PlatformBrandMark} from "./PlatformMarks";
@@ -23,8 +23,7 @@ function Change({delta,music}:{delta:number|null;music:boolean}){
 }
 function ChartGraph({row,music,range,cursor,setCursor}:{row:Pick<DisplayTrack,"points">;music:boolean;range:number;cursor:number|null;setCursor:(value:number|null)=>void}){
   const ui = useText();
-  const language = useLanguage();
-  const format = language === "ko" ? koreanFormat : (n: number, mv: boolean) => mv ? number(n) + ui("회") : "#" + number(n);
+  const format = koreanFormat;
   const all=sortedPoints(row.points,music);
   const last=all.at(-1);
   if(!last)return <p className="ikh-empty">{ui("추이 수집 시각이 기록되지 않았습니다.")}</p>;
@@ -36,7 +35,7 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:Pick<DisplayTrack,"p
   const chosen=points[index], active=xy[index];
   const change=(chosen[1]-first[1])*(music?1:-1);
   const across=clockLabel(first[0],true).slice(0,5)!==clockLabel(last[0],true).slice(0,5);
-  const short = language === "ko" ? koreanShort : (n: number, mv: boolean) => mv ? new Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 2 }).format(n) : format(n, false);
+  const short = koreanShort;
   const exactAxis=music&&(Math.abs(ticks[0]-ticks.at(-1)!)<100000||new Set(ticks.map(t=>short(t,music))).size!==ticks.length);
   const choose=(i:number)=>setCursor(i===points.length-1?null:i);
   const nearest=(e:PointerEvent<HTMLInputElement>)=>{
@@ -82,8 +81,7 @@ function ChartGraph({row,music,range,cursor,setCursor}:{row:Pick<DisplayTrack,"p
 }
 export function Trend({group,music=false,context,representativeViews,mvRows,seriesOverride,renderPlay}:{group:string;music?:boolean;context?:ChartContext;representativeViews?:MvViews;mvRows?:DisplayTrack[];seriesOverride?:MvPulseSeries[];renderPlay?:(row:DisplayTrack)=>ReactNode}){
   const ui = useText();
-  const language = useLanguage();
-  const format = language === "ko" ? koreanFormat : (n: number, mv: boolean) => mv ? number(n) + ui("회") : "#" + number(n);
+  const format = koreanFormat;
   const {series,error,now}=usePulse();
   const [platformChoice,setPlatform]=useState<string|null>(null);
   const [song,setSong]=useState("");
