@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "messages": {
     "언어": [
       "Language",
@@ -10184,6 +10184,551 @@
       "깊은_밤",
       "Deep Night",
       "深夜"
+    ],
+    [
+      "인크레더블츄",
+      "IncredibleChuu",
+      "インクレディブルチュウ"
+    ],
+    [
+      "2월23일_컴백",
+      "February23Comeback",
+      "2月23日カムバック"
+    ],
+    [
+      "더_쇼_초이스",
+      "TheShowChoice",
+      "ザショーチョイス"
+    ],
+    [
+      "제43회청룡영화상",
+      "43rdBlueDragonFilmAwards",
+      "第43回青龍映画賞"
+    ],
+    [
+      "제43회청룡영화상시상식",
+      "43rdBlueDragonFilmAwards",
+      "第43回青龍映画賞授賞式"
+    ],
+    [
+      "LA갈비",
+      "LAGalbi",
+      "LAカルビ"
+    ],
+    [
+      "미닉스",
+      "Minix",
+      "ミニックス"
+    ],
+    [
+      "APEC정상회의",
+      "APECSummit",
+      "APEC首脳会議"
+    ],
+    [
+      "운이좋았지",
+      "WasLucky",
+      "運が良かった"
+    ],
+    [
+      "더뉴아이오닉6",
+      "TheNewIONIQ6",
+      "新型IONIQ6"
+    ],
+    [
+      "원영턴",
+      "WonyoungTurn",
+      "ウォニョンターン"
+    ],
+    [
+      "카스레몬스퀴즈제로제로",
+      "CassLemonSqueezeZeroZero",
+      "カスレモンスクイーズゼロゼロ"
+    ],
+    [
+      "냉장고를부탁해5회하이라이트",
+      "ChefAndMyFridgeEp5Highlights",
+      "冷蔵庫をお願い第5話ハイライト"
+    ],
+    [
+      "LG하이드로타워",
+      "LGHydroTower",
+      "LGハイドロタワー"
+    ],
+    [
+      "말친구",
+      "TalkingFriend",
+      "話し相手"
+    ],
+    [
+      "춤친구",
+      "DanceFriend",
+      "ダンス仲間"
+    ],
+    [
+      "G마켓",
+      "Gmarket",
+      "Gマーケット"
+    ],
+    [
+      "빅스마일데이",
+      "BigSmileDay",
+      "ビッグスマイルデー"
+    ],
+    [
+      "최애티처",
+      "FavoriteTeacher",
+      "推し先生"
+    ],
+    [
+      "tvN즐거움송",
+      "tvNJoySong",
+      "tvN楽しさソング"
+    ],
+    [
+      "오늘도즐거움",
+      "JoyTodayToo",
+      "今日も楽しい"
+    ],
+    [
+      "즐거움송",
+      "JoySong",
+      "楽しさソング"
+    ],
+    [
+      "즐거움엔tvN",
+      "JoyOntvN",
+      "楽しさならtvN"
+    ],
+    [
+      "tvN프렌즈",
+      "tvNFriends",
+      "tvNフレンズ"
+    ],
+    [
+      "티비엔프렌즈",
+      "tvNFriends",
+      "tvNフレンズ"
+    ],
+    [
+      "킬커버더뉴쿠션",
+      "KillCoverTheNewCushion",
+      "キルカバーザニュークッション"
+    ],
+    [
+      "킬커버파운웨어파운데이션",
+      "KillCoverFounwearFoundation",
+      "キルカバーファンウェアファンデーション"
+    ],
+    [
+      "킬커버파운웨어컨실러",
+      "KillCoverFounwearConcealer",
+      "キルカバーファンウェアコンシーラー"
+    ],
+    [
+      "올여름_온더락과_함께",
+      "ThisSummerWithOnTheRock",
+      "この夏はオンザロックと"
+    ],
+    [
+      "아이더온더락팬츠",
+      "EiderOnTheRockPants",
+      "アイダーオンザロックパンツ"
+    ],
+    [
+      "절대음감테스트",
+      "PerfectPitchTest",
+      "絶対音感テスト"
+    ],
+    [
+      "히트곡댄스메들리",
+      "HitSongDanceMedley",
+      "ヒット曲ダンスメドレー"
+    ],
+    [
+      "동네스타K3",
+      "NeighborhoodStarK3",
+      "町内スターK3"
+    ],
+    [
+      "레몬진",
+      "LemonGin",
+      "レモンジン"
+    ],
+    [
+      "신곡미식회",
+      "NewSongTasting",
+      "新曲試食会"
+    ],
+    [
+      "킬커버더뉴파운웨어쿠션",
+      "KillCoverTheNewFounwearCushion",
+      "キルカバーザニューファンウェアクッション"
+    ],
+    [
+      "프로아이팔레트",
+      "ProEyePalette",
+      "プロアイパレット"
+    ],
+    [
+      "현란한춤사위",
+      "BrilliantDanceMoves",
+      "華麗なダンス"
+    ],
+    [
+      "과과과몰입음악퀴즈",
+      "ImmersiveMusicQuiz",
+      "超没入音楽クイズ"
+    ],
+    [
+      "W드로잉터뷰",
+      "WDrawingInterview",
+      "Wドローイングインタビュー"
+    ],
+    [
+      "펫",
+      "Pet",
+      "ペット"
+    ],
+    [
+      "온에어스튜디오",
+      "OnAirStudio",
+      "オンエアスタジオ"
+    ],
+    [
+      "여우주연상",
+      "BestActress",
+      "主演女優賞"
+    ],
+    [
+      "아이돌챔프",
+      "IdolChamp",
+      "アイドルチャンプ"
+    ],
+    [
+      "체인지캠",
+      "ChangeCam",
+      "チェンジカム"
+    ],
+    [
+      "옥토끼",
+      "JadeRabbit",
+      "玉兎"
+    ],
+    [
+      "리뷰라이브",
+      "ReviewLive",
+      "レビューライブ"
+    ],
+    [
+      "찐방콕여행",
+      "RealBangkokTrip",
+      "リアルバンコク旅行"
+    ],
+    [
+      "낙오",
+      "LeftBehind",
+      "脱落"
+    ],
+    [
+      "신상게임",
+      "NewGame",
+      "新作ゲーム"
+    ],
+    [
+      "본부침투",
+      "HeadquartersInfiltration",
+      "本部潜入"
+    ],
+    [
+      "사라진옥토끼",
+      "MissingJadeRabbit",
+      "消えた玉兎"
+    ],
+    [
+      "전우회",
+      "ComradesAssociation",
+      "戦友会"
+    ],
+    [
+      "복불복",
+      "LuckOfTheDraw",
+      "運試し"
+    ],
+    [
+      "나일론뮤직",
+      "NylonMusic",
+      "ナイロンミュージック"
+    ],
+    [
+      "금주의인기가요톱텐",
+      "WeeklyTop10Songs",
+      "今週の人気曲トップ10"
+    ],
+    [
+      "N초인터뷰",
+      "NSecondInterview",
+      "N秒インタビュー"
+    ],
+    [
+      "아이브에게숨참고LOVEDIVE",
+      "HoldYourBreathAndLoveDiveIntoIVE",
+      "息を止めてIVEにLOVE DIVE"
+    ],
+    [
+      "성량폭발",
+      "PowerfulVocals",
+      "声量爆発"
+    ],
+    [
+      "귀요미송",
+      "GwiyomiSong",
+      "キヨミソング"
+    ],
+    [
+      "인형즈",
+      "Dollz",
+      "お人形ズ"
+    ],
+    [
+      "케미맛ZIP",
+      "ChemistryCompilation",
+      "ケミまとめ"
+    ],
+    [
+      "퀵클립",
+      "QuickClip",
+      "クイッククリップ"
+    ],
+    [
+      "데이즈돌",
+      "DAZEDIdol",
+      "DAZEDアイドル"
+    ],
+    [
+      "직캠N컷",
+      "FancamNCuts",
+      "ファンカムNカット"
+    ],
+    [
+      "자축라이브",
+      "CelebrationLive",
+      "お祝いライブ"
+    ],
+    [
+      "닭가슴살",
+      "ChickenBreast",
+      "鶏むね肉"
+    ],
+    [
+      "올라이브",
+      "AllLive",
+      "オールライブ"
+    ],
+    [
+      "상하체분리댄스퀴즈",
+      "UpperLowerBodyDanceQuiz",
+      "上下半身分離ダンスクイズ"
+    ],
+    [
+      "대홍단감자",
+      "DaehongdanPotato",
+      "大紅湍ジャガイモ"
+    ],
+    [
+      "만두춤",
+      "DumplingDance",
+      "餃子ダンス"
+    ],
+    [
+      "언더독스",
+      "Underdogs",
+      "アンダードッグス"
+    ],
+    [
+      "SSG랜더스",
+      "SSGLanders",
+      "SSGランダース"
+    ],
+    [
+      "AI에게연애를배우다",
+      "LearningDatingFromAI",
+      "AIから恋愛を学ぶ"
+    ],
+    [
+      "개발자",
+      "Developer",
+      "開発者"
+    ],
+    [
+      "연프",
+      "DatingShow",
+      "恋愛番組"
+    ],
+    [
+      "디글 클래식 :Diggle Classic",
+      "Diggle Classic",
+      "Diggle Classic"
+    ],
+    [
+      "SBS Radio 에라오",
+      "SBS Radio Erao",
+      "SBS Radio エラオ"
+    ],
+    [
+      "울산MBC_뮤직",
+      "Ulsan MBC Music",
+      "蔚山MBCミュージック"
+    ],
+    [
+      "SBS 옛날 예능 - 빽능",
+      "SBS Classic Variety",
+      "SBS懐かしのバラエティ"
+    ],
+    [
+      "스브스 트렌즈",
+      "SBS Trends",
+      "SBSトレンズ"
+    ],
+    [
+      "ENA 이엔에이",
+      "ENA",
+      "ENA"
+    ],
+    [
+      "오늘의 주우재",
+      "Today's Joo Woojae",
+      "今日のチュ・ウジェ"
+    ],
+    [
+      "한국출판문화산업진흥원(KPIPA)",
+      "KPIPA",
+      "KPIPA"
+    ],
+    [
+      "하나TV [하나금융그룹]",
+      "Hana TV [Hana Financial Group]",
+      "Hana TV [ハナ金融グループ]"
+    ],
+    [
+      "광 gwang series",
+      "gwang series",
+      "gwang series"
+    ],
+    [
+      "딩고 스토리 / dingo story",
+      "dingo story",
+      "dingo story"
+    ],
+    [
+      "티티 스튜디오(TT STUDIO)",
+      "TT STUDIO",
+      "TT STUDIO"
+    ],
+    [
+      "일일칠 - 117",
+      "117",
+      "117"
+    ],
+    [
+      "하이슬기 Hi Seulgi",
+      "Hi Seulgi",
+      "Hi Seulgi"
+    ],
+    [
+      "가비 걸 GABEE GIRL",
+      "GABEE GIRL",
+      "GABEE GIRL"
+    ],
+    [
+      "이지금 [IU Official]",
+      "IU Official",
+      "IU Official"
+    ],
+    [
+      "유 퀴즈 온 더 튜브",
+      "You Quiz on the Tube",
+      "ユ・クイズ・オン・ザ・チューブ"
+    ],
+    [
+      "kakaopage 카카오페이지",
+      "kakaopage",
+      "kakaopage"
+    ],
+    [
+      "혜리",
+      "Hyeri",
+      "ヘリ"
+    ],
+    [
+      "차린건 없지만",
+      "No Prepare",
+      "用意したものは何もないけど"
+    ],
+    [
+      "재정합니다 ParcJaeJung",
+      "ParcJaeJung",
+      "パク・ジェジョン"
+    ],
+    [
+      "효연의 레벨업 Hyo's Level Up",
+      "Hyo's Level Up",
+      "Hyo's Level Up"
+    ],
+    [
+      "이용진 유튜브",
+      "Lee Yongjin YouTube",
+      "イ・ヨンジン YouTube"
+    ],
+    [
+      "[MAMA 2026] 베스트 송 TOP10 (BANG BANG)",
+      "[MAMA 2026] Best Song TOP 10 (BANG BANG)",
+      "[MAMA 2026] ベストソングTOP10 (BANG BANG)"
+    ],
+    [
+      "[MAMA 2025] 글로벌 트렌드 송 (REBEL HEART)",
+      "[MAMA 2025] Global Trend Song (REBEL HEART)",
+      "[MAMA 2025] グローバルトレンドソング (REBEL HEART)"
+    ],
+    [
+      "[KGMA 2025] 베스트 글로벌 K-pop 스타",
+      "[KGMA 2025] Best Global K-pop Star",
+      "[KGMA 2025] ベストグローバルK-popスター"
+    ],
+    [
+      "[KGMA 2025] 그랜드 송 (REBEL HEART)",
+      "[KGMA 2025] Grand Song (REBEL HEART)",
+      "[KGMA 2025] グランドソング (REBEL HEART)"
+    ],
+    [
+      "[KGMA 2025] IS 라이징 스타",
+      "[KGMA 2025] IS Rising Star",
+      "[KGMA 2025] ISライジングスター"
+    ],
+    [
+      "[TMA 2025] 사운드 오브 더 이어",
+      "[TMA 2025] Sound of the Year",
+      "[TMA 2025] サウンド・オブ・ザ・イヤー"
+    ],
+    [
+      "[ASEA 2025] 더 플래티넘",
+      "[ASEA 2025] The Platinum",
+      "[ASEA 2025] ザ・プラチナム"
+    ],
+    [
+      "[ASEA 2025] 더 베스트 뉴 아티스트",
+      "[ASEA 2025] The Best New Artist",
+      "[ASEA 2025] ベストニューアーティスト"
+    ],
+    [
+      "[AAA 2024] 퀸 오브 AAA",
+      "[AAA 2024] Queen of AAA",
+      "[AAA 2024] クイーン・オブ・AAA"
+    ],
+    [
+      "[AAA 2022] 핫 트렌드",
+      "[AAA 2022] Hot Trend",
+      "[AAA 2022] ホットトレンド"
     ]
   ],
   "livePhrases": [
@@ -11153,6 +11698,2471 @@
       "복습하며 이번 골디를 기다림",
       "revisited while waiting for the Golden Disc Awards",
       "を振り返りながらゴールデンディスクアワードを待つ"
+    ],
+    [
+      "설렘 신호 감지",
+      "Excitement signal detected",
+      "ときめき信号を検知"
+    ],
+    [
+      "무대 열린다",
+      "Stage is about to open",
+      "ステージ開幕"
+    ],
+    [
+      "팝팝팝팝",
+      "Pop pop pop pop",
+      "ポップポップポップポップ"
+    ],
+    [
+      "중독성 가득한 노래로 컴백한 키키의 온더스팟 커밍순",
+      "KiiiKiii are back with an addictive song — On the Spot coming soon!",
+      "中毒性抜群の曲でカムバックしたキキのOn the Spot、近日公開"
+    ],
+    [
+      "플레이리스트 점령",
+      "Taking over your playlist",
+      "プレイリストを席巻"
+    ],
+    [
+      "리허설 캠",
+      "Rehearsal cam",
+      "リハーサルカム"
+    ],
+    [
+      "카메라 동선 모니터본 전달의 건",
+      "Sharing the camera blocking reference footage",
+      "カメラ動線の確認映像をお届け"
+    ],
+    [
+      "소(박)이와 키키가 말아주는 그 시절 미니홈피 셀카 포즈",
+      "So (Park) and KiiiKiii recreate the classic mini-homepage selfie poses",
+      "ソ（パク）とキキが再現するあの頃のミニホームページ自撮りポーズ"
+    ],
+    [
+      "도플갱어",
+      "Doppelgängers",
+      "ドッペルゲンガー"
+    ],
+    [
+      "쉽 케이윌 이사님과의 미러전",
+      "A mirror match with Starship director K.Will",
+      "スターシップのK.Will理事とのミラーマッチ"
+    ],
+    [
+      "미미 랜덤플레이댄스 같이 볼 사람",
+      "Anyone up for watching Mimi's random play dance?",
+      "ミミのランダムプレイダンスを一緒に見たい人？"
+    ],
+    [
+      "오마이걸 메인댄서 김미미 본업 모먼트",
+      "OH MY GIRL's main dancer Mimi in her element",
+      "OH MY GIRLのメインダンサー、ミミの本業モーメント"
+    ],
+    [
+      "다영의 스타쉽 공개 오디션 보러 가는 날",
+      "The day Dayoung goes to Starship's open audition",
+      "ダヨンがスターシップの公開オーディションに行く日"
+    ],
+    [
+      "방송 중에 번호 따는 적극적인 폭풍 기니 플러팅",
+      "Guinea pig goes all in, asking for a number on air",
+      "放送中に番号を聞く積極的なギニの猛アピール"
+    ],
+    [
+      "차세대 국민 MC 안유진의 예능 마인드",
+      "Yujin's variety-show mindset as the next national MC",
+      "次世代国民MCアン・ユジンのバラエティ精神"
+    ],
+    [
+      "나PD가 인정한 만만치 않은 돌eye",
+      "Even Na PD admits she's a formidable wild card",
+      "ナPDも認めた手強いクレイジーキャラ"
+    ],
+    [
+      "맑은 눈의 안유진 활약 모음",
+      "A compilation of bright-eyed Yujin's best moments",
+      "澄んだ瞳のアン・ユジンの活躍まとめ"
+    ],
+    [
+      "걸그룹 전성시대",
+      "The golden age of girl groups",
+      "ガールズグループ全盛時代"
+    ],
+    [
+      "4세대 아이돌",
+      "4th-generation idols",
+      "第4世代アイドル"
+    ],
+    [
+      "에스파, 아이브, 아이들 라디오 몰아보기",
+      "Binge-watch aespa, IVE and i-dle on the radio",
+      "aespa、IVE、i-dleのラジオ出演まとめ"
+    ],
+    [
+      "아이브 리즈 등장 관객들 리얼 입틀막 반응",
+      "Real reactions from stunned fans when IVE's Liz appears",
+      "IVEリズ登場に思わず口を覆う観客のリアルな反応"
+    ],
+    [
+      "행복은 가까이에 있다고 느껴지는 순간이야",
+      "A moment when happiness feels close at hand",
+      "幸せはすぐそばにあると感じる瞬間"
+    ],
+    [
+      "넋놓고 보다가 숨 멎게 하는 원앤온리 짱원영",
+      "The one and only breathtaking Wonyoung",
+      "見とれて息をのむ唯一無二のウォニョン"
+    ],
+    [
+      "내 마음도 찢고 아형도 찢은 아이브",
+      "IVE won my heart and stole the show on Knowing Bros",
+      "私の心も知ってるお兄さんのステージも奪ったIVE"
+    ],
+    [
+      "원영 모음",
+      "Wonyoung highlights",
+      "ウォニョンまとめ"
+    ],
+    [
+      "언니 나 슬퍼",
+      "Sis, I'm sad",
+      "お姉ちゃん、悲しいよ"
+    ],
+    [
+      "우리 낮까지만 해도 사이좋았는데",
+      "We were getting along so well just this afternoon",
+      "昼までは仲良しだったのに"
+    ],
+    [
+      "유진을 눈물짓게 한 기상 미션",
+      "The wake-up mission that made Yujin cry",
+      "ユジンを泣かせた起床ミッション"
+    ],
+    [
+      "새벽에 몰래 마늘 빻는 유진ㅋㅋ",
+      "Yujin secretly crushing garlic at dawn, LOL",
+      "明け方にこっそりニンニクをつぶすユジン（笑）"
+    ],
+    [
+      "랩하는 리즈는 또 리즈를 찍어",
+      "Rapping Liz hits another career peak",
+      "ラップするリズがまたも全盛期を更新"
+    ],
+    [
+      "시티팝 카 라이브",
+      "City Pop Car Live",
+      "シティポップ・カーライブ"
+    ],
+    [
+      "펩제라로 즐겨봐",
+      "Enjoy it with Pepsi Zero",
+      "ペプシゼロで楽しもう"
+    ],
+    [
+      "너만의 짜릿한 맛",
+      "A thrilling taste all your own",
+      "自分だけの刺激的な味"
+    ],
+    [
+      "레이 챌린지 메들리 만나러 스춤 가야되",
+      "Time to head to STUDIO CHOOM for Rei's challenge medley",
+      "レイのチャレンジメドレーを見にSTUDIO CHOOMへ"
+    ],
+    [
+      "내 심장을 팝옵하게 만드는",
+      "Making my heart pop off",
+      "私の心をポップオフさせる"
+    ],
+    [
+      "역대 가요 모음",
+      "Best Gayo performances compilation",
+      "歴代歌謡祭ステージまとめ"
+    ],
+    [
+      "특공 무술 경력직의 반전",
+      "A surprising twist from a trained martial artist",
+      "特攻武術経験者の意外な一面"
+    ],
+    [
+      "오감을 자극하는 헬시푸드",
+      "Healthy food that stimulates all five senses",
+      "五感を刺激するヘルシーフード"
+    ],
+    [
+      "키키축제... 영원히...",
+      "KiiiKiii festival... forever...",
+      "キキ祭り…永遠に…"
+    ],
+    [
+      "커플즈가 에펠탑을 대하는 자세",
+      "How Couplez approach the Eiffel Tower",
+      "カップルズ流エッフェル塔の楽しみ方"
+    ],
+    [
+      "벌써 세 번째",
+      "Already the third",
+      "早くも3回目の"
+    ],
+    [
+      "파리에 안댕댕 출몰",
+      "Puppy Yujin spotted in Paris",
+      "パリにユジンわんこ出没"
+    ],
+    [
+      "윶 LOG",
+      "Yujin LOG",
+      "ユジンLOG"
+    ],
+    [
+      "승리의 여신 아이브가 함께하겠습니다",
+      "IVE, the goddess of victory, is with you",
+      "勝利の女神IVEがご一緒します"
+    ],
+    [
+      "잡으러 갈 거야",
+      "I'm coming to catch you",
+      "捕まえに行くよ"
+    ],
+    [
+      "키 조금 크고 안유진 살짝 닮고",
+      "A little tall and looks a bit like Yujin",
+      "少し背が高くてアン・ユジンにちょっと似ていて"
+    ],
+    [
+      "언니들이 가져갔죠",
+      "The older members took it, right",
+      "お姉さんたちが持って行ったでしょ"
+    ],
+    [
+      "나랑 단 둘이",
+      "Just the two of us",
+      "私と二人きり"
+    ],
+    [
+      "첫 디올 쇼 데이를 기억하라 다이브",
+      "Remember the first Dior show day, DIVE",
+      "初めてのDiorショーデーを覚えていてね、DIVE"
+    ],
+    [
+      "숨 참고",
+      "Hold your breath",
+      "息を止めて"
+    ],
+    [
+      "절제된 세련미와 함께 한층 깊어진 블랙유진",
+      "Black Yujin with an even more refined, understated elegance",
+      "洗練された控えめな美しさがさらに深まったブラックユジン"
+    ],
+    [
+      "헤헤즈",
+      "Hehe-z",
+      "へへズ"
+    ],
+    [
+      "감기 조심",
+      "Don't catch a cold",
+      "風邪に気をつけて"
+    ],
+    [
+      "2027년의 시작도 항상 다 이룬 것처럼",
+      "Starting 2027 as if our dreams have already come true",
+      "2027年の始まりも、すべて叶えたように"
+    ],
+    [
+      "리즈 같은 어른이 되게 해주세요",
+      "Let me grow up to be like Liz",
+      "リズのような大人になれますように"
+    ],
+    [
+      "이름이 장원영이라 겪는 현실",
+      "The reality of being named Jang Wonyoung",
+      "チャン・ウォニョンという名前ゆえの現実"
+    ],
+    [
+      "차린 건 ZIP뿔도 없지만",
+      "No Prepare ZIP",
+      "用意したものは何もないけど ZIP"
+    ],
+    [
+      "다 이루어진 all night",
+      "All night when everything came true",
+      "すべてが叶ったall night"
+    ],
+    [
+      "한 순간 꿈처럼 끝나지 않게",
+      "So it won't end like a fleeting dream",
+      "一瞬の夢のように終わらないように"
+    ],
+    [
+      "멕시코 시티 열기 속으로",
+      "Into the heat of Mexico City",
+      "メキシコシティの熱気の中へ"
+    ],
+    [
+      "MC님",
+      "MC",
+      "MCさん"
+    ],
+    [
+      "아량을 베푸는 키야 공주",
+      "Princess Kya shows her generosity",
+      "寛大さを見せるキヤ姫"
+    ],
+    [
+      "주입식 교육을 곁들인",
+      "With a side of rote learning",
+      "詰め込み教育を添えて"
+    ],
+    [
+      "단체 생머리 왔습니다",
+      "Everyone has straight hair today",
+      "全員ストレートヘアで登場"
+    ],
+    [
+      "원하면 뭐든 이뤄지나요",
+      "Does wishing make everything come true",
+      "願えば何でも叶いますか"
+    ],
+    [
+      "우리 사랑 영원하기",
+      "May our love last forever",
+      "私たちの愛が永遠に続きますように"
+    ],
+    [
+      "필요한 거 있으시면 말씀해주세요",
+      "Please tell us if you need anything",
+      "必要なものがあれば言ってくださいね"
+    ],
+    [
+      "버추얼 라이브 페스티벌",
+      "Virtual Live Festival",
+      "バーチャルライブフェスティバル"
+    ],
+    [
+      "한국어 떼창까지",
+      "Even singing along in Korean",
+      "韓国語の大合唱まで"
+    ],
+    [
+      "굿모닝연예",
+      "Good Morning Entertainment",
+      "グッドモーニング芸能"
+    ],
+    [
+      "첫 출연에 색다른 무대로 착륙 예정",
+      "Set to land with a unique stage on their first appearance",
+      "初出演で特別なステージを披露予定"
+    ],
+    [
+      "아이브 삼킨 줄 알았는데 뱉은 이영지",
+      "Lee Youngji looked like she'd swallowed IVE, but spat them back out",
+      "IVEを飲み込んだかと思いきや吐き出したイ・ヨンジ"
+    ],
+    [
+      "레전드로 남아버린 나PD 잡는 안유진",
+      "Yujin taking on Na PD in a legendary moment",
+      "ナPDをやり込めるユジンの伝説の瞬間"
+    ],
+    [
+      "실례지만 몇 년 데뷔",
+      "Excuse me, when did you debut",
+      "失礼ですがデビューは何年ですか"
+    ],
+    [
+      "막내 유진이의 화려한 변신",
+      "Youngest member Yujin's glamorous transformation",
+      "末っ子ユジンの華麗な変身"
+    ],
+    [
+      "저 어때요",
+      "How do I look",
+      "私どうですか"
+    ],
+    [
+      "매일 우리 알고리즘에 뜨는 아이브",
+      "IVE shows up in our algorithms every day",
+      "毎日おすすめに現れるIVE"
+    ],
+    [
+      "아이브랑 서장훈의 공통점",
+      "What IVE and Seo Janghoon have in common",
+      "IVEとソ・ジャンフンの共通点"
+    ],
+    [
+      "신인상, 대상 동시 석권",
+      "Winning both Rookie Award and Grand Prize",
+      "新人賞と大賞を同時制覇"
+    ],
+    [
+      "노벨 아이돌 상감 장원영 천재 만재 모먼트",
+      "Wonyoung's genius idol moments worthy of a Nobel Prize",
+      "ノーベルアイドル賞級のウォニョン天才モーメント"
+    ],
+    [
+      "우리 워뇨는 똑순이라 예능도 잘해요",
+      "Our clever Wonyoung is great at variety shows too",
+      "賢いウォニョンはバラエティも得意です"
+    ],
+    [
+      "뮤뱅 찍고 이제 열린음악회다",
+      "After Music Bank, now it's Open Concert",
+      "ミュージックバンクの次は開かれた音楽会だ"
+    ],
+    [
+      "이광수가 버블에서 추천한 책",
+      "The book Lee Kwangsoo recommended on Bubble",
+      "イ・グァンスがBubbleでおすすめした本"
+    ],
+    [
+      "새해 자기 관리 마음가짐",
+      "New Year's mindset for self-care",
+      "新年のセルフケアの心構え"
+    ],
+    [
+      "선물 잘 고르고",
+      "Good at choosing gifts",
+      "プレゼント選びが上手で"
+    ],
+    [
+      "배송도 빠른",
+      "Fast at delivering them too",
+      "配送も速い"
+    ],
+    [
+      "그런 산타",
+      "That kind of Santa",
+      "そんなサンタ"
+    ],
+    [
+      "우리가 더 망쳐놓고 있어",
+      "We're making things even worse",
+      "私たちがもっと台無しにしている"
+    ],
+    [
+      "어떻게 오셨어요? 산 타고 왔습니다",
+      "How did you get here? I came over the mountain.",
+      "どうやって来たんですか？山を越えて来ました。"
+    ],
+    [
+      "감기 산타",
+      "Santa with a cold",
+      "風邪ひきサンタ"
+    ],
+    [
+      "압망진창 대환장 파트체인지",
+      "IVE's wonderfully chaotic part switch",
+      "IVEの大混乱パートチェンジ"
+    ],
+    [
+      "아기들이 울지도 않고 라이브를 너무 잘하네요",
+      "The babies don't even cry and sing so well live",
+      "赤ちゃんたち、泣かずに生歌がとても上手"
+    ],
+    [
+      "무대 모음집",
+      "Stage compilation",
+      "ステージまとめ"
+    ],
+    [
+      "크리스마스의 기적은 바로 이런 거일까요",
+      "Is this what a Christmas miracle looks like",
+      "クリスマスの奇跡ってこういうことなのでしょうか"
+    ],
+    [
+      "팬들이 이어준 가을하늘의 크리스마스",
+      "Gaeul and Haneul's Christmas, brought together by fans",
+      "ファンがつないだガウルとハヌルのクリスマス"
+    ],
+    [
+      "가을이의 크리스마스 캐롤",
+      "Gaeul's Christmas carols",
+      "ガウルのクリスマスキャロル"
+    ],
+    [
+      "내돈내산 아이브 가을의 주방템 구매팁",
+      "IVE Gaeul's kitchen shopping tips from her own purchases",
+      "IVEガウルの自腹購入キッチン用品選びのコツ"
+    ],
+    [
+      "가을이가 자주 쓰는 주방용품",
+      "Kitchen items Gaeul often uses",
+      "ガウルがよく使うキッチン用品"
+    ],
+    [
+      "아이브 안유진이 선물해 준 비키니 소주잔",
+      "The bikini soju glass IVE's Yujin gave me",
+      "IVEアン・ユジンからもらったビキニ焼酎グラス"
+    ],
+    [
+      "집밥 브이로그에 나왔던 주방템 자세하게 보여드려요",
+      "A closer look at the kitchen items from my home-cooking vlog",
+      "自炊Vlogに登場したキッチン用品を詳しく紹介します"
+    ],
+    [
+      "초심자에게만 주어지는 특권",
+      "A privilege given only to beginners",
+      "初心者だけに与えられる特権"
+    ],
+    [
+      "난 사고 친 적 없는데",
+      "I've never gotten into trouble",
+      "私は問題を起こしたことないのに"
+    ],
+    [
+      "탕수육 제대로 먹는 방법",
+      "The right way to eat tangsuyuk",
+      "タンスユクのおいしい食べ方"
+    ],
+    [
+      "후덕죽 당근 짜장 찐 반응",
+      "Real reaction to Chef Hu Deokjuk's carrot jjajang",
+      "フ・ドクジュクシェフのニンジンジャージャー麺へのリアルな反応"
+    ],
+    [
+      "사회초년생들이 보면 좋을 인생 대화를 나누어 봤어요",
+      "A conversation about life for those just starting their careers",
+      "新社会人に見てほしい人生についての対話"
+    ],
+    [
+      "후덕죽 셰프님과 인생 상담",
+      "Life advice with Chef Hu Deokjuk",
+      "フ・ドクジュクシェフとの人生相談"
+    ],
+    [
+      "온몸에 피로를 풀어주는 목욕템",
+      "Bath essentials to relieve whole-body fatigue",
+      "全身の疲れを癒すバスアイテム"
+    ],
+    [
+      "센스 있는 연말 선물",
+      "Thoughtful year-end gifts",
+      "センスのいい年末ギフト"
+    ],
+    [
+      "날카로운 턱선 만드는 괄사 루틴",
+      "Gua sha routine for a defined jawline",
+      "すっきりしたフェイスラインを作るカッサルーティン"
+    ],
+    [
+      "활동기 먹방이 왔습니다",
+      "The comeback season mukbang is here",
+      "活動期のモッパンが来ました"
+    ],
+    [
+      "말랑이 누르지 마세욧",
+      "Please don't squeeze the squishy",
+      "スクイーズを押さないでくださいっ"
+    ],
+    [
+      "루카짱과 친구 된 1일 차",
+      "Day one of being friends with Ruka",
+      "ルカちゃんと友達になって1日目"
+    ],
+    [
+      "200회, 300회까지 열심히 달려볼게요",
+      "I'll keep going strong to episodes 200 and 300",
+      "200回、300回まで頑張って走っていきます"
+    ],
+    [
+      "오랜만에 도쿄에서 셀프 메이크업과 편의점 털이",
+      "Self-makeup and a convenience store haul in Tokyo after a while",
+      "久しぶりの東京でセルフメイクとコンビニ爆買い"
+    ],
+    [
+      "이번 추석 선물은 이거 어때요",
+      "How about this for a Chuseok gift",
+      "今年の秋夕ギフトにこれはどうですか"
+    ],
+    [
+      "레이짱 좋은 향기 나요",
+      "Rei smells wonderful",
+      "レイちゃん、いい香りがします"
+    ],
+    [
+      "레이 자존감 지킴이 두콩즈 유진 언니",
+      "Dukongz Yujin, protector of Rei's self-esteem",
+      "レイの自己肯定感を守るドゥコンズのユジンお姉さん"
+    ],
+    [
+      "주변 사람들이 모두 향기 좋다고 칭찬받은 아이템 바로 이거에요",
+      "This is the item everyone complimented for its lovely scent",
+      "周りのみんなにいい香りだと褒められたアイテムがこれです"
+    ],
+    [
+      "체질 검사도 이겨낸 레이의 딸기 사랑",
+      "Rei's love for strawberries beats even her constitution test",
+      "体質検査にも負けないレイのイチゴ愛"
+    ],
+    [
+      "궁금한 거.ᐣ 다 알려줄게요",
+      "Anything you're curious about? I'll tell you everything",
+      "気になること？全部教えます"
+    ],
+    [
+      "원영공주와",
+      "With Princess Wonyoung",
+      "ウォニョン姫と"
+    ],
+    [
+      "넘 귀여워서 미안",
+      "Sorry for being so cute",
+      "可愛すぎてごめん"
+    ],
+    [
+      "나 장사가 체질인 듯",
+      "I think I'm a natural at business",
+      "私、商売に向いているみたい"
+    ],
+    [
+      "어느 계절에든 리즈는 리즈",
+      "Liz is in her prime in every season",
+      "どんな季節でもリズは全盛期"
+    ],
+    [
+      "발레리나 이수빈 등장",
+      "Ballerina Lee Subin makes an appearance",
+      "バレリーナ、イ・スビン登場"
+    ],
+    [
+      "마이 리틀 텔레비전v2",
+      "My Little Television V2",
+      "マイ・リトル・テレビジョンV2"
+    ],
+    [
+      "뮤직뱅크 인 리스본",
+      "Music Bank in Lisbon",
+      "ミュージックバンク in リスボン"
+    ],
+    [
+      "우쥬레코드 아이브 안유진 편",
+      "Woojoo Record: IVE Yujin",
+      "ウジュレコード IVE ユジン編"
+    ],
+    [
+      "우쥬레코드 아이브 편",
+      "Woojoo Record: IVE",
+      "ウジュレコード IVE編"
+    ],
+    [
+      "아이브 편",
+      "IVE Special",
+      "IVE編"
+    ],
+    [
+      "키키 편",
+      "KiiiKiii Special",
+      "キキ編"
+    ],
+    [
+      "IZ*ONE (아이즈원)의",
+      "IZ*ONE's",
+      "IZ*ONEの"
+    ],
+    [
+      "아이즈원 (IZ*ONE)의",
+      "IZ*ONE's",
+      "IZ*ONEの"
+    ],
+    [
+      "IZ*ONE(아이즈원)의",
+      "IZ*ONE's",
+      "IZ*ONEの"
+    ],
+    [
+      "아이브(IVE)의",
+      "IVE's",
+      "IVEの"
+    ],
+    [
+      "IVE와 함께",
+      "With IVE",
+      "IVEと一緒に"
+    ],
+    [
+      "환상 콘서트ver",
+      "Fantasy Concert ver.",
+      "幻想コンサートver."
+    ],
+    [
+      "우리의 첫",
+      "Our first",
+      "私たちの初"
+    ],
+    [
+      "키키의 첫",
+      "KiiiKiii's first",
+      "キキ初の"
+    ],
+    [
+      "눈물 연기",
+      "Tearful acting",
+      "泣きの演技"
+    ],
+    [
+      "모든 날, 모든 순간",
+      "Every Day, Every Moment",
+      "すべての日、すべての瞬間"
+    ],
+    [
+      "새해 목표 특집",
+      "New Year's resolutions special",
+      "新年の目標特集"
+    ],
+    [
+      "청라 페스티벌",
+      "Cheongna Festival",
+      "青羅フェスティバル"
+    ],
+    [
+      "2일차",
+      "Day 2",
+      "2日目"
+    ],
+    [
+      "아 진짜",
+      "Oh, seriously",
+      "あ、ほんとに"
+    ],
+    [
+      "바로 그",
+      "That's the very",
+      "まさにその"
+    ],
+    [
+      "내 DNA엔",
+      "In my DNA",
+      "私のDNAには"
+    ],
+    [
+      "10대 마지막 이서 Vlog",
+      "Leeseo's last vlog as a teenager",
+      "イソの10代最後のVlog"
+    ],
+    [
+      "막방",
+      "Final broadcast",
+      "最後の放送"
+    ],
+    [
+      "활동 BEHIND",
+      "Promotions behind the scenes",
+      "活動ビハインド"
+    ],
+    [
+      "광동 옥수수수염차",
+      "Kwangdong Corn Silk Tea",
+      "廣東とうもろこしのひげ茶"
+    ],
+    [
+      "더샘",
+      "The Saem",
+      "ザセム"
+    ],
+    [
+      "풀리(FULLY)",
+      "FULLY",
+      "FULLY"
+    ],
+    [
+      "T우주",
+      "T Universe",
+      "T宇宙"
+    ],
+    [
+      "주간아 4K캠",
+      "Weekly Idol 4K Cam",
+      "週刊アイドル4Kカム"
+    ],
+    [
+      "불후의 명곡2 전설을 노래하다",
+      "Immortal Songs 2",
+      "不朽の名曲2"
+    ],
+    [
+      "박명수의 라디오쇼",
+      "Park Myungsoo's Radio Show",
+      "パク・ミョンスのラジオショー"
+    ],
+    [
+      "이은지의 가요광장",
+      "Lee Eunji's Gayo Plaza",
+      "イ・ウンジの歌謡広場"
+    ],
+    [
+      "정오의 희망곡 김신영입니다",
+      "Noon Song of Hope with Kim Shinyoung",
+      "正午の希望曲 キム・シニョンです"
+    ],
+    [
+      "비투비의 키스 더 라디오",
+      "BTOB's Kiss the Radio",
+      "BTOBのKiss the Radio"
+    ],
+    [
+      "주요장면 미리보기",
+      "Highlights preview",
+      "名場面先取り"
+    ],
+    [
+      "랜선 집들이",
+      "Virtual housewarming",
+      "オンラインお宅訪問"
+    ],
+    [
+      "어드민 나이트",
+      "Admin Night",
+      "アドミンナイト"
+    ],
+    [
+      "한 끼 뚝딱",
+      "A quick meal",
+      "さっと一食"
+    ],
+    [
+      "덕질캡처용",
+      "For fan screenshots",
+      "推し活スクショ用"
+    ],
+    [
+      "현장직캠",
+      "On-site fancam",
+      "現場ファンカム"
+    ],
+    [
+      "짐벌캠",
+      "Gimbal cam",
+      "ジンバルカム"
+    ],
+    [
+      "키키랑 열어보는",
+      "Opening with KiiiKiii",
+      "キキと一緒に開ける"
+    ],
+    [
+      "마리텔",
+      "My Little Television",
+      "マリテル"
+    ],
+    [
+      "막내딸",
+      "Youngest daughter",
+      "末娘"
+    ],
+    [
+      "전참시",
+      "The Manager",
+      "全知的おせっかい視点"
+    ],
+    [
+      "전지적 참견 시점",
+      "The Manager",
+      "全知的おせっかい視点"
+    ],
+    [
+      "천국보다 아름다운",
+      "Heavenly Ever After",
+      "天国より美しい"
+    ],
+    [
+      "냉장고를 부탁해",
+      "Chef & My Fridge",
+      "冷蔵庫をお願い"
+    ],
+    [
+      "마이 리틀 텔레비전",
+      "My Little Television",
+      "マイ・リトル・テレビジョン"
+    ],
+    [
+      "돌들의침묵",
+      "Silence of Idol",
+      "アイドルの沈黙"
+    ],
+    [
+      "아이돌룸",
+      "Idol Room",
+      "アイドルルーム"
+    ],
+    [
+      "아이돌 인간극장",
+      "Idol Human Theater",
+      "アイドル人間劇場"
+    ],
+    [
+      "크레이지 리치 코리안",
+      "Crazy Rich Koreans",
+      "クレイジー・リッチ・コリアン"
+    ],
+    [
+      "뿅뿅 지구오락실2",
+      "Earth Arcade 2",
+      "ピョンピョン地球娯楽室2"
+    ],
+    [
+      "뿅뿅 지구오락실",
+      "Earth Arcade",
+      "ピョンピョン地球娯楽室"
+    ],
+    [
+      "아이즈원 에너지 캠 플러스",
+      "IZ*ONE ENOZI Cam Plus",
+      "IZ*ONE ENOZI Cam Plus"
+    ],
+    [
+      "IZ*ONE 에너지 캠 플러스",
+      "IZ*ONE ENOZI Cam Plus",
+      "IZ*ONE ENOZI Cam Plus"
+    ],
+    [
+      "48스페셜",
+      "48 Special",
+      "48スペシャル"
+    ],
+    [
+      "글로벌페스티벌",
+      "Global Festival",
+      "グローバルフェスティバル"
+    ],
+    [
+      "🧳🚀출장십오야 X 스타쉽 전국체전",
+      "🧳🚀The Game Caterers × Starship Sports Day",
+      "🧳🚀出張十五夜 × スターシップ運動会"
+    ],
+    [
+      "아형✪하이라이트",
+      "Knowing Bros ✪ Highlights",
+      "知ってるお兄さん✪ハイライト"
+    ],
+    [
+      "환상 콘서트",
+      "Fantasy Concert",
+      "幻想コンサート"
+    ],
+    [
+      "안방1열 직캠4K",
+      "Front Row Fancam 4K",
+      "お茶の間最前列ファンカム4K"
+    ],
+    [
+      "얼빡직캠 4K",
+      "Close-up Fancam 4K",
+      "顔アップファンカム4K"
+    ],
+    [
+      "페이스캠4K",
+      "Facecam 4K",
+      "フェイスカム4K"
+    ],
+    [
+      "음악방송 Behind",
+      "Music Show Behind",
+      "音楽番組ビハインド"
+    ],
+    [
+      "유튜브 선배님",
+      "YouTube senior",
+      "YouTubeの先輩"
+    ],
+    [
+      "오감 자극",
+      "Stimulating all five senses",
+      "五感を刺激"
+    ],
+    [
+      "스트로베리 문",
+      "Strawberry Moon",
+      "Strawberry Moon"
+    ],
+    [
+      "대작전",
+      "Great mission",
+      "大作戦"
+    ],
+    [
+      "인기가요대신가드림FULL ver.",
+      "Inkigayo Full Behind ver.",
+      "人気歌謡代わりに行きます FULL ver."
+    ],
+    [
+      "상반기 결산",
+      "First-half recap",
+      "上半期総決算"
+    ],
+    [
+      "도전기",
+      "Challenge diary",
+      "挑戦記"
+    ],
+    [
+      "매진했습니다",
+      "Sold out",
+      "完売しました"
+    ],
+    [
+      "새해 인사",
+      "New Year greetings",
+      "新年のご挨拶"
+    ],
+    [
+      "설 인사 메시지",
+      "Lunar New Year greeting message",
+      "旧正月の挨拶メッセージ"
+    ],
+    [
+      "마음가짐",
+      "Mindset",
+      "心構え"
+    ],
+    [
+      "문화연예",
+      "Culture & Entertainment",
+      "文化・芸能"
+    ],
+    [
+      "뉴스투데이",
+      "News Today",
+      "ニューストゥデイ"
+    ],
+    [
+      "잇슈 컬처",
+      "Issue Culture",
+      "イッシュカルチャー"
+    ],
+    [
+      "전지적참견시점",
+      "The Manager",
+      "全知的おせっかい視点"
+    ],
+    [
+      "장원영&김민주처럼 예쁜 애들은 가방 속에 뭘 넣고 다닐까",
+      "What do pretty girls like Wonyoung and Minju carry in their bags",
+      "ウォニョン＆ミンジュのような可愛い子たちはバッグに何を入れているの？"
+    ],
+    [
+      "왓츠인마이백",
+      "What's in My Bag",
+      "What's in My Bag"
+    ],
+    [
+      "아이즈원의 첫 방탈출 도전",
+      "IZ*ONE's first escape room challenge",
+      "IZ*ONE初の脱出ゲーム挑戦"
+    ],
+    [
+      "아이즈원의 인터뷰 감옥에 초대합니다",
+      "You're invited to IZ*ONE's Prison Interview",
+      "IZ*ONEのインタビュー監獄へご招待"
+    ],
+    [
+      "음색그룹 우리즈원",
+      "Our IZ*ONE, vocal tone queens",
+      "歌声が魅力の私たちのIZ*ONE"
+    ],
+    [
+      "복면가왕 유진이들 모여라",
+      "All the Yujins of King of Mask Singer, gather round",
+      "覆面歌王のユジンたち集まれ"
+    ],
+    [
+      "복면가왕 유진즈",
+      "The Yujins of King of Mask Singer",
+      "覆面歌王ユジンズ"
+    ],
+    [
+      "예쁨과 웃음이 흘러 넘치는",
+      "Overflowing with beauty and smiles",
+      "可愛さと笑顔があふれる"
+    ],
+    [
+      "레트로한 카페에서 90년대 스타일의 룩을 입은 아이즈원 민주와 원영",
+      "IZ*ONE's Minju and Wonyoung in '90s outfits at a retro cafe",
+      "レトロなカフェで90年代風のルックを着たIZ*ONEミンジュとウォニョン"
+    ],
+    [
+      "장원영과 미우 미우의 러블리 모멘트",
+      "Wonyoung and Miu Miu's lovely moment",
+      "ウォニョンとミュウミュウのラブリーモーメント"
+    ],
+    [
+      "아이즈원의 뷰티토크",
+      "IZ*ONE's Beauty Talk",
+      "IZ*ONEのビューティートーク"
+    ],
+    [
+      "여름 공개 오디션",
+      "Summer open audition",
+      "夏の公開オーディション"
+    ],
+    [
+      "응원영상",
+      "Cheering video",
+      "応援映像"
+    ],
+    [
+      "레코딩 비하인드",
+      "Recording behind the scenes",
+      "レコーディングビハインド"
+    ],
+    [
+      "위즈원에게 보내는",
+      "For WIZ*ONE",
+      "WIZ*ONEに贈る"
+    ],
+    [
+      "2020아이즈원(IZ*ONE)의",
+      "IZ*ONE's 2020",
+      "2020年IZ*ONEの"
+    ],
+    [
+      "2기 키트 언박싱",
+      "2nd-generation kit unboxing",
+      "第2期キット開封"
+    ],
+    [
+      "스콘걸",
+      "Scone girl",
+      "スコーンガール"
+    ],
+    [
+      "망고빙수 먹방",
+      "Mango shaved ice mukbang",
+      "マンゴーピンスのモッパン"
+    ],
+    [
+      "아이즈원, 태국 마트에 가다",
+      "IZ*ONE goes to a Thai supermarket",
+      "IZ*ONE、タイのスーパーに行く"
+    ],
+    [
+      "리브콘서트",
+      "Liiv Concert",
+      "Liivコンサート"
+    ],
+    [
+      "아이즈원과 함께 게임",
+      "Play games with IZ*ONE",
+      "IZ*ONEと一緒にゲーム"
+    ],
+    [
+      "아이즈원의 케미를 이렇게 보여드립니다",
+      "Here's how we show IZ*ONE's chemistry",
+      "IZ*ONEのケミをこんな風にお見せします"
+    ],
+    [
+      "1기 모집 안내",
+      "1st-generation recruitment notice",
+      "第1期募集案内"
+    ],
+    [
+      "추운 겨울도 따뜻하게 만든",
+      "Warming up even the cold winter",
+      "寒い冬も暖かくした"
+    ],
+    [
+      "IZ*ONE(아이즈원)의 유기동물 봉사활동 스케치",
+      "IZ*ONE volunteering at an animal shelter",
+      "IZ*ONEの保護動物ボランティア活動スケッチ"
+    ],
+    [
+      "IZ*ONE (아이즈원)이 전하는",
+      "From IZ*ONE",
+      "IZ*ONEから贈る"
+    ],
+    [
+      "2019학년도 수능 응원 메시지",
+      "Support message for the 2019 school year college entrance exam",
+      "2019学年度大学修学能力試験応援メッセージ"
+    ],
+    [
+      "공식 유튜브 채널 오픈 인사",
+      "Official YouTube channel launch greeting",
+      "公式YouTubeチャンネル開設のご挨拶"
+    ],
+    [
+      "자타공인 워너비 페이스",
+      "A universally admired face",
+      "誰もが認める憧れの顔"
+    ],
+    [
+      "검정고시 국,영,수 100점 맞았원영",
+      "Wonyoung scored 100 in Korean, English and math on her equivalency exam",
+      "検定試験で国語・英語・数学100点を取ったウォニョン"
+    ],
+    [
+      "방탈출을 위한 마지막 열쇠는",
+      "What's the last key to escape the room",
+      "脱出に必要な最後の鍵は？"
+    ],
+    [
+      "원영이 기분은 이니스free",
+      "Wonyoung feels Innisfree",
+      "ウォニョンの気分はイニスフリー"
+    ],
+    [
+      "뮤직뱅크 원영 은행장",
+      "Music Bank's new bank president Wonyoung",
+      "ミュージックバンクの新頭取ウォニョン"
+    ],
+    [
+      "취임식 비하인드",
+      "Inauguration behind the scenes",
+      "就任式ビハインド"
+    ],
+    [
+      "원영이와 함께한",
+      "With Wonyoung",
+      "ウォニョンと一緒の"
+    ],
+    [
+      "소유쌤이 보고있다",
+      "Teacher Soyou is watching",
+      "ソユ先生が見ている"
+    ],
+    [
+      "스타쉽안유진",
+      "STARSHIP Ahn Yujin",
+      "スターシップ アン・ユジン"
+    ],
+    [
+      "조가현",
+      "Cho Gahyeon",
+      "チョ・ガヒョン"
+    ],
+    [
+      "기획사별 퍼포먼스",
+      "Agency performances",
+      "所属事務所別パフォーマンス"
+    ],
+    [
+      "일대일아이컨택",
+      "One-on-one eye contact",
+      "1対1アイコンタクト"
+    ],
+    [
+      "콘셉트 평가",
+      "Concept evaluation",
+      "コンセプト評価"
+    ],
+    [
+      "히든박스 미션",
+      "Hidden box mission",
+      "ヒドゥンボックスミッション"
+    ],
+    [
+      "봄에 피는 꽃처럼 따듯한 행복을 전하는 연습생",
+      "A trainee who brings warm happiness like spring flowers",
+      "春に咲く花のように温かな幸せを届ける練習生"
+    ],
+    [
+      "자기소개_1분 PR",
+      "Self-introduction: 1-minute PR",
+      "自己紹介_1分PR"
+    ],
+    [
+      "첫 번째 순위 발표식 1위 연습생은",
+      "Who is the top trainee at the first ranking announcement",
+      "第1回順位発表式で1位の練習生は？"
+    ],
+    [
+      "혼다 히토미 vs 장원영 센터 대결",
+      "Hitomi Honda vs Wonyoung: center battle",
+      "本田仁美 vs チャン・ウォニョン センター対決"
+    ],
+    [
+      "도전! 아.이.컨.택",
+      "Challenge! Eye contact",
+      "挑戦！アイコンタクト"
+    ],
+    [
+      "댄스_포지션 평가",
+      "Dance position evaluation",
+      "ダンスポジション評価"
+    ],
+    [
+      "그룹 배틀",
+      "Group battle",
+      "グループバトル"
+    ],
+    [
+      "너무너무너무",
+      "Very Very Very",
+      "Very Very Very"
+    ],
+    [
+      "푸른 바다와 맑은 하늘같은 청량미 가득",
+      "Full of freshness like the blue sea and clear sky",
+      "青い海と澄んだ空のような爽やかさ満載"
+    ],
+    [
+      "당신의 소녀에게 투표하세요",
+      "Vote for your girl",
+      "あなたの少女に投票してください"
+    ],
+    [
+      "중2병에 걸렸던 막내 원영이",
+      "Youngest member Wonyoung going through her rebellious phase",
+      "中二病だった末っ子ウォニョン"
+    ],
+    [
+      "안유진의 폭로",
+      "Yujin's revelation",
+      "ユジンの暴露"
+    ],
+    [
+      "우리의 비밀친구가 되어줄래",
+      "Will you be our secret friend",
+      "私たちの秘密の友達になってくれる？"
+    ],
+    [
+      "아이즈원츄-비밀친구",
+      "IZ*ONE CHU – Secret Friend",
+      "IZ*ONE CHU – 秘密の友達"
+    ],
+    [
+      "미공개 영상",
+      "Unreleased footage",
+      "未公開映像"
+    ],
+    [
+      "앚모지 12종 세트를 완성하라",
+      "Complete the set of 12 IZ*ONE emojis",
+      "IZ*ONE絵文字12種セットを完成させよ"
+    ],
+    [
+      "킬링 파트 체인지",
+      "Killing part switch",
+      "キリングパート交換"
+    ],
+    [
+      "아이즈원츄-환상캠퍼스",
+      "IZ*ONE CHU – Fantasy Campus",
+      "IZ*ONE CHU – 幻想キャンパス"
+    ],
+    [
+      "1차티저",
+      "First teaser",
+      "第1弾ティーザー"
+    ],
+    [
+      "안유진의 초대",
+      "Yujin's invitation",
+      "ユジンの招待"
+    ],
+    [
+      "고통을 모르는 사나이",
+      "A man who knows no pain",
+      "痛みを知らない男"
+    ],
+    [
+      "매주 금요일 밤",
+      "Every Friday night",
+      "毎週金曜の夜"
+    ],
+    [
+      "막내딸 안유진이 전하는 마리텔 생방송 소식",
+      "Live broadcast news from youngest daughter Yujin",
+      "末娘ユジンが伝えるマリテル生放送情報"
+    ],
+    [
+      "유창한",
+      "Fluent",
+      "流暢な"
+    ],
+    [
+      "영어로 댕댕이를 설명하는 댕댕이 안유진",
+      "Puppy Yujin describes a puppy in English",
+      "ワンちゃんを英語で説明するワンちゃんなユジン"
+    ],
+    [
+      "천하의 아형 멤버들도 당황시켜버린",
+      "Leaving even the Knowing Bros members flustered",
+      "さすがの知ってるお兄さんメンバーも困惑させた"
+    ],
+    [
+      "은은한 광기의 권은비X안유진ㅋㅋㅋ",
+      "Kwon Eunbi and Yujin's subtle chaos, LOL",
+      "クォン・ウンビとユジンのほのかな狂気（笑）"
+    ],
+    [
+      "신흥강자",
+      "Rising contender",
+      "新たな強者"
+    ],
+    [
+      "키도 바로 수긍하게 만드는 발표천재 안유진",
+      "Presentation genius Yujin convinces even Key",
+      "Keyもすぐに納得させる発表の天才ユジン"
+    ],
+    [
+      "예나 X 원영 편",
+      "Yena × Wonyoung Special",
+      "イェナ × ウォニョン編"
+    ],
+    [
+      "04년생의 힘을 보여드리죠",
+      "Let me show you the power of the 2004 line",
+      "04年生まれの力をお見せしましょう"
+    ],
+    [
+      "신조어 통달한 장원영",
+      "Wonyoung has mastered the latest slang",
+      "新語に精通したウォニョン"
+    ],
+    [
+      "원픽은 내꼬야",
+      "My one pick is mine",
+      "ワンピックは私のもの"
+    ],
+    [
+      "렌즈 광고 스타 안유진",
+      "Contact lens commercial star Yujin",
+      "コンタクトレンズ広告スター ユジン"
+    ],
+    [
+      "자기愛 완전 충만한 장원영",
+      "Wonyoung, full of self-love",
+      "自己愛に満ちたウォニョン"
+    ],
+    [
+      "자기애 넘치는 갓기 워뇨",
+      "Lovely young Wonyoung overflowing with self-love",
+      "自己愛あふれる愛らしいウォニョン"
+    ],
+    [
+      "아이즈원의 브레인",
+      "IZ*ONE's brain",
+      "IZ*ONEの頭脳"
+    ],
+    [
+      "국.영.수 만점의 똑순이",
+      "A clever girl with perfect scores in Korean, English and math",
+      "国語・英語・数学満点の秀才"
+    ],
+    [
+      "영원히 빛날 아이즈원",
+      "IZ*ONE will shine forever",
+      "永遠に輝くIZ*ONE"
+    ],
+    [
+      "밥 안 먹어도 배부른 무대 몰아보기",
+      "A stage marathon so satisfying you won't need a meal",
+      "ご飯を食べなくても満腹になるステージまとめ"
+    ],
+    [
+      "맑은 눈의 광인 안유진은 찐친 최예나라고 봐주는 거 없지",
+      "Bright-eyed wild card Yujin doesn't go easy even on her bestie Yena",
+      "澄んだ目の狂人ユジンは大親友イェナにも容赦なし"
+    ],
+    [
+      "댕댕美 폭발 가보자고",
+      "Let's unleash the puppy charm",
+      "ワンちゃんの魅力全開で行こう"
+    ],
+    [
+      "사랑의 배터리",
+      "Love Battery",
+      "愛のバッテリー"
+    ],
+    [
+      "최예나의 이색 만남 SSUL은",
+      "What's Yena's unusual encounter story",
+      "イェナの珍しい出会いエピソードとは？"
+    ],
+    [
+      "무대하러 가는 쿠앤크",
+      "Cookies and cream heading to the stage",
+      "ステージに向かうクッキー＆クリーム"
+    ],
+    [
+      "시끄러운 도심도 나의 무대",
+      "Even the noisy city is my stage",
+      "騒がしい都会も私のステージ"
+    ],
+    [
+      "이 듀엣을 사랑한다고 고백할 거야",
+      "I'm going to confess my love for this duet",
+      "このデュエットが大好きだと告白するよ"
+    ],
+    [
+      "유료광고 포함",
+      "Includes paid promotion",
+      "有料広告を含みます"
+    ],
+    [
+      "IVE가 뽑은 최애 솔로곡",
+      "IVE's pick for their favorite solo song",
+      "IVEが選んだお気に入りのソロ曲"
+    ],
+    [
+      "만약에 키키가 혼성그룹이라면",
+      "What if KiiiKiii were a co-ed group",
+      "もしキキが男女混合グループだったら？"
+    ],
+    [
+      "딸이 장원영이면 생기는 일",
+      "What happens when your daughter is Wonyoung",
+      "娘がウォニョンだったら起こること"
+    ],
+    [
+      "비주얼 합 최강 듀오와 걸 히어로들의 만남",
+      "The ultimate visual duo meets the girl heroes",
+      "ビジュアル相性抜群のデュオとガールヒーローたちの出会い"
+    ],
+    [
+      "이게 바로 우주 대통합",
+      "This is true universal unity",
+      "これぞ宇宙大統合"
+    ],
+    [
+      "문화연예 플러스",
+      "Culture & Entertainment Plus",
+      "文化・芸能プラス"
+    ],
+    [
+      "다시보기 2부",
+      "Replay Part 2",
+      "見逃し配信 第2部"
+    ],
+    [
+      "이영지는 숨바꼭질도 평범하지 않음",
+      "Even Lee Youngji's hide-and-seek is anything but ordinary",
+      "イ・ヨンジはかくれんぼまで普通じゃない"
+    ],
+    [
+      "또 영지가 복병이야",
+      "Youngji is the wild card again",
+      "またヨンジが伏兵だ"
+    ],
+    [
+      "살다 살다",
+      "In all my life",
+      "生きてきて初めて"
+    ],
+    [
+      "숨바꼭질에 재능 있는 사람을 다 보겠네",
+      "I've finally seen someone talented at hide-and-seek",
+      "かくれんぼの才能がある人を見るとは"
+    ],
+    [
+      "지락개구리들",
+      "The Earth Arcade frogs",
+      "地球娯楽室のカエルたち"
+    ],
+    [
+      "청개구리 가위바위보",
+      "Contrary frog rock-paper-scissors",
+      "あまのじゃくジャンケン"
+    ],
+    [
+      "맥도 못 맞추고 고장이 나버림ㅋㅋㅋ",
+      "They can't keep up and completely break down, LOL",
+      "リズムも合わせられず完全に故障（笑）"
+    ],
+    [
+      "전방에 스포 발사",
+      "Spoiler incoming",
+      "ネタバレ発射"
+    ],
+    [
+      "방송 날짜 확인하고 어제 뮤비 찍은 신곡 바로 스포 급발진하는 안유진ㅋㅋ",
+      "After checking the air date, Yujin immediately spoils the song whose MV was filmed yesterday, LOL",
+      "放送日を確認して昨日MVを撮ったばかりの新曲を即ネタバレするユジン（笑）"
+    ],
+    [
+      "아이돌 자아 vs 예능 자아",
+      "Idol persona vs variety persona",
+      "アイドルの自我 vs バラエティの自我"
+    ],
+    [
+      "자유자재로 쓰는 안유진",
+      "Yujin switches between them effortlessly",
+      "自由自在に使い分けるユジン"
+    ],
+    [
+      "통역사가 된 아이즈원 유진",
+      "IZ*ONE's Yujin becomes an interpreter",
+      "IZ*ONEのユジンが通訳に"
+    ],
+    [
+      "요가 잘하는 통역사쌤",
+      "A yoga-savvy interpreter",
+      "ヨガが上手な通訳先生"
+    ],
+    [
+      "적성찾아주는 야노시호 요가 수업",
+      "Shiho Yano's yoga lesson to discover your talents",
+      "適性を見つけるSHIHOのヨガレッスン"
+    ],
+    [
+      "막내딸 안유진이 주호민&이말년을 마리텔하우스에 초대한 이유",
+      "Why youngest daughter Yujin invited Joo Homin and Lee Malnyeon to My Little Television House",
+      "末娘ユジンがチュ・ホミンとイ・マルニョンをマリテルハウスに招いた理由"
+    ],
+    [
+      "푸드듀스 단독 MC 맡다",
+      "Becomes the solo MC of Fooduce",
+      "フードデュースの単独MCを務める"
+    ],
+    [
+      "과연 1위는",
+      "Who will take first place",
+      "果たして1位は"
+    ],
+    [
+      "영양소 충전 완료",
+      "Nutrients fully recharged",
+      "栄養補給完了"
+    ],
+    [
+      "원영이의 운명 같은 집밥 먹방",
+      "Wonyoung's fateful home-cooked meal mukbang",
+      "ウォニョンの運命的なおうちご飯モッパン"
+    ],
+    [
+      "데뷔 전에 돈희와 인연 있었던 안유진",
+      "Yujin had a connection with Donhee before debut",
+      "デビュー前からドニと縁のあったユジン"
+    ],
+    [
+      "가요대전 30th 4K",
+      "Gayo Daejeon 30th 4K",
+      "歌謡大祭典30th 4K"
+    ],
+    [
+      "다시보기 1부",
+      "Replay Part 1",
+      "見逃し配信 第1部"
+    ],
+    [
+      "찹쌀 포즈",
+      "Sticky rice pose",
+      "もち米ポーズ"
+    ],
+    [
+      "야옹",
+      "Meow",
+      "ニャー"
+    ],
+    [
+      "가요대축제 글로벌페스티벌",
+      "Song Festival Global Festival",
+      "歌謡祭グローバルフェスティバル"
+    ],
+    [
+      "첫주",
+      "First week",
+      "初週"
+    ],
+    [
+      "첫 주",
+      "First week",
+      "初週"
+    ],
+    [
+      "유진이의 인기가요 막방",
+      "Yujin's final Inkigayo broadcast",
+      "ユジンの人気歌謡最後の放送"
+    ],
+    [
+      "한끼줍쇼",
+      "Let's Eat Dinner Together",
+      "一食ください"
+    ],
+    [
+      "골라봐야지",
+      "Watch the Highlights",
+      "見どころまとめ"
+    ],
+    [
+      "아형✪스페셜",
+      "Knowing Bros Special",
+      "知ってるお兄さんスペシャル"
+    ],
+    [
+      "카 라이브",
+      "Car Live",
+      "カーライブ"
+    ],
+    [
+      "직캠100",
+      "Fancam 100",
+      "ファンカム100"
+    ],
+    [
+      "단독/직캠",
+      "Exclusive fancam",
+      "独占ファンカム"
+    ],
+    [
+      "단독/풀버전",
+      "Exclusive full version",
+      "独占フルバージョン"
+    ],
+    [
+      "주요 장면 미리보기",
+      "Highlights preview",
+      "名場面先取り"
+    ],
+    [
+      "아형 스페셜",
+      "Knowing Bros Special",
+      "知ってるお兄さんスペシャル"
+    ],
+    [
+      "응원법",
+      "Fan chant guide",
+      "掛け声ガイド"
+    ],
+    [
+      "메세지",
+      "Message",
+      "メッセージ"
+    ],
+    [
+      "키키와 함께",
+      "With KiiiKiii",
+      "キキと一緒に"
+    ],
+    [
+      "아이즈원과 함께",
+      "With IZ*ONE",
+      "IZ*ONEと一緒に"
+    ],
+    [
+      "완전체로",
+      "As a full group",
+      "完全体で"
+    ],
+    [
+      "깜짝 등장",
+      "Surprise appearance",
+      "サプライズ登場"
+    ],
+    [
+      "최초 공개",
+      "First reveal",
+      "初公開"
+    ],
+    [
+      "첫 방송",
+      "First broadcast",
+      "初放送"
+    ],
+    [
+      "첫방송",
+      "First broadcast",
+      "初放送"
+    ],
+    [
+      "50분방송",
+      "50-minute broadcast",
+      "50分放送"
+    ],
+    [
+      "밤 11시",
+      "11 PM",
+      "夜11時"
+    ],
+    [
+      "저녁 7시",
+      "7 PM",
+      "夜7時"
+    ],
+    [
+      "단체 사진",
+      "Group photo",
+      "集合写真"
+    ],
+    [
+      "마지막 방송",
+      "Final broadcast",
+      "最終放送"
+    ],
+    [
+      "나영석 PD",
+      "Producer Na Youngseok",
+      "ナ・ヨンソクPD"
+    ],
+    [
+      "아돌라",
+      "Idol Radio",
+      "アイドルラジオ"
+    ],
+    [
+      "가요광장",
+      "Gayo Plaza",
+      "歌謡広場"
+    ],
+    [
+      "텐션 폭발",
+      "Energy overload",
+      "テンション爆発"
+    ],
+    [
+      "올해도 함께",
+      "Together this year too",
+      "今年も一緒に"
+    ],
+    [
+      "1일 차",
+      "Day 1",
+      "1日目"
+    ],
+    [
+      "1일차",
+      "Day 1",
+      "1日目"
+    ],
+    [
+      "3일차",
+      "Day 3",
+      "3日目"
+    ],
+    [
+      "2부",
+      "Part 2",
+      "第2部"
+    ],
+    [
+      "1부",
+      "Part 1",
+      "第1部"
+    ],
+    [
+      "3부",
+      "Part 3",
+      "第3部"
+    ],
+    [
+      "촬영 현장",
+      "Filming location",
+      "撮影現場"
+    ],
+    [
+      "베스트 모음",
+      "Best moments compilation",
+      "ベストまとめ"
+    ],
+    [
+      "데뷔 전",
+      "Before debut",
+      "デビュー前"
+    ],
+    [
+      "최애 솔로곡",
+      "Favorite solo song",
+      "お気に入りのソロ曲"
+    ],
+    [
+      "커버 영상",
+      "Cover video",
+      "カバー映像"
+    ],
+    [
+      "멍냥",
+      "Puppy and kitty",
+      "わんにゃん"
+    ],
+    [
+      "자기소개",
+      "Self-introduction",
+      "自己紹介"
+    ],
+    [
+      "최애찾기",
+      "Find your bias",
+      "推し探し"
+    ],
+    [
+      "나는야락스타키야",
+      "I'm rock star Kya",
+      "私はロックスター、キヤ"
+    ],
+    [
+      "아이브 오신 날",
+      "The day IVE came to visit",
+      "IVEが来た日"
+    ],
+    [
+      "내가 예뻐져볼게",
+      "I'll try looking pretty",
+      "私、可愛くなってみるね"
+    ],
+    [
+      "아이브 만나기",
+      "Meeting IVE",
+      "IVEに会う"
+    ],
+    [
+      "진짜 광기 vs 가짜 광기",
+      "Real madness vs fake madness",
+      "本物の狂気 vs 偽物の狂気"
+    ],
+    [
+      "한 개뿐인 (ONE OFF)",
+      "ONE OFF",
+      "ONE OFF"
+    ],
+    [
+      "아이브 픽 파파존스 피자는",
+      "Which Papa Johns pizza does IVE pick",
+      "IVEが選ぶパパジョンズのピザは"
+    ],
+    [
+      "나 말고 장원영 브이로그",
+      "Not me, but Wonyoung's vlog",
+      "私じゃなくてウォニョンのVlog"
+    ],
+    [
+      "하음은 고양이로소이다",
+      "Haum is a cat",
+      "ハウムは猫である"
+    ],
+    [
+      "미모+음색 리즈인 리즈",
+      "Liz at her peak in beauty and voice",
+      "美貌も歌声も全盛期のリズ"
+    ],
+    [
+      "레이가 나고야를 알려줄게",
+      "Rei will show you Nagoya",
+      "レイが名古屋を紹介するね"
+    ],
+    [
+      "에픽적 사고 vs 아이브적 사고",
+      "EPIC-style thinking vs IVE-style thinking",
+      "エピック的思考 vs IVE的思考"
+    ],
+    [
+      "섬찟 (Hypnosis)",
+      "Hypnosis",
+      "Hypnosis"
+    ],
+    [
+      "궁금해 (Next Page)",
+      "Next Page",
+      "Next Page"
+    ],
+    [
+      "우르르쾅쾅부릉부릉 첫티저 나가신다",
+      "Rumble, crash, vroom — here comes the first teaser!",
+      "ゴロゴロドカン、ブーン！第1弾ティーザーが登場"
+    ],
+    [
+      "놀러와 ㅋiㅋi 연습실",
+      "Come visit the KiiiKiii practice room",
+      "キキの練習室へ遊びに来てね"
+    ],
+    [
+      "레이랑 KBS 같이 볼레이",
+      "Watch KBS with Rei",
+      "レイと一緒にKBSを見よう"
+    ],
+    [
+      "댄싱얼론_비하인드_진짜_최종.mp4",
+      "DANCING_ALONE_Behind_Really_Final.mp4",
+      "DANCING_ALONE_ビハインド_本当に最終.mp4"
+    ],
+    [
+      "거래",
+      "Deal",
+      "取引"
+    ],
+    [
+      "빠더너스 작업실을 찾은 아이브 안유진",
+      "IVE's Yujin visits the BDNS studio",
+      "BDNSの作業室を訪れたIVEアン・ユジン"
+    ],
+    [
+      "한글자막",
+      "Korean subtitles",
+      "韓国語字幕"
+    ],
+    [
+      "아이브가 보내온 인사영상",
+      "A greeting video from IVE",
+      "IVEから届いた挨拶映像"
+    ],
+    [
+      "스키야키 다이스키",
+      "Love sukiyaki",
+      "すき焼き大好き"
+    ],
+    [
+      "라부부 언박싱",
+      "Labubu unboxing",
+      "ラブブ開封"
+    ],
+    [
+      "V 컬러링",
+      "V Coloring",
+      "V Coloring"
+    ],
+    [
+      "뮤직뱅크 1위 기념 아이브 대기실 극장",
+      "IVE's dressing room theater celebrating their Music Bank win",
+      "ミュージックバンク1位記念 IVEの待機室劇場"
+    ],
+    [
+      "신주쿠",
+      "Shinjuku",
+      "新宿"
+    ],
+    [
+      "아이브 리즈도 빵 터진 팬들의 원픽 메컵",
+      "The fans' favorite makeup that even made IVE's Liz burst out laughing",
+      "IVEリズも爆笑したファンのイチオシメイク"
+    ],
+    [
+      "외전 with 롯데월드",
+      "Special episode with Lotte World",
+      "外伝 with ロッテワールド"
+    ],
+    [
+      "타워레코드",
+      "Tower Records",
+      "タワーレコード"
+    ],
+    [
+      "웅니~♡ 횽아~♡",
+      "Sis~♡ Bro~♡",
+      "お姉ちゃん~♡ お兄ちゃん~♡"
+    ],
+    [
+      "아이브가 밝히는 시미즈의 장점",
+      "IVE reveals Shimizu's strengths",
+      "IVEが明かすシミズの長所"
+    ],
+    [
+      "헤헤즈 퇴근 브이로그",
+      "Hehe-z after-work vlog",
+      "へへズ退勤Vlog"
+    ],
+    [
+      "아이브 모시고 아이브 노래 커버 해봤습니다",
+      "Covering IVE songs with IVE themselves",
+      "IVEをお迎えしてIVEの曲をカバーしてみました"
+    ],
+    [
+      "무논리 지석진 제지에 나선 논리왕 장원영",
+      "Logic queen Wonyoung steps in to stop illogical Ji Sukjin",
+      "論理王ウォニョンが無論理のチ・ソクジンを制止"
+    ],
+    [
+      "기습 라이브",
+      "Surprise live",
+      "突撃ライブ"
+    ],
+    [
+      "아이브 우당탕즈 안 사랑하는 법 나는 모름",
+      "I don't know how not to love IVE's chaotic crew",
+      "IVEのドタバタズを愛さずにはいられない"
+    ],
+    [
+      "아이브에게 DEEP DIVE",
+      "DEEP DIVE into IVE",
+      "IVEにDEEP DIVE"
+    ],
+    [
+      "연세여 사랑한다",
+      "Love you, Yonsei",
+      "延世、大好き"
+    ],
+    [
+      "계명대학교 축제",
+      "Keimyung University Festival",
+      "啓明大学祭"
+    ],
+    [
+      "키키 06즈가 응원합니다",
+      "KiiiKiii's '06 line is cheering for you",
+      "キキの06年生まれ組が応援します"
+    ],
+    [
+      "너 나랑 듀엣 할래",
+      "Wanna sing a duet with me",
+      "私とデュエットする？"
+    ],
+    [
+      "난 짱 쎈 고딩이니까",
+      "Because I'm a super tough high schooler",
+      "私は超強い高校生だから"
+    ],
+    [
+      "허세고딩키야",
+      "Swag High Schooler Kya",
+      "イキり高校生キヤ"
+    ],
+    [
+      "존박과 안유진이 부르는",
+      "Performed by John Park and Yujin",
+      "ジョン・パクとユジンが歌う"
+    ],
+    [
+      "아이브고등학교 졸업 UCC",
+      "IVE High School graduation video",
+      "IVE高校卒業記念動画"
+    ],
+    [
+      "유지니 컴백 앞두고 깜짝방문",
+      "Yujin's surprise visit before the comeback",
+      "ユジンがカムバック前にサプライズ訪問"
+    ],
+    [
+      "아메리칸 프리미엄 파파존스X대세 아이브의 만남",
+      "American premium pizza Papa Johns meets hit group IVE",
+      "アメリカンプレミアムピザのパパジョンズと人気グループIVEの出会い"
+    ],
+    [
+      "공중에 떠 있는 노래방",
+      "Karaoke in the sky",
+      "空中に浮かぶカラオケ"
+    ],
+    [
+      "잇(eat)솔",
+      "Eat-sol",
+      "イートソル"
+    ],
+    [
+      "아이브 선배님을 보며 꿈을 키웠습니다",
+      "I grew my dream watching IVE",
+      "IVE先輩を見て夢を育てました"
+    ],
+    [
+      "IVE의 첫 야구장",
+      "IVE's first visit to a baseball stadium",
+      "IVE初の野球場"
+    ],
+    [
+      "우리가 사랑한 노래",
+      "The song we loved",
+      "私たちが愛した歌"
+    ],
+    [
+      "레이 집에 옴",
+      "Visiting Rei's home",
+      "レイの家に来た"
+    ],
+    [
+      "오물오물 송아지의 조식 혼밥",
+      "Chewing calf's solo breakfast",
+      "もぐもぐ子牛の一人朝ごはん"
+    ],
+    [
+      "음방 퍼컬 장원영 PICK",
+      "Music show personal color: Wonyoung's pick",
+      "音楽番組パーソナルカラー ウォニョンPICK"
+    ],
+    [
+      "아이브 컴백 기념 아빠 보러 왔어요",
+      "Visiting Dad to celebrate IVE's comeback",
+      "IVEカムバック記念にパパに会いに来ました"
+    ],
+    [
+      "미세키서울",
+      "MISEKI SEOUL",
+      "MISEKI SEOUL"
+    ],
+    [
+      "에스네이처",
+      "S.NATURE",
+      "S.NATURE"
+    ],
+    [
+      "아이돌스타 선수권대회",
+      "Idol Star Athletics Championships",
+      "アイドル陸上選手権大会"
+    ],
+    [
+      "다 함께 팝빠빠빠 챌린지",
+      "Pop-bba-bba-bba challenge together",
+      "みんなでポッパッパッパチャレンジ"
+    ],
+    [
+      "장원영이 갑자기 내 일터에 나타난다면",
+      "What if Wonyoung suddenly showed up at your workplace",
+      "職場に突然ウォニョンが現れたら？"
+    ],
+    [
+      "우주떡집 직원",
+      "Space Rice Cake Shop employees",
+      "宇宙餅屋のスタッフ"
+    ],
+    [
+      "은지&미미&영지와",
+      "With Eunji, Mimi and Youngji",
+      "ウンジ＆ミミ＆ヨンジと"
+    ],
+    [
+      "두콩즈의",
+      "Dukongz'",
+      "ドゥコンズの"
+    ],
+    [
+      "추석에 유진이는",
+      "Yujin during Chuseok",
+      "秋夕のユジンは"
+    ],
+    [
+      "아이브 블랙홀 립싱크",
+      "IVE BLACKHOLE lip-sync",
+      "IVE BLACKHOLE口パク"
+    ],
+    [
+      "봉춘직캠 4K",
+      "Bongchun Fancam 4K",
+      "ボンチュンファンカム4K"
+    ],
+    [
+      "키야가 내일을 준비하는 방법",
+      "How Kya prepares for tomorrow",
+      "キヤが明日の準備をする方法"
+    ],
+    [
+      "신입사원 이수빈 씨의 하루 ASMR",
+      "A day in the life of new employee Lee Subin ASMR",
+      "新入社員イ・スビンさんの一日ASMR"
+    ],
+    [
+      "메쉬업 연습",
+      "Mashup rehearsal",
+      "マッシュアップ練習"
+    ],
+    [
+      "엑스트라피즈",
+      "Extra Fizz",
+      "エクストラフィズ"
+    ],
+    [
+      "라보에이치",
+      "LABO-H",
+      "LABO-H"
+    ],
+    [
+      "레이의 사소한 행복",
+      "Rei's little happiness",
+      "レイのささやかな幸せ"
+    ],
+    [
+      "자칭타칭 일등 러비 아이브 레이의 사심 충족 데이",
+      "IVE Rei, self-proclaimed and recognized top ReVeluv, has her fan dreams come true",
+      "自他共に認める一番のReVeluv、IVEレイの推し活満喫デー"
+    ],
+    [
+      "지석진, 원샷 카메라 챙기는 안유진에 신기한 눈빛 발사",
+      "Ji Sukjin looks amazed as Yujin finds her solo camera",
+      "ワンショットカメラを見つけるユジンに驚きの視線を送るチ・ソクジン"
+    ],
+    [
+      "똑똑똑",
+      "Knock knock knock",
+      "コンコンコン"
+    ],
+    [
+      "놀러왔어요",
+      "Came to visit",
+      "遊びに来ました"
+    ],
+    [
+      "원영아 이 문을 열면 될까",
+      "Wonyoung, should I open this door",
+      "ウォニョン、この扉を開けばいいかな？"
+    ],
+    [
+      "걸그룹의 역사를 새로 써내려가는 대상돌 아이브 특별 무대",
+      "A special stage by Grand Prize-winning IVE, rewriting girl group history",
+      "ガールズグループの歴史を塗り替える大賞アイドルIVEの特別ステージ"
+    ],
+    [
+      "밤 9시 방송",
+      "Airs at 9 PM",
+      "夜9時放送"
+    ],
+    [
+      "하나손해보험",
+      "Hana Insurance",
+      "ハナ損害保険"
+    ],
+    [
+      "고양이, 서점에 가다",
+      "A cat visits a bookstore",
+      "猫、本屋へ行く"
+    ],
+    [
+      "LIZ와 여름나기",
+      "Spending summer with Liz",
+      "リズと夏を過ごす"
+    ],
+    [
+      "안유진, 핀란드에 가다",
+      "Yujin goes to Finland",
+      "ユジン、フィンランドへ行く"
+    ],
+    [
+      "얘들아 떡집 알바 기대해",
+      "Guys, look forward to our rice cake shop part-time job",
+      "みんな、お餅屋さんのバイト楽しみにしてね"
+    ],
+    [
+      "숨쉬듯, 손쉽게, 가볍게",
+      "Effortless, easy and light as breathing",
+      "呼吸するように、手軽に、軽やかに"
+    ],
+    [
+      "올 여름 가장 차가운 주문",
+      "The coolest spell this summer",
+      "この夏一番冷たい呪文"
+    ],
+    [
+      "저 죄송한데 탈락이세요",
+      "Sorry, but you're eliminated",
+      "すみませんが、脱落です"
+    ],
+    [
+      "틴케이스 진짜 우리가 꾸몄어",
+      "We really decorated the tin case ourselves",
+      "缶ケース、本当に私たちがデコったよ"
+    ],
+    [
+      "오늘따라 밥 먹는게 너무 힘들어요",
+      "Eating is especially difficult today",
+      "今日はやけにご飯を食べるのが大変です"
+    ],
+    [
+      "홍대 한복판에서 최애 아이돌을 만난다면",
+      "If you met your favorite idol in the heart of Hongdae",
+      "弘大のど真ん中で推しアイドルに会ったら"
+    ],
+    [
+      "전북대",
+      "Jeonbuk National University",
+      "全北大学"
+    ],
+    [
+      "내셔널지오그래픽",
+      "National Geographic",
+      "ナショナルジオグラフィック"
+    ],
+    [
+      "원영이와 Dreams come true",
+      "Dreams come true with Wonyoung",
+      "ウォニョンとDreams come true"
+    ],
+    [
+      "안유진, 밀라노에 가다",
+      "Yujin goes to Milan",
+      "ユジン、ミラノへ行く"
+    ],
+    [
+      "토낀 토끼 검거 대작전",
+      "Mission to capture the runaway rabbit",
+      "逃げたウサギ捕獲大作戦"
+    ],
+    [
+      "지금부터 땡을 시작하지",
+      "Let the wrong-answer games begin",
+      "今から「不正解」を始めよう"
+    ],
+    [
+      "라오허제 야시장 다녀왔지유",
+      "Jiyu went to Raohe Street Night Market",
+      "ジユが饒河街夜市に行ってきました"
+    ],
+    [
+      "돌하르방 말고 그릇 만들라고",
+      "Make a bowl, not a stone grandfather statue",
+      "トルハルバンじゃなくて器を作るんだよ"
+    ],
+    [
+      "키키(KiiiKiii)와 여행가는 박재정",
+      "Parc Jaejung travels with KiiiKiii",
+      "キキと旅行するパク・ジェジョン"
+    ],
+    [
+      "다우니",
+      "Downy",
+      "ダウニー"
+    ],
+    [
+      "다이슨",
+      "Dyson",
+      "ダイソン"
+    ],
+    [
+      "체리 토끼 원영 은행장 마지막 날",
+      "Cherry bunny Wonyoung's last day as Music Bank MC",
+      "チェリーうさぎウォニョン頭取の最終日"
+    ],
+    [
+      "짧지만 알차게 녕토끼의 쫑알쫑알 타임",
+      "Short but sweet chatter time with bunny Wonyoung",
+      "短いけれど充実、ウォニョンうさぎのおしゃべりタイム"
+    ],
+    [
+      "두콩즈 데이트",
+      "Dukongz date",
+      "ドゥコンズデート"
+    ],
+    [
+      "낭만의 여자 유럽에 가다",
+      "A romantic woman goes to Europe",
+      "ロマンチックな女性、ヨーロッパへ行く"
+    ],
+    [
+      "매력 잔뜩 대기 중",
+      "Full of charm and waiting",
+      "魅力たっぷり待機中"
+    ],
+    [
+      "아이브 유진과 신곡 불러봤습니다",
+      "Singing the new song with IVE's Yujin",
+      "IVEユジンと新曲を歌ってみました"
+    ],
+    [
+      "아이브 온 김에 앨범 꾸미기",
+      "Decorating albums since IVE is here",
+      "IVEが来たついでにアルバムをデコる"
+    ],
+    [
+      "유진이의 예쁜 여름",
+      "Yujin's lovely summer",
+      "ユジンの美しい夏"
+    ],
+    [
+      "5월 1주",
+      "First week of May",
+      "5月第1週"
+    ],
+    [
+      "2월 1주",
+      "First week of February",
+      "2月第1週"
+    ],
+    [
+      "2월 2주",
+      "Second week of February",
+      "2月第2週"
+    ],
+    [
+      "1월 4주",
+      "Fourth week of January",
+      "1月第4週"
+    ],
+    [
+      "DIOR과 함께 장원영한 하루 보내기",
+      "A very Wonyoung day with Dior",
+      "Diorとウォニョンらしい一日を過ごす"
+    ],
+    [
+      "장원영한 하루 보내기",
+      "A very Wonyoung day",
+      "ウォニョンらしい一日を過ごす"
+    ],
+    [
+      "본 키키는 티키들에 따라 천사👼가 될 수도, 악마😈가 될 수도 있습니다",
+      "Depending on TiiiKiii, KiiiKiii can be angels👼 or devils😈",
+      "ティキたち次第で、キキは天使👼にも悪魔😈にもなれます"
     ]
   ]
 }
