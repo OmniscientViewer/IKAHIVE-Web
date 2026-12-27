@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T11:00:06Z",
-  "count": 193,
+  "updated_at": "2026-12-27T12:07:56Z",
+  "count": 246,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -2107,15 +2107,6 @@
       "held_at": "2026-12-27T09:59:26Z"
     },
     {
-      "video_id": "j7vYYm0J_gg",
-      "reason": "미등록 채널",
-      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
-      "channel": "스타신드롬",
-      "source": "api",
-      "title": "[아이브 장원영] 2021 vs 2026 '연말 무대' 변천사 ~ing",
-      "held_at": "2026-12-27T09:59:26Z"
-    },
-    {
       "video_id": "1oIktOOtr1Q",
       "reason": "미등록 채널",
       "channel_id": "UC-pIeh1x0v4gRhCGcn26rhg",
@@ -2861,6 +2852,492 @@
       "source": "api",
       "title": "260110 키키 KiiiKiii - I DO ME dance break 지유 JIYU focus / GDA",
       "held_at": "2026-12-27T11:00:06Z"
+    },
+    {
+      "video_id": "LY3LMz90slk",
+      "reason": "미등록 채널",
+      "channel_id": "UCmt0MMSo0g1UiCu-iePWifw",
+      "channel": "Ive_editz",
+      "source": "api",
+      "title": "IVE -MAMA performance. #kpop #dance #ive #mama",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "Gaesi9DC0YA",
+      "reason": "미등록 채널",
+      "channel_id": "UCJxsaJ8G-RAlDc_GFCg_9AQ",
+      "channel": "KPOP Pulse",
+      "source": "api",
+      "title": "CORTIS Beat BTS, aespa & IVE for MAMA 2026 Song of the Year — 1 Year After Debut 🏆",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "uy3X_Lyd4LI",
+      "reason": "미등록 채널",
+      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+      "channel": "Seoul Replay",
+      "source": "api",
+      "title": "IVE Rei MC Moments & 2026 MMA + MAMA Stages Go Viral",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "jKhY7O1LaYM",
+      "reason": "미등록 채널",
+      "channel_id": "UCyuFM4ysY-_lvftvgY7M8qA",
+      "channel": "Wonhees.BiggestFan!",
+      "source": "api",
+      "title": "Ive the best performances ever like its so interesting",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "AcXq4f_7Vgk",
+      "reason": "미등록 채널",
+      "channel_id": "UCOTPST2RQk7_z-PAjL0GfKg",
+      "channel": "LilacLillii ᯓ★",
+      "source": "api",
+      "title": "i’ll do my mama predictions as well #kpop #kpopgroup #newjeansis5 #illit #nmixx #newjeans #ive",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "oMYwL04SeKw",
+      "reason": "미등록 채널",
+      "channel_id": "UC5hU49WBjRPPqA5LPFtjfqw",
+      "channel": "coHeartsbabyllits",
+      "source": "api",
+      "title": "ini yang penempilan nya di MAMA semua yaaa #hearts2hearts #babymonster #ive #illit #katseye",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "BWOhs75BOyQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCfp2rGA_UrDBtSuwhiDJDoA",
+      "channel": "Cortis my boyfriend",
+      "source": "api",
+      "title": "恭喜Ive獲獎Mama! #kpop #ive",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "N6_JI9rXVoc",
+      "reason": "미등록 채널",
+      "channel_id": "UCeS9uKbmBrjDyFO4i1ksn-Q",
+      "channel": "sotef",
+      "source": "api",
+      "title": "##mama #ive",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "kRSg95jnx5w",
+      "reason": "미등록 채널",
+      "channel_id": "UCiC7C84dNlmsEqWcG5gQ_HA",
+      "channel": "wendy",
+      "source": "api",
+      "title": "#kpop #ive #mama",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "ma7J-gxFyjg",
+      "reason": "미등록 채널",
+      "channel_id": "UCl5Cv7gabC4ep2-mxD1UZaQ",
+      "channel": "anotherjav9",
+      "source": "api",
+      "title": "omg ❤️‍🔥 #ive #kpop #mamaawards2026 #fyp",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "HJTH5xaAKE4",
+      "reason": "미등록 채널",
+      "channel_id": "UCJl4Kblyoedd-KrjzHayqVw",
+      "channel": "cecele n°12",
+      "source": "api",
+      "title": "título no vídeo #ive #kpop #mama #mma #aaa",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "jLzG71YcmjE",
+      "reason": "미등록 채널",
+      "channel_id": "UCJLQsanO0o61Bpn7tgHfzfw",
+      "channel": "응급처치셀럽프린세스",
+      "source": "api",
+      "title": "장원영 안유진 기싸움 썰",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "O22H3DP8EVg",
+      "reason": "미등록 채널",
+      "channel_id": "UCMKxzlzD4975GPd2OZ9nUDQ",
+      "channel": "데일리 뮤직",
+      "source": "api",
+      "title": "IVE 'BANG BANG' 교차편집 | 한 곡을 세 개의 무대로 (M COUNTDOWN·PLAY FESTA·2026 MAMA)",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "ELyOH8C-yS4",
+      "reason": "미등록 채널",
+      "channel_id": "UC2WOEZc91bQ_hhL0_HFaasQ",
+      "channel": "マーキュリーのチャチャチャ",
+      "source": "api",
+      "title": "【最高】TWICEナヨンにBIGBANG！IVEにルセラと豪華MAMAライブに参戦！！早着替え見てて緊張したああああ😭🩷💃【MAMA2026レポ】",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "waHAgKRWdKo",
+      "reason": "미등록 채널",
+      "channel_id": "UCYmypR_NRgnER4RhZzw2FYg",
+      "channel": "IdolxDream",
+      "source": "api",
+      "title": "These performances were peak🤌👌🤩 #kpop #aespa #bts #ateez #ive",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "UsZMzKXfvhE",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+      "channel": "이슈[ISSUE]",
+      "source": "api",
+      "title": "아이브 비주얼이,,♥️IVE",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "S_tjhwGXBa0",
+      "reason": "팬 재업로드 (@아이브ii)",
+      "channel_id": "UCQP970WEadVV3rQZxL61sxg",
+      "channel": "아이브",
+      "source": "api",
+      "title": "스크롤 멈추게 만든 2026 MAMA 아이브 레전드 13컷✨ #아이브 #IVE #Shorts #아이브 #장원영 #ive",
+      "held_at": "2026-12-27T12:07:55Z"
+    },
+    {
+      "video_id": "W3n58hNIx-U",
+      "reason": "미등록 채널",
+      "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+      "channel": "WY",
+      "source": "api",
+      "title": "she’s so pretty 🤍 [ #wonyoung #ive #IVEatMAMA2026 ]",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "j7vYYm0J_gg",
+      "reason": "미등록 채널",
+      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
+      "channel": "스타신드롬",
+      "source": "api",
+      "title": "[아이브 장원영] 2021 vs 2026 '연말 무대' 변천사 ~ing",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "HG-7S9WtVGg",
+      "reason": "미등록 채널",
+      "channel_id": "UCquUvk68G-0CZGxvGeOrCDA",
+      "channel": "러브줍",
+      "source": "api",
+      "title": "아이브가 그리스 신화에 나온다면?💜 멤버별 찰떡 여신은?",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "6Hp8ZmumRjA",
+      "reason": "미등록 채널",
+      "channel_id": "UC9nxYPQm724V_kLyXWfeuNA",
+      "channel": "FIM Toewak",
+      "source": "api",
+      "title": "CORTIS IVE Mama Awards 2026 Day 2 Part 1",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "M3MhSidCi8U",
+      "reason": "미등록 채널",
+      "channel_id": "UCtnz3BPMsg4-NZJyxXq3soQ",
+      "channel": "KPOPきゅんログ",
+      "source": "api",
+      "title": "【IVE】誰も気づかなかったMAMAでのウォニョンのミス",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "_T2LCHhRxi0",
+      "reason": "미등록 채널",
+      "channel_id": "UCw7Mzx9avrOx_6_FSw7uaiQ",
+      "channel": "TYLR Reacts",
+      "source": "api",
+      "title": "FIRST TIME Watching [#2026MAMA] IVE - SNAKESKIN + BLACKHOLE + BANG BANG | Mnet 261121 방송",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "0VFpibuPmlU",
+      "reason": "미등록 채널",
+      "channel_id": "UCpdrVTsBsmvr6NxH5BJ-_4Q",
+      "channel": "aeereacts",
+      "source": "api",
+      "title": "TREASURE, BABYMONSTER, ILLIT, IVE & LE SSERAFIM AT #mama2026 | REACTION",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "mTiSJSYBzBE",
+      "reason": "미등록 채널",
+      "channel_id": "UC61Ul08JHf8c5RAPBW7C7eg",
+      "channel": "SoundKin",
+      "source": "api",
+      "title": "IVE - SNAKESKIN + BLACKHOLE + BANG BANG MAMA 2026 STUDIO VERSION (clean)",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "XfyhN_bbTBU",
+      "reason": "미등록 채널",
+      "channel_id": "UCx4bShQC8tlIREObIN_rW0A",
+      "channel": "이슈속사정",
+      "source": "api",
+      "title": "1위 한 번 없던 리센느가 처음 선 MAMA, 무대 도중 흘러나온 부모님 목소리에 눈물 #shorts",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "vbHHY5ZMOPE",
+      "reason": "미등록 채널",
+      "channel_id": "UCG59cxf3f63sRk-FIn_oeQQ",
+      "channel": "Idols On The Rocks",
+      "source": "api",
+      "title": "Keep an Eye on BIGBANG’s Audience 👀 #Shorts #GiiiRIP #BIGBANG #MAMA #VIP #IVE #wonyoung",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "toVgxt3upSc",
+      "reason": "미등록 채널",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "연예파파",
+      "source": "api",
+      "title": "대성 없는 '빈집'에 갔던 아이브, 한 달 뒤 MAMA에서 본 빅뱅 무대 #안유진 #장원영 #shorts",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "dBWhWTcN77U",
+      "reason": "미등록 채널",
+      "channel_id": "UC9P6USis0yugSkLA8mDVgWQ",
+      "channel": "Hitologia Mx",
+      "source": "api",
+      "title": "IVE en México: los vendedores del concierto y el pan de Wonyoung",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "NudvvWPCkp4",
+      "reason": "미등록 채널",
+      "channel_id": "UCD-w0qMSFTV6xQIR0allsIQ",
+      "channel": "推し濃度",
+      "source": "api",
+      "title": "【IVE】目隠しと杖でMAMA会場を圧倒した伝説のステージ",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "_EOW9uFl2CY",
+      "reason": "미등록 채널",
+      "channel_id": "UC0InbctqAnIZPUfDXRJkuSg",
+      "channel": "Epic Clips Edits",
+      "source": "api",
+      "title": "IVE Each Year MAMA Intro",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "Aq3-0jKcL5E",
+      "reason": "미등록 채널",
+      "channel_id": "UCVH27_EPoPUb-Vhqhz31I7Q",
+      "channel": "예쁜거좋아해",
+      "source": "api",
+      "title": "원영·유진 포즈 대결 중 조용히 이긴 리즈",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "vOmhgbjBvOo",
+      "reason": "미등록 채널",
+      "channel_id": "UCUxAHtHVrpuIvPuBvscWtBw",
+      "channel": "𝐙𝐘𝐗",
+      "source": "api",
+      "title": "Wonyoung. Center is literally her position #wonyoung #kpop #jangwonyoung #ive #liz",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "LikC--p9lP4",
+      "reason": "미등록 채널",
+      "channel_id": "UCefHLwHttA9iv8eR86VgxUQ",
+      "channel": "ビジュ出席簿",
+      "source": "api",
+      "title": "練習生なのにこの完成度…デビュー前最後の月末評価のIVE",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "MSxwLkUSvFI",
+      "reason": "미등록 채널",
+      "channel_id": "UCV_Mg_4K18J945RXVxRtZiw",
+      "channel": "Celeb Versus",
+      "source": "api",
+      "title": "IVE vs Diesel Hammer 🔨 Who Wins? #ive #kpop #shorts #meme",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "KjtI5TEQZr0",
+      "reason": "미등록 채널",
+      "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+      "channel": "Kpop Fact",
+      "source": "api",
+      "title": "Where Did She Go?! KiiiKiii Jiyu Disappears Behind Tall Izna Members in MAMA 2026 Practice",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "c0vJkMFPdfM",
+      "reason": "미등록 채널",
+      "channel_id": "UCETYLxyX6eD-Rvpc87k7qyg",
+      "channel": "Ichikai",
+      "source": "api",
+      "title": "【衝撃】MAMA 2026出国中のKiiiKiii KYA、NewJeansハニに激似と話題！ #kpop #MAMA2026 #Kiii",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "MTJkUefNQ18",
+      "reason": "미등록 채널",
+      "channel_id": "UCorw0NCwSYHNW4guXGOMSHw",
+      "channel": "Lovely Photo K-POP NEWS",
+      "source": "api",
+      "title": "【KiiiKiii】「本当に毛が舞います」初めてのMAMA舞台裏！末っ子キヤにizna・I.O.Iもメロメロ｜2026 MAMA AWARDS 日本語解説",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "x7s9TjQMuHc",
+      "reason": "미등록 채널",
+      "channel_id": "UC9MQMueeI224XCSwdVDTzig",
+      "channel": "David Chang",
+      "source": "api",
+      "title": "KiiiKiii | The Winner of the Debut Duel — Why Does It Seem to Stand Still?",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "XsThmt5aLi8",
+      "reason": "미등록 채널",
+      "channel_id": "UC-EnQZ1SiDfypFlGXIqzvUQ",
+      "channel": "Ryan & Tiana",
+      "source": "api",
+      "title": "*FIRST REACTION!!* CORTIS “RedRed”, A2O LITE “Neon” & KiiiKiii “404 New Era” (5th Gen K-Pop Groups)",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "w5pyZlj96j0",
+      "reason": "미등록 채널",
+      "channel_id": "UCRAbJDWeFpkBubElEgVBazQ",
+      "channel": "MOJORI",
+      "source": "api",
+      "title": "2026 MAMA Awards Highlights | CL, Hearts2Hearts, RESCENE, izna, KiiiKiii, HWASA & I.O.I",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "kamNLBAu6UE",
+      "reason": "미등록 채널",
+      "channel_id": "UCPuhqcXBKaJPmhC7xtQBnMQ",
+      "channel": "Find my Dream",
+      "source": "api",
+      "title": "MAMA 2026 , born to be an actress Jiyu 😍#kiiikiii #kiiikiiijiyu#kpop #actress #kdrama #shorts #viral",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "XvSX9d1u3ew",
+      "reason": "미등록 채널",
+      "channel_id": "UCQmzm1wBHvJzhoHsi7mXA4w",
+      "channel": "Mosa Linna",
+      "source": "api",
+      "title": "【#2026MAMA】La Vie en Rose #mama #mamaawards #mamaawards2026 #kiiikiii #izna #sakura #cheawon #shorts",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "6itjrRiN8p8",
+      "reason": "미등록 채널",
+      "channel_id": "UCQmzm1wBHvJzhoHsi7mXA4w",
+      "channel": "Mosa Linna",
+      "source": "api",
+      "title": "【#2026MAMA】Bad Girl Good Girl ~ The Boys #mama #mamaawards #mamaawards2026 #kiiikiii #izna #shorts",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "1mPfMiy9n-U",
+      "reason": "미등록 채널",
+      "channel_id": "UC9ABxPqZEnINa5qA0l2YGwQ",
+      "channel": "Annyeonghaseyo!",
+      "source": "api",
+      "title": "Why Did I.O.I Join izna and KiiiKiii at MAMA 2026?",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "VabAY0JOj0U",
+      "reason": "미등록 채널",
+      "channel_id": "UC7SoGjdJZGI7AAyO86dXkGQ",
+      "channel": "DinishKawaii",
+      "source": "api",
+      "title": "izna x KiiiKiii Bawain 3 Lagu Legend Sekaligus di MAMA! #Shorts",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "VI6TXS9YYj8",
+      "reason": "미등록 채널",
+      "channel_id": "UCNfUR1wVOkM5caN-vxuRlwQ",
+      "channel": "𝐲𝐚𝐬𝐡𝐢𝐢𝐝𝐫𝐞𝐚𝐦𝐳•◦♡",
+      "source": "api",
+      "title": "MAMA 2018 nostalgia ❤‍🩹😩🥀#jisoo #kiiikiii #blackpink #haum #nostalgia #kpop #shorts #viral #mama2018",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "fjWiNMF_EqM",
+      "reason": "미등록 채널",
+      "channel_id": "UC0DV5yBpWU_dZbpMsUs5k3A",
+      "channel": "LOL LOL",
+      "source": "api",
+      "title": "갑자기 (Suddenly) - 아이오아이 (I.O.I) X izna X KiiiKiii 2026 MAMA AWARDS [STUDIO VERSION]",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "nnnYPCmFI4w",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261121 [4K] KiiiKiii SUI 'Red Carpet' Close-up Focus @ 2026 MAMA AWARDS (Kyocera Dome Osaka)",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "VnXHBb16xmU",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+      "channel": "이슈[ISSUE]",
+      "source": "api",
+      "title": "MAMA 하음은 이거다!🩷KiiiKiii",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "yCx1spmWX6E",
+      "reason": "미등록 채널",
+      "channel_id": "UCI3e3kbCELgvyOi-1AN3gxA",
+      "channel": "TOKYO MUSIC WATCHING",
+      "source": "api",
+      "title": "【KiiiKiii】404New Era LIVE Cam-Performance at MAMA 2026 #shorts",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "44dHud4mCPc",
+      "reason": "미등록 채널",
+      "channel_id": "UCmDzgjRO48UMhhtN8DyrK9w",
+      "channel": "Bia୨ৎ",
+      "source": "api",
+      "title": "qual foi sua favorita?/#kpop #mama #illit #kiiikiii #lesserafim #ive",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "dyFqCL2pHqg",
+      "reason": "미등록 채널",
+      "channel_id": "UCTO27km4lTDjSU_l5bI5BGQ",
+      "channel": "Elya Stata",
+      "source": "api",
+      "title": "ПРЕМИЯ MAMA 2026 ОБЗОР Легенды вернулись! BABYMONSTER, CL, TUIDE, ENHYPEN, BIGBANG, KiiiKiii, CORTIS",
+      "held_at": "2026-12-27T12:07:56Z"
+    },
+    {
+      "video_id": "0vk3IFMnMhw",
+      "reason": "미등록 채널",
+      "channel_id": "UCLJ-SzARdUqTgxjNvhB34nA",
+      "channel": "GYeon Reacts",
+      "source": "api",
+      "title": "KiiiKiii (With izna) - 404 (New Era) (MAMA Ver.) | Reaction Clip #KiiiKiii #키키 #kpop #reaction",
+      "held_at": "2026-12-27T12:07:56Z"
     }
   ]
 }
