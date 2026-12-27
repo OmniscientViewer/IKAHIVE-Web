@@ -172,6 +172,8 @@ def main(argv=None) -> int:
     parser.add_argument("--handle", action="append", default=None, help="channel handle (repeatable)")
     parser.add_argument("--all", action="store_true", help="every channel in the registry")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true",
+                        help="resubscribe every channel even when its lease looks healthy")
     args = parser.parse_args(argv)
 
     callback = os.environ.get("WEBSUB_CALLBACK_URL", "").strip()
@@ -211,7 +213,7 @@ def main(argv=None) -> int:
         return 1
 
     if args.renew:
-        due = due_for_renewal(pairs, leases)
+        due = pairs if args.force else due_for_renewal(pairs, leases)
         print(f"renew due {len(due)} of {len(pairs)} leases")
         pairs = due
         if not pairs:

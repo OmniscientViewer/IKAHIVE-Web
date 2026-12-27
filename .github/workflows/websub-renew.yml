@@ -52,7 +52,7 @@ jobs:
           WEBSUB_CALLBACK_URL: ${{ secrets.WEBSUB_CALLBACK_URL }}
           YOUTUBE_HUB_SECRET: ${{ secrets.YOUTUBE_HUB_SECRET }}
           WEBSUB_VERIFY_TOKEN: ${{ secrets.WEBSUB_VERIFY_TOKEN }}
-        run: python3 websub.py --renew --all
+        run: python3 websub.py --renew --all --force
 
       - name: Record the lease state
         run: |

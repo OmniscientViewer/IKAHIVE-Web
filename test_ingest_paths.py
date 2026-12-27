@@ -162,6 +162,15 @@ class FallbackRoutingTest(unittest.TestCase):
         self.assertEqual(rss_fallback.handles_of(payload), ["@SBSKPOP"])
         self.assertEqual(rss_fallback.handles_of({"status": "ok", "channels": []}), [])
 
+    def test_websub_commit_includes_videos_for_berriz_events(self):
+        source = (ROOT / "scripts" / "websub_ingest.sh").read_text(encoding="utf-8")
+        self.assertRegex(source, r"git add contents\.json videos\.json youtube_lives\.json",
+                         "a Berriz WebSub event lands in videos.json and must be committed")
+
+    def test_fast_upload_lane_covers_the_berriz_operator(self):
+        source = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
+        self.assertIn("@Omniscient_Viewpoint", source.split("api_collect.py --uploads")[0])
+
     def test_websub_push_is_the_same_discovery_as_the_radar(self):
         # A push names a channel; the watcher then reads that channel's feed, so
         # the pushed path cannot invent a record shape of its own.
