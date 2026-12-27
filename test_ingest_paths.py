@@ -31,7 +31,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 # The row every client reads. A path that drops one of these breaks the site and
 # the Android app at the same time, which is why it is asserted, not assumed.
 PLAYER = {
-    "details": {"lengthSeconds": "192", "isLiveContent": False},
+    "details": {"channelId": "UCS_hnpJLQTvBkqALgapi_4g", "lengthSeconds": "192", "isLiveContent": False},
     "micro": {"ownerChannelName": "SBSKPOP X INKIGAYO"},
 }
 

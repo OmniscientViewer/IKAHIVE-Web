@@ -9,7 +9,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
   "img-src 'self' data: blob: https://i.ytimg.com https://i9.ytimg.com https://*.ytimg.com https://yt3.ggpht.com https://www.youtube.com",
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
-  "connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://i.ytimg.com https://*.googlevideo.com",
+  "connect-src 'self' https://raw.githubusercontent.com https://www.youtube.com https://www.youtube-nocookie.com https://i.ytimg.com https://*.googlevideo.com",
   "media-src 'self' blob: https://*.googlevideo.com https://www.youtube.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
