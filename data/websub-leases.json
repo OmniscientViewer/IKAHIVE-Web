@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T07:45:03Z",
+ "updated_at": "2026-12-27T03:42:18Z",
  "hub": "https://pubsubhubbub.appspot.com/subscribe",
  "leases": {
   "UC-Fnix71vRP64WXeo0ikd0Q": {
@@ -168,6 +168,22 @@
    "mode": "subscribe",
    "requested_at": "2026-12-25T07:45:03Z",
    "expires_at": "2026-12-30T07:45:03Z",
+   "lease_seconds": 432000
+  },
+  "UCEfXdXf6rDt-X59JjrpeenA": {
+   "handle": "@gaeul_mood",
+   "status": "subscribed",
+   "mode": "subscribe",
+   "requested_at": "2026-12-27T03:42:18Z",
+   "expires_at": "2027-01-01T03:42:18Z",
+   "lease_seconds": 432000
+  },
+  "UC4ZF3-w9ENwXTczPPZG6fng": {
+   "handle": "@Follow_Rei",
+   "status": "subscribed",
+   "mode": "subscribe",
+   "requested_at": "2026-12-27T03:42:18Z",
+   "expires_at": "2027-01-01T03:42:18Z",
    "lease_seconds": 432000
   }
  }
