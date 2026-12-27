@@ -1,3 +1,6 @@
+import { terms } from "./content-terms.mjs";
+import { localTitle, localTag } from "./content-locales.mjs";
+
 const CHOSEONG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
 const JUNGSUNG = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅘ", "ㅙ", "ㅚ", "ㅛ", "ㅜ", "ㅝ", "ㅞ", "ㅟ", "ㅠ", "ㅡ", "ㅢ", "ㅣ"];
 const JONGSUNG = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
@@ -271,7 +274,8 @@ export function latinKeysToHangul(value: string): string | null {
 
 // These aliases and phrases are static, so normalize their lookup once.
 const synonymIndex = new Map<string, Set<string>>();
-for (const group of SYNONYM_GROUPS) {
+const queryGroups = [...SYNONYM_GROUPS, ...terms];
+for (const group of queryGroups) {
   for (const key of new Set(group.map(compactSearchText))) {
     const variants = synonymIndex.get(key) ?? new Set<string>();
     for (const alias of group) {
@@ -281,7 +285,7 @@ for (const group of SYNONYM_GROUPS) {
     synonymIndex.set(key, variants);
   }
 }
-const synonymPhrases = SYNONYM_GROUPS.flatMap((group) => group.map((alias) => alias.toLowerCase()))
+const synonymPhrases = queryGroups.flatMap((group) => group.map((alias) => alias.toLowerCase()))
   .filter((alias) => alias.includes(" "))
   .sort((a, b) => b.length - a.length)
   .map((phrase) => [` ${phrase} `, ` ${compactSearchText(phrase)} `] as const);
@@ -300,7 +304,7 @@ function collapseSynonymPhrases(query: string): string {
 }
 
 export function searchTokens(query: string): string[] {
-  return collapseSynonymPhrases(query)
+  return collapseSynonymPhrases(query.normalize("NFC").replace(/(^|\s)#(?=\S)/gu, "$1"))
     .split(/\s+/)
     .map((token) => token.trim())
     .filter(Boolean);
@@ -349,6 +353,7 @@ function compileVariant(variant: string): SearchMatcher {
       boundary.test(document.text) ||
       (compact.length >= 4 && documentCompact(document).includes(compact));
   }
+  if (variant === "イソ") return document => /イソ(?!ル)/u.test(document.text);
   const choseong = isChoseongQuery(compact);
   return (document) =>
     document.text.includes(variant) ||
@@ -500,8 +505,19 @@ function searchHaystack(video: SearchableVideo, extras: string[]): string {
     ),
   ];
   const inPast = playlists.some((name) => name.includes("IZ*ONE") || name.includes("데뷔 전"));
+  const live = /Berriz Live/i.test(video.title) || !video.category;
+  const localizedTags = new Set<string>();
+  for (const tag of description.match(/#[\p{L}\p{N}_-]+/gu) ?? []) {
+    if (!/[가-힣]/.test(tag)) continue;
+    for (const lang of ["en", "ja"]) {
+      const label = localTag(tag, lang);
+      if (label !== tag) localizedTags.add(label);
+    }
+  }
   const haystack = [
+    ...localizedTags,
     sourceText,
+    ...["en", "ja"].map(lang => localTitle(video.title, lang, live)).filter(t => t !== video.title),
     date,
     compactDate,
     compactDate.slice(2),

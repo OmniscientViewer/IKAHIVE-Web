@@ -60,7 +60,7 @@ test("the ALL control is present for both layouts and keeps its state contract",
   // in the list header, so it is never duplicated inside the ALL label.
   assert.doesNotMatch(mobile, /allCount/);
   assert.doesNotMatch(gallery, /allCount/);
-  assert.match(gallery, /aria-label="그룹 전체"/);
+  assert.match(gallery, /aria-label=\{ui\("그룹\ 전체"\)\}/);
 });
 
 test("the ALL styling uses the approved muted amber palette", () => {

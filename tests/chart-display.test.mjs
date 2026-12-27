@@ -119,18 +119,18 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  assert.doesNotMatch(bottom,/mobile-bottom-utilities/);
  const row=mobile.slice(mobile.indexOf('className="mobile-utility-row'),mobile.indexOf('</div>',mobile.indexOf('mobile-download-utility')));
  assert.doesNotMatch(row,/label="좋아요"/);
- assert.match(row,/label="나중에 볼 동영상" icon="bookmark"/);
- assert.match(row,/label="최근 시청 기록" icon="clock"/);
- assert.match(row,/label="업데이트 내역" icon="notice"/);
- assert.match(row,/href="\/download"[\s\S]*?aria-label="앱 다운로드"/);
+ assert.match(row,/label=\{ui\("나중에\ 볼\ 동영상"\)\} icon="bookmark"/);
+ assert.match(row,/label=\{ui\("최근\ 시청\ 기록"\)\} icon="clock"/);
+ assert.match(row,/label=\{ui\("업데이트\ 내역"\)\} icon="notice"/);
+ assert.match(row,/href="\/download"[\s\S]*?aria-label=\{ui\("앱\ 다운로드"\)\}/);
  assert.equal(row.match(/<UtilityTabButton/g)?.length,3);
  assert.equal(row.match(/<Link/g)?.length,1);
  assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \|\| cinema/);
  // The list total lives in the list header, never inside the icon bar.
  assert.doesNotMatch(desktop,/className="console-count/);
- assert.match(desktop,/meta=\{`총 \$\{formatCount\(listTotal\)\}개`\}/);
- assert.match(mobile,/meta=\{`총 \$\{formatCount\(totalCount\)\}개`\}/);
- assert.match(desktop,/aria-label="앱 다운로드"[\s\S]{0,120}?href="\/download"|href="\/download"[\s\S]{0,120}?aria-label="앱 다운로드"/);
+ assert.match(desktop,/meta=\{ui\("총 \{n\}개", formatCount\(listTotal\)\)\}/);
+ assert.match(mobile,/meta=\{ui\("총 \{n\}개", formatCount\(totalCount\)\)\}/);
+ assert.match(desktop,/aria-label=\{ui\("앱\ 다운로드"\)\}[\s\S]{0,120}?href="\/download"|href="\/download"[\s\S]{0,120}?aria-label=\{ui\("앱\ 다운로드"\)\}/);
 });
 
 test("audio watchlist adds representative songs across all three platforms without inventing ranks",()=>{

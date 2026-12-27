@@ -22,8 +22,8 @@ test("playback end handler stops in place and does not auto-advance", () => {
 test("manual previous and next controls remain wired", () => {
   assert.match(gallery, /onPrevVideo=\{\(\) => playAdjacent\(-1\)\}/);
   assert.match(gallery, /onNextVideo=\{\(\) => playAdjacent\(1\)\}/);
-  assert.match(mobile, /aria-label="이전 영상"/);
-  assert.match(mobile, /aria-label="다음 영상"/);
+  assert.match(mobile, /aria-label=\{ui\("이전\ 영상"\)\}/);
+  assert.match(mobile, /aria-label=\{ui\("다음\ 영상"\)\}/);
 });
 
 test("embed URLs keep loop disabled", () => {
@@ -87,10 +87,10 @@ test("shorts original YouTube link sits with description keywords on PC and mobi
   assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
   assert.match(mobile, /\{tagButtons\}\{playlistButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
-  assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label="상세 설명"/);
+  assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label=\{ui\("상세\ 설명"\)\}/);
   // No self-made YouTube view button anywhere: the rail starts with the detail toggle.
   assert.doesNotMatch(mobile, /youtube-logo-btn/);
-  assert.match(mobile, /shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2\.5"[\s\S]{0,400}aria-label="상세 설명"/);
+  assert.match(mobile, /shorts-action-rail z-10 flex shrink-0 flex-col items-center gap-2\.5"[\s\S]{0,400}aria-label=\{ui\("상세\ 설명"\)\}/);
 });
 
 test("shorts always use the portrait layout regardless of title or saved PC wide preference", () => {
@@ -103,10 +103,10 @@ test("shorts always use the portrait layout regardless of title or saved PC wide
 
 test("mobile web keeps one fullscreen owner (YouTube) and one shorts control rail", () => {
   // The self-made fullscreen toggle is only kept for the Android WebView.
-  assert.match(mobile, /\{!shortsOpen && androidApp \? \(\s*<button\s+type="button"\s+aria-label="전체화면"/);
+  assert.match(mobile, /\{!shortsOpen && androidApp \? \(\s*<button\s+type="button"\s+aria-label=\{ui\("전체화면"\)\}/);
   // Shorts lost the up/down video switches; the regular rail keeps its pair.
-  const prevButtons = mobile.match(/aria-label="이전 영상"/g) ?? [];
-  const nextButtons = mobile.match(/aria-label="다음 영상"/g) ?? [];
+  const prevButtons = mobile.match(/aria-label=\{ui\("이전\ 영상"\)\}/g) ?? [];
+  const nextButtons = mobile.match(/aria-label=\{ui\("다음\ 영상"\)\}/g) ?? [];
   assert.equal(prevButtons.length, 1);
   assert.equal(nextButtons.length, 1);
 });
@@ -114,8 +114,8 @@ test("mobile web keeps one fullscreen owner (YouTube) and one shorts control rai
 test("mobile ±10s seek is icon-only, 48px, and clamped to the video", () => {
   assert.match(mobile, /const seekBy = \(delta: number\) => \{/);
   assert.match(mobile, /player\.seek\(Math\.min\(upper, Math\.max\(0, current \+ delta\)\)\)/);
-  assert.match(mobile, /aria-label="10초 뒤로"/);
-  assert.match(mobile, /aria-label="10초 앞으로"/);
+  assert.match(mobile, /aria-label=\{ui\("10초\ 뒤로"\)\}/);
+  assert.match(mobile, /aria-label=\{ui\("10초\ 앞으로"\)\}/);
   assert.match(mobile, /!cinema && !shortsOpen && canSeek \?/);
   assert.match(css, /\.mobile-seek-btn \{[^}]*width: 48px;[^}]*height: 48px;[^}]*background: transparent;/);
 });
