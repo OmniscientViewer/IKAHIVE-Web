@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import re
 import unittest
+from unittest.mock import Mock
 from pathlib import Path
 
 import api_records
@@ -82,6 +83,26 @@ class RecordContractTest(unittest.TestCase):
         for key in ("video_id", "title", "date", "group"):
             self.assertEqual(rss[key], api[key], key)
 
+
+
+class EventLaneTest(unittest.TestCase):
+    def test_finished_berriz_event_is_published_while_a_live_waits(self):
+        import api_collect
+        finished = api_item("p8yXx2aNXMw", "IVE 아이브 Berriz Live 다시보기")
+        finished["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
+        finished["snippet"]["channelTitle"] = "전지적시청자의시점"
+        live = api_item("AAAAAAAAAAA", "IVE 아이브 라이브")
+        live["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
+        live["snippet"]["channelTitle"] = "전지적시청자의시점"
+        live["liveStreamingDetails"] = {"actualStartTime": "2026-12-27T00:00:00Z"}
+        client = Mock()
+        client.video_details.return_value = {"p8yXx2aNXMw": finished, "AAAAAAAAAAA": live}
+        collector = api_collect.Collector(client, dry_run=True)
+        collector.known = set()
+        collector.prints = set()
+        collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}, "AAAAAAAAAAA": {"video_id": "AAAAAAAAAAA"}}
+        collector.publish(event_only=True)
+        self.assertEqual([row["video_id"] for row in collector.added], ["p8yXx2aNXMw"])
 
 class FallbackRoutingTest(unittest.TestCase):
     def test_rss_fallback_reads_the_uploads_playlist_through_the_api_collector(self):

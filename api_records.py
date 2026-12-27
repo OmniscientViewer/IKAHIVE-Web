@@ -85,7 +85,7 @@ def build_api_record(item: dict) -> dict | None:
                               channel_id=channel_id, channel=channel, source="api", title=title)
         return None
     verdict = identity.verify(title, description, channel)
-    if not passes_filter(title, description, channel):
+    if not passes_filter(title, description, channel, channel_id):
         if verdict.status == identity.PENDING:
             identity.note_pending(video_id, title, channel, description=description,
                                   source="api", verdict=verdict)

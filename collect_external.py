@@ -379,7 +379,7 @@ def detect_group(title: str, description: str, channel: str) -> str | None:
     return verdict.group if verdict.ok else None
 
 
-def passes_filter(title: str, description: str, channel: str) -> bool:
+def passes_filter(title: str, description: str, channel: str, channel_id: str = "") -> bool:
     """Is this upload about IVE or KiiiKiii?
 
     Two separate questions, in order:
@@ -396,6 +396,10 @@ def passes_filter(title: str, description: str, channel: str) -> bool:
     verdict = detection(title, description, channel)
     if not verdict.ok:
         return False
+    if channel_id:
+        # API rows carry the registry id; a publishable id is stronger evidence
+        # than a channel title, which is localized and sometimes generic.
+        return channel_registry.is_publishable(channel_id)
     channel_group, _member = identity.channel_identity(channel)
     return bool(channel_group) or official_channel(channel)
 
