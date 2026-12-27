@@ -315,8 +315,12 @@ class Collector:
         try:
             details = self.client.video_details(ids)
         except BudgetError as error:
+            if event_only:
+                raise
             print(f"budget stop in details: {error}")
         except ApiError as error:
+            if event_only:
+                raise
             print(f"details error: {error}")
         for video_id, candidate in self.candidates.items():
             item = details.get(video_id)

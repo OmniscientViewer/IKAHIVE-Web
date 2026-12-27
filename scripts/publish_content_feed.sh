@@ -25,6 +25,15 @@ for attempt in 1 2 3; do
   if node "$root/scripts/publish_content_feed.mjs" --unchanged "$work/out" "$work/previous-beta.json" "$work/previous-production.json"; then
     echo 'Archive unchanged; no publication.'; exit 0
   fi
+  # A direct worker and the scheduled publisher can overlap. If main advanced
+  # while this snapshot was built, never deliberately publish the older source
+  # on top of a feed that may already contain the newer one.
+  latest=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+  if [[ "$latest" != "$archive" ]]; then
+    git worktree remove --force "$work/archive"
+    rm -rf "$work/out"
+    continue
+  fi
   # Keep beta branch history and working files, but replace all four JSON blobs atomically.
   export GIT_INDEX_FILE="$work/index"
   git read-tree "$previous^{tree}"

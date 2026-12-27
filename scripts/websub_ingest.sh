@@ -4,6 +4,7 @@
 set -euo pipefail
 export TZ=America/Los_Angeles
 cd "$(git rev-parse --show-toplevel)"
+python quota_plan.py --check
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 day=$(date +%F)
@@ -40,8 +41,11 @@ PY
   [[ $try != 3 ]] || exit 1
 done
 python scripts/websub_incremental.py
-python shorts_original.py --apply
-python scripts/refresh_uploader_map.py
+# Recompute derived maps only if a new archive row actually changed.
+if ! git diff --quiet -- contents.json videos.json youtube_lives.json catalog.json shorts_ids.json; then
+  python shorts_original.py --apply
+  python scripts/refresh_uploader_map.py
+fi
 # Include held/review changes as well as validated additions.
 git add contents.json videos.json youtube_lives.json catalog.json shorts_ids.json data/shorts-originals.json data/identity-review.json data/quarantine.json data/uploader-map.json
 if ! git diff --cached --quiet; then
@@ -56,5 +60,8 @@ if ! git diff --cached --quiet; then
       break
     fi
   done
-  [[ $pushed == 1 ]] || echo '::error::WebSub archive push failed after three attempts' >&2
+  if [[ $pushed != 1 ]]; then
+    echo '::error::WebSub archive push failed after three attempts' >&2
+    exit 1
+  fi
 fi
