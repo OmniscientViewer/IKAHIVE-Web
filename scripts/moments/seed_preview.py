@@ -110,7 +110,7 @@ def _escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def still_svg(width: int, height: int, group: str, source: str, tint: str, index: int, caption: str) -> str:
+def still_svg(width: int, height: int, group: str, source: str, tint: str, index: int, caption: str, compact: bool = False) -> str:
     accent, deep = GROUP_COLORS[group]
     motif = ["circle", "bar", "arc"][index % 3]
     art = {
@@ -137,8 +137,8 @@ def still_svg(width: int, height: int, group: str, source: str, tint: str, index
 <g fill="#F8FAFC" font-family="'Plus Jakarta Sans', 'Pretendard', system-ui, sans-serif">
 <text x="72" y="96" font-size="26" letter-spacing="9" opacity="0.72">IKAHIVE MOMENTS</text>
 <text x="72" y="136" font-size="20" letter-spacing="5" opacity="0.5">{_escape(SOURCES[source]['label'].upper())} · PREVIEW STILL</text>
-<text x="72" y="1310" font-size="34" font-weight="600" opacity="0.82">{label}</text>
-<text x="72" y="1368" font-size="24" letter-spacing="4" opacity="0.5">{group.upper()} · SAMPLE {index + 1:02d}</text>
+{'' if compact else f'<text x="72" y="1310" font-size="34" font-weight="600" opacity="0.82">{label}</text>'}
+{'' if compact else f'<text x="72" y="1368" font-size="24" letter-spacing="4" opacity="0.5">{group.upper()} · SAMPLE {index + 1:02d}</text>'}
 <text x="72" y="1424" font-size="19" letter-spacing="3" opacity="0.34">NOT A REAL PHOTO — PERMISSION NOT YET GRANTED</text>
 </g>
 <g opacity="0.16" fill="none" stroke="#F8FAFC" stroke-width="{max(1, 2 * scale):.0f}">
@@ -227,7 +227,7 @@ def write_media(dataset: dict[str, Any]) -> None:
             original = image["original"]
             thumb = image["thumb"]
             original_bytes = still_svg(1200, 1500, post["group"], post["source"], tint, index, post["caption"]).encode("utf-8")
-            thumb_bytes = still_svg(360, 450, post["group"], post["source"], tint, index, post["caption"]).encode("utf-8")
+            thumb_bytes = still_svg(360, 450, post["group"], post["source"], tint, index, post["caption"], compact=True).encode("utf-8")
             (ROOT / "public" / original["path"].lstrip("/")).write_bytes(original_bytes)
             (ROOT / "public" / thumb["path"].lstrip("/")).write_bytes(thumb_bytes)
             original["bytes"] = len(original_bytes)

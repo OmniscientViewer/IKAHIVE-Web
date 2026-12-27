@@ -14,7 +14,13 @@
     "check": "npm run typecheck && npm test",
     "data:status": "node scripts/archive-status.mjs",
     "test:http": "node scripts/smoke-web.mjs",
-    "snapshot:app": "node scripts/build_app_snapshot.mjs"
+    "snapshot:app": "node scripts/build_app_snapshot.mjs",
+    "moments:seed": "python3 -m scripts.moments.seed_preview",
+    "moments:verify": "python3 -m scripts.moments.verify --write",
+    "moments:snapshot": "node scripts/moments_snapshot.mjs",
+    "moments:test": "node --test tests/moments-*.test.mjs && python3 -m unittest discover -s scripts/moments/tests -t . -v",
+    "moments:check": "npm run typecheck && npm run moments:test && npm run moments:verify && npm run moments:snapshot",
+    "moments:smoke": "node tests/moments-smoke.mjs"
   },
   "dependencies": {
     "@vidstack/react": "1.15.7",
