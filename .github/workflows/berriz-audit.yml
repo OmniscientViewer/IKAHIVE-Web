@@ -1,6 +1,8 @@
 name: Berriz upload coverage audit
 
 on:
+  push:
+    branches: ['integration/realtime-i18n-60s']
   workflow_dispatch:
 
 permissions:
