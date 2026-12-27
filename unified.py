@@ -8,6 +8,7 @@ using one shared schema.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from description_hashtags import original_hashtags
@@ -16,6 +17,13 @@ from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
 from berriz_source import blocked_berriz_record, drop_blocked_berriz
 from wonyoung_guard import blocked_wonyoung_record, drop_blocked_wonyoung
+
+
+def write_json_atomic(path: Path, payload) -> None:
+    """Replace one JSON file in a single rename so a reader never sees half a build."""
+    temp = path.with_name(f".{path.name}.tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temp, path)
 
 ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = ROOT / "catalog.json"
@@ -167,10 +175,10 @@ def rebuild_catalog() -> int:
         kept, removed = drop_blocked_wonyoung(records)
         kept, blocked = drop_blocked_berriz(kept)
         if removed or blocked:
-            path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            write_json_atomic(path, kept)
     apply_contents_tags()
     items = build_catalog()
-    CATALOG_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json_atomic(CATALOG_PATH, items)
     print(f"catalog {len(items)}")
     sync_release_notes(len(items))
     return len(items)

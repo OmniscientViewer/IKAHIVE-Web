@@ -17,8 +17,10 @@ from __future__ import annotations
 import json
 import re
 import unittest
+from unittest.mock import Mock
 from pathlib import Path
 
+import api_collect
 import api_records
 import quota_plan
 import watch_youtube
@@ -31,7 +33,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 # The row every client reads. A path that drops one of these breaks the site and
 # the Android app at the same time, which is why it is asserted, not assumed.
 PLAYER = {
-    "details": {"lengthSeconds": "192", "isLiveContent": False},
+    "details": {"channelId": "UCS_hnpJLQTvBkqALgapi_4g", "lengthSeconds": "192", "isLiveContent": False},
     "micro": {"ownerChannelName": "SBSKPOP X INKIGAYO"},
 }
 
@@ -83,6 +85,68 @@ class RecordContractTest(unittest.TestCase):
             self.assertEqual(rss[key], api[key], key)
 
 
+
+class EventLaneTest(unittest.TestCase):
+    def test_finished_berriz_event_is_published_while_a_live_waits(self):
+        import api_collect
+        finished = api_item("p8yXx2aNXMw", "IVE 아이브 Berriz Live 다시보기")
+        finished["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
+        finished["snippet"]["channelTitle"] = "전지적시청자의시점"
+        live = api_item("AAAAAAAAAAA", "IVE 아이브 라이브")
+        live["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
+        live["snippet"]["channelTitle"] = "전지적시청자의시점"
+        live["liveStreamingDetails"] = {"actualStartTime": "2026-12-27T00:00:00Z"}
+        ended = api_item("BBBBBBBBBBB", "IVE 아이브 끝난 라이브")
+        ended["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
+        ended["snippet"]["channelTitle"] = "전지적시청자의시점"
+        ended["liveStreamingDetails"] = {"actualStartTime": "2026-12-27T00:00:00Z", "actualEndTime": "2026-12-27T01:00:00Z"}
+        client = Mock()
+        client.video_details.return_value = {"p8yXx2aNXMw": finished, "AAAAAAAAAAA": live, "BBBBBBBBBBB": ended}
+        collector = api_collect.Collector(client, dry_run=True)
+        collector.known = set()
+        collector.prints = set()
+        collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}, "AAAAAAAAAAA": {"video_id": "AAAAAAAAAAA"}, "BBBBBBBBBBB": {"video_id": "BBBBBBBBBBB"}}
+        collector.publish(event_only=True)
+        self.assertEqual([row["video_id"] for row in collector.added], ["p8yXx2aNXMw", "BBBBBBBBBBB"])
+
+    def test_operator_berriz_api_row_lands_in_videos_with_the_exact_description(self):
+        finished = api_item(
+            "p8yXx2aNXMw",
+            "261226 곽키야와 박하음 || 하음,키야 Berriz Live",
+        )
+        finished["snippet"].update({
+            "channelId": "UCrc2h8rVQ8reval5l8bYzcw",
+            "channelTitle": "전지적시청자의시점",
+            "description": "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live\n@KiiiKiii_starship",
+            "publishedAt": "2026-12-27T02:35:38Z",
+        })
+        finished["contentDetails"] = {"duration": "PT49M49S"}
+        record = api_records.build_berriz_record(finished)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["group"], "KiiiKiii")
+        self.assertEqual(record["member"], "하음, 키야")
+        self.assertEqual(record["date"], "2026-12-26")
+        self.assertEqual(record["duration"], 2989)
+        self.assertEqual(record["description"], finished["snippet"]["description"])
+        self.assertEqual(record["description_source"], "youtube-data-api")
+        self.assertEqual(record["description_hashtags"], ["#kiiikiii", "#키키", "#haum", "#하음", "#kya", "#키야", "#berriz", "#live"])
+        self.assertIsNone(api_records.build_api_record(finished), "Berriz must not be re-filed as contents")
+
+        client = Mock()
+        client.video_details.return_value = {"p8yXx2aNXMw": finished}
+        collector = api_collect.Collector(client, dry_run=True)
+        collector.known = set()
+        collector.prints = set()
+        collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}}
+        collector.publish(event_only=True)
+        self.assertEqual([row["video_id"] for row in collector.added_videos], ["p8yXx2aNXMw"])
+        self.assertEqual(collector.added_contents, [])
+
+    def test_an_incomplete_api_lookup_is_not_an_empty_description(self):
+        item = api_item("AAAAAAAAAAA", "IVE 아이브 'REBEL HEART' MV")
+        del item["snippet"]["description"]
+        self.assertIsNone(api_records.build_api_record(item))
+
 class FallbackRoutingTest(unittest.TestCase):
     def test_rss_fallback_reads_the_uploads_playlist_through_the_api_collector(self):
         source = (ROOT / "scripts" / "rss_fallback.py").read_text(encoding="utf-8")
@@ -97,6 +161,15 @@ class FallbackRoutingTest(unittest.TestCase):
         }
         self.assertEqual(rss_fallback.handles_of(payload), ["@SBSKPOP"])
         self.assertEqual(rss_fallback.handles_of({"status": "ok", "channels": []}), [])
+
+    def test_websub_commit_includes_videos_for_berriz_events(self):
+        source = (ROOT / "scripts" / "websub_ingest.sh").read_text(encoding="utf-8")
+        self.assertRegex(source, r"git add contents\.json videos\.json youtube_lives\.json",
+                         "a Berriz WebSub event lands in videos.json and must be committed")
+
+    def test_fast_upload_lane_covers_the_berriz_operator(self):
+        source = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
+        self.assertIn("@Omniscient_Viewpoint", source.split("api_collect.py --uploads")[0])
 
     def test_websub_push_is_the_same_discovery_as_the_radar(self):
         # A push names a channel; the watcher then reads that channel's feed, so

@@ -7,6 +7,7 @@ Only logged-out, public videos from this channel are kept.
 from __future__ import annotations
 
 import json
+import channel_registry
 import os
 import re
 import sys
@@ -321,6 +322,7 @@ def build_record(info: dict) -> dict:
         "thumbnail_url": best_thumbnail(info),
         "channel": info.get("channel") or info.get("uploader") or None,
         "channel_id": info.get("channel_id") or info.get("uploader_id") or None,
+        "source_kind": channel_registry.classify(info.get("channel_id") or info.get("uploader_id")),
     }
 
 

@@ -54,6 +54,9 @@ export async function verifyShortsControls(base) {
       await emulate(page, {width: mobile ? 390 : 1440, height: mobile ? 844 : 900, mobile, userAgent});
       await page.send("Network.setBlockedURLs", {urls: ["*://www.youtube-nocookie.com/*", "*://www.youtube.com/*"]});
       await page.goto(base + "/?tab=shorts");
+      // The Shorts controls are driven by the Korean labels this suite asserts;
+      // the browser locale is otherwise free to choose English or Japanese.
+      await page.evaluate(`localStorage.setItem('ikahive.ui.language.v1','ko'); location.reload()`);
       await page.waitFor("Boolean(document.querySelector('[role=tab][data-tab=shorts][aria-selected=true]'))");
       await page.waitFor("Boolean(document.querySelector('.video-card button, .archive-list-card button'))");
       await page.evaluate("document.querySelector('.video-card button, .archive-list-card button').click()");

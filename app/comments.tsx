@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
 import { isStoredRecord, newLocalId, readStoredJson, readStoredText, writeStoredJson, writeStoredText } from "./browser-storage";
+import { useText } from "./language";
 
 const COMMENTS_KEY = "archive-comments";
 const SESSION_KEY = "archive-comment-session";
@@ -133,18 +134,19 @@ export function ShortsCommentButton({
   onClick: () => void;
   iconClassName?: string;
 }) {
+  const ui = useText();
   return (
     <button
       type="button"
-      aria-label="댓글"
+      aria-label={ui("댓글")}
       aria-pressed={open}
-      title="댓글"
+      title={ui("댓글")}
       onClick={onClick}
       className={`player-fav-btn comment-rail-btn ${open ? "is-active" : ""}`}
     >
       <CommentMark className={iconClassName} />
       {count > 0 ? <span className="comment-count-badge">{count > 99 ? "99+" : count}</span> : null}
-      <span className="fav-star-tip">댓글</span>
+      <span className="fav-star-tip">{ui("댓글")}</span>
     </button>
   );
 }
@@ -154,6 +156,7 @@ function CommentComposer({
 }: {
   onSubmit: (text: string) => boolean;
 }) {
+  const ui = useText();
   const [draft, setDraft] = useState("");
   const [saveError, setSaveError] = useState(false);
 
@@ -185,16 +188,16 @@ function CommentComposer({
         type="text"
         value={draft}
         maxLength={MAX_COMMENT_LENGTH}
-        placeholder="댓글 입력"
-        aria-label="댓글 입력"
+        placeholder={ui("댓글 입력")}
+        aria-label={ui("댓글 입력")}
         onChange={(event) => setDraft(event.target.value.slice(0, MAX_COMMENT_LENGTH))}
         onKeyDown={onKeyDown}
       />
       <button type="submit" disabled={!draft.trim()}>
-        등록
+        {ui("등록")}
       </button>
     </form>
-    {saveError ? <p role="status" className="text-xs text-slate-400">이 기기에 댓글을 저장할 수 없습니다.</p> : null}
+    {saveError ? <p role="status" className="text-xs text-slate-400">{ui("이 기기에 댓글을 저장할 수 없습니다.")}</p> : null}
     </>
   );
 }
@@ -208,8 +211,9 @@ function CommentList({
   sessionId: string;
   onRemove: (id: string) => void;
 }) {
+  const ui = useText();
   if (comments.length === 0) {
-    return <p className="comment-empty">아직 댓글이 없습니다.</p>;
+    return <p className="comment-empty">{ui("아직 댓글이 없습니다.")}</p>;
   }
   return (
     <ul className="comment-list">
@@ -218,11 +222,11 @@ function CommentList({
         return (
           <li key={comment.id} className="comment-item">
             <p>
-              <span className="comment-anon">익명{comment.anon}</span>
+              <span className="comment-anon">{ui("익명")}{comment.anon}</span>
               <span className="comment-text">{comment.text}</span>
             </p>
             {mine ? (
-              <button type="button" aria-label="내 댓글 삭제" title="삭제" onClick={() => onRemove(comment.id)}>
+              <button type="button" aria-label={ui("내 댓글 삭제")} title={ui("삭제")} onClick={() => onRemove(comment.id)}>
                 ✕
               </button>
             ) : null}
@@ -246,9 +250,10 @@ export function RegularCommentSection({
   onRemove: (id: string) => void;
   className?: string;
 }) {
+  const ui = useText();
   return (
-    <section className={`comment-glass regular-comment-section ${className}`} aria-label="댓글">
-      <p className="comment-heading">댓글 {comments.length}개</p>
+    <section className={`comment-glass regular-comment-section ${className}`} aria-label={ui("댓글")}>
+      <p className="comment-heading">{ui("댓글 {n}개", comments.length)}</p>
       <CommentComposer onSubmit={onAdd} />
       <CommentList comments={comments} sessionId={sessionId} onRemove={onRemove} />
     </section>
@@ -268,11 +273,12 @@ export function ShortsCommentDrawer({
   onRemove: (id: string) => void;
   onClose: () => void;
 }) {
+  const ui = useText();
   return (
-    <aside className="comment-glass shorts-comment-drawer" aria-label="쇼츠 댓글">
+    <aside className="comment-glass shorts-comment-drawer" aria-label={ui("쇼츠 댓글")}>
       <div className="comment-drawer-head">
-        <p>댓글 {comments.length}개</p>
-        <button type="button" aria-label="댓글 닫기" title="닫기" onClick={onClose}>
+        <p>{ui("댓글 {n}개", comments.length)}</p>
+        <button type="button" aria-label={ui("댓글 닫기")} title={ui("닫기")} onClick={onClose}>
           ✕
         </button>
       </div>
@@ -297,11 +303,12 @@ export function MobileShortsCommentPanel({
   onRemove: (id: string) => void;
   onClose: () => void;
 }) {
+  const ui = useText();
   return (
-    <aside className="comment-glass mobile-shorts-comment-panel" aria-label="쇼츠 댓글">
+    <aside className="comment-glass mobile-shorts-comment-panel" aria-label={ui("쇼츠 댓글")}>
       <div className="comment-drawer-head">
-        <p>댓글 {comments.length}개</p>
-        <button type="button" aria-label="댓글 닫기" title="닫기" onClick={onClose}>
+        <p>{ui("댓글 {n}개", comments.length)}</p>
+        <button type="button" aria-label={ui("댓글 닫기")} title={ui("닫기")} onClick={onClose}>
           ✕
         </button>
       </div>

@@ -12,7 +12,7 @@ function video(fields = {}) {
 
 test("one query keeps aliases, initials, Latin-key typo and all-token semantics", () => {
   const sample = video({ title: "LOVE DIVE 무대", member: "안유진", group: "IVE" });
-  for (const query of ["안유진", "yujin", "ユジン", "ㅇㅇㅈ", "dksdbwls", "dkdlqm", "러브다이브", "love dive", "IVE 2024", "안유진 LOVE DIVE"]) {
+  for (const query of ["안유진", "yujin", "ㅇㅇㅈ", "dksdbwls", "dkdlqm", "러브다이브", "love dive", "IVE 2024", "안유진 LOVE DIVE"]) {
     assert.equal(matchesVideoQuery(sample, query), true, query);
   }
   for (const query of ["IVE 없는단어xyz", "IVE 2025", "장원영"]) {

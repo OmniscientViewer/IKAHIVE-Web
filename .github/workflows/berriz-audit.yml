@@ -1,0 +1,25 @@
+name: Berriz upload coverage audit
+
+on:
+  push:
+    branches: ['integration/realtime-i18n-60s']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the daily API quota plan
+        run: python quota_plan.py --check
+      - name: Walk the complete operator uploads playlist
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/audit_berriz_uploads.py --check

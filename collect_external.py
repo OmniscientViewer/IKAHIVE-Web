@@ -18,8 +18,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yt_dlp
-
 import channel_registry
 from classify_contents import apply_bucket
 import identity
@@ -381,7 +379,7 @@ def detect_group(title: str, description: str, channel: str) -> str | None:
     return verdict.group if verdict.ok else None
 
 
-def passes_filter(title: str, description: str, channel: str) -> bool:
+def passes_filter(title: str, description: str, channel: str, channel_id: str = "") -> bool:
     """Is this upload about IVE or KiiiKiii?
 
     Two separate questions, in order:
@@ -398,11 +396,23 @@ def passes_filter(title: str, description: str, channel: str) -> bool:
     verdict = detection(title, description, channel)
     if not verdict.ok:
         return False
+    if channel_id:
+        # API rows carry the registry id; a publishable id is stronger evidence
+        # than a channel title, which is localized and sometimes generic.
+        return channel_registry.is_publishable(channel_id)
     channel_group, _member = identity.channel_identity(channel)
     return bool(channel_group) or official_channel(channel)
 
 
+def yt_dlp_module():
+    # Only the yt-dlp fallback needs this package. API-first and event jobs
+    # import this module without paying for the dependency.
+    import yt_dlp
+    return yt_dlp
+
+
 def extract_entries(url: str, playlist_end: int) -> list[dict]:
+    yt_dlp = yt_dlp_module()
     try:
         with yt_dlp.YoutubeDL(ydl_options(playlist_end)) as ydl:
             info = ydl.extract_info(url, download=False)
@@ -488,6 +498,7 @@ def duration_seconds(details: dict, fallback: object) -> int | None:
 
 
 def fetch_ytdlp_meta(video_id: str) -> dict:
+    yt_dlp = yt_dlp_module()
     try:
         with yt_dlp.YoutubeDL(
             {

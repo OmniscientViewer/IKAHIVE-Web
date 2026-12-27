@@ -13,6 +13,9 @@ async function openHome(page, profile) {
     await emulate(page, { width: 390, height: 844, mobile: true, userAgent: UA.mobile });
   }
   await page.goto(BASE);
+  // Keep the regression selectors deterministic: the UI follows the browser
+  // locale by default, and this suite drives the Korean labels.
+  await page.evaluate(`localStorage.setItem('ikahive.ui.language.v1','ko'); location.reload()`);
   await page.waitFor("Boolean(document.querySelector('[role=tab][data-tab=contents]'))", 30000);
   await page.waitFor(
     "Boolean(document.querySelector('.video-card, .archive-list-card, .mobile-shell, [data-tab=awards]'))",

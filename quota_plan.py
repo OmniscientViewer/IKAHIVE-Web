@@ -23,16 +23,17 @@ MARGIN = 700
 # runs_per_day x (budget + detail) is the worst case a job can spend.
 JOBS = {
     "radar": {"runs_per_day": 24, "budget": 200, "detail": 10, "workflow": "auto-sync"},
+    "websub": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "auto-sync"},
     "uploads": {"runs_per_day": 1, "budget": 400, "detail": 0, "workflow": "update-videos"},
     "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
-    "backfill": {"runs_per_day": 1, "budget": 1400, "detail": 0, "workflow": "update-videos"},
-    # New uploads before old history: two group channels on every second tick
-    # cost three playlist reads per run (measured cadence: about 40 runs a day,
-    # not the 144 a five-minute cron would suggest).
+    "backfill": {"runs_per_day": 1, "budget": 1200, "detail": 0, "workflow": "update-videos"},
+    # New uploads before old history: two group channels plus the Berriz
+    # operator on every second tick cost three playlist reads per run (measured
+    # cadence: about 40 runs a day, not the 144 a five-minute cron would suggest).
     "fast_uploads": {"runs_per_day": 40, "budget": 6, "detail": 0, "workflow": "auto-sync"},
     # Channels whose RSS feed answered 503, read through the uploads playlist
     # instead. One unit per channel, at most once an hour.
-    "rss_fallback": {"runs_per_day": 24, "budget": 21, "detail": 0, "workflow": "auto-sync"},
+    "rss_fallback": {"runs_per_day": 24, "budget": 24, "detail": 0, "workflow": "auto-sync"},
     "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
     "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
     "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},
@@ -43,6 +44,8 @@ JOBS = {
     # The three December shows are audited against the broadcaster uploads
     # playlists, a page at a time, and the gaps go to the verification queue.
     "event_audit": {"runs_per_day": 1, "budget": 20, "detail": 0, "workflow": "update-videos"},
+    # Optional release check: twenty pages of the operator uploads playlist.
+    "berriz_audit": {"runs_per_day": 1, "budget": 20, "detail": 0, "workflow": "berriz-audit"},
 }
 
 

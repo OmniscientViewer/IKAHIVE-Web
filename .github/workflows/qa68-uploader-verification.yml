@@ -1,0 +1,60 @@
+name: QA68 uploader evidence verification
+
+# One isolated, one-unit legacy metadata repair. Never runs against main or
+# publishes a feed. The branch commit is made only after the full Python gate.
+on:
+  push:
+    branches: [qa68/realtime-data]
+    paths:
+      - 'scripts/refresh_uploader_map.py'
+      - '.github/workflows/qa68-uploader-verification.yml'
+permissions:
+  contents: write
+concurrency:
+  group: qa68-uploader-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/qa68/realtime-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa68/realtime-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install yt-dlp
+      - name: Verify existing free quota and fill missing exact-ID evidence
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python quota_plan.py --check
+          python scripts/refresh_uploader_map.py --repair
+          python scripts/refresh_uploader_map.py --check
+      - name: Full Python regression and evidence gate
+        run: |
+          python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api test_date_contract test_collector_queries test_pending_verification test_description_hashtags test_quota_plan test_websub test_rss_broadcast test_keyword_dictionary test_event_audit test_ingest_paths test_berriz_live_descriptions test_classification_taxonomy test_identity_verification test_channel_registry test_websub_incremental test_refresh_uploader_map
+          python keyword_dictionary.py --check
+          python shorts_original.py --check
+          python audit_identity.py --json
+      - name: Commit verified metadata only to QA branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contents.json videos.json youtube_lives.json catalog.json data/uploader-map.json
+          if ! git diff --cached --quiet; then
+            git commit -m "QA68: verify missing uploader evidence by exact video ID (no deletions)"
+            git push origin HEAD:refs/heads/qa68/realtime-data
+          fi
+          git rev-parse HEAD
+      - name: Build and verify HTTP
+        run: |
+          npm ci
+          npm run data:status
+          npm run build
+          IKAHIVE_SHORTS_BROWSER_CHECK=1 npm run test:http

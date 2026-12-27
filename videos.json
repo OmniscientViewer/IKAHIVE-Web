@@ -9,7 +9,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/p8yXx2aNXMw/hqdefault.jpg",
     "group_live": false,
     "channel": "전지적시청자의시점",
-    "channel_id": null,
+    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
     "published_at": "2026-12-27T02:35:38Z",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
@@ -24,7 +24,8 @@
       "#키야",
       "#berriz",
       "#live"
-    ]
+    ],
+    "source_kind": "official"
   },
   {
     "date": "2026-12-24",
