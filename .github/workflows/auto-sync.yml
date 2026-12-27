@@ -18,13 +18,14 @@ on:
 permissions:
   contents: write
 
+# Owner-approved fast path is now default; set IKAHIVE_WEBSUB_FAST=false to roll back.
 concurrency:
-  group: youtube-auto-sync-${{ github.event_name == 'repository_dispatch' && vars.IKAHIVE_WEBSUB_FAST == 'true' && 'websub' || 'recovery' }}
+  group: youtube-auto-sync-${{ github.event_name == 'repository_dispatch' && vars.IKAHIVE_WEBSUB_FAST != 'false' && 'websub' || 'recovery' }}
   cancel-in-progress: false
 
 jobs:
   websub:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'repository_dispatch' && vars.IKAHIVE_WEBSUB_FAST == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'repository_dispatch' && vars.IKAHIVE_WEBSUB_FAST != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -46,7 +47,7 @@ jobs:
         if: always() && !cancelled()
         run: bash scripts/publish_content_feed.sh
   watch:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || vars.IKAHIVE_WEBSUB_FAST != 'true')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || vars.IKAHIVE_WEBSUB_FAST == 'false')
     timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
@@ -83,7 +84,7 @@ jobs:
         run: bash scripts/publish_content_feed.sh
 
   metrics:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || vars.IKAHIVE_WEBSUB_FAST != 'true')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || vars.IKAHIVE_WEBSUB_FAST == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:

@@ -5,10 +5,35 @@ const HUB_SECRET = process.env.YOUTUBE_HUB_SECRET || "";
 const DISPATCH_TOKEN = process.env.GITHUB_DISPATCH_TOKEN || "";
 const VERIFY_TOKEN = process.env.WEBSUB_VERIFY_TOKEN || "";
 const NO_STORE = { "Cache-Control": "no-store" };
+// Direct delivery is explicitly opt-in. Unconfigured deployments use exactly
+// the existing repository_dispatch path.
+const DIRECT_URL = process.env.WEBSUB_DIRECT_URL || "";
+const DIRECT_TOKEN = process.env.WEBSUB_DIRECT_TOKEN || "";
+const DIRECT_TIMEOUT_MS = 27_000;
+export const maxDuration = 45;
 
-// WebSub replaces nothing: the five-minute RSS poll stays the ingest path. A
-// verified push only asks GitHub to run that poll right away, so a new upload
-// reaches the archive in seconds instead of waiting for the next tick.
+async function tryDirect(videos: string[]): Promise<boolean> {
+  if (!DIRECT_URL || !DIRECT_TOKEN || !videos.length) return false;
+  try {
+    const target = new URL(DIRECT_URL);
+    if (target.protocol !== "https:" || target.username || target.password || target.pathname !== "/ingest" || target.search || target.hash) return false;
+    const res = await fetch(target, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${DIRECT_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ videos }),
+      redirect: "error",
+      signal: AbortSignal.timeout(DIRECT_TIMEOUT_MS),
+      cache: "no-store",
+    });
+    // A 202/200 means neither collection nor publication has been proved.
+    return res.status === 204;
+  } catch {
+    return false;
+  }
+}
+
+// The scheduled recovery path remains independent. A signed push may use the
+// direct worker, but its failure always falls back to repository_dispatch.
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const challenge = url.searchParams.get("hub.challenge");
@@ -42,6 +67,8 @@ export async function POST(request: Request) {
   if (!signatureMatches(body, signature)) return new Response("bad signature", { status: 401, headers: NO_STORE });
   const entries = [...body.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(match => match[1]);
   const channels = [...new Set([...body.matchAll(/<yt:channelId>([\w-]{24})<\/yt:channelId>/g)].map(match => match[1]))];
+  const videos = [...new Set(entries)].slice(0, 20);
+  if (await tryDirect(videos)) return new Response(null, { status: 204, headers: NO_STORE });
   if (!DISPATCH_TOKEN) return new Response("dispatch token missing", { status: 503, headers: NO_STORE });
   const dispatch = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
     method: "POST",
@@ -53,7 +80,7 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       event_type: "youtube-push",
-      client_payload: { videos: entries.slice(0, 20), channels },
+      client_payload: { videos, channels },
     }),
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);

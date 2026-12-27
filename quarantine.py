@@ -39,12 +39,22 @@ def hold(entries, path: Path = QUEUE_PATH) -> int:
     if not fresh:
         return 0
     payload = load(path)
-    replaced = {str(entry["video_id"]) for entry in fresh}
-    items = [item for item in payload.get("items") or [] if str(item.get("video_id")) not in replaced]
-    items.extend(fresh)
+    existing = {str(item["video_id"]): item for item in payload.get("items") or []
+                if isinstance(item, dict) and item.get("video_id")}
+    for entry in fresh:
+        video_id = str(entry["video_id"])
+        previous = existing.pop(video_id, {})
+        # Rediscovery can hold only a candidate, before a public row has ever
+        # been built. It must never destroy an earlier archived row snapshot.
+        if previous.get("row") and not entry.get("row"):
+            entry = {**entry, "row": previous["row"], "source": previous.get("source", entry.get("source"))}
+        existing[video_id] = entry
+    items = list(existing.values())
     payload = {"updated_at": iso_now(), "count": len(items), "note": NOTE, "items": items}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp = path.with_name(f".{path.name}.tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
     return len(fresh)
 
 

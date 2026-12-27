@@ -54,7 +54,7 @@ jobs:
           WEBSUB_VERIFY_TOKEN: ${{ secrets.WEBSUB_VERIFY_TOKEN }}
           IKAHIVE_WEBSUB_FAST: ${{ vars.IKAHIVE_WEBSUB_FAST }}
         run: |
-          if [ "$IKAHIVE_WEBSUB_FAST" = true ]; then
+          if [ "${IKAHIVE_WEBSUB_FAST,,}" != false ]; then
             python3 websub.py --renew --all --force
           else
             python3 websub.py --renew --all

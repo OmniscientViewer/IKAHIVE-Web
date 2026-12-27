@@ -34,5 +34,7 @@ if __name__ == "__main__":
     key = api_key()
     if not key:
         sys.exit("YOUTUBE_API_KEY missing; scheduled recovery stays enabled")
-    client = Client(key, budget=1)
+    # Reserve exactly one unit before this call, including on transient failure.
+    # Do not retry the network call under the same reservation.
+    client = Client(key, budget=1, retries=1, timeout=8)
     print("WebSub additions:", collect(os.environ.get("WEBSUB_VIDEO_IDS", "[]"), client))

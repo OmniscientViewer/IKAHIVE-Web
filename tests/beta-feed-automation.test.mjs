@@ -16,6 +16,8 @@ test('authenticated event IDs and five-minute recovery both publish without a we
   assert.doesNotMatch(read('scripts/publish_content_feed.sh'), /git push[^\n]*--force/);
   assert.doesNotMatch(read('.github/workflows/auto-sync.yml').split('watch:')[0], /pip install yt-dlp/);
   assert.match(read('app/live-content.ts'), /CONTENT_CHECK_MS = 15_000/);
+  assert.match(read('.github/workflows/auto-sync.yml'), /github.event_name == 'repository_dispatch' && vars.IKAHIVE_WEBSUB_FAST != 'false'/);
+  assert.match(read('.github/workflows/auto-sync.yml'), /github.event_name != 'repository_dispatch' \|\| vars.IKAHIVE_WEBSUB_FAST == 'false'/);
 });
 test('same validated source generates coherent beta and production pairs with the missing Short', () => {
   const temp = mkdtempSync(path.join(os.tmpdir(),'qa68-feed-'));

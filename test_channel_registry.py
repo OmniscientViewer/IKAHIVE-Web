@@ -8,6 +8,7 @@ fails, and the failure names the channel id.
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -107,8 +108,20 @@ class PublishedRowsTest(unittest.TestCase):
         published = {row.get("video_id") for name in SOURCES for row in rows(name)}
         for item in items:
             self.assertTrue(item.get("reason"), item.get("video_id"))
-            self.assertTrue(item.get("row"), item.get("video_id"))
             self.assertNotIn(item["video_id"], published)
+            # Existing archived rows must retain their full snapshots. Newly
+            # declined candidates have not been published or constructed yet,
+            # so they preserve verified discovery metadata instead.
+            if item.get("source") in SOURCES:
+                self.assertTrue(item.get("row"), item["video_id"])
+                self.assertEqual(item["row"].get("video_id"), item["video_id"])
+            elif item.get("row"):
+                self.assertEqual(item["row"].get("video_id"), item["video_id"])
+            else:
+                self.assertIn(item.get("source"), {"api", "collect_external"})
+                for field in ("channel_id", "channel", "title", "held_at"):
+                    self.assertTrue(item.get(field), f"{item['video_id']}: {field}")
+        self.assertEqual(len({item["video_id"] for item in items}), len(items))
 
     def test_an_outside_row_is_filed_under_its_publisher(self):
         uploaders = json.loads((ROOT / "data" / "uploader-map.json").read_text(encoding="utf-8"))["videos"]
@@ -138,6 +151,23 @@ class PublishedRowsTest(unittest.TestCase):
         self.assertEqual(published & held, set())
         unknown = published - set(uploaders)
         self.assertEqual(unknown, set(), "published rows without a verified uploader")
+
+
+class QuarantineRetentionTest(unittest.TestCase):
+    def test_metadata_only_rediscovery_preserves_the_original_archive_row(self):
+        original = {"video_id": "AAAAAAAAAAA", "reason": "hold", "source": "contents.json",
+                    "row": {"video_id": "AAAAAAAAAAA", "title": "original", "duration": 60}}
+        candidate = {"video_id": "AAAAAAAAAAA", "reason": "new hold", "source": "api",
+                     "channel_id": FAN_CHANNEL, "title": "rediscovered"}
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "quarantine.json"
+            quarantine.hold([original], path)
+            quarantine.hold([candidate], path)
+            entries = quarantine.load(path)["items"]
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]["source"], original["source"])
+            self.assertEqual(entries[0]["row"], original["row"])
+            self.assertEqual(entries[0]["reason"], candidate["reason"])
 
 
 class CollectorGateTest(unittest.TestCase):
