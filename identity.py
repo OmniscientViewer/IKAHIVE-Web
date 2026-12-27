@@ -104,11 +104,6 @@ CHANNEL_GROUP_TOKENS = {
     KIIIKIII: ("kiiikiii", "kiii kiii", "kiiikiii - topic"),
 }
 
-# The agency's own name in a title means the upload is about its artists. The
-# archive covers exactly the two groups under it, so the house name is group
-# evidence for both, never for one.
-HOUSE_NAME = re.compile(r"스타쉽|starship", re.IGNORECASE)
-
 # IZ*ONE uploads carry two of the IVE members; the archive keeps them as
 # pre-debut IVE material, so the official channel identifies the pair.
 IZONE_CHANNEL_TOKENS = ("official iz*one", "iz*one", "izone", "아이즈원", "officializone", "official izone")
@@ -184,7 +179,7 @@ def _hashtags(text: str) -> str:
 
 
 def group_evidence(text: str) -> tuple[str, ...]:
-    """Group spellings in one piece of text, boundary-safe and de-duplicated."""
+    """Real group spellings, never the shared agency name or its account links."""
     if not text:
         return ()
     found: list[str] = []
@@ -192,10 +187,6 @@ def group_evidence(text: str) -> tuple[str, ...]:
         found.append(IVE)
     if KIIIKIII_WORD.search(text) or KIIIKIII_KOREAN.search(text):
         found.append(KIIIKIII)
-    if HOUSE_NAME.search(text):
-        for group in GROUPS:
-            if group not in found:
-                found.append(group)
     return tuple(found)
 
 

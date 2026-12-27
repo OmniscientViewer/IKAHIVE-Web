@@ -416,7 +416,7 @@
   {
     "id": "4jNiUvFo_6k",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -449,7 +449,7 @@
   {
     "id": "kxGZ6ncd_10",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -2921,7 +2921,7 @@
   {
     "id": "9-jGz8eWooQ",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "레이"
     ],
@@ -3872,7 +3872,7 @@
   {
     "id": "52XC0azbqv4",
     "type": "shorts",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [],
     "category": "STARSHIP",
     "bucket": "Original Contents",
@@ -4332,36 +4332,6 @@
     "playlists": null
   },
   {
-    "id": "OU8LqKk5S5w",
-    "type": "shorts",
-    "group": "IVE, KiiiKiii",
-    "members": [],
-    "category": "STARSHIP",
-    "bucket": "Original Contents",
-    "published_at": "2022-10-26T06:00:05Z",
-    "thumbnail": "https://i.ytimg.com/vi/OU8LqKk5S5w/hqdefault.jpg",
-    "title": "#우주소녀 #WJSN 다영의 스타쉽 공개 오디션 보러 가는 날 #Shorts",
-    "content": "사전 접수\nhttps://forms.gle/ybtuvQnWFzmxB9pZ7\n\n문의\n스타쉽 신인개발팀 카카오톡 채널\n\nMore information \nHOMEPAGE : http://www.starship-ent.com\nFACEBOOK : https://www.facebook.com/starshipaudition\nTWITTER : https://twitter.com/STARSHIP_ADT/\nINSTAGRAM : https://www.instagram.com/starshipaudition/",
-    "url": "https://www.youtube.com/shorts/OU8LqKk5S5w",
-    "video_id": "OU8LqKk5S5w",
-    "date": "2022-10-26",
-    "member": null,
-    "duration": 59,
-    "thumbnail_url": "https://i.ytimg.com/vi/OU8LqKk5S5w/hqdefault.jpg",
-    "group_live": null,
-    "description": "사전 접수\nhttps://forms.gle/ybtuvQnWFzmxB9pZ7\n\n문의\n스타쉽 신인개발팀 카카오톡 채널\n\nMore information \nHOMEPAGE : http://www.starship-ent.com\nFACEBOOK : https://www.facebook.com/starshipaudition\nTWITTER : https://twitter.com/STARSHIP_ADT/\nINSTAGRAM : https://www.instagram.com/starshipaudition/",
-    "description_hashtags": [
-      "#우주소녀",
-      "#WJSN",
-      "#Shorts"
-    ],
-    "shorts": true,
-    "shorts_bucket": "Official / Challenge",
-    "channel": "STARSHIP",
-    "era_tags": null,
-    "playlists": null
-  },
-  {
     "id": "Q6TvvNToeJA",
     "type": "contents",
     "group": "IVE",
@@ -4574,7 +4544,7 @@
   {
     "id": "WC3KwNbB3uE",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "가을",
       "안유진",
@@ -4994,47 +4964,9 @@
     "playlists": null
   },
   {
-    "id": "f_aCSvutjwA",
-    "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
-    "category": "STARSHIP",
-    "bucket": "MV",
-    "published_at": "2026-09-30T09:00:10Z",
-    "thumbnail": "https://i.ytimg.com/vi/f_aCSvutjwA/hqdefault.jpg",
-    "title": "CRAVITY 크래비티 'LOUDER' MV",
-    "content": "▶More information\n\nCRAVITY Official Berriz         : https://berriz.in/cravity/\nCRAVITY Official X                 : http://twitter.com/CRAVITYstarship\n                                                  : http://twitter.com/CRAVITY_twt\nCRAVITY Official Instagram : https://www.instagram.com/cravity_official/\nCRAVITY Official TikTok       : https://www.tiktok.com/@cravityofficial\nCRAVITY Official Weibo        : http://weibo.com/cravity\n\n#CRAVITY #크래비티 #sonorous #LOUDER",
-    "url": "https://www.youtube.com/watch?v=f_aCSvutjwA",
-    "video_id": "f_aCSvutjwA",
-    "date": "2026-09-30",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
-    "duration": 186,
-    "thumbnail_url": "https://i.ytimg.com/vi/f_aCSvutjwA/hqdefault.jpg",
-    "group_live": null,
-    "description": "▶More information\n\nCRAVITY Official Berriz         : https://berriz.in/cravity/\nCRAVITY Official X                 : http://twitter.com/CRAVITYstarship\n                                                  : http://twitter.com/CRAVITY_twt\nCRAVITY Official Instagram : https://www.instagram.com/cravity_official/\nCRAVITY Official TikTok       : https://www.tiktok.com/@cravityofficial\nCRAVITY Official Weibo        : http://weibo.com/cravity\n\n#CRAVITY #크래비티 #sonorous #LOUDER",
-    "description_hashtags": [
-      "#CRAVITY",
-      "#크래비티",
-      "#sonorous",
-      "#LOUDER"
-    ],
-    "shorts": false,
-    "shorts_bucket": null,
-    "channel": "STARSHIP",
-    "era_tags": null,
-    "playlists": null
-  },
-  {
     "id": "hAAyUPIlBzg",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "안유진"
     ],
@@ -5106,7 +5038,7 @@
   {
     "id": "kmxWELStX0g",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [],
     "category": "STARSHIP",
     "bucket": "Original Contents",
@@ -5141,7 +5073,7 @@
   {
     "id": "mL4k8UTCVGs",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -5237,37 +5169,6 @@
     "shorts": true,
     "shorts_bucket": "Behind / Teaser",
     "channel": "STUDIO CHOOM [스튜디오 춤]",
-    "era_tags": null,
-    "playlists": null
-  },
-  {
-    "id": "uEzvMdqsjcs",
-    "type": "shorts",
-    "group": "IVE, KiiiKiii",
-    "members": [],
-    "category": "STARSHIP",
-    "bucket": "Original Contents",
-    "published_at": "2026-08-24T22:00:09Z",
-    "thumbnail": "https://i.ytimg.com/vi/uEzvMdqsjcs/hqdefault.jpg",
-    "title": "𝟐𝟎𝟐𝟔 𝐒𝐓𝐀𝐑𝐒𝐇𝐈𝐏 𝐆𝐋𝐎𝐁𝐀𝐋 𝐀𝐔𝐃𝐈𝐓𝐈𝐎𝐍 𝐩𝐚𝐫𝐭𝟐 🚀✨",
-    "content": "Ta-da❗️ A Special Message from a STARSHIP Artist! 💌\n⠀\n#STARSHIP\n#STARSHIPAUDITION\n#2026STARSHIPGLOBALAUDITION\n#DAYOUNG",
-    "url": "https://www.youtube.com/shorts/uEzvMdqsjcs",
-    "video_id": "uEzvMdqsjcs",
-    "date": "2026-08-25",
-    "member": null,
-    "duration": 78,
-    "thumbnail_url": "https://i.ytimg.com/vi/uEzvMdqsjcs/hqdefault.jpg",
-    "group_live": null,
-    "description": "Ta-da❗️ A Special Message from a STARSHIP Artist! 💌\n⠀\n#STARSHIP\n#STARSHIPAUDITION\n#2026STARSHIPGLOBALAUDITION\n#DAYOUNG",
-    "description_hashtags": [
-      "#STARSHIP",
-      "#STARSHIPAUDITION",
-      "#2026STARSHIPGLOBALAUDITION",
-      "#DAYOUNG"
-    ],
-    "shorts": true,
-    "shorts_bucket": "Official / Challenge",
-    "channel": "STARSHIP",
     "era_tags": null,
     "playlists": null
   },
