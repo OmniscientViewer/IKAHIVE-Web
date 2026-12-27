@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:41:07Z",
-  "count": 665,
+  "updated_at": "2026-12-27T23:41:11Z",
+  "count": 710,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -2893,15 +2893,6 @@
       "held_at": "2026-12-27T12:07:55Z"
     },
     {
-      "video_id": "jLzG71YcmjE",
-      "reason": "미등록 채널",
-      "channel_id": "UCJLQsanO0o61Bpn7tgHfzfw",
-      "channel": "응급처치셀럽프린세스",
-      "source": "api",
-      "title": "장원영 안유진 기싸움 썰",
-      "held_at": "2026-12-27T12:07:55Z"
-    },
-    {
       "video_id": "ELyOH8C-yS4",
       "reason": "미등록 채널",
       "channel_id": "UC2WOEZc91bQ_hhL0_HFaasQ",
@@ -3367,15 +3358,6 @@
       "channel": "IDOL WORLD",
       "source": "api",
       "title": "안유진, 작은 라디오 무대에서 큰 시상식까지 | IVE #shorts #안유진 #IVE #아이브 #ELEVEN #MMA2024",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "sJ-wu_4tI_U",
-      "reason": "미등록 채널",
-      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
-      "channel": "Jay Chin",
-      "source": "api",
-      "title": "🇰🇷 IVE at MMA 2026 Red Carpet on Nov 15.❤️‍🔥 #ive #crumbs #gaeul #yujin #rei #wonyoung #liz #leeseo",
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
@@ -3898,15 +3880,6 @@
       "channel": "Insight Of Idols",
       "source": "api",
       "title": "Jang Wonyoung Hosting AAA 2026 😂 (Her Sister Called Her Out!)",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "Ha2OgUaiCcA",
-      "reason": "미등록 채널",
-      "channel_id": "UCdraQjU9DSlvCWKB6l7nWBg",
-      "channel": "霖 Lin.",
-      "source": "api",
-      "title": "WONYOUNG&JI CHANG WOOK–FLOAT PARADE✨🥰#장원영#wonyoung#ive#아이브#dive#다이브#jichangwook#지창욱#aaa#fancam#kpop",
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
@@ -7109,6 +7082,438 @@
       "source": "api",
       "title": "Most viewed Ive looks can kill fancam in 24 hrs #kpop #ive #lookscankill #yujin #wonyoung #leeseo",
       "held_at": "2026-12-27T22:41:07Z"
+    },
+    {
+      "video_id": "WVSG2a7ABss",
+      "reason": "미등록 채널",
+      "channel_id": "UCEK6xvjo-_s-umXktw8Xocg",
+      "channel": "Haelyn",
+      "source": "api",
+      "title": "KIIIKIII JIYU '404 NEW ERA' TWIXTOR [4K] | READ DESCRIPTION",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "CdR2Q_EGedY",
+      "reason": "미등록 채널",
+      "channel_id": "UC3H_hrDOV0G5FnyLdTfbz6g",
+      "channel": "Salvia🌿",
+      "source": "api",
+      "title": "[4K][FANCAM] 261108 KiiiKiii KYA 키키 키야 ‘POP OFF POP OFF + 404 (New Era)’ 직캠 | KGMA 2026",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "si8Y9w9L9uE",
+      "reason": "미등록 채널",
+      "channel_id": "UCYk1GpzccFE7KAguE4bzIIA",
+      "channel": "ECwizone",
+      "source": "api",
+      "title": "[8K] \"Pop Off Pop Off\" 키키 하음 직캠 kiiikiii haum fancam 261108 | 여의도 마라톤 행사 #kiiikiii #키키 #하음",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "h5s6NTEQ0Ok",
+      "reason": "미등록 채널",
+      "channel_id": "UC4sFt_VsM0zEO-6Pg5oCwxw",
+      "channel": "Lunatic Soul",
+      "source": "api",
+      "title": "[FaceCam] 261016 KiiiKiii (키키) 이솔 (LeeSol) - 404 (New Era) @ 인제 군장병 한마음 행사 직캠 (Fancam) #kiiikiii #키키",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "KrwBF4dIl-c",
+      "reason": "미등록 채널",
+      "channel_id": "UCpJNF77TPF1kaLTN-8eSdxA",
+      "channel": "ᎩᏋᎧᏁ",
+      "source": "api",
+      "title": "RANKING BM, ILLIT, KIIIKIII, MEOVV & H2H #babymonster#shorts#ranking#ahyeon#illit#viral#5thgen#live",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "mcnwvoMFpSU",
+      "reason": "미등록 채널",
+      "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+      "channel": "pupbit",
+      "source": "api",
+      "title": "[4K] 260916 KiiiKiii SUI 키키 수이 'Candy Pink Magic Hole Flip Phone (나 어떡해)' 직캠 | 가천대학교 축제 무한전야",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "FV4-xH0kEv4",
+      "reason": "미등록 채널",
+      "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+      "channel": "무슨 말이 필요해",
+      "source": "api",
+      "title": "[4K60P] 260906 키키(KiiiKiii) - 'Pop Off Pop Off' 수이 직캠 | 2026 SPO TV K-POP AWARDS(SKA)",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "w7FdH5xsMaM",
+      "reason": "미등록 채널",
+      "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+      "channel": "pupbit",
+      "source": "api",
+      "title": "[4K] 260905 KiiiKiii SUI 키키 수이 'Delulu' 직캠 | 여수세계섬박람회 개막식",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "RlgjOQPGvR8",
+      "reason": "미등록 채널",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "[4K] KiiiKiii - Delulu JIYU focus 직캠 / 260905 여수세계섬박람회 2026",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "cQPW83y6eHI",
+      "reason": "미등록 채널",
+      "channel_id": "UCga5RIhal8spvNRYWLwx31A",
+      "channel": "𝗹𝗼𝘃𝗲 𝘀𝘄𝗲𝗲𝘁 𝗯𝗶𝘁𝘁𝗲𝗿",
+      "source": "api",
+      "title": "260827 KiiiKiii SUI 키키 수이 K-WORLD DREAM AWARDS ‘Pop Off Pop Off’ 직캠 fancam (4K)",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "exR0D7DlQ8I",
+      "reason": "미등록 채널",
+      "channel_id": "UCRnrIgZvFHsywuhTzEKRWcA",
+      "channel": "DRY V.1",
+      "source": "api",
+      "title": "KiiiKiii - Pop Off Pop Off | HAUM Facecam #kpop",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "wdT4oMaMlBg",
+      "reason": "미등록 채널",
+      "channel_id": "UC03QfSvEby-JERBBFm62pgA",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261224 [4K] IVE AN YUJIN & JANG WONYOUNG 'Red Carpet' Focus @ 2026 SBS Gayo Daejeon (KINTEX)",
+      "held_at": "2026-12-27T23:41:10Z"
+    },
+    {
+      "video_id": "E80Xrt6HrQk",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261224 [4K] IVE LIZ Red Carpet Focus @ 2026 SBS Gayo Daejeon 30th (KINTEX)",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "pkTKGRSOQYc",
+      "reason": "미등록 채널",
+      "channel_id": "UCWiEC51NI4aq0TIr4AHup0g",
+      "channel": "채찍과 당근",
+      "source": "api",
+      "title": "커뮤니티에서 난리난 장원영 비율 논란 #장원영 #아이브",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "cquoYCqvicY",
+      "reason": "미등록 채널",
+      "channel_id": "UC8gjNMi1yIVno73zV98uWFQ",
+      "channel": "KPOP95GG",
+      "source": "api",
+      "title": "WONYOUNG IS SOO HOT 🔥 🥵 🤍👖 [SBS GAYO DAEJEON  RED CARPET🎄 261224] #ive #wonyoung #kpop",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "OELzVqUMaH4",
+      "reason": "미등록 채널",
+      "channel_id": "UCl5Cv7gabC4ep2-mxD1UZaQ",
+      "channel": "anotherjav9",
+      "source": "api",
+      "title": "IVE at MAMA AWARDS 2026 Red Carpet  #ive #kpop #mamaawards2026 #fyp",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "62NZJ39Px6Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+      "channel": "Kpop Fact",
+      "source": "api",
+      "title": "That Looks So Obvious! Liz IVE Has Suspected Wearing Hip Pads At SBS Gayo Daejeon Red Carpet",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "TtZRJscotCo",
+      "reason": "미등록 채널",
+      "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+      "channel": "WY",
+      "source": "api",
+      "title": "red carpet mama2026 🤎 [ #wonyoung #ive #IVEatMAMA2026 ]",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "X1rpA5W4U2Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCnM2Lw5lOxiKDBx-kOH8sdQ",
+      "channel": "이슈쟁이쿄쿄",
+      "source": "api",
+      "title": "안유진 블랙스완 드레스 살이 더 빠졌다는 반응 ㅎㄷㄷ SBS 가요대전 레드카펫·무대 룩 총정리 #shorts",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "c6rFoLkOgDQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC8xpw7zYUEPQBYNIO7fI1JQ",
+      "channel": "Efriani Efi",
+      "source": "api",
+      "title": "IVE Red Carpet SBS GAYO DAEJEON🌺 #ive #wonyoung #sbsgayodaejeon",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "TRZEWApFWio",
+      "reason": "미등록 채널",
+      "channel_id": "UCnM2Lw5lOxiKDBx-kOH8sdQ",
+      "channel": "이슈쟁이쿄쿄",
+      "source": "api",
+      "title": "아이브 리즈 SBS 가요대전 레드카펫, 해외 팬들 '너무 말랐다' 논쟁 #shorts",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "sJ-wu_4tI_U",
+      "reason": "미등록 채널",
+      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
+      "channel": "Jay Chin",
+      "source": "api",
+      "title": "🇰🇷 IVE at MMA 2026 Red Carpet on Nov 15.❤️‍🔥 #ive #crumbs #gaeul #yujin #rei #wonyoung #liz #leeseo",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "mCTnYwE9c2c",
+      "reason": "미등록 채널",
+      "channel_id": "UCyCx3vUqTYImPdLzVTb84jA",
+      "channel": "Aurorà",
+      "source": "api",
+      "title": "The switch up was crazy Rora!! 😳🔥 #rora #babymonster #kpop #sbsgayodaejeon #baemon #leedain",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "HhUzS58G4QI",
+      "reason": "미등록 채널",
+      "channel_id": "UCeItC9p-fybzlhtlIU2I-MA",
+      "channel": "최애찰칵",
+      "source": "api",
+      "title": "2026 SBS 가요대전 레드카펫 여자 아이돌 드레스 TOP 5",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "Xf1lVqd3-Rs",
+      "reason": "미등록 채널",
+      "channel_id": "UCL2vcXFmxNpdpPP4hq3NhzA",
+      "channel": "Sojuwoon 韓娛",
+      "source": "api",
+      "title": "IVE Liz SBS紅毯造型引爆爭議！纖細狀態引粉絲擔憂，褲子比例更遭質疑：為什麼要穿成這樣？【Sojuwoon 韓娛】💜",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "jLzG71YcmjE",
+      "reason": "미등록 채널",
+      "channel_id": "UCJLQsanO0o61Bpn7tgHfzfw",
+      "channel": "응급처치셀럽프린세스",
+      "source": "api",
+      "title": "장원영 안유진 기싸움 썰",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "bKNB10EnR-g",
+      "reason": "미등록 채널",
+      "channel_id": "UCBdjmKVvoxGulOCKjQNyhnQ",
+      "channel": "korean Cele pile hammer challenge",
+      "source": "api",
+      "title": "IVE SBS Gayo Daejeon Red Carpet #ive #wonyoung #anyujin #liz #rei #leeseo #kpop #korean #shorts",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "InlLedC6e6g",
+      "reason": "미등록 채널",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "261224 Red Carpet 2026 SBS GayoDaejeon 30TH #WONYOUNG #장원영 #원영 #아이브 #IVE #shorts 4K  #liz  #leeseo",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "gqvnELCO_Cg",
+      "reason": "미등록 채널",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "261224 #WONYOUNG #장원영 #원영 #ウォニョン #아이브 #IVE #アイヴ #shorts 4K Red Carpet 2026 SBS GayoDaejeon 30TH",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "yHcuPqNwprs",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261224 [4K] IVE WONYOUNG '2026 SBS Gayo Daejeon 30th' Red Carpet Focus @ KINTEX",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "FwDeTlOl4GQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCKf2TbdZQxxN1sG3Ebm9SjQ",
+      "channel": "ELLA OFFICIAL",
+      "source": "api",
+      "title": "Jisoo Giving Mafia Boss Energy !😎🔥 #jisoo #shinyu #woonhak #blackpink #ytshorts",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "NnH2xeRi0o0",
+      "reason": "미등록 채널",
+      "channel_id": "UCcIcKZzIdJtVTyH90Yp-Bog",
+      "channel": "K-Monstiez",
+      "source": "api",
+      "title": "SBS Gayo Daejeon 2026 red carpet! #shorts #babymonster #itzy #meovv #kiiikiii #viral",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "RBaW5aK35os",
+      "reason": "미등록 채널",
+      "channel_id": "UC03QfSvEby-JERBBFm62pgA",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261224 [4K] IVE WONYOUNG '2026 SBS Gayo Daejeon 30th Red Carpet' Focus @ KINTEX",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "GgJSUZ4nYew",
+      "reason": "미등록 채널",
+      "channel_id": "UCIIhZBIbvaycGpUTDH4g9mA",
+      "channel": "RUKAHYEONRORASA 😈📂",
+      "source": "api",
+      "title": "261225 #BABYMONSTER at the red carpet of SBS Gayo #RUKA #ENAMIASA #AHYEON #RORA #PHARITA​#CHIQUITA​",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "NQCIEeyy43I",
+      "reason": "미등록 채널",
+      "channel_id": "UCJTTECDzGYNRyjt0-16SB9A",
+      "channel": "MC",
+      "source": "api",
+      "title": "BABYMONSTER showed up looking like the Christmas gift 😭🤍 | SBS Gayo Daejeon 2026 Red Carpet event",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "kLuXXW106Xo",
+      "reason": "미등록 채널",
+      "channel_id": "UCzH0N8vb3QXd1lBI7Jps1Jg",
+      "channel": "K-RED OF KPOP LIVE [VCR]",
+      "source": "api",
+      "title": "아이브 Ive Red Carpet 레드카펫 @ 30th SBS Gayo Daejeon 가요대전 (261224)",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "QpwoMxWG230",
+      "reason": "미등록 채널",
+      "channel_id": "UCuR-sFDiTsgUIG3bJm9VViA",
+      "channel": "IveCzechDive",
+      "source": "api",
+      "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "KF56HH1cxvs",
+      "reason": "미등록 채널",
+      "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+      "channel": "ruda",
+      "source": "api",
+      "title": "아이브(ive) 레드카펫 red carpet @30th sbs gayodaejeon 가요대전 261224",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "MBdxd_uhN8w",
+      "reason": "미등록 채널",
+      "channel_id": "UCLB9VnTistCM5Y_CQnL2BbQ",
+      "channel": "kiskiive",
+      "source": "api",
+      "title": "IVE Gayo Daejeon Red Carpet 2026",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "XRpgQ_zr_F8",
+      "reason": "미등록 채널",
+      "channel_id": "UCNfUR1wVOkM5caN-vxuRlwQ",
+      "channel": "𝐲𝐚𝐬𝐡𝐢𝐢𝐝𝐫𝐞𝐚𝐦𝐳•◦♡",
+      "source": "api",
+      "title": "Babymonster at SBS Gayo Daejeon 2026 red carpet ✨😩💎#babymonster #ahyeon #shorts #monstiez #viral",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "0pGrAqa_R6w",
+      "reason": "미등록 채널",
+      "channel_id": "UCiKBNkEFfwghgzGRxdLb29A",
+      "channel": "오늘도 레전드",
+      "source": "api",
+      "title": "레드카펫 찢은 여돌 TOP5",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "P2sdoOUVDVw",
+      "reason": "미등록 채널",
+      "channel_id": "UCDFYbKeprZwCciGbK9q7dPA",
+      "channel": "idolic31s",
+      "source": "api",
+      "title": "IVE's Liz - the red carpet detail that became the story #IVE #LIZ #shorts",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "rG0Oke-5D9A",
+      "reason": "미등록 채널",
+      "channel_id": "UCXQM2EWM2iNsagq-pPB2TtQ",
+      "channel": "Gidle Fan♡Girl",
+      "source": "api",
+      "title": "GIVE ME THEIR GL SERIES #minmi #kpop #miyeon #minnie",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "uQp8gxnVNN8",
+      "reason": "미등록 채널",
+      "channel_id": "UC03QfSvEby-JERBBFm62pgA",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261224 [4K] IVE '2026 SBS Gayo Daejeon 30th' Red Carpet Focus @ KINTEX",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "PRYl2q5mGOU",
+      "reason": "미등록 채널",
+      "channel_id": "UCv_v_K-d9ttGWNyox1O2gSg",
+      "channel": "Linux",
+      "source": "api",
+      "title": "261224 SBS Gayo Daejeon 30 - Day 1 - Red Carpet",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "2cpL0zIIs9k",
+      "reason": "미등록 채널",
+      "channel_id": "UClivWnnGlKk0tOKDN9mXuSA",
+      "channel": "입덕랭킹필름",
+      "source": "api",
+      "title": "혼자만 드레스 입었다는 아이브 안유진 레드카펫",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "Ha2OgUaiCcA",
+      "reason": "미등록 채널",
+      "channel_id": "UCdraQjU9DSlvCWKB6l7nWBg",
+      "channel": "霖 Lin.",
+      "source": "api",
+      "title": "WONYOUNG&JI CHANG WOOK–FLOAT PARADE✨🥰#장원영#wonyoung#ive#아이브#dive#다이브#jichangwook#지창욱#aaa#fancam#kpop",
+      "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "3VVr-omsCGU",
+      "reason": "미등록 채널",
+      "channel_id": "UCwXZkGGj96fnvA4puM-SmVg",
+      "channel": "Aeongichoco",
+      "source": "api",
+      "title": "MC Yeonjun (TXT), An Yujin (IVE) & Sungchan (RIIZE) at Red Carpet SBS Gayo Daejeon 2026 Day 1",
+      "held_at": "2026-12-27T23:41:11Z"
     }
   ]
 }
