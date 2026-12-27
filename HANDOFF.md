@@ -19,7 +19,7 @@ of scope and were not modified.
 | Production build | done (`npx next build`) |
 | Running preview | done — http://localhost:12000 (public work URL on port 12000) |
 | Full existing regression | 230/233; 3 failures pre-exist on `main` (Berriz live descriptions) |
-| Vercel Preview deployment | blocked — no Vercel token/project auth in this environment |
+| Vercel Preview deployment | attempted by the GitHub integration; failed on the same pre-existing `npm run build` gate (no Vercel CLI auth to inspect/retry) |
 | Draft PR / approval | pending owner review; no merge, no production deploy |
 
 ## Preview URLs
@@ -61,9 +61,11 @@ Consequences:
   Vercel `buildCommand` cannot succeed until `main` is green.
 - This preview was built with `npx next build` and served locally to keep the evidence
   independent of that unrelated failure.
-- No Vercel credentials (`VERCEL_TOKEN`/project link) are available here, so an independent
-  Vercel Preview could not be created. The working production build on port 12000 is the
-  preview for this review.
+- Vercel did create a preview deployment from this branch, but it failed at the shared
+  `npm run build` gate. The check link is
+  https://vercel.com/om-7a60/ikahiveweb/GYf9nP27HB13eFDzq4uSPoDp7wFc (inspect requires
+  project auth, which is not available here). It will stay red until `main` passes check.
+  The working production build on port 12000 is the preview for this review.
 
 ## How to run
 
