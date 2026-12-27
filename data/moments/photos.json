@@ -1,0 +1,2629 @@
+{
+  "schema": 1,
+  "data_mode": "preview",
+  "generated_at": "2026-12-26T22:00:00+09:00",
+  "posts": [
+    {
+      "id": "mom-kii-ig-014",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-014",
+      "posted_at": "2026-12-24T20:10:00+09:00",
+      "date": "2026-12-24",
+      "group": "KiiiKiii",
+      "members": [
+        "지유",
+        "이솔",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "caption": "데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#JIYU",
+        "#KIYA"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-014-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-014/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1872,
+            "sha256": "511dd5b9cb4b6ddf78aec5bc98ac4660297e355b6f8e40525b9cfd9127929781",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-014/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1869,
+            "sha256": "921e08e1d65c43204697a8abfec93d0471a38a88fcde8fb32e40b18967bbe0a4",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-014-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-014/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1898,
+            "sha256": "01269f166de0a6eb26fc5e9fdc8812adb6e2a2def9a4a150dfd6431ac010aa21",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-014/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1894,
+            "sha256": "57f9ae6135febc7f5d7a558dcff3c01c2b3903286af6bc4dca00412c5d845976",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-014-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-014/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1909,
+            "sha256": "883a5b0590dacbdf177a96b825276839f751cd4a8df58676ed12419e86cbe86f",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-014/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1901,
+            "sha256": "01dec0123ecd77afa052c61744b826f64d48d2142c3338bbccdc2078b6352ba8",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-014-04",
+          "alt": "KiiiKiii 프리뷰 스틸 4 — 데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-014/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1872,
+            "sha256": "6659bf426bfef4aba2f2105015fc0487647f1dfe1d93357e038ddf3659979ba9",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-014/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1869,
+            "sha256": "77212bb1029b53952720ea64d40dd24d309425863f8a833051f3fb90bddca926",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-014-05",
+          "alt": "KiiiKiii 프리뷰 스틸 5 — 데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-014/original-05.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1898,
+            "sha256": "ffbf4b085ac848423c1baf2783eb37e8941ad03980f9bd35e4d3e43315a19d56",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-014/thumb-05.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1894,
+            "sha256": "cfeec5579446f4f26cc7dc9aa72402dfa746467cc9bedea4aa4b0521dbd1f4e2",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-014-06",
+          "alt": "KiiiKiii 프리뷰 스틸 6 — 데뷔 기념 비하인드. 지유 · 이솔 · 수이 · 하음 · 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-014/original-06.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1909,
+            "sha256": "470632f5899dbaff91f6cba46eb045b00604bc20c072fbf68b66853710cb6a6a",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-014/thumb-06.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1901,
+            "sha256": "77c278f6df1aaf9d2b04dcc424dc28ec1185981ff21e4a95179f337768f38f57",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-ig-001",
+      "preview": true,
+      "source": "instagram",
+      "account": "ivestarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-ig-001",
+      "posted_at": "2026-12-24T18:40:00+09:00",
+      "date": "2026-12-24",
+      "group": "IVE",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "caption": "겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이서가 함께한 하루.",
+      "hashtags": [
+        "#IVE",
+        "#WONYOUNG",
+        "#LEESEO"
+      ],
+      "permission_ref": "grant-preview-instagram-ive",
+      "media": [
+        {
+          "id": "img-ive-ig-001-01",
+          "alt": "IVE 프리뷰 스틸 1 — 겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이",
+          "original": {
+            "path": "/moments-media/ive-ig-001/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1903,
+            "sha256": "8b6a1a5dd5475fc94ffb6137979c6592309e5891d9d13ab5f75ec2f4377c2084",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-001/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1900,
+            "sha256": "755415133d236c783c1cf332ab69d28ce7208222562d5c04e488b7154103f9a5",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-001-02",
+          "alt": "IVE 프리뷰 스틸 2 — 겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이",
+          "original": {
+            "path": "/moments-media/ive-ig-001/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1929,
+            "sha256": "6c1b059e69c622849c7fd3c6c9ef1a00e3302f202163baf5ee75e60c3a51ddb8",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-001/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1925,
+            "sha256": "3c3784d9106d1eb16ff6579b4e00ef98a36c38a2e5fc650ea74bea818166e792",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-001-03",
+          "alt": "IVE 프리뷰 스틸 3 — 겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이",
+          "original": {
+            "path": "/moments-media/ive-ig-001/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1940,
+            "sha256": "ef5c9e0ab9c459617588f264efe9884f47ba0063895ec8a2f014b5ace7ce1254",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-001/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1932,
+            "sha256": "b3f992187d6a921777cc782ac3e15b185b71be5f1ba6e2d5a5f521aa5d385336",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-001-04",
+          "alt": "IVE 프리뷰 스틸 4 — 겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이",
+          "original": {
+            "path": "/moments-media/ive-ig-001/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1903,
+            "sha256": "3300d8815fc9c3888f5fcdd70f0aec038b3e9206d5c190c64890385d90c1ccea",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-001/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1900,
+            "sha256": "fc6144a2740a6574d780253d0ef0b8e57f8f2278525f32825d77ca642bb86bed",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-001-05",
+          "alt": "IVE 프리뷰 스틸 5 — 겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이",
+          "original": {
+            "path": "/moments-media/ive-ig-001/original-05.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1929,
+            "sha256": "6e639a6cd9e9e5462343c5d0d1da9fb52805a44f712363e1628e892505fb70d1",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-001/thumb-05.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1925,
+            "sha256": "4227d5ad297feeee081bdbb4ca31590cc56d10993f3bd5d38be924029e529b7b",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-001-06",
+          "alt": "IVE 프리뷰 스틸 6 — 겨울 화보 비하인드. 가을 · 안유진 · 장원영 · 레이 · 리즈 · 이",
+          "original": {
+            "path": "/moments-media/ive-ig-001/original-06.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1940,
+            "sha256": "e55d7b5ec2c658e6220fc2ba2916f001d51e644c3c0ec0b35eb213acd1007a19",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-001/thumb-06.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1932,
+            "sha256": "234d4722e248b776ca3e283cb368bae101e4b8217fc2654ff01e828bbb143a5e",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-ig-002",
+      "preview": true,
+      "source": "instagram",
+      "account": "ivestarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-ig-002",
+      "posted_at": "2026-12-23T21:10:00+09:00",
+      "date": "2026-12-23",
+      "group": "IVE",
+      "members": [
+        "장원영",
+        "이서"
+      ],
+      "caption": "장원영 · 이서, 스튜디오의 마지막 컷.",
+      "hashtags": [
+        "#IVE",
+        "#WONYOUNG",
+        "#LEESEO"
+      ],
+      "permission_ref": "grant-preview-instagram-ive",
+      "media": [
+        {
+          "id": "img-ive-ig-002-01",
+          "alt": "IVE 프리뷰 스틸 1 — 장원영 · 이서, 스튜디오의 마지막 컷.",
+          "original": {
+            "path": "/moments-media/ive-ig-002/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1843,
+            "sha256": "5cdf66832886f27d828ff70598bf38702e0feeec132a42bf92af9e9c06384aec",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-002/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1840,
+            "sha256": "8ec22bae4636df9acf9a5781b60c934fb26be5321fd88c25ca97b5f22408b580",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-002-02",
+          "alt": "IVE 프리뷰 스틸 2 — 장원영 · 이서, 스튜디오의 마지막 컷.",
+          "original": {
+            "path": "/moments-media/ive-ig-002/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1869,
+            "sha256": "d957e86fa914f15599ea4d289980fb437a4dabefa42821e8c3bd08ee2a93355e",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-002/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1865,
+            "sha256": "dc07dbe839ae092fe841a840ab396486cc48b9f252989967a58dbf61566343cd",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-002-03",
+          "alt": "IVE 프리뷰 스틸 3 — 장원영 · 이서, 스튜디오의 마지막 컷.",
+          "original": {
+            "path": "/moments-media/ive-ig-002/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1880,
+            "sha256": "fed47596932c82349cd48c9273feafa998bfba758e12de194065546e0ae561f1",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-002/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1872,
+            "sha256": "9bd79561367701f5c19fbc14c4632662e09ebfe23211c605e448e0dcba6d0a5d",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-ig-015",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-015",
+      "posted_at": "2026-12-23T13:30:00+09:00",
+      "date": "2026-12-23",
+      "group": "KiiiKiii",
+      "members": [
+        "지유",
+        "하음"
+      ],
+      "caption": "지유 · 하음, 오후의 뽀틴즈.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#JIYU",
+        "#HAUM"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-015-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 지유 · 하음, 오후의 뽀틴즈.",
+          "original": {
+            "path": "/moments-media/kii-ig-015/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1835,
+            "sha256": "726e198902eaea6f451d6a0405a1e94eb52168ae9a9b9cd5c55d78864725b388",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-015/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1832,
+            "sha256": "a74f5ac9378e363bc05a7f4fa8ea29cfb9ca3569c0e67db8846098ba148431fa",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-015-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 지유 · 하음, 오후의 뽀틴즈.",
+          "original": {
+            "path": "/moments-media/kii-ig-015/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1861,
+            "sha256": "c10622dd37b95d7ce338206f5c18d39d1085f36cd43fc251a2f6fd944fb66950",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-015/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1857,
+            "sha256": "8a4131b9777876ce8c193cb35c8594c66cc91bed0346274c9db20184c87df99c",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-015-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 지유 · 하음, 오후의 뽀틴즈.",
+          "original": {
+            "path": "/moments-media/kii-ig-015/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1872,
+            "sha256": "602b807351e101cc89ac1e42fb174fc9673cbed179efa7a9f04115bea3887784",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-015/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1864,
+            "sha256": "10851c8180328b7a41321fc58d6aeb8b75d61c9f6e23b5dcf4a2416a08c71429",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-x-016",
+      "preview": true,
+      "source": "x",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-x-016",
+      "posted_at": "2026-12-22T22:50:00+09:00",
+      "date": "2026-12-22",
+      "group": "KiiiKiii",
+      "members": [
+        "키야"
+      ],
+      "caption": "키야, 오늘도 수고했어요.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#KIYA"
+      ],
+      "permission_ref": "grant-preview-x-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-x-016-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 키야, 오늘도 수고했어요.",
+          "original": {
+            "path": "/moments-media/kii-x-016/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1823,
+            "sha256": "215fe33a9435b8711326ae85dbfff1bb0f3f0291cf587542ccd006a8a7b08ccf",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-016/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1820,
+            "sha256": "36c055cd4d067fed387cae4004fd8aadc3296d21f073168bc399c097618cdf5a",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-x-016-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 키야, 오늘도 수고했어요.",
+          "original": {
+            "path": "/moments-media/kii-x-016/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1849,
+            "sha256": "1fcaa6eed296171660d011451f3d40e8221a1dd3b5aaf0173a76f6a563777b70",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-016/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1845,
+            "sha256": "2fceafdd3bbcb983f3a42b7d1eedf54978f68dc01ce2172cacf4212aba997708",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-x-003",
+      "preview": true,
+      "source": "x",
+      "account": "IVEstarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-x-003",
+      "posted_at": "2026-12-22T12:05:00+09:00",
+      "date": "2026-12-22",
+      "group": "IVE",
+      "members": [
+        "안유진"
+      ],
+      "caption": "안유진 오늘의 셀카 🤍",
+      "hashtags": [
+        "#IVE",
+        "#YUJIN"
+      ],
+      "permission_ref": "grant-preview-x-ive",
+      "media": [
+        {
+          "id": "img-ive-x-003-01",
+          "alt": "IVE 프리뷰 스틸 1 — 안유진 오늘의 셀카 🤍",
+          "original": {
+            "path": "/moments-media/ive-x-003/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1815,
+            "sha256": "013db5e316a1372697a02ca2e267c43d9e5fc7a19c46e2620a345f03c0b02c87",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-003/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1812,
+            "sha256": "f474cf74ac1dae1547ad2978a554f4965291ddaa30c7cf55c7f48361dcd8630e",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-x-003-02",
+          "alt": "IVE 프리뷰 스틸 2 — 안유진 오늘의 셀카 🤍",
+          "original": {
+            "path": "/moments-media/ive-x-003/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1841,
+            "sha256": "9165eced69f6c3bc854d16f509858f2c26079d22df977a5743910038c44b4fc8",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-003/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1837,
+            "sha256": "1b47112a733606d38f41158240e6b0cbd6a3e3fa96abb2ab5eb8e89ee20d5304",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-bz-017",
+      "preview": true,
+      "source": "berriz",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii · BERRIZ",
+      "post_url": null,
+      "source_ref": "preview-kii-bz-017",
+      "posted_at": "2026-12-21T18:00:00+09:00",
+      "date": "2026-12-21",
+      "group": "KiiiKiii",
+      "members": [],
+      "caption": "KiiiKiii BERRIZ 오프닝 비하인드.",
+      "hashtags": [
+        "#KiiiKiii"
+      ],
+      "permission_ref": "grant-preview-berriz-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-bz-017-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — KiiiKiii BERRIZ 오프닝 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-bz-017/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1833,
+            "sha256": "c4afa19a98606af620838aceafbe4c8a217c81adbaba0eca6dbd03c6a3a4bb14",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-017/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1830,
+            "sha256": "95859c12beaee35440eeb6b19bcee4bdfa2be9d71536a9f524244b681c56ecc9",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-017-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — KiiiKiii BERRIZ 오프닝 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-bz-017/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1859,
+            "sha256": "2d7701129f81cb2c15725d26d6eaf85c73e0d7ec9ec194d69e42a2d2e02f10ba",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-017/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1855,
+            "sha256": "05bd77364c3ae3355f13ee9de219308188dc09d9255e93899534d12932a8f9f1",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-017-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — KiiiKiii BERRIZ 오프닝 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-bz-017/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1870,
+            "sha256": "a6b015658f5f853d909b213145526d74354629c96984f7eb6cd720589de93432",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-017/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1862,
+            "sha256": "ef0c8f5887097201ddfe7dd47d358e8e07bdd7f3e8d9882e19c88f7715cd81ff",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-x-004",
+      "preview": true,
+      "source": "x",
+      "account": "IVEstarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-x-004",
+      "posted_at": "2026-12-21T10:00:00+09:00",
+      "date": "2026-12-21",
+      "group": "IVE",
+      "members": [],
+      "caption": "IVE 컴백 카운트다운이 시작됩니다.",
+      "hashtags": [
+        "#IVE"
+      ],
+      "permission_ref": "grant-preview-x-ive",
+      "media": [
+        {
+          "id": "img-ive-x-004-01",
+          "alt": "IVE 프리뷰 스틸 1 — IVE 컴백 카운트다운이 시작됩니다.",
+          "original": {
+            "path": "/moments-media/ive-x-004/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1830,
+            "sha256": "65a83249546c6ccb61a5ca574be1e6b5775fa2d95e2d5a44dc3445a2fee5e548",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-004/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1827,
+            "sha256": "5516f17a7804eb67349a1e61b3f3474980e51f092624bbac21554f77890a7784",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-bz-005",
+      "preview": true,
+      "source": "berriz",
+      "account": "IVE",
+      "account_name": "IVE · BERRIZ",
+      "post_url": null,
+      "source_ref": "preview-ive-bz-005",
+      "posted_at": "2026-12-20T19:30:00+09:00",
+      "date": "2026-12-20",
+      "group": "IVE",
+      "members": [
+        "레이",
+        "리즈"
+      ],
+      "caption": "레이 · 리즈, BERRIZ 독점 비하인드 컷.",
+      "hashtags": [
+        "#IVE",
+        "#REI",
+        "#LIZ"
+      ],
+      "permission_ref": "grant-preview-berriz-ive",
+      "media": [
+        {
+          "id": "img-ive-bz-005-01",
+          "alt": "IVE 프리뷰 스틸 1 — 레이 · 리즈, BERRIZ 독점 비하인드 컷.",
+          "original": {
+            "path": "/moments-media/ive-bz-005/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1838,
+            "sha256": "e21d2c9871c8dabdb0d7f7585c78f79e2471abea782963bb157724dfb07a17c4",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-005/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1835,
+            "sha256": "ae4fd442243261601287733120584a6f58339759bdc5824afbc664dff775db41",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-bz-005-02",
+          "alt": "IVE 프리뷰 스틸 2 — 레이 · 리즈, BERRIZ 독점 비하인드 컷.",
+          "original": {
+            "path": "/moments-media/ive-bz-005/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1864,
+            "sha256": "e3b769e0f3cd65c1ebb2e278234a0d212eeee150be4d7aefd13dc7b239631c1c",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-005/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1860,
+            "sha256": "8c6df96b2e72a967e9de12eb0f487c515354fc4b36143e20cb742d1c896937c6",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-bz-005-03",
+          "alt": "IVE 프리뷰 스틸 3 — 레이 · 리즈, BERRIZ 독점 비하인드 컷.",
+          "original": {
+            "path": "/moments-media/ive-bz-005/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1875,
+            "sha256": "a0584f96e86cee699f14d78e06d01197fd14d54b9ff084f142e443e2d6ee5b56",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-005/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1867,
+            "sha256": "f66d998f3dcef904aa5b2241477ed03c715a229beb09defc5ae998aa38b36e67",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-bz-005-04",
+          "alt": "IVE 프리뷰 스틸 4 — 레이 · 리즈, BERRIZ 독점 비하인드 컷.",
+          "original": {
+            "path": "/moments-media/ive-bz-005/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1838,
+            "sha256": "0ba71c8c5dad85195839f61971ea08d420db78bfc02301aff3f5302a085a13ae",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-005/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1835,
+            "sha256": "158271ff05bb2f24e3e1889e45d2a6eddb74c8858cbfae906021ff0fde9ddbf4",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-ig-018",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-018",
+      "posted_at": "2026-12-20T16:45:00+09:00",
+      "date": "2026-12-20",
+      "group": "KiiiKiii",
+      "members": [
+        "수이"
+      ],
+      "caption": "수이, 자켓 촬영 비하인드.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#SUI"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-018-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 수이, 자켓 촬영 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-ig-018/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1832,
+            "sha256": "99e902f3b5797f276b5e753cefd50f0b72c279805b8f905edf5bb7ecdf1264f4",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-018/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1829,
+            "sha256": "46994d0c3ecee5c2304f1fe08edcfc23085b149d3ac01e444def09292e864c12",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-018-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 수이, 자켓 촬영 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-ig-018/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1858,
+            "sha256": "6d975c4dc09a295855c664ffe156428dc321f5c2cf637977ad4e32acdfe102a0",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-018/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1854,
+            "sha256": "4e9bb73f696460dc70aae8c0b64a569105106a5be66581d6a59bb494cf8d3bc1",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-018-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 수이, 자켓 촬영 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-ig-018/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1869,
+            "sha256": "0c139831a1859df717483503dd05971e1f6861289ded3cd3be60281d0c0a0740",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-018/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1861,
+            "sha256": "4690c1e0e54151fa964788ac194b29858cbeb1bdd80c811c52df547f97019e81",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-ig-006",
+      "preview": true,
+      "source": "instagram",
+      "account": "ivestarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-ig-006",
+      "posted_at": "2026-12-19T14:20:00+09:00",
+      "date": "2026-12-19",
+      "group": "IVE",
+      "members": [
+        "가을"
+      ],
+      "caption": "가을, 봄 햇살 아래에서.",
+      "hashtags": [
+        "#IVE",
+        "#GAEUL"
+      ],
+      "permission_ref": "grant-preview-instagram-ive",
+      "media": [
+        {
+          "id": "img-ive-ig-006-01",
+          "alt": "IVE 프리뷰 스틸 1 — 가을, 봄 햇살 아래에서.",
+          "original": {
+            "path": "/moments-media/ive-ig-006/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1824,
+            "sha256": "3d59bd553ac82309c516bc10032600416314202b1b438fed22357a9b8a7a1776",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-006/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1821,
+            "sha256": "5637614cb31750fb4ff5c8ed5205139d044e696adbabfe0e98b6f1322895d315",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-006-02",
+          "alt": "IVE 프리뷰 스틸 2 — 가을, 봄 햇살 아래에서.",
+          "original": {
+            "path": "/moments-media/ive-ig-006/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1850,
+            "sha256": "2db06487b9d0c7adb6b74954ab1afe314d148df41cfcb9af0e628b7f48584745",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-006/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1846,
+            "sha256": "434af0145b09d3664235c887e3f5d0644dfdc05d35d4328d144e8b0d1aed455b",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-006-03",
+          "alt": "IVE 프리뷰 스틸 3 — 가을, 봄 햇살 아래에서.",
+          "original": {
+            "path": "/moments-media/ive-ig-006/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1861,
+            "sha256": "6db7f3ea578ed7407f69081412975ae514c4cbd629987c9f22be233122270740",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-006/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1853,
+            "sha256": "783bb9ff5ab43c8c713bd703436ef2c2109eba127e22a506d6fd4800bd045fd4",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-bz-007",
+      "preview": true,
+      "source": "berriz",
+      "account": "IVE",
+      "account_name": "IVE · BERRIZ",
+      "post_url": null,
+      "source_ref": "preview-ive-bz-007",
+      "posted_at": "2026-12-18T20:00:00+09:00",
+      "date": "2026-12-18",
+      "group": "IVE",
+      "members": [],
+      "caption": "IVE 단체 보이스 메시지, 녹음실 비하인드.",
+      "hashtags": [
+        "#IVE"
+      ],
+      "permission_ref": "grant-preview-berriz-ive",
+      "media": [
+        {
+          "id": "img-ive-bz-007-01",
+          "alt": "IVE 프리뷰 스틸 1 — IVE 단체 보이스 메시지, 녹음실 비하인드.",
+          "original": {
+            "path": "/moments-media/ive-bz-007/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1844,
+            "sha256": "4250c9923457bc138e52b724606d5da77509ee557eb83bfb6e9988eb31e13db7",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-007/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1841,
+            "sha256": "457e15fe192a210ee41b970c79e1f4d93979ef1878c3a9334eca39ff2fb31329",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-bz-007-02",
+          "alt": "IVE 프리뷰 스틸 2 — IVE 단체 보이스 메시지, 녹음실 비하인드.",
+          "original": {
+            "path": "/moments-media/ive-bz-007/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1870,
+            "sha256": "fe235e88c7239eb9faf82f547a90eaab31df9035890a743df4dc9d0fdc759d0e",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-007/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1866,
+            "sha256": "302eba20cd0a6cd0dd9df4a4b0ea104dd7270ad697d14d48a60ff40840805e5b",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-x-019",
+      "preview": true,
+      "source": "x",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-x-019",
+      "posted_at": "2026-12-18T11:15:00+09:00",
+      "date": "2026-12-18",
+      "group": "KiiiKiii",
+      "members": [
+        "이솔",
+        "수이"
+      ],
+      "caption": "이솔 & 수이, 연습실 셀카.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#ISOL",
+        "#SUI"
+      ],
+      "permission_ref": "grant-preview-x-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-x-019-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 이솔 & 수이, 연습실 셀카.",
+          "original": {
+            "path": "/moments-media/kii-x-019/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1827,
+            "sha256": "a342df2d995cf422bf0aaa1b086e9cea7a4faa0155112cca8b039785124d2367",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-019/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1824,
+            "sha256": "83a2990810b61c21ca60f7c1a64344fcbf836bcc9fb6168da24c4874a4952cc5",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-x-019-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 이솔 & 수이, 연습실 셀카.",
+          "original": {
+            "path": "/moments-media/kii-x-019/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1853,
+            "sha256": "a63e1f9671ede330bad0c5ae6f1c8cd0a72b4804849162806394483a93d0f7a7",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-019/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1849,
+            "sha256": "c9aa8e1021342c1034564c7459d8edb24ab9fe10cd8e07337b2dfac35ced2154",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-bz-020",
+      "preview": true,
+      "source": "berriz",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii · BERRIZ",
+      "post_url": null,
+      "source_ref": "preview-kii-bz-020",
+      "posted_at": "2026-12-17T21:05:00+09:00",
+      "date": "2026-12-17",
+      "group": "KiiiKiii",
+      "members": [
+        "하음",
+        "키야"
+      ],
+      "caption": "하음 · 키야 유닛컷 공개.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#HAUM",
+        "#KIYA"
+      ],
+      "permission_ref": "grant-preview-berriz-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-bz-020-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 하음 · 키야 유닛컷 공개.",
+          "original": {
+            "path": "/moments-media/kii-bz-020/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1828,
+            "sha256": "fc0e440f0da3323047cf704f099c65ac4c6598a60cba1a69eb2df58e25186e87",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-020/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1825,
+            "sha256": "b06792333cfde69f9800eecaec1a9b7449eb90d39bb9d49d36aacc99c1389fee",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-020-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 하음 · 키야 유닛컷 공개.",
+          "original": {
+            "path": "/moments-media/kii-bz-020/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1854,
+            "sha256": "dbbada0ba4ce6a047bd697a54af3abdbe931b5372b44e9f792761e7ea16156b9",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-020/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1850,
+            "sha256": "f65be9e4b0f2bb79b50466274517003e4463651c4760131c6b17fae4f5ac0ac2",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-020-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 하음 · 키야 유닛컷 공개.",
+          "original": {
+            "path": "/moments-media/kii-bz-020/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1865,
+            "sha256": "f5e8d4ac40379cd7632de34078f358f5b9c67da2c762e71093fa82cce4c10a8a",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-020/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1857,
+            "sha256": "8814d4ab2a6e20e953d16d301cf895afb541889853e7ab1912b1f0f30df4b8e7",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-020-04",
+          "alt": "KiiiKiii 프리뷰 스틸 4 — 하음 · 키야 유닛컷 공개.",
+          "original": {
+            "path": "/moments-media/kii-bz-020/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1828,
+            "sha256": "2ca410f5fef2eacbddb429ffe0d16fe44dc9184a8429b68aa13a82de57f5c8d9",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-020/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1825,
+            "sha256": "9792316c2a8dc13eb61e2cd07b2dcdbb9d9fb3b633911f73ff01ac8fde91a3e0",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-x-008",
+      "preview": true,
+      "source": "x",
+      "account": "IVEstarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-x-008",
+      "posted_at": "2026-12-17T17:45:00+09:00",
+      "date": "2026-12-17",
+      "group": "IVE",
+      "members": [
+        "리즈",
+        "이서"
+      ],
+      "caption": "리즈 & 이서 케미 업로드.",
+      "hashtags": [
+        "#IVE",
+        "#LIZ",
+        "#LEESEO"
+      ],
+      "permission_ref": "grant-preview-x-ive",
+      "media": [
+        {
+          "id": "img-ive-x-008-01",
+          "alt": "IVE 프리뷰 스틸 1 — 리즈 & 이서 케미 업로드.",
+          "original": {
+            "path": "/moments-media/ive-x-008/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1821,
+            "sha256": "fb5e29d535acbaefb5d25d0892c05deee53e5c1c4962e5d735d03c9f37119b87",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-008/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1818,
+            "sha256": "795f9f392c44920c9d3d409e928ed74397ed1bfeb4063df61f1659db71ef7358",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-x-008-02",
+          "alt": "IVE 프리뷰 스틸 2 — 리즈 & 이서 케미 업로드.",
+          "original": {
+            "path": "/moments-media/ive-x-008/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1847,
+            "sha256": "84d6ba89dcec86f94c21234836fd105b2257d7a02bf2c56cd7679dfe6ced9055",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-008/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1843,
+            "sha256": "ce19e6ade090b47cdc098e3fbe6a21327cefa15dd522c8855e6f779bc8de3ca8",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-ig-009",
+      "preview": true,
+      "source": "instagram",
+      "account": "ivestarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-ig-009",
+      "posted_at": "2026-12-16T22:15:00+09:00",
+      "date": "2026-12-16",
+      "group": "IVE",
+      "members": [
+        "장원영"
+      ],
+      "caption": "장원영, 파리 일정 스케치.",
+      "hashtags": [
+        "#IVE",
+        "#WONYOUNG"
+      ],
+      "permission_ref": "grant-preview-instagram-ive",
+      "media": [
+        {
+          "id": "img-ive-ig-009-01",
+          "alt": "IVE 프리뷰 스틸 1 — 장원영, 파리 일정 스케치.",
+          "original": {
+            "path": "/moments-media/ive-ig-009/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1827,
+            "sha256": "0b9f5f57060a226792b9c3181324180358bd38d75c7ee1f0de11ca87b2da5fda",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-009/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1824,
+            "sha256": "16ec4bbda3ad25bb3e3b36e0789f3a609e4ed4d29337de2c230977d2e18df591",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-009-02",
+          "alt": "IVE 프리뷰 스틸 2 — 장원영, 파리 일정 스케치.",
+          "original": {
+            "path": "/moments-media/ive-ig-009/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1853,
+            "sha256": "43bdb6232dbff2edc83401af5862b65c22f2d945204566cc20c8390b3bac1a19",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-009/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1849,
+            "sha256": "3321444976e107a9762b958ccd6388b79a10cbb4960ad20114ebc650690f06a9",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-009-03",
+          "alt": "IVE 프리뷰 스틸 3 — 장원영, 파리 일정 스케치.",
+          "original": {
+            "path": "/moments-media/ive-ig-009/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1864,
+            "sha256": "fcf61f48356b013938c95830ac52042dfc7974333e60e087faf0446e3e74a9d3",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-009/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1856,
+            "sha256": "214f2d78bff3ec6ce409c17da9f7b5ca95c287506d204fdf8fa3c2475a57f678",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-009-04",
+          "alt": "IVE 프리뷰 스틸 4 — 장원영, 파리 일정 스케치.",
+          "original": {
+            "path": "/moments-media/ive-ig-009/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1827,
+            "sha256": "19f1f510ac762f29ad2a1b32a5f8239ef41f5963b60bfa81be5cdf39faafa745",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-009/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1824,
+            "sha256": "a1c6dbc50936420adc45168c64988bc52c71c349234a5b75eb80b16dcb89eec1",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-009-05",
+          "alt": "IVE 프리뷰 스틸 5 — 장원영, 파리 일정 스케치.",
+          "original": {
+            "path": "/moments-media/ive-ig-009/original-05.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1853,
+            "sha256": "1a2bbf011e0056228d301567a6662d532045f6b20a656d90e1580adadddcff03",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-009/thumb-05.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1849,
+            "sha256": "96197b1228c296e54eab19c4c66476f8043a3c63b90c409b4fcccaf95b6213e7",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-ig-021",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-021",
+      "posted_at": "2026-12-16T10:30:00+09:00",
+      "date": "2026-12-16",
+      "group": "KiiiKiii",
+      "members": [
+        "이솔"
+      ],
+      "caption": "이솔, 봄 스케치.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#ISOL"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-021-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 이솔, 봄 스케치.",
+          "original": {
+            "path": "/moments-media/kii-ig-021/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1819,
+            "sha256": "511d11f0a1572f02abaf5ff56f3fa8d6ae2b9a0939cd22779502ecf9d2dd1569",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-021/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1816,
+            "sha256": "9d5f67c8ac69c992bed4a895aa024190f84d720b8f8e31f2aa6a80f16694ab55",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-021-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 이솔, 봄 스케치.",
+          "original": {
+            "path": "/moments-media/kii-ig-021/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1845,
+            "sha256": "e16dcfb6ba000ce91936c3e6a40b070ed72c0bbf9b88e7b6f20c887362af1420",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-021/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1841,
+            "sha256": "d1622d5c686cca0e0f9642d3fcc4ddd0d7f7becf71dc3bf5d52b163e094a9841",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-bz-010",
+      "preview": true,
+      "source": "berriz",
+      "account": "IVE",
+      "account_name": "IVE · BERRIZ",
+      "post_url": null,
+      "source_ref": "preview-ive-bz-010",
+      "posted_at": "2026-12-15T11:40:00+09:00",
+      "date": "2026-12-15",
+      "group": "IVE",
+      "members": [
+        "안유진"
+      ],
+      "caption": "안유진 BERRIZ 포토 타임.",
+      "hashtags": [
+        "#IVE",
+        "#YUJIN"
+      ],
+      "permission_ref": "grant-preview-berriz-ive",
+      "media": [
+        {
+          "id": "img-ive-bz-010-01",
+          "alt": "IVE 프리뷰 스틸 1 — 안유진 BERRIZ 포토 타임.",
+          "original": {
+            "path": "/moments-media/ive-bz-010/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1820,
+            "sha256": "0e651f0002e35959a9bd5219d86b671bee900cd214b4dc94c67d0b600d60a29d",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-010/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1817,
+            "sha256": "2b9edf5bcd90ab98e3ae9f1f4e7b630dfde95b497a969ebc2202eb5b939e3cc2",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-bz-010-02",
+          "alt": "IVE 프리뷰 스틸 2 — 안유진 BERRIZ 포토 타임.",
+          "original": {
+            "path": "/moments-media/ive-bz-010/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1846,
+            "sha256": "975573ef6ae2e0679a0897115b04903ef474aa8b7731d1019ed1012898ad4a87",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-010/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1842,
+            "sha256": "1f58a9aa899ac90b624c5b62dd589956aa668e0b5d5be73c482beb3e06cbe13a",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-bz-010-03",
+          "alt": "IVE 프리뷰 스틸 3 — 안유진 BERRIZ 포토 타임.",
+          "original": {
+            "path": "/moments-media/ive-bz-010/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1857,
+            "sha256": "9cc5c51929149721e12b48a665769ae0aaff474a613f319498b73d37349e9dfd",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-bz-010/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1849,
+            "sha256": "d4838c4612d2561f860266d69e7e4dc462c49b1c3c88023e9b67ad814dd909cd",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-x-022",
+      "preview": true,
+      "source": "x",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-x-022",
+      "posted_at": "2026-12-14T12:00:00+09:00",
+      "date": "2026-12-14",
+      "group": "KiiiKiii",
+      "members": [],
+      "caption": "KiiiKiii 다음 주 스케줄 안내.",
+      "hashtags": [
+        "#KiiiKiii"
+      ],
+      "permission_ref": "grant-preview-x-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-x-022-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — KiiiKiii 다음 주 스케줄 안내.",
+          "original": {
+            "path": "/moments-media/kii-x-022/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1826,
+            "sha256": "03c02dc2cdd8d40188f7048de1a005fb1752cb29053b7bd588a905756935057c",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-022/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1823,
+            "sha256": "836fdd6de40b37ec9bca62af2976aee60730b7eb85722d9a4d0d37207a1a2bff",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-ig-023",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-023",
+      "posted_at": "2026-12-13T19:15:00+09:00",
+      "date": "2026-12-13",
+      "group": "KiiiKiii",
+      "members": [
+        "지유"
+      ],
+      "caption": "지유, 늦은 연습실.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#JIYU"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-023-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 지유, 늦은 연습실.",
+          "original": {
+            "path": "/moments-media/kii-ig-023/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1822,
+            "sha256": "b6757058bfec7521611f2452b14254912e6b52ea1729f13f23195c72f22c710d",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-023/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1819,
+            "sha256": "dc411034dad0eb49017200f90bf473207f5b50113d199f4af179983d6da32e2a",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-023-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 지유, 늦은 연습실.",
+          "original": {
+            "path": "/moments-media/kii-ig-023/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1848,
+            "sha256": "ff67540a1f793b440eafebfeb2697f8eb0f9550147e3318e150542f83f5038a6",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-023/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1844,
+            "sha256": "68df740ff9518740208e476adc856d973b240dd1810905812c548e9d9b015c2b",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-ig-011",
+      "preview": true,
+      "source": "instagram",
+      "account": "ivestarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-ig-011",
+      "posted_at": "2026-12-13T15:00:00+09:00",
+      "date": "2026-12-13",
+      "group": "IVE",
+      "members": [
+        "레이"
+      ],
+      "caption": "레이, 스튜디오 데이.",
+      "hashtags": [
+        "#IVE",
+        "#REI"
+      ],
+      "permission_ref": "grant-preview-instagram-ive",
+      "media": [
+        {
+          "id": "img-ive-ig-011-01",
+          "alt": "IVE 프리뷰 스틸 1 — 레이, 스튜디오 데이.",
+          "original": {
+            "path": "/moments-media/ive-ig-011/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1820,
+            "sha256": "7b193bababed513ebab5d84218214f24d9301be956a218a24eb6c7842a42739d",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-011/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1817,
+            "sha256": "f22fec43b79acb07b8409ff4f16d927ad66a39f54176ce6e1a4083fe8f88b02f",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-011-02",
+          "alt": "IVE 프리뷰 스틸 2 — 레이, 스튜디오 데이.",
+          "original": {
+            "path": "/moments-media/ive-ig-011/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1846,
+            "sha256": "acb25001056673d9f8f3487e318ddb3c57e3875a94a9e0972858e7ef9bb64647",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-011/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1842,
+            "sha256": "1256eb16f5bb89266729d8335b3940e6572f89586d9626e7a3d16acff863c20d",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-x-012",
+      "preview": true,
+      "source": "x",
+      "account": "IVEstarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-x-012",
+      "posted_at": "2026-12-12T09:25:00+09:00",
+      "date": "2026-12-12",
+      "group": "IVE",
+      "members": [
+        "가을"
+      ],
+      "caption": "가을의 아침 인사.",
+      "hashtags": [
+        "#IVE",
+        "#GAEUL"
+      ],
+      "permission_ref": "grant-preview-x-ive",
+      "media": [
+        {
+          "id": "img-ive-x-012-01",
+          "alt": "IVE 프리뷰 스틸 1 — 가을의 아침 인사.",
+          "original": {
+            "path": "/moments-media/ive-x-012/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1808,
+            "sha256": "440823645f5bcf0833b2956c17d3ff9c5071d0754e2af197876702114e091932",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-012/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1805,
+            "sha256": "b01e6adf3b3c67787ecc2ea724a2983708baa2ef427104efafed22922cb9af79",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-x-012-02",
+          "alt": "IVE 프리뷰 스틸 2 — 가을의 아침 인사.",
+          "original": {
+            "path": "/moments-media/ive-x-012/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1834,
+            "sha256": "f6b7262e742c1584f1d1ca2bfc2915314c35b382e13dfed68e38de815cf2d032",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-x-012/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1830,
+            "sha256": "4d12dc4faabdaabb2b4422960c801122a4c98ffc09081a174589c73b46867b9d",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-bz-024",
+      "preview": true,
+      "source": "berriz",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii · BERRIZ",
+      "post_url": null,
+      "source_ref": "preview-kii-bz-024",
+      "posted_at": "2026-12-11T17:20:00+09:00",
+      "date": "2026-12-11",
+      "group": "KiiiKiii",
+      "members": [
+        "수이",
+        "하음"
+      ],
+      "caption": "수이 · 하음 포토카드 비하인드.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#SUI",
+        "#HAUM"
+      ],
+      "permission_ref": "grant-preview-berriz-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-bz-024-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 수이 · 하음 포토카드 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-bz-024/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1837,
+            "sha256": "b842624214cbe883a86cba465a136e0183b092580eb4d737e4eff354b44bb8a8",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-024/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1834,
+            "sha256": "b08c584271ccb1c495784cb4f85bbacdc607a00cdc8efd3f595a1ca878ebc57c",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-024-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 수이 · 하음 포토카드 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-bz-024/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1863,
+            "sha256": "301375f586b76b8e760cc4b693fa7d75c3a1a2c6c328ed547c42d61a5bc2d479",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-024/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1859,
+            "sha256": "bb266d704a3949aaf930e6971e664ae84184b69f3bb34fd2601b3fa7197d56d4",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-bz-024-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 수이 · 하음 포토카드 비하인드.",
+          "original": {
+            "path": "/moments-media/kii-bz-024/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1874,
+            "sha256": "af7f6fe30b6d291ec47c71bb6cde595c24c48349e4d5838052fdd00625381a0c",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-bz-024/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1866,
+            "sha256": "8798986aa19b49d61fca6680001078c2362f469c89ae84f1044367652da59603",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-ive-ig-013",
+      "preview": true,
+      "source": "instagram",
+      "account": "ivestarship",
+      "account_name": "IVE OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-ive-ig-013",
+      "posted_at": "2026-12-10T20:30:00+09:00",
+      "date": "2026-12-10",
+      "group": "IVE",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "caption": "시즌 그리팅 단체컷. 가을, 안유진, 장원영, 레이, 리즈, 이서.",
+      "hashtags": [
+        "#IVE"
+      ],
+      "permission_ref": "grant-preview-instagram-ive",
+      "media": [
+        {
+          "id": "img-ive-ig-013-01",
+          "alt": "IVE 프리뷰 스틸 1 — 시즌 그리팅 단체컷. 가을, 안유진, 장원영, 레이, 리즈, 이서.",
+          "original": {
+            "path": "/moments-media/ive-ig-013/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1873,
+            "sha256": "0e25123505c3af5c7f4aa8346066eb43ad4f16a38daf27856b755a94c99a2cb4",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-013/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1870,
+            "sha256": "2f6f013052eab8ce4ae4b0d4d2e98c64f7861fd48fa98faf47a7fdafed7bbd61",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-013-02",
+          "alt": "IVE 프리뷰 스틸 2 — 시즌 그리팅 단체컷. 가을, 안유진, 장원영, 레이, 리즈, 이서.",
+          "original": {
+            "path": "/moments-media/ive-ig-013/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1899,
+            "sha256": "c5232bfd1733b2c0834efc9d1b6a7f60dfaf13ff5d6b0502394a39332619e713",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-013/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1895,
+            "sha256": "134c01634243fcb55fd203f18d1ae5a505a1ec515905b6952d3c84770c276c97",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-013-03",
+          "alt": "IVE 프리뷰 스틸 3 — 시즌 그리팅 단체컷. 가을, 안유진, 장원영, 레이, 리즈, 이서.",
+          "original": {
+            "path": "/moments-media/ive-ig-013/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1910,
+            "sha256": "dfb9779b49784704ba68ab1c8255766cf4efb90b00c17e95400a9fc3470f68a5",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-013/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1902,
+            "sha256": "2b6522aba93809c85206732b8a6017e627c1ce43163d347012f8b3e26f3f5f95",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-ive-ig-013-04",
+          "alt": "IVE 프리뷰 스틸 4 — 시즌 그리팅 단체컷. 가을, 안유진, 장원영, 레이, 리즈, 이서.",
+          "original": {
+            "path": "/moments-media/ive-ig-013/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1873,
+            "sha256": "c77c095c3bde298b899089b62d52d34897a01dd489e15bf91087cc6e0528e7ac",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/ive-ig-013/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1870,
+            "sha256": "4bfb98bd1ec2f3c7edd6d6ac84b11066d71ddd0f9f23e6b5865b533ff86b6185",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-ig-025",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-025",
+      "posted_at": "2026-12-09T00:30:00+09:00",
+      "date": "2026-12-09",
+      "group": "KiiiKiii",
+      "members": [
+        "키야"
+      ],
+      "caption": "키야, 겨울 산책.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#KIYA"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-025-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 키야, 겨울 산책.",
+          "original": {
+            "path": "/moments-media/kii-ig-025/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1819,
+            "sha256": "0f1eb7218945bbd579c325cae927a9613d86bf09a1ea51331057bf05ed88fde5",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-025/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1816,
+            "sha256": "f754e910074273da71393497ef8c5cbba77c6fbbfb9758125bd51cf7f95052b3",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-025-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 키야, 겨울 산책.",
+          "original": {
+            "path": "/moments-media/kii-ig-025/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1845,
+            "sha256": "2a37c92ac5c166c6c1bc04c1056fa2e72f38ec487a60a20ddc4be8a5b2f5c38b",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-025/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1841,
+            "sha256": "076dd593dc4be6e49c36914bf5dcdf57809cf105b26b9be6f93c0e1c5e56e4ea",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-025-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 키야, 겨울 산책.",
+          "original": {
+            "path": "/moments-media/kii-ig-025/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1856,
+            "sha256": "5caa6a7c69019bc57c97d5146e393e0c09fb845b418cf29f0acea059e056c73f",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-025/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1848,
+            "sha256": "951dfcd13f0b41b8d6293c936e48d84e2850c703bf1889d6aaa9c76e3415684f",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-x-026",
+      "preview": true,
+      "source": "x",
+      "account": "KiiiKiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-x-026",
+      "posted_at": "2026-12-07T14:10:00+09:00",
+      "date": "2026-12-07",
+      "group": "KiiiKiii",
+      "members": [
+        "지유",
+        "이솔"
+      ],
+      "caption": "지유 & 이솔, 케미 컷.",
+      "hashtags": [
+        "#KiiiKiii",
+        "#JIYU",
+        "#ISOL"
+      ],
+      "permission_ref": "grant-preview-x-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-x-026-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 지유 & 이솔, 케미 컷.",
+          "original": {
+            "path": "/moments-media/kii-x-026/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1821,
+            "sha256": "53e2f5b29eac29a1617529f28d0c42d46e2406a019a1eacf26baf2224dfe613e",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-026/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1818,
+            "sha256": "d3ca5b8d33bdd6fe46333f648d63a4557335079069ef46d1f0c99ac71267eadd",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-x-026-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 지유 & 이솔, 케미 컷.",
+          "original": {
+            "path": "/moments-media/kii-x-026/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1847,
+            "sha256": "0e60e026e96113b5ce0ec67c65d559a9510ab30aea1ca0cec3d79d4c010a4dcc",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-x-026/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1843,
+            "sha256": "dd520a9fe6ab6420aad3055d1f82a1e991fcb6c2a8145ac38c3215948fb42c3b",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    },
+    {
+      "id": "mom-kii-ig-027",
+      "preview": true,
+      "source": "instagram",
+      "account": "kiii_kiii",
+      "account_name": "KiiiKiii OFFICIAL",
+      "post_url": null,
+      "source_ref": "preview-kii-ig-027",
+      "posted_at": "2026-12-05T20:45:00+09:00",
+      "date": "2026-12-05",
+      "group": "KiiiKiii",
+      "members": [
+        "지유",
+        "이솔",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "caption": "단체컷. 지유, 이솔, 수이, 하음, 키야.",
+      "hashtags": [
+        "#KiiiKiii"
+      ],
+      "permission_ref": "grant-preview-instagram-kiiikiii",
+      "media": [
+        {
+          "id": "img-kii-ig-027-01",
+          "alt": "KiiiKiii 프리뷰 스틸 1 — 단체컷. 지유, 이솔, 수이, 하음, 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-027/original-01.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1847,
+            "sha256": "e41e613489ca5b3ba4854d5ea9e15ea441ad14344d082851de8ab3faf4b6b58f",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-027/thumb-01.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1844,
+            "sha256": "73e112d988c6c40d0e2cc39953940ef4c4f62334d2b0b7d38507987dec688d74",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-027-02",
+          "alt": "KiiiKiii 프리뷰 스틸 2 — 단체컷. 지유, 이솔, 수이, 하음, 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-027/original-02.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1873,
+            "sha256": "fbd5c903313495d95be05bbf0b86c3018897c0adcaeb15221caef5b47ca6f096",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-027/thumb-02.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1869,
+            "sha256": "5996a719cfc9f624097a1181033c55a8861fdaa65c336072d31a1c874a5dc447",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-027-03",
+          "alt": "KiiiKiii 프리뷰 스틸 3 — 단체컷. 지유, 이솔, 수이, 하음, 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-027/original-03.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1884,
+            "sha256": "4fa72b3ae1dd74a1bcfc6d25489f432ede5887a9709100563a4f4f91fa33473e",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-027/thumb-03.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1876,
+            "sha256": "3108cf759470443693b51fe568e194ce9e56905b768df6618dfefc8c74ed11dc",
+            "mime": "image/svg+xml"
+          }
+        },
+        {
+          "id": "img-kii-ig-027-04",
+          "alt": "KiiiKiii 프리뷰 스틸 4 — 단체컷. 지유, 이솔, 수이, 하음, 키야.",
+          "original": {
+            "path": "/moments-media/kii-ig-027/original-04.svg",
+            "width": 1200,
+            "height": 1500,
+            "bytes": 1847,
+            "sha256": "b694f4adb2d98339e9593c0d68874a79747fc1a7b0b71970e24e7973d83a8393",
+            "mime": "image/svg+xml",
+            "transcoded": false,
+            "placeholder": true,
+            "source_url": null
+          },
+          "thumb": {
+            "path": "/moments-media/kii-ig-027/thumb-04.svg",
+            "width": 360,
+            "height": 450,
+            "bytes": 1844,
+            "sha256": "3468d829050b7be8cbcd5c6be0d4e6928a9c6a6aef2f080f3ca4c38c8857267d",
+            "mime": "image/svg+xml"
+          }
+        }
+      ],
+      "verification": {
+        "status": "preview",
+        "checked_at": "2026-12-26T22:00:00+09:00",
+        "method": "preview-placeholder",
+        "evidence": "docs/MOMENTS-PREVIEW-DATA.md"
+      }
+    }
+  ]
+}
