@@ -998,7 +998,7 @@ export function MobileView({
               : null}
           {activeFilters.map((item) => (
             <button key={item.key} type="button" className="rounded-full border border-white/15 px-2 py-1" onClick={item.clear}>
-              {item.key === "year" ? `적용 연도: ${item.label}` : item.key === "bucket" || item.key.includes("bucket") ? `적용 분류: ${item.label}` : item.label} ×
+              {item.key === "year" ? ui("적용 연도: {n}", item.label) : item.key === "bucket" || item.key.includes("bucket") ? ui("적용 분류: {n}", localKeyword(item.label, language)) : localKeyword(item.label, language)} ×
             </button>
           ))}
         </div>
@@ -1342,7 +1342,7 @@ function MobilePlayerInfo({
         style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
       >
         <span className="player-keyword-tag-dot" aria-hidden="true" />
-        {tag.kind === "channel" ? tag.label : localKeyword(tag.label, language)}
+        {localKeyword(tag.label, language)}
       </button>
     );
   });
