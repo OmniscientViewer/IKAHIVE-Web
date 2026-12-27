@@ -822,14 +822,14 @@ export function AwardsArchiveView({
     return [...archive.awards]
       .filter((item) => item.group === hubGroup)
       .filter((item) => (hubMember ? item.member === hubMember : !item.member))
-      .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""} ${ceremonyAwardLabel(item)}`.toLowerCase().includes(needle))
+      .filter((item) => !needle || hubMatches([item.ceremony, item.award, item.work, item.group, item.member, ceremonyAwardLabel(item)], needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort) || (sort === "oldest" ? a.year - b.year : b.year - a.year));
   }, [archive, hubGroup, hubMember, needle, sort, pcScope]);
   const shows = useMemo(() => {
     if (pcScope) return scopedAwards(archive,pcScope).shows.sort((a,b)=>compareHubDates(a.date,b.date,sort));
     return [...archive.shows]
       .filter((item) => item.group === hubGroup && !hubMember)
-      .filter((item) => !needle || `${item.program} ${item.song} ${item.group} ${musicShowWinLabel(item.program, item.song)}`.toLowerCase().includes(needle))
+      .filter((item) => !needle || hubMatches([item.program, item.song, item.group, musicShowWinLabel(item.program,item.song)], needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort));
   }, [archive, hubGroup, hubMember, needle, sort, pcScope]);
   const playItem = (queryText: string, videoId?: string | null) => {
