@@ -213621,6 +213621,36 @@
     "playlists": null
   },
   {
+    "id": "bt2UulRQD0c",
+    "type": "berriz_live",
+    "group": "KiiiKiii",
+    "members": [
+      "이솔",
+      "지유",
+      "수이"
+    ],
+    "category": "Berriz live",
+    "bucket": null,
+    "published_at": "2026-12-27T09:29:05Z",
+    "thumbnail": "https://i.ytimg.com/vi/bt2UulRQD0c/hqdefault.jpg",
+    "title": "261227 👭🐶 || 이솔,지유,수이 Berriz Live",
+    "content": "",
+    "url": "https://www.youtube.com/watch?v=bt2UulRQD0c",
+    "video_id": "bt2UulRQD0c",
+    "date": "2026-12-27",
+    "member": "이솔, 지유, 수이",
+    "duration": 2027,
+    "thumbnail_url": "https://i.ytimg.com/vi/bt2UulRQD0c/hqdefault.jpg",
+    "group_live": false,
+    "description": "",
+    "description_hashtags": [],
+    "shorts": false,
+    "shorts_bucket": null,
+    "channel": "전지적시청자의시점",
+    "era_tags": null,
+    "playlists": null
+  },
+  {
     "id": "p8yXx2aNXMw",
     "type": "berriz_live",
     "group": "KiiiKiii",
