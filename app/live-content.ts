@@ -1,8 +1,10 @@
 import type { Video, ContentVideo } from './archive-types';
 import type { ShortsOriginals } from './shorts-originals';
 
-export const CONTENT_CHECK_MS = 45_000;
-export const FEED_ROOT = 'https://raw.githubusercontent.com/OmniscientViewer/IKAHIVE-Web/beta-data/production';
+export const CONTENT_CHECK_MS = 15_000;
+// A preview build can point at an isolated feed; production stays on the
+// published data branch and never depends on a website deployment.
+export const FEED_ROOT = (process.env.NEXT_PUBLIC_LIVE_FEED_ROOT || 'https://raw.githubusercontent.com/OmniscientViewer/IKAHIVE-Web/beta-data/production').replace(/\/+$/, '');
 export type FeedVersion = { schema: 1; channel: 'production'; version: string; contentHash: string; sourceCommit: string; generated_at: string };
 export type LiveContent = { videos: Video[]; youtubeLives: Video[]; contents: ContentVideo[]; shortsOriginals: ShortsOriginals };
 const hex = (value: unknown, size: number) => typeof value === 'string' && new RegExp(`^[a-f0-9]{${size}}$`).test(value);
@@ -40,8 +42,8 @@ export function applyFeed(current: LiveContent, probe: FeedVersion, value: unkno
     shortsOriginals: Object.fromEntries(Object.entries(files.shorts_originals?.links ?? {}).filter(([id, row]) => seen.has(id) && seen.has(row.video_id))),
   };
 }
-export function versionAddress(now = Date.now()) { return `${FEED_ROOT}/app-version.json?m=${Math.floor(now / 30_000)}`; }
-export function snapshotAddress(version: string, now = Date.now()) { return `${FEED_ROOT}/app-snapshot.json?v=${version}&m=${Math.floor(now / 30_000)}`; }
+export function versionAddress(now = Date.now()) { return `${FEED_ROOT}/app-version.json?m=${Math.floor(now / 10_000)}`; }
+export function snapshotAddress(version: string, now = Date.now()) { return `${FEED_ROOT}/app-snapshot.json?v=${version}&m=${Math.floor(now / 10_000)}`; }
 
 // Cache the last validated HTTP payload in browser Cache Storage (not a new DB).
 // No write on an unchanged version; cache errors never affect playback.

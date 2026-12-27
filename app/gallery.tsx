@@ -407,18 +407,21 @@ export function VideoMetaLine({
   className?: string;
 }) {
   const ui = useText();
+  const language = useLanguage();
   const names = memberNames(video);
-  const channel = displayChannelName(video);
+  const sourceChannel = displayChannelName(video);
+  const channel = sourceChannel ? localKeyword(sourceChannel, language) : null;
   const kind = videoCategoryMeta(video, section);
   const dateText = video.date?.trim() ? formatDate(video.date) : "";
   const memberText = names.map(name => ui(name)).join(", ");
-  const leading = [kind.label, names.length > 0 ? memberText : "", channel, dateText].filter(Boolean);
+  const kindLabel = ui(kind.label) === kind.label ? localKeyword(kind.label, language) : ui(kind.label);
+  const leading = [kindLabel, names.length > 0 ? memberText : "", channel, dateText].filter(Boolean);
   return (
     <span className={`flex min-w-0 flex-1 items-center gap-x-1.5 truncate ${className}`}>
       <i className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: kind.color }} aria-hidden="true" />
       {onMember && names.length > 0 ? (
         <span className="min-w-0 truncate">
-          {kind.label}
+          {kindLabel}
           {" · "}
           {names.map((name, index) => (
             <button
@@ -726,7 +729,7 @@ export function PlayerInfoPanel({
         style={memberAccent ? { ["--tag-accent" as string]: memberAccent } : undefined}
       >
         <span className="player-keyword-tag-dot" aria-hidden="true" />
-        {tag.kind === "channel" ? tag.label : localKeyword(tag.label, language)}
+        {localKeyword(tag.label, language)}
       </button>
     );
   });

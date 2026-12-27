@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 7,
   "messages": {
     "언어": [
       "Language",
@@ -356,7 +356,7 @@
     ],
     "YouTube 원본 설명은 해시태그로만 구성되어 있습니다.": [
       "The original YouTube description contains only hashtags.",
-      "YouTubeの元の説明はハッシュタグのみです。"
+      "元のYouTubeの説明欄にはハッシュタグのみが記載されています。"
     ],
     "간략히": [
       "Less",
@@ -379,8 +379,8 @@
       "YouTubeで見る"
     ],
     "원본 영상:": [
-      "Original video:",
-      "元動画:"
+      "Full video",
+      "元の動画"
     ],
     "공지": [
       "Notices",
@@ -695,7 +695,7 @@
       "音楽番組1位"
     ],
     "년": [
-      "year",
+      "",
       "年"
     ],
     "시상식": [
@@ -703,7 +703,7 @@
       "授賞式"
     ],
     "관왕": [
-      "wins",
+      " wins",
       "冠"
     ],
     "음악방송": [
@@ -732,7 +732,7 @@
     ],
     "1위 무대 영상 재생": [
       "Play winning stage",
-      "1位ステージ再生"
+      "1位のステージを再生"
     ],
     "15분": [
       "15m",
@@ -751,7 +751,7 @@
       "24時間"
     ],
     "회": [
-      "views",
+      " views",
       "回"
     ],
     "추이 수집 시각이 기록되지 않았습니다.": [
@@ -860,7 +860,7 @@
     ],
     "음원 차트": [
       "Music charts",
-      "音源チャート"
+      "音楽チャート"
     ],
     "YouTube · 앨범별 대표곡": [
       "YouTube · Tracks by album",
@@ -915,7 +915,7 @@
       "代表曲"
     ],
     "곡": [
-      "songs",
+      " tracks",
       "曲"
     ],
     "순위 기록": [
@@ -1378,6 +1378,46 @@
       "Nothing saved yet.",
       "保存された項目がありません。"
     ],
+    "댓글": [
+      "Comments",
+      "コメント"
+    ],
+    "댓글 {n}개": [
+      "Comments ({n})",
+      "コメント{n}件"
+    ],
+    "댓글 입력": [
+      "Add a comment",
+      "コメントを入力"
+    ],
+    "등록": [
+      "Post",
+      "投稿"
+    ],
+    "아직 댓글이 없습니다.": [
+      "No comments yet.",
+      "まだコメントはありません。"
+    ],
+    "이 기기에 댓글을 저장할 수 없습니다.": [
+      "Comments can't be saved on this device.",
+      "この端末にコメントを保存できません。"
+    ],
+    "내 댓글 삭제": [
+      "Delete my comment",
+      "自分のコメントを削除"
+    ],
+    "쇼츠 댓글": [
+      "Shorts comments",
+      "ショートのコメント"
+    ],
+    "댓글 닫기": [
+      "Close comments",
+      "コメントを閉じる"
+    ],
+    "익명": [
+      "Anonymous",
+      "匿名"
+    ],
     "검색 범위 변경": [
       "Change search scope",
       "検索範囲を変更"
@@ -1420,7 +1460,7 @@
     ],
     "수상": [
       "Awards",
-      "受賞歴"
+      "受賞"
     ],
     "뒤로": [
       "Back",
@@ -11619,6 +11659,41 @@
     ]
   ],
   "titlePhrases": [
+    [
+      "베스트 글로벌 K-pop 스타",
+      "Best Global K-pop Star",
+      "ベスト・グローバルK-popスター"
+    ],
+    [
+      "베스트 송 TOP10",
+      "Best Song TOP10",
+      "ベストソングTOP10"
+    ],
+    [
+      "글로벌 트렌드 송",
+      "Global Trend Song",
+      "グローバルトレンドソング"
+    ],
+    [
+      "그랜드 송",
+      "Grand Song",
+      "グランドソング"
+    ],
+    [
+      "사운드 오브 더 이어",
+      "Sound of the Year",
+      "サウンド・オブ・ザ・イヤー"
+    ],
+    [
+      "더 플래티넘",
+      "The Platinum",
+      "ザ・プラチナ"
+    ],
+    [
+      "핫 트렌드",
+      "Hot Trend",
+      "ホットトレンド"
+    ],
     [
       "피곤한 이영애, 통천 렛츠고",
       "Tired Lee Young-ae and Tongcheon, let’s go",

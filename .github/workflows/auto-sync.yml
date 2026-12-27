@@ -37,7 +37,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: pip install yt-dlp
       - name: Ingest only dispatched video IDs
         env:
           WEBSUB_VIDEO_IDS: ${{ toJSON(github.event.client_payload.videos) }}

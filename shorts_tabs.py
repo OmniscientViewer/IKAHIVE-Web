@@ -14,8 +14,6 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import yt_dlp
-
 ROOT = Path(__file__).resolve().parent
 SHORTS_IDS_PATH = ROOT / "shorts_ids.json"
 CONTENTS_PATH = ROOT / "contents.json"
@@ -73,6 +71,7 @@ def ydl_options() -> dict:
 
 
 def list_tab_ids(url: str) -> list[str] | None:
+    import yt_dlp
     try:
         with yt_dlp.YoutubeDL(ydl_options()) as ydl:
             info = ydl.extract_info(url, download=False)

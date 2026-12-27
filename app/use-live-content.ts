@@ -12,7 +12,7 @@ export function useLiveContent(initial: LiveContent, bundled?: FeedVersion) {
     let controller: AbortController | undefined;
     const schedule = () => {
       clearTimeout(timer);
-      if (!stopped && !document.hidden) timer = setTimeout(check, Math.min(300_000, CONTENT_CHECK_MS * 2 ** failures));
+      if (!stopped && !document.hidden) timer = setTimeout(check, Math.min(120_000, CONTENT_CHECK_MS * 2 ** failures));
     };
     async function check() {
       if (stopped || document.hidden || busy) return;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useText } from "./language";
+import { useText, useLanguage } from "./language";
+import { localKeyword, localTitle } from "./content-locales.mjs";
 
 import { MelonMark, SpotifyMark } from "./PlatformMarks";
 
@@ -432,7 +433,7 @@ function HubScopeBar({
           </button>
         ))}
       </div>
-      <div className="hub-member-tabs" role="tablist" aria-label={`${group} 멤버 메뉴`}>
+      <div className="hub-member-tabs" role="tablist" aria-label={`${group} ${ui("멤버 메뉴")}`}>
         <button type="button" className={!member ? "is-active" : ""} onClick={() => onMember(null)}>
           {ui("전체")}
         </button>
@@ -809,6 +810,7 @@ export function AwardsArchiveView({
   pcScope?: PcScope; pcAwardType?: AwardType; onPcAwardType?: (value: AwardType) => void;
 }) {
   const ui = useText();
+  const language = useLanguage();
   const needle = query.trim().toLowerCase();
   const hubGroup = resolveHubGroup(group);
   const hubMember = resolveHubMember(hubGroup, members);
@@ -820,14 +822,14 @@ export function AwardsArchiveView({
     return [...archive.awards]
       .filter((item) => item.group === hubGroup)
       .filter((item) => (hubMember ? item.member === hubMember : !item.member))
-      .filter((item) => !needle || `${item.ceremony} ${item.award} ${item.work} ${item.group} ${item.member ?? ""} ${ceremonyAwardLabel(item)}`.toLowerCase().includes(needle))
+      .filter((item) => !needle || hubMatches([item.ceremony, item.award, item.work, item.group, item.member, ceremonyAwardLabel(item)], needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort) || (sort === "oldest" ? a.year - b.year : b.year - a.year));
   }, [archive, hubGroup, hubMember, needle, sort, pcScope]);
   const shows = useMemo(() => {
     if (pcScope) return scopedAwards(archive,pcScope).shows.sort((a,b)=>compareHubDates(a.date,b.date,sort));
     return [...archive.shows]
       .filter((item) => item.group === hubGroup && !hubMember)
-      .filter((item) => !needle || `${item.program} ${item.song} ${item.group} ${musicShowWinLabel(item.program, item.song)}`.toLowerCase().includes(needle))
+      .filter((item) => !needle || hubMatches([item.program, item.song, item.group, musicShowWinLabel(item.program,item.song)], needle))
       .sort((a, b) => compareHubDates(a.date, b.date, sort));
   }, [archive, hubGroup, hubMember, needle, sort, pcScope]);
   const playItem = (queryText: string, videoId?: string | null) => {
@@ -929,15 +931,15 @@ export function AwardsArchiveView({
                   });
                   return (
                     <article key={`${item.date}-${item.ceremony}-${item.group}-${item.member ?? "group"}`} className="hub-ceremony-card rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20">
-                      <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
+                      <button type="button" title={ui(hoverTitle)} onClick={() => playItem(item.query, item.video_id)}>
                         <span className="hub-ceremony-meta">
                           <span className="tabular-nums text-xs text-white/50">{item.date.replaceAll("-", ".")}</span>
-                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{item.ceremony}</span>
+                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{localKeyword(item.ceremony, language)}</span>
                         </span>
                         <span className="hub-ceremony-awards">
                           {items.map((award) => (
                             <span key={`${award.award}-${award.work}`} className="text-sm font-semibold text-white">
-                              {ceremonyAwardPart(award)}
+                              {localTitle(ceremonyAwardPart(award), language)}
                             </span>
                           ))}
                         </span>
@@ -945,8 +947,8 @@ export function AwardsArchiveView({
                       <span className="hub-ceremony-side">
                         {items.length > 1 ? <span className="hub-ceremony-multi">{items.length}{ui("관왕")}</span> : null}
                         <YoutubePlayButton
-                          label={`${item.ceremony} ${items.length > 1 ? `${items.length}관왕` : item.award} 무대 영상 재생`}
-                          title={hoverTitle}
+                          label={`${localKeyword(item.ceremony, language)} ${items.length > 1 ? `${items.length} ${ui("관왕")}` : localKeyword(item.award, language)} ${ui("무대 영상 재생")}`}
+                          title={ui(hoverTitle)}
                           onPlay={() => playItem(item.query, item.video_id)}
                         />
                       </span>
@@ -973,20 +975,20 @@ export function AwardsArchiveView({
                   });
                   return (
                     <article key={`${item.date}-${item.group}-${item.program}-${item.song}`} className="hub-ceremony-card rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20">
-                      <button type="button" title={hoverTitle} onClick={() => playItem(item.query, item.video_id)}>
+                      <button type="button" title={ui(hoverTitle)} onClick={() => playItem(item.query, item.video_id)}>
                         <span className="hub-ceremony-meta">
                           <span className="tabular-nums text-xs text-white/50">{item.date.replaceAll("-", ".")}</span>
-                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{item.program}</span>
+                          <span className="rounded border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">{localKeyword(item.program, language)}</span>
                         </span>
                         <span className="hub-ceremony-awards">
-                          <span className="text-sm font-semibold text-white">{ui("1위 -")} {item.song}</span>
+                          <span className="text-sm font-semibold text-white">{ui("1위 -")} {localKeyword(item.song, language)}</span>
                           <span className="text-xs text-white/45">{ui("출처:")} {musicShowSource(item.program, item.source)}</span>
                         </span>
                       </button>
                       <span className="hub-ceremony-side">
                         <YoutubePlayButton
-                          label={`${item.program} ${item.song} 1위 무대 영상 재생`}
-                          title={hoverTitle}
+                          label={`${localKeyword(item.program, language)} ${localKeyword(item.song, language)} ${ui("1위 무대 영상 재생")}`}
+                          title={ui(hoverTitle)}
                           onPlay={() => playItem(item.query, item.video_id)}
                         />
                       </span>
