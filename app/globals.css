@@ -1079,8 +1079,10 @@
 
 .member-emoji {
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji;
-  font-size: 1.25rem;
-  line-height: 1.1;
+  /* Track the pill text size so the emoji no longer towers over the name. */
+  font-size: 1.1em;
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .member-caption {
@@ -3870,7 +3872,7 @@ select {
 }
 
 .mobile-shell .mobile-group-panels .member-emoji {
-  font-size: 1.0625rem;
+  font-size: 1.1em;
 }
 
 .mobile-shell .mobile-group-panels .member-pill {
