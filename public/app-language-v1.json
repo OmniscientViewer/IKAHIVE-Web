@@ -1,0 +1,4216 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "messages": {
+    "언어": [
+      "Language",
+      "言語"
+    ],
+    "가을": [
+      "Gaeul",
+      "ガウル"
+    ],
+    "안유진": [
+      "Yujin",
+      "ユジン"
+    ],
+    "장원영": [
+      "Wonyoung",
+      "ウォニョン"
+    ],
+    "레이": [
+      "Rei",
+      "レイ"
+    ],
+    "리즈": [
+      "Liz",
+      "リズ"
+    ],
+    "이서": [
+      "Leeseo",
+      "イソ"
+    ],
+    "지유": [
+      "Jiyu",
+      "ジユ"
+    ],
+    "이솔": [
+      "Leesol",
+      "イソル"
+    ],
+    "수이": [
+      "Sui",
+      "スイ"
+    ],
+    "하음": [
+      "Haum",
+      "ハウム"
+    ],
+    "키야": [
+      "Kya",
+      "キヤ"
+    ],
+    "전체": [
+      "All",
+      "すべて"
+    ],
+    "전체 ×": [
+      "All ×",
+      "すべて ×"
+    ],
+    "All": [
+      "All",
+      "すべて"
+    ],
+    "Contents": [
+      "Contents",
+      "コンテンツ"
+    ],
+    "Shorts": [
+      "Shorts",
+      "ショート"
+    ],
+    "Stage": [
+      "Stage",
+      "ステージ"
+    ],
+    "Original Contents": [
+      "Original Contents",
+      "オリジナル"
+    ],
+    "Variety": [
+      "Variety",
+      "バラエティ"
+    ],
+    "Cover": [
+      "Cover",
+      "カバー"
+    ],
+    "그룹 전체": [
+      "All groups",
+      "全グループ"
+    ],
+    "오늘": [
+      "Today",
+      "今日"
+    ],
+    "어제": [
+      "Yesterday",
+      "昨日"
+    ],
+    "이전 기록": [
+      "Earlier",
+      "以前"
+    ],
+    "나중에 볼 동영상": [
+      "Watch later",
+      "後で見る"
+    ],
+    "최근 시청 기록": [
+      "Watch history",
+      "再生履歴"
+    ],
+    "최근 기록": [
+      "History",
+      "履歴"
+    ],
+    "업데이트 내역": [
+      "Release notes",
+      "更新履歴"
+    ],
+    "앱 다운로드": [
+      "Download app",
+      "アプリをダウンロード"
+    ],
+    "공통 기능": [
+      "Tools",
+      "ツール"
+    ],
+    "검색": [
+      "Search",
+      "検索"
+    ],
+    "필터": [
+      "Filter",
+      "絞込"
+    ],
+    "제목, 멤버, 시리즈 검색": [
+      "Search by title, member or series",
+      "タイトル・メンバー・シリーズで検索"
+    ],
+    "검색 닫기": [
+      "Close search",
+      "検索を閉じる"
+    ],
+    "검색어 지우기": [
+      "Clear search",
+      "検索語を消去"
+    ],
+    "컨텐츠 분류": [
+      "Categories",
+      "カテゴリー"
+    ],
+    "컨텐츠 제목 검색": [
+      "Search titles",
+      "タイトル検索"
+    ],
+    "라이브 제목 검색": [
+      "Search live titles",
+      "ライブのタイトル検索"
+    ],
+    "콘텐츠 검색": [
+      "Search content",
+      "コンテンツ検索"
+    ],
+    "쇼츠 검색": [
+      "Search Shorts",
+      "ショート検索"
+    ],
+    "유튜브 라이브 검색": [
+      "Search YouTube Live",
+      "YouTubeライブ検索"
+    ],
+    "베리즈 라이브 검색": [
+      "Search Berriz Live",
+      "Berrizライブ検索"
+    ],
+    "차트·수상·M/V 검색": [
+      "Search charts, awards and MVs",
+      "チャート・受賞歴・MV検索"
+    ],
+    "연도": [
+      "Year",
+      "年"
+    ],
+    "연도 선택": [
+      "Select year",
+      "年を選択"
+    ],
+    "전체 연도": [
+      "All years",
+      "全年"
+    ],
+    "월 선택": [
+      "Select month",
+      "月を選択"
+    ],
+    "전체 월": [
+      "All",
+      "全月"
+    ],
+    "재생목록": [
+      "Playlists",
+      "リスト"
+    ],
+    "빠른 재생목록": [
+      "Quick playlists",
+      "クイック再生リスト"
+    ],
+    "정렬": [
+      "Sort",
+      "並び順"
+    ],
+    "최신순": [
+      "Newest",
+      "新しい順"
+    ],
+    "날짜순": [
+      "Oldest",
+      "古い順"
+    ],
+    "필터 해제": [
+      "Clear filter",
+      "絞り込み解除"
+    ],
+    "현재 지정:": [
+      "Selected",
+      "選択中"
+    ],
+    "전체 기록 비우기": [
+      "Clear history",
+      "履歴をすべて削除"
+    ],
+    "기록 비우기": [
+      "Clear list",
+      "リストを空にする"
+    ],
+    "나중에 볼 동영상이 없습니다.": [
+      "Your watch later list is empty.",
+      "後で見る動画はありません。"
+    ],
+    "최근 시청한 영상이 없습니다.": [
+      "No recently watched videos.",
+      "再生履歴はありません。"
+    ],
+    "조건에 맞는 영상이 없습니다.": [
+      "No videos match these filters.",
+      "条件に合う動画はありません。"
+    ],
+    "본 사이트는 비영리를 목적으로 운영하는 팬 페이지입니다. · © STARSHIP Entertainment. All rights reserved.": [
+      "Nonprofit fan site · © STARSHIP Entertainment. All rights reserved.",
+      "非営利のファンサイトです。 · © STARSHIP Entertainment. All rights reserved."
+    ],
+    "맨 위로": [
+      "Back to top",
+      "一番上へ"
+    ],
+    "모바일 하단 메뉴": [
+      "Mobile navigation",
+      "モバイルメニュー"
+    ],
+    "상위 메뉴": [
+      "Main menu",
+      "メインメニュー"
+    ],
+    "필터 닫기": [
+      "Close filters",
+      "フィルターを閉じる"
+    ],
+    "닫기": [
+      "Close",
+      "閉じる"
+    ],
+    "카테고리": [
+      "Category",
+      "カテゴリー"
+    ],
+    "자체 컨텐츠 시리즈": [
+      "Original series",
+      "オリジナルシリーズ"
+    ],
+    "전체 초기화": [
+      "Reset all",
+      "すべてリセット"
+    ],
+    "전체 초기화 ↺": [
+      "Reset all ↺",
+      "すべてリセット ↺"
+    ],
+    "결과 보기": [
+      "Show results",
+      "結果を表示"
+    ],
+    "추가 메뉴": [
+      "More",
+      "その他"
+    ],
+    "영상 메뉴": [
+      "Video menu",
+      "動画メニュー"
+    ],
+    "공지 메뉴": [
+      "Notice menu",
+      "お知らせメニュー"
+    ],
+    "✕ 닫기": [
+      "✕ Close",
+      "✕ 閉じる"
+    ],
+    "나중에 보기에서 삭제": [
+      "Remove from watch later",
+      "後で見るから削除"
+    ],
+    "나중에 보기": [
+      "Watch later",
+      "後で見る"
+    ],
+    "공지 열기": [
+      "Open notice",
+      "お知らせを開く"
+    ],
+    "YouTube에서 열기": [
+      "Open in YouTube",
+      "YouTubeで開く"
+    ],
+    "등록된 상세 설명이 없습니다.": [
+      "No description available.",
+      "説明はありません。"
+    ],
+    "더보기": [
+      "More",
+      "もっと見る"
+    ],
+    "최근 기록에서 삭제": [
+      "Remove from history",
+      "履歴から削除"
+    ],
+    "기록에서 삭제": [
+      "Remove from history",
+      "履歴から削除"
+    ],
+    "플레이어 닫기": [
+      "Close player",
+      "プレーヤーを閉じる"
+    ],
+    "위치 이동": [
+      "Move",
+      "移動"
+    ],
+    "↗ 확대": [
+      "↗ Expand",
+      "↗ 拡大"
+    ],
+    "↘ 작게 보기": [
+      "↘ Minimize",
+      "↘ 縮小"
+    ],
+    "YouTube 원본 설명은 해시태그로만 구성되어 있습니다.": [
+      "The original YouTube description contains only hashtags.",
+      "YouTubeの元の説明はハッシュタグのみです。"
+    ],
+    "간략히": [
+      "Less",
+      "折りたたむ"
+    ],
+    "...더보기": [
+      "...more",
+      "...もっと見る"
+    ],
+    "접기 ▴": [
+      "Less ▴",
+      "折りたたむ ▴"
+    ],
+    "더보기 ▾": [
+      "More ▾",
+      "もっと見る ▾"
+    ],
+    "YouTube에서 보기": [
+      "Watch on YouTube",
+      "YouTubeで見る"
+    ],
+    "원본 영상:": [
+      "Full video",
+      "元の動画"
+    ],
+    "공지": [
+      "Notices",
+      "お知らせ"
+    ],
+    "복사됨 ✓": [
+      "Copied ✓",
+      "コピー済み ✓"
+    ],
+    "본문 복사": [
+      "Copy text",
+      "本文をコピー"
+    ],
+    "YouTube 원문": [
+      "Original on YouTube",
+      "YouTubeの原文"
+    ],
+    "목록으로": [
+      "Back to list",
+      "一覧へ"
+    ],
+    "나중에 볼 동영상 목록을 비울까요?": [
+      "Clear your watch later list?",
+      "後で見るリストを空にしますか？"
+    ],
+    "적용 중인 필터": [
+      "Active filters",
+      "適用中のフィルター"
+    ],
+    "나중에 볼 동영상 필터 해제": [
+      "Clear watch later filter",
+      "後で見るフィルターを解除"
+    ],
+    "정렬, 연도": [
+      "Sort and year",
+      "並び順と年"
+    ],
+    "쇼츠 닫기": [
+      "Close Shorts",
+      "ショートを閉じる"
+    ],
+    "재생 중인 쇼츠": [
+      "Current Short",
+      "再生中のショート"
+    ],
+    "상세 설명": [
+      "Description",
+      "詳細"
+    ],
+    "이전 영상": [
+      "Previous video",
+      "前の動画"
+    ],
+    "다음 영상": [
+      "Next video",
+      "次の動画"
+    ],
+    "재생 중인 영상": [
+      "Now playing",
+      "再生中"
+    ],
+    "기본 화면": [
+      "Default view",
+      "標準表示"
+    ],
+    "대형 화면": [
+      "Wide view",
+      "ワイド表示"
+    ],
+    "‹ 이전 영상": [
+      "‹ Previous",
+      "‹ 前の動画"
+    ],
+    "다음 영상 ›": [
+      "Next ›",
+      "次の動画 ›"
+    ],
+    "나중에 볼 동영상은 현재 브라우저에 자동 저장됩니다": [
+      "Watch later is saved in this browser.",
+      "後で見るリストはこのブラウザに保存されます。"
+    ],
+    "최근 시청 기록은 현재 브라우저에 자동 저장됩니다": [
+      "Watch history is saved in this browser.",
+      "再生履歴はこのブラウザに保存されます。"
+    ],
+    "미리보기 소리 켜기": [
+      "Unmute preview",
+      "プレビューの音声をオン"
+    ],
+    "미리보기 소리 끄기": [
+      "Mute preview",
+      "プレビューをミュート"
+    ],
+    "미리보기 자막 끄기": [
+      "Hide captions",
+      "字幕をオフ"
+    ],
+    "미리보기 자막 켜기": [
+      "Show captions",
+      "字幕をオン"
+    ],
+    "크게 보기": [
+      "Expand",
+      "拡大表示"
+    ],
+    "[⛶ 크게 보기]": [
+      "[⛶ Expand]",
+      "[⛶ 拡大表示]"
+    ],
+    "미리보기 재생 위치": [
+      "Preview position",
+      "プレビュー再生位置"
+    ],
+    "홈으로 이동": [
+      "Go home",
+      "ホームへ"
+    ],
+    "홈으로": [
+      "Home",
+      "ホーム"
+    ],
+    "시청 기록을 모두 삭제할까요?": [
+      "Clear all watch history?",
+      "再生履歴をすべて削除しますか？"
+    ],
+    "최근 기록만 비웁니다. 나중에 볼 동영상, 재생목록과 영상 데이터는 그대로 남습니다.": [
+      "Only your history will be cleared. Watch later, playlists and video data will be kept.",
+      "再生履歴のみ削除します。後で見るリスト、再生リスト、動画データは残ります。"
+    ],
+    "취소": [
+      "Cancel",
+      "キャンセル"
+    ],
+    "삭제": [
+      "Delete",
+      "削除"
+    ],
+    "전체 아카이브 보기": [
+      "Browse all",
+      "すべての動画を見る"
+    ],
+    "페이지": [
+      "Pages",
+      "ページ"
+    ],
+    "이전 페이지": [
+      "Previous page",
+      "前のページ"
+    ],
+    "다음 페이지": [
+      "Next page",
+      "次のページ"
+    ],
+    "이동할 페이지": [
+      "Page number",
+      "ページ番号"
+    ],
+    "이동": [
+      "Go",
+      "移動"
+    ],
+    "전체화면": [
+      "Full screen",
+      "全画面"
+    ],
+    "10초 탐색": [
+      "Seek 10 seconds",
+      "10秒移動"
+    ],
+    "10초 뒤로": [
+      "Back 10 seconds",
+      "10秒戻る"
+    ],
+    "10초 앞으로": [
+      "Forward 10 seconds",
+      "10秒進む"
+    ],
+    "영상을 찾을 수 없습니다.": [
+      "Video not found.",
+      "動画が見つかりません。"
+    ],
+    "영상을 재생할 수 없습니다.": [
+      "Unable to play this video.",
+      "動画を再生できません。"
+    ],
+    "다시 시도": [
+      "Retry",
+      "再試行"
+    ],
+    "재생": [
+      "Play",
+      "再生"
+    ],
+    "일시정지": [
+      "Pause",
+      "一時停止"
+    ],
+    "재생 위치": [
+      "Playback position",
+      "再生位置"
+    ],
+    "업데이트 대기": [
+      "Awaiting update",
+      "更新待ち"
+    ],
+    "업데이트 내역 닫기": [
+      "Close release notes",
+      "更新履歴を閉じる"
+    ],
+    "출시 예정": [
+      "Coming soon",
+      "公開予定"
+    ],
+    "이전 화면으로 돌아가기": [
+      "Go back",
+      "前の画面へ"
+    ],
+    "돌아가기": [
+      "Back",
+      "戻る"
+    ],
+    "IKAHIVE 앱 다운로드": [
+      "Download IKAHIVE",
+      "IKAHIVEをダウンロード"
+    ],
+    "IKAHIVE 앱 아이콘": [
+      "IKAHIVE app icon",
+      "IKAHIVEアプリアイコン"
+    ],
+    "운영 앱": [
+      "Stable release",
+      "正式版"
+    ],
+    "버전": [
+      "Version",
+      "バージョン"
+    ],
+    "준비 중": [
+      "Coming soon",
+      "準備中"
+    ],
+    "업데이트": [
+      "Updated",
+      "更新日"
+    ],
+    "파일 크기": [
+      "File size",
+      "ファイルサイズ"
+    ],
+    "APK 다운로드": [
+      "Download APK",
+      "APKをダウンロード"
+    ],
+    "설치 안내": [
+      "Installation",
+      "インストール方法"
+    ],
+    "Android 기기에서 이 페이지를 엽니다.": [
+      "Open this page on your Android device.",
+      "Android端末でこのページを開きます。"
+    ],
+    "다운로드한 APK를 실행하고 설치를 허용합니다.": [
+      "Open the downloaded APK and allow installation.",
+      "ダウンロードしたAPKを開き、インストールを許可します。"
+    ],
+    "기존 IKAHIVE 앱이 설치되어 있으면 데이터와 설정이 그대로 유지됩니다.": [
+      "Updating IKAHIVE keeps your data and settings.",
+      "既存のアプリを更新してもデータと設定は保持されます。"
+    ],
+    "다운로드는 자동으로 시작되지 않습니다. 아래 다운로드 버튼을 누를 때만 내려받습니다.": [
+      "The download starts only when you tap the download button.",
+      "ダウンロードボタンを押したときだけダウンロードが始まります。"
+    ],
+    "그룹 전용 메뉴": [
+      "Group menu",
+      "グループメニュー"
+    ],
+    "역대 수상 기록": [
+      "Awards history",
+      "受賞歴"
+    ],
+    "선택 조건": [
+      "Filtered",
+      "選択中"
+    ],
+    "통산": [
+      "All-time",
+      "通算"
+    ],
+    "총": [
+      "Total",
+      "合計"
+    ],
+    "관왕 (시상식": [
+      "wins (awards",
+      "冠（授賞式"
+    ],
+    "· 음방 1위": [
+      "· music show wins",
+      "· 音楽番組1位"
+    ],
+    "역대 수상 기록 필터": [
+      "Filter awards",
+      "受賞歴を絞り込む"
+    ],
+    "시상식 수상": [
+      "Awards",
+      "授賞式"
+    ],
+    "음악방송 1위": [
+      "Music show wins",
+      "音楽番組1位"
+    ],
+    "년": [
+      "",
+      "年"
+    ],
+    "시상식": [
+      "Awards",
+      "授賞式"
+    ],
+    "관왕": [
+      " wins",
+      "冠"
+    ],
+    "음악방송": [
+      "Music shows",
+      "音楽番組"
+    ],
+    "시상식 수상 기록": [
+      "Awards history",
+      "授賞式の受賞歴"
+    ],
+    "무대 영상 재생": [
+      "Play performance",
+      "ステージを再生"
+    ],
+    "음악방송 1위 기록": [
+      "Music show wins",
+      "音楽番組1位の記録"
+    ],
+    "1위 -": [
+      "No. 1 –",
+      "1位 -"
+    ],
+    "출처:": [
+      "Source",
+      "出典"
+    ],
+    "1위 무대 영상 재생": [
+      "Play winning stage",
+      "1位のステージを再生"
+    ],
+    "15분": [
+      "15m",
+      "15分"
+    ],
+    "1시간": [
+      "1h",
+      "1時間"
+    ],
+    "6시간": [
+      "6h",
+      "6時間"
+    ],
+    "24시간": [
+      "24h",
+      "24時間"
+    ],
+    "회": [
+      " views",
+      "回"
+    ],
+    "추이 수집 시각이 기록되지 않았습니다.": [
+      "No timestamp available.",
+      "記録時刻がありません。"
+    ],
+    "수집 기록 1건": [
+      "One reading",
+      "記録1件"
+    ],
+    "조회수 변동 없음": [
+      "No change in views",
+      "再生回数の変動なし"
+    ],
+    "순위 변동 없음": [
+      "No change in rank",
+      "順位の変動なし"
+    ],
+    "기간 내 조회수 변화": [
+      "Views over time",
+      "期間内の再生回数の変化"
+    ],
+    "기간 내 순위 변화": [
+      "Rank over time",
+      "期間内の順位の変化"
+    ],
+    "순변동 없음": [
+      "No net change",
+      "増減なし"
+    ],
+    "선택 기록": [
+      "Selected reading",
+      "選択した記録"
+    ],
+    "조회수 꺾은선 그래프": [
+      "Views graph",
+      "再生回数グラフ"
+    ],
+    "순위 꺾은선 그래프": [
+      "Rank graph",
+      "順位グラフ"
+    ],
+    "시각별 기록 탐색": [
+      "Explore by time",
+      "時刻別の記録"
+    ],
+    "건 수집": [
+      " readings",
+      "件収集"
+    ],
+    "· 수집값 기준": [
+      "· recorded values",
+      "· 記録値に基づく"
+    ],
+    "다음 기록부터 추이 표시": [
+      "Trend available after next reading",
+      "次回の記録から推移を表示"
+    ],
+    "연속 수집": [
+      "Continuous",
+      "連続記録"
+    ],
+    "긴 수집 간격 · 중간값 미수집": [
+      "Gap in readings",
+      "記録に空白期間あり"
+    ],
+    "과거 수집 기록": [
+      "Past readings",
+      "過去の記録"
+    ],
+    "현재 순위 미확인": [
+      "Rank unavailable",
+      "現在の順位不明"
+    ],
+    "저장 기록": [
+      "Saved",
+      "保存済み"
+    ],
+    "연결 지연": [
+      "Delayed",
+      "接続遅延"
+    ],
+    "마지막 기록": [
+      "Last reading",
+      "最終記録"
+    ],
+    "최근 수집": [
+      "Latest",
+      "最新"
+    ],
+    "기록 없음": [
+      "No data",
+      "記録なし"
+    ],
+    "뮤비 조회수 추이": [
+      "MV view trends",
+      "MV再生回数の推移"
+    ],
+    "음원 순위 추이": [
+      "Chart trends",
+      "順位の推移"
+    ],
+    "공식 M/V 조회수": [
+      "Official MV views",
+      "公式MV再生回数"
+    ],
+    "음원 차트": [
+      "Music charts",
+      "音楽チャート"
+    ],
+    "YouTube · 앨범별 대표곡": [
+      "YouTube · Tracks by album",
+      "YouTube · アルバム別代表曲"
+    ],
+    "Melon 우선 · 대표곡 순위 추적": [
+      "Featured tracks · Melon first",
+      "代表曲の順位 · Melon優先"
+    ],
+    "음원 플랫폼": [
+      "Music services",
+      "配信サービス"
+    ],
+    "연결 지연 · 수집 기록 없음": [
+      "Delayed · no data",
+      "接続遅延 · 記録なし"
+    ],
+    "기록 불러오는 중…": [
+      "Loading…",
+      "読み込み中…"
+    ],
+    "해당 조건의 순위 기록이 없습니다.": [
+      "No matching rankings.",
+      "該当する順位記録はありません。"
+    ],
+    "미확인": [
+      "Unknown",
+      "未確認"
+    ],
+    "과거 기록": [
+      "Previous",
+      "過去の記録"
+    ],
+    "현재 순위 기록 없음": [
+      "No current rank",
+      "現在の順位なし"
+    ],
+    "직전 기록 대비": [
+      "vs. previous",
+      "前回比"
+    ],
+    "그래프 기간": [
+      "Time range",
+      "表示期間"
+    ],
+    "이 플랫폼에서 확인된 순위 기록이 없습니다.": [
+      "No rankings for this service.",
+      "このサービスの順位記録はありません。"
+    ],
+    "대표 음원": [
+      "Featured",
+      "代表曲"
+    ],
+    "곡": [
+      " tracks",
+      "曲"
+    ],
+    "순위 기록": [
+      "Ranked",
+      "順位あり"
+    ],
+    "대표곡 내 순위": [
+      "Featured rank",
+      "代表曲内順位"
+    ],
+    "차트 순위": [
+      "Rank",
+      "順位"
+    ],
+    "· 곡명": [
+      "· Track",
+      "· 曲名"
+    ],
+    "누적 조회수": [
+      "Total views",
+      "累計再生回数"
+    ],
+    "현재 순위": [
+      "Now",
+      "現在の順位"
+    ],
+    "증감": [
+      "Change",
+      "増減"
+    ],
+    "대표 M/V 순위": [
+      "Featured MVs",
+      "代表MV順位"
+    ],
+    "대표 음원 순위": [
+      "Featured tracks",
+      "代表曲順位"
+    ],
+    "과거": [
+      "Past",
+      "過去"
+    ],
+    "순위 기록 없음": [
+      "Unranked",
+      "順位なし"
+    ],
+    "시각 미기록": [
+      "Time unknown",
+      "時刻不明"
+    ],
+    "· 저장": [
+      "· saved",
+      "· 保存"
+    ],
+    "월": [
+      "",
+      "月"
+    ],
+    "총 {n}개": [
+      "Total {n}",
+      "全{n}件"
+    ],
+    "{n}페이지": [
+      "Page {n}",
+      "{n}ページ"
+    ],
+    "{n} 필터 해제": [
+      "Remove filter · {n}",
+      "{n}の絞り込みを解除"
+    ],
+    "{n} 재생목록 영상만 보기": [
+      "Only show {n} videos",
+      "{n}の動画のみ表示"
+    ],
+    "{n}편 · 마지막 자동 업데이트": [
+      "{n} videos · Last sync",
+      "{n}本 · 最終更新"
+    ],
+    "콘텐츠 및 데이터": [
+      "Content and data",
+      "コンテンツとデータ"
+    ],
+    "신규 기능": [
+      "New features",
+      "新機能"
+    ],
+    "안정성 개선": [
+      "Stability",
+      "安定性の改善"
+    ],
+    "화면 및 사용성": [
+      "Interface",
+      "画面と操作性"
+    ],
+    "시청 환경": [
+      "Playback",
+      "視聴環境"
+    ],
+    "자동 수집 및 동기화": [
+      "Collection and sync",
+      "自動収集と同期"
+    ],
+    "연도와 재생목록 선택 오류를 수정했습니다.": [
+      "Fixed year and playlist selection.",
+      "年と再生リストの選択を修正しました。"
+    ],
+    "앱 실행 중에도 운영 사이트의 새 콘텐츠를 자동 확인하고, 변경된 데이터만 갱신합니다.": [
+      "The app checks for new content and updates changed data only.",
+      "起動中も新着を確認し、変更されたデータのみ更新します。"
+    ],
+    "재생 중 데이터가 갱신되어도 현재 영상과 재생 위치를 유지합니다.": [
+      "Updates preserve your video and playback position.",
+      "更新時も動画と再生位置を保持します。"
+    ],
+    "가로 화면에서 영상 비율과 재생 조작 영역을 안정적으로 유지합니다.": [
+      "Improved landscape video sizing and controls.",
+      "横画面での動画比率と操作部を安定させました。"
+    ],
+    "기존에 설치한 앱을 지우지 않고 그대로 덮어 설치할 수 있습니다.": [
+      "Install over your existing app without uninstalling.",
+      "既存アプリを削除せず上書きできます。"
+    ],
+    "베리즈 라이브는 운영 채널 아카이브만 표시됩니다.": [
+      "Only the archive channel’s Berriz replays are shown.",
+      "Berrizライブは運営チャンネルのアーカイブのみ表示します。"
+    ],
+    "다른 채널의 베리즈 전체·자막·편집·분할·쇼츠 버전은 모든 목록에서 제외됩니다.": [
+      "All lists exclude Berriz reuploads from other channels, including subtitled versions, edits, parts and Shorts.",
+      "他チャンネルのBerriz動画は字幕版・編集版・分割版・ショートも含め一覧から除外します。"
+    ],
+    "채널: {n}": [
+      "Channel · {n}",
+      "チャンネル · {n}"
+    ],
+    "운영 채널 이외의 베리즈 다시 보기와 편집 영상은 모든 목록에서 제외합니다.": [
+      "Only Berriz replays and edits from the archive channel are listed.",
+      "運営チャンネル以外のBerrizの再配信・編集動画を除外しました。"
+    ],
+    "기존 수록 영상에도 동일한 출처 검증 기준을 적용했습니다.": [
+      "Existing videos now follow the same source checks.",
+      "既存の動画にも同じ配信元確認ルールを適用しました。"
+    ],
+    "기획사 채널과 이름만 겹치는 채널은 근거로 보지 않아 몬스타엑스·엔하이픈 영상이 목록에서 빠졌습니다.": [
+      "Agency or name matches alone no longer qualify. Unrelated MONSTA X and ENHYPEN videos were removed.",
+      "事務所や名前の一致だけでは登録せず、無関係なMONSTA X・ENHYPENの動画を除外しました。"
+    ],
+    "공식 다운로드 페이지에서 최신 정식 Android 1.0.0을 내려받을 수 있습니다.": [
+      "Android 1.0.0 is available on the official download page.",
+      "公式ダウンロードページでAndroid版1.0.0を公開しました。"
+    ],
+    "PC와 모바일 웹, Android에 동일한 베리즈 출처 제한을 적용했습니다.": [
+      "Desktop, mobile web and Android use the same Berriz source policy.",
+      "PC・モバイルウェブ・AndroidでBerrizの配信元制限を統一しました。"
+    ],
+    "일반 콘텐츠와 같은 영상 설명란을 표시하고, 원본에 본문 없이 해시태그만 있으면 그 사실을 함께 알립니다.": [
+      "Berriz pages show descriptions and indicate when the original contains only hashtags.",
+      "Berrizにも説明欄を追加し、ハッシュタグのみの場合はその旨を表示します。"
+    ],
+    "원본 설명과 공식 계정 멘션, 외부 링크를 함께 보여 줍니다.": [
+      "Descriptions include original text, official mentions and links.",
+      "説明欄に原文、公式アカウントへのメンション、リンクを表示します。"
+    ],
+    "접힌 상태에서는 원본 해시태그를 최대 4개만 보여 주어 읽기 쉽게 했습니다.": [
+      "Collapsed descriptions show up to four original hashtags.",
+      "折りたたみ時は元のハッシュタグを最大4件表示します。"
+    ],
+    "본문과 해시태그가 한 번에 펼쳐지고 접혀 설명이 잘리지 않습니다.": [
+      "Expand and collapse the text and hashtags together.",
+      "本文とハッシュタグをまとめて展開・折りたためます。"
+    ],
+    "공연·공식 분류를 Stage·Variety로 합치고, 연도별 과거 재생목록 줄을 없애 분류를 여섯 개로 통일했습니다.": [
+      "Categories were consolidated into six, including Stage and Variety. Old annual playlist rows were removed.",
+      "StageとVarietyを含む6分類に整理し、過去の年別リスト行を削除しました。"
+    ],
+    "나중에 볼 동영상·최근 시청 기록·업데이트 내역·앱 다운로드를 같은 순서로 제공합니다.": [
+      "Watch later, history, release notes and app download now appear in a consistent order.",
+      "後で見る、履歴、更新履歴、アプリの順にアイコンを統一しました。"
+    ],
+    "자체 좋아요와 공유 기능을 모든 화면에서 없앴습니다.": [
+      "Removed built-in like and share actions.",
+      "独自のいいね・共有機能を削除しました。"
+    ],
+    "상시 노출되던 자체 YouTube 보기 버튼을 모든 화면에서 없앴습니다.": [
+      "Removed the permanent YouTube button.",
+      "常時表示のYouTubeボタンを削除しました。"
+    ],
+    "목록 위쪽에 총 건수를 한 번만 표시합니다.": [
+      "The list total appears once at the top.",
+      "件数はリスト上部に一度だけ表示します。"
+    ],
+    "한 페이지에서 Android 앱 안내를 확인할 수 있습니다.": [
+      "Android download details are on one page.",
+      "Androidアプリの案内を1ページにまとめました。"
+    ],
+    "모든 화면이 같은 이력을 보여 주고 실제 배포된 변경만 정리합니다.": [
+      "All screens share one history of shipped changes.",
+      "公開済みの変更履歴を全画面で統一しました。"
+    ],
+    "PC·모바일·Android 모두 All·Stage·Original Contents·Variety·MV·Cover를 같은 순서와 같은 이름으로 보여 줍니다.": [
+      "All platforms use All, Stage, Original Contents, Variety, MV and Cover in the same order.",
+      "全環境でAll、Stage、Original Contents、Variety、MV、Coverの順に統一しました。"
+    ],
+    "자체 댓글 영역을 없애고 영상 설명 중심으로 화면을 구성했습니다.": [
+      "Removed the comment area to give descriptions more space.",
+      "コメント欄を削除し、動画説明を中心にしました。"
+    ],
+    "중복되던 상단 탭 메뉴를 없애고 하단 메뉴 하나만 남겼습니다.": [
+      "Removed duplicate top tabs on mobile.",
+      "重複した上部タブを削除しました。"
+    ],
+    "상단 아이콘과 분류 버튼을 한 줄로 정리해 목록이 더 위에서 시작합니다.": [
+      "Adjusted spacing for mobile icons and categories.",
+      "モバイルのアイコンと分類ボタンの間隔を調整しました。"
+    ],
+    "업로드 날짜와 실제 재생 시간을 정확하게 표시합니다.": [
+      "Videos show upload date and actual duration.",
+      "投稿日と実際の再生時間を表示します。"
+    ],
+    "확인된 관련 전체 영상으로 가는 길을 제공합니다.": [
+      "Shorts link to verified full videos when available.",
+      "確認できたショートに元動画へのリンクを追加しました。"
+    ],
+    "재생 버튼과 진행 바를 YouTube 기본 컨트롤로 통일했습니다.": [
+      "Shorts use YouTube playback controls and timeline.",
+      "ショートの再生操作と進行バーをYouTube標準に統一しました。"
+    ],
+    "재생이 막히면 다시 시도할 수 있고 복구 가능한 오류에서는 YouTube 원본으로 이동합니다.": [
+      "Retry playback or open YouTube for supported errors.",
+      "再生エラー時に再試行でき、一部のエラーではYouTubeに移動できます。"
+    ],
+    "Contents·Shorts·YouTube Live·Berriz Live·Chart & Awards 다섯 메뉴로 정리했습니다.": [
+      "Navigation now has five tabs including Chart & Awards.",
+      "Chart & Awardsを含む5つのタブに整理しました。"
+    ],
+    "Melon·YouTube Music·Spotify 순위와 공식 뮤직비디오 조회수를 한 화면에 모았습니다.": [
+      "View Melon, YouTube Music and Spotify rankings alongside official MV views.",
+      "各音楽サービスの順位と公式MV再生回数をまとめて表示します。"
+    ],
+    "IVE와 KiiiKiii를 함께 보는 ALL 선택을 추가했습니다.": [
+      "Select ALL to see IVE and KiiiKiii together.",
+      "ALLでIVEとKiiiKiiiをまとめて表示できます。"
+    ],
+    "일반 영상을 넓게 보는 화면을 제공하고 선택을 기억합니다.": [
+      "Wide view for regular videos remembers your choice.",
+      "通常動画のワイド表示設定を記憶します。"
+    ],
+    "영상을 클릭한 뒤 방향키로 앞뒤 이동이 가능합니다.": [
+      "Click the video to seek with arrow keys.",
+      "動画をクリックして矢印キーで移動できます。"
+    ],
+    "YouTube 공식 전체 화면으로 재생합니다.": [
+      "Use YouTube’s native fullscreen mode.",
+      "YouTube標準の全画面表示を使えます。"
+    ],
+    "세로형 화면과 아이콘형 10초 이동 버튼을 제공합니다.": [
+      "Shorts keep a portrait layout and 10-second seek icons.",
+      "ショートは縦型表示と10秒移動アイコンに対応します。"
+    ],
+    "원본 영상은 YouTube에서 열립니다.": [
+      "Open the full video on YouTube.",
+      "元動画をYouTubeで開けます。"
+    ],
+    "연도·월 필터와 페이지 번호 이동을 제공합니다.": [
+      "Filter by year and month or jump to a page.",
+      "年月の絞り込みとページ移動に対応しました。"
+    ],
+    "영상을 본 뒤 보던 목록과 위치로 돌아옵니다.": [
+      "Return to your previous list and scroll position.",
+      "視聴前の一覧とスクロール位置に戻れます。"
+    ],
+    "멤버별 재생목록으로 원하는 무대를 이어서 봅니다.": [
+      "Browse performances by member playlist.",
+      "メンバー別のリストでステージを探せます。"
+    ],
+    "원본 설명에 있던 해시태그를 빠짐없이 다시 표시합니다.": [
+      "Restored original description hashtags.",
+      "元の説明欄のハッシュタグを復元しました。"
+    ],
+    "수집에서 빠졌던 무대와 공지 영상을 다시 찾아 목록에 더했습니다.": [
+      "Recovered missing performances and announcements.",
+      "未収録のステージと告知動画を追加しました。"
+    ],
+    "이전·다음 영상과 화면 전환 버튼을 한곳에 모았습니다.": [
+      "Grouped video navigation and view controls.",
+      "前後の動画と表示切替の操作をまとめました。"
+    ],
+    "쇼츠는 세로형 시청 화면을 유지합니다.": [
+      "Shorts retain their portrait layout.",
+      "ショートの縦型表示を維持します。"
+    ],
+    "모바일 화면에 맞춰 재생 화면과 메뉴를 간결하게 정리했습니다.": [
+      "Adjusted playback and controls for phones.",
+      "スマホ向けに再生画面と操作部を調整しました。"
+    ],
+    "음원 순위와 뮤직비디오 조회수 변화를 시간대별로 확인합니다.": [
+      "Track chart rankings and MV views over time.",
+      "音源順位とMV再生回数の推移を確認できます。"
+    ],
+    "최근 시청 기록을 날짜별로 묶어 보여 줍니다.": [
+      "History is grouped by date.",
+      "再生履歴を日付別に表示します。"
+    ],
+    "화면 크기에 맞춰 재생 화면과 목록을 재배치했습니다.": [
+      "Player and list adapt to the screen size.",
+      "画面に合わせてプレーヤーと一覧を調整します。"
+    ],
+    "다른 목록을 보면서도 재생을 이어 갑니다.": [
+      "Keep watching while browsing other lists.",
+      "別の一覧を見ながら再生を続けられます。"
+    ],
+    "수집 경로에 장애가 생기면 대체 경로로 이어서 수집합니다.": [
+      "If a collection source fails, another takes over.",
+      "収集経路に障害があれば別の経路に切り替えます。"
+    ],
+    "중복 콘텐츠와 누락된 정보를 점검합니다.": [
+      "Check for duplicates and missing data.",
+      "重複や情報の欠落を確認します。"
+    ],
+    "화면 비율에 맞춰 영상 크기를 조정합니다.": [
+      "Video size adapts to the screen ratio.",
+      "画面比率に合わせて動画サイズを調整します。"
+    ],
+    "목록을 넘겨도 재생이 끊기지 않습니다.": [
+      "Playback continues between list pages.",
+      "一覧のページを移動しても再生を続けます。"
+    ],
+    "방향키로 영상을 앞뒤로 이동합니다.": [
+      "Seek with the arrow keys.",
+      "矢印キーで前後に移動できます。"
+    ],
+    "Contents·YouTube Live·Berriz Live 세 탭을 같은 방식으로 사용합니다.": [
+      "Contents, YouTube Live and Berriz Live share the same navigation.",
+      "Contents、YouTube Live、Berriz Liveの操作を統一しました。"
+    ],
+    "IVE와 KiiiKiii 멤버별로 콘텐츠를 골라 봅니다.": [
+      "Filter IVE and KiiiKiii videos by member.",
+      "IVEとKiiiKiiiの動画をメンバー別に絞り込めます。"
+    ],
+    "제목·멤버·키워드로 원하는 영상을 찾습니다.": [
+      "Search by title, member or keyword.",
+      "タイトル・メンバー・キーワードで検索できます。"
+    ],
+    "목록에서 영상을 빠르게 알아볼 수 있게 정리했습니다.": [
+      "Updated thumbnails for easier browsing.",
+      "一覧で見分けやすいようサムネイルを整理しました。"
+    ],
+    "IVE와 KiiiKiii의 공식 콘텐츠를 한곳에서 봅니다.": [
+      "Find official IVE and KiiiKiii content in one place.",
+      "IVEとKiiiKiiiの公式コンテンツを一か所にまとめました。"
+    ],
+    "Berriz 라이브 다시 보기를 모아 제공합니다.": [
+      "Browse Berriz Live replays.",
+      "Berrizライブのアーカイブをまとめました。"
+    ],
+    "새 영상을 자동으로 확인해 목록에 더합니다.": [
+      "New videos are detected and added automatically.",
+      "新しい動画を自動で確認し追加します。"
+    ],
+    "2026.12.26 IKAHIVE 1.0.0 정식 공개 및 안정성 개선": [
+      "2026.12.26 IKAHIVE 1.0.0 launch and stability",
+      "2026.12.26 IKAHIVE 1.0.0公開と安定性の改善"
+    ],
+    "2026.12.25 상세 화면과 설명란 개선": [
+      "2026.12.25 Video details and descriptions",
+      "2026.12.25 詳細画面と説明欄"
+    ],
+    "2026.12.24 시청 화면과 재생 안정성": [
+      "2026.12.24 Playback and stability",
+      "2026.12.24 再生画面と安定性"
+    ],
+    "2026.12.23 아카이브 탐색과 설명 카드": [
+      "2026.12.23 Browsing and descriptions",
+      "2026.12.23 一覧と説明カード"
+    ],
+    "2026.12.22 차트 추이와 자동 수집": [
+      "2026.12.22 Charts and automatic collection",
+      "2026.12.22 チャート推移と自動収集"
+    ],
+    "2026.12.21 모바일 재생 환경과 키보드 이동": [
+      "2026.12.21 Mobile playback and keyboard controls",
+      "2026.12.21 モバイル再生とキー操作"
+    ],
+    "2026.12.20 아카이브 탐색 기반 정리": [
+      "2026.12.20 Archive navigation",
+      "2026.12.20 アーカイブの閲覧"
+    ],
+    "2026.12.19 IKAHIVE 아카이브 공개": [
+      "2026.12.19 Archive launch",
+      "2026.12.19 アーカイブ公開"
+    ],
+    "이카이브": [
+      "IKAHIVE",
+      "イカイブ"
+    ],
+    "검색 실행": [
+      "Search",
+      "検索実行"
+    ],
+    "영상 연도": [
+      "Video year",
+      "動画の年"
+    ],
+    "전체 재생목록": [
+      "All playlists",
+      "すべての再生リスト"
+    ],
+    "재생목록 검색": [
+      "Search playlists",
+      "再生リスト検索"
+    ],
+    "필터 · 정렬": [
+      "Filters · Sort",
+      "絞込・並び順"
+    ],
+    "오래된순": [
+      "Oldest",
+      "古い順"
+    ],
+    "키워드": [
+      "Keywords",
+      "キーワード"
+    ],
+    "‹ 이전": [
+      "‹ Previous",
+      "‹ 前へ"
+    ],
+    "다음 ›": [
+      "Next ›",
+      "次へ ›"
+    ],
+    "최근 시청": [
+      "Watch history",
+      "再生履歴"
+    ],
+    "보관함": [
+      "Library",
+      "ライブラリ"
+    ],
+    "최근 시청 기록 전체 삭제": [
+      "Clear watch history",
+      "再生履歴をすべて削除"
+    ],
+    "데이터 동기화": [
+      "Data sync",
+      "データ同期"
+    ],
+    "원격 데이터 지금 확인": [
+      "Check for new content",
+      "最新データを確認"
+    ],
+    "연동된 콘텐츠 없음": [
+      "No content available",
+      "コンテンツがありません"
+    ],
+    "검색 결과가 없습니다. 다른 검색어나 범위를 선택해 주세요.": [
+      "No results. Try another search or scope.",
+      "検索結果がありません。別の検索語や範囲を選択してください。"
+    ],
+    "아직 저장된 항목이 없습니다.": [
+      "Nothing saved yet.",
+      "保存された項目がありません。"
+    ],
+    "검색 범위 변경": [
+      "Change search scope",
+      "検索範囲を変更"
+    ],
+    "검색 범위": [
+      "Search scope",
+      "検索範囲"
+    ],
+    "통합 검색": [
+      "Unified search",
+      "統合検索"
+    ],
+    "일치하는 결과 없음": [
+      "No matching results",
+      "一致する結果がありません"
+    ],
+    "설명 더보기": [
+      "Show description",
+      "説明を表示"
+    ],
+    "설명 접기": [
+      "Collapse description",
+      "説明を閉じる"
+    ],
+    "접기": [
+      "Collapse",
+      "閉じる"
+    ],
+    "영상 키워드": [
+      "Video keywords",
+      "動画キーワード"
+    ],
+    "영상 보기": [
+      "Watch video",
+      "動画を見る"
+    ],
+    "음원": [
+      "Music charts",
+      "音源チャート"
+    ],
+    "수상": [
+      "Awards",
+      "受賞"
+    ],
+    "뒤로": [
+      "Back",
+      "戻る"
+    ],
+    "확인": [
+      "OK",
+      "確認"
+    ]
+  },
+  "terms": [
+    [
+      "아이브",
+      "IVE",
+      "アイヴ"
+    ],
+    [
+      "키키",
+      "KiiiKiii",
+      "キキ"
+    ],
+    [
+      "아이즈원",
+      "IZ*ONE",
+      "アイズワン"
+    ],
+    [
+      "안유진",
+      "Yujin",
+      "ユジン",
+      "An Yujin",
+      "Ahn Yujin",
+      "ユジン",
+      "アン・ユジン",
+      "유진"
+    ],
+    [
+      "장원영",
+      "Wonyoung",
+      "ウォニョン",
+      "Jang Wonyoung",
+      "チャン・ウォニョン",
+      "원영"
+    ],
+    [
+      "가을",
+      "Gaeul",
+      "ガウル"
+    ],
+    [
+      "레이",
+      "Rei",
+      "レイ"
+    ],
+    [
+      "리즈",
+      "Liz",
+      "リズ"
+    ],
+    [
+      "이서",
+      "Leeseo",
+      "イソ"
+    ],
+    [
+      "지유",
+      "Jiyu",
+      "ジユ"
+    ],
+    [
+      "이솔",
+      "Leesol",
+      "イソル"
+    ],
+    [
+      "수이",
+      "Sui",
+      "スイ"
+    ],
+    [
+      "하음",
+      "Haum",
+      "ハウム"
+    ],
+    [
+      "키야",
+      "Kya",
+      "キヤ"
+    ],
+    [
+      "다이브",
+      "DIVE",
+      "ダイヴ"
+    ],
+    [
+      "티키",
+      "TiiiKiii",
+      "ティキ"
+    ],
+    [
+      "스타쉽",
+      "STARSHIP",
+      "スターシップ"
+    ],
+    [
+      "직캠",
+      "FanCam",
+      "推しカメラ",
+      "チッケム",
+      "직캠영상"
+    ],
+    [
+      "얼빡직캠",
+      "Close-up FanCam",
+      "アップチッケム"
+    ],
+    [
+      "안방1열 직캠",
+      "Front Row FanCam",
+      "最前列チッケム"
+    ],
+    [
+      "안방1열",
+      "Front Row",
+      "最前列"
+    ],
+    [
+      "음중직캠",
+      "Music Core FanCam",
+      "音楽中心チッケム"
+    ],
+    [
+      "최애직캠",
+      "Bias FanCam",
+      "推しチッケム"
+    ],
+    [
+      "입덕직캠",
+      "FanCam",
+      "入門チッケム"
+    ],
+    [
+      "쇼챔직캠",
+      "Show Champion FanCam",
+      "ショーチャンピオンチッケム"
+    ],
+    [
+      "MPD직캠",
+      "MPD FanCam",
+      "MPDチッケム"
+    ],
+    [
+      "페이스캠",
+      "FaceCam",
+      "フェイスカム"
+    ],
+    [
+      "풀캠",
+      "FullCam",
+      "フルカム"
+    ],
+    [
+      "항공캠",
+      "Aerial Cam",
+      "俯瞰カメラ"
+    ],
+    [
+      "세로직캠",
+      "Vertical FanCam",
+      "縦型チッケム"
+    ],
+    [
+      "고화질",
+      "HD",
+      "高画質"
+    ],
+    [
+      "뮤직뱅크",
+      "Music Bank",
+      "ミュージックバンク",
+      "뮤뱅"
+    ],
+    [
+      "엠카운트다운",
+      "M Countdown",
+      "エムカウントダウン",
+      "엠카"
+    ],
+    [
+      "쇼! 음악중심",
+      "Show! Music Core",
+      "ショー！音楽中心",
+      "쇼!음악중심"
+    ],
+    [
+      "음악중심",
+      "Music Core",
+      "音楽中心",
+      "음중"
+    ],
+    [
+      "인기가요",
+      "Inkigayo",
+      "人気歌謡"
+    ],
+    [
+      "쇼챔피언",
+      "Show Champion",
+      "ショーチャンピオン",
+      "쇼 챔피언"
+    ],
+    [
+      "더 쇼",
+      "The Show",
+      "ザ・ショー",
+      "더쇼"
+    ],
+    [
+      "예능연구소",
+      "MBC Entertainment Lab",
+      "MBC芸能研究所"
+    ],
+    [
+      "가요대전",
+      "Gayo Daejeon",
+      "歌謡大典"
+    ],
+    [
+      "가요대축제",
+      "Song Festival",
+      "歌謡祭"
+    ],
+    [
+      "가요대제전",
+      "Gayo Daejejeon",
+      "歌謡大祭典"
+    ],
+    [
+      "멜론뮤직어워드",
+      "Melon Music Awards",
+      "メロンミュージックアワード"
+    ],
+    [
+      "시상식",
+      "Awards ceremony",
+      "授賞式"
+    ],
+    [
+      "음악방송",
+      "Music Show",
+      "音楽番組",
+      "음방",
+      "Music Shows"
+    ],
+    [
+      "출근길",
+      "Arrival",
+      "出勤風景",
+      "出勤"
+    ],
+    [
+      "퇴근길",
+      "Leaving work",
+      "退勤風景"
+    ],
+    [
+      "공항패션",
+      "Airport fashion",
+      "空港ファッション"
+    ],
+    [
+      "공항",
+      "Airport",
+      "空港"
+    ],
+    [
+      "입국",
+      "Arrival in Korea",
+      "入国"
+    ],
+    [
+      "출국",
+      "Departure",
+      "出国"
+    ],
+    [
+      "무대",
+      "Stage",
+      "ステージ"
+    ],
+    [
+      "컴백",
+      "Comeback",
+      "カムバック"
+    ],
+    [
+      "비하인드",
+      "Behind the Scenes",
+      "舞台裏",
+      "ビハインド"
+    ],
+    [
+      "메이킹",
+      "Making Of",
+      "メイキング"
+    ],
+    [
+      "라이브",
+      "Live",
+      "ライブ",
+      "라방"
+    ],
+    [
+      "베리즈",
+      "Berriz",
+      "ベリーズ"
+    ],
+    [
+      "다시보기",
+      "Replay",
+      "見逃し配信",
+      "다시 보기"
+    ],
+    [
+      "인터뷰",
+      "Interview",
+      "インタビュー"
+    ],
+    [
+      "안무",
+      "Choreography",
+      "振付"
+    ],
+    [
+      "안무 연습",
+      "Dance Practice",
+      "ダンス練習",
+      "안무영상"
+    ],
+    [
+      "챌린지",
+      "Challenge",
+      "チャレンジ"
+    ],
+    [
+      "커버",
+      "Cover",
+      "カバー"
+    ],
+    [
+      "뮤직비디오",
+      "Music Video",
+      "ミュージックビデオ",
+      "뮤비"
+    ],
+    [
+      "예능",
+      "Variety",
+      "バラエティ",
+      "variety shows"
+    ],
+    [
+      "콘서트",
+      "Concert",
+      "コンサート"
+    ],
+    [
+      "팬미팅",
+      "Fan Meeting",
+      "ファンミーティング"
+    ],
+    [
+      "팬사인회",
+      "Fansign",
+      "サイン会"
+    ],
+    [
+      "팬콘",
+      "Fan Concert",
+      "ファンコンサート"
+    ],
+    [
+      "라디오",
+      "Radio",
+      "ラジオ",
+      "radio shows"
+    ],
+    [
+      "행사",
+      "Event",
+      "イベント",
+      "event shows"
+    ],
+    [
+      "페스티벌",
+      "Festival",
+      "フェスティバル"
+    ],
+    [
+      "쇼케이스",
+      "Showcase",
+      "ショーケース"
+    ],
+    [
+      "브이로그",
+      "Vlog",
+      "Vlog"
+    ],
+    [
+      "화보",
+      "Photo shoot",
+      "グラビア"
+    ],
+    [
+      "생일",
+      "Birthday",
+      "誕生日"
+    ],
+    [
+      "데뷔 전",
+      "Pre-Debut",
+      "デビュー前",
+      "프리데뷔",
+      "데뷔전"
+    ],
+    [
+      "데뷔",
+      "Debut",
+      "デビュー"
+    ],
+    [
+      "원곡",
+      "Original song",
+      "原曲"
+    ],
+    [
+      "공식",
+      "Official",
+      "公式"
+    ],
+    [
+      "예고",
+      "Preview",
+      "予告"
+    ],
+    [
+      "방송",
+      "Broadcast",
+      "放送"
+    ],
+    [
+      "공개",
+      "Reveal",
+      "公開"
+    ],
+    [
+      "모음",
+      "Compilation",
+      "まとめ"
+    ],
+    [
+      "앙코르",
+      "Encore",
+      "アンコール"
+    ],
+    [
+      "1위",
+      "No. 1",
+      "1位"
+    ],
+    [
+      "수상소감",
+      "Acceptance speech",
+      "受賞コメント"
+    ],
+    [
+      "음악",
+      "Music",
+      "音楽"
+    ],
+    [
+      "가수",
+      "Singer",
+      "歌手"
+    ],
+    [
+      "아이돌",
+      "Idol",
+      "アイドル"
+    ],
+    [
+      "케이팝",
+      "K-pop",
+      "Kポップ"
+    ],
+    [
+      "크리스마스",
+      "Christmas",
+      "クリスマス"
+    ],
+    [
+      "크리스마스이브",
+      "Christmas Eve",
+      "クリスマスイブ"
+    ],
+    [
+      "뿅뿅지구오락실",
+      "Earth Arcade",
+      "地球娯楽室",
+      "지구오락실",
+      "지락실"
+    ],
+    [
+      "뿅뿅지구오락실2",
+      "Earth Arcade 2",
+      "地球娯楽室2"
+    ],
+    [
+      "뿅뿅지구오락실3",
+      "Earth Arcade 3",
+      "地球娯楽室3"
+    ],
+    [
+      "아는 형님",
+      "Knowing Bros",
+      "知ってるお兄さん",
+      "아는형님"
+    ],
+    [
+      "놀라운토요일",
+      "Amazing Saturday",
+      "驚きの土曜日",
+      "놀토",
+      "놀라운 토요일"
+    ],
+    [
+      "주간아이돌",
+      "Weekly Idol",
+      "週刊アイドル"
+    ],
+    [
+      "더시즌즈",
+      "The Seasons",
+      "ザ・シーズンズ"
+    ],
+    [
+      "리무진서비스",
+      "Lee Mujin Service",
+      "リムジンサービス",
+      "리무진 서비스"
+    ],
+    [
+      "우주떡집",
+      "Space Rice Cake Shop",
+      "宇宙餅店"
+    ],
+    [
+      "에너지 캠",
+      "ENOZI Cam",
+      "ENOZI Cam"
+    ],
+    [
+      "가을의 온도",
+      "GAEUL MOOD",
+      "ガウルの温度"
+    ],
+    [
+      "따라해볼레이",
+      "Follow REI",
+      "レイについていこう"
+    ],
+    [
+      "키키팡팡",
+      "KiiiKiii Pang Pang",
+      "キキパンパン"
+    ],
+    [
+      "티키타카",
+      "Tiki Taka",
+      "ティキタカ"
+    ],
+    [
+      "앜아이브",
+      "ARCHIVE",
+      "アーカイヴ"
+    ],
+    [
+      "알아이브",
+      "ALIVE",
+      "アライヴ"
+    ],
+    [
+      "무엇이든 해줄지니 - 비서진",
+      "My Genie Secretary",
+      "何でも叶える秘書ジン"
+    ],
+    [
+      "가요버스",
+      "Gayo Bus",
+      "歌謡バス"
+    ],
+    [
+      "역대 가요대전 무대 모아보기",
+      "Gayo Daejeon Stage Collection",
+      "歴代歌謡大典ステージ集"
+    ],
+    [
+      "이영지",
+      "Lee Young Ji",
+      "イ・ヨンジ"
+    ],
+    [
+      "이은지",
+      "Lee Eun Ji",
+      "イ・ウンジ"
+    ],
+    [
+      "미미",
+      "Mimi",
+      "ミミ"
+    ],
+    [
+      "유료광고포함",
+      "Paid Promotion",
+      "広告を含む"
+    ],
+    [
+      "티빙에서스트리밍",
+      "Stream on TVING",
+      "TVINGで配信",
+      "스트리밍은TVING"
+    ],
+    [
+      "404_뉴에라",
+      "404_NewEra",
+      "404_NewEra"
+    ],
+    [
+      "아돌라캠",
+      "Idol Radio Cam",
+      "アイドルラジオカム"
+    ],
+    [
+      "퍼포먼스",
+      "Performance",
+      "パフォーマンス"
+    ],
+    [
+      "댄스",
+      "Dance",
+      "ダンス"
+    ],
+    [
+      "메들리",
+      "Medley",
+      "メドレー"
+    ],
+    [
+      "음중풀캠",
+      "Music Core FullCam",
+      "音楽中心フルカム"
+    ],
+    [
+      "주간아",
+      "Weekly Idol",
+      "週刊アイドル"
+    ],
+    [
+      "더 시즌즈",
+      "The Seasons",
+      "ザ・シーズンズ"
+    ],
+    [
+      "응원법",
+      "Fan Chant",
+      "応援方法"
+    ],
+    [
+      "앵콜",
+      "Encore",
+      "アンコール"
+    ],
+    [
+      "골든디스크",
+      "Golden Disc Awards",
+      "ゴールデンディスク"
+    ],
+    [
+      "하이라이트",
+      "Highlights",
+      "ハイライト"
+    ],
+    [
+      "출장십오야",
+      "The Game Caterers",
+      "出張十五夜"
+    ],
+    [
+      "선공개",
+      "Sneak Peek",
+      "先行公開"
+    ],
+    [
+      "단독샷캠",
+      "Solo Cam",
+      "ソロカメラ"
+    ],
+    [
+      "단독샷",
+      "Solo Shot",
+      "ソロショット"
+    ],
+    [
+      "별도녹화",
+      "Separate Recording",
+      "別収録"
+    ],
+    [
+      "스페셜",
+      "Special",
+      "スペシャル"
+    ],
+    [
+      "모먼트",
+      "Moment",
+      "モーメント"
+    ],
+    [
+      "티저",
+      "Teaser",
+      "ティーザー"
+    ],
+    [
+      "글로벌페스티벌",
+      "Global Festival",
+      "グローバルフェスティバル"
+    ],
+    [
+      "잇츠라이브",
+      "It’s Live",
+      "イッツライブ"
+    ],
+    [
+      "아형",
+      "Knowing Bros",
+      "知ってるお兄さん"
+    ],
+    [
+      "엔믹스",
+      "NMIXX",
+      "エンミックス"
+    ],
+    [
+      "하츠투하츠",
+      "Hearts2Hearts",
+      "ハーツトゥハーツ"
+    ],
+    [
+      "퀴즈",
+      "Quiz",
+      "クイズ"
+    ],
+    [
+      "시구",
+      "First Pitch",
+      "始球式"
+    ],
+    [
+      "레전드",
+      "Legendary",
+      "伝説"
+    ],
+    [
+      "연습실",
+      "Practice Room",
+      "練習室"
+    ],
+    [
+      "시즌",
+      "Season",
+      "シーズン"
+    ],
+    [
+      "뮤직쇼",
+      "Music Show",
+      "音楽番組"
+    ],
+    [
+      "무대 위 순간들",
+      "Moments on Stage",
+      "ステージの瞬間"
+    ],
+    [
+      "화제의 무대",
+      "Trending Stage",
+      "話題のステージ"
+    ],
+    [
+      "메인캠",
+      "Main Cam",
+      "メインカメラ"
+    ],
+    [
+      "레드카펫",
+      "Red Carpet",
+      "レッドカーペット"
+    ],
+    [
+      "모아보기",
+      "Collection",
+      "まとめ"
+    ],
+    [
+      "발리",
+      "Bali",
+      "バリ"
+    ],
+    [
+      "현장",
+      "On Site",
+      "現場"
+    ],
+    [
+      "대상",
+      "Grand Prize",
+      "大賞"
+    ],
+    [
+      "공식 채널",
+      "Official channel",
+      "公式チャンネル"
+    ],
+    [
+      "방송국",
+      "Broadcasters",
+      "放送局"
+    ],
+    [
+      "외부 채널",
+      "Other channels",
+      "外部チャンネル"
+    ],
+    [
+      "KiiiKiii 공식 시리즈",
+      "KiiiKiii official series",
+      "キキ公式シリーズ"
+    ],
+    [
+      "IVE 공식 시리즈",
+      "IVE official series",
+      "アイヴ公式シリーズ"
+    ],
+    [
+      "공식 스테이지",
+      "Official stages",
+      "公式ステージ"
+    ],
+    [
+      "공식 채널 · 시리즈",
+      "Official channels and series",
+      "公式チャンネル・シリーズ"
+    ],
+    [
+      "예능 · 방송",
+      "TV and variety",
+      "バラエティ・放送"
+    ],
+    [
+      "공식 시리즈",
+      "Official series",
+      "公式シリーズ"
+    ],
+    [
+      "가요",
+      "K-pop",
+      "韓国歌謡"
+    ],
+    [
+      "뮤직뱅크글로벌페스티벌",
+      "Music Bank Global Festival",
+      "ミュージックバンクグローバルフェスティバル"
+    ],
+    [
+      "토크쇼",
+      "Talk Show",
+      "トークショー"
+    ],
+    [
+      "광고",
+      "Ad",
+      "広告"
+    ],
+    [
+      "이무진",
+      "Lee Mujin",
+      "イ・ムジン"
+    ],
+    [
+      "펩시제로슈거",
+      "Pepsi Zero Sugar",
+      "ペプシゼロシュガー"
+    ],
+    [
+      "펩시",
+      "Pepsi",
+      "ペプシ"
+    ],
+    [
+      "아이돌라디오",
+      "Idol Radio",
+      "アイドルラジオ"
+    ],
+    [
+      "가요대축제글로벌페스티벌",
+      "Song Festival Global Festival",
+      "歌謡祭グローバルフェスティバル"
+    ],
+    [
+      "이영지의레인보우",
+      "Lee Young Ji’s Rainbow",
+      "イ・ヨンジのレインボー"
+    ],
+    [
+      "도경수",
+      "Doh Kyung Soo",
+      "ド・ギョンス"
+    ],
+    [
+      "스타쉽엔터테인먼트",
+      "Starship Entertainment",
+      "スターシップエンターテインメント"
+    ],
+    [
+      "멜론",
+      "Melon",
+      "メロン"
+    ],
+    [
+      "디스패치",
+      "Dispatch",
+      "ディスパッチ"
+    ],
+    [
+      "런닝맨",
+      "Running Man",
+      "ランニングマン"
+    ],
+    [
+      "엠넷",
+      "Mnet",
+      "Mnet"
+    ],
+    [
+      "놀라운목요일",
+      "Amazing Thursday",
+      "驚きの木曜日"
+    ],
+    [
+      "원테이크",
+      "One Take",
+      "ワンテイク"
+    ],
+    [
+      "디거스",
+      "Diggers",
+      "ディガーズ"
+    ],
+    [
+      "유니버스",
+      "Universe",
+      "ユニバース"
+    ],
+    [
+      "엠넷플러스",
+      "Mnet Plus",
+      "Mnetプラス"
+    ],
+    [
+      "골든디스크어워즈",
+      "Golden Disc Awards",
+      "ゴールデンディスクアワード"
+    ],
+    [
+      "케이콘",
+      "KCON",
+      "KCON"
+    ],
+    [
+      "카리나",
+      "Karina",
+      "カリナ"
+    ],
+    [
+      "릴레이댄스",
+      "Relay Dance",
+      "リレーダンス"
+    ],
+    [
+      "우쥬레코드",
+      "Woojoo Record",
+      "ウジュレコード"
+    ],
+    [
+      "윤하",
+      "Younha",
+      "ユンナ"
+    ],
+    [
+      "비서진",
+      "My Genie Secretary",
+      "秘書ジン"
+    ],
+    [
+      "딩고뮤직",
+      "Dingo Music",
+      "ディンゴミュージック"
+    ],
+    [
+      "유재석",
+      "Yoo Jae Suk",
+      "ユ・ジェソク"
+    ],
+    [
+      "인기가요1위",
+      "Inkigayo Win",
+      "人気歌謡1位"
+    ],
+    [
+      "봉춘라디오",
+      "Bongchun Radio",
+      "ポンチュンラジオ"
+    ],
+    [
+      "세로캠",
+      "Vertical Cam",
+      "縦型カメラ"
+    ],
+    [
+      "신곡",
+      "New Song",
+      "新曲"
+    ],
+    [
+      "미방분",
+      "Unaired Clip",
+      "未公開映像"
+    ],
+    [
+      "애프터 라이크",
+      "After LIKE",
+      "After LIKE",
+      "애프터라이크"
+    ],
+    [
+      "일레븐",
+      "ELEVEN",
+      "ELEVEN"
+    ],
+    [
+      "배디",
+      "Baddie",
+      "Baddie"
+    ],
+    [
+      "아이엠",
+      "I AM",
+      "I AM"
+    ],
+    [
+      "러브 다이브",
+      "LOVE DIVE",
+      "LOVE DIVE",
+      "러브다이브"
+    ],
+    [
+      "키치",
+      "Kitsch",
+      "Kitsch"
+    ],
+    [
+      "이터니티 플라워",
+      "Eternity Flower",
+      "Eternity Flower"
+    ],
+    [
+      "라잌키키",
+      "Like KiiiKiii",
+      "Like KiiiKiii"
+    ],
+    [
+      "라이언 하트",
+      "Lion Heart",
+      "Lion Heart"
+    ],
+    [
+      "마이 새티스팩션",
+      "My Satisfaction",
+      "My Satisfaction"
+    ],
+    [
+      "비올레타",
+      "Violeta",
+      "Violeta"
+    ],
+    [
+      "라비앙로즈",
+      "La Vie en Rose",
+      "La Vie en Rose"
+    ],
+    [
+      "환상동화",
+      "Secret Story of the Swan",
+      "幻想童話"
+    ],
+    [
+      "룩스캔킬",
+      "Looks Can Kill",
+      "Looks Can Kill"
+    ],
+    [
+      "아케이드",
+      "Arcade",
+      "アーケード"
+    ],
+    [
+      "글로벌",
+      "Global",
+      "グローバル"
+    ],
+    [
+      "플러스",
+      "Plus",
+      "プラス"
+    ],
+    [
+      "가을야유회",
+      "Autumn Outing",
+      "秋の遠足"
+    ],
+    [
+      "이영지의 레인보우",
+      "Lee Young Ji’s Rainbow",
+      "イ・ヨンジのレインボー"
+    ],
+    [
+      "전국체전",
+      "National Sports Festival",
+      "全国体育大会"
+    ],
+    [
+      "규진",
+      "Kyujin",
+      "ギュジン"
+    ],
+    [
+      "미나미",
+      "Minami",
+      "ミナミ"
+    ],
+    [
+      "공간음향",
+      "Spatial Audio",
+      "空間オーディオ"
+    ],
+    [
+      "앵콜캠",
+      "Encore Cam",
+      "アンコールカメラ",
+      "앵콜직캠"
+    ],
+    [
+      "촬영",
+      "Filming",
+      "撮影"
+    ],
+    [
+      "클립",
+      "Clip",
+      "クリップ"
+    ],
+    [
+      "냉장고를 부탁해",
+      "Chef & My Fridge",
+      "冷蔵庫をお願い"
+    ],
+    [
+      "사전녹화",
+      "Pre-recording",
+      "事前収録"
+    ],
+    [
+      "돌박이일",
+      "Idol 1N2D",
+      "アイドル1泊2日",
+      "돌박2일"
+    ],
+    [
+      "썸머",
+      "Summer",
+      "サマー"
+    ],
+    [
+      "두시탈출 컬투쇼",
+      "Cultwo Show",
+      "カルトショー",
+      "컬투쇼"
+    ],
+    [
+      "박재범의 드라이브",
+      "Jay Park’s Drive",
+      "ジェイ・パークのドライブ"
+    ],
+    [
+      "박재범",
+      "Jay Park",
+      "ジェイ・パーク"
+    ],
+    [
+      "예능연구소직캠",
+      "MBC Fancam",
+      "MBCチッケム"
+    ],
+    [
+      "원더킬포",
+      "1theKILLPO",
+      "1theKILLPO"
+    ],
+    [
+      "더팩트 뮤직 어워즈",
+      "The Fact Music Awards",
+      "ザ・ファクト・ミュージックアワード"
+    ],
+    [
+      "가로",
+      "Landscape",
+      "横型"
+    ],
+    [
+      "세로",
+      "Portrait",
+      "縦型"
+    ],
+    [
+      "단독",
+      "Exclusive",
+      "独占"
+    ],
+    [
+      "크레이지 리치 코리안",
+      "Crazy Rich Korean",
+      "クレイジーリッチコリアン"
+    ],
+    [
+      "엔딩요정",
+      "Ending Fairy",
+      "エンディング妖精"
+    ],
+    [
+      "인간극장",
+      "Human Theater",
+      "人間劇場"
+    ],
+    [
+      "이서진",
+      "Lee Seo Jin",
+      "イ・ソジン"
+    ],
+    [
+      "인기가요끝나면매점가요",
+      "Inkigayo Snack Bar",
+      "人気歌謡の後は売店へ"
+    ],
+    [
+      "직캠보고서",
+      "Fancam Report",
+      "チッケムレポート"
+    ],
+    [
+      "마이 리틀 텔레비전",
+      "My Little Television",
+      "マイ・リトル・テレビジョン"
+    ],
+    [
+      "풀버전",
+      "Full Version",
+      "完全版"
+    ],
+    [
+      "일대일아이컨택",
+      "One-on-One Eye Contact",
+      "1対1アイコンタクト"
+    ],
+    [
+      "라디오스타",
+      "Radio Star",
+      "ラジオスター"
+    ],
+    [
+      "눕터뷰",
+      "Lie-down Interview",
+      "寝転びインタビュー"
+    ],
+    [
+      "속마음 캠",
+      "Inner Thoughts Cam",
+      "本音カメラ"
+    ],
+    [
+      "신우석의 도시동화",
+      "Shin Woo Seok’s Urban Fairy Tales",
+      "シン・ウソクの都市童話"
+    ],
+    [
+      "아형리미티드",
+      "Knowing Bros Limited",
+      "知ってるお兄さん限定"
+    ],
+    [
+      "왕크왕캠",
+      "King Size Cam",
+      "特大カメラ"
+    ],
+    [
+      "컷",
+      "Cut",
+      "カット"
+    ],
+    [
+      "즐거움엔20tvN",
+      "20YearsOfTvN",
+      "tvN20周年"
+    ],
+    [
+      "1위직캠",
+      "Winner Fancam",
+      "1位チッケム"
+    ],
+    [
+      "전현무",
+      "Jun Hyun Moo",
+      "チョン・ヒョンム"
+    ],
+    [
+      "주헌",
+      "Joohoney",
+      "ジュホン"
+    ],
+    [
+      "아이즈원츄",
+      "IZ*ONE CHU",
+      "IZ*ONE CHU"
+    ],
+    [
+      "드라이브",
+      "Drive",
+      "ドライブ"
+    ],
+    [
+      "르세라핌",
+      "LE SSERAFIM",
+      "ルセラフィム"
+    ],
+    [
+      "홍은채",
+      "Hong Eunchae",
+      "ホン・ウンチェ"
+    ],
+    [
+      "엠뚜루마뚜루",
+      "MBC Entertainment",
+      "MBCエンタメ"
+    ],
+    [
+      "1박2일",
+      "2 Days & 1 Night",
+      "1泊2日"
+    ],
+    [
+      "엠넷플러스오리지널",
+      "Mnet Plus Original",
+      "Mnetプラスオリジナル"
+    ],
+    [
+      "뮤직",
+      "Music",
+      "ミュージック"
+    ],
+    [
+      "디아이콘",
+      "DICON",
+      "DICON"
+    ],
+    [
+      "디페스타",
+      "D’FESTA",
+      "D’FESTA"
+    ],
+    [
+      "김광규",
+      "Kim Kwang Kyu",
+      "キム・グァンギュ"
+    ],
+    [
+      "엠비씨",
+      "MBC",
+      "MBC"
+    ],
+    [
+      "채널십오야",
+      "Channel Fullmoon",
+      "チャンネル十五夜"
+    ],
+    [
+      "아이돌인간극장",
+      "Idol Human Theater",
+      "アイドル人間劇場"
+    ],
+    [
+      "넷플릭스",
+      "Netflix",
+      "ネットフリックス"
+    ],
+    [
+      "오마이걸",
+      "OH MY GIRL",
+      "オーマイガール"
+    ],
+    [
+      "스브스",
+      "SBS",
+      "SBS"
+    ],
+    [
+      "더팩트",
+      "The Fact",
+      "ザ・ファクト"
+    ],
+    [
+      "팬앤스타",
+      "Fan N Star",
+      "ファンエンスター"
+    ],
+    [
+      "크래비티",
+      "CRAVITY",
+      "クレビティ"
+    ],
+    [
+      "몬스타엑스",
+      "MONSTA X",
+      "モンスタエックス"
+    ],
+    [
+      "형원",
+      "Hyungwon",
+      "ヒョンウォン"
+    ],
+    [
+      "밴드",
+      "Band",
+      "バンド"
+    ],
+    [
+      "김종국",
+      "Kim Jong Kook",
+      "キム・ジョングク"
+    ],
+    [
+      "뮤플리",
+      "MUPLY",
+      "MUPLY"
+    ],
+    [
+      "돌들의침묵",
+      "The Silence of Idols",
+      "アイドルの沈黙"
+    ],
+    [
+      "강원도",
+      "Gangwon",
+      "江原道"
+    ],
+    [
+      "강원도관광재단",
+      "Gangwon Tourism Organization",
+      "江原道観光財団"
+    ],
+    [
+      "게토레이",
+      "Gatorade",
+      "ゲータレード"
+    ],
+    [
+      "엔하이픈",
+      "ENHYPEN",
+      "エンハイプン"
+    ],
+    [
+      "코리아그랜드뮤직어워즈",
+      "Korea Grand Music Awards",
+      "コリアグランドミュージックアワード"
+    ],
+    [
+      "리센느",
+      "RESCENE",
+      "リセンヌ"
+    ],
+    [
+      "열린음악회",
+      "Open Concert",
+      "開かれた音楽会"
+    ],
+    [
+      "먹방",
+      "Mukbang",
+      "モッパン"
+    ],
+    [
+      "이채민",
+      "Lee Chae Min",
+      "イ・チェミン"
+    ],
+    [
+      "강다니엘",
+      "Kang Daniel",
+      "カン・ダニエル"
+    ],
+    [
+      "서울가요대상",
+      "Seoul Music Awards",
+      "ソウル歌謡大賞"
+    ],
+    [
+      "아티스트 라인업",
+      "Artist Lineup",
+      "出演アーティスト"
+    ],
+    [
+      "디지털 음원 부문 후보",
+      "Digital Song Nominees",
+      "デジタル音源部門候補"
+    ],
+    [
+      "음반 부문 후보",
+      "Album Nominees",
+      "アルバム部門候補"
+    ],
+    [
+      "음원 부문 후보",
+      "Song Nominees",
+      "音源部門候補"
+    ],
+    [
+      "미방영분",
+      "Unaired Footage",
+      "未公開映像"
+    ],
+    [
+      "엠씨",
+      "MC",
+      "MC"
+    ],
+    [
+      "교차편집",
+      "Stage Mix",
+      "ステージミックス"
+    ],
+    [
+      "아일릿",
+      "ILLIT",
+      "アイリット"
+    ],
+    [
+      "뿅뿅 지구오락실",
+      "Earth Arcade",
+      "地球娯楽室"
+    ],
+    [
+      "첫주",
+      "First Week",
+      "初週"
+    ],
+    [
+      "축하공연",
+      "Celebration Stage",
+      "祝賀ステージ"
+    ],
+    [
+      "몰아보기",
+      "Compilation",
+      "まとめ"
+    ],
+    [
+      "미리 보는",
+      "Sneak Peek",
+      "先取り"
+    ],
+    [
+      "스포 권장",
+      "Spoilers Ahead",
+      "ネタバレ推奨"
+    ],
+    [
+      "너에게 닿기를",
+      "To Reach You",
+      "君に届くように"
+    ],
+    [
+      "나 어떡해",
+      "What Should I Do",
+      "どうしよう"
+    ],
+    [
+      "시티팝 카라이브",
+      "City Pop Car Live",
+      "シティポップ車内ライブ"
+    ],
+    [
+      "비투비의 키스 더 라디오",
+      "BTOB’s Kiss the Radio",
+      "BTOBのKiss the Radio"
+    ],
+    [
+      "성시경의 고막남친",
+      "Sung Si Kyung’s Sweet Voice",
+      "ソン・シギョンの甘い歌声"
+    ],
+    [
+      "골든 웨이브",
+      "Golden Wave",
+      "ゴールデンウェーブ"
+    ],
+    [
+      "예고편",
+      "Trailer",
+      "予告編"
+    ],
+    [
+      "딸기게임",
+      "Strawberry Game",
+      "イチゴゲーム"
+    ],
+    [
+      "파파존스",
+      "Papa Johns",
+      "パパジョンズ"
+    ],
+    [
+      "오프 더 레코드",
+      "Off The Record",
+      "Off The Record"
+    ],
+    [
+      "포커스캠",
+      "Focus Cam",
+      "フォーカスカメラ"
+    ],
+    [
+      "미공개",
+      "Unreleased",
+      "未公開"
+    ],
+    [
+      "킬포인트",
+      "Key Moment",
+      "見どころ"
+    ],
+    [
+      "열린 음악회",
+      "Open Concert",
+      "開かれた音楽会"
+    ],
+    [
+      "댄싱 얼론",
+      "DANCING ALONE",
+      "DANCING ALONE"
+    ],
+    [
+      "최유리",
+      "Choi Yu Ree",
+      "チェ・ユリ"
+    ],
+    [
+      "에스파",
+      "aespa",
+      "エスパ"
+    ],
+    [
+      "복면가왕",
+      "King of Mask Singer",
+      "覆面歌王"
+    ],
+    [
+      "소유",
+      "Soyou",
+      "ソユ"
+    ],
+    [
+      "웬디의 영스트리트",
+      "Wendy’s Young Street",
+      "ウェンディのヤングストリート"
+    ],
+    [
+      "웬디",
+      "Wendy",
+      "ウェンディ"
+    ],
+    [
+      "피크타임",
+      "Peak Time",
+      "ピークタイム"
+    ],
+    [
+      "백스테이지",
+      "Backstage",
+      "バックステージ"
+    ],
+    [
+      "태연",
+      "Taeyeon",
+      "テヨン"
+    ],
+    [
+      "뉴진스",
+      "NewJeans",
+      "ニュージーンズ"
+    ],
+    [
+      "홍보영상",
+      "Promo Video",
+      "プロモーション映像"
+    ],
+    [
+      "오디션",
+      "Audition",
+      "オーディション"
+    ],
+    [
+      "우주소녀",
+      "WJSN",
+      "宇宙少女"
+    ],
+    [
+      "다시 만난 세계",
+      "Into the New World",
+      "また巡り逢えた世界"
+    ],
+    [
+      "마키",
+      "Maki",
+      "マキ"
+    ],
+    [
+      "돈룩업",
+      "DONT LXXK UP",
+      "DONT LXXK UP"
+    ],
+    [
+      "매점1열직캠",
+      "Snack Bar Front Row Fancam",
+      "売店最前列チッケム"
+    ],
+    [
+      "인기가요끝나면매점가요2",
+      "Inkigayo Snack Bar 2",
+      "人気歌謡の後は売店へ2"
+    ],
+    [
+      "팀전 딸기게임",
+      "Team Strawberry Game",
+      "チーム対抗イチゴゲーム"
+    ],
+    [
+      "소정환",
+      "So Jung Hwan",
+      "ソ・ジョンファン"
+    ],
+    [
+      "계훈",
+      "Kyehoon",
+      "ゲフン"
+    ],
+    [
+      "굿모닝FM",
+      "Good Morning FM",
+      "グッドモーニングFM"
+    ],
+    [
+      "아이돌라디오유니버스",
+      "Idol Radio Universe",
+      "アイドルラジオユニバース"
+    ],
+    [
+      "정세운",
+      "Jeong Sewoon",
+      "チョン・セウン"
+    ],
+    [
+      "이수근",
+      "Lee Soo Geun",
+      "イ・スグン"
+    ],
+    [
+      "성시경",
+      "Sung Si Kyung",
+      "ソン・シギョン"
+    ],
+    [
+      "음악프로그램",
+      "Music Show",
+      "音楽番組"
+    ],
+    [
+      "정동환",
+      "Jung Dong Hwan",
+      "チョン・ドンファン"
+    ],
+    [
+      "이용진",
+      "Lee Yong Jin",
+      "イ・ヨンジン"
+    ]
+  ],
+  "livePhrases": [
+    [
+      "메리크리스마스",
+      "Merry Christmas",
+      "メリークリスマス"
+    ],
+    [
+      "메리 크리스마스 이브",
+      "Merry Christmas Eve",
+      "メリークリスマスイブ"
+    ],
+    [
+      "이브",
+      "Christmas Eve",
+      "クリスマスイブ"
+    ],
+    [
+      "웰컴 투 안유진 생일ㅍr티",
+      "Welcome to Yujin’s birthday party",
+      "ユジンの誕生日パーティーへようこそ"
+    ],
+    [
+      "뭐하고왔게",
+      "Guess what I just did",
+      "何をしてきたと思う？"
+    ],
+    [
+      "보고싶었어",
+      "I missed you",
+      "会いたかった"
+    ],
+    [
+      "체리 생일",
+      "Cherry’s birthday",
+      "チェリーの誕生日"
+    ],
+    [
+      "대구막창",
+      "Daegu makchang",
+      "大邱マクチャン"
+    ],
+    [
+      "웅니 왔다",
+      "Big sis is here",
+      "お姉ちゃんが来たよ"
+    ],
+    [
+      "놀쟈",
+      "Let’s hang out",
+      "遊ぼう"
+    ],
+    [
+      "사랑을 보냅니다ㅏ",
+      "Sending love",
+      "愛を送ります"
+    ],
+    [
+      "냥",
+      "Meow",
+      "ニャー"
+    ],
+    [
+      "리본짱 왔어요",
+      "Ribbon-chan is here",
+      "リボンちゃんが来たよ"
+    ],
+    [
+      "워녕 in 마카오",
+      "Wonyoung in Macau",
+      "マカオのウォニョン"
+    ],
+    [
+      "집 가는 길입니다",
+      "On my way home",
+      "帰り道です"
+    ],
+    [
+      "뽀틴 베이비",
+      "Ppotin baby",
+      "ポティンベイビー"
+    ],
+    [
+      "키야 잠깐 나옴",
+      "Brief appearance by Kya",
+      "キヤもちょっと登場"
+    ],
+    [
+      "웰컴 투 ♡I서 생일ㅍr티",
+      "Welcome to Leeseo’s birthday party",
+      "イソの誕生日パーティーへようこそ"
+    ],
+    [
+      "떠떠가 왔어요",
+      "Tteotteo is here",
+      "トトが来たよ"
+    ],
+    [
+      "놀기신청하러 왔어용",
+      "I came to ask you to hang out",
+      "一緒に遊びに来たよ"
+    ],
+    [
+      "예쁜기념",
+      "Feeling cute",
+      "可愛い記念"
+    ],
+    [
+      "웰컴 투 레♡I 생일ㅍr티",
+      "Welcome to Rei’s birthday party",
+      "レイの誕生日パーティーへようこそ"
+    ],
+    [
+      "워녕이야",
+      "It’s Wonyoung",
+      "ウォニョンだよ"
+    ],
+    [
+      "2025 안녕",
+      "Bye 2025",
+      "さよなら2025年"
+    ],
+    [
+      "기니한 하루",
+      "A Gini day",
+      "ギニな一日"
+    ],
+    [
+      "흔들",
+      "Shake",
+      "ゆらゆら"
+    ],
+    [
+      "MMA 퇴근라이브",
+      "Live after MMA",
+      "MMA帰りのライブ"
+    ],
+    [
+      "하잉",
+      "Hi",
+      "やっほー"
+    ],
+    [
+      "우리 왔따",
+      "We’re here",
+      "来たよ"
+    ],
+    [
+      "베리즈에 누가 돌아왔게",
+      "Guess who’s back on Berriz",
+      "Berrizに戻ってきたのは誰？"
+    ],
+    [
+      "똑똑똑",
+      "Knock knock knock",
+      "トントントン"
+    ],
+    [
+      "눈온다",
+      "It’s snowing",
+      "雪だ"
+    ],
+    [
+      "댄싱얼론",
+      "DANCING ALONE",
+      "DANCING ALONE"
+    ],
+    [
+      "오따항",
+      "Ottahang",
+      "オッタハン"
+    ],
+    [
+      "안녕",
+      "Hi",
+      "やっほー"
+    ],
+    [
+      "뀹",
+      "Kkyup",
+      "キュッ"
+    ],
+    [
+      "와앙",
+      "Waaah",
+      "わあ"
+    ],
+    [
+      "일단 들어와봐(4인)",
+      "Come on in (four of us)",
+      "まず入ってみて（4人）"
+    ],
+    [
+      "다이브 나 상 받았어요",
+      "DIVE, I won an award",
+      "ダイヴ、賞をもらったよ"
+    ],
+    [
+      "유지니",
+      "Yujinnie",
+      "ユジニ"
+    ],
+    [
+      "2006년도에 태어난 사람들",
+      "Born in 2006",
+      "2006年生まれ"
+    ],
+    [
+      "일요일 라이브",
+      "Sunday live",
+      "日曜ライブ"
+    ],
+    [
+      "10월이다냥",
+      "It’s October, meow",
+      "10月だニャ"
+    ],
+    [
+      "멍",
+      "Woof",
+      "ワン"
+    ],
+    [
+      "안 자는 사람",
+      "Anyone awake",
+      "まだ起きてる人"
+    ],
+    [
+      "해피 선데이",
+      "Happy Sunday",
+      "ハッピーサンデー"
+    ],
+    [
+      "저나하쟈",
+      "Let’s talk on the phone",
+      "電話しよう"
+    ],
+    [
+      "XOXZ 막방",
+      "Last XOXZ show",
+      "XOXZ最終放送"
+    ],
+    [
+      "달콤한 키키 팬콘이여 오라",
+      "Bring on the sweet KiiiKiii fan concert",
+      "甘いキキのファンコン、待ってるよ"
+    ],
+    [
+      "멍냥",
+      "Woof and meow",
+      "ワンニャン"
+    ],
+    [
+      "퇴근했엉",
+      "Just got off work",
+      "お仕事終わったよ"
+    ],
+    [
+      "퇴근중",
+      "On my way home from work",
+      "お仕事帰り"
+    ],
+    [
+      "키키네 돌잔치",
+      "KiiiKiii’s first birthday party",
+      "キキの1歳のお祝い"
+    ],
+    [
+      "함냐즈랑 데굴데굴",
+      "Rolling around with Hamnyaz",
+      "ハムニャズとゴロゴロ"
+    ],
+    [
+      "사랄라",
+      "Saralla",
+      "サララ"
+    ],
+    [
+      "먕",
+      "Meow",
+      "ニャー"
+    ],
+    [
+      "복숭복숭복숭아",
+      "Peachy peach",
+      "もももも桃"
+    ],
+    [
+      "1위 가수 키키 등장",
+      "Chart toppers KiiiKiii are here",
+      "1位のキキが登場"
+    ],
+    [
+      "딸기토끼",
+      "Strawberry bunny",
+      "いちごうさぎ"
+    ],
+    [
+      "우리 누구게",
+      "Guess who we are",
+      "私たち誰でしょう"
+    ],
+    [
+      "안녕하세요 고양이입니다",
+      "Hello, I’m a cat",
+      "こんにちは、猫です"
+    ],
+    [
+      "비가 오고 눈이 오고 맏막즈 오고",
+      "Rain, snow and our oldest and youngest",
+      "雨も雪も最年長と末っ子もやって来る"
+    ],
+    [
+      "염색해따",
+      "I dyed my hair",
+      "髪を染めたよ"
+    ],
+    [
+      "나랑 놀자아",
+      "Hang out with me",
+      "一緒に遊ぼう"
+    ],
+    [
+      "허수키 잠깐 왔슨",
+      "Heosuki dropping by",
+      "ホスキがちょっと来たよ"
+    ],
+    [
+      "들어왕",
+      "Come on in",
+      "入っておいで"
+    ],
+    [
+      "똥개즈",
+      "Puppy duo",
+      "わんこズ"
+    ],
+    [
+      "카키(카와이 키키라는 뜻)",
+      "Kaki (as in kawaii KiiiKiii)",
+      "カキ（かわいいキキの意味）"
+    ],
+    [
+      "셀프헤메로 하는 키야의 연말 고민상담소",
+      "Kya’s year-end advice session with DIY hair and makeup",
+      "セルフヘアメイクでキヤの年末お悩み相談室"
+    ],
+    [
+      "뽀뽀뽀뽀..뽀..뽀틴즈",
+      "Kiss kiss… Ppotinz",
+      "チュッチュッ…ポティンズ"
+    ],
+    [
+      "여긴 오후 4시 반",
+      "It’s 4:30 PM here",
+      "こちらは午後4時半"
+    ],
+    [
+      "엇ㅇ",
+      "Oh",
+      "あっ"
+    ],
+    [
+      "티키들 밥은 먹고 다니나",
+      "TiiiKiii, are you eating well",
+      "ティキ、ご飯ちゃんと食べてる"
+    ],
+    [
+      "일본도챡",
+      "Arrived in Japan",
+      "日本に到着"
+    ],
+    [
+      "티키 안들어오면 후회할 걸",
+      "TiiiKiii, you’ll regret missing this",
+      "ティキ、入らないと後悔するよ"
+    ],
+    [
+      "짧게",
+      "A quick hello",
+      "ちょっとだけ"
+    ],
+    [
+      "경🎉데뷔 100일🎉축",
+      "Celebrating 🎉 100 days since debut 🎉",
+      "祝🎉デビュー100日🎉"
+    ],
+    [
+      "연습실 라이브",
+      "Practice room live",
+      "練習室ライブ"
+    ],
+    [
+      "가오슝에 왔슝",
+      "We’re in Kaohsiung",
+      "高雄に来たよ"
+    ],
+    [
+      "헬로워녕",
+      "Hello Wonyoung",
+      "ハローウォニョン"
+    ],
+    [
+      "머해",
+      "What’s up",
+      "何してる"
+    ],
+    [
+      "좋은아침",
+      "Good morning",
+      "おはよう"
+    ],
+    [
+      "키키 첫 라이브 보러 올 사람",
+      "Who’s joining KiiiKiii’s first live",
+      "キキの初ライブを見に来る人"
+    ],
+    [
+      "나랑 놀쟈",
+      "Come hang out",
+      "一緒に遊ぼう"
+    ],
+    [
+      "티키들 밥 먹어",
+      "TiiiKiii, go eat",
+      "ティキ、ご飯食べてね"
+    ],
+    [
+      "여보세요",
+      "Hello",
+      "もしもし"
+    ],
+    [
+      "떠떠가르마",
+      "Tteotteo’s hair part",
+      "トトの髪の分け目"
+    ],
+    [
+      "티키들 뀨 와써",
+      "TiiiKiii, Kkyu is here",
+      "ティキ、キュが来たよ"
+    ],
+    [
+      "다들 어디야",
+      "Where is everyone",
+      "みんなどこ"
+    ],
+    [
+      "좋은하루입니다",
+      "It’s a good day",
+      "良い一日です"
+    ],
+    [
+      "웰컴 투 ㄹl즈 생일ㅍr티",
+      "Welcome to Liz’s birthday party",
+      "リズの誕生日パーティーへようこそ"
+    ],
+    [
+      "퇴근 시간 맞춰서",
+      "Just in time for the commute home",
+      "帰宅時間に合わせて"
+    ],
+    [
+      "저희 좀 얘기 합시다",
+      "Let’s talk",
+      "ちょっと話しましょう"
+    ],
+    [
+      "함냐즈의 수상한 라이브",
+      "Hamnyaz’s mysterious live",
+      "ハムニャズの怪しいライブ"
+    ],
+    [
+      "미세키서울 스토어 홍대에 오픈했기니",
+      "MISEKI SEOUL store opens in Hongdae",
+      "弘大にMISEKI SEOULがオープン"
+    ],
+    [
+      "키키 페스티벌 인 재팬 끄읕",
+      "KiiiKiii Festival in Japan is over",
+      "日本でのキキフェスティバル終了"
+    ],
+    [
+      "누구게",
+      "Guess who",
+      "誰でしょう"
+    ],
+    [
+      "베이비들",
+      "Babies",
+      "ベイビーたち"
+    ],
+    [
+      "자니",
+      "Are you asleep",
+      "寝てる"
+    ],
+    [
+      "뽀뽀틴",
+      "Ppopotin",
+      "ポポティン"
+    ],
+    [
+      "잠깐만 와봐ㅏ",
+      "Come here for a second",
+      "ちょっと来て"
+    ],
+    [
+      "뀨&뀹 콜라보",
+      "Kkyu & Kkyup collab",
+      "キュ＆キュッのコラボ"
+    ],
+    [
+      "복숭아 팔아요",
+      "Peaches for sale",
+      "桃を売ってます"
+    ],
+    [
+      "추석인데 모해",
+      "What are you doing for Chuseok",
+      "秋夕は何してる"
+    ],
+    [
+      "즐추",
+      "Happy Chuseok",
+      "楽しい秋夕を"
+    ],
+    [
+      "웰컴 투 ㄱr을 생일ㅍr티",
+      "Welcome to Gaeul’s birthday party",
+      "ガウルの誕生日パーティーへようこそ"
+    ],
+    [
+      "키키의 어른여자 조합",
+      "KiiiKiii’s grown-up lineup",
+      "キキの大人組"
+    ],
+    [
+      "나랑 놀쟈아",
+      "Come play with me",
+      "一緒に遊ぼう"
+    ],
+    [
+      "나랑 놀아줘",
+      "Keep me company",
+      "遊んでよ"
+    ],
+    [
+      "블루베리크림퍼프도있어",
+      "There are blueberry cream puffs too",
+      "ブルーベリーシューもあるよ"
+    ],
+    [
+      "아직 자지마",
+      "Don’t go to sleep yet",
+      "まだ寝ないで"
+    ],
+    [
+      "대상 가수 팬 여기모여라",
+      "Fans of the grand prize winners, gather here",
+      "大賞歌手のファン、集合"
+    ],
+    [
+      "하음메",
+      "Haum-moo",
+      "ハウム〜"
+    ],
+    [
+      "시간이 너무 늦었낭",
+      "Is it too late",
+      "もう遅すぎるかな"
+    ],
+    [
+      "폴더즈",
+      "Folderz",
+      "フォルダーズ"
+    ],
+    [
+      "오늘 저녁은 리즈랑 치킨먹자",
+      "Let’s have chicken with Liz tonight",
+      "今夜はリズとチキンを食べよう"
+    ],
+    [
+      "붕어빵 먹을 때 된 거 같아요",
+      "Time for fish-shaped pastries",
+      "そろそろプンオパンの季節"
+    ],
+    [
+      "북미투어 끝",
+      "North American tour complete",
+      "北米ツアー終了"
+    ],
+    [
+      "밥심(리)즈",
+      "Liz powered by food",
+      "ご飯パワーのリズ"
+    ],
+    [
+      "내 얘기 들어줘",
+      "Hear me out",
+      "話を聞いて"
+    ],
+    [
+      "비도 오니까 기니랑 얘기하자",
+      "It’s raining, let’s chat with Gini",
+      "雨だからギニと話そう"
+    ],
+    [
+      "가을이",
+      "Gaeul",
+      "ガウル"
+    ],
+    [
+      "햄햄왔햄",
+      "Ham Ham is here",
+      "ハムハムが来たよ"
+    ],
+    [
+      "해피 어린이날",
+      "Happy Children’s Day",
+      "こどもの日おめでとう"
+    ],
+    [
+      "기니 왁기니",
+      "Gini is here",
+      "ギニが来たよ"
+    ],
+    [
+      "가슴이 두콩두콩",
+      "My heart is pounding",
+      "胸がドキドキ"
+    ],
+    [
+      "서로를 비춘 마지막 밤",
+      "The last night we lit each other up",
+      "互いを照らした最後の夜"
+    ],
+    [
+      "새해복많이받기",
+      "Happy New Year",
+      "明けましておめでとう"
+    ],
+    [
+      "동글동글해",
+      "So round",
+      "まんまる"
+    ],
+    [
+      "사랑해",
+      "Love you",
+      "大好き"
+    ],
+    [
+      "기니 등장",
+      "Here comes Gini",
+      "ギニ登場"
+    ],
+    [
+      "제 8화 폴더즈 라방 사건",
+      "Ep. 8 The Folderz live incident",
+      "第8話 フォルダーズのライブ事件"
+    ],
+    [
+      "금요일에 만나요",
+      "See you on Friday",
+      "金曜日に会いましょう"
+    ],
+    [
+      "레이랑 놀아볼레이",
+      "Want to hang out with Rei",
+      "レイと遊ばない"
+    ],
+    [
+      "일요일에 레이볼레이",
+      "Want to see Rei on Sunday",
+      "日曜日にレイと会う"
+    ],
+    [
+      "혼자 왔어요 둘이 왔어요 셋이 왔어요",
+      "Here alone, in twos, in threes",
+      "一人、二人、三人で来たよ"
+    ],
+    [
+      "수료식 완료",
+      "Graduation ceremony complete",
+      "修了式終了"
+    ],
+    [
+      "머하숭",
+      "What are you up to",
+      "何してるの"
+    ],
+    [
+      "느좋",
+      "Good vibes",
+      "いい感じ"
+    ],
+    [
+      "가리비즈",
+      "Garibiz",
+      "カリビズ"
+    ],
+    [
+      "막방기니",
+      "Gini’s last show",
+      "ギニの最終放送"
+    ],
+    [
+      "기니 왔기니",
+      "Gini is here",
+      "ギニが来たよ"
+    ],
+    [
+      "새해 인사드립니다",
+      "New Year greetings",
+      "新年のご挨拶"
+    ],
+    [
+      "나? 보고싶지",
+      "Miss me",
+      "会いたいでしょ"
+    ],
+    [
+      "우웅 추웡",
+      "Brr, so cold",
+      "うう、寒い"
+    ],
+    [
+      "멜론빵",
+      "Melon bread",
+      "メロンパン"
+    ],
+    [
+      "레이 꽃이 피었습니다",
+      "Rei is in bloom",
+      "レイの花が咲きました"
+    ],
+    [
+      "아이브의 뛰뛰빵빵",
+      "IVE’s Beep Beep",
+      "アイヴのブーブー"
+    ],
+    [
+      "하라주쿠 girl",
+      "Harajuku girl",
+      "原宿ガール"
+    ],
+    [
+      "답답해서 못살겠네",
+      "I’m so frustrated",
+      "もどかしくてたまらない"
+    ],
+    [
+      "화해",
+      "Making up",
+      "仲直り"
+    ],
+    [
+      "가을eat",
+      "Gaeul eats",
+      "ガウルのごはん"
+    ],
+    [
+      "데뷔 1000일 D-1 파자마 파티",
+      "Pajama party, one day until our 1,000th day",
+      "デビュー1000日前夜のパジャマパーティー"
+    ],
+    [
+      "나야 나",
+      "It’s me",
+      "私だよ"
+    ],
+    [
+      "레이 니데이",
+      "Rei-ny day",
+      "レイニーデー"
+    ],
+    [
+      "폴링인폴 호텔라이브",
+      "Falling in Fall hotel live",
+      "Falling in Fall ホテルライブ"
+    ],
+    [
+      "날씨 좋다",
+      "Lovely weather",
+      "いい天気"
+    ],
+    [
+      "모루모루",
+      "Moru Moru",
+      "モルモル"
+    ],
+    [
+      "추운 날씨엔 레이랑 대화하자",
+      "Cold outside? Chat with Rei",
+      "寒い日はレイとお話ししよう"
+    ],
+    [
+      "방가방가 깜토리",
+      "Hello Kkamtori",
+      "こんにちはカムトリ"
+    ],
+    [
+      "Skrrr하게 놀아보자",
+      "Let’s have fun, skrrr",
+      "Skrrrと遊ぼう"
+    ],
+    [
+      "우리 그냥 스포나 하자",
+      "Let’s just give some spoilers",
+      "ネタバレしちゃおう"
+    ],
+    [
+      "죄송합니다",
+      "We’re sorry",
+      "ごめんなさい"
+    ],
+    [
+      "GAEUL먹짱이 되어 돌아왔다",
+      "GAEUL returns as a foodie",
+      "ガウルが食いしん坊になって帰ってきた"
+    ],
+    [
+      "저랑 식사 하실 분 ㅋ",
+      "Who wants to eat with me? Haha",
+      "一緒にご飯を食べる人（笑）"
+    ],
+    [
+      "보고싶었어요 다이브",
+      "I missed you, DIVE",
+      "会いたかったよダイヴ"
+    ],
+    [
+      "이른아침 작은새들 노랫소리 들린다",
+      "Little birds singing early in the morning",
+      "朝早く小鳥の歌が聞こえる"
+    ],
+    [
+      "비 오잖아",
+      "It’s raining",
+      "雨だね"
+    ],
+    [
+      "PARK에 놀러와",
+      "Come to the park",
+      "PARKに遊びに来て"
+    ],
+    [
+      "나 심심해 노라죠",
+      "I’m bored, come play",
+      "暇だから遊んで"
+    ],
+    [
+      "뭐 더 질문 있으신 분ㅋ",
+      "Any more questions? Haha",
+      "他に質問ある人（笑）"
+    ],
+    [
+      "오후 세시도 저녁이지",
+      "3 PM counts as evening, right",
+      "午後3時も夜だよね"
+    ],
+    [
+      "아카라카 왔다감",
+      "We went to Akaraka",
+      "アカラカに行ってきた"
+    ],
+    [
+      "벚꽃이 왔당",
+      "The cherry blossoms are here",
+      "桜が咲いたよ"
+    ],
+    [
+      "ㅅㅇㅅ",
+      "ㅅㅇㅅ",
+      "ㅅㅇㅅ"
+    ],
+    [
+      "ㅎㅅ",
+      "ㅎㅅ",
+      "ㅎㅅ"
+    ],
+    [
+      "함ㅅZ",
+      "HamㅅZ",
+      "ハムㅅZ"
+    ]
+  ],
+  "titlePhrases": [
+    [
+      "피곤한 이영애, 통천 렛츠고",
+      "Tired Lee Young-ae and Tongcheon, let’s go",
+      "お疲れのイ・ヨンエとトンチョン、行こう"
+    ],
+    [
+      "키킼 와따 키키 엄청 사랑해",
+      "KiiiKiii is here! Love you so much, KiiiKiii",
+      "キキが来た！キキ大好き"
+    ],
+    [
+      "KiiiKiii가 알려주는 이번 주 엠카운트다운 라인업은",
+      "Who’s on M Countdown this week, KiiiKiii",
+      "キキが紹介する今週のM COUNTDOWNの出演者は"
+    ],
+    [
+      "시청은 선택이 아니라 KiiiKiii를 위한 의무",
+      "Watching is a must for KiiiKiii fans",
+      "キキのために視聴は必須"
+    ],
+    [
+      "대친소",
+      "Daechinso",
+      "デチンソ"
+    ],
+    [
+      "정환&계훈과 함께하는",
+      "With Junghwan & Kyehoon",
+      "ジョンファン＆ゲフンと一緒に"
+    ],
+    [
+      "이쁜 애들 키키 옆에 옆에 옆에! 이 곳이 바로 ★와이키키★",
+      "Surrounded by the lovely KiiiKiii! Welcome to ★Waikiki★",
+      "かわいいキキに囲まれて！ここが★ワイキキ★"
+    ],
+    [
+      "그 시절 기억 그대로 소환한 키키 슈퍼맨 교복",
+      "KiiiKiii’s Superman school uniforms bring back memories",
+      "懐かしいキキのスーパーマン制服姿"
+    ],
+    [
+      "KiiiKiii 로부터 온 편지",
+      "A letter from KiiiKiii",
+      "キキからの手紙"
+    ],
+    [
+      "데일듯이 핫 뜨거운 키키",
+      "KiiiKiii is on fire",
+      "熱すぎるキキ"
+    ],
+    [
+      "오늘은 나를 지켜줄 007 요원들",
+      "The 007 agents protecting me today",
+      "今日私を守ってくれる007のエージェントたち"
+    ],
+    [
+      "키키 무대는 찾았습니다",
+      "We found KiiiKiii’s stage",
+      "キキのステージは見つかりました"
+    ],
+    [
+      "키키미새됨",
+      "I’m obsessed with KiiiKiii",
+      "キキに夢中になった"
+    ],
+    [
+      "아이브의 다채로운 릴레이",
+      "IVE’s colorful relay",
+      "アイヴの多彩なリレー"
+    ],
+    [
+      "장원영, 키에 관해 가장 많이 듣는 질문",
+      "The question Wonyoung gets most about her height",
+      "ウォニョンが身長について一番よく聞かれる質問"
+    ],
+    [
+      "복습하며 이번 골디를 기다림",
+      "revisited while waiting for the Golden Disc Awards",
+      "を振り返りながらゴールデンディスクアワードを待つ"
+    ]
+  ]
+}
