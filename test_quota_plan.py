@@ -14,6 +14,7 @@ class QuotaPlanTest(unittest.TestCase):
         self.assertEqual(set(quota_plan.JOBS), {
             "radar", "websub", "uploads", "search", "backfill", "fast_uploads", "rss_fallback",
             "duration", "playlists", "pending", "pending_hourly", "repair", "event_audit", "mv_views",
+            "berriz_audit",
         })
         for name, job in quota_plan.JOBS.items():
             self.assertGreater(job["runs_per_day"], 0, name)
