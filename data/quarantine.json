@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T14:44:55Z",
-  "count": 377,
+  "updated_at": "2026-12-27T15:46:03Z",
+  "count": 443,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -3313,15 +3313,6 @@
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
-      "video_id": "oF9d-f5zqRo",
-      "reason": "미등록 채널",
-      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
-      "channel": "Seoul Replay",
-      "source": "api",
-      "title": "Why IVE Liz Live Vocals at 2026 Award Shows Shocked All",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
       "video_id": "e37Wbx9PVMs",
       "reason": "미등록 채널",
       "channel_id": "UCeS9uKbmBrjDyFO4i1ksn-Q",
@@ -3472,15 +3463,6 @@
       "channel": "αmeʟ⋆α.",
       "source": "api",
       "title": "🦞 - and yes I know irohas is mma solo but it would still be pretty cool",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "f9Qw-QJA7Z0",
-      "reason": "미등록 채널",
-      "channel_id": "UCDnPR2-kGb5oborzQ2nhZoQ",
-      "channel": "kingsley",
-      "source": "api",
-      "title": "BOW DOWN. (Cr: lizcatpartnerz on tt) #IVE #아이브 #アイヴ #Liz #리즈 #ost #award #ivearemyults #kpop",
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
@@ -4517,6 +4499,618 @@
       "source": "api",
       "title": "[4K] 260919 더팩트 뮤직 어워즈 TMA KiiiKiii 하음 Pop Off Pop Off + 404(New Era) 직캠",
       "held_at": "2026-12-27T14:44:55Z"
+    },
+    {
+      "video_id": "oF9d-f5zqRo",
+      "reason": "미등록 채널",
+      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+      "channel": "Seoul Replay",
+      "source": "api",
+      "title": "Why IVE Liz Live Vocals at 2026 Award Shows Shocked All",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "x3keGjGx888",
+      "reason": "미등록 채널",
+      "channel_id": "UCd3ADU7ZakEMiaoN0y10Cmg",
+      "channel": "리센느 아카이브",
+      "source": "api",
+      "title": "🏆 리센느 2026 KGMA 비하인드 | 원이 첫 MC \"청심환 먹었어요\"·첫 솔로 무대·4관왕 #리센느 #RESCENE #Shorts",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "N3WW22G5n-s",
+      "reason": "미등록 채널",
+      "channel_id": "UC9PgAfc4yOhhFTPfJ6nlCQQ",
+      "channel": "조이팝쇼츠",
+      "source": "api",
+      "title": "키키 '404 (New Era)' KGMA 마지막 후렴 군무 #키키 #KiiiKiii",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "uXJVcYoRLRM",
+      "reason": "미등록 채널",
+      "channel_id": "UC_OyHmzMmtw5asc3wt0qWDA",
+      "channel": "리센느 하루",
+      "source": "api",
+      "title": "2026 KGMA 비하인드 공개 | 리센느 아침 소식(12/24) #리센느 #with #rescene #원이 #리브 #미나미 #메이 #제나",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "lrqVmLUfsPc",
+      "reason": "미등록 채널",
+      "channel_id": "UCINPKqR3JHYC_PJ01-0v1kQ",
+      "channel": "홀리센느",
+      "source": "api",
+      "title": "수상 소감에도 메찬호가 보이는 순간 리센느 메이 #리센느  #리마인 #rescene #리센느메이",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "aLOfq-Z_gV4",
+      "reason": "미등록 채널",
+      "channel_id": "UCEoJz1d8IoGEHgaNiS1I2TQ",
+      "channel": "리센느발사대",
+      "source": "api",
+      "title": "\"멤버들!\" 부르다 아차, 청심환 먹고 4관왕 찍은 날 | 2026 KGMA 비하인드 #리센느 #RESCENE #shorts",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "i-e-tQSXREI",
+      "reason": "미등록 채널",
+      "channel_id": "UCV40Z8w9doaE2JHdVSScpxg",
+      "channel": "마음이 쉬어가는 곳",
+      "source": "api",
+      "title": "RESCENE (리센느) 2026 KGMA Behind #RESCENE #리센느 #リセンヌ",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "f9Qw-QJA7Z0",
+      "reason": "미등록 채널",
+      "channel_id": "UCDnPR2-kGb5oborzQ2nhZoQ",
+      "channel": "kingsley",
+      "source": "api",
+      "title": "BOW DOWN. (Cr: lizcatpartnerz on tt) #IVE #아이브 #アイヴ #Liz #리즈 #ost #award #ivearemyults #kpop",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "_65LuLube3E",
+      "reason": "미등록 채널",
+      "channel_id": "UCETYLxyX6eD-Rvpc87k7qyg",
+      "channel": "Ichikai",
+      "source": "api",
+      "title": "【衝撃】IVEリズの顔が「パンパン」…KGMAで「注入直後では？」の声が殺到 #kpop #IVE #LIZ #KGMA",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "6hKBbYI8hMU",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "251115 [4K] IVE WONYOUNG '2025 KGMA' Winning & Ending Focus @ INSPIRE Arena",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "uN1zTPD4yZs",
+      "reason": "미등록 채널",
+      "channel_id": "UCJ2jrQVaTTwOwbkm47oR6JQ",
+      "channel": "사운드랩 · 감성 BGM",
+      "source": "api",
+      "title": "아이브 리즈 INVU 직캠 | 2026 KGMA 세로 직캠 #Shorts",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "Ys0Ei82yrY8",
+      "reason": "미등록 채널",
+      "channel_id": "UC9PgAfc4yOhhFTPfJ6nlCQQ",
+      "channel": "조이팝쇼츠",
+      "source": "api",
+      "title": "아이브 리즈가 부른 태연 'INVU', KGMA 솔로 무대 #리즈 #아이브",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "SFREM_mbo0A",
+      "reason": "미등록 채널",
+      "channel_id": "UCUjvJMbIp0aMxEU1QWSRVng",
+      "channel": "Jules",
+      "source": "api",
+      "title": "IVE Liz INVU (cover) KGMA 2026",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "lWHQ0RofajE",
+      "reason": "미등록 채널",
+      "channel_id": "UCtPmnBFrN4h1NH8F-7Vj-0w",
+      "channel": "더 언더독 TV",
+      "source": "api",
+      "title": "한 시상식에서 4관왕, 리센느 KGMA의 하루 | 언더독",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "F3t5Fh31HVc",
+      "reason": "미등록 채널",
+      "channel_id": "UCw5niqJUpyrIZdgJDQvsVsw",
+      "channel": "W",
+      "source": "api",
+      "title": "트리플에스 신위 'Baby Flower' 직캠｜2026 KGMA #shorts",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "tzTIM856HoI",
+      "reason": "미등록 채널",
+      "channel_id": "UCwuLzrAdT3h9txdVJthhADA",
+      "channel": "NorthernCross",
+      "source": "api",
+      "title": "261108 KGMA 2026 KISS OF LIFE Intro + WHAT! + SWEAT (JULIE MAIN CAM)",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "xuLMp5Is_z0",
+      "reason": "미등록 채널",
+      "channel_id": "UCtrVOXuD91FExhj1S-Udojg",
+      "channel": "유꼬막",
+      "source": "api",
+      "title": "KGMA 백화요란 무대에서 혼자 무대 위를 날아다니는 미나미",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "jQGnPlRRhLI",
+      "reason": "미등록 채널",
+      "channel_id": "UChkZX1e6YIWGhSPrudEILrw",
+      "channel": "유하의 꼬부기",
+      "source": "api",
+      "title": "유하 미모 레전드 찍은 날 #하츠투하츠 #hearts2hearts #유하 #KGMA",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "7ebxTYEaqEc",
+      "reason": "미등록 채널",
+      "channel_id": "UCFpfKdO4MMSc9ZoMjk2Tikg",
+      "channel": "ENA K-POP",
+      "source": "api",
+      "title": "리즈 (아이브), LIZ (IVE) - INVU (원곡: 태연)ㅣ#KGMAㅣENA261107방송 #리즈 #아이브",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "hTGwAaLXXBA",
+      "reason": "미등록 채널",
+      "channel_id": "UCRWZ--s6wZjnCKIsyP-gcOw",
+      "channel": "빛이날테나",
+      "source": "api",
+      "title": "피프티는 KGMA만 가면 주사위 6 띄운다  #fiftyfifty",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "AIVVXS3Auwc",
+      "reason": "미등록 채널",
+      "channel_id": "UC6rfxRWay01mpNhf_fxV8sg",
+      "channel": "HJTOY",
+      "source": "api",
+      "title": "261107 2026 kgma 고윤정배우 와💖",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "gy0WUeFJpBM",
+      "reason": "미등록 채널",
+      "channel_id": "UCrZ0mjWsRF2PEKWtpb2om3A",
+      "channel": "CherryPinkLove",
+      "source": "api",
+      "title": "[4K]261108 KGMA IAN‘RUDE’ FANCAM",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "OrAIFuuQE8I",
+      "reason": "미등록 채널",
+      "channel_id": "UCFFpTuT8fRSPyXbJBfdo7VQ",
+      "channel": "한아카이브",
+      "source": "api",
+      "title": "리즈(IVE 아이브) - INVU (원곡 태연) cover. 직캠 261108 KGMA",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "ZtOdFFUFFkw",
+      "reason": "미등록 채널",
+      "channel_id": "UCm-tRoLKRvDD38lXg0DgRcQ",
+      "channel": "花蝸貓touring",
+      "source": "api",
+      "title": "Kim Jaewon (김재원) ⭐ Liz (리즈) of IVE ⭐ 2026 KGMA Red Carpet",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "b8sM5rh64Zk",
+      "reason": "미등록 채널",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "source": "api",
+      "title": "[4K]261108 KGMA 아이브 리즈 (IVE LIZ) - ’INVU‘ (COVER TAEYEON",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "RUMqB7E3DE8",
+      "reason": "미등록 채널",
+      "channel_id": "UCkhfFINtcKHmxhzdaII7NZw",
+      "channel": "99x01CAM",
+      "source": "api",
+      "title": "261108 아이브 IVE 리즈 LIZ  - INVU 직캠 (원곡: TAEYEON) | 2026 KGMA",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "MraGlkkiHvo",
+      "reason": "미등록 채널",
+      "channel_id": "UCswveoUJm6wTEAgTPH9R1yA",
+      "channel": "souffle",
+      "source": "api",
+      "title": "[4K] 261108 IVE LIZ 아이브 리즈 - INVU FANCAM @2026 KGMA",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "n9VqyJk3AIM",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "[KGMA IVE 아이브 LIZ BEST OST 수상] RIIZE Billlie  빌리 Hearts2Hearts KickFlip Reaction cam  리액션캠 261108 직캠",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "tPGva9byTS8",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "[KGMA IVE LIZ MC 아이브 리즈]  하츠투하츠 Billlie  빌리 KickFlip NEXZ WayV Reaction cam 리액션캠 261108 직캠",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "PxSpj2X80NA",
+      "reason": "미등록 채널",
+      "channel_id": "UCPurF0q8WSneoVmGoW4AxRw",
+      "channel": "KG그룹",
+      "source": "api",
+      "title": "2026 KGMA",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "vA5yT5m_dto",
+      "reason": "미등록 채널",
+      "channel_id": "UCQjUnuL9otAs6Te-cprU52A",
+      "channel": "5분대기조개꿀",
+      "source": "api",
+      "title": "KGMA 시상식에서 “야호!”를 외친 리센느 원이",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "S4o5Pn7ACYM",
+      "reason": "미등록 채널",
+      "channel_id": "UCzApYT_3QWadfzHFSMi1yLg",
+      "channel": "onlyforwon",
+      "source": "api",
+      "title": "KGMA GENIE MAGIC 예원 💜",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "Tbyw4IRxYEs",
+      "reason": "미등록 채널",
+      "channel_id": "UC5OqZHQis8P3IRX_m5l8Rqg",
+      "channel": "플러스나인",
+      "source": "api",
+      "title": "피프티 피프티 손예원의 KGMA 꽃마이크 엔딩",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "9z_VW9Z2VmE",
+      "reason": "미등록 채널",
+      "channel_id": "UC5yhiShAp6ZN0prMlFsPkSw",
+      "channel": "Blue",
+      "source": "api",
+      "title": "[4K] 261108 KGMA 하츠투하츠 Hearts2Hearts 지우 Jiwoo  - RUDE！직캠 fancam",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "X8TFKjVMI2E",
+      "reason": "미등록 채널",
+      "channel_id": "UCBYmeVuoEF2VZbNKgZSowRg",
+      "channel": "churrozz",
+      "source": "api",
+      "title": "omg seohee and yihani I cantt #seohee #tuide #kgma #kgma2026 #xyzbca #blowup #fypviral #dontflop",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "_A7nnm7f5ko",
+      "reason": "미등록 채널",
+      "channel_id": "UCRkbaZGERUQDWn1J6YVd8ow",
+      "channel": "vvt_il",
+      "source": "api",
+      "title": "ITZY MOTTO CHAERYEONG FOUCS 🤎 [KGMA 261108] #itzy #chaeryeong #kpop",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "aemjE5F6y9Y",
+      "reason": "미등록 채널",
+      "channel_id": "UC8gjNMi1yIVno73zV98uWFQ",
+      "channel": "KPOP95GG",
+      "source": "api",
+      "title": "ITZY MOTTO CHAERYEONG FOUCS 🤎 [KGMA 261108] #itzy #chaeryeong #kpop",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "oaXyG69mBN8",
+      "reason": "미등록 채널",
+      "channel_id": "UCiQFdTHNwkMMBwBk9d0vwpw",
+      "channel": "04김지원",
+      "source": "api",
+      "title": "🐱💙 2026 KGMA 아이브 리즈 IVE LIZ #IVE #LIZ #アイヴ #リズ #리즈 #아이브 #SHORTS",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "UVUv7uEupkc",
+      "reason": "미등록 채널",
+      "channel_id": "UC8ULb7Aep1-iF-Tcecs7xSA",
+      "channel": "RE:FRAME",
+      "source": "api",
+      "title": "Hearts2Hearts IAN: RUDE!, KGMA 2026 #Shorts",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "L8g_cNodnno",
+      "reason": "미등록 채널",
+      "channel_id": "UCRkbaZGERUQDWn1J6YVd8ow",
+      "channel": "vvt_il",
+      "source": "api",
+      "title": "ITZY MOTTO YEJI FOUCS 🖤 [KGMA 261108] #itzy #yeji #kpop",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "p59ciQsF1lA",
+      "reason": "미등록 채널",
+      "channel_id": "UCd8559GrU6S0iBNwypSFZmg",
+      "channel": "씬 아카이브",
+      "source": "api",
+      "title": "이 얼굴로 막방이라고? 아이브 Looks Can Kill 무대",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "BGkX0_H3pso",
+      "reason": "미등록 채널",
+      "channel_id": "UC-DD8v8l1M-aAh94cAF7tYw",
+      "channel": "최애세컷",
+      "source": "api",
+      "title": "같은 안무인데 눈빛이 다 달라요 💙 안유진 세 컷 | IVE AN YUJIN – Looks Can Kill",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "Q2mUXeakuBY",
+      "reason": "미등록 채널",
+      "channel_id": "UC0TTuLIlRkIaoqlt13HlEWw",
+      "channel": "흑백다방",
+      "source": "api",
+      "title": "가요대전 난리난 아이브 청바지 핏 #아이브 #장원영 #가요대전",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "wMbd8DfW4-8",
+      "reason": "미등록 채널",
+      "channel_id": "UCC25oTm2J7ZVoi5TngOHg9g",
+      "channel": "이랑이",
+      "source": "api",
+      "title": "[4K] 261224 아이브 이서 (IVE LEESEO) - MIROTIC (IVE LEESEO Fancam) | [SBS 가요대전]",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "6cfFZpm4wlE",
+      "reason": "미등록 채널",
+      "channel_id": "UCwJReOG1PPTruGsYVIaok8A",
+      "channel": "IDoL_Archive",
+      "source": "api",
+      "title": "케이팝🩷 playlist 모음 2026년 12월 4주차 인기가요 멜론차트 X | 종합차트 | 노동요 | 플레이리스트 | 최신가요 | 에스파 베몬 아이브 아일릿 엔믹스 미야오",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "DhefUn1neSE",
+      "reason": "미등록 채널",
+      "channel_id": "UC319zUbgsJDEmgrAmSYNu7g",
+      "channel": "아이돌씬 IDOL SCENE",
+      "source": "api",
+      "title": "몇 살 장원영이 제일 예쁨!? #장원영 #아이브 #IVE",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "h6NNM4M7kTA",
+      "reason": "미등록 채널",
+      "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+      "channel": "하츄몽",
+      "source": "api",
+      "title": "아이브 일레븐 직캠, 199만 리즈와 4위 장원영의 이틀 뒤 순위 | IVE ELEVEN – Wonyoung vs. Liz",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "_iOffYyMzWo",
+      "reason": "미등록 채널",
+      "channel_id": "UCEcM0_YJfu79fby_snhbfkg",
+      "channel": "DooDLE_Playlist",
+      "source": "api",
+      "title": "2026년을 씹어먹은 케이팝 히트곡만 모았다🔥 | K-POP 연말결산 1시간 노동요",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "-ZjZIACYMCI",
+      "reason": "미등록 채널",
+      "channel_id": "UCmTDkUvboy7PbNRZMg7nnog",
+      "channel": "심쿠",
+      "source": "api",
+      "title": "아이브 최애는 누구? (IVE 인기투표 중간집계) #아이브 #IVE",
+      "held_at": "2026-12-27T15:46:02Z"
+    },
+    {
+      "video_id": "7VYj4Y-esJc",
+      "reason": "미등록 채널",
+      "channel_id": "UCV0_2wjBf0EfCRRRxgL4z4g",
+      "channel": "동갑쀼",
+      "source": "api",
+      "title": "2026년 노래 다 부르기 (리센느·BIGBANG·IVE·CORTIS·NMIXX..) | K-pop Sing-off Mashup 2026",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "u-1eZNM_18Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCL2LnCE0_NKDsGdKOlk1nVw",
+      "channel": "별것세상",
+      "source": "api",
+      "title": "2026년 인기곡과 댄스 모음 두번째",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "3VtBV7h2Xjw",
+      "reason": "미등록 채널",
+      "channel_id": "UCL2LnCE0_NKDsGdKOlk1nVw",
+      "channel": "별것세상",
+      "source": "api",
+      "title": "2026년 인기곡 댄스 모음 1분안에",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "E8MAdwbr5VA",
+      "reason": "미등록 채널",
+      "channel_id": "UCD2s2KFAF8kgct3HIB4fZFA",
+      "channel": "myeongwol",
+      "source": "api",
+      "title": "[안방1열 직캠4K] 아이브 리즈 'Looks Can Kill' (IVE LIZ FanCam) @SBS Inkigayo 261025",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "4Gkp8X6MN18",
+      "reason": "미등록 채널",
+      "channel_id": "UCIlib6Pw8ewV80lB3T7XxuA",
+      "channel": "아이돌zip",
+      "source": "api",
+      "title": "[리센느]미모 미쳤다는 인가가요 리센느 with",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "7Ib2AwkJWEY",
+      "reason": "미등록 채널",
+      "channel_id": "UC0_aH3V_vcvT9JzatNCbRsw",
+      "channel": "잔상 records",
+      "source": "api",
+      "title": "[Playlist] 아이브 신곡부터 레전드 히트곡까지 💖 | IVE · Looks Can Kill 전곡 + 인기곡 20곡",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "BenTVs3eCKE",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "아이브 IVE - Looks Can Kill @ SBS 인기가요 (261101) 방송",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "Nr5Rz3lY1jI",
+      "reason": "미등록 채널",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "261101 IVE (아이브) - Looks Can Kill | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "L4SqgGvzJyY",
+      "reason": "미등록 채널",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "[IVE] 마지막을 화려하게 장식한 리즈 인가 Looks Can Kill 2주차",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "w8j4hDb62Jg",
+      "reason": "미등록 채널",
+      "channel_id": "UC9kQLvrBuo6S8DNax9Kv66g",
+      "channel": "케이팝",
+      "source": "api",
+      "title": "에투라 네온 인기가요 1위 아이브 엔믹스 점수차이?",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "KgGIrqwDhhw",
+      "reason": "미등록 채널",
+      "channel_id": "UCXmknsMXjobvM1FXN_gvR3A",
+      "channel": "04直井 怜(なおい れい)",
+      "source": "api",
+      "title": "261101 @SBSKPOP 인기가요 LOOKS CAN KILL 아이브 레이 IVE REI #IVE #REI #アイヴ #レイ#아이브 #레이 #SHORTS",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "Qtj92awPjro",
+      "reason": "미등록 채널",
+      "channel_id": "UCK0Cw8r7yodVE5_7exUf14w",
+      "channel": "03안유진",
+      "source": "api",
+      "title": "261101@SBSKPOP 인기가요 LOOKS CAN KILL 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "5fJsROlrXyg",
+      "reason": "미등록 채널",
+      "channel_id": "UCjZgkPreVuHZFZx0NgEYJxQ",
+      "channel": "아이브시대",
+      "source": "api",
+      "title": "[아이브] 막방까지 화려한 아이브 비주얼",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "C_SXgd7JB-8",
+      "reason": "미등록 채널",
+      "channel_id": "UCzZNkOR_m8MyFUbd5g8YABA",
+      "channel": "07이현서",
+      "source": "api",
+      "title": "261101 @SBSKPOP 인기가요 LOOKS CAN KILL 아이브 이서 IVE LEESEO #IVE #LEESEO #アイヴ #イソ #아이브 #이서 #SHORTS",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "iMu_ITQ9OoQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC_9hJLzp9qBdxdrUYcCvlhQ",
+      "channel": "02김가을",
+      "source": "api",
+      "title": "261101@SBSKPOP 인기가요 LOOKS CAN KILL 아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "LHXJmPNg9ac",
+      "reason": "팬 편집 (@아이브가게_since_2026)",
+      "channel_id": "UCQ7fpS-8wv2HOb2jvypMXsQ",
+      "channel": "아이브 가게",
+      "source": "api",
+      "title": "[아이브] 비주얼, 라이브까지 최고점인 아이브 2주차 인가",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "YUP2Gw_z0cg",
+      "reason": "미등록 채널",
+      "channel_id": "UCMCAClFtH5ZH_yYSyOKjLWg",
+      "channel": "ruda",
+      "source": "api",
+      "title": "아이브(ive) - looks can kill @인기가요 inkigayo 261101",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "VcT2d0FdpKo",
+      "reason": "미등록 채널",
+      "channel_id": "UCkVpvSYSvf5RO1OtwWFz8XA",
+      "channel": "언제나리즈",
+      "source": "api",
+      "title": "[아이브] 막방까지 찢은 아이브 비주얼",
+      "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "wSsH9mQjYB4",
+      "reason": "미등록 채널",
+      "channel_id": "UCAkQ1BsX8gi-lBRGYZGm5og",
+      "channel": "덕틈",
+      "source": "api",
+      "title": "길이에 압도된 장원영 안유진 풀샷 ㄷㄷ #shorts",
+      "held_at": "2026-12-27T15:46:03Z"
     }
   ]
 }
