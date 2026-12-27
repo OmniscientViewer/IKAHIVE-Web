@@ -95,14 +95,18 @@ class EventLaneTest(unittest.TestCase):
         live["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
         live["snippet"]["channelTitle"] = "전지적시청자의시점"
         live["liveStreamingDetails"] = {"actualStartTime": "2026-12-27T00:00:00Z"}
+        ended = api_item("BBBBBBBBBBB", "IVE 아이브 끝난 라이브")
+        ended["snippet"]["channelId"] = "UCrc2h8rVQ8reval5l8bYzcw"
+        ended["snippet"]["channelTitle"] = "전지적시청자의시점"
+        ended["liveStreamingDetails"] = {"actualStartTime": "2026-12-27T00:00:00Z", "actualEndTime": "2026-12-27T01:00:00Z"}
         client = Mock()
-        client.video_details.return_value = {"p8yXx2aNXMw": finished, "AAAAAAAAAAA": live}
+        client.video_details.return_value = {"p8yXx2aNXMw": finished, "AAAAAAAAAAA": live, "BBBBBBBBBBB": ended}
         collector = api_collect.Collector(client, dry_run=True)
         collector.known = set()
         collector.prints = set()
-        collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}, "AAAAAAAAAAA": {"video_id": "AAAAAAAAAAA"}}
+        collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}, "AAAAAAAAAAA": {"video_id": "AAAAAAAAAAA"}, "BBBBBBBBBBB": {"video_id": "BBBBBBBBBBB"}}
         collector.publish(event_only=True)
-        self.assertEqual([row["video_id"] for row in collector.added], ["p8yXx2aNXMw"])
+        self.assertEqual([row["video_id"] for row in collector.added], ["p8yXx2aNXMw", "BBBBBBBBBBB"])
 
 class FallbackRoutingTest(unittest.TestCase):
     def test_rss_fallback_reads_the_uploads_playlist_through_the_api_collector(self):

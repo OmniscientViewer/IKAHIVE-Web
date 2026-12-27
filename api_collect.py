@@ -316,10 +316,10 @@ class Collector:
             item = details.get(video_id)
             if item is None:
                 continue
-            # A live/premiere has no final duration yet. It waits for the RSS
-            # path, but every finished upload (including operator Berriz) is
-            # classified by the same record builder.
-            if event_only and item.get("liveStreamingDetails"):
+            # An upcoming or still-running live has no final duration yet. It
+            # waits for the RSS path; a finished live replay and every ordinary
+            # upload (including operator Berriz) use the same record builder.
+            if event_only and item.get("liveStreamingDetails") and not item["liveStreamingDetails"].get("actualEndTime"):
                 continue
             record = build_api_record(item)
             if not record:
