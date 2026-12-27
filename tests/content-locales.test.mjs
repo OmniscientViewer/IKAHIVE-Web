@@ -74,3 +74,19 @@ test("expanded archive glossary localizes compound tags and awards in both langu
  const raw="#뮤직뱅크출근길";assert.equal(translatedTags([raw],"en")[0].text,"#MusicBankArrival");assert.equal(translatedTags([raw],"ja")[0].text,"#ミュージックバンク出勤");assert.equal(translatedTags([raw],"ko")[0].text,raw);
  assert.equal(localTitle("베스트 여자 그룹","en"),"Best Female Group");assert.equal(localTitle("베스트 여자 그룹","ja"),"ベスト女性グループ");
 });
+
+
+test("revision 5 translates sentence-level titles without changing original identifiers", () => {
+  const a = "숨 참고 PUBG #IVE #아이브";
+  assert.equal(localTitle(a, "en"), "Hold your breath PUBG #IVE #IVE");
+  assert.equal(localTitle(a, "ja"), "息を止めて PUBG #アイヴ #アイヴ");
+  assert.equal(localTitle(a, "ko"), a);
+  const b = "가을이가 자주 쓰는 주방용품";
+  assert.equal(localTitle(b, "en"), "Kitchen items Gaeul often uses");
+  assert.equal(localTitle(b, "ja"), "ガウルがよく使うキッチン用品");
+  const c = "카메라 동선 모니터본 전달의 건 #404_NewEra";
+  assert.equal(localTitle(c, "en"), "Sharing the camera blocking reference footage #404_NewEra");
+  assert.equal(localTitle("레이저 '해야' @IVE https://example.org/아이브", "en"), "레이저 '해야' @IVE https://example.org/아이브");
+  assert.equal(localKeyword("뮤직뱅크 인 리스본","en"), "Music Bank in Lisbon");
+  assert.equal(translatedTags(["#LG하이드로타워"],"ja")[0].text, "#LGハイドロタワー");
+});
