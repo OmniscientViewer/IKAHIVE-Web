@@ -4,6 +4,17 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 start=$SECONDS
 failed=0
+push_main() {
+  local attempt
+  for attempt in 1 2 3; do
+    if git push origin HEAD:main; then return 0; fi
+    if ! git pull --rebase --autostash origin main; then
+      git rebase --abort >/dev/null 2>&1 || true
+      return 1
+    fi
+  done
+  return 1
+}
 metrics() {
   local parent= blob tree head
   local -a parents=()
@@ -19,7 +30,7 @@ metrics() {
   head=$(git commit-tree "$tree" "${parents[@]}" -m "Record verified chart and view samples")
   git push origin "$head:refs/heads/live-metrics"
 }
-FAST_UPLOAD_HANDLES="${FAST_UPLOAD_HANDLES:-@IVEstarship,@KiiiKiii_starship}"
+FAST_UPLOAD_HANDLES="${FAST_UPLOAD_HANDLES:-@IVEstarship,@KiiiKiii_starship,@Omniscient_Viewpoint}"
 
 archive() {
   log="$RUNNER_TEMP/watch-$1.log"
@@ -27,8 +38,9 @@ archive() {
   if [[ $1 == 4 ]]; then
     timeout 90 python scan_repair_thumbnails.py --repair || echo "::warning::Thumbnail repair deferred"
   fi
-  # YouTube answers the RSS feeds with 503 for runner addresses, so the two group
-  # channels are also read through the uploads playlist, every second tick.
+  # YouTube answers the RSS feeds with 503 for runner addresses, so the group
+  # channels and the Berriz operator are also read through the uploads playlist,
+  # every second tick.
   if [[ -n "${YOUTUBE_API_KEY:-}" ]] && (( $1 % 2 == 0 )); then
     timeout 60 python api_collect.py --uploads --handles "$FAST_UPLOAD_HANDLES" \
       --per-channel 5 --budget 4 || echo "::warning::Fast upload check deferred"
@@ -46,7 +58,7 @@ archive() {
   # path fails the tick: partial collection is reported, never assumed.
   fallback_log="$RUNNER_TEMP/rss-fallback.log"
   if timeout 120 python scripts/rss_fallback.py --apply \
-    --budget "${RSS_FALLBACK_BUDGET:-22}" --min-interval 60 --per-channel 5 > "$fallback_log" 2>&1; then
+    --budget "${RSS_FALLBACK_BUDGET:-24}" --min-interval 60 --per-channel 5 > "$fallback_log" 2>&1; then
     tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
   else
     tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
@@ -59,8 +71,12 @@ archive() {
   git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/shorts-originals.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
-    git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
-    bash scripts/publish_content_feed.sh || { echo "::warning::Feed publication deferred to recovery"; failed=1; }
+    if push_main; then
+      bash scripts/publish_content_feed.sh || { echo "::warning::Feed publication deferred to recovery"; failed=1; }
+    else
+      echo "::error::Archive push failed after three attempts; last good data remains published"
+      failed=1
+    fi
   fi
   grep -E '^(new [0-9]|added [0-9]|radar (candidates|accepted) )' "$log" >> "$GITHUB_STEP_SUMMARY" || true
   if grep -Eq '^(::warning::No search results returned|notices failed:)' "$log"; then

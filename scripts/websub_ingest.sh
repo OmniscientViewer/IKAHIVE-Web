@@ -46,7 +46,15 @@ python scripts/refresh_uploader_map.py
 git add contents.json catalog.json shorts_ids.json data/shorts-originals.json data/identity-review.json data/quarantine.json data/uploader-map.json
 if ! git diff --cached --quiet; then
   git commit -m 'Collect verified WebSub upload IDs'
-  # Never overwrite a concurrently collected archive. If a conflicting update
-  # cannot rebase, the normal five-minute sweep recovers the ID.
-  git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+  # Never overwrite a concurrently collected archive. Retry a bounded number of
+  # times; the normal five-minute sweep recovers the ID if all attempts lose.
+  pushed=0
+  for attempt in 1 2 3; do
+    if git push origin HEAD:main; then pushed=1; break; fi
+    if ! git pull --rebase --autostash origin main; then
+      git rebase --abort >/dev/null 2>&1 || true
+      break
+    fi
+  done
+  [[ $pushed == 1 ]] || echo '::error::WebSub archive push failed after three attempts' >&2
 fi

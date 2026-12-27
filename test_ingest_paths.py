@@ -20,6 +20,7 @@ import unittest
 from unittest.mock import Mock
 from pathlib import Path
 
+import api_collect
 import api_records
 import quota_plan
 import watch_youtube
@@ -107,6 +108,44 @@ class EventLaneTest(unittest.TestCase):
         collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}, "AAAAAAAAAAA": {"video_id": "AAAAAAAAAAA"}, "BBBBBBBBBBB": {"video_id": "BBBBBBBBBBB"}}
         collector.publish(event_only=True)
         self.assertEqual([row["video_id"] for row in collector.added], ["p8yXx2aNXMw", "BBBBBBBBBBB"])
+
+    def test_operator_berriz_api_row_lands_in_videos_with_the_exact_description(self):
+        finished = api_item(
+            "p8yXx2aNXMw",
+            "261226 곽키야와 박하음 || 하음,키야 Berriz Live",
+        )
+        finished["snippet"].update({
+            "channelId": "UCrc2h8rVQ8reval5l8bYzcw",
+            "channelTitle": "전지적시청자의시점",
+            "description": "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live\n@KiiiKiii_starship",
+            "publishedAt": "2026-12-27T02:35:38Z",
+        })
+        finished["contentDetails"] = {"duration": "PT49M49S"}
+        record = api_records.build_berriz_record(finished)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["group"], "KiiiKiii")
+        self.assertEqual(record["member"], "하음, 키야")
+        self.assertEqual(record["date"], "2026-12-26")
+        self.assertEqual(record["duration"], 2989)
+        self.assertEqual(record["description"], finished["snippet"]["description"])
+        self.assertEqual(record["description_source"], "youtube-data-api")
+        self.assertEqual(record["description_hashtags"], ["#kiiikiii", "#키키", "#haum", "#하음", "#kya", "#키야", "#berriz", "#live"])
+        self.assertIsNone(api_records.build_api_record(finished), "Berriz must not be re-filed as contents")
+
+        client = Mock()
+        client.video_details.return_value = {"p8yXx2aNXMw": finished}
+        collector = api_collect.Collector(client, dry_run=True)
+        collector.known = set()
+        collector.prints = set()
+        collector.candidates = {"p8yXx2aNXMw": {"video_id": "p8yXx2aNXMw"}}
+        collector.publish(event_only=True)
+        self.assertEqual([row["video_id"] for row in collector.added_videos], ["p8yXx2aNXMw"])
+        self.assertEqual(collector.added_contents, [])
+
+    def test_an_incomplete_api_lookup_is_not_an_empty_description(self):
+        item = api_item("AAAAAAAAAAA", "IVE 아이브 'REBEL HEART' MV")
+        del item["snippet"]["description"]
+        self.assertIsNone(api_records.build_api_record(item))
 
 class FallbackRoutingTest(unittest.TestCase):
     def test_rss_fallback_reads_the_uploads_playlist_through_the_api_collector(self):

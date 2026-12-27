@@ -23,13 +23,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import collector_queries
-from api_records import build_api_record
+from api_records import build_api_record, build_berriz_record
+from berriz_source import is_berriz_title, is_operator_channel
 from collect_external import (
     fill_thumbnail,
     known_fingerprints,
@@ -94,7 +96,9 @@ def load_json(path: Path, default):
 
 def save_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp = path.with_name(f".{path.name}.tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temp, path)
 
 
 def iso_now() -> str:
@@ -114,6 +118,8 @@ class Collector:
         self.candidates: dict[str, dict] = {}
         self.stats = {"seen": 0, "new_ids": 0, "rejected": 0, "duplicate_title": 0, "added": 0}
         self.added: list[dict] = []
+        self.added_contents: list[dict] = []
+        self.added_videos: list[dict] = []
 
     def _discovery_allowed(self) -> bool:
         return self.client.remaining >= COST["search"] + DETAILS_RESERVE_UNITS
@@ -321,7 +327,15 @@ class Collector:
             # upload (including operator Berriz) use the same record builder.
             if event_only and item.get("liveStreamingDetails") and not item["liveStreamingDetails"].get("actualEndTime"):
                 continue
-            record = build_api_record(item)
+            snippet = item.get("snippet") or {}
+            channel_id = str(snippet.get("channelId") or "").strip()
+            title = str(snippet.get("title") or "")
+            if is_operator_channel(channel_id) and is_berriz_title(title):
+                record = build_berriz_record(item)
+                destination = "videos"
+            else:
+                record = build_api_record(item)
+                destination = "contents"
             if not record:
                 self.stats["rejected"] += 1
                 continue
@@ -329,17 +343,20 @@ class Collector:
             if record["video_id"] in self.known or (fingerprint and fingerprint in self.prints):
                 self.stats["duplicate_title"] += 1
                 continue
-            apply_shorts_flag(record, self.shorts_ids)
-            fill_thumbnail(record)
+            if destination == "contents":
+                apply_shorts_flag(record, self.shorts_ids)
+                fill_thumbnail(record)
             self.added.append(record)
+            (self.added_videos if destination == "videos" else self.added_contents).append(record)
             self.known.add(record["video_id"])
             if fingerprint:
                 self.prints.add(fingerprint)
-            print(f"add {record['video_id']} {record['date']} {record['channel']} | {record['title'][:70]}")
+            print(f"add {destination} {record['video_id']} {record['date']} {record['channel']} | {record['title'][:70]}")
         self.stats["added"] = len(self.added)
         if self.dry_run or not self.added:
             return 0
-        prepend_records(CONTENTS_PATH, self.added)
+        prepend_records(CONTENTS_PATH, self.added_contents)
+        prepend_records(VIDEOS_PATH, self.added_videos)
         rebuild_catalog()
         return len(self.added)
 

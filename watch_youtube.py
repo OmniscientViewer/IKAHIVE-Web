@@ -608,9 +608,12 @@ def prepend_records(path: Path, records: list[dict]) -> None:
         raise SystemExit(f"unexpected archive file: {path.name}")
     rest = original[start + 1 :]
     if rest.lstrip().startswith("]"):
-        path.write_text(chunk + "\n", encoding="utf-8")
-        return
-    path.write_text(original[: start + 1] + inner + "," + rest, encoding="utf-8")
+        output = chunk + "\n"
+    else:
+        output = original[: start + 1] + inner + "," + rest
+    temp = path.with_name(f".{path.name}.tmp")
+    temp.write_text(output, encoding="utf-8")
+    os.replace(temp, path)
 
 
 def rss_status(ok: int, failed: int, deferred: int) -> str:

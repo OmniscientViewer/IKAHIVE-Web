@@ -51,6 +51,22 @@ test("Berriz hashtags come from the stored text, in original spelling", () => {
   }
 });
 
+test("the p8yXx2aNXMw Berriz row keeps its exact description and hashtags", () => {
+  const video = videos.find((row) => row.video_id === "p8yXx2aNXMw");
+  assert.ok(video, "the Berriz row that used to fail validation is missing");
+  const expected = "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live\n@KiiiKiii_starship";
+  assert.equal(video.description, expected);
+  assert.deepEqual(video.description_hashtags, ["#kiiikiii", "#키키", "#haum", "#하음", "#kya", "#키야", "#berriz", "#live"]);
+  const item = byId.get("p8yXx2aNXMw");
+  assert.ok(item, "the catalog lost the Berriz row");
+  assert.equal(item.description, expected);
+  assert.equal(item.content, expected);
+  assert.deepEqual(item.description_hashtags, video.description_hashtags);
+  const uploader = loadJson("data/uploader-map.json").videos["p8yXx2aNXMw"];
+  assert.equal(uploader.channel_id, "UCrc2h8rVQ8reval5l8bYzcw");
+  assert.equal(uploader.channel, "전지적시청자의시점");
+});
+
 test("a Berriz description with an original text is never blank in the client", () => {
   const written = videos.filter((video) => (video.description ?? "").trim() !== "");
   assert.ok(written.length > 0, "no Berriz description was recovered");

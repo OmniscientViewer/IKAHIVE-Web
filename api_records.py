@@ -8,6 +8,7 @@ web and Android clients keep reading one shape.
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 
 import channel_registry
@@ -20,10 +21,12 @@ from collect_external import detect_group, passes_filter
 from crosscheck import apply_crosscheck
 from member_detect import MEMBER_GROUP, extract_members, format_members, merge_members
 from unified import hq_thumbnail
-from berriz_source import blocked_berriz_record
+from berriz_source import blocked_berriz_record, is_berriz_title, is_operator_channel
 from wonyoung_guard import blocked_wonyoung_record
 from youtube_api import parse_duration
 from youtube_duration import SOURCE, VERIFIED
+
+BERRIZ_TITLE = re.compile(r"^(\d{6})\s*.+?\|\|.+$")
 
 
 def published_date(value: str | None) -> str | None:
@@ -75,11 +78,17 @@ def build_api_record(item: dict) -> dict | None:
     channel = str(snippet.get("channelTitle") or "").strip()
     if not video_id or not title:
         return None
+    if "description" not in snippet:
+        # videos.list always returns snippet.description. If it is absent the
+        # lookup is incomplete, not a genuinely blank description.
+        return None
     if status.get("privacyStatus") not in {None, "public"}:
         return None
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return None  # upcoming premiere: nothing to archive yet
     channel_id = str(snippet.get("channelId") or "").strip()
+    if is_operator_channel(channel_id) and is_berriz_title(title):
+        return None  # operator Berriz belongs in videos.json, not contents.json
     if not channel_registry.is_publishable(channel_id):
         quarantine.hold_video(video_id, channel_registry.quarantine_reason(channel_id),
                               channel_id=channel_id, channel=channel, source="api", title=title)
@@ -128,6 +137,8 @@ def build_api_record(item: dict) -> dict | None:
         "duration": seconds,
         "thumbnail_url": hq_thumbnail(video_id),
         "description": description,
+        "description_state": "verified",
+        "description_source": "youtube-data-api",
         "description_hashtags": original_hashtags(title, description),
         "playable": True,
     }
@@ -137,6 +148,89 @@ def build_api_record(item: dict) -> dict | None:
         record["duration_verified_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
+    if blocked_wonyoung_record(record) or blocked_berriz_record(record):
+        return None
+    return record
+
+
+def _berriz_date(title: str, fallback: str) -> str:
+    match = re.match(r"^(\d{6})\s", title)
+    if match:
+        try:
+            return datetime.strptime(match.group(1), "%y%m%d").date().isoformat()
+        except ValueError:
+            pass
+    return fallback
+
+
+def build_berriz_record(item: dict) -> dict | None:
+    """Build a videos.json row for the operator's Berriz LIVE channel.
+
+    The operator is a verified source, but its uploads are episodes, not
+    general contents. Keeping this branch separate is what makes the Data API
+    fallback (when the RSS feed answers 503) land in the same table as the RSS
+    collector instead of re-filing an episode as a variety clip.
+    """
+    snippet = item.get("snippet") or {}
+    details = item.get("contentDetails") or {}
+    status = item.get("status") or {}
+    live = item.get("liveStreamingDetails") or {}
+    video_id = item.get("id")
+    title = str(snippet.get("title") or "").strip()
+    description = str(snippet.get("description") or "")
+    channel = str(snippet.get("channelTitle") or "").strip()
+    channel_id = str(snippet.get("channelId") or "").strip()
+    if not video_id or not title:
+        return None
+    if not is_operator_channel(channel_id) or not is_berriz_title(title):
+        return None
+    if "description" not in snippet:
+        return None
+    if status.get("privacyStatus") not in {None, "public"}:
+        return None
+    if live.get("scheduledStartTime") and not live.get("actualStartTime"):
+        return None
+    stamp = snippet.get("publishedAt")
+    published = published_date(stamp)
+    if not published:
+        return None
+    seconds = parse_duration(details.get("duration"))
+    if not seconds:
+        return None
+
+    members = merge_members(extract_members(title), extract_members(description))
+    groups: list[str] = []
+    for member in members:
+        group = MEMBER_GROUP[member]
+        if group not in groups:
+            groups.append(group)
+    if not groups:
+        verdict = identity.verify(title, description, channel)
+        if verdict.group:
+            groups.extend(part.strip() for part in verdict.group.split(",") if part.strip())
+    if not groups:
+        return None
+    record = {
+        "date": _berriz_date(title, published),
+        "title": title,
+        "member": format_members(members),
+        "group": ", ".join(groups),
+        "video_id": video_id,
+        "duration": seconds,
+        "thumbnail_url": hq_thumbnail(video_id),
+        "group_live": False,
+        "channel": channel,
+        "channel_id": channel_id,
+        "source_kind": channel_registry.classify(channel_id),
+        "published_at": iso_instant(stamp) or published,
+        "description": description,
+        "description_state": "verified",
+        "description_source": "youtube-data-api",
+        "description_hashtags": original_hashtags(title, description),
+        "duration_state": VERIFIED,
+        "duration_source": SOURCE,
+        "duration_verified_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
     if blocked_wonyoung_record(record) or blocked_berriz_record(record):
         return None
     return record

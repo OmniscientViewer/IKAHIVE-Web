@@ -27,13 +27,13 @@ JOBS = {
     "uploads": {"runs_per_day": 1, "budget": 400, "detail": 0, "workflow": "update-videos"},
     "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
     "backfill": {"runs_per_day": 1, "budget": 1200, "detail": 0, "workflow": "update-videos"},
-    # New uploads before old history: two group channels on every second tick
-    # cost three playlist reads per run (measured cadence: about 40 runs a day,
-    # not the 144 a five-minute cron would suggest).
+    # New uploads before old history: two group channels plus the Berriz
+    # operator on every second tick cost three playlist reads per run (measured
+    # cadence: about 40 runs a day, not the 144 a five-minute cron would suggest).
     "fast_uploads": {"runs_per_day": 40, "budget": 6, "detail": 0, "workflow": "auto-sync"},
     # Channels whose RSS feed answered 503, read through the uploads playlist
     # instead. One unit per channel, at most once an hour.
-    "rss_fallback": {"runs_per_day": 24, "budget": 21, "detail": 0, "workflow": "auto-sync"},
+    "rss_fallback": {"runs_per_day": 24, "budget": 24, "detail": 0, "workflow": "auto-sync"},
     "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
     "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
     "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},
