@@ -65,6 +65,13 @@ archive() {
     echo "::error::RSS fallback left channels unmeasured (see $fallback_log)"
     failed=1
   fi
+  # A row that arrived without a description (the Berriz RSS lane used to drop
+  # it) is repaired through the Data API before the catalog is rebuilt. A failed
+  # lookup keeps the row untouched for the next tick, never blanking a good one.
+  if [[ -n "${YOUTUBE_API_KEY:-}" ]]; then
+    timeout 60 python3 scripts/backfill_missing_descriptions.py --apply \
+      || echo "::warning::Description backfill deferred"
+  fi
   python3 -c 'from unified import rebuild_catalog; rebuild_catalog()'
   python3 shorts_original.py --apply > /dev/null || echo "::warning::Shorts original links deferred"
   python scripts/refresh_uploader_map.py

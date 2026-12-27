@@ -14,7 +14,22 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-27T09:59:27Z"
+    "duration_verified_at": "2026-12-27T09:59:27Z",
+    "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #berriz #live \n@KiiiKiii_starship",
+    "description_hashtags": [
+      "#kiiikiii",
+      "#키키",
+      "#leesol",
+      "#이솔",
+      "#jiyu",
+      "#지유",
+      "#sui",
+      "#수이",
+      "#berriz",
+      "#live"
+    ],
+    "description_state": "verified",
+    "description_source": "yt-dlp-player"
   },
   {
     "date": "2026-12-26",

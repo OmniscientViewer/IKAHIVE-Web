@@ -169,10 +169,24 @@ def main(argv=None) -> int:
         return 0
 
     links = build_links(rows)
+    stored = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}
+    prior_links = stored.get("links") or {}
+    # Keep the verification stamp of links that did not change so an unchanged
+    # refresh produces an identical file instead of a timestamp-only commit.
+    for key, item in links.items():
+        prior = prior_links.get(key)
+        if (prior and prior.get("video_id") == item["video_id"] and prior.get("source") == item["source"]
+                and prior.get("verified_at")):
+            item["verified_at"] = prior["verified_at"]
     payload = build_payload(rows, links)
+    if comparable(prior_links) == comparable(links):
+        payload["updated_at"] = stored.get("updated_at") or payload["updated_at"]
+    if payload == stored:
+        print(json.dumps({"shorts": payload["shorts"], "linked": payload["linked"], "changed": False}, ensure_ascii=False))
+        return 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"shorts": payload["shorts"], "linked": payload["linked"]}, ensure_ascii=False))
+    print(json.dumps({"shorts": payload["shorts"], "linked": payload["linked"], "changed": True}, ensure_ascii=False))
     return 0
 
 
