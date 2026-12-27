@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T15:46:03Z",
-  "count": 443,
+  "updated_at": "2026-12-27T16:53:48Z",
+  "count": 470,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -4870,15 +4870,6 @@
       "held_at": "2026-12-27T15:46:02Z"
     },
     {
-      "video_id": "BGkX0_H3pso",
-      "reason": "미등록 채널",
-      "channel_id": "UC-DD8v8l1M-aAh94cAF7tYw",
-      "channel": "최애세컷",
-      "source": "api",
-      "title": "같은 안무인데 눈빛이 다 달라요 💙 안유진 세 컷 | IVE AN YUJIN – Looks Can Kill",
-      "held_at": "2026-12-27T15:46:02Z"
-    },
-    {
       "video_id": "Q2mUXeakuBY",
       "reason": "미등록 채널",
       "channel_id": "UC0TTuLIlRkIaoqlt13HlEWw",
@@ -5005,15 +4996,6 @@
       "held_at": "2026-12-27T15:46:03Z"
     },
     {
-      "video_id": "Nr5Rz3lY1jI",
-      "reason": "미등록 채널",
-      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
-      "channel": "K-EVER KPOP LIVE [VOD]",
-      "source": "api",
-      "title": "261101 IVE (아이브) - Looks Can Kill | SBS INKIGAYO 인기가요 방송 [1080P]",
-      "held_at": "2026-12-27T15:46:03Z"
-    },
-    {
       "video_id": "L4SqgGvzJyY",
       "reason": "미등록 채널",
       "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
@@ -5111,6 +5093,267 @@
       "source": "api",
       "title": "길이에 압도된 장원영 안유진 풀샷 ㄷㄷ #shorts",
       "held_at": "2026-12-27T15:46:03Z"
+    },
+    {
+      "video_id": "kXYvS-061eo",
+      "reason": "미등록 채널",
+      "channel_id": "UCif_fDSsn_jig3_jZfrq0dw",
+      "channel": "매보자 STAGE MIX",
+      "source": "api",
+      "title": "KiiiKiii(키키) '404 (New Era)' 30초 하이라이트 💜 교차편집 #Shorts",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "n1I43uMLSFg",
+      "reason": "미등록 채널",
+      "channel_id": "UC3acShbbqSMwC53K_yTkNmg",
+      "channel": "Stan Moment",
+      "source": "api",
+      "title": "음원 차트 1위로 듣는 2026 월별 인기곡 | 1월~12월 노래 모음",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "4dbknU_qeBg",
+      "reason": "미등록 채널",
+      "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+      "channel": "하츄몽",
+      "source": "api",
+      "title": "키키 I DO ME 직캠 4인 비교 | 4위 하음, 하루 뒤 인기가요에선? | KiiiKiii I DO ME – Haum’s Next Stage",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "ZZ-WmqOLiN4",
+      "reason": "미등록 채널",
+      "channel_id": "UCvaI9ol8xzPKWnA-0rBiNkQ",
+      "channel": "관심인물",
+      "source": "api",
+      "title": "키키 '404' 무대마다 다른 맛 #shorts #키키 #KiiiKiii #404 #NewEra #지유 #이솔 #수이 #하음 #키야 #교차편집 #관심인물",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "M-aEn-aGQfI",
+      "reason": "미등록 채널",
+      "channel_id": "UCyshPwIO4NVks8zEHvKdG5Q",
+      "channel": "QBonitchua",
+      "source": "api",
+      "title": "Jiyu in INKIGAYO LIVE in TOKYO | KIIIKIII #shorts #kpop #jiyu #kiiikiii #지유 #키키 @QBonitchua",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "7iovIqB7Pug",
+      "reason": "미등록 채널",
+      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
+      "channel": "Solberry",
+      "source": "api",
+      "title": "[4K] 260922 KiiiKiii LEESOL 키키 이솔 2026 INKIGAYO LIVE IN TOKYO fancam 직캠",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "W8figGhnnoQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC_I0ekFV0UAX6fEA5QYg9Kw",
+      "channel": "POOH",
+      "source": "api",
+      "title": "260922 Ending /KickFlip/KiiiKiii/IDID @INKIGAYO LIVE in TOKYO",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "G9o8OHALQ7w",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "[Inkigayo Live In Tokyo 2026] 키키 KiiiKiii - Pop Off Pop Off+404 New Era (260922) 방송",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "eu5JC57c7nc",
+      "reason": "미등록 채널",
+      "channel_id": "UCZUhx8ClCv6paFW7qi3qljg",
+      "channel": "TJ노래방 공식 유튜브채널",
+      "source": "api",
+      "title": "[TJ노래방] Pop Off Pop Off - KiiiKiii(키키) / TJ Karaoke",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "rL_DZtadOgY",
+      "reason": "미등록 채널",
+      "channel_id": "UCDqaUIUSJP5EVMEI178Zfag",
+      "channel": "금영 노래방 공식 유튜브 채널",
+      "source": "api",
+      "title": "Candy Pink Magic Hole Flip Phone(나 어떡해) - KiiiKiii(키키) (KY.51775) / KY KARAOKE",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "Oj5MZAzrqwc",
+      "reason": "미등록 채널",
+      "channel_id": "UCDqaUIUSJP5EVMEI178Zfag",
+      "channel": "금영 노래방 공식 유튜브 채널",
+      "source": "api",
+      "title": "Pop Off Pop Off - KiiiKiii(키키) (KY.51760) / KY KARAOKE",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "XCYE3zuPo2E",
+      "reason": "미등록 채널",
+      "channel_id": "UCMG9alHUAKh_sPl9RD3Y6ug",
+      "channel": "오하랑 OHARANG",
+      "source": "api",
+      "title": "KiiiKiii (키키) - Pop Off Pop Off (OHARANG REMIX)",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "M4dkWb1mleU",
+      "reason": "미등록 채널",
+      "channel_id": "UCepCnYtP3sg6iDQiuz-nX1Q",
+      "channel": "Heart Gun",
+      "source": "api",
+      "title": "[KPOP IN PUBLIC] KiiiKiii 키키 'Pop Off Pop Off' | Ju fancam #shorts",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "D7jMw8_jQQc",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "키키 KiiiKiii - Pop Off Pop Off @ SBS 인기가요 (260830) 방송",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "U75okloY8Og",
+      "reason": "미등록 채널",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "260830 KiiiKiii (키키) - Pop Off Pop Off | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "SIQMBuOgy2o",
+      "reason": "미등록 채널",
+      "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+      "channel": "Spinel CAM",
+      "source": "api",
+      "title": "KiiiKiii 키키 'Pop Off Pop Off' 뮤직뱅크 퇴근길｜MUSICBANK 260828",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "8NMavsjRy94",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "키키 KiiiKiii - Pop Off Pop Off @ SBS 인기가요 E1323 (260823)",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "0sTtp5aHWno",
+      "reason": "미등록 채널",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "260823 KiiiKiii (키키) - Pop Off Pop Off | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "CTenAj5TnOg",
+      "reason": "미등록 채널",
+      "channel_id": "UCko0Mq4y9et41fv5DgBVg3w",
+      "channel": "키야사랑단",
+      "source": "api",
+      "title": "키키 신곡 팝옵팝옵 당신의 최애 파트는? # #kpop #kiiikiii #shorts",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "MhnMQFE1LCs",
+      "reason": "미등록 채널",
+      "channel_id": "UCtTfANToaxY43EoAnW_Vbqw",
+      "channel": "겨리",
+      "source": "api",
+      "title": "KiiiKiii 키키 - Candy Pink Magic Hole Flip Phone(나 어떡해) 교차편집 (stage mix)",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "GUEpzd5aTkc",
+      "reason": "미등록 채널",
+      "channel_id": "UCAevZ0sAT5qoo_dpl4Lu-bQ",
+      "channel": "ChaeCam",
+      "source": "api",
+      "title": "260816 키키 하음 직캠 'Pop Off Pop Off' (KiiiKiii HAUM FanCam) @SBS Inkigayo",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "3pa5a6DMAfU",
+      "reason": "미등록 채널",
+      "channel_id": "UC3YQSlWqzweMXSt4DrNneVg",
+      "channel": "Alexhlb",
+      "source": "api",
+      "title": "키키 하음 직캠 'Pop Off Pop Off' (KiiiKiii HAUM FanCam) @Inkigayo 260816",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "BGkX0_H3pso",
+      "reason": "미등록 채널",
+      "channel_id": "UC-DD8v8l1M-aAh94cAF7tYw",
+      "channel": "최애세컷",
+      "source": "api",
+      "title": "같은 안무인데 눈빛이 다 달라요 💙 안유진 세 컷 | IVE AN YUJIN – Looks Can Kill",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "1BLaz6V6jE4",
+      "reason": "미등록 채널",
+      "channel_id": "UC_dt_w48uArHXPXSdRAnHOQ",
+      "channel": "최애의기록표",
+      "source": "api",
+      "title": "2위와 격차부터 다른 아이브 6인 직캠 1위",
+      "held_at": "2026-12-27T16:53:47Z"
+    },
+    {
+      "video_id": "0ctk4WFU79k",
+      "reason": "미등록 채널",
+      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+      "channel": "어쩐지 아이돌",
+      "source": "api",
+      "title": "음악중심 전날 밤에도 엘사였던 멤버… 아무도 포기 안 한 베스티 #베스티 #유지 #shorts",
+      "held_at": "2026-12-27T16:53:48Z"
+    },
+    {
+      "video_id": "Nr5Rz3lY1jI",
+      "reason": "미등록 채널",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "261101 IVE (아이브) - Looks Can Kill | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-27T16:53:48Z"
+    },
+    {
+      "video_id": "Xtads8qvzsQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCK0Cw8r7yodVE5_7exUf14w",
+      "channel": "03안유진",
+      "source": "api",
+      "title": "261031 @MBCkpop 쇼음악중심 LOOKSCANKILL 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
+      "held_at": "2026-12-27T16:53:48Z"
+    },
+    {
+      "video_id": "DUxjgeQQYT8",
+      "reason": "미등록 채널",
+      "channel_id": "UCBAQAttr-yWTnpfnKMjJk-w",
+      "channel": "직장인케이팝과몰입",
+      "source": "api",
+      "title": "11년 만에 음악방송 완전체 출격한 베스티!",
+      "held_at": "2026-12-27T16:53:48Z"
+    },
+    {
+      "video_id": "2Zw7f3Yv328",
+      "reason": "미등록 채널",
+      "channel_id": "UCzZNkOR_m8MyFUbd5g8YABA",
+      "channel": "07이현서",
+      "source": "api",
+      "title": "261031 @MBCkpop 쇼음악중심 LOOKS CAN KILL 아이브 이서 IVE LEESEO #IVE #LEESEO #アイヴ #イソ #아이브 #이서 #SHORTS",
+      "held_at": "2026-12-27T16:53:48Z"
     }
   ]
 }
