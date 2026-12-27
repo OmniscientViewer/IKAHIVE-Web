@@ -69,3 +69,8 @@ test("reviewed phrases work without a browser translator and preserve dates and 
   assert.equal(localTitle(source,"ja"),"2026 キキからの手紙 💌 #キキ");
   assert.equal(localTitle(source,"ko"),source);
 });
+
+test("expanded archive glossary localizes compound tags and awards in both languages",()=>{
+ const raw="#뮤직뱅크출근길";assert.equal(translatedTags([raw],"en")[0].text,"#MusicBankArrival");assert.equal(translatedTags([raw],"ja")[0].text,"#ミュージックバンク出勤");assert.equal(translatedTags([raw],"ko")[0].text,raw);
+ assert.equal(localTitle("베스트 여자 그룹","en"),"Best Female Group");assert.equal(localTitle("베스트 여자 그룹","ja"),"ベスト女性グループ");
+});
