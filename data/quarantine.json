@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T08:04:11Z",
-  "count": 1035,
+  "updated_at": "2026-12-28T09:04:33Z",
+  "count": 1041,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -4294,15 +4294,6 @@
       "channel": "TWOBINPAPA",
       "source": "api",
       "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 🧡🧡🧡",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "X6Gp0B58BxE",
-      "reason": "미등록 채널",
-      "channel_id": "UCldCt2UuYuydpcfuGrR4EZw",
-      "channel": "Lovelynaa",
-      "source": "api",
-      "title": "Jihoon (TREASURE) x Jiyu (KIIIKIII) - COMET [SPECIAL STAGE TMA] Easy lyrics",
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
@@ -10439,6 +10430,69 @@
       "source": "api",
       "title": "[SPECIAL VIDEO] SEVENTEEN(세븐틴) - ‘April shower’ Live Clip",
       "held_at": "2026-12-28T08:04:11Z"
+    },
+    {
+      "video_id": "X6Gp0B58BxE",
+      "reason": "미등록 채널",
+      "channel_id": "UCldCt2UuYuydpcfuGrR4EZw",
+      "channel": "Lovelynaa",
+      "source": "api",
+      "title": "Jihoon (TREASURE) x Jiyu (KIIIKIII) - COMET [SPECIAL STAGE TMA] Easy lyrics",
+      "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "tBn5dUGxAQ0",
+      "reason": "미등록 채널",
+      "channel_id": "UCNuvMSluLogD3-7RTBBDjGw",
+      "channel": "오프 영상업로드YCH",
+      "source": "api",
+      "title": "혜성(원곡 : 윤하) 듀엣 스페셜 무대 - 키키(KiiiKiii) 지유, 트레저(TREASURE) 지훈 2026 더팩트 뮤직 어워즈(2026 TMA) [260919]",
+      "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "PuXFOu9v9Dg",
+      "reason": "미등록 채널",
+      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
+      "channel": "3N Korea",
+      "source": "api",
+      "title": "#TREASURE Jihoon and #KiiiKiii Jiyu Special Stage TMA 2026 The Fact Music Awards #kpop #shorts",
+      "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "461sG2vSuD4",
+      "reason": "미등록 채널",
+      "channel_id": "UC66-2z7n6rbNsWNa9h1pGZQ",
+      "channel": "aeputtarchiveew",
+      "source": "api",
+      "title": "JIHOON TREASURE X JIYU KIIIKIII - Comet (혜성 (윤하)) at The Fact Music Awards (TMA) 2026",
+      "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "jQBef9atdTQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCCiiNOwUFXlqHXWxvOeBOgw",
+      "channel": "Today's Sunshine (레뮤라스)",
+      "source": "api",
+      "title": "260405 리센느(RESCENE) 메이 댄스챌린지 - 404 (New Era) [ KiiiKiii ] / 걸그루브 스페셜 콘서트",
+      "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "TGzGm9QWqGU",
+      "reason": "미등록 채널",
+      "channel_id": "UCVZkOLFqz9-dGfJRp-6LWAA",
+      "channel": "아이브리브",
+      "source": "api",
+      "title": "컬래버 무대라니 떨린다던 레이, 크러쉬와 듀엣 라이브까지 #아이브 #레이",
+      "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "up9uRUgNeJA",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ArnJjIgp4_zbIR4oBVpZQ",
+      "channel": "달고나CAM",
+      "source": "api",
+      "title": "10cm&빅나티 무대 뉴진스, 아이브, TXT 리액션 @ 2022 멜론뮤직어워드 [4K]",
+      "held_at": "2026-12-28T09:04:33Z"
     }
   ]
 }
