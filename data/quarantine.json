@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T01:13:13Z",
-  "count": 772,
+  "updated_at": "2026-12-28T02:13:41Z",
+  "count": 816,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -8072,6 +8072,402 @@
       "source": "api",
       "title": "IVE Fancam | 2026 책읽는대한민국 가을 | 2026.04.23",
       "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "YwZpAdSBous",
+      "reason": "미등록 채널",
+      "channel_id": "UCSfDKHNaBxf8C64b9q8d3Xg",
+      "channel": "덕통캠프",
+      "source": "api",
+      "title": "길에서 우리 노래 듣고 싶다던 키키 키야, 바로 옆 가게가 대답해 버림",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "fe0BsY5lRyM",
+      "reason": "미등록 채널",
+      "channel_id": "UC-rG4pVCee_ErjiBlI1FRlw",
+      "channel": "동기부여의모든것(데잉스)",
+      "source": "api",
+      "title": "KiiiKiii Jiyu's Scary Ghost Story | 키키 지유의 오싹한 연습실 괴담 영어 인터뷰",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "lmqr_LaIRj0",
+      "reason": "미등록 채널",
+      "channel_id": "UCWNiUIA25Cr7PdMV6ygrsBQ",
+      "channel": "더파워연예LIVE",
+      "source": "api",
+      "title": "키키(KiiiKiii), 공항에서도 톡톡 튀는 매력! 개성 만점 겨울 공항패션 | 2026 AAA 김포공항 입국",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "Fc8GlvEPaJQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCIxkoptbMs72N2b6kzzZR9w",
+      "channel": "ZCAM",
+      "source": "api",
+      "title": "MMA 미미미누 Teamwork Award IVE ILLIT KIIIKIII NCTwish NCT127 2026 Melon Music Awards Day2",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "MxNUva5J0FM",
+      "reason": "미등록 채널",
+      "channel_id": "UC-rG4pVCee_ErjiBlI1FRlw",
+      "channel": "동기부여의모든것(데잉스)",
+      "source": "api",
+      "title": "ENHYPEN & KiiiKiii Interview Expressions | 엔하이픈 & 키키 인터뷰 영어 표현 배우기",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "69SPp_xKXKI",
+      "reason": "미등록 채널",
+      "channel_id": "UCIlhESAyTLC7dV7-0qdNr_w",
+      "channel": "길몽 GILMONG",
+      "source": "api",
+      "title": "(KiiiKiii 수상) Speech Reaction [Billlie, Hearts2Hearts, NEXZ, KickFlip, WayV] | KGMA • 261108",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "6TRt7t7N7Wo",
+      "reason": "미등록 채널",
+      "channel_id": "UCIlhESAyTLC7dV7-0qdNr_w",
+      "channel": "길몽 GILMONG",
+      "source": "api",
+      "title": "[ATEEZ ALD1 KiiiKiii] Interview Reaction (RIIZE ITZY Hearts2Hearts Billlie KickFlip) | KGMA • 261108",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "zTwCzuRtGro",
+      "reason": "미등록 채널",
+      "channel_id": "UCIlhESAyTLC7dV7-0qdNr_w",
+      "channel": "길몽 GILMONG",
+      "source": "api",
+      "title": "2026 KGMA Ending (ATEEZ RIIZE TWS ALD1 ITZY Hearts2Hearts Kiiikiii KIOF YENA MINHO NEXZ) | 261108",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "KlpJkQkoFNQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC5c47UiipmNFAdGfrY199AA",
+      "channel": "𝓢𝓽𝓮𝓵𝓵𝓪_𝓽𝓮𝓮𝔃",
+      "source": "api",
+      "title": "ATEEZ Artist Zone Interview with Special MC Yena and KiiiKiii joins the 'BAD' Challenge at 2026 KGMA",
+      "held_at": "2026-12-28T02:13:40Z"
+    },
+    {
+      "video_id": "SRd-PlOMh8c",
+      "reason": "미등록 채널",
+      "channel_id": "UC0FErAuylRhvvD-X2P9XnNQ",
+      "channel": "아이돌대전",
+      "source": "api",
+      "title": "“수이 판박이”라더니 꽃 한 송이 그린 키야 #키키 #KiiiKiii #키야",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "jMC7vv6qZwE",
+      "reason": "미등록 채널",
+      "channel_id": "UCUaiLBIPfYnnUIa05WjaLUw",
+      "channel": "여돌들의 뒷이야기",
+      "source": "api",
+      "title": "길거리 캐스팅 다음 날 연락받은 키키 멤버 #키키 #KiiiKiii #지유 #JIYU",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "SdxdcEx_vGc",
+      "reason": "미등록 채널",
+      "channel_id": "UC5ntwEx5S6yAoyl-3-8Oh2Q",
+      "channel": "길거리데이트",
+      "source": "api",
+      "title": "전원 초미녀 키키와 홍대에서 데이트  | EP.03 키키 (KiiiKiii) | 길거리데이트",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "YYkePhD2Hrc",
+      "reason": "미등록 채널",
+      "channel_id": "UCyb88RPg6ML_SZihuf4rZ0g",
+      "channel": "bordereverie ~ clay",
+      "source": "api",
+      "title": "Jake Sunghoon in their own world during KiiiKiii interview #kiiikiii #enhypen #jakehoon #제이크 #성훈",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "8u7u7S2tyHU",
+      "reason": "미등록 채널",
+      "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+      "channel": "日テレNEWSカルチャー【公式】",
+      "source": "api",
+      "title": "【KiiiKiii】ステージに立つときは緊張する？",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "tVIQ7JvxzQI",
+      "reason": "미등록 채널",
+      "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+      "channel": "日テレNEWSカルチャー【公式】",
+      "source": "api",
+      "title": "【KiiiKiii・ジユ】デビューから今までで一番印象に残っていること",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "mRZ_XUX9bmM",
+      "reason": "미등록 채널",
+      "channel_id": "UC6Jehhe1vgNM4O70chxQxgQ",
+      "channel": "함냐즈키키",
+      "source": "api",
+      "title": "[키키] 하음어 통역사 키야 (함냐즈) #키키 #kiiikiii #키야 #하음 #Kya #Haum / 키야 하음, 하음 키야",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "XtX_xzh1Lkk",
+      "reason": "미등록 채널",
+      "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+      "channel": "日テレNEWSカルチャー【公式】",
+      "source": "api",
+      "title": "【KiiiKiii】最年長・イソル メンバーへの思い",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "MqafDtanbUg",
+      "reason": "미등록 채널",
+      "channel_id": "UCwhwcuyOTRvXFWGPTZDejUw",
+      "channel": "K-POP MIX MAX",
+      "source": "api",
+      "title": "노래를 듣는듯한 포인트 안무를 배워보자 #kiiikiii  #PopOffPopOff #interview #pointchoreo #kpop",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "XUYlwsiNCCA",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "키키 KiiiKiii Comeback Interview (컴백인터뷰) @ SBS 인기가요 E1322 (260816)",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "JuOloIE12hs",
+      "reason": "미등록 채널",
+      "channel_id": "UCAbOxNPMRljia_1ZSFeqgxA",
+      "channel": "아이브와덕질",
+      "source": "api",
+      "title": "칭찬받으면 부끄러워하던 리즈, 안 해주니까 생기는 일ㅋㅋㅋ #아이브 #리즈 #LIZ",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "aJsnMGc6JZA",
+      "reason": "미등록 채널",
+      "channel_id": "UCC1aCMabLXDwsWYDpGCC-cw",
+      "channel": "몽땅티비",
+      "source": "api",
+      "title": "아이브 레이만 먼저 멈췄다…뮤비 촬영 중 무슨 일이?",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "FbUmXFef700",
+      "reason": "미등록 채널",
+      "channel_id": "UCVZkOLFqz9-dGfJRp-6LWAA",
+      "channel": "아이브리브",
+      "source": "api",
+      "title": "가요대전 MC 안유진 대기실 비하인드 실화?! 미모+진행력 다 찢었다 ㄷㄷ #아이브 #안유진 #가요대전 #shorts",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "qI_PVQjZt5s",
+      "reason": "미등록 채널",
+      "channel_id": "UC5IFpDGKMNUc6HHrRkIbdpA",
+      "channel": "랩소리",
+      "source": "api",
+      "title": "아이브 레이의 새 네일 자랑 볼 별 스티커 비하인드 #아이브 #IVE",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "UVNF_6_cL44",
+      "reason": "미등록 채널",
+      "channel_id": "UCUfJEqcZxlw4iCqNH84bU5A",
+      "channel": "최딸기",
+      "source": "api",
+      "title": "하투하 칠성사이다 광고/비하인드 ㅋㅋㅋㅋ",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "lpmiFZRDRZw",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "안무 연습실에서 춤추며 무대 준비하는 아이브  #아이브 #비하인드 #안무",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "Mnry_uRVseI",
+      "reason": "미등록 채널",
+      "channel_id": "UCTORxLkxhENk8fO1izDmpgw",
+      "channel": "비하인드 BEHIND",
+      "source": "api",
+      "title": "장원영 다리길이 실화? 비율 미쳤다 20261201 [비하인드][4K] #장원영 #JANGWONYOUNG #IVE #패션 #BEHIND",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "vZh3j67qsDU",
+      "reason": "미등록 채널",
+      "channel_id": "UCK0CA_RZ-OyaHr1xxj8s90g",
+      "channel": "아이브아카이브",
+      "source": "api",
+      "title": "장원영이 안무쌤 디테일에 웃음 터진 이유 #ive #아이브",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "BsQFYNveJ-c",
+      "reason": "미등록 채널",
+      "channel_id": "UCgBRz9ypEHvY0oKxIhLKHkA",
+      "channel": "레전드온에어",
+      "source": "api",
+      "title": "아이브가 단체로 입을 막은 이유 #아이브 #IVE #원영 #안유진 #리즈 #이서 #가을",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "S9D1AWAkNac",
+      "reason": "미등록 채널",
+      "channel_id": "UCK0CA_RZ-OyaHr1xxj8s90g",
+      "channel": "아이브아카이브",
+      "source": "api",
+      "title": "장안의 화제 퀵진이 원래 이서 파트? #ive #아이브",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "V09jy8xo-vw",
+      "reason": "미등록 채널",
+      "channel_id": "UCkR0vSFCu8p9XJXOfHP8xfQ",
+      "channel": "매일보고싶다",
+      "source": "api",
+      "title": "뮤비랑 전혀 달랐던 장원영 촬영 비하인드 #아이브 #장원영",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "Fx0qP0cfNPo",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "아이브 뮤비 속 장면 비하인드 #아이브 #원영 #LooksCanKill #비하인드 #안무 #A2OLITE #디테일 #춤 #무대 #IVE #리즈",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "RuORS_WI2Ng",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "아이브 안무가 시작부터 예의 바른 이유? #아이브 #LooksCanKill #비하인드 #안무 #A2OLITE #디테일 #춤 #무대 #IVE #리즈",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "WPJwoADqn4A",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "안무 연습실에서 아이브의 안무 변경 전 vs 후 #아이브 #LooksCanKill #비하인드 #안무 #A2OLITE #디테일 #춤 #무대 #IVE #리즈",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "uuMGplc3lds",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "안무 동선 이동 중 멈칫한 유진  #아이브 #리즈 #아이찡 #비하인드 #코르티스 #cortis #안무 #A2OLITE #디테일 #연습실 #춤 #ユジン  #ウォニョン #원영 #유진",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "5RhBz3K2ooc",
+      "reason": "미등록 채널",
+      "channel_id": "UCFU5GJScnW837Yt4ikgokDA",
+      "channel": "덕후이모",
+      "source": "api",
+      "title": "아이브 리즈, 뮤비 찍다 와이어 적성 발견",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "kUTjPreQnlw",
+      "reason": "미등록 채널",
+      "channel_id": "UCp9rPs8ost-Mlq9s1p-z9cw",
+      "channel": "덕ing",
+      "source": "api",
+      "title": "아이브 안무연습 도중 이서가 몰래 한 행동? #아이브 #안무연습 #이서",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "-8JtWJr1vyI",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "아이브 뮤비 속 히어로의 비밀?#아이브 #LooksCanKill #비하인드 #코르티스 #cortis #안무 #A2OLITE #디테일 #연습실 #춤",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "0SbadtaMWzk",
+      "reason": "미등록 채널",
+      "channel_id": "UCcbfX7OjeXvexPA9OlI8ZKA",
+      "channel": "TMI원영",
+      "source": "api",
+      "title": "아이브 뮤비 비하인드 진짜야 가짜야?",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "u-ceIwEljlY",
+      "reason": "미등록 채널",
+      "channel_id": "UCK0CA_RZ-OyaHr1xxj8s90g",
+      "channel": "아이브아카이브",
+      "source": "api",
+      "title": "사모님 소리 듣자마자 찰지게 받아치는 장원영 #IVE #아이브",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "vPoL7_bb51A",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "아이브의 안무 대형이 대각선인 이유? #아이브 #리즈 #아이찡 #LooksCanKill #비하인드 #코르티스 #cortis #안무 #A2OLITE #디테일 #연습실 #춤",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "7wk6kbkNNj0",
+      "reason": "미등록 채널",
+      "channel_id": "UCpGXmU7pQMWnF-0H9msFp0w",
+      "channel": "이뻐잇뽀",
+      "source": "api",
+      "title": "뮤비 속 불길의 정체? 'Looks Can Kill' 찍은 장원영이 직접 밝힌 웃픈 비하인드 #아이브 #장원영",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "_B0TC1DImTo",
+      "reason": "미등록 채널",
+      "channel_id": "UCNgQnN9KpYvehijDmhKOCHg",
+      "channel": "크뽀",
+      "source": "api",
+      "title": "퀵실버 비하인드 #안유진 #아이브 #ive",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "pCgxE4aIeSQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "쉴 틈 없이 바뀌는 후렴 동선 이동 #아이브 #리즈 #아이찡 #LooksCanKill #비하인드 #코르티스 #cortis #안무 #A2OLITE #디테일 #연습실 #춤",
+      "held_at": "2026-12-28T02:13:41Z"
+    },
+    {
+      "video_id": "MehH3MhnhXI",
+      "reason": "미등록 채널",
+      "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+      "channel": "디테일",
+      "source": "api",
+      "title": "춤추는 앵콜 무대에서 축하해주는 아이브와 A2O LITE#아이브 #리즈 #아이찡 #LooksCanKill #비하인드 #코르티스 #cortis #안무 #A2OLITE #디테일 #춤",
+      "held_at": "2026-12-28T02:13:41Z"
     }
   ]
 }
