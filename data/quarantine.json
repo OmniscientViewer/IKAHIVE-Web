@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T20:50:13Z",
-  "count": 1968,
+  "updated_at": "2026-12-28T21:25:21Z",
+  "count": 1977,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -1622,57 +1622,12 @@
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
-      "video_id": "Nz5Px05NT5M",
-      "reason": "미등록 채널",
-      "channel_id": "UC9M1RyZvzg4soZ0InQq6uZQ",
-      "channel": "☆Its Pau☆",
-      "source": "api",
-      "title": "mis regalitos de navidad aaa🎀🎄#christmas #ive #kpop #navidad",
-      "held_at": "2026-12-27T14:44:53Z"
-    },
-    {
-      "video_id": "PHAWGFnnm_M",
-      "reason": "미등록 채널",
-      "channel_id": "UC8todZyKcHlRYZffDmy9T0A",
-      "channel": "연예인 사주",
-      "source": "api",
-      "title": "장원영 2026년 AAA 3관왕, 사주에 있었다?",
-      "held_at": "2026-12-27T14:44:53Z"
-    },
-    {
-      "video_id": "e1A1HwHQsNw",
-      "reason": "미등록 채널",
-      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
-      "channel": "supergaga",
-      "source": "api",
-      "title": "261206 [4K] IVE JANG WONYOUNG Acceptance Speech & MC Focus @ 2026 AAA",
-      "held_at": "2026-12-27T14:44:53Z"
-    },
-    {
-      "video_id": "HJTH5xaAKE4",
-      "reason": "미등록 채널",
-      "channel_id": "UCJl4Kblyoedd-KrjzHayqVw",
-      "channel": "cecele n°12",
-      "source": "api",
-      "title": "título no vídeo #ive #kpop #mama #mma #aaa",
-      "held_at": "2026-12-27T14:44:53Z"
-    },
-    {
       "video_id": "oiv2ETDTR3Q",
       "reason": "미등록 채널",
       "channel_id": "UCdraQjU9DSlvCWKB6l7nWBg",
       "channel": "霖 Lin.",
       "source": "api",
       "title": "WONYOUNG–BEST MOMENTS AT 2026 #AAA👑 SO BEAUTIFUL🥰#장원영#wonyoung#張員瑛#ive#아이브#dive#cortis#kpop#fancam",
-      "held_at": "2026-12-27T14:44:53Z"
-    },
-    {
-      "video_id": "UsZMzKXfvhE",
-      "reason": "미등록 채널",
-      "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
-      "channel": "이슈[ISSUE]",
-      "source": "api",
-      "title": "아이브 비주얼이,,♥️IVE",
       "held_at": "2026-12-27T14:44:53Z"
     },
     {
@@ -1685,30 +1640,12 @@
       "held_at": "2026-12-27T14:44:53Z"
     },
     {
-      "video_id": "2A0h2XdAAGA",
-      "reason": "미등록 채널",
-      "channel_id": "UCG59cxf3f63sRk-FIn_oeQQ",
-      "channel": "Idols On The Rocks",
-      "source": "api",
-      "title": "That Moment It Clicked at AAA 🏆 #Shorts #Yuna #ITZY #AsiaArtistAwards #MIDZY #kpop",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
       "video_id": "L6d0gxRJPmc",
       "reason": "미등록 채널",
       "channel_id": "UCfpENXiVHWu3RhcSXeREPGA",
       "channel": "Insight Of Idols",
       "source": "api",
       "title": "Jang Wonyoung Hosting AAA 2026 😂 (Her Sister Called Her Out!)",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "AOW7yvLIxAo",
-      "reason": "미등록 채널",
-      "channel_id": "UCYTqRRvi-JndKV1z6eOSGZw",
-      "channel": "嘎woo",
-      "source": "api",
-      "title": "NMIXX-Heavy Serenade+BEAT BEAT｜2026 AAA（Asia Artist Awards ) 20261206",
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
@@ -1721,75 +1658,12 @@
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
-      "video_id": "Bv7tYRPN8nU",
-      "reason": "미등록 채널",
-      "channel_id": "UC5JGgMO-xBYdLkv8kVSIz1A",
-      "channel": "IDOL MOOD",
-      "source": "api",
-      "title": "AAA 2026 무대 찢은 여자 아이돌 TOP5🔥 #shorts",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "AzR8dIGkYlk",
-      "reason": "미등록 채널",
-      "channel_id": "UC9lHa29lKeeFeV82LRFOGpA",
-      "channel": "kpopscenecpa",
-      "source": "api",
-      "title": "Wonyoung fully slayed AAA hosting duties 🎤👑 #wonyoung #ive #mc #aura #aaa",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "vKim2XYK72Q",
-      "reason": "미등록 채널",
-      "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
-      "channel": "이슈[ISSUE]",
-      "source": "api",
-      "title": "아이브 리즈 비주얼 ㄷㄷ♥️IVE",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
       "video_id": "1ZiWzNDPzoA",
       "reason": "미등록 채널",
       "channel_id": "UCtnz3BPMsg4-NZJyxXq3soQ",
       "channel": "KPOPきゅんログ",
       "source": "api",
       "title": "【IVE】ウォニョンと挨拶したウォニとゼナ、反応がまったく同じw",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "yRlKpgWbdc0",
-      "reason": "미등록 채널",
-      "channel_id": "UC1iWDE6e_5F9nTnasEElvkw",
-      "channel": "Twice Once ^⁠_⁠^",
-      "source": "api",
-      "title": "Idols reaction to ADP performance - AAA 2026 DAY1! ❤️(Riize, Ateez, Yena & Choo Young Woo)",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "NE4fiK3h7HA",
-      "reason": "미등록 채널",
-      "channel_id": "UCyWSi4ZojIctM8cbsz13QAg",
-      "channel": "ANDS MAG | 앤즈 매거진",
-      "source": "api",
-      "title": "장원영 겨울 미니스커트 공항패션 착장의 공식 #장원영 #아이브 #IVE #공항패션 #겨울코디 #미니스커트 #퍼재킷 #착장의공식 #겨울패션 #AAA #앤즈매거진 #shorts",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "_A5LpuOLeYo",
-      "reason": "미등록 채널",
-      "channel_id": "UCnaMviOK01Lh5Z3GCmrLLnw",
-      "channel": "juiceyjames_have_fun",
-      "source": "api",
-      "title": "[tripleS(트리플에스)] 261206 AAA 2026 Kaohsiung: \"Are You Alive\" - JiYeon 지연 FANCAM 직캠",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "YsuuoBdlCvc",
-      "reason": "미등록 채널",
-      "channel_id": "UC_tUEs8BU5ucJlbQ6J0XBow",
-      "channel": "패션뻐꾹이",
-      "source": "api",
-      "title": "천적 앞에서 무너져버린 '장원영 MC기능 오류'",
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
@@ -1820,51 +1694,6 @@
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
-      "video_id": "6HKoPwnvPzU",
-      "reason": "미등록 채널",
-      "channel_id": "UCv_v_K-d9ttGWNyox1O2gSg",
-      "channel": "Linux",
-      "source": "api",
-      "title": "261211 IVE (아이브) Full Performance @ PUBG Global Championship in Istanbul, Türkiye",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "lg6VpJgTEbA",
-      "reason": "미등록 채널",
-      "channel_id": "UC_qqqXcsCHDcaCUrFjhXVpQ",
-      "channel": "kick",
-      "source": "api",
-      "title": "IVE - JANG WON YOUNG 4K AAA MUSE (Asia Artist Awards 2026)",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "GFsd_9l2PpE",
-      "reason": "미등록 채널",
-      "channel_id": "UC_V8uVfORkl9gLHyjKjimnA",
-      "channel": "Addractive Yeji",
-      "source": "api",
-      "title": "Wonyoung with her real sister, Actress Jang DaAh on AAA + Getting Scold by her",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "1WOb1VkLXt0",
-      "reason": "미등록 채널",
-      "channel_id": "UCFe1hbK35eGhu3v1-N-Sl6A",
-      "channel": "アンデンデン",
-      "source": "api",
-      "title": "実姉チャンダアと授賞式で喧嘩(？)する妹ウォニョン【2026/12/06】",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "kSSBW0vJ9UQ",
-      "reason": "미등록 채널",
-      "channel_id": "UC_tUEs8BU5ucJlbQ6J0XBow",
-      "channel": "패션뻐꾹이",
-      "source": "api",
-      "title": "장원영도 야근 후유증 온 '시상식 배터리 소진'",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
       "video_id": "JEBDvvQlD2M",
       "reason": "미등록 채널",
       "channel_id": "UC5zybnhs9HM-BTvwUNY8UnA",
@@ -1889,303 +1718,6 @@
       "channel": "MOJORI",
       "source": "api",
       "title": "NMIXX (엔믹스) – Birthday Wish (긴 소원) ✨ Confetti Finale | AAA 2026 #Shorts",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "UsrKQ_8vXUU",
-      "reason": "미등록 채널",
-      "channel_id": "UCm8IooQv-zQwqDX36xP4g9A",
-      "channel": "최애아카이브",
-      "source": "api",
-      "title": "장원영 옆에서면 위험하다고?#AAA #장원영 #지창욱 #아이브 #안유진 #카리나 #에스파",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "GMm86633NFk",
-      "reason": "미등록 채널",
-      "channel_id": "UCmLwmHzHLfdsXf92TLQPv8g",
-      "channel": "돌아이콘",
-      "source": "api",
-      "title": "일잘러 인증한 원영#AAA #장원영 #지창욱 #아이브 #안유진 #카리나 #에스파",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "tYUBXcoTOuM",
-      "reason": "미등록 채널",
-      "channel_id": "UCIlhESAyTLC7dV7-0qdNr_w",
-      "channel": "길몽 GILMONG",
-      "source": "api",
-      "title": "아이브, 코르티스 REDRED 무대 반응 #IVE #CORTIS MMA2026",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "IAYce_6v0Sw",
-      "reason": "미등록 채널",
-      "channel_id": "UCtnz3BPMsg4-NZJyxXq3soQ",
-      "channel": "KPOPきゅんログ",
-      "source": "api",
-      "title": "【IVE】AAAのMC後、ボディーガードの元へ小走りするウォニョン",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "mipU9eLIKgg",
-      "reason": "미등록 채널",
-      "channel_id": "UCHunR1rDcevoquc9GjHfK6Q",
-      "channel": "파프리카 케이팝",
-      "source": "api",
-      "title": "2026 반주 빠지자 드러난 목소리, 이 파트에서 엔믹스가 터짐 | 엔믹스 NMIXX AAA 2026 무반주 라이브 Heavy Serenade #shorts",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "NCBQOAixAgc",
-      "reason": "미등록 채널",
-      "channel_id": "UCMja9Gkzg6hoIFwpEwefOGw",
-      "channel": "rnviiw",
-      "source": "api",
-      "title": "TMA Awards 2026 Winners P² #Ateez #kiiikiii #Recene #alldayproject #yena #illit #cortis #riize #kpop",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "WzGZAalmcd4",
-      "reason": "미등록 채널",
-      "channel_id": "UCpo4QPRsw33hXgC_BrT_D3g",
-      "channel": "morphed",
-      "source": "api",
-      "title": "[2026 더팩트 뮤직 어워즈] KiiiKiii (키키) '404 (New Era)' @TMA Full Studio Remix",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "mvILD6kFeW8",
-      "reason": "미등록 채널",
-      "channel_id": "UCuW5YHRFcJFzjdNlvQAUNvw",
-      "channel": "ayjinie",
-      "source": "api",
-      "title": "Idols' Reaction | IVE MMA 2026 performances | ILLIT, KiiiKiii, Cortis & more",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "gMZNwzNaf7k",
-      "reason": "미등록 채널",
-      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
-      "channel": "K-PLANET",
-      "source": "api",
-      "title": "【2026 TMA】ARTIST OF THE YEAR (올해의 아티스트) - ATEEZ, KiiiKiii 4K Fancam 직캠｜더팩트 뮤직 어워즈 THE FACT 260919",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "9S5r738rqnA",
-      "reason": "미등록 채널",
-      "channel_id": "UCHqlLM0fE2oF1guQFmSB1Aw",
-      "channel": "KPOP-ENGLISH",
-      "source": "api",
-      "title": "ALLDAY PROJECT . Nmixx.  Yena . ILLIT . KiiiKiii TMA 2026 Performance Review - 260919",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "LxD57KEzFCk",
-      "reason": "미등록 채널",
-      "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
-      "channel": "무슨 말이 필요해",
-      "source": "api",
-      "title": "키키 지유 혜성 직캠 #kiiikiii #jiyu #tma #fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "RlS_bVRj2yk",
-      "reason": "미등록 채널",
-      "channel_id": "UCD3xBJsbLPmM6__mPecsn6w",
-      "channel": "소소히",
-      "source": "api",
-      "title": "야호 한 번에 버전이 5개ㅋㅋ TMA 레드카펫 귀여움 터진 여자 아이돌 TOP 3 #리센느 #최예나 #키키 #RESCENE #YENA #KiiiKiii #TMA #더팩트뮤직어워즈",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "NErjP8rUdqE",
-      "reason": "미등록 채널",
-      "channel_id": "UCVNGSvWqkYBtwLx3iQnHHXw",
-      "channel": "kaleidoscopeyes",
-      "source": "api",
-      "title": "260918 TMA #kiiikiii #키키 #404",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "0rGUagl45Mc",
-      "reason": "미등록 채널",
-      "channel_id": "UCVNGSvWqkYBtwLx3iQnHHXw",
-      "channel": "kaleidoscopeyes",
-      "source": "api",
-      "title": "260918 TMA #kiiikiii #키키 #404",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "8Y8OggwcJWY",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "CaYVQRipvTE",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "6lyLDirXJyU",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "NoysKjk7Vik",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "XxwfWSqynuI",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "CBx4q8FRT-Y",
-      "reason": "미등록 채널",
-      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
-      "channel": "TWOBINPAPA",
-      "source": "api",
-      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 💖💖💖",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "2DlTuSM6jTU",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "fzoi6tWBg6g",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "mNni7P4tFy0",
-      "reason": "미등록 채널",
-      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
-      "channel": "Spotted",
-      "source": "api",
-      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "CNgzrdyt1K8",
-      "reason": "미등록 채널",
-      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
-      "channel": "TWOBINPAPA",
-      "source": "api",
-      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상)💕💕",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "MgnlR3EhN_E",
-      "reason": "미등록 채널",
-      "channel_id": "UCHDJR0y-7AhJUO84wtR293A",
-      "channel": "지유로운 세상",
-      "source": "api",
-      "title": "[키키] 예쁘단 말 잘 안 하는 수이조차 감탄한 TMA 지유 비주얼",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "cBa_Tah5-jc",
-      "reason": "미등록 채널",
-      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
-      "channel": "TWOBINPAPA",
-      "source": "api",
-      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 🧡🧡🧡",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "A9Qre1S8HTo",
-      "reason": "미등록 채널",
-      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
-      "channel": "TWOBINPAPA",
-      "source": "api",
-      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 👍👍",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "93Dt4pH-JMo",
-      "reason": "미등록 채널",
-      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
-      "channel": "TWOBINPAPA",
-      "source": "api",
-      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상)",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "7Q5XQi7lBjE",
-      "reason": "미등록 채널",
-      "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
-      "channel": "무슨 말이 필요해",
-      "source": "api",
-      "title": "[4K60P] 260919 키키 지유 - ‘혜성' 직캠 | 2026 TMA 더 팩트 뮤직 어워즈 in 부산",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "4X8BhepfX2A",
-      "reason": "미등록 채널",
-      "channel_id": "UC867DLFVkjshrricN8oI1mg",
-      "channel": "Bliss",
-      "source": "api",
-      "title": "[4K] 404 (New Era) JIYU focus 직캠 / 260919 TMA The Fact Music Awards",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "5XzZxsqGt3g",
-      "reason": "미등록 채널",
-      "channel_id": "UCq2wOqbbNtgBrpREbOG7JHA",
-      "channel": "StarBitszip",
-      "source": "api",
-      "title": "2026 TMA  키키 지유 & 트레저 지훈 혜성 콜라보 무대",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "l16eDChzItU",
-      "reason": "미등록 채널",
-      "channel_id": "UCMGouaHAt3lmqsOC3jZwZBA",
-      "channel": "Ciaobelle",
-      "source": "api",
-      "title": "Best Collab 2026💅❤️#kiiikiii #tiiikiii #treasure #teume #jiyu #jihoon #tma #2026 #collab #kpopidol",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "ebdAWxfU3Xg",
-      "reason": "미등록 채널",
-      "channel_id": "UCfRcTobF1gcUNWYQeVkbxkA",
-      "channel": "ppip",
-      "source": "api",
-      "title": "260919 TMA KiiiKiii 하음 404(New Era) #kiiikiii #키키 #haum",
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
@@ -3413,15 +2945,6 @@
       "held_at": "2026-12-27T19:32:37Z"
     },
     {
-      "video_id": "53w3dWc5rSU",
-      "reason": "미등록 채널",
-      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
-      "channel": "Luckyyy",
-      "source": "api",
-      "title": "[4K] 261213 아이브 리즈 (IVE LIZ) ' REBEL HEART '-MUSIC BANK GLOBAL FESTIVAL IN TOKYO",
-      "held_at": "2026-12-27T19:32:37Z"
-    },
-    {
       "video_id": "oXzJj2Mb_Lw",
       "reason": "미등록 채널",
       "channel_id": "UC3acShbbqSMwC53K_yTkNmg",
@@ -3485,15 +3008,6 @@
       "held_at": "2026-12-27T19:32:37Z"
     },
     {
-      "video_id": "W2nKuN7GXuk",
-      "reason": "미등록 채널",
-      "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
-      "channel": "tetora",
-      "source": "api",
-      "title": "[8K] 261213 IVE 아이브 'Looks Can Kill' + 'REBEL HEART' Full Cam | MUSIC BANK GLOBAL FESTIVAL",
-      "held_at": "2026-12-27T19:32:37Z"
-    },
-    {
       "video_id": "p43ArElQVFc",
       "reason": "미등록 채널",
       "channel_id": "UCXmknsMXjobvM1FXN_gvR3A",
@@ -3536,15 +3050,6 @@
       "channel": "POOH",
       "source": "api",
       "title": "[4K]261213 IVE(아이브) MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
-      "held_at": "2026-12-27T19:32:37Z"
-    },
-    {
-      "video_id": "2prdJff6ATA",
-      "reason": "미등록 채널",
-      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
-      "channel": "Luz Liz",
-      "source": "api",
-      "title": "[4K] 261213 아이브 원영 (IVE Wonyoung) - 'Looks Can Kill' 직캠 (IVE Wonyoung FOCUS Fancam) | 뮤직뱅크 글로벌 페스티벌",
       "held_at": "2026-12-27T19:32:37Z"
     },
     {
@@ -4781,15 +4286,6 @@
       "held_at": "2026-12-27T23:41:11Z"
     },
     {
-      "video_id": "Ha2OgUaiCcA",
-      "reason": "미등록 채널",
-      "channel_id": "UCdraQjU9DSlvCWKB6l7nWBg",
-      "channel": "霖 Lin.",
-      "source": "api",
-      "title": "WONYOUNG&JI CHANG WOOK–FLOAT PARADE✨🥰#장원영#wonyoung#ive#아이브#dive#다이브#jichangwook#지창욱#aaa#fancam#kpop",
-      "held_at": "2026-12-27T23:41:11Z"
-    },
-    {
       "video_id": "3VVr-omsCGU",
       "reason": "미등록 채널",
       "channel_id": "UCwXZkGGj96fnvA4puM-SmVg",
@@ -4877,15 +4373,6 @@
       "channel": "KPOP豚",
       "source": "api",
       "title": "【AAA 2026】\"KiiiKiii\" Red Carpet AAA紅毯花車 20261206",
-      "held_at": "2026-12-28T01:13:13Z"
-    },
-    {
-      "video_id": "7Cx9HhOpUrA",
-      "reason": "미등록 채널",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "channel": "VZ FANCAM",
-      "source": "api",
-      "title": "AAA “Red Carpet” 261206 KHH #AAA2026 #IVE #WONYOUNG #ITZY #NMIXX #QWER #KiiiKiii #RESCENE",
       "held_at": "2026-12-28T01:13:13Z"
     },
     {
@@ -6218,15 +5705,6 @@
       "channel": "oozoo KiiiKiii",
       "source": "api",
       "title": "KiiiKiii rehearsed for a stage that wasn't theirs 🎮💗",
-      "held_at": "2026-12-28T04:51:48Z"
-    },
-    {
-      "video_id": "rjNLy9KHA4Q",
-      "reason": "미등록 채널",
-      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
-      "channel": "3N Korea",
-      "source": "api",
-      "title": "Busan duo Jihoon Jiyu rehearsal for TMA✨️ The Fact Music Awards 2026 #TREASURE #KiiiKiii #kpop",
       "held_at": "2026-12-28T04:51:48Z"
     },
     {
@@ -7751,15 +7229,6 @@
       "held_at": "2026-12-28T08:04:11Z"
     },
     {
-      "video_id": "X6Gp0B58BxE",
-      "reason": "미등록 채널",
-      "channel_id": "UCldCt2UuYuydpcfuGrR4EZw",
-      "channel": "Lovelynaa",
-      "source": "api",
-      "title": "Jihoon (TREASURE) x Jiyu (KIIIKIII) - COMET [SPECIAL STAGE TMA] Easy lyrics",
-      "held_at": "2026-12-28T09:04:33Z"
-    },
-    {
       "video_id": "PuXFOu9v9Dg",
       "reason": "미등록 채널",
       "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
@@ -8252,15 +7721,6 @@
       "channel": "idol_cam",
       "source": "api",
       "title": "261120 mama 마마어워즈 아이브 안유진 (ive) 'best female group' 수상소감",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
-      "video_id": "k1feclnMixA",
-      "reason": "미등록 채널",
-      "channel_id": "UC0JA2LOrXdX125N8_v2aACA",
-      "channel": "아이브시절",
-      "source": "api",
-      "title": "261206 2026 아시아 아티스트 어워즈 AAA 뮤즈 장원영 수상 소감 cut",
       "held_at": "2026-12-28T12:13:06Z"
     },
     {
@@ -18836,6 +18296,627 @@
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=bf3c60ihPbA"
       }
+    },
+    {
+      "video_id": "Hk8cxy-Dj_w",
+      "reason": "미등록 채널",
+      "channel_id": "UCWkYDglp92TgYcM-UsEz_9A",
+      "channel": "Royal Princess Shizue Izawa",
+      "source": "api",
+      "title": "♥️♠️IVE Jang Wonyoung (Asia Artist Awards AAA 2026)♣️♦️",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "4wLiq7t1ycA",
+      "reason": "미등록 채널",
+      "channel_id": "UCMZGOiWFzLxwmsCCT5HzMYw",
+      "channel": "Velvet Spill",
+      "source": "api",
+      "title": "How 2PM Lee Junho Protected IVE Wonyoung All Night at AAA!",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "Nz5Px05NT5M",
+      "reason": "미등록 채널",
+      "channel_id": "UC9M1RyZvzg4soZ0InQq6uZQ",
+      "channel": "☆Its Pau☆",
+      "source": "api",
+      "title": "mis regalitos de navidad aaa🎀🎄#christmas #ive #kpop #navidad",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "PHAWGFnnm_M",
+      "reason": "미등록 채널",
+      "channel_id": "UC8todZyKcHlRYZffDmy9T0A",
+      "channel": "연예인 사주",
+      "source": "api",
+      "title": "장원영 2026년 AAA 3관왕, 사주에 있었다?",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "e1A1HwHQsNw",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261206 [4K] IVE JANG WONYOUNG Acceptance Speech & MC Focus @ 2026 AAA",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "HJTH5xaAKE4",
+      "reason": "미등록 채널",
+      "channel_id": "UCJl4Kblyoedd-KrjzHayqVw",
+      "channel": "cecele n°12",
+      "source": "api",
+      "title": "título no vídeo #ive #kpop #mama #mma #aaa",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "UsZMzKXfvhE",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+      "channel": "이슈[ISSUE]",
+      "source": "api",
+      "title": "아이브 비주얼이,,♥️IVE",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "2A0h2XdAAGA",
+      "reason": "미등록 채널",
+      "channel_id": "UCG59cxf3f63sRk-FIn_oeQQ",
+      "channel": "Idols On The Rocks",
+      "source": "api",
+      "title": "That Moment It Clicked at AAA 🏆 #Shorts #Yuna #ITZY #AsiaArtistAwards #MIDZY #kpop",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "Ha2OgUaiCcA",
+      "reason": "미등록 채널",
+      "channel_id": "UCdraQjU9DSlvCWKB6l7nWBg",
+      "channel": "霖 Lin.",
+      "source": "api",
+      "title": "WONYOUNG&JI CHANG WOOK–FLOAT PARADE✨🥰#장원영#wonyoung#ive#아이브#dive#다이브#jichangwook#지창욱#aaa#fancam#kpop",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "AOW7yvLIxAo",
+      "reason": "미등록 채널",
+      "channel_id": "UCYTqRRvi-JndKV1z6eOSGZw",
+      "channel": "嘎woo",
+      "source": "api",
+      "title": "NMIXX-Heavy Serenade+BEAT BEAT｜2026 AAA（Asia Artist Awards ) 20261206",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "Bv7tYRPN8nU",
+      "reason": "미등록 채널",
+      "channel_id": "UC5JGgMO-xBYdLkv8kVSIz1A",
+      "channel": "IDOL MOOD",
+      "source": "api",
+      "title": "AAA 2026 무대 찢은 여자 아이돌 TOP5🔥 #shorts",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "AzR8dIGkYlk",
+      "reason": "미등록 채널",
+      "channel_id": "UC9lHa29lKeeFeV82LRFOGpA",
+      "channel": "kpopscenecpa",
+      "source": "api",
+      "title": "Wonyoung fully slayed AAA hosting duties 🎤👑 #wonyoung #ive #mc #aura #aaa",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "vKim2XYK72Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+      "channel": "이슈[ISSUE]",
+      "source": "api",
+      "title": "아이브 리즈 비주얼 ㄷㄷ♥️IVE",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "yRlKpgWbdc0",
+      "reason": "미등록 채널",
+      "channel_id": "UC1iWDE6e_5F9nTnasEElvkw",
+      "channel": "Twice Once ^⁠_⁠^",
+      "source": "api",
+      "title": "Idols reaction to ADP performance - AAA 2026 DAY1! ❤️(Riize, Ateez, Yena & Choo Young Woo)",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "NE4fiK3h7HA",
+      "reason": "미등록 채널",
+      "channel_id": "UCyWSi4ZojIctM8cbsz13QAg",
+      "channel": "ANDS MAG | 앤즈 매거진",
+      "source": "api",
+      "title": "장원영 겨울 미니스커트 공항패션 착장의 공식 #장원영 #아이브 #IVE #공항패션 #겨울코디 #미니스커트 #퍼재킷 #착장의공식 #겨울패션 #AAA #앤즈매거진 #shorts",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "_A5LpuOLeYo",
+      "reason": "미등록 채널",
+      "channel_id": "UCnaMviOK01Lh5Z3GCmrLLnw",
+      "channel": "juiceyjames_have_fun",
+      "source": "api",
+      "title": "[tripleS(트리플에스)] 261206 AAA 2026 Kaohsiung: \"Are You Alive\" - JiYeon 지연 FANCAM 직캠",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "YsuuoBdlCvc",
+      "reason": "미등록 채널",
+      "channel_id": "UC_tUEs8BU5ucJlbQ6J0XBow",
+      "channel": "패션뻐꾹이",
+      "source": "api",
+      "title": "천적 앞에서 무너져버린 '장원영 MC기능 오류'",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "kSSBW0vJ9UQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC_tUEs8BU5ucJlbQ6J0XBow",
+      "channel": "패션뻐꾹이",
+      "source": "api",
+      "title": "장원영도 야근 후유증 온 '시상식 배터리 소진'",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "UsrKQ_8vXUU",
+      "reason": "미등록 채널",
+      "channel_id": "UCm8IooQv-zQwqDX36xP4g9A",
+      "channel": "최애아카이브",
+      "source": "api",
+      "title": "장원영 옆에서면 위험하다고?#AAA #장원영 #지창욱 #아이브 #안유진 #카리나 #에스파",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "GMm86633NFk",
+      "reason": "미등록 채널",
+      "channel_id": "UCmLwmHzHLfdsXf92TLQPv8g",
+      "channel": "돌아이콘",
+      "source": "api",
+      "title": "일잘러 인증한 원영#AAA #장원영 #지창욱 #아이브 #안유진 #카리나 #에스파",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "tYUBXcoTOuM",
+      "reason": "미등록 채널",
+      "channel_id": "UCIlhESAyTLC7dV7-0qdNr_w",
+      "channel": "길몽 GILMONG",
+      "source": "api",
+      "title": "아이브, 코르티스 REDRED 무대 반응 #IVE #CORTIS MMA2026",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "IAYce_6v0Sw",
+      "reason": "미등록 채널",
+      "channel_id": "UCtnz3BPMsg4-NZJyxXq3soQ",
+      "channel": "KPOPきゅんログ",
+      "source": "api",
+      "title": "【IVE】AAAのMC後、ボディーガードの元へ小走りするウォニョン",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "mipU9eLIKgg",
+      "reason": "미등록 채널",
+      "channel_id": "UCHunR1rDcevoquc9GjHfK6Q",
+      "channel": "파프리카 케이팝",
+      "source": "api",
+      "title": "2026 반주 빠지자 드러난 목소리, 이 파트에서 엔믹스가 터짐 | 엔믹스 NMIXX AAA 2026 무반주 라이브 Heavy Serenade #shorts",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "6HKoPwnvPzU",
+      "reason": "미등록 채널",
+      "channel_id": "UCv_v_K-d9ttGWNyox1O2gSg",
+      "channel": "Linux",
+      "source": "api",
+      "title": "261211 IVE (아이브) Full Performance @ PUBG Global Championship in Istanbul, Türkiye",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "lg6VpJgTEbA",
+      "reason": "미등록 채널",
+      "channel_id": "UC_qqqXcsCHDcaCUrFjhXVpQ",
+      "channel": "kick",
+      "source": "api",
+      "title": "IVE - JANG WON YOUNG 4K AAA MUSE (Asia Artist Awards 2026)",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "GFsd_9l2PpE",
+      "reason": "미등록 채널",
+      "channel_id": "UC_V8uVfORkl9gLHyjKjimnA",
+      "channel": "Addractive Yeji",
+      "source": "api",
+      "title": "Wonyoung with her real sister, Actress Jang DaAh on AAA + Getting Scold by her",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "1WOb1VkLXt0",
+      "reason": "미등록 채널",
+      "channel_id": "UCFe1hbK35eGhu3v1-N-Sl6A",
+      "channel": "アンデンデン",
+      "source": "api",
+      "title": "実姉チャンダアと授賞式で喧嘩(？)する妹ウォニョン【2026/12/06】",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "k1feclnMixA",
+      "reason": "미등록 채널",
+      "channel_id": "UC0JA2LOrXdX125N8_v2aACA",
+      "channel": "아이브시절",
+      "source": "api",
+      "title": "261206 2026 아시아 아티스트 어워즈 AAA 뮤즈 장원영 수상 소감 cut",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "5Ctr2lvA_-Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCbFOlPmtpFmycra6xJx4z3Q",
+      "channel": "연예 핫픽",
+      "source": "api",
+      "title": "\"이게 노래냐?\" 혹평받던 엔믹스, AAA 대상까지 뒤집은 반전 #Shorts",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "53w3dWc5rSU",
+      "reason": "미등록 채널",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "source": "api",
+      "title": "[4K] 261213 아이브 리즈 (IVE LIZ) ' REBEL HEART '-MUSIC BANK GLOBAL FESTIVAL IN TOKYO",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "7Cx9HhOpUrA",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "AAA “Red Carpet” 261206 KHH #AAA2026 #IVE #WONYOUNG #ITZY #NMIXX #QWER #KiiiKiii #RESCENE",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "hlAPyTEM0SE",
+      "reason": "미등록 채널",
+      "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+      "channel": "WY",
+      "source": "api",
+      "title": "Congrats! IVE ได้รางวัล AAA BEST ARTIST 🏆❤️ [ #Wonyoung #IVE #아이브 #Si...",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "W2nKuN7GXuk",
+      "reason": "미등록 채널",
+      "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+      "channel": "tetora",
+      "source": "api",
+      "title": "[8K] 261213 IVE 아이브 'Looks Can Kill' + 'REBEL HEART' Full Cam | MUSIC BANK GLOBAL FESTIVAL",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "6-3SQ9yy2H4",
+      "reason": "미등록 채널",
+      "channel_id": "UC03QfSvEby-JERBBFm62pgA",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261206 [4K] IVE JANG WONYOUNG MC Ending & Stage Walk Focus @ Kaohsiung National Stadium (2026 AAA)",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "2prdJff6ATA",
+      "reason": "미등록 채널",
+      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+      "channel": "Luz Liz",
+      "source": "api",
+      "title": "[4K] 261213 아이브 원영 (IVE Wonyoung) - 'Looks Can Kill' 직캠 (IVE Wonyoung FOCUS Fancam) | 뮤직뱅크 글로벌 페스티벌",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "9cXmphzFvfM",
+      "reason": "미등록 채널",
+      "channel_id": "UCqSurB6o_iOMSxKyTuYlfuw",
+      "channel": "K-キリ",
+      "source": "api",
+      "title": "ウォニョンが挨拶してくれて、こんなに嬉しそうなウォニ🥹",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "5f7IfcZ2XZU",
+      "reason": "미등록 채널",
+      "channel_id": "UCikbwsntPh1rbSiUDN7NrTA",
+      "channel": "ぽぷにゅ",
+      "source": "api",
+      "title": "2026 AAA 장원영이 지창욱에게 물을 스윽 건넨 결과ㅋㅋ 아이브 장원영 IVE WONYOUNG 지창욱 JICHANGWOOK 엔딩 포즈 #shorts",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "MC4xb-sfZYs",
+      "reason": "미등록 채널",
+      "channel_id": "UCBSx3J39rrKyqCAqxncDfpg",
+      "channel": "BagusAnindya",
+      "source": "api",
+      "title": "PUBG x IVE ( OPENING CEREMONY PGC PMGC 2026 Istanbul ) with Lyric Romanized",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "sIv4MKXe3CA",
+      "reason": "미등록 채널",
+      "channel_id": "UCgjREum8i7kvLLI7ce8abKQ",
+      "channel": "지연지서연",
+      "source": "api",
+      "title": "[4K] 260919 TMA 2026 KiiiKiii 키키 Pop Off Pop Off + 404 NEW ERA (Front Row)",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "NCBQOAixAgc",
+      "reason": "미등록 채널",
+      "channel_id": "UCMja9Gkzg6hoIFwpEwefOGw",
+      "channel": "rnviiw",
+      "source": "api",
+      "title": "TMA Awards 2026 Winners P² #Ateez #kiiikiii #Recene #alldayproject #yena #illit #cortis #riize #kpop",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "WzGZAalmcd4",
+      "reason": "미등록 채널",
+      "channel_id": "UCpo4QPRsw33hXgC_BrT_D3g",
+      "channel": "morphed",
+      "source": "api",
+      "title": "[2026 더팩트 뮤직 어워즈] KiiiKiii (키키) '404 (New Era)' @TMA Full Studio Remix",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "mvILD6kFeW8",
+      "reason": "미등록 채널",
+      "channel_id": "UCuW5YHRFcJFzjdNlvQAUNvw",
+      "channel": "ayjinie",
+      "source": "api",
+      "title": "Idols' Reaction | IVE MMA 2026 performances | ILLIT, KiiiKiii, Cortis & more",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "gMZNwzNaf7k",
+      "reason": "미등록 채널",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "【2026 TMA】ARTIST OF THE YEAR (올해의 아티스트) - ATEEZ, KiiiKiii 4K Fancam 직캠｜더팩트 뮤직 어워즈 THE FACT 260919",
+      "held_at": "2026-12-28T21:25:20Z"
+    },
+    {
+      "video_id": "9S5r738rqnA",
+      "reason": "미등록 채널",
+      "channel_id": "UCHqlLM0fE2oF1guQFmSB1Aw",
+      "channel": "KPOP-ENGLISH",
+      "source": "api",
+      "title": "ALLDAY PROJECT . Nmixx.  Yena . ILLIT . KiiiKiii TMA 2026 Performance Review - 260919",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "rjNLy9KHA4Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
+      "channel": "3N Korea",
+      "source": "api",
+      "title": "Busan duo Jihoon Jiyu rehearsal for TMA✨️ The Fact Music Awards 2026 #TREASURE #KiiiKiii #kpop",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "LxD57KEzFCk",
+      "reason": "미등록 채널",
+      "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+      "channel": "무슨 말이 필요해",
+      "source": "api",
+      "title": "키키 지유 혜성 직캠 #kiiikiii #jiyu #tma #fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "RlS_bVRj2yk",
+      "reason": "미등록 채널",
+      "channel_id": "UCD3xBJsbLPmM6__mPecsn6w",
+      "channel": "소소히",
+      "source": "api",
+      "title": "야호 한 번에 버전이 5개ㅋㅋ TMA 레드카펫 귀여움 터진 여자 아이돌 TOP 3 #리센느 #최예나 #키키 #RESCENE #YENA #KiiiKiii #TMA #더팩트뮤직어워즈",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "NErjP8rUdqE",
+      "reason": "미등록 채널",
+      "channel_id": "UCVNGSvWqkYBtwLx3iQnHHXw",
+      "channel": "kaleidoscopeyes",
+      "source": "api",
+      "title": "260918 TMA #kiiikiii #키키 #404",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "0rGUagl45Mc",
+      "reason": "미등록 채널",
+      "channel_id": "UCVNGSvWqkYBtwLx3iQnHHXw",
+      "channel": "kaleidoscopeyes",
+      "source": "api",
+      "title": "260918 TMA #kiiikiii #키키 #404",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "8Y8OggwcJWY",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "CaYVQRipvTE",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "6lyLDirXJyU",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "NoysKjk7Vik",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI '404' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "CBx4q8FRT-Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+      "channel": "TWOBINPAPA",
+      "source": "api",
+      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 💖💖💖",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "XxwfWSqynuI",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "2DlTuSM6jTU",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "fzoi6tWBg6g",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "mNni7P4tFy0",
+      "reason": "미등록 채널",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "260919 키키 수이 KiiiKiii SUI 'Pop Off Pop Off' | TMA 더팩트 뮤직 어워즈 직캠 Fancam",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "CNgzrdyt1K8",
+      "reason": "미등록 채널",
+      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+      "channel": "TWOBINPAPA",
+      "source": "api",
+      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상)💕💕",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "MgnlR3EhN_E",
+      "reason": "미등록 채널",
+      "channel_id": "UCHDJR0y-7AhJUO84wtR293A",
+      "channel": "지유로운 세상",
+      "source": "api",
+      "title": "[키키] 예쁘단 말 잘 안 하는 수이조차 감탄한 TMA 지유 비주얼",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "cBa_Tah5-jc",
+      "reason": "미등록 채널",
+      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+      "channel": "TWOBINPAPA",
+      "source": "api",
+      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 🧡🧡🧡",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "X6Gp0B58BxE",
+      "reason": "미등록 채널",
+      "channel_id": "UCldCt2UuYuydpcfuGrR4EZw",
+      "channel": "Lovelynaa",
+      "source": "api",
+      "title": "Jihoon (TREASURE) x Jiyu (KIIIKIII) - COMET [SPECIAL STAGE TMA] Easy lyrics",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "A9Qre1S8HTo",
+      "reason": "미등록 채널",
+      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+      "channel": "TWOBINPAPA",
+      "source": "api",
+      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상) 👍👍",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "93Dt4pH-JMo",
+      "reason": "미등록 채널",
+      "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+      "channel": "TWOBINPAPA",
+      "source": "api",
+      "title": "걸그룹 키키(KiiiKiii) 2026 더팩트 뮤직 어워즈(TMA) 올해의 아티스트 (본상)",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "7Q5XQi7lBjE",
+      "reason": "미등록 채널",
+      "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+      "channel": "무슨 말이 필요해",
+      "source": "api",
+      "title": "[4K60P] 260919 키키 지유 - ‘혜성' 직캠 | 2026 TMA 더 팩트 뮤직 어워즈 in 부산",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "4X8BhepfX2A",
+      "reason": "미등록 채널",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "[4K] 404 (New Era) JIYU focus 직캠 / 260919 TMA The Fact Music Awards",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "5XzZxsqGt3g",
+      "reason": "미등록 채널",
+      "channel_id": "UCq2wOqbbNtgBrpREbOG7JHA",
+      "channel": "StarBitszip",
+      "source": "api",
+      "title": "2026 TMA  키키 지유 & 트레저 지훈 혜성 콜라보 무대",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "l16eDChzItU",
+      "reason": "미등록 채널",
+      "channel_id": "UCMGouaHAt3lmqsOC3jZwZBA",
+      "channel": "Ciaobelle",
+      "source": "api",
+      "title": "Best Collab 2026💅❤️#kiiikiii #tiiikiii #treasure #teume #jiyu #jihoon #tma #2026 #collab #kpopidol",
+      "held_at": "2026-12-28T21:25:21Z"
+    },
+    {
+      "video_id": "ebdAWxfU3Xg",
+      "reason": "미등록 채널",
+      "channel_id": "UCfRcTobF1gcUNWYQeVkbxkA",
+      "channel": "ppip",
+      "source": "api",
+      "title": "260919 TMA KiiiKiii 하음 404(New Era) #kiiikiii #키키 #haum",
+      "held_at": "2026-12-28T21:25:21Z"
     }
   ]
 }
