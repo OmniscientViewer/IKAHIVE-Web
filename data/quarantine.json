@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T03:51:31Z",
-  "count": 866,
+  "updated_at": "2026-12-28T04:51:49Z",
+  "count": 916,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -4153,15 +4153,6 @@
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
-      "video_id": "rjNLy9KHA4Q",
-      "reason": "미등록 채널",
-      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
-      "channel": "3N Korea",
-      "source": "api",
-      "title": "Busan duo Jihoon Jiyu rehearsal for TMA✨️ The Fact Music Awards 2026 #TREASURE #KiiiKiii #kpop",
-      "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
       "video_id": "LxD57KEzFCk",
       "reason": "미등록 채널",
       "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
@@ -5203,15 +5194,6 @@
       "channel": "하츄몽",
       "source": "api",
       "title": "키키 I DO ME 직캠 4인 비교 | 4위 하음, 하루 뒤 인기가요에선? | KiiiKiii I DO ME – Haum’s Next Stage",
-      "held_at": "2026-12-27T18:17:08Z"
-    },
-    {
-      "video_id": "8yw_Qj-R1Ss",
-      "reason": "미등록 채널",
-      "channel_id": "UCIW5tmU9RmSe300lTgvixFg",
-      "channel": "otter_1218",
-      "source": "api",
-      "title": "260615 울산 음악중심 리허설   404（New Era） #KiiiKiii #키키 #KYA #키야",
       "held_at": "2026-12-27T18:17:08Z"
     },
     {
@@ -8918,6 +8900,474 @@
       "source": "api",
       "title": "261009 SF9 Group Weverse LIVE  - D-1 리허설!!",
       "held_at": "2026-12-28T03:51:31Z"
+    },
+    {
+      "video_id": "8yw_Qj-R1Ss",
+      "reason": "미등록 채널",
+      "channel_id": "UCIW5tmU9RmSe300lTgvixFg",
+      "channel": "otter_1218",
+      "source": "api",
+      "title": "260615 울산 음악중심 리허설   404（New Era） #KiiiKiii #키키 #KYA #키야",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "74yyGkmJkMs",
+      "reason": "팬 채널 (@stan_kiiikiii)",
+      "channel_id": "UCt-i4rBW3VCfjvPN7qur0Gg",
+      "channel": "KiiiKiii",
+      "source": "api",
+      "title": "rehearsal, kya #kya #kiiikiii #키키 #xyzbca #fyp #kpop #trendingshorts #viralshorts",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "ssM3EERxq58",
+      "reason": "미등록 채널",
+      "channel_id": "UC6wf2T5ykJvg83T9y8Z6dhQ",
+      "channel": "oozoo KiiiKiii",
+      "source": "api",
+      "title": "KiiiKiii rehearsed for a stage that wasn't theirs 🎮💗",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "rjNLy9KHA4Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
+      "channel": "3N Korea",
+      "source": "api",
+      "title": "Busan duo Jihoon Jiyu rehearsal for TMA✨️ The Fact Music Awards 2026 #TREASURE #KiiiKiii #kpop",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "RRxkzByy0G8",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "여영 [ KiiiKiii (키키) 'Pop Off Pop Off'_교차편집+리허설 ](20260926) #소왓 #So!whatt #KPOP IN PUBLIC #홍대상상마당 #쭌자카",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "MxBVefZkSek",
+      "reason": "미등록 채널",
+      "channel_id": "UCDjULQvt8CUEM9qm-v2tdyg",
+      "channel": "Goody25.com",
+      "source": "api",
+      "title": "KiiiKiii LCK季后赛表演彩排 VS 现场 #kiiikiii #lck Credit:KiiiKiii/YT , LCK/YT",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "R78XLWNht74",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "윤아 [KiiiKiii (키키) 'Pop Off Pop Off' + 리허설] (20260827) #아트비트 #ARTBEAT #여기서요? #KPOP IN PUBLIC #홍대 #쭌자카",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "8xeOpZgwrqY",
+      "reason": "미등록 채널",
+      "channel_id": "UCB6CyGIe38K6bLSyKL7IMag",
+      "channel": "과카볶음면",
+      "source": "api",
+      "title": "볼수록 놀라운 키키막내 키야 성장속도 #shorts #キキ #kiiikiii",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "sIpVpDUqSbs",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMI_TgNVo8H08-EjWMGVmA",
+      "channel": "Mar Syarifah",
+      "source": "api",
+      "title": "jiyu during rehearsal #jiyu #kiiikiii #kpop #fancam #idol #performance #rehearsal #ytshorts #trend",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "b1Aoblo-N4U",
+      "reason": "미등록 채널",
+      "channel_id": "UCMZv5buY4V8qc4OYn90xfXg",
+      "channel": "은하마루 GalaxyMaru",
+      "source": "api",
+      "title": "260615 키키 KiiiKiii💿404 (New Era) [8K 30P] 직캠 카메라 리허설 | 울산 음악중심 | GalaxyMaru",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "W3n3QWapuOE",
+      "reason": "미등록 채널",
+      "channel_id": "UCMZv5buY4V8qc4OYn90xfXg",
+      "channel": "은하마루 GalaxyMaru",
+      "source": "api",
+      "title": "260615 키키 KiiiKiii💿404 (New Era) [4K 30P] 직캠 드라이 리허설 | 울산 음악중심 | GalaxyMaru",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "emLkcyvllW4",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "여영 [ Dance Cover _ KiiiKiii (키키) '404' 외 5곡 + 리허설, NG영상 포함 ] (20260527) #소왓 #So!whatt #동국대대동제 #쭌자카",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "moVRBIE1siI",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "여영 [ KiiiKiii (키키) '404' + 리허설 ] (20260405) 소왓 So!whatt KPOP IN PUBLIC 쭌자카",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "XBl43EXGvjU",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "한서 [ KiiiKiii (키키) '404' (New Era) + 리허설 ] (20260312) 솔라마일드 SOLARMILD KPOP IN PUBLIC 홍대 쭌자카",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "O7pCTbDrM5Q",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "미주 [ KiiiKiii (키키) '404' + 리허설 ] (20260222) 리바이브엑스 𝐑𝐄𝐕𝐈𝐕𝐄𝐗 KPOP IN PUBLIC 홍대 쭌자카",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "AxsRWu8Zi-I",
+      "reason": "미등록 채널",
+      "channel_id": "UCkVbWLs60QaCIGPw61KBHeA",
+      "channel": "Bamp VIDEO 8K",
+      "source": "api",
+      "title": "250804 키키 KiiiKiii - 댄싱 얼론 DANCING ALONE | 가로 직캠 | 음악중심 본방송 울산서머페스티벌 [KPOP FanCam 4K]",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "_v7nateVIlo",
+      "reason": "미등록 채널",
+      "channel_id": "UCEYP1cvs-MJxXezilGQjZzg",
+      "channel": "Ksh Cam",
+      "source": "api",
+      "title": "250804 키키(KiiiKiii) - DANCING ALONE  카메라 리허설 4K 직캠 [울산서머페스티벌]",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "CYIXQQJLXVI",
+      "reason": "미등록 채널",
+      "channel_id": "UCQk__3ai7tg0x7E9IGuxoRg",
+      "channel": "kkopops",
+      "source": "api",
+      "title": "kiiikiii LEESOL 리허설도 여신 미모✨ 자연스러운 아름다움! #LEESOL #리허설 #kiiikiii #키키이솔",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "7HZtDl2SJrk",
+      "reason": "미등록 채널",
+      "channel_id": "UCe0w99Foy1vq0CkY5Bdj-Og",
+      "channel": "HAK ENTER",
+      "source": "api",
+      "title": "KiiiKiii - I DO ME / 250614 HAKENTER BUSKING Rehearsal ( 최종리허설 )",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "xWbmR1Vj5d8",
+      "reason": "미등록 채널",
+      "channel_id": "UCe0w99Foy1vq0CkY5Bdj-Og",
+      "channel": "HAK ENTER",
+      "source": "api",
+      "title": "KiiiKiii 키키 'I DO ME' / 250413 ALLKILL BUSKING Rehearsal ( 올킬버스킹 리허설 )",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "hpX_WFkUE6s",
+      "reason": "미등록 채널",
+      "channel_id": "UCWhCbFY3AbIVDNjzbhmkmBA",
+      "channel": "MIN KPOP MUSIC",
+      "source": "api",
+      "title": "250326 키키 (KiiiKiii) - I DO ME 두시탈출 컬투쇼 깜짝 초대석 라이브 리허설 직캠 Fancam",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "cZiVDo0QXtk",
+      "reason": "미등록 채널",
+      "channel_id": "UC9ILatK9e6mQjmRU0I1ynPA",
+      "channel": "N0STALGIA",
+      "source": "api",
+      "title": "[TEASER CLIP 1] IVE (아이브) 'LOVE DIVE' Dance Cover by NOSTALGIA PH (4K)",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "uL6QlgAZNGc",
+      "reason": "미등록 채널",
+      "channel_id": "UC-7G7H0vsI6KgEvXkbzJrkQ",
+      "channel": "⋆.Izyllyꨄ︎",
+      "source": "api",
+      "title": "IVE 아이브 'Looks Can Kill' TEASER [Fan Made]",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "Mzkfg0YGO08",
+      "reason": "미등록 채널",
+      "channel_id": "UCbnBTXHgRt1R6xF692q8pdQ",
+      "channel": "포에버아이유",
+      "source": "api",
+      "title": "보자마자 뇌정지 온 아이유 새티저 근황ㅋㅋㅋ",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "APAFPhxKFCY",
+      "reason": "미등록 채널",
+      "channel_id": "UCFxbcv-B2rQg07zmAxS7QKA",
+      "channel": "Baelit<3",
+      "source": "api",
+      "title": "\"Looks Can Kill\" IVE MV Teaser",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "Cz5JE4N2Y-c",
+      "reason": "미등록 채널",
+      "channel_id": "UCzkLpQIWRBU0OpdcWS8cTBQ",
+      "channel": "꧁♡︎𝓜𝓲𝔂𝓮𝓸𝓷♡︎꧂",
+      "source": "api",
+      "title": "I’am teaser ive by Kim & Miyeon duo",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "iRcgSueqaNQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCDQ2JEB_E7SsHZHIFZ_zidg",
+      "channel": "Kim Thutu",
+      "source": "api",
+      "title": "GIRLS GENERATION X IVE - ‘GENIE’ - OT6 COVER TEASER",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "40wjOk8MQG4",
+      "reason": "미등록 채널",
+      "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+      "channel": "Look at me",
+      "source": "api",
+      "title": "Crumbs teaser #liz #ive #wonyoung #아이브 #아이브 #rei #kpop #gaeul #yujin #leeseo #teaser #edit",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "fQdwwkdnDac",
+      "reason": "미등록 채널",
+      "channel_id": "UCiBYm1cTgaG4kfLYSCt52IA",
+      "channel": "Emily Sanchez",
+      "source": "api",
+      "title": "Teaser de looks can kil de ive",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "03cP81PkjfU",
+      "reason": "미등록 채널",
+      "channel_id": "UCIOhii4nM9QNS3PGTYk8u0Q",
+      "channel": "케이돌프리즘 K-idol Prism",
+      "source": "api",
+      "title": "본인도 예쁜 거 아냐고 묻자 자신감 만렙 찍은 유진 #ive",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "_5YRIRW9tFI",
+      "reason": "미등록 채널",
+      "channel_id": "UCaNgR1ay2kAC5k71tqez0TA",
+      "channel": "suka_nonton_ dan_lagu",
+      "source": "api",
+      "title": "IVE – LOOKS CAN KILL | Teaser Intro + Original Song (Fanmade Edit)",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "saw4SKXG1H4",
+      "reason": "미등록 채널",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "source": "api",
+      "title": "IVE 아이브 'LOVE OPTIONS' M/V TEASER",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "COsONzBWWA0",
+      "reason": "미등록 채널",
+      "channel_id": "UCFXNrFbIDRXHNhxzOOGMJuw",
+      "channel": "장카설유지민사랑해",
+      "source": "api",
+      "title": "러브다이브 티저에만 쓰고 4년 묵힌 노래, 대상 받는 날 첫 곡으로 꺼낸 아이브",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "gZY6uMpFNLw",
+      "reason": "미등록 채널",
+      "channel_id": "UCgn7fCFfIjUx34GMGbSEYaw",
+      "channel": "PUBG MOBILE Philippines",
+      "source": "api",
+      "title": "THE SQUAD - Renegade (feat. IVE) Official MV Teaser | THE SQUAD | PUBG",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "51lJSUCspPc",
+      "reason": "미등록 채널",
+      "channel_id": "UCkB_AwGXxPAKdahxGHpeC4Q",
+      "channel": "PUBG MOBILE Indonesia",
+      "source": "api",
+      "title": "THE SQUAD - Renegade (feat. IVE) Official MV Teaser | THE SQUAD | PUBG",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "QrsRuO5tGJ4",
+      "reason": "미등록 채널",
+      "channel_id": "UCiXwFxHqsjjHzGbN6b0c5UQ",
+      "channel": "아이브 매거진",
+      "source": "api",
+      "title": "[아이브] 펍지 콜라보 아이브 신곡 티저",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "aZxgZfHjIuM",
+      "reason": "미등록 채널",
+      "channel_id": "UCKuBf7CRNf4OYoDyTtAL5fg",
+      "channel": "PUBG MOBILE",
+      "source": "api",
+      "title": "THE SQUAD - Renegade (feat. IVE) Official MV Teaser | THE SQUAD | PUBG",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "4V-w7XxRfno",
+      "reason": "미등록 채널",
+      "channel_id": "UCms8Ge7H1ZGgw6nV94fUhUQ",
+      "channel": "배틀그라운드 – PUBG: BATTLEGROUNDS Korea",
+      "source": "api",
+      "title": "THE SQUAD - Renegade (feat. IVE) 공식 뮤직비디오 티저 | THE SQUAD | 배틀그라운드 | 배그",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "bZXCWoxrJ10",
+      "reason": "미등록 채널",
+      "channel_id": "UCXVVG5ZM3SJJCh94xatR8Dg",
+      "channel": "배틀그라운드 모바일 - PUBG MOBILE",
+      "source": "api",
+      "title": "THE SQUAD - Renegade (feat. IVE) 공식 뮤직비디오 티저 | THE SQUAD | PUBG MOBILE",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "JC60Fs377o0",
+      "reason": "미등록 채널",
+      "channel_id": "UCSwIZJpKy42XIJoDCYcPsIA",
+      "channel": "재이월드",
+      "source": "api",
+      "title": "역대급 아이브 커버 스케일부터 다르다🔥 재이월드 티저 | IVE – LOOKS CAN KILL | J-WORLD SPECIAL PROJECT",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "tMCgdg8dF8I",
+      "reason": "미등록 채널",
+      "channel_id": "UCTNyl3P7q6PNhPddh6d7WJQ",
+      "channel": "추르륵",
+      "source": "api",
+      "title": "배그 X 아이브 신규 콜라보 레이션 공개",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "M3Ikt2yDwxg",
+      "reason": "미등록 채널",
+      "channel_id": "UC41pPCX5hKw92fdL1Qd1c5g",
+      "channel": "카카오게임즈",
+      "source": "api",
+      "title": "[배틀그라운드] 네가 참 궁금해 💞",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "gzW0GaY11jo",
+      "reason": "미등록 채널",
+      "channel_id": "UCa6rmtMMxWax_AOVQ57PUig",
+      "channel": "아이브홀릭",
+      "source": "api",
+      "title": "멜론 뮤직 어워드 오프닝 음악? 아이브 티저에서 다시 나온 디어큐피드",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "mJL3EwnjHL0",
+      "reason": "미등록 채널",
+      "channel_id": "UCT9dM9An-QqABGuGMzl3QlA",
+      "channel": "monaya games",
+      "source": "api",
+      "title": "If I made the teaser of looks can kill! #kpop #ive #teaser #capcut #unflop #unflopme #fyp #viral #ok",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "DBcJsGdQqsI",
+      "reason": "미등록 채널",
+      "channel_id": "UCcgPusDxJew5oHj49ZdxWoA",
+      "channel": "PUBG: BATTLEGROUNDS INDONESIA",
+      "source": "api",
+      "title": "PUBG x IVE Collaboration Trailer (LOVE DIVE - PUBG Mashup ver.) | PUBG",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "nTo-aDLUGHw",
+      "reason": "미등록 채널",
+      "channel_id": "UCkIfBfDe9YeSp6ZZVyhjC5Q",
+      "channel": "PUBG: BATTLEGROUNDS THAILAND",
+      "source": "api",
+      "title": "พับจี | PUBG : ตัวอย่างความร่วมมือ PUBG x IVE (LOVE DIVE - PUBG Mashup ver.)",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "t1_LG4bJ0Zs",
+      "reason": "미등록 채널",
+      "channel_id": "UCms8Ge7H1ZGgw6nV94fUhUQ",
+      "channel": "배틀그라운드 – PUBG: BATTLEGROUNDS Korea",
+      "source": "api",
+      "title": "PUBG x IVE 공식 트레일러 (LOVE DIVE - PUBG Mashup ver.) | 배틀그라운드 | 배그",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "YHEycscf1K0",
+      "reason": "미등록 채널",
+      "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+      "channel": "Look at me",
+      "source": "api",
+      "title": "Attitude teaser (Fanmade) #ive #teaser #wonyoung #yujin #liz #rei #leeseo #gaeul #아이브",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "XCr-Xun3WGc",
+      "reason": "미등록 채널",
+      "channel_id": "UCnIZUprPiat_L12WBr1eONA",
+      "channel": "말아드림",
+      "source": "api",
+      "title": "꾸대표 돈 안 아꼈다고 반응 난리난 리센느 With 티저 #shorts",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "xWd74bgBwZs",
+      "reason": "미등록 채널",
+      "channel_id": "UC0US7OkbJIhFx74jaJsBL2A",
+      "channel": "Gomdoleader",
+      "source": "api",
+      "title": "IVE (아이브) - BANG BANG | Stage Mix (교차편집) highlight 01",
+      "held_at": "2026-12-28T04:51:48Z"
+    },
+    {
+      "video_id": "5yyejQOucmo",
+      "reason": "미등록 채널",
+      "channel_id": "UCJ9V30jVM-rtFJ6XE6SZOdg",
+      "channel": "아이브월드",
+      "source": "api",
+      "title": "[아이브] 신곡 뮤비에 숨겨진 PPL 찾기",
+      "held_at": "2026-12-28T04:51:49Z"
+    },
+    {
+      "video_id": "Wp4zyaDlWIk",
+      "reason": "미등록 채널",
+      "channel_id": "UCmth4hMyizG-_W9jidBqs_A",
+      "channel": "Jaeguchi",
+      "source": "api",
+      "title": "IVE (아이브) 'Looks Can Kill' (Color Coded Lyrics)",
+      "held_at": "2026-12-28T04:51:49Z"
     }
   ]
 }
