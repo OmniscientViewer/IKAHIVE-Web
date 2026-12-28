@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T14:18:56Z",
-  "count": 1248,
+  "updated_at": "2026-12-28T15:54:09Z",
+  "count": 1300,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -5890,15 +5890,6 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "9vfl4MInkak",
-      "reason": "미등록 채널",
-      "channel_id": "UCEDIf52ot9R7KMYHzpEj9oA",
-      "channel": "거물 스낵",
-      "source": "api",
-      "title": "장원영·안유진·리즈, 셋을 한 화면에 담으면 누구부터 봐요?｜아이브 가요대전 4K",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
       "video_id": "f3EpokRXi9I",
       "reason": "미등록 채널",
       "channel_id": "UCEtFtVe0tXSAPlEZHWySIWQ",
@@ -5962,30 +5953,12 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "h7jd_bXWqiY",
-      "reason": "미등록 채널",
-      "channel_id": "UCTGccKW6X5SYWaozN-WDhPA",
-      "channel": "스키",
-      "source": "api",
-      "title": "261224 아이브 원영 Looks Can Kill 가요대전 직캠",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
       "video_id": "QQt7qzGlGEA",
       "reason": "미등록 채널",
       "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
       "channel": "하츄몽",
       "source": "api",
       "title": "아이브 직캠, 음중 1위 안유진과 2위 레이의 다음 날 순위 | IVE Accendio – AnYujin vs. Rei",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "3W1vMppah8s",
-      "reason": "미등록 채널",
-      "channel_id": "UCdGvo6PB2kpBQ8nDHY7Keqw",
-      "channel": "spd studio",
-      "source": "api",
-      "title": "261224 아이브 장원영 Looks Can Kill 직캠 (IVE JANG WONYOUNG LOOKS CAN KILL FANCAM) 2026 가요대전 #shorts",
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
@@ -5998,39 +5971,12 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "LXMtx9hTrQI",
-      "reason": "미등록 채널",
-      "channel_id": "UCVX7FWT4wnHVTpiW_EKhnIw",
-      "channel": "shuyeyo",
-      "source": "api",
-      "title": "리즈 IVE SBS 가요대전 ‘Girls Girls Girls’ 직캠이 미쳤다! 😍 #shorts",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "u9meY50SHJs",
-      "reason": "미등록 채널",
-      "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
-      "channel": "숏캐리",
-      "source": "api",
-      "title": "직캠 안유진 핑크 크롭 라인이 미쳤다 #안유진 #ANYUJIN #아이브 #IVE #Shorts",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
       "video_id": "PbGWM2UMCCY",
       "reason": "미등록 채널",
       "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
       "channel": "하츄몽",
       "source": "api",
       "title": "아이브 직캠, 장원영 81.8만 뷰에 4위 이서의 반전 | IVE I AM – JangWonyoung vs. Leeseo",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "4kr9zPqB3tc",
-      "reason": "미등록 채널",
-      "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
-      "channel": "STAY CAM",
-      "source": "api",
-      "title": "261224 아이브 가을 직캠 (IVE GAEUL FanCam) 'Looks Can Kill' @ SBS 가요대전 #KPOP #アイヴ #KPOP",
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
@@ -6112,24 +6058,6 @@
       "channel": "spd studio",
       "source": "api",
       "title": "아이브 이서가 말아주는 Looks Can Kill 스파이더 레드 직캠 (IVE LEESEO SPIDER RED FANCAM) #lookscankill #lck #shorts",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "O0w34nC65rk",
-      "reason": "미등록 채널",
-      "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
-      "channel": "Spinel CAM",
-      "source": "api",
-      "title": "A2O LITE 에이투오 라이트 'NEON' 4K 직캠｜가요대전 261225",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "H_5ED7ZogKs",
-      "reason": "미등록 채널",
-      "channel_id": "UC6l6KScfOKj5xNl7UG5FYCQ",
-      "channel": "팬도라",
-      "source": "api",
-      "title": "2026 SBS 가요대전 5.27초 암전 사고… 직캠 올라오자마자 댓글 창이 뒤집힌 진짜 이유",
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
@@ -11332,39 +11260,12 @@
       "held_at": "2026-12-28T13:14:06Z"
     },
     {
-      "video_id": "j8XcRL1AaHE",
-      "reason": "미등록 채널",
-      "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
-      "channel": "걸그룹갤러리",
-      "source": "api",
-      "title": "가요대전 원영턴 #장원영 #아이브 #IVE #WONYOUNG",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
       "video_id": "3v41zi2Lhho",
       "reason": "미등록 채널",
       "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
       "channel": "tetora",
       "source": "api",
       "title": "IVE LIZ 아이브 리즈 ‘Looks Can Kill’ 🤍",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
-      "video_id": "4xmVtL0iv8s",
-      "reason": "미등록 채널",
-      "channel_id": "UCVX7FWT4wnHVTpiW_EKhnIw",
-      "channel": "shuyeyo",
-      "source": "api",
-      "title": "원영 IVE SBS 가요대전 ‘Looks Can Kill’ 직캠이 미쳤다! 😍 #shorts",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
-      "video_id": "UxheuxWa8kM",
-      "reason": "미등록 채널",
-      "channel_id": "UCoiDcHG4UKqHLNB6lp0KKIw",
-      "channel": "핑쿠",
-      "source": "api",
-      "title": "[4K] 261224 SBS 가요대전 아이브 장원영 'Girls Girls Girls’ 직캠 IVE JANGWONYOUNG Fancam",
       "held_at": "2026-12-28T13:14:06Z"
     },
     {
@@ -11476,24 +11377,6 @@
       "held_at": "2026-12-28T13:14:06Z"
     },
     {
-      "video_id": "X3amfb9Txnw",
-      "reason": "미등록 채널",
-      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
-      "channel": "kirei",
-      "source": "api",
-      "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
-      "video_id": "C9FIFxDNbuI",
-      "reason": "미등록 채널",
-      "channel_id": "UCoiDcHG4UKqHLNB6lp0KKIw",
-      "channel": "핑쿠",
-      "source": "api",
-      "title": "[4K] 261224 SBS 가요대전 아이브 장원영 'Looks Can Kill’ 직캠 IVE JANGWONYOUNG Fancam",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
       "video_id": "IQPKlhMma-0",
       "reason": "미등록 채널",
       "channel_id": "UCyB98X5dlWX-R9kOMsllHMg",
@@ -11527,15 +11410,6 @@
       "channel": "deep down.",
       "source": "api",
       "title": "[4K]'WHITE'261224 SBS GAYODAEJEON IVE ANYUJIN FOCUS FANCAM",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
-      "video_id": "KdrNrX62UPo",
-      "reason": "미등록 채널",
-      "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
-      "channel": "걸그룹갤러리",
-      "source": "api",
-      "title": "완전히멘탈이나가버렸습니다 #장원영 #IVE #가요대전",
       "held_at": "2026-12-28T13:14:06Z"
     },
     {
@@ -11665,15 +11539,6 @@
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
-      "video_id": "0hormmRIRNY",
-      "reason": "미등록 채널",
-      "channel_id": "UC-UMiL8_yl-QJuGt40HVEcg",
-      "channel": "씬들썩",
-      "source": "api",
-      "title": "가요대전에서 난리 난 커버 무대 TOP 5 🔥｜2026 SBS 가요대전",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
       "video_id": "he-bUWLE3G0",
       "reason": "미등록 채널",
       "channel_id": "UCOjr6iU8GpUrIhpH2Gca4Qw",
@@ -11728,15 +11593,6 @@
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
-      "video_id": "E2blV_z-upQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCPutc6pyqJgJ7m6YpTy_w1g",
-      "channel": "아이돌 투더탑",
-      "source": "api",
-      "title": "아이브(IVE), 《2026 SBS 가요대전》 안유진 5년 연속 MC + 〈Looks Can Kill〉·이서 〈주문〉 화제! 🔥",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
       "video_id": "MZ7GvDMvFHY",
       "reason": "미등록 채널",
       "channel_id": "UCF-rm5IqrTEYzZIgW383P5Q",
@@ -11752,15 +11608,6 @@
       "channel": "셀럽모드",
       "source": "api",
       "title": "아이브 의상팀이 일내버린 로우라이즈 데님 룩스캔킬(SBS가요대전)+데님정보",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "OL18hPhqsTc",
-      "reason": "미등록 채널",
-      "channel_id": "UCNprzp3lLow-DK5WporHeeA",
-      "channel": "에부리",
-      "source": "api",
-      "title": "2026 SBS 가요대전 레드카펫 드레스 TOP 5 | 블랙핑크 지수·아이브 안유진·트와이스 나연·있지 유나·엔믹스 설윤 29초 총정리 #shorts",
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
@@ -11806,15 +11653,6 @@
       "channel": "로건픽 포인트3",
       "source": "api",
       "title": "안유진 가요대전 화이트 직캠, 이 조합은 반칙이야",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "RjVPyRmzOcQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCLvV4h46-uwmB7rVJ3RZ1gQ",
-      "channel": "최애의 디테일",
-      "source": "api",
-      "title": "투모로우바이투게더 연준, SBS 가요대전 MC 5번째…4회 연속 후 30주년 복귀",
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
@@ -11935,15 +11773,6 @@
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
-      "video_id": "uhMZ19T545k",
-      "reason": "미등록 채널",
-      "channel_id": "UCsn0kxT0EYkN5S71ptyfuEQ",
-      "channel": "눈호강센터",
-      "source": "api",
-      "title": "2026 연말 가요대전 & 가요대축제 여돌 엔딩요정 레전드 TOP 5",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
       "video_id": "7hGLSOIdjIA",
       "reason": "미등록 채널",
       "channel_id": "UCWVJlBMwYzRtir8xmREZIIA",
@@ -11995,15 +11824,6 @@
       "channel": "팬세상",
       "source": "api",
       "title": "안유진 생방송 얼굴에 레이저 10초",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "C4RU5pIbMNc",
-      "reason": "미등록 채널",
-      "channel_id": "UCwVBHt53SGWokru7Nco_URg",
-      "channel": "kcameracrew",
-      "source": "api",
-      "title": "261224 아이브 안유진 룩스캔킬 직캠",
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
@@ -12356,6 +12176,654 @@
       "source": "api",
       "title": "261225 가요대전 수이싸워 #수이 #SUI #KiiiKiii",
       "held_at": "2026-12-28T14:18:56Z"
+    },
+    {
+      "video_id": "RJ_gDyr-ojc",
+      "reason": "미등록 채널",
+      "channel_id": "UCR6DySw7tTiiH0QrNjUV00A",
+      "channel": "@Zafar_qureshi_2.0",
+      "source": "api",
+      "title": "구독해 주세요*2026 #SBS가요대전 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 #",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "HW62zm2uBM4",
+      "reason": "미등록 채널",
+      "channel_id": "UCr1Q_FOKFqraI2zuq1Vxk7g",
+      "channel": "GAMERZENIIX",
+      "source": "api",
+      "title": "Patrick jalab구독해 주세요* 2026 #SBS가요대전 스페셜 무대 비하인드와 아티스트들의친필 사인까지 공개됩니다",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "WBRYQS-rbbo",
+      "reason": "미등록 채널",
+      "channel_id": "UC35AE0GHXLztwEWCxDsESpw",
+      "channel": "Vibes-E",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "0hWBSSCM4ak",
+      "reason": "미등록 채널",
+      "channel_id": "UC0Iv4crP2xf65tHl26BZZmw",
+      "channel": "골든인사이트",
+      "source": "api",
+      "title": "네온 조명보다 빛나는 군무! A2O LITE – NEON | 2026 SBS 가요대전 #Shorts",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "SJZzjEYQ8Go",
+      "reason": "미등록 채널",
+      "channel_id": "UCcQNrLjP0ElPxk9sOynJx7Q",
+      "channel": "The Erratic",
+      "source": "api",
+      "title": "구독해 주세요 🧸2026 #SBS가요대전",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "omngZOOtj34",
+      "reason": "미등록 채널",
+      "channel_id": "UC1NWJIzH088rniCEr49sLAg",
+      "channel": "luminacut_ai",
+      "source": "api",
+      "title": "독해 주세요属来2026#SBS가요대전지공개됩니다스페셜 무대 비하인드와 아티스트들의 친필 사인까❤️‍🩹",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "lr63OV3mDjw",
+      "reason": "미등록 채널",
+      "channel_id": "UCtqwFdfOFrUjl5w3qxVDLuw",
+      "channel": "DEEP YT",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "Viz7rVdq3vw",
+      "reason": "미등록 채널",
+      "channel_id": "UCtqwFdfOFrUjl5w3qxVDLuw",
+      "channel": "DEEP YT",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "B-b4Q1n8mXg",
+      "reason": "미등록 채널",
+      "channel_id": "UCtqwFdfOFrUjl5w3qxVDLuw",
+      "channel": "DEEP YT",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "NdCl63da4W8",
+      "reason": "미등록 채널",
+      "channel_id": "UCtqwFdfOFrUjl5w3qxVDLuw",
+      "channel": "DEEP YT",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "Bi4saHod3aU",
+      "reason": "미등록 채널",
+      "channel_id": "UC1NWJIzH088rniCEr49sLAg",
+      "channel": "luminacut_ai",
+      "source": "api",
+      "title": "구독해 주세요属来2026#SBS가요대전지공개됩니다412 hours ago스페셜 무대 비하인드와 아티스트들의 친필 사인까❤️‍🩹",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "mCkVxEBjqLo",
+      "reason": "미등록 채널",
+      "channel_id": "UC9kxvxVvVLG-aOuSFvfstWg",
+      "channel": "Hareen",
+      "source": "api",
+      "title": "MEOVV × ALLDAY PROJECT 〈뱅뱅뱅 (BANG BANG BANG)〉 댄스 프랙티스 — 2026 SBS 가요대전 ver. #shorts",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "rXi0LvFkbRA",
+      "reason": "미등록 채널",
+      "channel_id": "UCEiCLER01D-CBKQ-NsGkxtQ",
+      "channel": "Nux_Qr",
+      "source": "api",
+      "title": "xzc_neymarПодписаться구독해 주세요 🧸❄️ 2026 #SBS가요대전 💗 스페셜 무대 비하인드와#1vrozz 아티스트들의 친필 사인까지 공개됩니다 ✨7",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "0hormmRIRNY",
+      "reason": "미등록 채널",
+      "channel_id": "UC-UMiL8_yl-QJuGt40HVEcg",
+      "channel": "씬들썩",
+      "source": "api",
+      "title": "가요대전에서 난리 난 커버 무대 TOP 5 🔥｜2026 SBS 가요대전",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "IRmMUT3cdH8",
+      "reason": "미등록 채널",
+      "channel_id": "UC2RBMIFSIL_6_rZwBFivl4w",
+      "channel": "whysome?",
+      "source": "api",
+      "title": "구독해 주세요 🧸 2026 #SBS가요대전 💗 스페셜 무대 비하인드와 아티스트들의 친필 사인까지Bankai 공개됩니다 ✨ #1million #funny",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "LM3ONEEXU7c",
+      "reason": "미등록 채널",
+      "channel_id": "UCjRm36Y5zc_o6h1Qb7AQnOA",
+      "channel": "#삶 지혜 이슈",
+      "source": "api",
+      "title": "유튜브 1위 지수 333만! 2026 SBS 가요대전 조회수 TOP 5 🏆 #SBS가요대전 #KPOP #Shorts",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "ydps_fH-xPI",
+      "reason": "미등록 채널",
+      "channel_id": "UCe1lqC755grFG9v_T3bU7rQ",
+      "channel": "top_etit_bola",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의친필 사인까지 구독해 주세요 🧸❄️",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "5KsY1IUa2J0",
+      "reason": "미등록 채널",
+      "channel_id": "UC8S8kfuJFPA16sSVHMd59Hg",
+      "channel": "___Anime___Short's__",
+      "source": "api",
+      "title": "구독해 주세요萬*2026 #SBS가요대전 스페셜 무대 비하인드와아티스트들의 친필 사인까지 공개됩니다",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "c7OBfnkUbNM",
+      "reason": "미등록 채널",
+      "channel_id": "UCxSe4KjTqQZXmoPtCHRh00Q",
+      "channel": "채니쥬니",
+      "source": "api",
+      "title": "베이비몬스터, '2026 SBS 가요대전' 유튜브 조회수 1위…379만 뷰 돌파",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "hGO3McG_BMg",
+      "reason": "미등록 채널",
+      "channel_id": "UCPutc6pyqJgJ7m6YpTy_w1g",
+      "channel": "아이돌 투더탑",
+      "source": "api",
+      "title": "라이즈(RIIZE), 《2026 SBS 가요대전》 성찬 MC + 〈Do your dance〉·H.O.T. 〈빛〉 30주년 오마주 장악! 🔥",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "zdGL6yqGMOw",
+      "reason": "미등록 채널",
+      "channel_id": "UCm-tRoLKRvDD38lXg0DgRcQ",
+      "channel": "花蝸貓touring",
+      "source": "api",
+      "title": "ENHYPEN (엔하이픈) ⭐️ SUNGHOON (성훈) ⭐ 2026 SBS 가요대전 ⭐️ Bloody Paradise",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "E2blV_z-upQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCPutc6pyqJgJ7m6YpTy_w1g",
+      "channel": "아이돌 투더탑",
+      "source": "api",
+      "title": "아이브(IVE), 《2026 SBS 가요대전》 안유진 5년 연속 MC + 〈Looks Can Kill〉·이서 〈주문〉 화제! 🔥",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "fBighxOOYYM",
+      "reason": "미등록 채널",
+      "channel_id": "UCDnr2ohq_6drFAPBbAjqv2Q",
+      "channel": "GOTYOU!",
+      "source": "api",
+      "title": "261225 TWS SHINYU 투어스 신유 2026 SBS가요대전 - '내 이름을 불러줘' call my name 내이불 직캠 fancam (4k)",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "szwezJ6SZsc",
+      "reason": "미등록 채널",
+      "channel_id": "UCUeGYBH3R3i2I3uBqfErAOQ",
+      "channel": "징기 볼거야!",
+      "source": "api",
+      "title": "[4K] SHINee ONEW 온유 'Lucifer' | 261225 - 2026 SBS 가요대전 (GAYO DAEJEON) 30TH",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "TA5yjSwAImA",
+      "reason": "미등록 채널",
+      "channel_id": "UCBBr4aZJvOQqczZa48056bw",
+      "channel": "Thursday_jh",
+      "source": "api",
+      "title": "[4K] 261225 SBS 가요대전 2026 '안녕이란 말 대신' 코르티스 주훈 직캠 CORTIS JUHOON FANCAM",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "dYgdIEr5hWU",
+      "reason": "미등록 채널",
+      "channel_id": "UCPutc6pyqJgJ7m6YpTy_w1g",
+      "channel": "아이돌 투더탑",
+      "source": "api",
+      "title": "ITZY(있지), 《2026 SBS 가요대전》 〈Supernatural〉·〈Motto〉 5인 완전체 폭발적 칼군무 화제! 🔥",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "P1BiGloyjLI",
+      "reason": "미등록 채널",
+      "channel_id": "UCFAwFJ8-rvWe9hxzduPwNag",
+      "channel": "olla vurre",
+      "source": "api",
+      "title": "지수의 핑크 가요대전 이 동화, 몇 쪽이에요? #shorts",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "QcISbc9MSOg",
+      "reason": "미등록 채널",
+      "channel_id": "UCUeGYBH3R3i2I3uBqfErAOQ",
+      "channel": "징기 볼거야!",
+      "source": "api",
+      "title": "261225 SHINee ONEW 'Atmos' #샤이니 #SHINee #온유 #ONEW | 2026 SBS 가요대전 (GAYO DAEJEON) 30TH",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "-45BGjH7CbM",
+      "reason": "미등록 채널",
+      "channel_id": "UCUeGYBH3R3i2I3uBqfErAOQ",
+      "channel": "징기 볼거야!",
+      "source": "api",
+      "title": "261225 SHINee ONEW 'View' #샤이니 #SHINee #온유 #ONEW | 2026 SBS 가요대전 (GAYO DAEJEON) 30TH",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "6vDfTsbNJec",
+      "reason": "미등록 채널",
+      "channel_id": "UCLPi3cKk5KXjf5tCFuLjK2Q",
+      "channel": "LUNADITZZ",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 💗 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "xnhmBjxIsyw",
+      "reason": "미등록 채널",
+      "channel_id": "UC9FKsazqvNPHdx9XjZTw7Vw",
+      "channel": "XORAZM GUCH",
+      "source": "api",
+      "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "KV-wAnWjT-g",
+      "reason": "미등록 채널",
+      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+      "channel": "Rock Music",
+      "source": "api",
+      "title": "미야오 엘라  'GOHARD' 세로 직캠 4K (MEOVV ELLA) 2026 SBS 가요대전",
+      "held_at": "2026-12-28T15:54:08Z"
+    },
+    {
+      "video_id": "OL18hPhqsTc",
+      "reason": "미등록 채널",
+      "channel_id": "UCNprzp3lLow-DK5WporHeeA",
+      "channel": "에부리",
+      "source": "api",
+      "title": "2026 SBS 가요대전 레드카펫 드레스 TOP 5 | 블랙핑크 지수·아이브 안유진·트와이스 나연·있지 유나·엔믹스 설윤 29초 총정리 #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "jBM3EcGw0IY",
+      "reason": "미등록 채널",
+      "channel_id": "UCm-tRoLKRvDD38lXg0DgRcQ",
+      "channel": "花蝸貓touring",
+      "source": "api",
+      "title": "ENHYPEN (엔하이픈) SUNGHOON (성훈) 'I Want You' ⭐ 2026 SBS 가요대전",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "-eFNky6Pj_I",
+      "reason": "미등록 채널",
+      "channel_id": "UCIabrP5OcoaNGCrbyQFeGsg",
+      "channel": "Violence",
+      "source": "api",
+      "title": "구독해 주세요 🧸 ❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨#shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "RjVPyRmzOcQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCLvV4h46-uwmB7rVJ3RZ1gQ",
+      "channel": "최애의 디테일",
+      "source": "api",
+      "title": "투모로우바이투게더 연준, SBS 가요대전 MC 5번째…4회 연속 후 30주년 복귀",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "0xsXH-A4JRE",
+      "reason": "미등록 채널",
+      "channel_id": "UCv-ObrVEFYq9TqRJGUp3pjw",
+      "channel": "all in edit",
+      "source": "api",
+      "title": "구독해 주세요 🧸 ❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "4uEGqfJ2vbc",
+      "reason": "미등록 채널",
+      "channel_id": "UCxOmRtNHK-qgOz-qxQEDWLQ",
+      "channel": "연예 한 컷",
+      "source": "api",
+      "title": "노래 제목이 그냥 자기소개｜아이브 장원영 Looks Can Kill 가요대전 직캠 #아이브 #장원영 #IVE #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "j8XcRL1AaHE",
+      "reason": "미등록 채널",
+      "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
+      "channel": "걸그룹갤러리",
+      "source": "api",
+      "title": "가요대전 원영턴 #장원영 #아이브 #IVE #WONYOUNG",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "xyv56bmfIDo",
+      "reason": "미등록 채널",
+      "channel_id": "UCakMn8Qht80HBN7cnLnojkQ",
+      "channel": "H2H CUE",
+      "source": "api",
+      "title": "[아이브] 첫 소절 맡은 리즈가 마이크를 몇 번이나 든 거야?",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "aIai3Qr3Rq8",
+      "reason": "미등록 채널",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "장원영, 표정까지 킬링 포인트✨ | IVE Looks Can Kill #Shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "4xmVtL0iv8s",
+      "reason": "미등록 채널",
+      "channel_id": "UCVX7FWT4wnHVTpiW_EKhnIw",
+      "channel": "shuyeyo",
+      "source": "api",
+      "title": "원영 IVE SBS 가요대전 ‘Looks Can Kill’ 직캠이 미쳤다! 😍 #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "UxheuxWa8kM",
+      "reason": "미등록 채널",
+      "channel_id": "UCoiDcHG4UKqHLNB6lp0KKIw",
+      "channel": "핑쿠",
+      "source": "api",
+      "title": "[4K] 261224 SBS 가요대전 아이브 장원영 'Girls Girls Girls’ 직캠 IVE JANGWONYOUNG Fancam",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "uhMZ19T545k",
+      "reason": "미등록 채널",
+      "channel_id": "UCsn0kxT0EYkN5S71ptyfuEQ",
+      "channel": "눈호강센터",
+      "source": "api",
+      "title": "2026 연말 가요대전 & 가요대축제 여돌 엔딩요정 레전드 TOP 5",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "9vfl4MInkak",
+      "reason": "미등록 채널",
+      "channel_id": "UCEDIf52ot9R7KMYHzpEj9oA",
+      "channel": "거물 스낵",
+      "source": "api",
+      "title": "같은 안무인데 셋 다 느낌이 다르네｜아이브 ‘Looks Can Kill’ 3분할 직캠",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "Z9iO6Hzs1OY",
+      "reason": "미등록 채널",
+      "channel_id": "UCHtXDud0S4ojuFVnk5ieJIw",
+      "channel": "미나밈어록",
+      "source": "api",
+      "title": "가요대전 리센느 미나미 '주문' 직캠 후렴 25초",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "C4RU5pIbMNc",
+      "reason": "미등록 채널",
+      "channel_id": "UCwVBHt53SGWokru7Nco_URg",
+      "channel": "kcameracrew",
+      "source": "api",
+      "title": "261224 아이브 안유진 룩스캔킬 직캠",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "KdrNrX62UPo",
+      "reason": "미등록 채널",
+      "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
+      "channel": "걸그룹갤러리",
+      "source": "api",
+      "title": "완전히멘탈이나가버렸습니다 #장원영 #IVE #가요대전",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "KTEHk9nvy3E",
+      "reason": "미등록 채널",
+      "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
+      "channel": "TCKKPOP",
+      "source": "api",
+      "title": "261224 아이브 장원영 Wonyoung - Girls Girls Girls 직캠 | SBS 가요대전",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "X3amfb9Txnw",
+      "reason": "미등록 채널",
+      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
+      "channel": "kirei",
+      "source": "api",
+      "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "fHmCr3X8xe4",
+      "reason": "미등록 채널",
+      "channel_id": "UCP7iALsd9ApQVMD6uad0dqQ",
+      "channel": "알고리즘강탈",
+      "source": "api",
+      "title": "4K  한번 보면 못 빠져나오는 아이브 리즈 4K 3캠 무한루프 #리즈 #아이브",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "f6e89gvaccQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCENGV9ICJyOYHUCcvPQYZlQ",
+      "channel": "갬성월드",
+      "source": "api",
+      "title": "장원영 청바지 핏 시그니처 코러스",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "h7jd_bXWqiY",
+      "reason": "미등록 채널",
+      "channel_id": "UCTGccKW6X5SYWaozN-WDhPA",
+      "channel": "스키",
+      "source": "api",
+      "title": "261224 아이브 원영 Looks Can Kill 가요대전 직캠",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "3W1vMppah8s",
+      "reason": "미등록 채널",
+      "channel_id": "UCdGvo6PB2kpBQ8nDHY7Keqw",
+      "channel": "spd studio",
+      "source": "api",
+      "title": "261224 아이브 장원영 Looks Can Kill 직캠 (IVE JANG WONYOUNG LOOKS CAN KILL FANCAM) 2026 가요대전 #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "xQwi8YM3huM",
+      "reason": "미등록 채널",
+      "channel_id": "UCcyuKuCveHwBEY3yfKd3dXA",
+      "channel": "시선집",
+      "source": "api",
+      "title": "IVE 장원영 'Looks Can Kill' 직캠 3분할 확대 | 261224 가요대전",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "QhDbPOUJixQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+      "channel": "LuvBe",
+      "source": "api",
+      "title": "아이브 원영 \"Looks Can Kill\" SBS 가요대전 IVE WONYOUNG",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "mNGWDpvw16c",
+      "reason": "미등록 채널",
+      "channel_id": "UCdGvo6PB2kpBQ8nDHY7Keqw",
+      "channel": "spd studio",
+      "source": "api",
+      "title": "261224 아이브 가을 Looks Can Kill 직캠 (IVE GAEUL LOOKS CAN KILL FANCAM) 2026 가요대전 #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "4kr9zPqB3tc",
+      "reason": "미등록 채널",
+      "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
+      "channel": "STAY CAM",
+      "source": "api",
+      "title": "261224 아이브 가을 직캠 (IVE GAEUL FanCam) 'Looks Can Kill' @ SBS 가요대전 #KPOP #アイヴ #KPOP",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "MoEBt4XrhCQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCXcUxi0VhFFRCU2aWkuNq5g",
+      "channel": "shizuku",
+      "source": "api",
+      "title": "261224 Hearts2Hearts IAN 하츠투하츠 이안 - 'RUDE!' 직캠 @ 2026 가요대전",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "1ynp4SvkBfk",
+      "reason": "미등록 채널",
+      "channel_id": "UCJ1bKXbDbzLU2Xx6fYBnGOQ",
+      "channel": "𝐀𝐥𝐫𝐢𝐠𝐡𝐭",
+      "source": "api",
+      "title": "[4K]261224 SBS 가요대전 IVE 안유진(ANYUJIN)-‘Girls Girls Girls’+‘Looks Can Kill’ 4K팬캠 FANCAM",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "LXMtx9hTrQI",
+      "reason": "미등록 채널",
+      "channel_id": "UCVX7FWT4wnHVTpiW_EKhnIw",
+      "channel": "shuyeyo",
+      "source": "api",
+      "title": "리즈 IVE SBS 가요대전 ‘Girls Girls Girls’ 직캠이 미쳤다! 😍 #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "nRjvaOOgqZ8",
+      "reason": "미등록 채널",
+      "channel_id": "UC2BXDc36QdBujmGClXS1Wow",
+      "channel": "Sakunekosama",
+      "source": "api",
+      "title": "IVE WONYOUNG FANCAM ANYOUNG 261224 가요대전 직캠#아이브​ #원영​  #IVE​ #WONYOUNG​ #kpop​ #fancam​  #illitmoka",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "u9meY50SHJs",
+      "reason": "미등록 채널",
+      "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+      "channel": "숏캐리",
+      "source": "api",
+      "title": "직캠 안유진 핑크 크롭 라인이 미쳤다 #안유진 #ANYUJIN #아이브 #IVE #Shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "C9FIFxDNbuI",
+      "reason": "미등록 채널",
+      "channel_id": "UCoiDcHG4UKqHLNB6lp0KKIw",
+      "channel": "핑쿠",
+      "source": "api",
+      "title": "[4K] 261224 SBS 가요대전 아이브 장원영 'Looks Can Kill’ 직캠 IVE JANGWONYOUNG Fancam",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "64jKSDi-dN0",
+      "reason": "미등록 채널",
+      "channel_id": "UCnM2Lw5lOxiKDBx-kOH8sdQ",
+      "channel": "이슈쟁이쿄쿄",
+      "source": "api",
+      "title": "지금의 IVE 장원영 연습실 직캠 | '허리 라인 차원이 다르다' 다이어트 자극 #shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "OYStJoyXbW4",
+      "reason": "미등록 채널",
+      "channel_id": "UCmW9B9h28uqagyoC0ylwZ5Q",
+      "channel": "쏘쿨",
+      "source": "api",
+      "title": "아이브 장원영 직캠 | 불꽃과 함께 펼쳐지는 포인트 안무 #LooksCanKill #Shorts",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "O0w34nC65rk",
+      "reason": "미등록 채널",
+      "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+      "channel": "Spinel CAM",
+      "source": "api",
+      "title": "A2O LITE 에이투오 라이트 'NEON' 4K 직캠｜가요대전 261225",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "w7tpLAL6Sq4",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 A2O LITE - \"NEON\" 직캠fancam #a2olite #에이투오라이트",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "a_vcNkUZFC4",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 A2O LITE - \"NEON\" 직캠fancam #a2olite #에이투오라이트",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "ZC9zQsUYY3c",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 A2O LITE - \"NEON\" 직캠fancam #a2olite #에이투오라이트",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "3kjb3ji9sNc",
+      "reason": "미등록 채널",
+      "channel_id": "UC8xMmyztM37aY4OWvuiiclg",
+      "channel": "그래비티",
+      "source": "api",
+      "title": "261224 하츠투하츠 지우 ‘으르렁 (Growl)’ 가요대전 4K 직캠 - Hearts2Hearts JIWOO @2026 SBS Gayo Daejeon 4K Fancam",
+      "held_at": "2026-12-28T15:54:09Z"
+    },
+    {
+      "video_id": "H_5ED7ZogKs",
+      "reason": "미등록 채널",
+      "channel_id": "UC6l6KScfOKj5xNl7UG5FYCQ",
+      "channel": "팬도라",
+      "source": "api",
+      "title": "2026 SBS 가요대전 5.27초 암전 사고… 직캠 올라오자마자 댓글 창이 뒤집힌 진짜 이유",
+      "held_at": "2026-12-28T15:54:09Z"
     }
   ]
 }

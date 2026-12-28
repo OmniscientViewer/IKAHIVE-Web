@@ -1,7 +1,6 @@
 {
-  "updated_at": "2026-12-25T20:12:52Z",
-  "count": 149,
-  "note": "판단이 확정되지 않아 공개 목록에서 보류. 확인 후 audit_identity.py --restore 로 복원한다.",
+  "updated_at": "2026-12-28T15:54:08Z",
+  "count": 150,
   "items": [
     {
       "video_id": "-k5bjuczAak",
@@ -8483,6 +8482,19 @@
           "#티빙에서스트리밍"
         ]
       }
+    },
+    {
+      "video_id": "xZcYf9PXqX8",
+      "title": "[2026 가요대전 30th 4K] 앤더블 한유진 'Bo Peep Bo Peep (2009)' (AND2BLE HAN YUJIN FanCam) @SBS GayoDaejeon",
+      "channel": "SBSKPOP ZOOM",
+      "description": "[2026 가요대전 30th 4K] 앤더블 한유진 'Bo Peep Bo Peep (원곡 : 티아라 (T-ARA)) (2009)' (AND2BLE HAN YUJIN FanCam) @SBS GayoDaejeon 261225\n\n#2026가요대전30th #앤더블 #AND2BLE\n--------------------------------------------------------------------------------------\n\n☞ MORE ＂SBS KPOP＂\n\nTwitter : https://twitter.com/kpop_sbs\nFacebook : https://www.facebook.com/sbskpop\nInstagram : https://instagram.com/sbskpop_official",
+      "members": [
+        "안유진"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-28T15:54:08Z",
+      "last_seen": "2026-12-28T15:54:08Z"
     }
   ]
 }
