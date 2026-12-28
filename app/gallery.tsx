@@ -1,5 +1,7 @@
 "use client";
 
+import { OnAir } from "./OnAir";
+
 import { LocalizedTitle } from "./LocalizedTitle";
 import { useText } from "./language";
 
@@ -4184,6 +4186,7 @@ onAll={selectAllGroups}
           playing ? "z-[9999]" : "z-10"
         } ${playing || section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"} ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
+        {!playing && !viewingNotice && <OnAir group={group} />}
         {viewingNotice ? (
           <NoticeViewer notice={viewingNotice} onClose={resetToList} />
         ) : playing ? (

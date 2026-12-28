@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const REPO = "OmniscientViewer/IKAHIVE-Web";
@@ -68,6 +69,9 @@ export async function POST(request: Request) {
   const entries = [...body.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>/g)].map(match => match[1]);
   const channels = [...new Set([...body.matchAll(/<yt:channelId>([\w-]{24})<\/yt:channelId>/g)].map(match => match[1]))];
   const videos = [...new Set(entries)].slice(0, 20);
+  if (channels.some(id => ["UC-Fnix71vRP64WXeo0ikd0Q","UCaHwGJXFb28TekZMf7iFg5Q"].includes(id))) {
+    try { revalidateTag("on-air", {expire:0}); } catch { /* Preserve dispatch during cache outages. */ }
+  }
   if (await tryDirect(videos)) return new Response(null, { status: 204, headers: NO_STORE });
   if (!DISPATCH_TOKEN) return new Response("dispatch token missing", { status: 503, headers: NO_STORE });
   const dispatch = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {

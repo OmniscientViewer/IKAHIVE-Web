@@ -1,5 +1,7 @@
 "use client";
 
+import { OnAir } from "./OnAir";
+
 import { LocalizedTitle } from "./LocalizedTitle";
 import { useText } from "./language";
 
@@ -958,6 +960,7 @@ export function MobileView({
         key={homeRefreshKey}
         className={`px-4 pt-0 pb-[calc(4.75rem+env(safe-area-inset-bottom))] ${homeRefreshKey ? "home-refresh-in" : ""}`}
       >
+        {!playing && !viewingNotice && <OnAir group={group} />}
         {section === "awards" ? (
             <AwardsArchiveView
               archive={awardsArchive}
