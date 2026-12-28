@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T19:47:33Z",
-  "count": 1961,
+  "updated_at": "2026-12-28T20:12:03Z",
+  "count": 1968,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -1514,201 +1514,12 @@
       "held_at": "2026-12-27T12:07:56Z"
     },
     {
-      "video_id": "peQTargxBhs",
-      "reason": "미등록 채널",
-      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
-      "channel": "Jay Chin",
-      "source": "api",
-      "title": "🇰🇷 IVE won five awards at the MMA 2026 on Nov 15. #ive #gaeul #yujin #rei #wonyoung #liz #leeseo",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "e37Wbx9PVMs",
-      "reason": "미등록 채널",
-      "channel_id": "UCeS9uKbmBrjDyFO4i1ksn-Q",
-      "channel": "sotef",
-      "source": "api",
-      "title": "#ive #mma #mma2026 gaule ✨🫶",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "BCTz83rfLJ8",
-      "reason": "미등록 채널",
-      "channel_id": "UCF9ftze24n6uybewUxUv79Q",
-      "channel": "WONA K-POP JP",
-      "source": "api",
-      "title": "【アンコールも全席完売！】IVE「SHOW WHAT I AM」アンコール公演「앙코르」って何？｜K-POP韓国語ワンポイント #Shorts",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "BZvDXfdVGrk",
-      "reason": "미등록 채널",
-      "channel_id": "UCiMEZ7poZDI84oYP6lfwbRA",
-      "channel": "Moment Machine",
-      "source": "api",
-      "title": "Dustin Poirier on the first time he felt a calf kick",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "BPb3wkIOB7s",
-      "reason": "미등록 채널",
-      "channel_id": "UCiMEZ7poZDI84oYP6lfwbRA",
-      "channel": "Moment Machine",
-      "source": "api",
-      "title": "When Pride FC didn't care about steroids",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "WNCCC51-lLk",
-      "reason": "미등록 채널",
-      "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
-      "channel": "허니라이언",
-      "source": "api",
-      "title": "MMA 베스트 여자 그룹 후보 VCR에 아이브 나오자 안유진·장원영 손 흔드는 반응 ㅋㅋㅋ #MMA #아이브 #장원영 #안유진 #쇼츠",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "vL6VBit-0bs",
-      "reason": "미등록 채널",
-      "channel_id": "UCPjB8P5fbaHsyrgvTjgmmpg",
-      "channel": "Petersbilt Skateshop",
-      "source": "api",
-      "title": "TO JASON ELLIS - IVE NEVER WRESTLED OR MMA’d or FLIPED a popstikoR SUCKED UP TO THE INDUSTRY,CHEERS.",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "AoDcETuDLxY",
-      "reason": "미등록 채널",
-      "channel_id": "UC3hP2g-w_hKG3kihrZlYXqg",
-      "channel": "K-BEYOND",
-      "source": "api",
-      "title": "Who Did IVE’s Wonyoung Write “Shine With Me” For?",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "HzEWMDO21wY",
-      "reason": "미등록 채널",
-      "channel_id": "UCAzDB66al4VcLxwliwYsBVA",
-      "channel": "🪞ivy🦢",
-      "source": "api",
-      "title": "my first Ive short🥹",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "Hd-l1qleH_E",
-      "reason": "미등록 채널",
-      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
-      "channel": "DukCam",
-      "source": "api",
-      "title": "베스트 그룹 여자 VCR 보는 안유진 장원영 IVE 아이브 하츠웨이브 MMA Reaction cam 리액션캠",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "1eSlO_q1jm8",
-      "reason": "미등록 채널",
-      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
-      "channel": "Jay Chin",
-      "source": "api",
-      "title": "🇰🇷 IVE perform \"Bang Bang\" on MMA 2026 Nov 15🔥. #ive  #bangbang #kpop #mma2026",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
       "video_id": "_z21psNBSyg",
       "reason": "미등록 채널",
       "channel_id": "UC6G-zC7hp_V0ZBv8tnu_zdw",
       "channel": "IDOL WORLD",
       "source": "api",
       "title": "안유진, 작은 라디오 무대에서 큰 시상식까지 | IVE #shorts #안유진 #IVE #아이브 #ELEVEN #MMA2024",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "ZTCX7UKpJeM",
-      "reason": "미등록 채널",
-      "channel_id": "UCtCQ4RE6msFLsQnUuKVAZdQ",
-      "channel": "KAT~",
-      "source": "api",
-      "title": "I would pick all 😅✨ #ive#lookscankill#kpop#mma#shorts#dive#fypシ",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "fKopenDERVU",
-      "reason": "미등록 채널",
-      "channel_id": "UCLytFXcOLUALfuqMkRGT0fA",
-      "channel": "눈치싹",
-      "source": "api",
-      "title": "에스파 레모네이드 나오자 하츠투하츠가 한 일",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "rbvNQGcvxyI",
-      "reason": "미등록 채널",
-      "channel_id": "UCh-ql1_VxpE2NDDpu_JVzKw",
-      "channel": "αmeʟ⋆α.",
-      "source": "api",
-      "title": "🦞 - and yes I know irohas is mma solo but it would still be pretty cool",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "gw9eEN9Ikmk",
-      "reason": "미등록 채널",
-      "channel_id": "UCjMcwXmF6fBx5oiYIdQgkpg",
-      "channel": "My Lesbian Taemin",
-      "source": "api",
-      "title": "IVE Reaction to MMA 2026 Win for ‘Music Video of the Year’ #kpop #mma2026 #ive",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "lH6d6_T60LI",
-      "reason": "미등록 채널",
-      "channel_id": "UC-JCmqnwV-MONvDo8beXyYQ",
-      "channel": "deesoray reacts",
-      "source": "api",
-      "title": "MMA 2026 Performance Reactions | Dragon Pony, IVE, NCT Wish, ILLIT, ATEEZ, Lngshot, Cortis",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "0Yi1aghBKPY",
-      "reason": "미등록 채널",
-      "channel_id": "UCqC5rHWTpudUsykGnU3J8Bw",
-      "channel": "The Sav Guard",
-      "source": "api",
-      "title": "KPOP MMA 2026 Performance MARATHON (ATEEZ, ILLIT, CORTIS, RESCENE, IVE, LNGSHOT, YENA & MORE)",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "PicPl7XfJGo",
-      "reason": "미등록 채널",
-      "channel_id": "UCZh9-xBQcRQH1zpGAzGzatQ",
-      "channel": "Lenny Len",
-      "source": "api",
-      "title": "[#MMA2026] DAY 2 PT 2 PLAVE + NCT WISH + CORTIS + IVE + NCT 127 + ILLIT",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "ilsMO85Y8FA",
-      "reason": "미등록 채널",
-      "channel_id": "UC0GScX0O_HmUDRmT_v2nh0Q",
-      "channel": "心舞韓風",
-      "source": "api",
-      "title": "IVE ‘2026 MMA’ dance practice mirrored",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "FWu6ZgjQJEc",
-      "reason": "미등록 채널",
-      "channel_id": "UCLytFXcOLUALfuqMkRGT0fA",
-      "channel": "눈치싹",
-      "source": "api",
-      "title": "아이브 무대에 소파가 먼저 지칠 것 같은 코르티스",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "4PCGeIrq6qw",
-      "reason": "미등록 채널",
-      "channel_id": "UC4aVtg7BAxiwbRIwHgxP5Uw",
-      "channel": "영웅증표",
-      "source": "api",
-      "title": "[4K] 장원영 BANG BANG 🔥 레드부터 MMA 댄스 브레이크까지 | 아이브 3분할 직캠 8분",
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
@@ -1793,105 +1604,6 @@
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
-      "video_id": "qkeF01vC3nI",
-      "reason": "미등록 채널",
-      "channel_id": "UCyOInemjmM0WPu_lz6MK97A",
-      "channel": "Yuxin",
-      "source": "api",
-      "title": "KiiiKiii Sui Lights Up the 2026 MMA Stage with “Pop Off Pop Off”! 🔥✨",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "G6WgnUTNVfE",
-      "reason": "미등록 채널",
-      "channel_id": "UCbiQebK4O2UFD9R4jbmogyg",
-      "channel": "입덕사탕",
-      "source": "api",
-      "title": "리센느·키키·하츠투하츠, 2026 MMA 9관왕 실화",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "U8WQ7JvjvhA",
-      "reason": "미등록 채널",
-      "channel_id": "UCy33DqSKbGsFeLPg9PVPhww",
-      "channel": "Eddie Pang",
-      "source": "api",
-      "title": "You can do it #kiiikiii #kya #키키 #baby #mma",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "yFCp4BMfnQ0",
-      "reason": "미등록 채널",
-      "channel_id": "UC2uDNhPh7uWCgqukKNWIFLQ",
-      "channel": "𐔌 𝘮𝘰𝘬𝘢𝘥𝘰𝘳𝘢𝘣𝘭𝘦 ☆",
-      "source": "api",
-      "title": "yunju fans we okay? #funny#comedy#satire#kpop#yunju#illit#kiiikiii#jiyu#blowup#viral#fyppppppppppppp",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "fQpkoUMxgjs",
-      "reason": "미등록 채널",
-      "channel_id": "UCQP6kN3zV1KNONFOBpZUXTA",
-      "channel": "호랑이키야",
-      "source": "api",
-      "title": "2026 MMA 키키 404(New Era) 후반부",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "Rk2uaRzzNnM",
-      "reason": "팬 편집 (@kiiikiiimoments)",
-      "channel_id": "UCpoX9EN5793JgFKtqllCqPA",
-      "channel": "KiiiKiii MOMENTS",
-      "source": "api",
-      "title": "3관왕 한 날에도 내일 학교 걱정하는 키야ㅋㅋ",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "TYOJUCbL6pA",
-      "reason": "미등록 채널",
-      "channel_id": "UCEi9etROg7WI96PM7nL8LDg",
-      "channel": "KIBDS K-POP&IDOL&BJ SEXY DANCE COLLECTION",
-      "source": "api",
-      "title": "🔥 KIBDS K-POP IDOL SEXY FANCAM 🎤2026 MMA KiiiKiii KYA(키키 키야) – Pop Off Pop Off+Delulu+404(New Era)💃🔥",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "Y_Lz-rx-MzE",
-      "reason": "미등록 채널",
-      "channel_id": "UCEi9etROg7WI96PM7nL8LDg",
-      "channel": "KIBDS K-POP&IDOL&BJ SEXY DANCE COLLECTION",
-      "source": "api",
-      "title": "🔥 KIBDS K-POP IDOL SEXY FANCAM 🎤2026 MMA KiiiKiii KYA(키키 키야) – Pop Off Pop Off+Delulu+404(New Era)💃🔥",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "uzWkFkKJWw0",
-      "reason": "미등록 채널",
-      "channel_id": "UCncyCKDZsTGvwBKeQbUxArg",
-      "channel": "𝚈𝚞𝚔𝚒 ⟡˖ ࣪",
-      "source": "api",
-      "title": "Late but ok :D | #mma #performance #2026 #kpop #ive #kiiikiii #yena #trending #viral #fypシ #",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "GAu43vLm38k",
-      "reason": "미등록 채널",
-      "channel_id": "UCgoOleQNpKMdqc3KbX4Yqjg",
-      "channel": "evie",
-      "source": "api",
-      "title": "KiiiKiii (키키) – 2026 Asia Artist Awards (AAA) Full Performance",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "YRJV1qzjIGE",
-      "reason": "미등록 채널",
-      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
-      "channel": "어쩐지 아이돌",
-      "source": "api",
-      "title": "키키 MMA 무대 영상 4분 4초에 생긴 일 #키키",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
       "video_id": "mx0bT8sYDRA",
       "reason": "미등록 채널",
       "channel_id": "UCHhkP6__7ded7IJoqWt1vRg",
@@ -1901,156 +1613,12 @@
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
-      "video_id": "PYR1Wxg4FX0",
-      "reason": "미등록 채널",
-      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
-      "channel": "DukCam",
-      "source": "api",
-      "title": "[MMA 라인업 VCR] 아이브 코르티스 키키 NCT WISH IVE KiiiKiii CORTIS Reaction cam 리액션캠",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "flKi1gc_uF0",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNF6K_ceG70OcR8wf_ycmg",
-      "channel": "RANNISHOT",
-      "source": "api",
-      "title": "[4k] 키키 이솔 KiiiKiii LEESOL Delulu 4K Fancam 직캠 |MMA 261115",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "7JVt5KjEME8",
-      "reason": "미등록 채널",
-      "channel_id": "UCX9lWpWQ0I3Gbkk08D4a2qg",
-      "channel": "팝트포밍 poptforming",
-      "source": "api",
-      "title": "키키 이솔 Leesol '404 new era' kiiikiii 261115 mma #이솔  #키키 #leesol  #kiiikiii",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "Xm6iN-RO9uE",
-      "reason": "미등록 채널",
-      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
-      "channel": "DukCam",
-      "source": "api",
-      "title": "아이돌보다 인기 많은 미미미누  MMA 아이브 아일릿 키키 IVE ILLIT KiiiKiii",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "-xNqk03urbA",
-      "reason": "미등록 채널",
-      "channel_id": "UCuvPXaT8BKLlDLa2Z8TH8nQ",
-      "channel": "kpop news",
-      "source": "api",
-      "title": "ILLIT, KiiiKiii, NCT WISH and CORTIS React to the MMA Global K-Chart Top 10",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "ewVpG77EcRE",
-      "reason": "미등록 채널",
-      "channel_id": "UCtfbhB-b1_GMPcUWNEiEfBQ",
-      "channel": "IGU",
-      "source": "api",
-      "title": "261115 키키 KiiKii - Pop Off Pop Off + Delulu + 404 (New Era) | MMA 2026",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "cUPrbYavvmQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCh5cwRhC738bgksnaWWc_Jw",
-      "channel": "salt.",
-      "source": "api",
-      "title": "261115 멜론뮤직어워드 MMA ‘ Pop Off Pop Off + Delulu’  -키키 키야 직캠(KiiiKiii KYA fancam)",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "lWlMVQEgNW0",
-      "reason": "미등록 채널",
-      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
-      "channel": "DukCam",
-      "source": "api",
-      "title": "MMA 아이브 IVE '뱅뱅'에 난리난 코르티스 키키 아일릿 Cortis KiiiKiii ILLIT Reaction cam 리액션캠",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "GAvzIKsO79U",
-      "reason": "미등록 채널",
-      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
-      "channel": "DukCam",
-      "source": "api",
-      "title": "물 마시다 상 받고 당황한 키키 KiiiKiii MMA",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "yof2fwf_L4M",
-      "reason": "미등록 채널",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "channel": "VZ FANCAM",
-      "source": "api",
-      "title": "KiiiKiii KYA “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #KYA",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "mUA5F9iaai4",
-      "reason": "미등록 채널",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "channel": "VZ FANCAM",
-      "source": "api",
-      "title": "KiiiKiii SUI “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #SUI",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "5Agyb657WqM",
-      "reason": "미등록 채널",
-      "channel_id": "UCFUvibt1pH7XHRehl0dSpjQ",
-      "channel": "ヒョニ韓国",
-      "source": "api",
-      "title": "わざと狙った？ キキの4分4秒",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
       "video_id": "z21FFEtQ6bs",
       "reason": "미등록 채널",
       "channel_id": "UCtgg430ZtZmGTsFTCuaIKww",
       "channel": "Siithat 시탓",
       "source": "api",
       "title": "#kiikii#MMA",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "B0Blu7ReLWo",
-      "reason": "미등록 채널",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "channel": "VZ FANCAM",
-      "source": "api",
-      "title": "KiiiKiii SUI “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #SUI",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "LiA2rfmWe1s",
-      "reason": "미등록 채널",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "channel": "VZ FANCAM",
-      "source": "api",
-      "title": "KiiiKiii HAUM “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #HAUM",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "VgzPjzh8kZo",
-      "reason": "미등록 채널",
-      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
-      "channel": "Rock Music",
-      "source": "api",
-      "title": "[2026 MMA 뉴진스 역대 수상자 VCR]보는 아이돌 리액션 (아이브•아일릿•키키•코르티스•엔시티위시•앤더블)",
-      "held_at": "2026-12-27T13:35:27Z"
-    },
-    {
-      "video_id": "QL5UIzCJPC4",
-      "reason": "미등록 채널",
-      "channel_id": "UCD18-tykXGbUmNzx0TVXUZw",
-      "channel": "storyjoy",
-      "source": "api",
-      "title": "MMA で話題！イロハのダンス才能がヤバい🥺#kiiikiii   #mma #illit #foryou #kpop #shorts",
       "held_at": "2026-12-27T13:35:27Z"
     },
     {
@@ -2630,15 +2198,6 @@
       "held_at": "2026-12-27T14:44:55Z"
     },
     {
-      "video_id": "oF9d-f5zqRo",
-      "reason": "미등록 채널",
-      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
-      "channel": "Seoul Replay",
-      "source": "api",
-      "title": "Why IVE Liz Live Vocals at 2026 Award Shows Shocked All",
-      "held_at": "2026-12-27T15:46:02Z"
-    },
-    {
       "video_id": "x3keGjGx888",
       "reason": "미등록 채널",
       "channel_id": "UCd3ADU7ZakEMiaoN0y10Cmg",
@@ -2690,15 +2249,6 @@
       "channel": "마음이 쉬어가는 곳",
       "source": "api",
       "title": "RESCENE (리센느) 2026 KGMA Behind #RESCENE #리센느 #リセンヌ",
-      "held_at": "2026-12-27T15:46:02Z"
-    },
-    {
-      "video_id": "f9Qw-QJA7Z0",
-      "reason": "미등록 채널",
-      "channel_id": "UCDnPR2-kGb5oborzQ2nhZoQ",
-      "channel": "kingsley",
-      "source": "api",
-      "title": "BOW DOWN. (Cr: lizcatpartnerz on tt) #IVE #아이브 #アイヴ #Liz #리즈 #ost #award #ivearemyults #kpop",
       "held_at": "2026-12-27T15:46:02Z"
     },
     {
@@ -9371,15 +8921,6 @@
       "held_at": "2026-12-28T13:14:06Z"
     },
     {
-      "video_id": "-8TOQFq1rZc",
-      "reason": "미등록 채널",
-      "channel_id": "UCX9lWpWQ0I3Gbkk08D4a2qg",
-      "channel": "팝트포밍 poptforming",
-      "source": "api",
-      "title": "MMA 리즈 liz 'look CAN KILL' 아이브 IVE SBS 가요대전 261224 #리즈 #liz #ive",
-      "held_at": "2026-12-28T13:14:06Z"
-    },
-    {
       "video_id": "PYAKLVNjsLo",
       "reason": "미등록 채널",
       "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
@@ -12845,15 +12386,6 @@
       "held_at": "2026-12-28T19:38:49Z"
     },
     {
-      "video_id": "uy3X_Lyd4LI",
-      "reason": "미등록 채널",
-      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
-      "channel": "Seoul Replay",
-      "source": "api",
-      "title": "IVE Rei MC Moments & 2026 MMA + MAMA Stages Go Viral",
-      "held_at": "2026-12-28T19:38:49Z"
-    },
-    {
       "video_id": "jKhY7O1LaYM",
       "reason": "미등록 채널",
       "channel_id": "UCyuFM4ysY-_lvftvgY7M8qA",
@@ -12980,15 +12512,6 @@
       "held_at": "2026-12-28T19:38:49Z"
     },
     {
-      "video_id": "wTz2vad-emU",
-      "reason": "미등록 채널",
-      "channel_id": "UCYHh8sUE_qXo1-_bEBmBQ9Q",
-      "channel": "RandomWatch",
-      "source": "api",
-      "title": "KiiiKiii MMA version OR MAMA version?",
-      "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
       "video_id": "TQZxXzOniBA",
       "reason": "미등록 채널",
       "channel_id": "UCdqWE9euiit-0yWLN0-mzPA",
@@ -13022,15 +12545,6 @@
       "channel": "Lovely Photo K-POP NEWS",
       "source": "api",
       "title": "【KiiiKiii】「本当に毛が舞います」初めてのMAMA舞台裏！末っ子キヤにizna・I.O.Iもメロメロ｜2026 MAMA AWARDS 日本語解説",
-      "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
-      "video_id": "XsThmt5aLi8",
-      "reason": "미등록 채널",
-      "channel_id": "UC-EnQZ1SiDfypFlGXIqzvUQ",
-      "channel": "Ryan & Tiana",
-      "source": "api",
-      "title": "*FIRST REACTION!!* CORTIS “RedRed”, A2O LITE “Neon” & KiiiKiii “404 New Era” (5th Gen K-Pop Groups)",
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
@@ -13103,15 +12617,6 @@
       "channel": "욱끼니",
       "source": "api",
       "title": "강호동의 관심을 기대했던 안유진… 근데 그 관심이 전부 사쿠라한테 감ㅋㅋㅋ",
-      "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
-      "video_id": "WM74A_n1tA8",
-      "reason": "미등록 채널",
-      "channel_id": "UC6vn_6z2kQ4GPi8VGQMVWaA",
-      "channel": "또끌",
-      "source": "api",
-      "title": "MMA 2026 객석에서 일어나기만 했는데 화보가 된 아이브 안유진",
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
@@ -13247,15 +12752,6 @@
       "channel": "NatInSep",
       "source": "api",
       "title": "안유진 빨간 가죽 진짜 찰떡이네",
-      "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
-      "video_id": "zTJYdftVkws",
-      "reason": "미등록 채널",
-      "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
-      "channel": "허니라이언",
-      "source": "api",
-      "title": "MMA 가수석 아이브, 다음 코너 설명 옆으로 전달 중 ㅋㅋㅋ (안유진→레이→이서→가을→리즈) #MMA #아이브 #IVE #쇼츠",
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
@@ -13580,15 +13076,6 @@
       "channel": "02김가을",
       "source": "api",
       "title": "261227 팬싸인회 Fansigning 아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-      "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
-      "video_id": "MoGgaqZ7nrU",
-      "reason": "미등록 채널",
-      "channel_id": "UCKgwdxqAlxxkNV1Po_zuk6A",
-      "channel": "시은튜브",
-      "source": "api",
-      "title": "아이브, 데뷔 5년 7개월 만에 일본 국립경기장…해외 아티스트 최속 #shorts",
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
@@ -13985,15 +13472,6 @@
       "channel": "또원영이",
       "source": "api",
       "title": "좀비 피해 겨우 찾은 힌트의 정체에 웃음 터진 안유진 장원영 ㅋㅋ",
-      "held_at": "2026-12-28T19:38:51Z"
-    },
-    {
-      "video_id": "T24tzqBsj0Y",
-      "reason": "미등록 채널",
-      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
-      "channel": "KURØMEI",
-      "source": "api",
-      "title": "VCR 보다가 표정에 다 드러난 안유진·장원영ㅋㅋ | IVE MMA 현장 리액션 #Shorts",
       "held_at": "2026-12-28T19:38:51Z"
     },
     {
@@ -18773,6 +18251,591 @@
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=bf3c60ihPbA"
       }
+    },
+    {
+      "video_id": "WM74A_n1tA8",
+      "reason": "미등록 채널",
+      "channel_id": "UC6vn_6z2kQ4GPi8VGQMVWaA",
+      "channel": "또끌",
+      "source": "api",
+      "title": "MMA 2026 객석에서 일어나기만 했는데 화보가 된 아이브 안유진",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "ZQek3QHxkB0",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+      "channel": "허니라이언",
+      "source": "api",
+      "title": "코르티스 수상소감 샤우팅에 아일릿·아이브 깜짝 ㅋㅋㅋ (원희 의상 체인지엔 코르티스도) #MMA #CORTIS #쇼츠",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "zTJYdftVkws",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+      "channel": "허니라이언",
+      "source": "api",
+      "title": "MMA 가수석 아이브, 다음 코너 설명 옆으로 전달 중 ㅋㅋㅋ (안유진→레이→이서→가을→리즈) #MMA #아이브 #IVE #쇼츠",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "MoGgaqZ7nrU",
+      "reason": "미등록 채널",
+      "channel_id": "UCKgwdxqAlxxkNV1Po_zuk6A",
+      "channel": "시은튜브",
+      "source": "api",
+      "title": "아이브, 데뷔 5년 7개월 만에 일본 국립경기장…해외 아티스트 최속 #shorts",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "gxde0Pz_eRM",
+      "reason": "미등록 채널",
+      "channel_id": "UCCLitR0rhCeMRajYQ9csKdQ",
+      "channel": "WONA K-POP ES",
+      "source": "api",
+      "title": "¡Debutaron en 2021 y en menos de un año ganaron la Canción del Año! 😱 #Shorts",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "5zdhIbLiduc",
+      "reason": "미등록 채널",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "VCRより目が離せない😂 ユジン＆ウォニョンの表情に注目｜IVE MMAリアクション #Shorts",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "T24tzqBsj0Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "VCR 보다가 표정에 다 드러난 안유진·장원영ㅋㅋ | IVE MMA 현장 리액션 #Shorts",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "peQTargxBhs",
+      "reason": "미등록 채널",
+      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
+      "channel": "Jay Chin",
+      "source": "api",
+      "title": "🇰🇷 IVE won five awards at the MMA 2026 on Nov 15. #ive #gaeul #yujin #rei #wonyoung #liz #leeseo",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "oF9d-f5zqRo",
+      "reason": "미등록 채널",
+      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+      "channel": "Seoul Replay",
+      "source": "api",
+      "title": "Why IVE Liz Live Vocals at 2026 Award Shows Shocked All",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "e37Wbx9PVMs",
+      "reason": "미등록 채널",
+      "channel_id": "UCeS9uKbmBrjDyFO4i1ksn-Q",
+      "channel": "sotef",
+      "source": "api",
+      "title": "#ive #mma #mma2026 gaule ✨🫶",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "BCTz83rfLJ8",
+      "reason": "미등록 채널",
+      "channel_id": "UCF9ftze24n6uybewUxUv79Q",
+      "channel": "WONA K-POP JP",
+      "source": "api",
+      "title": "【アンコールも全席完売！】IVE「SHOW WHAT I AM」アンコール公演「앙코르」って何？｜K-POP韓国語ワンポイント #Shorts",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "-8TOQFq1rZc",
+      "reason": "미등록 채널",
+      "channel_id": "UCX9lWpWQ0I3Gbkk08D4a2qg",
+      "channel": "팝트포밍 poptforming",
+      "source": "api",
+      "title": "MMA 리즈 liz 'look CAN KILL' 아이브 IVE SBS 가요대전 261224 #리즈 #liz #ive",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "BZvDXfdVGrk",
+      "reason": "미등록 채널",
+      "channel_id": "UCiMEZ7poZDI84oYP6lfwbRA",
+      "channel": "Moment Machine",
+      "source": "api",
+      "title": "Dustin Poirier on the first time he felt a calf kick",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "BPb3wkIOB7s",
+      "reason": "미등록 채널",
+      "channel_id": "UCiMEZ7poZDI84oYP6lfwbRA",
+      "channel": "Moment Machine",
+      "source": "api",
+      "title": "When Pride FC didn't care about steroids",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "uy3X_Lyd4LI",
+      "reason": "미등록 채널",
+      "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+      "channel": "Seoul Replay",
+      "source": "api",
+      "title": "IVE Rei MC Moments & 2026 MMA + MAMA Stages Go Viral",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "WNCCC51-lLk",
+      "reason": "미등록 채널",
+      "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+      "channel": "허니라이언",
+      "source": "api",
+      "title": "MMA 베스트 여자 그룹 후보 VCR에 아이브 나오자 안유진·장원영 손 흔드는 반응 ㅋㅋㅋ #MMA #아이브 #장원영 #안유진 #쇼츠",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "vL6VBit-0bs",
+      "reason": "미등록 채널",
+      "channel_id": "UCPjB8P5fbaHsyrgvTjgmmpg",
+      "channel": "Petersbilt Skateshop",
+      "source": "api",
+      "title": "TO JASON ELLIS - IVE NEVER WRESTLED OR MMA’d or FLIPED a popstikoR SUCKED UP TO THE INDUSTRY,CHEERS.",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "AoDcETuDLxY",
+      "reason": "미등록 채널",
+      "channel_id": "UC3hP2g-w_hKG3kihrZlYXqg",
+      "channel": "K-BEYOND",
+      "source": "api",
+      "title": "Who Did IVE’s Wonyoung Write “Shine With Me” For?",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "HzEWMDO21wY",
+      "reason": "미등록 채널",
+      "channel_id": "UCAzDB66al4VcLxwliwYsBVA",
+      "channel": "🪞ivy🦢",
+      "source": "api",
+      "title": "my first Ive short🥹",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "Hd-l1qleH_E",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "베스트 그룹 여자 VCR 보는 안유진 장원영 IVE 아이브 하츠웨이브 MMA Reaction cam 리액션캠",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "1eSlO_q1jm8",
+      "reason": "미등록 채널",
+      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
+      "channel": "Jay Chin",
+      "source": "api",
+      "title": "🇰🇷 IVE perform \"Bang Bang\" on MMA 2026 Nov 15🔥. #ive  #bangbang #kpop #mma2026",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "ZTCX7UKpJeM",
+      "reason": "미등록 채널",
+      "channel_id": "UCtCQ4RE6msFLsQnUuKVAZdQ",
+      "channel": "KAT~",
+      "source": "api",
+      "title": "I would pick all 😅✨ #ive#lookscankill#kpop#mma#shorts#dive#fypシ",
+      "held_at": "2026-12-28T20:12:02Z"
+    },
+    {
+      "video_id": "fKopenDERVU",
+      "reason": "미등록 채널",
+      "channel_id": "UCLytFXcOLUALfuqMkRGT0fA",
+      "channel": "눈치싹",
+      "source": "api",
+      "title": "에스파 레모네이드 나오자 하츠투하츠가 한 일",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "lH6d6_T60LI",
+      "reason": "미등록 채널",
+      "channel_id": "UC-JCmqnwV-MONvDo8beXyYQ",
+      "channel": "deesoray reacts",
+      "source": "api",
+      "title": "MMA 2026 Performance Reactions | Dragon Pony, IVE, NCT Wish, ILLIT, ATEEZ, Lngshot, Cortis",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "0Yi1aghBKPY",
+      "reason": "미등록 채널",
+      "channel_id": "UCqC5rHWTpudUsykGnU3J8Bw",
+      "channel": "The Sav Guard",
+      "source": "api",
+      "title": "KPOP MMA 2026 Performance MARATHON (ATEEZ, ILLIT, CORTIS, RESCENE, IVE, LNGSHOT, YENA & MORE)",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "PicPl7XfJGo",
+      "reason": "미등록 채널",
+      "channel_id": "UCZh9-xBQcRQH1zpGAzGzatQ",
+      "channel": "Lenny Len",
+      "source": "api",
+      "title": "[#MMA2026] DAY 2 PT 2 PLAVE + NCT WISH + CORTIS + IVE + NCT 127 + ILLIT",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "ilsMO85Y8FA",
+      "reason": "미등록 채널",
+      "channel_id": "UC0GScX0O_HmUDRmT_v2nh0Q",
+      "channel": "心舞韓風",
+      "source": "api",
+      "title": "IVE ‘2026 MMA’ dance practice mirrored",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "rbvNQGcvxyI",
+      "reason": "미등록 채널",
+      "channel_id": "UCh-ql1_VxpE2NDDpu_JVzKw",
+      "channel": "𝓪𝗺𝘦𝗹 𝘪𝔞.",
+      "source": "api",
+      "title": "🦞 - and yes I know irohas is mma solo but it would still be pretty cool",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "lkFbKEmHF2o",
+      "reason": "미등록 채널",
+      "channel_id": "UC7PYGOawaynnqPJ02y_-kRg",
+      "channel": "짤깍",
+      "source": "api",
+      "title": "후배 키키 무대 보던 안유진이 끝나자마자 얼굴을 감싼 이유",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "x_ikDRqVHv8",
+      "reason": "미등록 채널",
+      "channel_id": "UCXTRHT-NIoCmzi7-0LsAHDQ",
+      "channel": "Dylan Emily",
+      "source": "api",
+      "title": "honest fan reacts to NEW K-Pop 💀 (ILLIT, NMIXX, A20 LITE, IVE, XG and more!)",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "tu2coj_aZL8",
+      "reason": "미등록 채널",
+      "channel_id": "UC3t5otX4jMogoysyG4_RSXA",
+      "channel": "원영일기",
+      "source": "api",
+      "title": "안유진 고음 한 방에 남돌들 단체 기립ㅋㅋ #아이브 #안유진 #MMA",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "f9Qw-QJA7Z0",
+      "reason": "미등록 채널",
+      "channel_id": "UCDnPR2-kGb5oborzQ2nhZoQ",
+      "channel": "kingsley",
+      "source": "api",
+      "title": "BOW DOWN. (Cr: lizcatpartnerz on tt) #IVE #아이브 #アイヴ #Liz #리즈 #ost #award #ivearemyults #kpop",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "gw9eEN9Ikmk",
+      "reason": "미등록 채널",
+      "channel_id": "UCjMcwXmF6fBx5oiYIdQgkpg",
+      "channel": "My Lesbian Taemin",
+      "source": "api",
+      "title": "IVE Reaction to MMA 2026 Win for ‘Music Video of the Year’ #kpop #mma2026 #ive",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "FWu6ZgjQJEc",
+      "reason": "미등록 채널",
+      "channel_id": "UCLytFXcOLUALfuqMkRGT0fA",
+      "channel": "눈치싹",
+      "source": "api",
+      "title": "아이브 무대에 소파가 먼저 지칠 것 같은 코르티스",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "4PCGeIrq6qw",
+      "reason": "미등록 채널",
+      "channel_id": "UC4aVtg7BAxiwbRIwHgxP5Uw",
+      "channel": "영웅증표",
+      "source": "api",
+      "title": "[4K] 장원영 BANG BANG 🔥 레드부터 MMA 댄스 브레이크까지 | 아이브 3분할 직캠 8분",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "wTz2vad-emU",
+      "reason": "미등록 채널",
+      "channel_id": "UCYHh8sUE_qXo1-_bEBmBQ9Q",
+      "channel": "RandomWatch",
+      "source": "api",
+      "title": "KiiiKiii MMA version OR MAMA version?",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "qkeF01vC3nI",
+      "reason": "미등록 채널",
+      "channel_id": "UCyOInemjmM0WPu_lz6MK97A",
+      "channel": "Yuxin",
+      "source": "api",
+      "title": "KiiiKiii Sui Lights Up the 2026 MMA Stage with “Pop Off Pop Off”! 🔥✨",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "XsThmt5aLi8",
+      "reason": "미등록 채널",
+      "channel_id": "UC-EnQZ1SiDfypFlGXIqzvUQ",
+      "channel": "Ryan & Tiana",
+      "source": "api",
+      "title": "*FIRST REACTION!!* CORTIS “RedRed”, A2O LITE “Neon” & KiiiKiii “404 New Era” (5th Gen K-Pop Groups)",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "G6WgnUTNVfE",
+      "reason": "미등록 채널",
+      "channel_id": "UCbiQebK4O2UFD9R4jbmogyg",
+      "channel": "입덕사탕",
+      "source": "api",
+      "title": "리센느·키키·하츠투하츠, 2026 MMA 9관왕 실화",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "Qsp_DHEWXow",
+      "reason": "미등록 채널",
+      "channel_id": "UCsj8s_WJiKVvqPNvGhK3VjA",
+      "channel": "lemonz_starz",
+      "source": "api",
+      "title": "not trying to be rudee!! [ #KPOP ] || #newjeans #nmixx #hearts2hearts #ive #enhypen #kiiikiii l",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "U8WQ7JvjvhA",
+      "reason": "미등록 채널",
+      "channel_id": "UCy33DqSKbGsFeLPg9PVPhww",
+      "channel": "Eddie Pang",
+      "source": "api",
+      "title": "You can do it #kiiikiii #kya #키키 #baby #mma",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "yFCp4BMfnQ0",
+      "reason": "미등록 채널",
+      "channel_id": "UC2uDNhPh7uWCgqukKNWIFLQ",
+      "channel": "𐔌 𝘮𝘰𝘬𝘢𝘥𝘰𝘳𝘢𝘣𝘭𝘦 ☆",
+      "source": "api",
+      "title": "yunju fans we okay? #funny#comedy#satire#kpop#yunju#illit#kiiikiii#jiyu#blowup#viral#fyppppppppppppp",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "fQpkoUMxgjs",
+      "reason": "미등록 채널",
+      "channel_id": "UCQP6kN3zV1KNONFOBpZUXTA",
+      "channel": "호랑이키야",
+      "source": "api",
+      "title": "2026 MMA 키키 404(New Era) 후반부",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "Rk2uaRzzNnM",
+      "reason": "팬 편집 (@kiiikiiimoments)",
+      "channel_id": "UCpoX9EN5793JgFKtqllCqPA",
+      "channel": "KiiiKiii MOMENTS",
+      "source": "api",
+      "title": "3관왕 한 날에도 내일 학교 걱정하는 키야ㅋㅋ",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "TYOJUCbL6pA",
+      "reason": "미등록 채널",
+      "channel_id": "UCEi9etROg7WI96PM7nL8LDg",
+      "channel": "KIBDS K-POP&IDOL&BJ SEXY DANCE COLLECTION",
+      "source": "api",
+      "title": "🔥 KIBDS K-POP IDOL SEXY FANCAM 🎤2026 MMA KiiiKiii KYA(키키 키야) – Pop Off Pop Off+Delulu+404(New Era)💃🔥",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "Y_Lz-rx-MzE",
+      "reason": "미등록 채널",
+      "channel_id": "UCEi9etROg7WI96PM7nL8LDg",
+      "channel": "KIBDS K-POP&IDOL&BJ SEXY DANCE COLLECTION",
+      "source": "api",
+      "title": "🔥 KIBDS K-POP IDOL SEXY FANCAM 🎤2026 MMA KiiiKiii KYA(키키 키야) – Pop Off Pop Off+Delulu+404(New Era)💃🔥",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "uzWkFkKJWw0",
+      "reason": "미등록 채널",
+      "channel_id": "UCncyCKDZsTGvwBKeQbUxArg",
+      "channel": "𝚈𝚞𝚔𝚒 ⟡˖ ࣪",
+      "source": "api",
+      "title": "Late but ok :D | #mma #performance #2026 #kpop #ive #kiiikiii #yena #trending #viral #fypシ #",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "GAu43vLm38k",
+      "reason": "미등록 채널",
+      "channel_id": "UCgoOleQNpKMdqc3KbX4Yqjg",
+      "channel": "evie",
+      "source": "api",
+      "title": "KiiiKiii (키키) – 2026 Asia Artist Awards (AAA) Full Performance",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "YRJV1qzjIGE",
+      "reason": "미등록 채널",
+      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+      "channel": "어쩐지 아이돌",
+      "source": "api",
+      "title": "키키 MMA 무대 영상 4분 4초에 생긴 일 #키키",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "PYR1Wxg4FX0",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "[MMA 라인업 VCR] 아이브 코르티스 키키 NCT WISH IVE KiiiKiii CORTIS Reaction cam 리액션캠",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "flKi1gc_uF0",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNF6K_ceG70OcR8wf_ycmg",
+      "channel": "RANNISHOT",
+      "source": "api",
+      "title": "[4k] 키키 이솔 KiiiKiii LEESOL Delulu 4K Fancam 직캠 |MMA 261115",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "7JVt5KjEME8",
+      "reason": "미등록 채널",
+      "channel_id": "UCX9lWpWQ0I3Gbkk08D4a2qg",
+      "channel": "팝트포밍 poptforming",
+      "source": "api",
+      "title": "키키 이솔 Leesol '404 new era' kiiikiii 261115 mma #이솔  #키키 #leesol  #kiiikiii",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "Xm6iN-RO9uE",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "아이돌보다 인기 많은 미미미누  MMA 아이브 아일릿 키키 IVE ILLIT KiiiKiii",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "-xNqk03urbA",
+      "reason": "미등록 채널",
+      "channel_id": "UCuvPXaT8BKLlDLa2Z8TH8nQ",
+      "channel": "kpop news",
+      "source": "api",
+      "title": "ILLIT, KiiiKiii, NCT WISH and CORTIS React to the MMA Global K-Chart Top 10",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "ewVpG77EcRE",
+      "reason": "미등록 채널",
+      "channel_id": "UCtfbhB-b1_GMPcUWNEiEfBQ",
+      "channel": "IGU",
+      "source": "api",
+      "title": "261115 키키 KiiKii - Pop Off Pop Off + Delulu + 404 (New Era) | MMA 2026",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "cUPrbYavvmQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCh5cwRhC738bgksnaWWc_Jw",
+      "channel": "salt.",
+      "source": "api",
+      "title": "261115 멜론뮤직어워드 MMA ‘ Pop Off Pop Off + Delulu’  -키키 키야 직캠(KiiiKiii KYA fancam)",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "lWlMVQEgNW0",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "MMA 아이브 IVE '뱅뱅'에 난리난 코르티스 키키 아일릿 Cortis KiiiKiii ILLIT Reaction cam 리액션캠",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "GAvzIKsO79U",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "물 마시다 상 받고 당황한 키키 KiiiKiii MMA",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "yof2fwf_L4M",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "KiiiKiii KYA “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #KYA",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "mUA5F9iaai4",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "KiiiKiii SUI “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #SUI",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "5Agyb657WqM",
+      "reason": "미등록 채널",
+      "channel_id": "UCFUvibt1pH7XHRehl0dSpjQ",
+      "channel": "ヒョニ韓国",
+      "source": "api",
+      "title": "わざと狙った？ キキの4分4秒",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "B0Blu7ReLWo",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "KiiiKiii SUI “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #SUI",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "LiA2rfmWe1s",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "KiiiKiii HAUM “Pop Off Pop Off” 261115 SEL #KiiiKiii #키키 #mma #HAUM",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "VgzPjzh8kZo",
+      "reason": "미등록 채널",
+      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+      "channel": "Rock Music",
+      "source": "api",
+      "title": "[2026 MMA 뉴진스 역대 수상자 VCR]보는 아이돌 리액션 (아이브•아일릿•키키•코르티스•엔시티위시•앤더블)",
+      "held_at": "2026-12-28T20:12:03Z"
+    },
+    {
+      "video_id": "QL5UIzCJPC4",
+      "reason": "미등록 채널",
+      "channel_id": "UCD18-tykXGbUmNzx0TVXUZw",
+      "channel": "storyjoy",
+      "source": "api",
+      "title": "MMA で話題！イロハのダンス才能がヤバい🥺#kiiikiii   #mma #illit #foryou #kpop #shorts",
+      "held_at": "2026-12-28T20:12:03Z"
     }
   ]
 }
