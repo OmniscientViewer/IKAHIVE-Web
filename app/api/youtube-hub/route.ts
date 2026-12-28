@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache.js";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const REPO = "OmniscientViewer/IKAHIVE-Web";
