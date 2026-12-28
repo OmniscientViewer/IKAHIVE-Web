@@ -1,32 +1,46 @@
 {
  "strict_groups": [
   {
-   "channel": "kiiikiii",
-   "title": "Dizzy",
-   "duration": 153,
+   "channel": "kbs world tv",
+   "title": "KiiiKiii - BTG #SplitScreen #SplitBank #MusicBank #Shorts | KBS WORLD TV",
+   "duration": 35,
    "ids": [
-    "WZCDOYTMIag",
-    "SQuE2yGUI3g"
+    "NnIyfp4f-3g",
+    "zZaxb84K4Jc"
    ],
    "dates": [
-    "2026-01-19",
-    "2026-01-26"
+    "2025-04-25",
+    "2025-04-27"
    ],
-   "canonical": "WZCDOYTMIag"
+   "canonical": "NnIyfp4f-3g"
   },
   {
    "channel": "kiiikiii",
-   "title": "Blue Hour",
-   "duration": 130,
+   "title": "Pop Off Pop Off🌴with #ENHYPEN #JUNGWON",
+   "duration": 21,
    "ids": [
-    "mMzpqqCBon0",
-    "t5EsOq3E6bI"
+    "BQZpqAUr-c4",
+    "olqKbkefjnM"
    ],
    "dates": [
-    "2026-08-10",
-    "2026-08-10"
+    "2026-08-29",
+    "2026-08-30"
    ],
-   "canonical": "mMzpqqCBon0"
+   "canonical": "BQZpqAUr-c4"
+  },
+  {
+   "channel": "golden disc",
+   "title": "제41회 골든디스크어워즈 with MBBank 아티스트 라인업 #DAY2",
+   "duration": 12,
+   "ids": [
+    "FET5aGaqbiw",
+    "JsNB_rydJ-o"
+   ],
+   "dates": [
+    "2026-12-07",
+    "2026-12-07"
+   ],
+   "canonical": "FET5aGaqbiw"
   },
   {
    "channel": "official iz*one",
@@ -99,9 +113,45 @@
    "canonical": "Is5aaVlva94"
   }
  ],
- "strict_group_count": 7,
- "loose_group_count": 12,
+ "strict_group_count": 8,
+ "loose_group_count": 15,
  "loose_groups": [
+  {
+   "title": "KiiiKiii - BTG #SplitScreen #SplitBank #MusicBank #Shorts | KBS WORLD TV",
+   "duration": 35,
+   "ids": [
+    "zZaxb84K4Jc",
+    "NnIyfp4f-3g"
+   ],
+   "channels": [
+    "KBS WORLD TV",
+    "KBS WORLD TV"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #ENHYPEN #JUNGWON",
+   "duration": 21,
+   "ids": [
+    "BQZpqAUr-c4",
+    "olqKbkefjnM"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "제41회 골든디스크어워즈 with MBBank 아티스트 라인업 #DAY2",
+   "duration": 12,
+   "ids": [
+    "FET5aGaqbiw",
+    "JsNB_rydJ-o"
+   ],
+   "channels": [
+    "Golden Disc",
+    "Golden Disc"
+   ]
+  },
   {
    "title": "Dizzy",
    "duration": 153,
@@ -110,7 +160,7 @@
     "SQuE2yGUI3g"
    ],
    "channels": [
-    "KiiiKiii",
+    "KiiiKiii - Topic",
     "KiiiKiii"
    ]
   },
@@ -122,7 +172,7 @@
     "mMzpqqCBon0"
    ],
    "channels": [
-    "KiiiKiii",
+    "KiiiKiii - Topic",
     "KiiiKiii"
    ]
   },
@@ -247,6 +297,6 @@
    ]
   }
  ],
- "annotated": 0,
+ "annotated": 3,
  "deleted": 0
 }

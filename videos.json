@@ -2,14 +2,6 @@
   {
     "date": "2026-12-28",
     "title": "261228 🐰 || 수이 Berriz Live",
-    "member": "수이",
-    "group": "KiiiKiii",
-    "video_id": "UeHNeBFe-_8",
-    "duration": 3085,
-    "thumbnail_url": "https://i.ytimg.com/vi/UeHNeBFe-_8/hqdefault.jpg",
-    "group_live": false,
-    "channel": "전지적시청자의시점",
-    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
     "description": "#kiiikiii #키키 #sui #수이 #berriz #live \n@KiiiKiii_starship",
     "description_hashtags": [
       "#kiiikiii",
@@ -19,28 +11,23 @@
       "#berriz",
       "#live"
     ],
-    "published_at": "2026-12-28T09:07:11Z",
+    "member": "수이",
+    "group": "KiiiKiii",
+    "group_live": false,
+    "video_id": "UeHNeBFe-_8",
+    "duration": 3085,
+    "thumbnail_url": "https://i.ytimg.com/vi/UeHNeBFe-_8/maxresdefault.jpg",
+    "channel": "전지적시청자의시점",
+    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-28T09:55:02Z"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-28"
   },
   {
     "date": "2026-12-27",
     "title": "261227 👭🐶 || 이솔,지유,수이 Berriz Live",
-    "member": "이솔, 지유, 수이",
-    "group": "KiiiKiii",
-    "video_id": "bt2UulRQD0c",
-    "duration": 2027,
-    "thumbnail_url": "https://i.ytimg.com/vi/bt2UulRQD0c/hqdefault.jpg",
-    "group_live": false,
-    "channel": "전지적시청자의시점",
-    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
-    "published_at": "2026-12-27T09:29:05Z",
-    "source_kind": "official",
-    "duration_state": "verified",
-    "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-27T09:59:27Z",
     "description": "#kiiikiii #키키 #leesol #이솔 #jiyu #지유\n#sui #수이 #berriz #live \n@KiiiKiii_starship",
     "description_hashtags": [
       "#kiiikiii",
@@ -54,25 +41,24 @@
       "#berriz",
       "#live"
     ],
-    "description_state": "verified",
-    "description_source": "yt-dlp-player"
+    "member": "이솔, 지유, 수이",
+    "group": "KiiiKiii",
+    "group_live": false,
+    "video_id": "bt2UulRQD0c",
+    "duration": 2027,
+    "thumbnail_url": "https://i.ytimg.com/vi/bt2UulRQD0c/maxresdefault.jpg",
+    "channel": "전지적시청자의시점",
+    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-27"
   },
   {
     "date": "2026-12-26",
     "title": "261226 곽키야와 박하음 || 하음,키야 Berriz Live",
-    "member": "하음, 키야",
-    "group": "KiiiKiii",
-    "video_id": "p8yXx2aNXMw",
-    "duration": 2989,
-    "thumbnail_url": "https://i.ytimg.com/vi/p8yXx2aNXMw/hqdefault.jpg",
-    "group_live": false,
-    "channel": "전지적시청자의시점",
-    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
-    "published_at": "2026-12-27T02:35:38Z",
-    "duration_state": "verified",
-    "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-27T02:42:10Z",
-    "description": "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live\n@KiiiKiii_starship",
+    "description": "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live \n@KiiiKiii_starship",
     "description_hashtags": [
       "#kiiikiii",
       "#키키",
@@ -83,7 +69,19 @@
       "#berriz",
       "#live"
     ],
-    "source_kind": "official"
+    "member": "하음, 키야",
+    "group": "KiiiKiii",
+    "group_live": false,
+    "video_id": "p8yXx2aNXMw",
+    "duration": 2989,
+    "thumbnail_url": "https://i.ytimg.com/vi/p8yXx2aNXMw/maxresdefault.jpg",
+    "channel": "전지적시청자의시점",
+    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-26"
   },
   {
     "date": "2026-12-24",
@@ -109,11 +107,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/D4asTEZuNI8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-24"
   },
   {
     "date": "2026-12-24",
@@ -139,11 +137,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/9HgurYP0rNw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-24"
   },
   {
     "date": "2026-12-24",
@@ -169,11 +167,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/HJC7YgDhsPw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-24"
   },
   {
     "date": "2026-12-17",
@@ -199,11 +197,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/doKeyr2olE4/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-17",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-17"
   },
   {
     "date": "2026-09-01",
@@ -230,11 +228,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/TAZZWbTYV6Y/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-01"
   },
   {
     "date": "2026-08-24",
@@ -257,11 +255,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/qhQzHY9ycDg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-24"
   },
   {
     "date": "2026-08-29",
@@ -284,11 +282,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/f6Y_CvmE1xc/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-29"
   },
   {
     "date": "2026-08-31",
@@ -315,11 +313,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/_PEhDxfc1vg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-31",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-31"
   },
   {
     "date": "2026-08-27",
@@ -342,11 +340,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/YbWZ0oseuqw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-27",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-27"
   },
   {
     "date": "2026-08-21",
@@ -370,11 +368,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/U_1Dyl1jQt4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-21"
   },
   {
     "date": "2026-08-10",
@@ -397,11 +395,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/wl_wI0DVnxE/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-10",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-10"
   },
   {
     "date": "2026-08-19",
@@ -424,11 +422,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/qOSIAe2YCJU/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-19",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-19"
   },
   {
     "date": "2026-07-30",
@@ -451,11 +449,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/lo531v_ZCpM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-30",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-30"
   },
   {
     "date": "2026-07-15",
@@ -478,11 +476,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/UkK_AhT-IQw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-15",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-15"
   },
   {
     "date": "2026-07-01",
@@ -505,11 +503,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/MARriqcJb6k/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-01"
   },
   {
     "date": "2026-05-24",
@@ -532,11 +530,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/FzMHsESOc3U/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-24"
   },
   {
     "date": "2026-05-23",
@@ -561,11 +559,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/rjpKuOrmICU/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-23",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-23"
   },
   {
     "date": "2026-05-23",
@@ -588,11 +586,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/A44_a7s-Pu8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-23",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-23"
   },
   {
     "date": "2026-04-01",
@@ -615,11 +613,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/fwjm-x4D2Oo/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-04-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-04-01"
   },
   {
     "date": "2026-03-16",
@@ -642,11 +640,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/9LDnR2rS7eU/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-03-16",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-03-16"
   },
   {
     "date": "2026-12-15",
@@ -670,11 +668,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/szJy-P_nfLY/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-15",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-15"
   },
   {
     "date": "2026-12-15",
@@ -698,11 +696,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/fntZEom4nAA/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-15",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-15"
   },
   {
     "date": "2026-02-27",
@@ -725,11 +723,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/QUeivE-HlKY/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-27",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-27"
   },
   {
     "date": "2026-02-21",
@@ -756,11 +754,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/QGi2Ndyeytw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-21"
   },
   {
     "date": "2026-02-11",
@@ -783,11 +781,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/xAK93tQlQkI/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-11"
   },
   {
     "date": "2026-02-06",
@@ -810,11 +808,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/eBZCwhuYgXU/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-06",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-06"
   },
   {
     "date": "2026-02-04",
@@ -837,11 +835,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/LPJNQDAv_ZI/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-04"
   },
   {
     "date": "2026-02-03",
@@ -868,11 +866,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/fv45LQd48nU/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-03",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-03"
   },
   {
     "date": "2026-01-24",
@@ -895,11 +893,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/xLLvl5tz3MI/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-01-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-01-24"
   },
   {
     "date": "2025-12-31",
@@ -922,11 +920,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/qC3xQUAQqJk/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-31",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-31"
   },
   {
     "date": "2025-12-26",
@@ -949,11 +947,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/pGf-FCfq9yU/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-26",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-26"
   },
   {
     "date": "2025-12-20",
@@ -976,11 +974,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/_JJ4Oq8AvTE/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-20",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-20"
   },
   {
     "date": "2025-12-23",
@@ -1003,11 +1001,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/4z-1DJKiCiU/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-23",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-23"
   },
   {
     "date": "2025-12-20",
@@ -1032,11 +1030,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/i6vsMPkvsVY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-20",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-20"
   },
   {
     "date": "2026-07-26",
@@ -1061,11 +1059,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/RMNfEHNSwjA/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-26",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-26"
   },
   {
     "date": "2026-08-09",
@@ -1090,11 +1088,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/_Rh-b237w_0/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-09",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-09"
   },
   {
     "date": "2026-08-11",
@@ -1125,11 +1123,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/h4bkkAYRE3U/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-11"
   },
   {
     "date": "2026-07-27",
@@ -1152,11 +1150,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/rXg_4XVq3Vc/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-27",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-27"
   },
   {
     "date": "2026-07-26",
@@ -1181,11 +1179,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/jq_VLJNSrEo/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-26",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-26"
   },
   {
     "date": "2026-07-06",
@@ -1212,11 +1210,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/DfRjhtn2m24/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-06",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-06"
   },
   {
     "date": "2025-12-04",
@@ -1239,11 +1237,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/bdD5T04vzSk/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-04"
   },
   {
     "date": "2026-12-13",
@@ -1265,11 +1263,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/tRzPBw2-Uvw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-13",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-13"
   },
   {
     "date": "2026-12-13",
@@ -1291,11 +1289,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/f3A0zAmzcs0/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-13",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-13"
   },
   {
     "date": "2026-07-05",
@@ -1318,11 +1316,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/wqVGCU8riNQ/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-07-05",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-07-05"
   },
   {
     "date": "2025-12-01",
@@ -1359,11 +1357,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/AUv8JVGtknw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-01"
   },
   {
     "date": "2026-06-28",
@@ -1386,11 +1384,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/EwqMKdE4iGY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-06-28",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-06-28"
   },
   {
     "date": "2025-11-30",
@@ -1413,11 +1411,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/9bLdX0WOq94/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-11-30",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-11-30"
   },
   {
     "date": "2026-06-24",
@@ -1446,11 +1444,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/3HLvjvL-hSo/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-06-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-06-24"
   },
   {
     "date": "2025-11-11",
@@ -1473,11 +1471,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/U1LSGe8mgv4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-11-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-11-11"
   },
   {
     "date": "2026-06-07",
@@ -1502,11 +1500,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/WsDcIxTMn9I/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-06-07",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-06-07"
   },
   {
     "date": "2025-10-25",
@@ -1529,11 +1527,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/ttgOv0tD0v8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-10-25",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-10-25"
   },
   {
     "date": "2025-10-11",
@@ -1556,11 +1554,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/cjYbSpKzaq0/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-10-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-10-11"
   },
   {
     "date": "2026-05-29",
@@ -1587,11 +1585,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/dL60Fv8WcpA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-29"
   },
   {
     "date": "2025-10-19",
@@ -1614,11 +1612,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/vQpk0b1-gZ0/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-10-19",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-10-19"
   },
   {
     "date": "2026-05-23",
@@ -1643,11 +1641,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/tUwiT4HFKaM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-23",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-23"
   },
   {
     "date": "2026-05-14",
@@ -1674,11 +1672,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/8Oh-EnqnHCI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-14",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-14"
   },
   {
     "date": "2025-10-01",
@@ -1701,11 +1699,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/yjj1Xp3uuK4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-10-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-10-01"
   },
   {
     "date": "2026-04-12",
@@ -1730,11 +1728,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/A0AI3Eb2E2I/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-04-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-04-12"
   },
   {
     "date": "2026-05-03",
@@ -1761,11 +1759,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Iqn1Ar9sIN8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-05-03",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-05-03"
   },
   {
     "date": "2026-04-11",
@@ -1794,11 +1792,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/JTmN7NeIiUw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-04-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-04-11"
   },
   {
     "date": "2025-09-21",
@@ -1821,11 +1819,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/-JB1x9jmgts/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-21"
   },
   {
     "date": "2025-09-10",
@@ -1848,11 +1846,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/aGg5mHq_UsM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-10",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-10"
   },
   {
     "date": "2025-09-07",
@@ -1875,11 +1873,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/gIdcDi2Tq7Q/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-07",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-07"
   },
   {
     "date": "2026-04-10",
@@ -1906,11 +1904,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Z7IbMtj9_4c/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-04-10",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-04-10"
   },
   {
     "date": "2026-04-02",
@@ -1941,11 +1939,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/5QR4NEx1oXg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-04-02",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-04-02"
   },
   {
     "date": "2026-03-12",
@@ -1970,11 +1968,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/eSsPX24FerU/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-03-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-03-12"
   },
   {
     "date": "2025-09-04",
@@ -1997,11 +1995,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/KYEhntFTwME/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-04"
   },
   {
     "date": "2025-09-04",
@@ -2026,11 +2024,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/x3VIUT5v-SA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-04"
   },
   {
     "date": "2025-08-25",
@@ -2063,11 +2061,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/35qdVpSbHL4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-25",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-25"
   },
   {
     "date": "2026-02-24",
@@ -2105,11 +2103,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/79z3ThDqVCE/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-24"
   },
   {
     "date": "2026-02-15",
@@ -2134,11 +2132,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Vyw0w3eD8eA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-15",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-15"
   },
   {
     "date": "2025-08-22",
@@ -2161,11 +2159,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/GjB63cl253Y/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-22",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-22"
   },
   {
     "date": "2025-08-13",
@@ -2188,11 +2186,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/iAWX8TYycGI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-13",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-13"
   },
   {
     "date": "2025-08-12",
@@ -2215,11 +2213,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/5i3QyG2PRLA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-12"
   },
   {
     "date": "2026-02-07",
@@ -2250,11 +2248,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/5dR1WeHjuEk/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-02-07",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-02-07"
   },
   {
     "date": "2025-08-12",
@@ -2277,11 +2275,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/HJQceZ2lCXc/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-12"
   },
   {
     "date": "2025-12-27",
@@ -2306,11 +2304,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/biNZAJF9CbM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-27",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-27"
   },
   {
     "date": "2025-08-08",
@@ -2332,11 +2330,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/eICBbXEz4Lk/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-08",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-08"
   },
   {
     "date": "2025-12-18",
@@ -2363,11 +2361,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/vEFDBfTTQoE/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-18",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-18"
   },
   {
     "date": "2025-07-29",
@@ -2390,11 +2388,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/6KA2DZ_VvYQ/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-29"
   },
   {
     "date": "2025-12-13",
@@ -2419,11 +2417,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/BN_qIdSnLKI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-12-13",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-12-13"
   },
   {
     "date": "2025-07-28",
@@ -2446,11 +2444,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/AZ7yJLjymqA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-28",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-28"
   },
   {
     "date": "2025-07-26",
@@ -2473,11 +2471,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/JUmFfomFn3g/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-26",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-26"
   },
   {
     "date": "2025-11-13",
@@ -2504,11 +2502,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/LIUJLQJAbxs/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-11-13",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-11-13"
   },
   {
     "date": "2025-11-12",
@@ -2533,11 +2531,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/QeYJn_dUokE/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-11-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-11-12"
   },
   {
     "date": "2025-07-21",
@@ -2560,11 +2558,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/MminkdDkTfo/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-21"
   },
   {
     "date": "2026-12-09",
@@ -2586,11 +2584,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/SPYqQu2HC9o/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-09",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-09"
   },
   {
     "date": "2025-10-29",
@@ -2617,11 +2615,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/nYwaejYbIPw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-10-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-10-29"
   },
   {
     "date": "2025-11-04",
@@ -2652,11 +2650,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/5smblbM7lV0/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-11-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-11-04"
   },
   {
     "date": "2025-07-21",
@@ -2683,11 +2681,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/aLFJlV5Cld4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-21"
   },
   {
     "date": "2025-07-12",
@@ -2710,11 +2708,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/KGzS8KBipK8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-12"
   },
   {
     "date": "2026-12-08",
@@ -2736,11 +2734,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/MBW9MkMsZUA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-08",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-08"
   },
   {
     "date": "2025-10-09",
@@ -2764,11 +2762,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/XdQQt0cXc58/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-10-09",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-10-09"
   },
   {
     "date": "2025-07-11",
@@ -2791,11 +2789,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/PKVWn2_LoZo/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-11"
   },
   {
     "date": "2025-09-17",
@@ -2822,11 +2820,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/UXWWptOmmbk/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-17",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-17"
   },
   {
     "date": "2025-07-08",
@@ -2849,11 +2847,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/QVzYJw3V9xI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-08",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-08"
   },
   {
     "date": "2025-09-05",
@@ -2878,11 +2876,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/vozfQ-YtzHs/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-05",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-05"
   },
   {
     "date": "2025-09-04",
@@ -2913,11 +2911,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/LAOCG-kHyL4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-09-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-09-04"
   },
   {
     "date": "2025-07-04",
@@ -2940,11 +2938,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/lY2o6ksyo5Y/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-07-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-07-04"
   },
   {
     "date": "2025-06-29",
@@ -2967,11 +2965,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/G2WOeaKFZXo/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-29"
   },
   {
     "date": "2025-08-12",
@@ -2996,11 +2994,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/_RdxKFflZts/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-12",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-12"
   },
   {
     "date": "2025-06-21",
@@ -3023,11 +3021,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/U1x7Hbewxh4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-21"
   },
   {
     "date": "2025-08-05",
@@ -3058,11 +3056,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/_WVFTNpugAI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-08-05",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-08-05"
   },
   {
     "date": "2025-06-20",
@@ -3085,11 +3083,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/ciDvFC4rRdQ/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-20",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-20"
   },
   {
     "date": "2025-06-04",
@@ -3120,11 +3118,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/oR8Six3MoX4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-04"
   },
   {
     "date": "2025-06-16",
@@ -3157,11 +3155,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/S5mqPbIlujg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-16",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-16"
   },
   {
     "date": "2025-06-01",
@@ -3192,11 +3190,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/8lcWPeupX4Y/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-01"
   },
   {
     "date": "2025-06-14",
@@ -3219,11 +3217,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/euxvetAL_y0/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-14",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-14"
   },
   {
     "date": "2025-05-14",
@@ -3250,11 +3248,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/XeXIpIOTrws/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-05-14",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-05-14"
   },
   {
     "date": "2025-06-13",
@@ -3277,11 +3275,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Zgo22EISRfA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-13",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-13"
   },
   {
     "date": "2025-04-10",
@@ -3308,11 +3306,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/lafvnWwaauc/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-04-10",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-04-10"
   },
   {
     "date": "2025-06-08",
@@ -3335,11 +3333,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/53DWvecLY-4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-08",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-08"
   },
   {
     "date": "2025-06-04",
@@ -3362,11 +3360,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/BVLCkKCwqlM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-06-04",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-06-04"
   },
   {
     "date": "2025-04-07",
@@ -3397,11 +3395,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Yjb1gOB6DZY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2025-04-07",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2025-04-07"
   },
   {
     "date": "2026-12-03",
@@ -3423,11 +3421,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/K0dSl4fqBzM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-12-03",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-12-03"
   },
   {
     "date": "2026-11-30",
@@ -3449,11 +3447,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/nFpyXlw4row/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-30",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-30"
   },
   {
     "date": "2026-11-29",
@@ -3475,11 +3473,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/7_LnFXMWaq4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-29"
   },
   {
     "date": "2026-11-29",
@@ -3501,11 +3499,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/0uEskZ5Ozsg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-29"
   },
   {
     "date": "2026-11-29",
@@ -3527,11 +3525,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/bqI6o4wbQ2E/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-29"
   },
   {
     "date": "2026-11-28",
@@ -3553,11 +3551,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/wyUlwZwLtMY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-28",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-28"
   },
   {
     "date": "2026-11-26",
@@ -3579,11 +3577,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/1KUwDTGaBdw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-26",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-26"
   },
   {
     "date": "2026-11-24",
@@ -3605,11 +3603,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/n90AyAcYdRM/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-24"
   },
   {
     "date": "2026-11-24",
@@ -3631,11 +3629,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/j8b2x2nkbT8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-24"
   },
   {
     "date": "2026-11-21",
@@ -3661,11 +3659,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/fW6AwjUmams/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-21"
   },
   {
     "date": "2026-11-17",
@@ -3687,11 +3685,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/D5zZZAmwxws/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-17",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-17"
   },
   {
     "date": "2026-11-15",
@@ -3718,11 +3716,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/zI67iyOQ3sA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-15",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-15"
   },
   {
     "date": "2026-11-14",
@@ -3747,11 +3745,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/jlPYJExiywo/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-14",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-14"
   },
   {
     "date": "2026-11-08",
@@ -3782,11 +3780,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/KfRm3bgK7EE/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-08",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-08"
   },
   {
     "date": "2026-11-05",
@@ -3808,11 +3806,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/byPcaSIlRVA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-05",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-05"
   },
   {
     "date": "2026-11-02",
@@ -3834,11 +3832,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Yvf9AAOCkio/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-02",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-02"
   },
   {
     "date": "2026-11-02",
@@ -3860,11 +3858,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/4zbeVreWVdU/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-02",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-02"
   },
   {
     "date": "2026-11-01",
@@ -3886,11 +3884,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/JF2ysjLSqNI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-11-01",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-11-01"
   },
   {
     "date": "2026-10-30",
@@ -3920,11 +3918,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/g743G1i4RcU/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-30",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-30"
   },
   {
     "date": "2026-10-27",
@@ -3946,11 +3944,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Q8Gavm2Emaw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-27",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-27"
   },
   {
     "date": "2026-10-25",
@@ -3980,11 +3978,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/L9Bl8e6kvsA/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-25",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-25"
   },
   {
     "date": "2026-10-24",
@@ -4008,11 +4006,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/uQFrxbnlo9k/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-24"
   },
   {
     "date": "2026-10-22",
@@ -4034,11 +4032,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/JgLQ6hJyRlQ/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-22",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-22"
   },
   {
     "date": "2026-10-22",
@@ -4060,11 +4058,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/1WL8-Z5hvgY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-22",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-22"
   },
   {
     "date": "2026-10-17",
@@ -4088,11 +4086,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/vHrcyzJoYIk/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-17",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-17"
   },
   {
     "date": "2026-10-11",
@@ -4116,11 +4114,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/daWNPffuJrs/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-11"
   },
   {
     "date": "2026-10-10",
@@ -4146,11 +4144,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/uwmTtP6rBWw/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-10",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-10"
   },
   {
     "date": "2026-10-09",
@@ -4172,11 +4170,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/XJWsRfFW4qY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-09",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-09"
   },
   {
     "date": "2026-10-08",
@@ -4198,11 +4196,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/nbw89Pv62Yc/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-08",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-08"
   },
   {
     "date": "2026-10-03",
@@ -4226,11 +4224,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/bSEPRN8N5hI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-10-03",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-10-03"
   },
   {
     "date": "2026-09-29",
@@ -4252,11 +4250,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/Sm05d1-o0H8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-29",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-29"
   },
   {
     "date": "2026-09-25",
@@ -4280,11 +4278,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/rwCmw0xvLSg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-25",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-25"
   },
   {
     "date": "2026-09-25",
@@ -4306,11 +4304,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/X8Hb1I6n7GY/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-25",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-25"
   },
   {
     "date": "2026-09-24",
@@ -4332,11 +4330,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/cpf-izNmcM8/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-24",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-24"
   },
   {
     "date": "2026-09-21",
@@ -4360,11 +4358,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/hJoEYHkvbeg/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-21"
   },
   {
     "date": "2026-09-21",
@@ -4386,11 +4384,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/NQ7BZPT0Vc0/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-21",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-21"
   },
   {
     "date": "2026-09-20",
@@ -4412,11 +4410,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/7Tvv2UkGIQ4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-20",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-20"
   },
   {
     "date": "2026-09-17",
@@ -4440,11 +4438,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/B-u62jwhGVU/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-17",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-17"
   },
   {
     "date": "2026-09-11",
@@ -4466,11 +4464,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/nHB2_QNDVJg/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-11",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-11"
   },
   {
     "date": "2026-09-09",
@@ -4492,11 +4490,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/a9Mh0kyCCNY/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-09",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-09"
   },
   {
     "date": "2026-09-06",
@@ -4526,11 +4524,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/bgwhlkjb6_M/hqdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-06",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-06"
   },
   {
     "date": "2026-08-31",
@@ -4554,11 +4552,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/08XS6hH13KI/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-31",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-31"
   },
   {
     "date": "2026-08-19",
@@ -4580,11 +4578,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/GcwssL5m6Ho/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-19",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-19"
   },
   {
     "date": "2026-08-17",
@@ -4606,11 +4604,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/ziD_QSpT_M4/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-08-17",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-08-17"
   },
   {
     "date": "2026-09-02",
@@ -4632,11 +4630,11 @@
     "thumbnail_url": "https://i.ytimg.com/vi/lzj7VK3qA7M/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-02",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-02"
   },
   {
     "date": "2026-09-05",
@@ -4660,10 +4658,10 @@
     "thumbnail_url": "https://i.ytimg.com/vi/4a4tgjEMiPU/maxresdefault.jpg",
     "channel": "전지적시청자의시점",
     "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:40:48Z",
-    "published_at": "2026-09-05",
-    "source_kind": "official"
+    "duration_verified_at": "2026-12-28T19:45:50Z",
+    "published_at": "2026-09-05"
   }
 ]

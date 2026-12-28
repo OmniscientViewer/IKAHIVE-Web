@@ -1,16 +1,24 @@
 {
-  "generated_at": "2026-12-25T19:40:49Z",
+  "generated_at": "2026-12-28T19:45:51Z",
   "provider": "youtube-data-api",
-  "records": 6128,
-  "channels": 229,
+  "records": 6260,
+  "channels": 217,
   "playlists": [
     {
       "id": "PLPhtNKiHTFyob6KUBxHdAdHlliwZTMBFc",
       "title": "IVE STAGE",
       "channel": "IVE",
       "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
-      "item_count": 1672,
+      "item_count": 1680,
       "videos": [
+        "h2w2xKHSItw",
+        "e0vRkyHPLoo",
+        "_pgtQeKv51E",
+        "HJEpukIAmS4",
+        "0noEPLuUBMs",
+        "6KsA8EC253U",
+        "icOBSbI6-_k",
+        "p_f15CQzna4",
         "Eb7LfphXmgc",
         "jdzkWrOFe-E",
         "I0jBR1dg2AY",
@@ -999,15 +1007,7 @@
         "4KRYA4wPLO8",
         "y-ZLmtXZ6xc",
         "gfAdmkhQJ4A",
-        "T9OVGWtIg8s",
-        "eWeuPeJ1tY0",
-        "KjWRFTsf0bc",
-        "06faE9OZ2ms",
-        "eWOmgmR7kDs",
-        "-LqZrSHRQ3E",
-        "iFo3dyxMjHY",
-        "LKclCOjE1y4",
-        "FBCR7eBuMNQ"
+        "T9OVGWtIg8s"
       ]
     },
     {
@@ -1298,7 +1298,6 @@
         "-CLbaHL0hdc",
         "onDytIpS2S4",
         "yqUgxkO82MY",
-        "Ddi4oIdad9Y",
         "D75a8yfvvu0",
         "zsUyTxi2OKQ",
         "SUUUX1t4z18",
@@ -1419,7 +1418,6 @@
         "SA9NQBLALlo",
         "xvPLiXg0ZJM",
         "s0jkEgYXSjo",
-        "ORn4HuRDJgs",
         "P2vrkZfh0i0",
         "luG2IC3NV5Q",
         "C6XI83sX8hw",
@@ -1579,7 +1577,6 @@
         "l5LpxzgW4J0",
         "8CLLZxs9_HM",
         "mv_B6uc2vyY",
-        "N68rwFjyinI",
         "PWMsmHRKPrw",
         "8rqiKDZ6wYw",
         "81UHogariic",
@@ -3702,85 +3699,6 @@
       ]
     },
     {
-      "id": "PLg93m954Ya6dS_iKIDwSh6tcABJsYSIyw",
-      "title": "2026 kiiikiii music shows (fancam/facecam)",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 93,
-      "videos": [
-        "L-fL6w4xzMc",
-        "Gffws5NQlaA",
-        "1txWb1bLDYQ",
-        "SxtfyOFdrVA",
-        "MNupqoBhtok",
-        "mfI35au1b4E",
-        "IpE223wOwD0",
-        "87M4J9oYmnE",
-        "XGW2wKLhAdY",
-        "PC3lVcr2jZQ",
-        "1G7BlAuFlaA",
-        "qWb2tGQEtzg",
-        "iFG30PikZGE",
-        "PgCPikvMG04",
-        "71LrsHNmLsQ",
-        "LLQGu_d08Ic",
-        "NwHZDmYfbmY",
-        "4QN_Aj5M9fc",
-        "ycxloOFp41I",
-        "W_4iZN-H3to",
-        "4KfQqEYZVRQ",
-        "5HFiDgsRt08",
-        "TIHqRl6W3RI",
-        "WVrPZz8YhC0",
-        "xvnHPkBPTTI",
-        "bvkNuj5bUcc",
-        "vdkiYPPzwA4",
-        "dEPudt-orvo",
-        "oq7M85TDBaM",
-        "Vvg2HcYXcu8",
-        "3KuHU6FKufA",
-        "ezpIMQo1lWQ",
-        "WB_Rx9yE0mg",
-        "oMJP_qBITjE",
-        "k8APpynBeMs",
-        "0tztazSuqjw",
-        "U4DSN4UvGCA",
-        "lnH4Wf3xlHc",
-        "gsZbSHVm6ks",
-        "QCEU5cKen2M",
-        "Hxjl0F9EaXg",
-        "TQovAmgXYJA",
-        "-E-FGBX_gq4",
-        "nXq0h57Wk9A",
-        "Lp346C9tL50",
-        "k-E-yZrJ2A4",
-        "hJB4WVo-Deg",
-        "LeChf3Cw4W8",
-        "l87Ik8fRdRI",
-        "ZX9fFQkhtO4",
-        "diPfkTV3QQw",
-        "V0M9FkMS9vM",
-        "H7QjtwweWRU",
-        "d_I3J8ISL44",
-        "bdTjQEiPpzw",
-        "s2coteUK9V8",
-        "LNKJTR61p4I",
-        "EsjFUH6XnoU",
-        "5feH_wY7f0Y",
-        "tfVjGrdYYYY",
-        "_7B-2XrkTzw",
-        "DHrwr878Y2k",
-        "3ojOz6pX56E",
-        "vjG3RcErYf0",
-        "YNsRn_6IA3g",
-        "lsxbx_GgZdA",
-        "sbnFC-HDTuE",
-        "lKqRxNFnRzY",
-        "oDVrXWTPbEA",
-        "uL5He0Pqjt0"
-      ]
-    },
-    {
       "id": "PLPhtNKiHTFypb16Xu0dxP8BHOHQ1bdxTa",
       "title": "1,2,3 IVE",
       "channel": "IVE",
@@ -3863,8 +3781,11 @@
       "title": "KiiiKiii Berriz Live(2026)",
       "channel": "전지적시청자의시점",
       "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
-      "item_count": 60,
+      "item_count": 63,
       "videos": [
+        "UeHNeBFe-_8",
+        "bt2UulRQD0c",
+        "p8yXx2aNXMw",
         "9HgurYP0rNw",
         "doKeyr2olE4",
         "szJy-P_nfLY",
@@ -4284,43 +4205,6 @@
       ]
     },
     {
-      "id": "PLUdwQSuwfD6Q",
-      "title": "KiiiKiii - Pop Off Pop Off | Music Shows (Fancam/Facecam)",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 46,
-      "videos": [
-        "TAhFWDTkSp8",
-        "WtkG06yVQe0",
-        "gBp8PK3eP1c",
-        "Ng7rYrAyleg",
-        "aFHcamdvO4U",
-        "gNXQyPlHfkk",
-        "r9q-W7lGCFM",
-        "tyYtN1dt9pc",
-        "4wYD5mfdmYw",
-        "Wu9K96jaxu8",
-        "sUXqOK6QchM",
-        "Ad_cQNOuz_Q",
-        "4J3k8hNhRO0",
-        "SQOdnYipGec",
-        "o-ngLzCZF78",
-        "C6g3cLcRiC4",
-        "3u3fkOLH0ok",
-        "Ecx-XwyaGSU",
-        "gVF7XRopp2M",
-        "-WzMPUpmVCI",
-        "_SulST9cGLU",
-        "kWN-7OVMqzk",
-        "g_5Fg9_8xTQ",
-        "OBUfsT-R_xc",
-        "O9G3A3SJAPI",
-        "z8gU9Pa51UI",
-        "B-VvkJl4ads",
-        "p4eKb3HYjyE"
-      ]
-    },
-    {
       "id": "PLPhtNKiHTFyr-iGUGeQ4bgQmrwl95EenR",
       "title": "DANCE ARCHIVE",
       "channel": "IVE",
@@ -4562,37 +4446,6 @@
       ]
     },
     {
-      "id": "PLg93m954Ya6erCeMyfJxYhCmQDKD-yGZo",
-      "title": "2026 kiiikiii music shows (interview/win encore/content etc.)",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 33,
-      "videos": [
-        "FfaOI_K-Vos",
-        "SBbdGDULAmI",
-        "KDDRWqdQrnc",
-        "x6WKUk8ihaU",
-        "CAV-L6Bo9sU",
-        "jVk9cBxOi6c",
-        "OIlVfuDFq_s",
-        "V1pGSxu9mEI",
-        "iqEmcQUxR8w",
-        "guY20_eI24E",
-        "lvFw7XhE310",
-        "eiMkiS0U8Ww",
-        "n5K7KrYkxwA",
-        "7-41lur-PTc",
-        "yEpa8jUgeEE",
-        "BKtA_fh9t-0",
-        "y-9dTFgl2iU",
-        "RVpaoTTLpqs",
-        "uXW0sRfTdOY",
-        "HrZMpZBfeu0",
-        "XyISxC9kxgw",
-        "s6Tu1Uvsj1c"
-      ]
-    },
-    {
       "id": "PLPhtNKiHTFyrufM8X57tcrOe18Seq3kZD",
       "title": "IVE EMPATHY - The 3rd EP",
       "channel": "IVE",
@@ -4704,109 +4557,6 @@
         "XeXIpIOTrws",
         "lafvnWwaauc",
         "Yjb1gOB6DZY"
-      ]
-    },
-    {
-      "id": "PLg93m954Ya6dzyB6FAKvmz3SzoycH8quZ",
-      "title": "2026 kiiikiii music shows",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 17,
-      "videos": [
-        "Wuk7OTzzoBU",
-        "Qm5PQDiSF2k",
-        "RMSQcFqznwc",
-        "UOrCkxGTNTE",
-        "Rco4Iusnjug",
-        "QgiRK3_qPWk",
-        "Dea4fsXp0Es",
-        "ASs99XG_reg",
-        "WGu44MRNXVg",
-        "cUnq0UfEmGY",
-        "JnJEOTro0D8",
-        "9sixI39RjVc",
-        "tGOrwIk4cdk",
-        "XC8SlKJj4Zs",
-        "QQtew6wTASw",
-        "JZVuA4r8n7s",
-        "FY2gYpzGkZo"
-      ]
-    },
-    {
-      "id": "PLCZhiLQnuWKs",
-      "title": "KiiiKiii - Pop Off Pop Off | Music Shows",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 18,
-      "videos": [
-        "bpYdX73przc",
-        "OdGsYKV2gRU",
-        "_UXGWMtnALQ",
-        "QAROHNzmnIQ",
-        "MqDg_zb0Q-w",
-        "TJcxtUF0KYs",
-        "aK9NB6HS6TI",
-        "6Qy4AmbjaSI",
-        "uAHK0u6eWko",
-        "M7mLhpKx3qw",
-        "M_t1E_TvqMc",
-        "rhDdzqVVva8",
-        "1kqSVn0sM4Y",
-        "94jgsvOtRm8",
-        "8Zo8qeLF-_Q",
-        "MRDcGoiJHgo",
-        "xFrWcgg-6bs"
-      ]
-    },
-    {
-      "id": "PLDJcDjlUUbnY",
-      "title": "KiiiKiii x IT'S LIVE",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 17,
-      "videos": [
-        "Z-orQaBX8WA",
-        "XjIgcEvCTrE",
-        "bg_bYPJapRM",
-        "jaW7PnsZeY0",
-        "eauXoe61zCY",
-        "hn7FYivl5Ts",
-        "cYWhK_tuABY",
-        "naEfjRmOPPs",
-        "1pC2UmJVWhQ",
-        "rzYhstjV48o",
-        "8Ah4VN6OOk8",
-        "PySR-KmSsqY",
-        "A5CEpqWSwyE",
-        "-YHyD-wdojM",
-        "sjrY93r7_J4",
-        "1-FnLJv7LEk",
-        "ZnxHwB92Ca4"
-      ]
-    },
-    {
-      "id": "PLg93m954Ya6d3geZcCmt1U95zxJuN2G_F",
-      "title": "2026 music shows (fullcam)",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 17,
-      "videos": [
-        "LL2bnBc9dyU",
-        "I79ATpiO3w4",
-        "ojC_OcUBrWc",
-        "kplpNBwawdg",
-        "RHZ2_VOgNik",
-        "J4Q_waqXcw0",
-        "iZ7-Sxv2g3E",
-        "2HlxExirgvI",
-        "MZll1l7ILaM",
-        "W8YeM0BIJvY",
-        "LdNSjzNOzqg",
-        "GbII3fMRJ70",
-        "l_jxLu0S9WQ",
-        "Fjbvlt8KAUg",
-        "7vIEm15zvlQ",
-        "c_Qsh0i22xE"
       ]
     },
     {
@@ -4964,25 +4714,6 @@
       ]
     },
     {
-      "id": "PLC4YPtlZPGDWS2OneyWyStzL1XxRThWoM",
-      "title": "[ 무엇이든 해줄지니 - 비서진｜My Genie Secretary ]",
-      "channel": "SBS Entertainment",
-      "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
-      "item_count": 328,
-      "videos": [
-        "SMSK1jEV_-A",
-        "iq_EEt8Q80E",
-        "DjOJzBbvNw8",
-        "zKShpvnH_uA",
-        "bTSV9BCzszE",
-        "Ukhi8RUZSww",
-        "VVdgMtKkC-M",
-        "HRpkQC3lBz8",
-        "gFVVESKTcTw",
-        "KK2H8mzef-E"
-      ]
-    },
-    {
       "id": "PL3wuLNl0lvxUYO0Ikcay-v5nFq0hfZztp",
       "title": "Kiiick it",
       "channel": "KiiiKiii",
@@ -5037,57 +4768,6 @@
       ]
     },
     {
-      "id": "PLMDn58qCfebQ",
-      "title": "2026 kiiikiii variety shows",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 26,
-      "videos": [
-        "K2B_-_0CIaU",
-        "lx6_-Jfp8MA",
-        "Zt939FWYipg",
-        "H9gtmTG4-wU",
-        "zj0O041LWt4",
-        "WbNm6EGTk3M",
-        "wLJa5WJ1iM8",
-        "p7KsC75FZQg"
-      ]
-    },
-    {
-      "id": "PLLBuva04-xt0",
-      "title": "KiiiKiii - Pop Off Pop Off | Music Shows (Fullcam)",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 14,
-      "videos": [
-        "H03tct2Sv2Y",
-        "vROPiTUWVGk",
-        "mQISXbmRpvU",
-        "grnTQvYjmK4",
-        "_5Z5xyvKXgs",
-        "VFrd1c8IrmA",
-        "i0cIgSL1iVo",
-        "LnEPczjwFug"
-      ]
-    },
-    {
-      "id": "PLYPE74VxOVsg",
-      "title": "KiiiKiii x AAA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 23,
-      "videos": [
-        "9wpcUNoY0LQ",
-        "KSC8b6gATKQ",
-        "NSHLCM8MNss",
-        "uQzlCzm5euQ",
-        "w608yuovtH0",
-        "ye4qhKWEuCI",
-        "SyWotwcKUIg",
-        "PkH390s7xLY"
-      ]
-    },
-    {
       "id": "PLFAg8PkYOYss",
       "title": "Kliiip",
       "channel": "KiiiKiii",
@@ -5122,100 +4802,6 @@
       ]
     },
     {
-      "id": "PLg93m954Ya6cFeO21znO0JZpnLz4mdA5B",
-      "title": "2026 kiiikiii event shows",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 15,
-      "videos": [
-        "89Nq0_WO43w",
-        "iHyCv7AIsvs",
-        "TpU59BnhJ7A",
-        "cvRRjV69xZY",
-        "nPaVWoa-5DE",
-        "c_4ubaFXlNQ",
-        "45IrjVS3jZ4"
-      ]
-    },
-    {
-      "id": "PLg93m954Ya6cwVUS_OvPEgiYpSf4MVvRD",
-      "title": "2026 kiiikiii radio shows",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 15,
-      "videos": [
-        "eTsvnzXN7Ck",
-        "qWXlcmhvu5c",
-        "lF1EzUZgQS8",
-        "VInATVyxIiA",
-        "5WXBuCg5KYM",
-        "_57pP8K4pzE",
-        "mRzc3pjlhxU"
-      ]
-    },
-    {
-      "id": "PLNNl1R7LUCyI",
-      "title": "KiiiKiii x 2026MAMA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 7,
-      "videos": [
-        "LplPqyKH5es",
-        "faBVJwya02U",
-        "Zg8RGFW3sr0",
-        "6E0VuaxUoQE",
-        "w3Tbt_CMvXs",
-        "ZIgbTMs1eX0",
-        "V-ZbdLClFw4"
-      ]
-    },
-    {
-      "id": "PLYs111uhGsG8",
-      "title": "KiiiKiii x WEEKLY IDOL",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 7,
-      "videos": [
-        "mBZ4vqaBWA8",
-        "50NUYr-SQRU",
-        "kSNrt8YIMQk",
-        "gnSGh0whg7o",
-        "-OESM95QxVY",
-        "Ze9xr8W4d5w",
-        "OD2YRbQnOFw"
-      ]
-    },
-    {
-      "id": "PLCQJ8FI3Bgr0",
-      "title": "KiiiKiii x M2 RELAY DANCE",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 6,
-      "videos": [
-        "c3nqXaW2MGs",
-        "wkW2Jw98_DU",
-        "yGyh95IVt3k",
-        "guY20_eI24E",
-        "S84Whie-eWs",
-        "WbNm6EGTk3M"
-      ]
-    },
-    {
-      "id": "PLR9qnY5YPoaE",
-      "title": "KiiiKiii x MNET OOTM",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 7,
-      "videos": [
-        "9iCFsUDASkM",
-        "vEBcZSs9HFA",
-        "SBbdGDULAmI",
-        "iqEmcQUxR8w",
-        "GgboeXBTkwI",
-        "nowiFX1rKTg"
-      ]
-    },
-    {
       "id": "PLSxVTHRh-bGk",
       "title": "KiiiPlay",
       "channel": "KiiiKiii",
@@ -5228,19 +4814,6 @@
         "7sZ3TAh0BKw",
         "xcsiT8qEeds",
         "TiGFnUx4eIk"
-      ]
-    },
-    {
-      "id": "PLCZQibGv2sZQ",
-      "title": "💎2026 SBS 가요대전 30th💎",
-      "channel": "SBS Entertainment",
-      "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
-      "item_count": 65,
-      "videos": [
-        "45IrjVS3jZ4",
-        "WHBO5jQANlc",
-        "Ni6vJMmKUYA",
-        "vuiTfAzMrXo"
       ]
     },
     {
@@ -5268,18 +4841,6 @@
       ]
     },
     {
-      "id": "PLQj8R9S7nUco",
-      "title": "KiiiKiii x MNET VISUAL CAM",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 3,
-      "videos": [
-        "HrZMpZBfeu0",
-        "XyISxC9kxgw",
-        "kFOkQM2aB2Y"
-      ]
-    },
-    {
       "id": "PLPhtNKiHTFyq4q_XWuZl0---qgTicdIHS",
       "title": "LOVE DIVE - The 2nd Single Album",
       "channel": "IVE",
@@ -5292,125 +4853,14 @@
       ]
     },
     {
-      "id": "PLC4YPtlZPGDV48k8yYuYKDV4MyZsHiRvI",
-      "title": "☀️2025 SBS 가요대전 SUMMER 🫧",
-      "channel": "SBS Entertainment",
-      "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
-      "item_count": 37,
+      "id": "PL5sJym466m43i2VveIvahtzkx7aanPGfC",
+      "title": "[CELEB]",
+      "channel": "Allure Korea",
+      "channel_id": "UCcTWmzBmvxAKtM1tQ0VMwZA",
+      "item_count": 333,
       "videos": [
-        "vOyVcvy6T4Q",
-        "PYwL4hxyD4w",
-        "4s6SkLM6k8E"
-      ]
-    },
-    {
-      "id": "PLPKAcFKXXOvA",
-      "title": "KiiiKiii x 2025KGMA, 2026KGMA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 7,
-      "videos": [
-        "iDwhfhujIzs",
-        "g9L_o6iI9qw"
-      ]
-    },
-    {
-      "id": "PLNEPWa5LQcwU",
-      "title": "KiiiKiii x 2025TMA, 2026TMA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 11,
-      "videos": [
-        "QgRO9LY-cE0",
-        "PjeR9c6Q-0U"
-      ]
-    },
-    {
-      "id": "PLXXWDTCvnQ70",
-      "title": "KiiiKiii x ESQUIRE KOREA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 3,
-      "videos": [
-        "EF3es8EPNQY",
-        "TzX6T550Ldc"
-      ]
-    },
-    {
-      "id": "PLLPAu4S5-Nio",
-      "title": "KiiiKiii x FOLLOW REI",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 7,
-      "videos": [
-        "vCGuEikDgf4",
-        "anHTENI5YSE"
-      ]
-    },
-    {
-      "id": "PLJJDxxgQoUC0",
-      "title": "KiiiKiii x GDA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 7,
-      "videos": [
-        "vQYHiytk7go",
-        "enbcbC6lwLw"
-      ]
-    },
-    {
-      "id": "PLYuHcGQ8d2oc",
-      "title": "KiiiKiii x KBS 1N2D",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 5,
-      "videos": [
-        "gkP3pqaiFMY",
-        "NeTgxaG330Y"
-      ]
-    },
-    {
-      "id": "PLCbcAwf4DRog",
-      "title": "KiiiKiii x MARIE CLAIRE KOREA",
-      "channel": "KiiiKiiiD",
-      "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
-      "item_count": 14,
-      "videos": [
-        "Ul-fxqSjUd0",
-        "5j4wdVP1UqE"
-      ]
-    },
-    {
-      "id": "PLC4YPtlZPGDV8L1U1nTa2wScSss65eFsP",
-      "title": "☃️2025 SBS 가요대전🎄",
-      "channel": "SBS Entertainment",
-      "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
-      "item_count": 68,
-      "videos": [
-        "_fX24d4Wa8g",
-        "ExQRN2tMNVY"
-      ]
-    },
-    {
-      "id": "PLC4YPtlZPGDUnZu8AgeOo4sJWtDRwcJMB",
-      "title": "🎅2024 SBS 가요대전🎄",
-      "channel": "SBS Entertainment",
-      "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
-      "item_count": 40,
-      "videos": [
-        "FR_RboEWP0s",
-        "sc7I7zCxulc"
-      ]
-    },
-    {
-      "id": "PLUt-2WpMvk80",
-      "title": "🪐가요버스🛸 I 역대 가요대전 무대 모아보기",
-      "channel": "SBS Entertainment",
-      "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
-      "item_count": 28,
-      "videos": [
-        "Ll7xhmrNNzI",
-        "vWVZfELyyxQ"
+        "PYAfGV1kukA",
+        "_037bSnAyRg"
       ]
     }
   ]
