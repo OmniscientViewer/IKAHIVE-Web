@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T23:41:11Z",
-  "count": 710,
+  "updated_at": "2026-12-28T01:13:13Z",
+  "count": 772,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -3181,15 +3181,6 @@
       "held_at": "2026-12-27T12:07:56Z"
     },
     {
-      "video_id": "nnnYPCmFI4w",
-      "reason": "미등록 채널",
-      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
-      "channel": "supergaga",
-      "source": "api",
-      "title": "261121 [4K] KiiiKiii SUI 'Red Carpet' Close-up Focus @ 2026 MAMA AWARDS (Kyocera Dome Osaka)",
-      "held_at": "2026-12-27T12:07:56Z"
-    },
-    {
       "video_id": "VnXHBb16xmU",
       "reason": "미등록 채널",
       "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
@@ -3214,15 +3205,6 @@
       "channel": "Bia୨ৎ",
       "source": "api",
       "title": "qual foi sua favorita?/#kpop #mama #illit #kiiikiii #lesserafim #ive",
-      "held_at": "2026-12-27T12:07:56Z"
-    },
-    {
-      "video_id": "dyFqCL2pHqg",
-      "reason": "미등록 채널",
-      "channel_id": "UCTO27km4lTDjSU_l5bI5BGQ",
-      "channel": "Elya Stata",
-      "source": "api",
-      "title": "ПРЕМИЯ MAMA 2026 ОБЗОР Легенды вернулись! BABYMONSTER, CL, TUIDE, ENHYPEN, BIGBANG, KiiiKiii, CORTIS",
       "held_at": "2026-12-27T12:07:56Z"
     },
     {
@@ -6976,15 +6958,6 @@
       "held_at": "2026-12-27T22:41:07Z"
     },
     {
-      "video_id": "Ia3lTOMMPoY",
-      "reason": "미등록 채널",
-      "channel_id": "UCqtjPmemyp3bj8o-czKfJwQ",
-      "channel": "팬다이브 705",
-      "source": "api",
-      "title": "[아이브 가을] 어렸을 때랑 변한 게 없는 가을 ㅋㅋㅋ",
-      "held_at": "2026-12-27T22:41:07Z"
-    },
-    {
       "video_id": "xT7dOe2kRfY",
       "reason": "미등록 채널",
       "channel_id": "UCugGUXYSgp_HJ5THo6ksxYg",
@@ -7363,15 +7336,6 @@
       "held_at": "2026-12-27T23:41:11Z"
     },
     {
-      "video_id": "NnH2xeRi0o0",
-      "reason": "미등록 채널",
-      "channel_id": "UCcIcKZzIdJtVTyH90Yp-Bog",
-      "channel": "K-Monstiez",
-      "source": "api",
-      "title": "SBS Gayo Daejeon 2026 red carpet! #shorts #babymonster #itzy #meovv #kiiikiii #viral",
-      "held_at": "2026-12-27T23:41:11Z"
-    },
-    {
       "video_id": "RBaW5aK35os",
       "reason": "미등록 채널",
       "channel_id": "UC03QfSvEby-JERBBFm62pgA",
@@ -7514,6 +7478,600 @@
       "source": "api",
       "title": "MC Yeonjun (TXT), An Yujin (IVE) & Sungchan (RIIZE) at Red Carpet SBS Gayo Daejeon 2026 Day 1",
       "held_at": "2026-12-27T23:41:11Z"
+    },
+    {
+      "video_id": "V7pC-eCMjxo",
+      "reason": "미등록 채널",
+      "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+      "channel": "MAO CLUB 🐶💙",
+      "source": "api",
+      "title": "น้องจียู KiiiKiii น่ารักเกินต้าน! ยิ้มหวานบนเรดคาร์เพต SBS Gayo Daejeon 🎀 JIYU #Shorts",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "qpcxrBztvRg",
+      "reason": "미등록 채널",
+      "channel_id": "UCMgpmKFwmsuvHZpaVlG7guQ",
+      "channel": "스냅",
+      "source": "api",
+      "title": "가요대전 DAY2 여돌 레드카펫 모음 (지수·베이비몬스터·있지·미야오·키키) #가요대전 #레드카펫",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "NCzkrNi6hAQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCgDjy76Aojy1bF8pNeQfMzA",
+      "channel": "🌟KPOP🌟",
+      "source": "api",
+      "title": "Kiiikiii Red Carpet at 2026 GAYO DAEJEON 30 - DAY 2 #Kiiikiii #redcarpet #shorts",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "UIMGIiBOiUc",
+      "reason": "미등록 채널",
+      "channel_id": "UCUxAHtHVrpuIvPuBvscWtBw",
+      "channel": "𝐙𝐘𝐗",
+      "source": "api",
+      "title": "not hateee i love everyone #kiiikiii #redcarpet #cortis #viral",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "NnH2xeRi0o0",
+      "reason": "미등록 채널",
+      "channel_id": "UCcIcKZzIdJtVTyH90Yp-Bog",
+      "channel": "K-Monstiez",
+      "source": "api",
+      "title": "SBS Gayo Daejeon 2026 red carpet! #shorts #babymonster #itzy #meovv #kiiikiii #viral",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "U2X1ynfg3iw",
+      "reason": "미등록 채널",
+      "channel_id": "UCpOoRxKSMUNUJpvLYqNoYBA",
+      "channel": "offsite fancams",
+      "source": "api",
+      "title": "[261225] KiiiKiii Red Carpet @ SBS GAYO DAEJEON 2026 Day2",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "waRFqMjn0Ks",
+      "reason": "미등록 채널",
+      "channel_id": "UCeWYDJ5RjpbFm8rwVOE3RAA",
+      "channel": "꒰ა brielle ໒꒱",
+      "source": "api",
+      "title": "i might have to stan KIIIKIII now CUZ THESE VISUALS #kpop #sbs뉴스 #meovv #cortis #a2olite #tuide",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "UCQOxlvKpas",
+      "reason": "미등록 채널",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "KIIIKIII at 2026 SBS Gayo Daejeon Day 2 Red Carpet",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "CtcTn2nHYaY",
+      "reason": "미등록 채널",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "SBS Gayo Daejeon Day 2 Red Carpet: A2O SOUL, ZEROBASEONE and KiiiKiii Arrive #Shorts",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "_AAqAgSGZ5w",
+      "reason": "미등록 채널",
+      "channel_id": "UClaCwbojXtWYA2yF0n6gSSg",
+      "channel": "fydransaz",
+      "source": "api",
+      "title": "#KiiiKiii at 2026 SBS GAYO DAEJEON RED CARPET",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "4H7lmWeeUDA",
+      "reason": "미등록 채널",
+      "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+      "channel": "ruda",
+      "source": "api",
+      "title": "키키(kiikii) red carpet @sbs gayodaejeon 가요대전 30th 261224",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "lNRLs9Q0kB8",
+      "reason": "미등록 채널",
+      "channel_id": "UCXA0h5tKNiW5NEQJPkJLQ0Q",
+      "channel": "KPOP豚",
+      "source": "api",
+      "title": "【AAA 2026】\"KiiiKiii\" Red Carpet AAA紅毯花車 20261206",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "7Cx9HhOpUrA",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "AAA “Red Carpet” 261206 KHH #AAA2026 #IVE #WONYOUNG #ITZY #NMIXX #QWER #KiiiKiii #RESCENE",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "D3QODpxWRvo",
+      "reason": "미등록 채널",
+      "channel_id": "UCPvxCece4y71nnzGoId0hXg",
+      "channel": "暈船集散地",
+      "source": "api",
+      "title": "KiiiKiii 키키 2026 AAA in Kaohsiung 紅毯 2026.12.06",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "JpCQJV-NXM0",
+      "reason": "미등록 채널",
+      "channel_id": "UC_bKyOkWqftNZCr5clqNrqA",
+      "channel": "Easonyaya",
+      "source": "api",
+      "title": "KiiiKiii redcarpet (2026 Asia Artist Awards in Kaohsiung) #kiiikiii #redcarpet #aaa",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "D0QtE7WotsQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCAzV6iz7k02VAzskGSWaaaA",
+      "channel": "HsienTang's Channel",
+      "source": "api",
+      "title": "2026.12.06 AAA KiiiKiii Leesol 이솔 Sui 수이 Jiyu 지유 Haum 하음 Kya 키야 花車 紅毯",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "4KxKEkvaDPM",
+      "reason": "미등록 채널",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "TWS AT AAA 2026 DAY 2 | TWS at the AAA 2026 Asia Artist Awards Red Carpet",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "pw2NOkGU4v4",
+      "reason": "미등록 채널",
+      "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
+      "channel": "포텐케이팝",
+      "source": "api",
+      "title": "레드카펫 바람에 애니 주인공 된 키키 지유 #kiiikiii",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "qAhy95_g9v8",
+      "reason": "미등록 채널",
+      "channel_id": "UC5I-q1NDgIyd5xlXznD22Wg",
+      "channel": "Kalaakaar Studios",
+      "source": "api",
+      "title": "Straight Out of a Movie ✨ KiiiKiii JIYU's Viral Wind-Blown Hair Moment 2026 MAMA AWARDS #kiiikiii",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "nnnYPCmFI4w",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261121 [4K] KiiiKiii SUI 'Red Carpet' Close-up Focus @ 2026 MAMA AWARDS (Kyocera Dome Osaka)",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "Tlx-PfdtRpg",
+      "reason": "미등록 채널",
+      "channel_id": "UC8j9vuklS_kXfC1ZoIEPOpA",
+      "channel": "MoreForms Media魔方全媒",
+      "source": "api",
+      "title": "【2026TIMA】KiiiKiii元氣少女走紅毯散發青春活力",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "dyFqCL2pHqg",
+      "reason": "미등록 채널",
+      "channel_id": "UCTO27km4lTDjSU_l5bI5BGQ",
+      "channel": "Elya Stata",
+      "source": "api",
+      "title": "ПРЕМИЯ MAMA 2026 ОБЗОР Легенды вернулись! BABYMONSTER, CL, TUIDE, ENHYPEN, BIGBANG, KiiiKiii, CORTIS",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "du3IFeSxu_8",
+      "reason": "미등록 채널",
+      "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+      "channel": "MAO CLUB 🐶💙",
+      "source": "api",
+      "title": "ผมยุ่งขนาดนี้ยังสวยได้ไง?! จียู KiiiKiii ที่ MAMA 2026",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "g9We7U2qUHA",
+      "reason": "미등록 채널",
+      "channel_id": "UCxiDt1wV19SyP0gpPeAdeRA",
+      "channel": "Review Unplugged",
+      "source": "api",
+      "title": "5 Members, 3 Awards, and Ethereal White: KiiiKiii’s 2026 MMA Highlights #kiiikiii #viral #shorts #yt",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "DfGPdNcdR1g",
+      "reason": "미등록 채널",
+      "channel_id": "UCx5t6CTRuVPswMnzFPxv-tQ",
+      "channel": "KITCH 킸치",
+      "source": "api",
+      "title": "#MAMAAWARDS2026#KiiiKiii #지유 는  #NAYEON #나연 의 무대에 설레고 있었어.",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "vZ6LHFd9Al4",
+      "reason": "미등록 채널",
+      "channel_id": "UCOH52Yqq4-rdLvpt2Unsqsw",
+      "channel": "YouTube Korea",
+      "source": "api",
+      "title": "KiiiKiii와 함께 2026 MAMA AWARDS 무대도 다같이 Pop off, pop off, flipsy, baby!",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "UlmAUERLiQk",
+      "reason": "미등록 채널",
+      "channel_id": "UCPuhqcXBKaJPmhC7xtQBnMQ",
+      "channel": "Find my Dream",
+      "source": "api",
+      "title": "MAMA 2026 Red carpet 😍#kiiikiii #kiiikiii_404_newera #kpop #kpopedit #viral #ive #shorts #mama2026",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "LrKW3PZeuuM",
+      "reason": "미등록 채널",
+      "channel_id": "UCtcLUWWrsh7u-kC6-yjkzqg",
+      "channel": "K-POP",
+      "source": "api",
+      "title": "KIIIKIII BLACKPINK COMBINATION ?! 😭#KIIIKIII#MAMA2026#MAMA#BLACKPINK#KPOP#IDOLS#KPOPIDOLS",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "ikg_MK-JJSA",
+      "reason": "미등록 채널",
+      "channel_id": "UCFF9uL5EDCIj2bIo0sKI4jg",
+      "channel": "Priyanka Bisht",
+      "source": "api",
+      "title": "kpop Idols mama awards red carpet look #kpopidol #ive #lesserafim #kiiikiii #kpopdance",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "vIGXDRzhEfY",
+      "reason": "미등록 채널",
+      "channel_id": "UCB2UESAyAay3dQe27u3f6LA",
+      "channel": "𝐉𝗂𝘄𝗼𝗼𝘄𝗼  ‧˚₊ ᡣ𐭩.ᐟ",
+      "source": "api",
+      "title": "#WONYOUNG : : siempre funada 💔 | #kpop #noflop #ive #leeseo #fypシ #viralshort #interview #paratiiiii",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "Snu-FjYNqPQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+      "channel": "supergaga",
+      "source": "api",
+      "title": "261206 [4K] IVE JANG WONYOUNG 'Interview with Sister Jang Da-ah' Focus @ Kaohsiung National Stadium",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "hlg8ekd13uQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCFnnqbvq702hg1aQDl0Duiw",
+      "channel": "케이팝 속사정",
+      "source": "api",
+      "title": "아이브를 만난 어른들이 하나씩 무너지는 이유",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "8zlgqXKuTY4",
+      "reason": "미등록 채널",
+      "channel_id": "UCa6rmtMMxWax_AOVQ57PUig",
+      "channel": "아이브홀릭",
+      "source": "api",
+      "title": "솔직해서 더 웃긴 리즈의 대답 TOP 5",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "Ne7nRZX_4NA",
+      "reason": "미등록 채널",
+      "channel_id": "UCDnPR2-kGb5oborzQ2nhZoQ",
+      "channel": "kingsley",
+      "source": "api",
+      "title": "So kind! 🥹 (cr: anyujinloops on tt) #IVE #아이브 #アイヴ #AnYujin #안유진 #podcast #ivearemyults #interview",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "aWz6gjkefPg",
+      "reason": "미등록 채널",
+      "channel_id": "UC8EIwhem1mbBcC1AJrCZlNg",
+      "channel": "All about Kpop",
+      "source": "api",
+      "title": "I agree with Rei 💅🔥 #kpop #lesserafim #kazuha #ive #rei #shorts #lesserafimkazuha #kpopidol",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "1FbfvAVc7vI",
+      "reason": "미등록 채널",
+      "channel_id": "UCkRgxI4nx1-RzMqfHXSk3Cw",
+      "channel": "먼작커엽",
+      "source": "api",
+      "title": "레이가 '아무래도'를 계속 말하는 이유ㅋㅋ #아이브 #레이 #Shorts",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "suQc93YiUEI",
+      "reason": "미등록 채널",
+      "channel_id": "UCAbOxNPMRljia_1ZSFeqgxA",
+      "channel": "아이브와덕질",
+      "source": "api",
+      "title": "유치원 쌤 할 줄 알았던 레이, 진짜 장래희망이 이거라고?ㅋㅋㅋ",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "4OLKQpI8t6Y",
+      "reason": "미등록 채널",
+      "channel_id": "UC0HmHpWW5U16ueQkP5NMewg",
+      "channel": "아이브모음",
+      "source": "api",
+      "title": "[아이브] 4년이 지나도 그대로인 가을 선배",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "VM8wI4iu2LU",
+      "reason": "미등록 채널",
+      "channel_id": "UCPmDjzVMf3YfGC4XT7RttPg",
+      "channel": "매운사연",
+      "source": "api",
+      "title": "인터뷰 손님이 하필 친언니였던 장원영",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "gxvPkxpEc70",
+      "reason": "미등록 채널",
+      "channel_id": "UCqtjPmemyp3bj8o-czKfJwQ",
+      "channel": "팬다이브 705",
+      "source": "api",
+      "title": "[아이브 리즈] 리즈는 추운 날에 나가기 싫다!",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "wN76TebObRo",
+      "reason": "미등록 채널",
+      "channel_id": "UCdFJ46whNPJbz8vxCJ1LfPg",
+      "channel": "다이브인",
+      "source": "api",
+      "title": "아이브 만나면 아저씨들이 다 무너지는 이유ㅋㅋ 5탄 박준형·유병재·미미미누",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "WTaOyxSQTas",
+      "reason": "미등록 채널",
+      "channel_id": "UCRp_bIHZylml5ZSlHVT3WLQ",
+      "channel": "미녀코어",
+      "source": "api",
+      "title": "아이브가 인터뷰하러 나오는 길을 봤더니",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "iHpUxt30nKs",
+      "reason": "미등록 채널",
+      "channel_id": "UCJ9V30jVM-rtFJ6XE6SZOdg",
+      "channel": "아이브월드",
+      "source": "api",
+      "title": "[아이브] 배달 잘못 왔을 때 갈리는 유형",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "vrA_3GmPZD4",
+      "reason": "미등록 채널",
+      "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
+      "channel": "포텐케이팝",
+      "source": "api",
+      "title": "고민 말해 보라는 에픽하이 정적 깬 레이의 한마디 #ive",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "h6hheaUH2C4",
+      "reason": "미등록 채널",
+      "channel_id": "UC6jwUs9Z3WMbIYjcJEK0B8Q",
+      "channel": "스타비하인드 ZIP",
+      "source": "api",
+      "title": "라방 중 스포 조르는 팬들에 무의식 '야' 튀어나온 아이브(IVE) 안유진 현실 반응 ㅋㅋ #shorts",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "5zviapYra_8",
+      "reason": "미등록 채널",
+      "channel_id": "UCL87KWuJ4sEX5pqCLsmj15g",
+      "channel": "Poten Aura",
+      "source": "api",
+      "title": "장원영 영상통화 상대 촬영장 안에 있었다 #ive",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "P32x4US-7Xg",
+      "reason": "미등록 채널",
+      "channel_id": "UClua7P6IH7Bk62kjeccNUfQ",
+      "channel": "예능중독",
+      "source": "api",
+      "title": "알고 왔냐는 말에 장원영이 한 대답 IVE",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "o5KkMwHnBQw",
+      "reason": "미등록 채널",
+      "channel_id": "UCyUEqajkVIGSwvZVw7NfD-Q",
+      "channel": "luluboi 🤠",
+      "source": "api",
+      "title": "Who’s your favorite K-Pop girl group? 💗🎶",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "zjhBbAxBcRo",
+      "reason": "미등록 채널",
+      "channel_id": "UCSBYAMY79ui77p3A9kOAbuQ",
+      "channel": "KPOP야호",
+      "source": "api",
+      "title": "영어 인터뷰서 레전드 찍은 아이돌",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "HRgOe9FFnOY",
+      "reason": "미등록 채널",
+      "channel_id": "UC9obCU1T3RkMXeS-gribvhg",
+      "channel": "당근둘",
+      "source": "api",
+      "title": "나영석 PD한테 땡 외치는 안유진 #IVE #아이브 #안유진 #장원영 #리즈 #레이 #이서 #가을",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "Ia3lTOMMPoY",
+      "reason": "미등록 채널",
+      "channel_id": "UCqtjPmemyp3bj8o-czKfJwQ",
+      "channel": "팬다이브 705",
+      "source": "api",
+      "title": "[아이브 가을] 어렸을 때랑 변한 게 없는 가을 ㅋㅋㅋ",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "fULmqJY8Prc",
+      "reason": "미등록 채널",
+      "channel_id": "UC7ipkh8XRSD1sdSxRxSsqag",
+      "channel": "안웃기진",
+      "source": "api",
+      "title": "놀리기 좋아하던 유진이가 역공당한 이유  #IVE",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "rx7VShrZI8U",
+      "reason": "미등록 채널",
+      "channel_id": "UCRN_J_HEfTC9dgiwZXKeuRg",
+      "channel": "소름돋는K팝 | K-pop Chills",
+      "source": "api",
+      "title": "A superfan told IVE Wonyoung her bad luck… Wonyoung's instant reply 😂 | 아이브 원영 원영적사고 #해외반응",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "sjgo13Mp9xY",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "[MMA 미미미누 가수석 인터뷰 ] 아이브 IVE 아일릿 ILLIT NCT WISH NCT127 하츠웨이브 키키 KiiiKiii Reaction Cam 리액션캠 261115",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "5YZ-6X86Akg",
+      "reason": "미등록 채널",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "아이브 IVE Comeback Interview (컴백인터뷰) @ SBS 인기가요 (261025) 방송",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "qT4-ouLL96M",
+      "reason": "미등록 채널",
+      "channel_id": "UCjlp1e2jUHvCKIyyCIF-3qg",
+      "channel": "moojjah KPOP🏆",
+      "source": "api",
+      "title": "[FULL INTERVIEW] NMIXX & IVE | Special MC Donghyeon & Keiju, MC Yihyun @INKIGAYO EP.1329 2026.10.25",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "L7eB95ckf7U",
+      "reason": "미등록 채널",
+      "channel_id": "UCC3SAkAIYVoFZosXpESxFEg",
+      "channel": "Naranjin",
+      "source": "api",
+      "title": "261025 SBS INKIGAYO COMEBACK INTERVIEW “IVE”",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "4fZ28z9ayQU",
+      "reason": "미등록 채널",
+      "channel_id": "UC9obCU1T3RkMXeS-gribvhg",
+      "channel": "당근둘",
+      "source": "api",
+      "title": "프로틴 도둑으로 몰리자 바로 해명하는 이서 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "DFTgSnBQlFA",
+      "reason": "미등록 채널",
+      "channel_id": "UCHbgd3YiaGVqnvT7XSN3R5Q",
+      "channel": "들썩이지",
+      "source": "api",
+      "title": "한마디로 판 뒤집는 아이브 레이 TOP5",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "bqsgXO-dRt4",
+      "reason": "미등록 채널",
+      "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+      "channel": "도레미미",
+      "source": "api",
+      "title": "장도연 따문에 머리 싸맨 유진 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을 #장도연",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "JF-U7BwP7Hs",
+      "reason": "미등록 채널",
+      "channel_id": "UCIHCBn659_uiViK6fxMHLMA",
+      "channel": "세상너",
+      "source": "api",
+      "title": "[아이브] 남자친구를 데려온 적 있어요? #아이브 #ive #kpop #kpopidol",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "pj_qCBvCbVI",
+      "reason": "미등록 채널",
+      "channel_id": "UCIOhii4nM9QNS3PGTYk8u0Q",
+      "channel": "케이돌프리즘 K-idol Prism",
+      "source": "api",
+      "title": "당황시키려던 덱스 오히려 넋놓게 한 원영이 #ive",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "nHmGQjyz8G0",
+      "reason": "미등록 채널",
+      "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+      "channel": "도레미미",
+      "source": "api",
+      "title": "아이브랑 친해지기 쉽지않은 이유 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을 #유재석 #뜬뜬",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "WwBsJVOQf90",
+      "reason": "미등록 채널",
+      "channel_id": "UC0HmHpWW5U16ueQkP5NMewg",
+      "channel": "아이브모음",
+      "source": "api",
+      "title": "[아이브] 좀비가 되고 싶은 레이X원영",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "REbNr3YVI7Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCIOhii4nM9QNS3PGTYk8u0Q",
+      "channel": "케이돌프리즘 K-idol Prism",
+      "source": "api",
+      "title": "유재석 말문 막아버린 토크 차단봉 레이 #ive",
+      "held_at": "2026-12-28T01:13:13Z"
+    },
+    {
+      "video_id": "O5PEuy1sNz8",
+      "reason": "미등록 채널",
+      "channel_id": "UCllyjk5giDHQUydlV6yeXOw",
+      "channel": "IVE POV",
+      "source": "api",
+      "title": "IVE Fancam | 2026 책읽는대한민국 가을 | 2026.04.23",
+      "held_at": "2026-12-28T01:13:13Z"
     }
   ]
 }
