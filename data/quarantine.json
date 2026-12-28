@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T09:04:33Z",
-  "count": 1041,
+  "updated_at": "2026-12-28T10:42:02Z",
+  "count": 1087,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -5332,15 +5332,6 @@
       "held_at": "2026-12-27T18:17:08Z"
     },
     {
-      "video_id": "O22H3DP8EVg",
-      "reason": "미등록 채널",
-      "channel_id": "UCMKxzlzD4975GPd2OZ9nUDQ",
-      "channel": "데일리 뮤직",
-      "source": "api",
-      "title": "IVE 'BANG BANG' 교차편집 | 한 곡을 세 개의 무대로 (M COUNTDOWN·PLAY FESTA·2026 MAMA)",
-      "held_at": "2026-12-27T18:17:08Z"
-    },
-    {
       "video_id": "wsczHlvD8Hc",
       "reason": "미등록 채널",
       "channel_id": "UCJDp886RPHADKf-d0dBDvnw",
@@ -5374,15 +5365,6 @@
       "channel": "하츄몽",
       "source": "api",
       "title": "아이브 러브 다이브 직캠, 4월 엠카 4위 이서가 연말에는? | IVE LOVE DIVE – Leeseo’s Year-End Comeback",
-      "held_at": "2026-12-27T18:17:08Z"
-    },
-    {
-      "video_id": "mLxVo8aa3xQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCEeLoZHKVahirmqICH6gKgQ",
-      "channel": "K-POP SYNC",
-      "source": "api",
-      "title": "아이브 ATTITUDE 실전 음방 무대 칼군무 일치율 분석 #아이브 #ive #attitude",
       "held_at": "2026-12-27T18:17:08Z"
     },
     {
@@ -6964,15 +6946,6 @@
       "channel": "want",
       "source": "api",
       "title": "261121 MAMA AWARDS 2026 'SNAKESKIN + BLACKHOLE + BANG BANG' IVE JANGWONYOUNG 아이브 장원영 직캠 (4k)",
-      "held_at": "2026-12-27T22:41:07Z"
-    },
-    {
-      "video_id": "49RgzjtqxJ8",
-      "reason": "미등록 채널",
-      "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
-      "channel": "DaftTaengk",
-      "source": "api",
-      "title": "261108 리즈 LIZ 아이브 IVE 'INVU' 4K 60P 직캠 @KGMA by DaftTaengk",
       "held_at": "2026-12-27T22:41:07Z"
     },
     {
@@ -10441,15 +10414,6 @@
       "held_at": "2026-12-28T09:04:33Z"
     },
     {
-      "video_id": "tBn5dUGxAQ0",
-      "reason": "미등록 채널",
-      "channel_id": "UCNuvMSluLogD3-7RTBBDjGw",
-      "channel": "오프 영상업로드YCH",
-      "source": "api",
-      "title": "혜성(원곡 : 윤하) 듀엣 스페셜 무대 - 키키(KiiiKiii) 지유, 트레저(TREASURE) 지훈 2026 더팩트 뮤직 어워즈(2026 TMA) [260919]",
-      "held_at": "2026-12-28T09:04:33Z"
-    },
-    {
       "video_id": "PuXFOu9v9Dg",
       "reason": "미등록 채널",
       "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
@@ -10493,6 +10457,456 @@
       "source": "api",
       "title": "10cm&빅나티 무대 뉴진스, 아이브, TXT 리액션 @ 2022 멜론뮤직어워드 [4K]",
       "held_at": "2026-12-28T09:04:33Z"
+    },
+    {
+      "video_id": "7CPpQE3qd1w",
+      "reason": "미등록 채널",
+      "channel_id": "UCndKQOOdLADXKqCwzvYOkKg",
+      "channel": "요망한연예",
+      "source": "api",
+      "title": "고음부터 엔딩까지 '주문' | IVE 이서·NMIXX 규진·RESCENE 미나미",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "O22H3DP8EVg",
+      "reason": "미등록 채널",
+      "channel_id": "UCMKxzlzD4975GPd2OZ9nUDQ",
+      "channel": "데일리 뮤직",
+      "source": "api",
+      "title": "IVE 'BANG BANG' 교차편집 | 한 곡을 세 개의 무대로 (M COUNTDOWN·PLAY FESTA·2026 MAMA)",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "P07dB25lPRY",
+      "reason": "미등록 채널",
+      "channel_id": "UCjRm36Y5zc_o6h1Qb7AQnOA",
+      "channel": "#삶 지혜 이슈",
+      "source": "api",
+      "title": "2026 SBS 가요대전 DAY 1: IVE '주문' vs Hearts2Hearts '으르렁' — 1 or 2? #SBS가요대전 #KPOP #Shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "EOwqrkOBbEQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCz_RHO0y3L8PzGK-pEfAxxg",
+      "channel": "연예잇",
+      "source": "api",
+      "title": "백만뷰 넘은 리센느 신화 커버무대",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "R96VnW41KNE",
+      "reason": "미등록 채널",
+      "channel_id": "UCE1ijsTVmCaYCuPrhpEAGDg",
+      "channel": "MUSIKTOWN ♪",
+      "source": "api",
+      "title": "안유진 (IVE) - 화이트 (White) 1시간 반복 / 1 HOUR LOOP [가사/Lyrics] | 2026 SBS 가요대전 커버",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "m4Q-jtlcVgE",
+      "reason": "미등록 채널",
+      "channel_id": "UC2HGUkR1g_92u-NKO1cpnew",
+      "channel": "잼수박",
+      "source": "api",
+      "title": "뭔가가 느껴진다는(P) 이서 규진 미나미의 주문 커버무대 #미나미 #이서 #규진 #엔믹스 #아이브 #리센느 #kpop",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "Loop_6b4wCw",
+      "reason": "미등록 채널",
+      "channel_id": "UC1Lh29hKvbxsAdKwXbtal7Q",
+      "channel": "라이브 모먼트",
+      "source": "api",
+      "title": "역대급 레전드 무대🔥 가요대전 커버무대 BEST",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "O6Q75AvVNS8",
+      "reason": "미등록 채널",
+      "channel_id": "UCqs_UDw4Kd4BoTLL98Dpyeg",
+      "channel": "주은이왔주은",
+      "source": "api",
+      "title": "하츠투하츠 으르렁 커버 무대 연습실 vs 본방송",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "HMFtYKIeNPQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCuR-sFDiTsgUIG3bJm9VViA",
+      "channel": "IveCzechDive",
+      "source": "api",
+      "title": "261224 IVE LEESEO × NMIXX KYUJIN × RESCENE MINAMI – MIROTIC (TVXQ! Cover) | 2026 SBS Gayo Daejeon",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "9BTfYdih0h0",
+      "reason": "미등록 채널",
+      "channel_id": "UC7ISzX7fyQCqkEytNJ3mMHw",
+      "channel": "둘중하나",
+      "source": "api",
+      "title": "2026 비타민 요정 프로미스나인, 카라 'Mister' 커버 무대 어땠을까? 청량 자체곡 vs 커버 퍼포 무대 비교 프로미스나인 fromis_9 KARA #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "UdyZbyZFUzA",
+      "reason": "미등록 채널",
+      "channel_id": "UCp6cKmDtCSiJ0AUOqXwYjNQ",
+      "channel": "김로카",
+      "source": "api",
+      "title": "연말 축제를 찢어버린 아이돌 커버 무대 TOP5 #아이돌 #kpop #프로미스나인 #투어스 #권은비 #최예나 #커버 #연애의조건",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "Aq1R0QZQkSw",
+      "reason": "미등록 채널",
+      "channel_id": "UC0Iv4crP2xf65tHl26BZZmw",
+      "channel": "골든인사이트",
+      "source": "api",
+      "title": "에이티즈 팬들까지 사로잡은 미야오의 BAD 무대 ㄷㄷ | MEOVV’s ATEEZ BAD Cover #Shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "mLxVo8aa3xQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCEeLoZHKVahirmqICH6gKgQ",
+      "channel": "K-POP SYNC",
+      "source": "api",
+      "title": "아이브 ATTITUDE 실전 음방 무대 칼군무 일치율 분석 #아이브 #ive #attitude",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "67asGk_y2I8",
+      "reason": "미등록 채널",
+      "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
+      "channel": "걸그룹갤러리",
+      "source": "api",
+      "title": "안나 BAD 커버 무대 #MEOVV #미야오 #안나 #ANNA",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "NIm_JVEKesM",
+      "reason": "미등록 채널",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "선배 노래로 꾸민 2026 가요대축제, 올겨울 커버 무대 셋 #미야오 #권은비 #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "LSjhp7Dh89M",
+      "reason": "미등록 채널",
+      "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+      "channel": "RARP",
+      "source": "api",
+      "title": "261213 아이브 리즈 'Looks Can Kill' 직캠",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "SaRsbEkmDMA",
+      "reason": "미등록 채널",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "[4K | Kpop in PUBLIC] Karen focus, IVE (아이브) 'Looks Can Kill' Cover",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "3t2BJtPEfjs",
+      "reason": "미등록 채널",
+      "channel_id": "UCVX7FWT4wnHVTpiW_EKhnIw",
+      "channel": "shuyeyo",
+      "source": "api",
+      "title": "리즈 IVE ‘BANG BANG’ 캐리비안베이 직캠이 미쳤다! 😍 #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "BCNZhROT0aM",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "SIDE CAM  [ IVE (아이브) 'Looks Can Kill' ] (20261124) #메모리즈크루 #memoriescrew [KPOP IN PUBLIC] @홍대 #쭌자카",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "3MNxXTgr_s0",
+      "reason": "미등록 채널",
+      "channel_id": "UCSTijfcK_ooSTZH2ZyAJL0A",
+      "channel": "connect",
+      "source": "api",
+      "title": "아이브(IVE) 원영 리즈 이서 (막내즈) :: Levitating(Dua Lipa) :: IVE SCOUT(아이브 팬콘서트) 250405 fancam",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "PiPPDBD_2io",
+      "reason": "미등록 채널",
+      "channel_id": "UC2ccNbAHVcAgetsZrTE6aAw",
+      "channel": "아이원츄",
+      "source": "api",
+      "title": "🖤 아이브 레전드 커버 무대 ✨️ : 𝐋𝐢𝐭𝐭𝐥𝐞 𝐌𝐢𝐱 - 𝐖𝐨𝐦𝐚𝐧 𝐥𝐢𝐤𝐞 𝐦𝐞 (cover by 𝐈𝐕𝐄 안유진 & 이서) : [가사/해석/번역/lyrics]",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "QMgHZy_LHiI",
+      "reason": "미등록 채널",
+      "channel_id": "UCNh4WnFF2BtttvvgdCsUFzQ",
+      "channel": "별별소문",
+      "source": "api",
+      "title": "아이돌 무대에선 못 듣던 긁는 소리에 존박도 웃음 터짐ㅋㅋ | 아이브 안유진",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "bVoPx1itI-4",
+      "reason": "미등록 채널",
+      "channel_id": "UCLBQAONn9zBhr4O4ZnH0c7g",
+      "channel": "Coer_Family",
+      "source": "api",
+      "title": "Cortis Reaction Ive - Bang Bang  #cortis #코르티스 #mma2026 #ive #bangbang",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "aSOY14DFJZM",
+      "reason": "미등록 채널",
+      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+      "channel": "Rock Music",
+      "source": "api",
+      "title": "[2026 MMA 아이브(IVE) 'DEAR. CUPID + BANGBANG + Looks Can Kill' 무대] 아이돌 리액션 직캠 (코르티스, 키키,아일릿, 앤더블,ALD1)",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "nwciWfArAw8",
+      "reason": "미등록 채널",
+      "channel_id": "UCgZlBRLRB1-0l-qL9BkecLQ",
+      "channel": "ARTBEAT",
+      "source": "api",
+      "title": "[여기서요?] 아이브 IVE - Looks Can Kill | 커버댄스 Dance Cover @홍대",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "60QLdDrDZVg",
+      "reason": "미등록 채널",
+      "channel_id": "UCsY3aU5R52-0TbUAVg4hsdg",
+      "channel": "최케팝",
+      "source": "api",
+      "title": "태연 원곡 vs 리즈 INVU 커버 😳 #태연 #TAEYEON #리즈 #LIZ #아이브 #IVE #INVU #KGMA #커버무대 #원곡vs커버 #무대비교 #kpop #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "YZHt4hh5zOY",
+      "reason": "미등록 채널",
+      "channel_id": "UCtq6BGIv1NJoW76cEW-vZeg",
+      "channel": "케이팝 치와와",
+      "source": "api",
+      "title": "유명한 태연 성덕 아이브 리즈가 직접 부른 INVU",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "49RgzjtqxJ8",
+      "reason": "미등록 채널",
+      "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+      "channel": "DaftTaengk",
+      "source": "api",
+      "title": "261108 리즈 LIZ 아이브 IVE 'INVU' 4K 60P 직캠 @KGMA by DaftTaengk",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "DgocVA-mu8Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "IVE LIZ “INVU (TAEYEON COVER)” 261108 SEL #IVE #아이브 #LIZ",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "AlUKt8ya_II",
+      "reason": "미등록 채널",
+      "channel_id": "UC55cAvSm8zEgQVqzIbkP7MA",
+      "channel": "미녀미남 아카이브",
+      "source": "api",
+      "title": "자신의 꿈이었던 선배의 무대를 커버한 아이브 리즈",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "6br2RugDY2w",
+      "reason": "미등록 채널",
+      "channel_id": "UCHunR1rDcevoquc9GjHfK6Q",
+      "channel": "파프리카 케이팝",
+      "source": "api",
+      "title": "얼굴도 목소리도 공주님이면 어떡하라고ㅠ 키키 KiiiKiii 지유 JIYU 아틀란티스 소녀 커버 #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "QQlL-To5kUU",
+      "reason": "미등록 채널",
+      "channel_id": "UCKJ3ZvCe4NrKO8OZkkKDtPw",
+      "channel": "케이와글",
+      "source": "api",
+      "title": "노래까지 이러면 반칙 아니냐고ㅠㅠ 키키 지유 '아틀란티스 소녀' 커버 KiiiKiii JIYU 보컬 #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "bShuvPgunBw",
+      "reason": "미등록 채널",
+      "channel_id": "UC3FW8gA7duRk4pMFatQLmmQ",
+      "channel": "에이비AB",
+      "source": "api",
+      "title": "260321 ONEUS Welcome to US’s ISLAND-404 cover (원곡: KiiiKiii)",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "38bkwh29kgQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCJnP6qOukPcFSzF1-rGgs_Q",
+      "channel": "플로잉 아카데미  Flowing Academy",
+      "source": "api",
+      "title": "Vocal Performance | KiiiKiii – ‘I DO ME’ | 첫 소절부터 고막 정화되는 청량 음색 🫧 기분 좋은 에너지로 꽉 채운 보컬 무대 | 플로잉 아카데미",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "R3vi95K8LSw",
+      "reason": "미등록 채널",
+      "channel_id": "UCyQNwtdwmOLYtxn3unF4OEQ",
+      "channel": "이유is아",
+      "source": "api",
+      "title": "데님 장미 벨트 포인트 무대 | 키키 KiiiKiii 4 Walls 커버 #Shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "Cs-x0agqPNk",
+      "reason": "미등록 채널",
+      "channel_id": "UCX2l90sNjfgS8OlJHp0kBiA",
+      "channel": "RED STAGE",
+      "source": "api",
+      "title": "[RED STAGE] 오디션 종합반 | kiiikiii - POP OFF POP OFF (cover.)",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "qx1hIOVOx2E",
+      "reason": "미등록 채널",
+      "channel_id": "UCwnshNkKPebpxs2RtManmRw",
+      "channel": "K랭킹",
+      "source": "api",
+      "title": "izna·KiiiKiii·I.O.I MAMA, 의상과 곡 분위기가 확 바뀐 합동 무대 | izna X KiiiKiii X I.O.I #Shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "DP8_n5F1iKo",
+      "reason": "미등록 채널",
+      "channel_id": "UC7bDjvuKOs4LOKu2pn-tcmw",
+      "channel": "민트초코⭐️",
+      "source": "api",
+      "title": "2026 Gayo Daejeon ⭐️ Rough #Rescene #Meovv #Hearts2Hearts #KiiiKiii #kpop #shorts",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "y4gYo-vHAL4",
+      "reason": "미등록 채널",
+      "channel_id": "UCSoJ28evJGaQA5yQxcX2KNA",
+      "channel": "수니그룹 [FULL VER]",
+      "source": "api",
+      "title": "KiiiKiii (키키)  'Pop Off Pop Off' (4K) | SOONIGROUP l cover",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "GNx6K3M1xz0",
+      "reason": "미등록 채널",
+      "channel_id": "UCDdtq91zPKK6urACRvsX4Mg",
+      "channel": "딩가딩가 스튜디오 DGDG Studio",
+      "source": "api",
+      "title": "KiiiKiii(키키) 'Pop Off Pop Off'🔥 딩가딩가 KPOP Random Dance Cover @DDP 엔터테크",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "tpj2w9sRYjQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCfJi97n3Aj9Aj2fOpj-nQxg",
+      "channel": "curryriceカレー",
+      "source": "api",
+      "title": "261025 Genie cover by KiiiKiii Jiyu #kiiikiii #jiyu",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "OBcvfQ8kyzo",
+      "reason": "미등록 채널",
+      "channel_id": "UCO6AsUtwz1D1CbOJMsaLs_w",
+      "channel": "LeeSu_USM",
+      "source": "api",
+      "title": "[4K FANCAM]이현 - KiiiKiii(키키) - Pop Off Pop Off 댄스커버 Dance Cover 261020 SPARKY 버스킹 @신촌",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "kVJ4xOgSkpQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "[4K | Kpop in PUBLIC] Yuki focus @KILLERCREWHK   ,  'Pop Off Pop Off' KiiiKiii 키키 Cover",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "AePPg0MVjuQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "[4K | Kpop in PUBLIC] Queenie focus,  'Pop Off Pop Off' KiiiKiii 키키 Cover",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "FwHXj_vKYSA",
+      "reason": "미등록 채널",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "source": "api",
+      "title": "카이 KiiiKiii 키키 'Pop Off Pop Off' 쇼츠 (20260928) #스파키 #SPARKY #KPOP IN PUBLIC @홍대 #쭌자카",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "EG3u3FCYv_I",
+      "reason": "미등록 채널",
+      "channel_id": "UCgZlBRLRB1-0l-qL9BkecLQ",
+      "channel": "ARTBEAT",
+      "source": "api",
+      "title": "#백서윤 #오디션중 'KiiiKiii - Pop Off Pop Off' Dance Cover #SeoYoon",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "tBn5dUGxAQ0",
+      "reason": "미등록 채널",
+      "channel_id": "UCNuvMSluLogD3-7RTBBDjGw",
+      "channel": "오프 영상업로드YCH",
+      "source": "api",
+      "title": "혜성(원곡 : 윤하) 듀엣 스페셜 무대 - 키키(KiiiKiii) 지유, 트레저(TREASURE) 지훈 2026 더팩트 뮤직 어워즈(2026 TMA) [260919]",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "BXfZg-nYSZ4",
+      "reason": "미등록 채널",
+      "channel_id": "UC1itLZvXw4UQeRigIA2EVBw",
+      "channel": "트레저필름",
+      "source": "api",
+      "title": "2026 TMA 더팩트 뮤직 어워즈 collab stage  |  kiiikiii 지유 + treasure 지훈  |  혜성(by 윤하)",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "y-Z2EB3Hx1g",
+      "reason": "미등록 채널",
+      "channel_id": "UCzxEIeVezo0avxNiegKK5VA",
+      "channel": "케미새",
+      "source": "api",
+      "title": "직관 분위기 너무 좋았다는 KiiiKiii의 LCK 결승 무대",
+      "held_at": "2026-12-28T10:42:02Z"
+    },
+    {
+      "video_id": "wMcjA4-nmzU",
+      "reason": "미등록 채널",
+      "channel_id": "UCkWKdCu1P23VqiIwNvg0_hQ",
+      "channel": "ㅎㅎㅈㅇ",
+      "source": "api",
+      "title": "[2K] 키키 (KiiiKiii) - Pop Off Pop Off 무대 믹스 (STAGE MIX)(It's Live Audio🎧)☀️🩵",
+      "held_at": "2026-12-28T10:42:02Z"
     }
   ]
 }
