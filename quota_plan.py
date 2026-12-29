@@ -28,8 +28,9 @@ JOBS = {
     "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
     "backfill": {"runs_per_day": 1, "budget": 1200, "detail": 0, "workflow": "update-videos"},
     # New uploads before old history: two group channels plus the Berriz
-    # operator on every second tick cost three playlist reads per run (measured
-    # cadence: about 40 runs a day, not the 144 a five-minute cron would suggest).
+    # operator on every second tick cost three playlist reads per run, plus one
+    # videos.list that also refreshes the live banner (measured cadence: about 40
+    # runs a day, not the 144 a five-minute cron would suggest).
     "fast_uploads": {"runs_per_day": 40, "budget": 6, "detail": 0, "workflow": "auto-sync"},
     # Channels whose RSS feed answered 503, read through the uploads playlist
     # instead. One unit per channel, at most once an hour.

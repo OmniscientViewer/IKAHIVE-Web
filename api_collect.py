@@ -31,6 +31,7 @@ from pathlib import Path
 
 import channel_registry
 import collector_queries
+import identity
 import quarantine
 from api_records import build_api_record, build_berriz_record
 from berriz_source import is_berriz_title, is_operator_channel
@@ -62,6 +63,15 @@ YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
 CATALOG_PATH = ROOT / "catalog.json"
 CHANNELS_PATH = ROOT / "data" / "youtube-channels.json"
 CURSOR_PATH = ROOT / "data" / "collector-cursor.json"
+ON_AIR_PATH = ROOT / "data" / "on-air.json"
+
+# The two group channels the live banner watches. Mirrors the map in
+# ``app/api/on-air/route.ts``; ``test_on_air_state.py`` fails when they drift.
+ON_AIR_CHANNEL_IDS = ("UC-Fnix71vRP64WXeo0ikd0Q", "UCaHwGJXFb28TekZMf7iFg5Q")
+ON_AIR_HANDLES = ("@ivestarship", "@kiiikiii_starship")
+# A broadcast confirmed longer ago than this stops counting: a stream that ended
+# while the collector was idle must not stay "live" in the banner.
+ON_AIR_TTL_SECONDS = 45 * 60
 
 QUERY_MATRIX = collector_queries.QUERY_MATRIX
 
@@ -122,7 +132,10 @@ def iso_now() -> str:
 FAN_GROUPS_PATH = ROOT / "data" / "fan-channel-groups.json"
 # Holds whose only reason was that nobody had reviewed the channel. Anything else
 # (a re-upload, a live, an impostor) keeps its hold even after registration.
-REQUEUE_REASONS = frozenset({"미등록 채널"})
+# Holds that only say "nobody had reviewed this channel yet", plus the fan holds
+# whose title did not prove the group: a later rule (member surface, chapters) can
+# make those provable, and only then is the id re-submitted.
+REQUEUE_REASONS = frozenset({"미등록 채널", "fan-title-unproven"})
 
 
 def fan_group(channel_id: str) -> str | None:
@@ -162,6 +175,52 @@ def pick_fan_channels(ids: list[str], checked: dict, per_run: int,
     return picked
 
 
+def write_on_air(items, *, seen=(), path: Path = ON_AIR_PATH, now: float | None = None) -> int:
+    """Keep the live banner's state from what the collector already read.
+
+    ``app/api/on-air/route.ts`` used to call the Data API once a minute per site
+    visitor, which is several thousand units a day and none of them in
+    ``quota_plan.py``. The sweep holds the same items, so the banner reads this
+    file instead: a broadcast stays listed only while a later sweep confirms it,
+    and an ended stream leaves at once when ``seen`` says YouTube answered for it.
+    """
+    stamp = time.time() if now is None else now
+    payload = load_json(path, {}) or {}
+    kept = {str(item.get("id")): item for item in payload.get("items") or []
+            if isinstance(item, dict) and item.get("id")}
+    confirmed = {str(key): value for key, value in (payload.get("confirmed") or {}).items()}
+    for video_id in seen:
+        # YouTube answered for this id and no longer calls it live.
+        kept.pop(str(video_id), None)
+        confirmed.pop(str(video_id), None)
+    for item in (items.values() if isinstance(items, dict) else items) or []:
+        video_id = str((item or {}).get("id") or "")
+        live = (item or {}).get("liveStreamingDetails") or {}
+        if not video_id or not live:
+            continue
+        if live.get("actualEndTime"):
+            kept.pop(video_id, None)
+            confirmed.pop(video_id, None)
+            continue
+        kept[video_id] = item
+        confirmed[video_id] = stamp
+    stale = [video_id for video_id, at in confirmed.items()
+             if stamp - float(at or 0) > ON_AIR_TTL_SECONDS]
+    for video_id in stale:
+        kept.pop(video_id, None)
+        confirmed.pop(video_id, None)
+    merged = {
+        "note": "Live state of the group channels, written by the collector sweep.",
+        "generated_at": iso_now(),
+        "checked": int(stamp * 1000),
+        "channels": list(ON_AIR_CHANNEL_IDS),
+        "items": list(kept.values()),
+        "confirmed": confirmed,
+    }
+    save_json(path, merged)
+    return len(kept)
+
+
 class Collector:
     def __init__(self, client: Client, dry_run: bool = False):
         self.client = client
@@ -177,6 +236,7 @@ class Collector:
         self.added: list[dict] = []
         self.added_contents: list[dict] = []
         self.added_videos: list[dict] = []
+        self.on_air_ids: list[str] = []
 
     def _discovery_allowed(self) -> bool:
         return self.client.remaining >= COST["search"] + DETAILS_RESERVE_UNITS
@@ -248,6 +308,9 @@ class Collector:
             items = payload.get("items") or []
             for item in items:
                 self.add_candidate(candidate_from_playlist_item(item))
+            newest = ((items[0] or {}).get("contentDetails") or {}).get("videoId") if items else None
+            if newest and handle in ON_AIR_HANDLES:
+                self.on_air_ids.append(str(newest))
             outcomes[handle] = "checked"
             print(f"uploads {handle}: items {len(items)} new_ids {self.stats['new_ids']}")
         if not self.dry_run:
@@ -323,9 +386,16 @@ class Collector:
         for item in queue.get("items") or []:
             if not isinstance(item, dict) or not item.get("video_id"):
                 continue
-            if not channel_registry.is_fan(item.get("channel_id")):
+            reason = str(item.get("reason") or "")
+            if reason not in REQUEUE_REASONS:
                 continue
-            if str(item.get("reason") or "") not in REQUEUE_REASONS:
+            channel_id = str(item.get("channel_id") or "").strip()
+            if not channel_registry.is_publishable(channel_id):
+                continue
+            if reason == "fan-title-unproven" and not identity.verify(
+                str(item.get("title") or ""), "", str(item.get("channel") or "")
+            ).ok:
+                # Still somebody else's clip: it stays held instead of spending a unit.
                 continue
             self.add_candidate({"video_id": str(item["video_id"])})
             settled.append(str(item["video_id"]))
@@ -334,6 +404,27 @@ class Collector:
                 break
         self.requeued = settled
         return seeded
+
+    def refresh_on_air(self) -> int:
+        """One videos.list for the newest upload of each watched channel.
+
+        Inside the uploads sweep the ids are already known, so the state costs a
+        single unit per run instead of one call per visitor.
+        """
+        ids = [video_id for video_id in dict.fromkeys(self.on_air_ids) if video_id]
+        if not ids:
+            return 0
+        try:
+            details = self.client.video_details(ids)
+        except BudgetError as error:
+            print(f"on-air refresh skipped (budget): {error}")
+            return 0
+        except ApiError as error:
+            print(f"on-air refresh skipped: {error}")
+            return 0
+        if self.dry_run:
+            return 0
+        return write_on_air(details, seen=ids, path=ON_AIR_PATH)
 
     def history_targets(self, picked: list[str], count: int = 1) -> list[str]:
         """The crews whose history page is due: oldest history read first."""
@@ -523,10 +614,14 @@ class Collector:
             if event_only:
                 raise
             print(f"details error: {error}")
+        if details and not self.dry_run:
+            write_on_air(details)
+        examined: set[str] = set()
         for video_id, candidate in self.candidates.items():
             item = details.get(video_id)
             if item is None:
                 continue
+            examined.add(video_id)
             # An upcoming or still-running live has no final duration yet. It
             # waits for the RSS path; a finished live replay and every ordinary
             # upload (including operator Berriz) use the same record builder.
@@ -558,15 +653,17 @@ class Collector:
                 self.prints.add(fingerprint)
             print(f"add {destination} {record['video_id']} {record['date']} {record['channel']} | {record['title'][:70]}")
         self.stats["added"] = len(self.added)
+        if getattr(self, "requeued", None):
+            # Every re-submitted id YouTube answered for has been looked at:
+            # published rows are archived, refused ones were held again with
+            # their own reason. Releasing here keeps a refused id from being
+            # re-submitted and re-read on every future run.
+            quarantine.release([video_id for video_id in self.requeued if video_id in examined])
+            self.requeued = [video_id for video_id in self.requeued if video_id not in examined]
         if self.dry_run or not self.added:
             return 0
         prepend_records(CONTENTS_PATH, self.added_contents)
         prepend_records(VIDEOS_PATH, self.added_videos)
-        if getattr(self, "requeued", None):
-            # Every re-submitted id was looked at: published rows are archived,
-            # refused ones were held again with their own reason.
-            quarantine.release(self.requeued)
-            self.requeued = []
         rebuild_catalog()
         return len(self.added)
 
@@ -616,6 +713,7 @@ def main(argv=None) -> int:
             handles = tuple(h.strip() for h in (args.handles or "").split(",") if h.strip())
             pool = {"all": UPLOAD_HANDLES, "official": OFFICIAL_HANDLES, "external": EXTERNAL_HANDLES}
             collector.channel_uploads(handles or pool[args.pool], per_channel=args.per_channel)
+            collector.refresh_on_air()
         if args.fan_requeue:
             print(json.dumps({"fan_requeue": collector.requeue_fan_holds(limit=args.fan_requeue_limit or None)},
                              ensure_ascii=False))

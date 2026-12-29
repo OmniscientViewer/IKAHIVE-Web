@@ -84,7 +84,7 @@ archive() {
   python3 -c 'from unified import rebuild_catalog; rebuild_catalog()'
   python3 shorts_original.py --apply > /dev/null || echo "::warning::Shorts original links deferred"
   python scripts/refresh_uploader_map.py
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/shorts-originals.json
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/shorts-originals.json data/on-air.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     if push_main; then
