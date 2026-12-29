@@ -72,10 +72,19 @@ EDIT = re.compile(
 )
 
 # 라방 is the fan word for a fan's own live broadcast, so it is a hard stop on
-# its own. Broadcaster stages never use it.
+# its own, and so is any wording that says the clip is a live replay.
 LIVE_CLIP = re.compile(
-    r"라방|라이브\s*(?:다시보기|풀버전|전체)|다시보기\s*클립|full\s*live|풀\s*라이브|"
-    r"live\s*(?:replay|full\s*stream)|방송\s*다시보기",
+    r"라방|다시보기\s*클립|방송\s*다시보기|라이브\s*다시보기|live\s*(?:replay|re-?upload)",
+    re.IGNORECASE,
+)
+# "풀 라이브" and "라이브 전체" describe a full recording, which is a concert or a
+# stage as often as it is a live broadcast, so they only block together with a
+# platform that actually carries live streams. A concert fancam titled
+# ``IVE LIVE 4K`` is stage footage, not a fan's 라방.
+FULL_LIVE = re.compile(r"풀\s*라이브|full\s*live|라이브\s*전체", re.IGNORECASE)
+LIVE_PLATFORM = re.compile(
+    r"유튜브|youtube|치지직|soop|아프리카|afreeca|twitch|트위치|인스타|instagram|틱톡|tiktok|"
+    r"라이브\s*방송|live\s*stream",
     re.IGNORECASE,
 )
 
@@ -129,7 +138,8 @@ def inspect(title: str, live: dict | None = None, description: str = "") -> Deci
     """Publish, or hold with a reason, plus the kind and group of the upload."""
     if live and (live.get("actualStartTime") or live.get("scheduledStartTime")):
         return Decision(False, "fan-live")
-    if LIVE_CLIP.search(f"{title or ''}\n{description or ''}"):
+    text = f"{title or ''}\n{description or ''}"
+    if LIVE_CLIP.search(text) or (FULL_LIVE.search(text) and LIVE_PLATFORM.search(text)):
         return Decision(False, "fan-live-clip")
     group = relevance(title)
     if not group:

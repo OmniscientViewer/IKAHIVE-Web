@@ -1,0 +1,75 @@
+name: Fan requeue
+
+# One-off, manual. When a fan crew is registered, the uploads a collector already
+# met are held in data/quarantine.json because nobody knew the channel. Reading
+# their details costs one unit per fifty ids, so the whole backlog settles for a
+# dozen units - inside the 700 unit margin the daily plan keeps free - instead of
+# waiting for the rotation to come round. Nothing here runs on a schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "Data API units for this run (one unit settles 50 held ids)"
+        default: "20"
+      limit:
+        description: "Maximum held ids to settle (empty = whole backlog)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fan-requeue
+  cancel-in-progress: false
+
+jobs:
+  requeue:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Verify the daily quota plan still fits the free tier
+        run: python quota_plan.py --check
+
+      - name: Settle the holds of the registered fan crews
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          BUDGET: ${{ inputs.budget }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=(--fan-requeue --budget "$BUDGET")
+          if [[ -n "$LIMIT" ]]; then args+=(--fan-requeue-limit "$LIMIT"); fi
+          python api_collect.py "${args[@]}"
+
+      - name: Commit and push if the archive changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contents.json videos.json youtube_lives.json catalog.json notices.json data/release-notes.json data/quarantine.json data/identity-review.json data/uploader-map.json data/collector-cursor.json
+          if git diff --cached --quiet; then
+            echo "No released holds."
+            exit 0
+          fi
+          git commit -m "Publish fan uploads held before their channel was reviewed"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main
+          done
+          echo "Push failed after three attempts."
+          exit 1
+
+      - name: Publish verified data independently of the web build
+        if: always() && !cancelled()
+        run: bash scripts/publish_content_feed.sh

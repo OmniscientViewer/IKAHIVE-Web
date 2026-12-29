@@ -31,6 +31,7 @@ from pathlib import Path
 
 import channel_registry
 import collector_queries
+import quarantine
 from api_records import build_api_record, build_berriz_record
 from berriz_source import is_berriz_title, is_operator_channel
 from collect_external import (
@@ -104,6 +105,49 @@ def save_json(path: Path, payload) -> None:
 
 def iso_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+FAN_GROUPS_PATH = ROOT / "data" / "fan-channel-groups.json"
+# Holds whose only reason was that nobody had reviewed the channel. Anything else
+# (a re-upload, a live, an impostor) keeps its hold even after registration.
+REQUEUE_REASONS = frozenset({"미등록 채널"})
+
+
+def fan_group(channel_id: str) -> str | None:
+    """The group a fan crew films, from the review that registered it."""
+    groups = load_json(FAN_GROUPS_PATH, {})
+    entry = groups.get(channel_id) if isinstance(groups, dict) else None
+    return entry if isinstance(entry, str) and entry else None
+
+
+def pick_fan_channels(ids: list[str], checked: dict, per_run: int,
+                      group_of=lambda key: None, recent_groups=()) -> list[str]:
+    """Least-recently-read crews first, alternating groups while they are behind.
+
+    ``checked`` is the waterline (channel id -> ISO stamp). A crew never read sorts
+    before any crew read once, so a newly registered channel is seen on the next
+    run instead of waiting for the index to come round.
+    """
+    limit = max(0, min(int(per_run), len(ids)))
+    if not limit:
+        return []
+    roster = list(dict.fromkeys(ids))
+    waiting = sorted(roster, key=lambda key: (str(checked.get(key) or ""), key))
+    picked: list[str] = []
+    while waiting and len(picked) < limit:
+        if not picked:
+            picked.append(waiting.pop(0))
+            continue
+        # Prefer a group that has had fewer reads in the recent history, but only
+        # among the crews at the waterline: fairness never jumps the queue.
+        depth = min(3, len(waiting))
+        head = waiting[:depth]
+        counts = {group: sum(1 for item in recent_groups if item == group)
+                  for group in {group_of(key) or "" for key in head}}
+        best = min(head, key=lambda key: (counts.get(group_of(key) or "", 0), str(checked.get(key) or ""), key))
+        waiting.remove(best)
+        picked.append(best)
+    return picked
 
 
 class Collector:
@@ -199,19 +243,23 @@ class Collector:
         return outcomes
 
     def fan_uploads(self, per_run: int = 2, per_channel: int = 5, min_interval: int = 25) -> dict:
-        """Read a rotating slice of the fan crews' uploads playlists.
+        """Read the fan crews whose turn came last, newest uploads first.
 
-        Two channels per run keeps the whole rotation inside one day of the
-        planned fan budget; ``min_interval`` stops a five-minute schedule from
-        spending it in an hour.
+        The roster is far larger than the three units a run is allowed, so the
+        slice is chosen by a waterline (``fan_checked`` in the cursor) instead of
+        a blind index: the crews waiting longest are read first, and inside that
+        order the group with fewer recent reads wins, so a long IVE tail can never
+        starve the KiiiKiii crews. ``min_interval`` stops a five-minute schedule
+        from spending the daily budget in an hour.
         """
         cursor = load_json(CURSOR_PATH, {})
         if min_interval and not self._interval_elapsed(cursor.get("fan_at"), min_interval):
             print(f"fan uploads skipped: last run was under {min_interval} minutes ago")
             return {}
         ids = list(channel_registry.FAN_CHANNELS)
-        start = int(cursor.get("fan_index") or 0) % len(ids)
-        picked = [ids[(start + offset) % len(ids)] for offset in range(min(per_run, len(ids)))]
+        checked = cursor.get("fan_checked") if isinstance(cursor.get("fan_checked"), dict) else {}
+        recent_groups = cursor.get("fan_recent_groups") if isinstance(cursor.get("fan_recent_groups"), list) else []
+        picked = pick_fan_channels(ids, checked, per_run, fan_group, recent_groups)
         outcomes: dict[str, str] = {}
         for channel_id in picked:
             label = channel_registry.FAN_CHANNELS[channel_id]
@@ -233,13 +281,58 @@ class Collector:
             print(f"fan uploads {label}: items {len(items)} new_ids {self.stats['new_ids']}")
         # The third planned unit: one older page, so history fills while the
         # newest uploads keep arriving. A stop here is not a run failure.
-        history = self.fan_history(channels=picked[:1], pages=1, per_page=50)
+        history = self.fan_history(channels=self.history_targets(picked), pages=1, per_page=50)
         outcomes.update({f"history:{key}": value for key, value in history.items()})
         if not self.dry_run:
-            cursor.update({"fan_index": (start + len(picked)) % len(ids), "fan_at": iso_now(),
-                           "fan_total": len(ids)})
+            cursor = load_json(CURSOR_PATH, {})  # fan_history just wrote its own keys
+            checked = cursor.get("fan_checked") if isinstance(cursor.get("fan_checked"), dict) else checked
+            recent_groups = cursor.get("fan_recent_groups") if isinstance(cursor.get("fan_recent_groups"), list) else recent_groups
+            stamp = iso_now()
+            for channel_id in picked:
+                if outcomes.get(channel_id) == "checked":
+                    checked[channel_id] = stamp
+            groups = recent_groups + [fan_group(channel_id) or "" for channel_id in picked]
+            cursor.update({"fan_checked": checked, "fan_recent_groups": groups[-6:],
+                           "fan_at": stamp, "fan_total": len(ids)})
             save_json(CURSOR_PATH, cursor)
         return outcomes
+
+    def requeue_fan_holds(self, limit: int | None = None) -> int:
+        """Re-submit uploads held only because their channel was unknown.
+
+        A crew registered by ``scripts/verify_fan_channels.py`` already had its
+        uploads met by a collector; they wait in ``data/quarantine.json``. Reading
+        their details is one unit per fifty ids, so the whole backlog is settled
+        for a dozen units instead of waiting for the rotation to come round.
+        """
+        queue = quarantine.load()
+        settled: list[str] = []
+        seeded = 0
+        for item in queue.get("items") or []:
+            if not isinstance(item, dict) or not item.get("video_id"):
+                continue
+            if not channel_registry.is_fan(item.get("channel_id")):
+                continue
+            if str(item.get("reason") or "") not in REQUEUE_REASONS:
+                continue
+            self.add_candidate({"video_id": str(item["video_id"])})
+            settled.append(str(item["video_id"]))
+            seeded += 1
+            if limit and seeded >= limit:
+                break
+        self.requeued = settled
+        return seeded
+
+    def history_targets(self, picked: list[str], count: int = 1) -> list[str]:
+        """The crews whose history page is due: oldest history read first."""
+        cursor = load_json(CURSOR_PATH, {})
+        at = cursor.get("fan_history_at") if isinstance(cursor.get("fan_history_at"), dict) else {}
+        roster = [key for key in channel_registry.FAN_CHANNELS]
+        ordered = sorted(roster, key=lambda key: (str(at.get(key) or ""), str(cursor.get("fan_history", {}).get(key) or ""), key))
+        # A crew read for its newest uploads this run is already touched; its
+        # history page waits so one run never spends two units on one channel.
+        ordered = [key for key in ordered if key not in picked] or ordered
+        return ordered[:count]
 
     def fan_history(self, channels=None, pages: int = 1, per_page: int = 50) -> dict:
         """Walk older pages of the fan crews' uploads playlists, a page at a time.
@@ -280,6 +373,10 @@ class Collector:
                     break
             if outcomes.get(channel_id) == "budget":
                 break
+            stamp = iso_now()
+            at = cursor.get("fan_history_at") if isinstance(cursor.get("fan_history_at"), dict) else {}
+            at[channel_id] = stamp
+            cursor["fan_history_at"] = at
             if token:
                 state[channel_id] = token
             else:
@@ -453,6 +550,11 @@ class Collector:
             return 0
         prepend_records(CONTENTS_PATH, self.added_contents)
         prepend_records(VIDEOS_PATH, self.added_videos)
+        if getattr(self, "requeued", None):
+            # Every re-submitted id was looked at: published rows are archived,
+            # refused ones were held again with their own reason.
+            quarantine.release(self.requeued)
+            self.requeued = []
         rebuild_catalog()
         return len(self.added)
 
@@ -462,6 +564,10 @@ def main(argv=None) -> int:
     parser.add_argument("--uploads", action="store_true", help="scan official channel uploads")
     parser.add_argument("--fan-uploads", action="store_true", help="scan the fan crews' uploads")
     parser.add_argument("--fan-per-run", type=int, default=2, help="fan channels per run")
+    parser.add_argument("--fan-requeue", action="store_true",
+                        help="re-submit uploads held only because their fan channel was unknown")
+    parser.add_argument("--fan-requeue-limit", type=int, default=0,
+                        help="settle at most N held ids this run (0 = whole backlog)")
     parser.add_argument("--fan-backfill", action="store_true",
                         help="walk older pages of every fan crew's uploads")
     parser.add_argument("--fan-pages", type=int, default=1, help="history pages per fan channel")
@@ -491,9 +597,13 @@ def main(argv=None) -> int:
     client = Client(key, budget=args.budget)
     collector = Collector(client, dry_run=args.dry_run)
     try:
-        if args.uploads or not (args.search or args.backfill or args.fan_uploads or args.fan_backfill):
+        if args.uploads or not (args.search or args.backfill or args.fan_uploads
+                               or args.fan_backfill or args.fan_requeue):
             handles = tuple(h.strip() for h in (args.handles or "").split(",") if h.strip())
             collector.channel_uploads(handles or OFFICIAL_HANDLES, per_channel=args.per_channel)
+        if args.fan_requeue:
+            print(json.dumps({"fan_requeue": collector.requeue_fan_holds(limit=args.fan_requeue_limit or None)},
+                             ensure_ascii=False))
         if args.fan_uploads:
             collector.fan_uploads(per_run=args.fan_per_run, per_channel=args.per_channel,
                                   min_interval=args.min_interval)
