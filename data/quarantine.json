@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T12:37:18Z",
-  "count": 2188,
+  "updated_at": "2026-12-29T13:38:15Z",
+  "count": 2226,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -2760,15 +2760,6 @@
       "held_at": "2026-12-29T12:05:15Z"
     },
     {
-      "video_id": "96x0xtfnH3c",
-      "reason": "미등록 채널",
-      "channel_id": "UCQy43u8jHqBOhTpG09CU0qg",
-      "channel": "Feles_LEESOL",
-      "source": "api",
-      "title": "[4K] 261225 키키 이솔 KiiiKiii LEESOL 'Sweet Sour + 404 (New Era)' [2026 SBS 가요대전 30th] 직캠",
-      "held_at": "2026-12-29T07:43:44Z"
-    },
-    {
       "video_id": "9BTfYdih0h0",
       "reason": "미등록 채널",
       "channel_id": "UC7ISzX7fyQCqkEytNJ3mMHw",
@@ -5056,15 +5047,6 @@
       "held_at": "2026-12-29T12:05:14Z"
     },
     {
-      "video_id": "IV_gZF1ensU",
-      "reason": "미등록 채널",
-      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
-      "channel": "Solberry",
-      "source": "api",
-      "title": "[4K] 261225 KiiiKiii LEESOL 키키 이솔 SBS GAYO DAEJEON 가요대전 fancam 직캠",
-      "held_at": "2026-12-29T07:43:43Z"
-    },
-    {
       "video_id": "IYMzUeoTv0o",
       "reason": "미등록 채널",
       "channel_id": "UCafclt2b5lt6poW44TvNktg",
@@ -5371,15 +5353,6 @@
       "source": "api",
       "title": "Dear Cupid, i want Wonyoung! 🔥 #jangwonyoung #wonyoung #ive #shorts #viral",
       "held_at": "2026-12-29T12:05:01Z"
-    },
-    {
-      "video_id": "K5_NO8Pg18o",
-      "reason": "미등록 채널",
-      "channel_id": "UCCdK9PO828ZQQMK1FiLn5hw",
-      "channel": "Lee.",
-      "source": "api",
-      "title": "[4K] 261225 GAYO DAEJEON 30TH \"Sweet Sour x 404 (New Era)\" 키키 이솔 KiiiKiii LEESOL FOCUS FANCAM",
-      "held_at": "2026-12-28T19:39:08Z"
     },
     {
       "video_id": "K7dGLzO7A0g",
@@ -18003,78 +17976,6 @@
       "held_at": "2026-12-29T12:37:01Z"
     },
     {
-      "video_id": "mUuRW57gphQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCUMhzqhcdRogsyASvZIltbw",
-      "channel": "노올JA_A",
-      "source": "api",
-      "title": "AI가 프레임 단위로 분석한 키키 [404 (New Era)] 칼군무 일치율 #키키 #KiiiKiii #404NewEra #뮤직뱅크 #칼군무 #군무분석 #shorts",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "oDZlwzbCksY",
-      "reason": "미등록 채널",
-      "channel_id": "UCE0fOfpDiRcge5j5EBIfH1Q",
-      "channel": "K-vibe Archive",
-      "source": "api",
-      "title": "Bo Peep Bo Peep🐈🤍 #지유 #JIYU #KiiiKiii #키키",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "tdLLpbBo7Vw",
-      "reason": "미등록 채널",
-      "channel_id": "UCo463WF0Z9rn1WoOd-v6-sw",
-      "channel": "justsome빠돌이",
-      "source": "api",
-      "title": "Short hair TMI + cute friendship feat. IZNA SARANG + KIIIKIII JIYU",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "EZ0Tr7aN_g8",
-      "reason": "미등록 채널",
-      "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
-      "channel": "덕질포착",
-      "source": "api",
-      "title": "키키 지유 SWEET SOUR 직캠, 프릴 원피스에 리본 부츠 미쳤다 #KiiiKiii #키키 #지유 #JIYU #SBS가요대전 #직캠 #shorts",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "LdI2Zbr8pYU",
-      "reason": "fan-title-unproven",
-      "channel_id": "UC867DLFVkjshrricN8oI1mg",
-      "channel": "Bliss",
-      "source": "api",
-      "title": "261227 🔫💥",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "N-HSyt6z4A8",
-      "reason": "fan-title-unproven",
-      "channel_id": "UC867DLFVkjshrricN8oI1mg",
-      "channel": "Bliss",
-      "source": "api",
-      "title": "261227 꼬리 조정해주는 사이🐇🤍🐈",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "ExkuUlxzgBk",
-      "reason": "미등록 채널",
-      "channel_id": "UCZuAchtmgc0v64qO0nwn6NA",
-      "channel": "룩캐치 | 아이돌 착장정보",
-      "source": "api",
-      "title": "키키 지유 블루 가디건 룩 정보 | BEIDELLI 멀린 펜던트 브이넥 가디건 #shorts",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "9mp2drkcoKk",
-      "reason": "미등록 채널",
-      "channel_id": "UCucnz6-B-Lsq7meyERwx8GQ",
-      "channel": "四七酱中字",
-      "source": "api",
-      "title": "JIYU差点摔倒 261227 #KiiiKiii #키키 #徐知裕 #지유 #JIYU #李修旻 #이솔 #LEESOL #李守彬 #수이 #SUI",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
       "video_id": "ohAXVectQLQ",
       "reason": "미등록 채널",
       "channel_id": "UC7UUnuj3wxbsYOGGW383iGw",
@@ -18084,30 +17985,12 @@
       "held_at": "2026-12-29T12:37:01Z"
     },
     {
-      "video_id": "YUuMhv2FStI",
-      "reason": "미등록 채널",
-      "channel_id": "UCHDJR0y-7AhJUO84wtR293A",
-      "channel": "지유로운 세상",
-      "source": "api",
-      "title": "[키키] 불닭을 향한 이솔의 짝사랑, 결국 결실을 맺었다",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
       "video_id": "7PA07jRBbsA",
       "reason": "팬 편집 (@kiiikiiimoments)",
       "channel_id": "UCpoX9EN5793JgFKtqllCqPA",
       "channel": "KiiiKiii MOMENTS",
       "source": "api",
       "title": "서로 표 몰아준 지유 수이ㅋㅋ",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "FcKbOAs3qxc",
-      "reason": "미등록 채널",
-      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
-      "channel": "Rock Music",
-      "source": "api",
-      "title": "KiiiKiii 키키 2026 SBS 가요대전 'SWEET SOUR + 404 (New Era)'",
       "held_at": "2026-12-29T12:37:01Z"
     },
     {
@@ -18324,15 +18207,6 @@
       "channel": "팝클, PopClicker",
       "source": "api",
       "title": "KiiiKiii (키키) - Pop Off Pop Off (팝 오프 팝 오프) | PopClicker #Shorts",
-      "held_at": "2026-12-29T12:37:03Z"
-    },
-    {
-      "video_id": "yHLifB3A1k4",
-      "reason": "미등록 채널",
-      "channel_id": "UCCLitR0rhCeMRajYQ9csKdQ",
-      "channel": "WONA K-POP ES",
-      "source": "api",
-      "title": "KiiiKiii: ¡Debutaron en 2025… y su «404» fue Nº1 en Corea! 🔥 #Shorts",
       "held_at": "2026-12-29T12:37:03Z"
     },
     {
@@ -20795,6 +20669,474 @@
       "source": "api",
       "title": "2026 MBC 가요대제전 37팀 라인업 1편 | 차달남 #shorts",
       "held_at": "2026-12-29T12:37:18Z"
+    },
+    {
+      "video_id": "mUuRW57gphQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCUMhzqhcdRogsyASvZIltbw",
+      "channel": "노올JA_A",
+      "source": "api",
+      "title": "AI가 프레임 단위로 분석한 키키 [404 (New Era)] 칼군무 일치율 #키키 #KiiiKiii #404NewEra #뮤직뱅크 #칼군무 #군무분석 #shorts",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "nGgRUarYD2k",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+      "channel": "MAO CLUB 🐶💙",
+      "source": "api",
+      "title": "ขวานธอร์เกือบใหญ่เท่าตัว! น้องจียู คิคิ กับน้องลีโซล 🔨⚡ #shorts",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "XHncn4w7iRM",
+      "reason": "미등록 채널",
+      "channel_id": "UCvtXR17wqv8GOrRJKAtx7SA",
+      "channel": "pawpawhaerinৎ",
+      "source": "api",
+      "title": "Ahhh almost almost🥀✌️ | #kiiikiii #album #kpop #almost #kya #jiyu #leesol #sui #haum",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "oUhHo3JOzQ8",
+      "reason": "미등록 채널",
+      "channel_id": "UCxOfof_gK66QKjCqfvHaurQ",
+      "channel": "ケーポ沼",
+      "source": "api",
+      "title": "この低音、生歌！？生バンドで歌うKiiiKiii「404 (New Era)」をガチ採点したら何点？🔥 | KiiiKiii",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "uWbRQMdppNA",
+      "reason": "미등록 채널",
+      "channel_id": "UCy9U3fvyKFOb0H0SXQKxTTg",
+      "channel": "Fia",
+      "source": "api",
+      "title": "cool title #jiyu #kiiikiii #antiracism #comment",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "oDZlwzbCksY",
+      "reason": "미등록 채널",
+      "channel_id": "UCE0fOfpDiRcge5j5EBIfH1Q",
+      "channel": "K-vibe Archive",
+      "source": "api",
+      "title": "Bo Peep Bo Peep🐈🤍 #지유 #JIYU #KiiiKiii #키키",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "UPR14TtGSV8",
+      "reason": "미등록 채널",
+      "channel_id": "UCMVZHgaj_xOhh1V5Bwe8TDg",
+      "channel": "LyoraGadis_MilkStarLy",
+      "source": "api",
+      "title": "Jiyu my bias 💞😀✨ | #Jiyu #Kiiikiii #masukberandayoutube #fypシ゚viral #fypシ #semogarame #rameindong",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "45UF7xq6UKI",
+      "reason": "미등록 채널",
+      "channel_id": "UCIf2wFUTNLRJq4HaMGntKig",
+      "channel": "Kya4ever",
+      "source": "api",
+      "title": "They are so peak #trending #blowup #kiiikiii #haum #jiyu #kya #leesol #sui #viral #fyp #katseye",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "yHLifB3A1k4",
+      "reason": "미등록 채널",
+      "channel_id": "UCCLitR0rhCeMRajYQ9csKdQ",
+      "channel": "WONA K-POP ES",
+      "source": "api",
+      "title": "KiiiKiii: ¡Debutaron en 2025… y su «404» fue Nº1 en Corea! 🔥 #Shorts",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "tdLLpbBo7Vw",
+      "reason": "미등록 채널",
+      "channel_id": "UCo463WF0Z9rn1WoOd-v6-sw",
+      "channel": "justsome빠돌이",
+      "source": "api",
+      "title": "Short hair TMI + cute friendship feat. IZNA SARANG + KIIIKIII JIYU",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "bVN9geY_gwU",
+      "reason": "미등록 채널",
+      "channel_id": "UCrjqjZ_5xmQ3CE67lNFxMBw",
+      "channel": "ρเเҡค๒๏๏⋆",
+      "source": "api",
+      "title": "Sit down and stan us!! #vpop #kpop #popular #kiiikiii #sui #jiyu",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "gR5H3WBE-WY",
+      "reason": "미등록 채널",
+      "channel_id": "UCxZVUMeZW8ZZIN4jjZTJPMQ",
+      "channel": "K11K11",
+      "source": "api",
+      "title": "This took hours!! #style #jiyu #leesol #haum #sui #kya #kiiikiii #kpop",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "5muj9VXMzBY",
+      "reason": "미등록 채널",
+      "channel_id": "UCeUOr6NjLEMR6gvPYpcL1Iw",
+      "channel": "TapsExpress タップス・エクスプレス 탭스 익스프레스",
+      "source": "api",
+      "title": "Tapfuma Airways A350 Kiiikiii at TEIA TEIA의 타프푸마 항공  A350 키이키이 タプフマ航空 A350 きーきー #shorts",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "v-s26Hveo80",
+      "reason": "미등록 채널",
+      "channel_id": "UCxZVUMeZW8ZZIN4jjZTJPMQ",
+      "channel": "K11K11",
+      "source": "api",
+      "title": "Jiyu!!#kiiikiii  #style #jiyu",
+      "held_at": "2026-12-29T13:38:14Z"
+    },
+    {
+      "video_id": "vOk78qt_W1M",
+      "reason": "미등록 채널",
+      "channel_id": "UC4zxQY5aXuoZU44uQqKHuaQ",
+      "channel": "Maya_moonOFC",
+      "source": "api",
+      "title": "im not that inocent #kpop #fy #trend #kiiikiii #jiyu",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "W4Ihbq30pUU",
+      "reason": "미등록 채널",
+      "channel_id": "UChF4W4JW0rQpPptml4QoGOQ",
+      "channel": "<Cher1shroha>",
+      "source": "api",
+      "title": "The Beauty she is :3 #kpop #misskorea #kiiikiii #jiyu #trending #views #viral #kpopedit",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "vkTHscs9cNk",
+      "reason": "미등록 채널",
+      "channel_id": "UCMAkKCiJpvaqycWoxhl1c3A",
+      "channel": "Kii¡Kii¡xSiaa᭕",
+      "source": "api",
+      "title": "Jiyu has blue eyes...? (Im in my active era rn)",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "EZ0Tr7aN_g8",
+      "reason": "미등록 채널",
+      "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
+      "channel": "덕질포착",
+      "source": "api",
+      "title": "키키 지유 SWEET SOUR 직캠, 프릴 원피스에 리본 부츠 미쳤다 #KiiiKiii #키키 #지유 #JIYU #SBS가요대전 #직캠 #shorts",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "TuXuS3g4FNY",
+      "reason": "미등록 채널",
+      "channel_id": "UCfJi97n3Aj9Aj2fOpj-nQxg",
+      "channel": "curryriceカレー",
+      "source": "api",
+      "title": "[4K] 261218 KiiiKiii JIYU 키키 지유-404+Pop Off Pop Off(Y2K Ver.) | KBS 가요대축제 직캠",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "DSEZvcybol4",
+      "reason": "미등록 채널",
+      "channel_id": "UCHTPX4k1blzI8FPN7j6jjSQ",
+      "channel": "kpop up on",
+      "source": "api",
+      "title": "[4K] KiiiKiii (키키) JIYU (지유) - 'Pop Off Pop Off + Delulu + 404 (New Era)' @ AAA 2026 Full Stage Cam",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "Br7h0kepkKo",
+      "reason": "미등록 채널",
+      "channel_id": "UCfJi97n3Aj9Aj2fOpj-nQxg",
+      "channel": "curryriceカレー",
+      "source": "api",
+      "title": "[4K] 261206 KiiiKiii JIYU 키키 지유-Intro+Pop Off Pop Off | Asia Artist Awards in Kaohsiung AAA2026",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "cSZZlHJSSTo",
+      "reason": "미등록 채널",
+      "channel_id": "UCxii4-FUwZ3nNVmfVLmnYqw",
+      "channel": "ItsMeWeno.୧˚⛄",
+      "source": "api",
+      "title": "#KIIIKIII : i love my girliess || #jiyu #sui #haeum #leesol #kya",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "EuOC4hxZ5GE",
+      "reason": "미등록 채널",
+      "channel_id": "UCb9D2-lr71kbFELvDi02oPQ",
+      "channel": "୨ྀི💿յׁꪱׁᨮυ🫧ྀৎ",
+      "source": "api",
+      "title": "#JIYU::🧸ྀི𝓝𝓮𝔀 𝓿𝓲𝓭𝓮𝓸ྀི🪽#noflop🤞😳💜#jiyu#kiiikiii",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "PdTpknXKu3Q",
+      "reason": "미등록 채널",
+      "channel_id": "UC2eQx_m5nt9fbgcrE9vsPyw",
+      "channel": "Dahyun_Cream",
+      "source": "api",
+      "title": "#kiiikiii #jiyu #haum #kya #leesol #sui",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "sF-ng000jZ8",
+      "reason": "미등록 채널",
+      "channel_id": "UCuV13f6C7L4VQrfiXq_k9pg",
+      "channel": "mels ౨ৎ",
+      "source": "api",
+      "title": "✦ 𝖩𝗂𝗒𝗎 𝖾𝖽𝗂𝗍 — 𝖪𝗂𝗂𝗂𝖪𝗂𝗂𝗂.",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "Tq-USTB4pyk",
+      "reason": "미등록 채널",
+      "channel_id": "UC3WYBgLm6u7-J0KE1inxDmw",
+      "channel": "Ni-kiholic",
+      "source": "api",
+      "title": "if all the pics are iroha, i hate you #illit #iroha #jiyu #kiiikiii #fypシ",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "KmNpUGOrmbU",
+      "reason": "미등록 채널",
+      "channel_id": "UCi37D3WrbXtHsoUOfOgbtyA",
+      "channel": "Young Games",
+      "source": "api",
+      "title": "Jiyu is not only the prettiest.. gen,.. 🐱👑💎 | KiiiKiii 261227 Sweet Sour fancam fanmeeting fansign",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "LdI2Zbr8pYU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "261227 🔫💥",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "N-HSyt6z4A8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "261227 꼬리 조정해주는 사이🐇🤍🐈",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "ExkuUlxzgBk",
+      "reason": "미등록 채널",
+      "channel_id": "UCZuAchtmgc0v64qO0nwn6NA",
+      "channel": "룩캐치 | 아이돌 착장정보",
+      "source": "api",
+      "title": "키키 지유 블루 가디건 룩 정보 | BEIDELLI 멀린 펜던트 브이넥 가디건 #shorts",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "YUSSL9U5i-k",
+      "reason": "미등록 채널",
+      "channel_id": "UCQhqn7gyNm9Om3JBVVZkLnA",
+      "channel": "모먼에디트",
+      "source": "api",
+      "title": "이솔이 감기 기운 있을 때 챙겨 먹는다는 만능 비타민 루틴! 컨디션 관리할 때 좋은 꿀템 🥺✨💖 #데일리템",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "9mp2drkcoKk",
+      "reason": "미등록 채널",
+      "channel_id": "UCucnz6-B-Lsq7meyERwx8GQ",
+      "channel": "四七酱中字",
+      "source": "api",
+      "title": "JIYU差点摔倒 261227 #KiiiKiii #키키 #徐知裕 #지유 #JIYU #李修旻 #이솔 #LEESOL #李守彬 #수이 #SUI",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "IV_gZF1ensU",
+      "reason": "미등록 채널",
+      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
+      "channel": "Solberry",
+      "source": "api",
+      "title": "[4K] 261225 KiiiKiii LEESOL 키키 이솔 SBS GAYO DAEJEON 가요대전 fancam 직캠",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "YUuMhv2FStI",
+      "reason": "미등록 채널",
+      "channel_id": "UCHDJR0y-7AhJUO84wtR293A",
+      "channel": "지유로운 세상",
+      "source": "api",
+      "title": "[키키] 불닭을 향한 이솔의 짝사랑, 결국 결실을 맺었다",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "jAqP4bki6X8",
+      "reason": "미등록 채널",
+      "channel_id": "UCJox16-3ZVAC2XlWuk_ZV2g",
+      "channel": "찌라시매거진",
+      "source": "api",
+      "title": "발룬 팝업에 울려퍼진 키키 New Era #kiiikiii  #newer #404",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "FcKbOAs3qxc",
+      "reason": "미등록 채널",
+      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+      "channel": "Rock Music",
+      "source": "api",
+      "title": "KiiiKiii 키키 2026 SBS 가요대전 'SWEET SOUR + 404 (New Era)'",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "96x0xtfnH3c",
+      "reason": "미등록 채널",
+      "channel_id": "UCQy43u8jHqBOhTpG09CU0qg",
+      "channel": "Feles_LEESOL",
+      "source": "api",
+      "title": "[4K] 261225 키키 이솔 KiiiKiii LEESOL 'Sweet Sour + 404 (New Era)' [2026 SBS 가요대전 30th] 직캠",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "K5_NO8Pg18o",
+      "reason": "미등록 채널",
+      "channel_id": "UCCdK9PO828ZQQMK1FiLn5hw",
+      "channel": "Lee.",
+      "source": "api",
+      "title": "[4K] 261225 GAYO DAEJEON 30TH \"Sweet Sour x 404 (New Era)\" 키키 이솔 KiiiKiii LEESOL FOCUS FANCAM",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "d5toszAlXuQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCwPk6zLABmGL2SurTY1Yuew",
+      "channel": "스타 한컷",
+      "source": "api",
+      "title": "의사가 꿈이었던 키키 이솔의 어이 없는 대학 면접",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "ii-eewKs88c",
+      "reason": "미등록 채널",
+      "channel_id": "UCtBbMKdffgXuOtL4ckJATHQ",
+      "channel": "PoptiMish",
+      "source": "api",
+      "title": "MY FAVORITE SHOW IS BACK | KiiiKiii 키키 'KiiiKiii Pang Pang' S2 (Ep.1+2) Reaction",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "VmoVIpKRFag",
+      "reason": "미등록 채널",
+      "channel_id": "UC6Jehhe1vgNM4O70chxQxgQ",
+      "channel": "함냐즈키키",
+      "source": "api",
+      "title": "[키키] 불닭 오리지널의 매운맛을 느껴버린 키야.. 🔥🐥 (Eat솔 특별출연: 키야)",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "LjDHKcmK5Fg",
+      "reason": "미등록 채널",
+      "channel_id": "UCKoZYk3snxLcEyb9Vut8_8Q",
+      "channel": "더파노라마 공식채널",
+      "source": "api",
+      "title": "“의사가 될 뻔했다고?”…키키 이솔, 알고 보니 반전 이력의 소유자!",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "mnvNls4M_R4",
+      "reason": "미등록 채널",
+      "channel_id": "UCd9AIia6IjGQLB1HHXKe9Gw",
+      "channel": "아이도루러브",
+      "source": "api",
+      "title": "(NO LOGO) FANCAM 261218 키키(KiiiKiii) 이솔 - 404 (New Era) + Pop Off Pop Off (Y2K Ver.)",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "zWQ7pMkCBR4",
+      "reason": "미등록 채널",
+      "channel_id": "UCDCsF6xgpeb5dAmTK9Usn_g",
+      "channel": "ROBOTIS",
+      "source": "api",
+      "title": "현실이 된 #이솔 과 #로보티즈 #Delulu 챌린지",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "GpXDAvOY-3c",
+      "reason": "미등록 채널",
+      "channel_id": "UC1LW4DosHB8CFkt0PTKDBpQ",
+      "channel": "1분스팟",
+      "source": "api",
+      "title": "부끄러워하다 결국 바로 성덕 등극해버림 ㅋㅋ | 에이티즈 최산 × 키키",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "SdNfhY74RsE",
+      "reason": "미등록 채널",
+      "channel_id": "UCE0fOfpDiRcge5j5EBIfH1Q",
+      "channel": "K-vibe Archive",
+      "source": "api",
+      "title": "Love Options #LEESOL #이솔 #KiiiKiii #키키",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "7X73TEa92aY",
+      "reason": "미등록 채널",
+      "channel_id": "UCJEhZJSoTlApdd1fth6jukg",
+      "channel": "YeN",
+      "source": "api",
+      "title": "UNCUT GEM 앨범 깡!! 미감이 ㄹㅈㄷ#kiiikiii #idol #tiiikiii # #jiyu #kya #haum #leesol #sui #아이돌 #앨범깡 #추천",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "LVm40ujeIVM",
+      "reason": "미등록 채널",
+      "channel_id": "UC_acvBnFsI3LjAXHzCzKqyg",
+      "channel": "sheeeeep🍒🐑",
+      "source": "api",
+      "title": "넥타이를 물다🐱🐰🐶#kiiikiii #키키 #이솔 #leesol #sui",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "CS6rXf0BlRY",
+      "reason": "미등록 채널",
+      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
+      "channel": "스타신드롬",
+      "source": "api",
+      "title": "[키키 이솔] 활동별 변천사 ~ing",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "NRxD8s3EKP4",
+      "reason": "미등록 채널",
+      "channel_id": "UCHTPX4k1blzI8FPN7j6jjSQ",
+      "channel": "kpop up on",
+      "source": "api",
+      "title": "[4K] KiiiKiii (키키) LEESOL (이솔) - 'Pop Off Pop Off + Delulu + 404 (New Era)' AAA 2026 Full Stage Cam",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "WCI3g8cYGGg",
+      "reason": "팬 편집 (@kiiikiiimoments)",
+      "channel_id": "UCpoX9EN5793JgFKtqllCqPA",
+      "channel": "KiiiKiii MOMENTS",
+      "source": "api",
+      "title": "한선화 선배한테 챌린지 과외해 준 이솔ㅋㅋ",
+      "held_at": "2026-12-29T13:38:15Z"
+    },
+    {
+      "video_id": "wPCfhLphI6Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCLqlSar-CsNEOjUUYqft22A",
+      "channel": "은하수성형외과",
+      "source": "api",
+      "title": "키키 이솔, 또렷한데 묘하게 나른한 눈매",
+      "held_at": "2026-12-29T13:38:15Z"
     }
   ]
 }
