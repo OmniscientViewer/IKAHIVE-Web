@@ -71,7 +71,7 @@
     "updated_at": "2026-12-29T19:41:43Z"
   },
   "radar_index": 8,
-  "radar_at": "2026-12-29T21:05:29Z",
+  "radar_at": "2026-12-29T22:15:35Z",
   "query_last_run": {
     "IVE": 1798180164.7359672,
     "아이브": 1798180164.7359672,
@@ -148,8 +148,8 @@
     "IVE 스페셜 무대": 1798573286.9868343,
     "KiiiKiii 스페셜 무대": 1798578328.9478397,
     "IVE 컬래버 무대": 1798578328.9478397,
-    "IVE 커버 무대": 1798454521.3773048,
-    "KiiiKiii 커버 무대": 1798454521.3773048,
+    "IVE 커버 무대": 1798582535.021458,
+    "KiiiKiii 커버 무대": 1798582535.021458,
     "IVE 수상 소감": 1798459985.2848408,
     "KiiiKiii 수상 소감": 1798459985.2848408
   },
@@ -260,19 +260,21 @@
   ],
   "rss_fallback_at": "2026-12-29T07:43:51Z",
   "fan_index": 2,
-  "fan_at": "2026-12-29T18:54:09Z",
+  "fan_at": "2026-12-29T22:15:38Z",
   "fan_total": 101,
   "fan_history_at": {
     "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z",
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T11:50:32Z",
     "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T15:12:52Z",
-    "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T18:54:09Z"
+    "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T18:54:09Z",
+    "UC0ArnJjIgp4_zbIR4oBVpZQ": "2026-12-29T22:15:38Z"
   },
   "fan_history": {
     "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw",
     "UC-RiM1oewCrfs3YqQP2mYNQ": "EAAaHlBUOkNESWlFRUV4UmpJeVFrUXpRVE0xTlRjMVFqYw",
     "UC-VOcmfX8oz4ZkSQ_fjR4fg": "EAAaHlBUOkNESWlFRFZEUWpVM01VSkdNRVkyUWpjMlJqQQ",
-    "UC07DsvSupvUdGrqi4GnlLYg": "EAAaHlBUOkNESWlFRGsyTnpoQ05UVkNRamszTnpVek4wSQ"
+    "UC07DsvSupvUdGrqi4GnlLYg": "EAAaHlBUOkNESWlFRGsyTnpoQ05UVkNRamszTnpVek4wSQ",
+    "UC0ArnJjIgp4_zbIR4oBVpZQ": "EAAaHlBUOkNESWlFRVl5UVRWQ1FURkVSVUZFT1RKRlFUVQ"
   },
   "fan_checked": {
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T08:37:21Z",
@@ -282,14 +284,16 @@
     "UC0ArnJjIgp4_zbIR4oBVpZQ": "2026-12-29T15:12:52Z",
     "UC0XslLO7evHgOJZYO5bkqqw": "2026-12-29T15:12:52Z",
     "UC0HmHpWW5U16ueQkP5NMewg": "2026-12-29T18:54:09Z",
-    "UC5_2fynXBhMjL3IFcierQbQ": "2026-12-29T18:54:09Z"
+    "UC5_2fynXBhMjL3IFcierQbQ": "2026-12-29T18:54:09Z",
+    "UC0JA2LOrXdX125N8_v2aACA": "2026-12-29T22:15:38Z",
+    "UC18Jkl7X_iAscUgVMKMwK2g": "2026-12-29T22:15:38Z"
   },
   "fan_recent_groups": [
     "IVE",
-    "IVE",
+    "KiiiKiii",
     "IVE",
     "KiiiKiii",
     "IVE",
-    "KiiiKiii"
+    "IVE"
   ]
 }
