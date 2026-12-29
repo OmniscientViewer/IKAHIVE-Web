@@ -1,17 +1,19 @@
 {
- "generated_at": "2026-12-29T12:28:35Z",
+ "generated_at": "2026-12-29T12:53:00Z",
  "title_evidence_roles": [
   "event",
   "global-media",
-  "press"
+  "music-platform",
+  "press",
+  "studio"
  ],
  "sources": {
   "contents": {
-   "rows": 6567,
-   "off_topic": 0
+   "rows": 6621,
+   "off_topic": 1
   },
   "videos": {
-   "rows": 163,
+   "rows": 164,
    "off_topic": 0
   },
   "youtube_lives": {
@@ -19,7 +21,7 @@
    "off_topic": 0
   }
  },
- "off_topic_now": 0,
+ "off_topic_now": 1,
  "dropped": [
   {
    "video_id": "1cFXXpqAdQ8",
@@ -132,6 +134,16 @@
    "dropped_at": "2026-12-29T12:12:46Z"
   },
   {
+   "video_id": "gohDyc4LJDI",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "role": "studio",
+   "date": "2020-02-21",
+   "title": "아이즈원의 인터뷰 감옥에 초대합니다💌 | IZ*ONE _ FIESTA | 피에스타 | 인터뷰 감옥 | Prison Interview",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:53:00Z"
+  },
+  {
    "video_id": "igVFSFoasQA",
    "channel": "KOCOWA TV",
    "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
@@ -182,5 +194,5 @@
    "dropped_at": "2026-12-29T12:12:46Z"
   }
  ],
- "applied": false
+ "applied": true
 }

@@ -267,6 +267,71 @@
     "SZdQMGRVpus",
     "qGZEVnjdf1M"
    ]
+  },
+  "UCnvajgaZO1bjqLpQ6l77lcg": {
+   "label": "Spotify Korea",
+   "role": "music-platform",
+   "group": null,
+   "members": [],
+   "handle": "@SpotifyKR",
+   "evidence": [
+    "2uejH2AuPuk",
+    "hm77frS_e2g",
+    "bZRgWK30Lh4"
+   ],
+   "verified_at": "2026-12-29T12:55:00Z"
+  },
+  "UCpBlDSUyOpP1WqWVJxZpGLg": {
+   "label": "멜론 Melon",
+   "role": "music-platform",
+   "group": null,
+   "members": [],
+   "handle": "@MelonOfficial",
+   "evidence": [
+    "YWdiAeoZGIA",
+    "dL5nxJHIlgU",
+    "H1nNTQYkuXM"
+   ],
+   "verified_at": "2026-12-29T12:55:00Z"
+  },
+  "UCweOkPb1wVVH0Q0Tlj4a5Pw": {
+   "label": "1theK (원더케이)",
+   "role": "studio",
+   "group": null,
+   "members": [],
+   "handle": "@1theK",
+   "evidence": [
+    "7tkbzxa8MFQ",
+    "jKbWN9qgeiY",
+    "8AMBslo1zng"
+   ],
+   "verified_at": "2026-12-29T12:55:00Z"
+  },
+  "UCqq-ovGE01ErlXakPihhKDA": {
+   "label": "1theK Originals",
+   "role": "studio",
+   "group": null,
+   "members": [],
+   "handle": "@1theKOriginals",
+   "evidence": [
+    "NrTskRd3NUY",
+    "OpyhppG5hC0",
+    "S37Um-3BgSw"
+   ],
+   "verified_at": "2026-12-29T12:55:00Z"
+  },
+  "UC_pwIXKXNm5KGhdEVzmY60A": {
+   "label": "STONE MUSIC",
+   "role": "studio",
+   "group": null,
+   "members": [],
+   "handle": "@officialstonemusic",
+   "evidence": [
+    "s0jkEgYXSjo",
+    "Exv3da2e0xs",
+    "8QuIlXWdRos"
+   ],
+   "verified_at": "2026-12-29T12:55:00Z"
   }
  }
 }

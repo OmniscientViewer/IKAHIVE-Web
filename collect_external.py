@@ -590,8 +590,8 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
     group = verdict.group
     if not group:
         return None
-    if channel_id and channel_registry.title_evidence_required(channel_id) and not identity.title_names_subject(
-        title, group.split(",")[0].strip()
+    if channel_id and channel_registry.title_evidence_required(channel_id) and not identity.subject_evidence(
+        title, description, group.split(",")[0].strip()
     ):
         return None
     if not channel_id:

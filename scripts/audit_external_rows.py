@@ -39,7 +39,7 @@ def find_off_topic(records: list[dict]) -> list[dict]:
             continue
         title = str(record.get("title") or "")
         group = str(record.get("group") or "").split(",")[0].strip() or None
-        if identity.title_names_subject(title, group):
+        if identity.subject_evidence(title, str(record.get("description") or ""), group):
             continue
         flagged.append(
             {
@@ -74,12 +74,14 @@ def run(apply: bool) -> dict:
         "off_topic_now": 0,
         "dropped": [],
     }
+    flagged_now = 0
     for path, kind in SOURCES:
         if not path.exists():
             continue
         records = json.loads(path.read_text(encoding="utf-8"))
         flagged = find_off_topic(records)
         report["sources"][kind] = {"rows": len(records), "off_topic": len(flagged)}
+        flagged_now += len(flagged)
         if not flagged:
             continue
         for row in flagged:
@@ -88,7 +90,7 @@ def run(apply: bool) -> dict:
             drop = {row["video_id"] for row in flagged}
             kept = [record for record in records if record.get("video_id") not in drop]
             path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    report["off_topic_now"] = len(report["dropped"])
+    report["off_topic_now"] = flagged_now
     report["dropped"] = sorted(history.values(), key=lambda row: str(row["video_id"]))
     report["applied"] = bool(apply and report["off_topic_now"])
     if apply and report["off_topic_now"]:
