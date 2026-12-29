@@ -10,8 +10,13 @@ classified by publisher instead of by guesswork.
 One ``videos.list`` call covers 50 ids and one ``channels.list`` call covers one
 channel, so the whole archive costs a little over a hundred units.
 
+Only ids the map does not cover are asked about, so the manual fan requeue can
+record the rows it just released for one unit instead of re-reading the archive.
+``--all`` re-reads everything.
+
     python scripts/verify_uploaders.py                 # writes data/uploader-audit.json
     python scripts/verify_uploaders.py --budget 900    # raise the unit ceiling
+    python scripts/verify_uploaders.py --all           # re-read every archived id
 """
 
 from __future__ import annotations
@@ -29,12 +34,13 @@ if str(ROOT) not in sys.path:
 from youtube_api import ApiError, Client, api_key, parse_duration  # noqa: E402
 SOURCES = ("contents.json", "videos.json", "youtube_lives.json")
 OUT_PATH = ROOT / "data" / "uploader-audit.json"
+MAP_PATH = ROOT / "data" / "uploader-map.json"
 
 
-def load_rows() -> list[dict]:
+def load_rows(root: Path = ROOT) -> list[dict]:
     rows: list[dict] = []
     for name in SOURCES:
-        parsed = json.loads((ROOT / name).read_text(encoding="utf-8"))
+        parsed = json.loads((root / name).read_text(encoding="utf-8"))
         if isinstance(parsed, list):
             rows.extend(row for row in parsed if isinstance(row, dict))
     return rows
@@ -62,33 +68,30 @@ def channel_record(item: dict) -> dict:
     }
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default=str(OUT_PATH))
-    parser.add_argument("--budget", type=int, default=400)
-    parser.add_argument("--limit", type=int, default=0, help="stop after this many ids (smoke run)")
-    args = parser.parse_args(argv)
+def verify(root: Path, client, *, everything: bool = False, limit: int = 0,
+           out: Path | None = None) -> dict:
+    rows = load_rows(root)
+    archived = video_ids(rows)
+    out_path = Path(out) if out else root / "data" / "uploader-audit.json"
+    map_path = root / "data" / "uploader-map.json"
+    previous = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+    covered = (json.loads(map_path.read_text(encoding="utf-8")).get("videos") or {}) if map_path.exists() else {}
 
-    key = api_key()
-    if not key:
-        raise SystemExit("YOUTUBE_API_KEY is not set")
-    client = Client(key, budget=args.budget)
-
-    rows = load_rows()
-    ids = video_ids(rows)
-    if args.limit:
-        ids = ids[: args.limit]
-    print(f"archived rows {len(rows)}, unique ids {len(ids)}")
+    ids = archived if everything else [vid for vid in archived if not (covered.get(vid) or {}).get("channel_id")]
+    if limit:
+        ids = ids[:limit]
+    print(f"archived rows {len(rows)}, ids to verify {len(ids)} of {len(archived)}")
+    if not ids:
+        print("every archived id already has an uploader; nothing to ask")
+        return previous
 
     details = client.video_details(ids)
     print(f"videos.list answered for {len(details)}/{len(ids)} ids in {client.calls} calls, {client.used} units")
 
-    videos: dict[str, dict] = {}
-    missing: list[str] = []
+    videos: dict[str, dict] = dict(previous.get("videos") or {})
     for video_id in ids:
         item = details.get(video_id)
         if not item:
-            missing.append(video_id)
             continue
         snippet = item.get("snippet") or {}
         videos[video_id] = {
@@ -99,11 +102,11 @@ def main(argv: list[str] | None = None) -> int:
             "duration": parse_duration((item.get("contentDetails") or {}).get("duration")),
         }
 
+    channels: dict[str, dict] = dict(previous.get("channels") or {})
     uploaders = sorted({row["channel_id"] for row in videos.values() if row["channel_id"]})
     print(f"distinct uploaders {len(uploaders)}")
 
-    channels: dict[str, dict] = {}
-    for channel_id in uploaders:
+    for channel_id in [cid for cid in uploaders if cid not in channels]:
         try:
             item = client.channel(channel_id=channel_id)
         except ApiError as error:
@@ -112,9 +115,13 @@ def main(argv: list[str] | None = None) -> int:
         if item:
             channels[channel_id] = channel_record(item)
 
+    missing = [vid for vid in archived if vid not in videos]
     counts: dict[str, int] = {}
     titles: dict[str, str] = {}
-    for row in videos.values():
+    for video_id in archived:
+        if video_id not in videos:
+            continue
+        row = videos[video_id]
         channel_id = row["channel_id"]
         counts[channel_id] = counts.get(channel_id, 0) + 1
         titles.setdefault(channel_id, row["channel"])
@@ -135,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         "channels": channels,
         "summary": {
             "archived_rows": len(rows),
-            "unique_ids": len(ids),
+            "unique_ids": len(archived),
             "resolved": len(videos),
             "missing": len(missing),
             "missing_ids": missing[:50],
@@ -143,9 +150,8 @@ def main(argv: list[str] | None = None) -> int:
             "by_channel": by_channel,
         },
     }
-    out = Path(args.out)
-    out.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {out} ({out.stat().st_size} bytes)")
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {out_path} ({out_path.stat().st_size} bytes)")
 
     # The archive only needs the uploader per video; the rest of the audit is for
     # the human review that decides which channels are allowed.
@@ -153,12 +159,28 @@ def main(argv: list[str] | None = None) -> int:
         "generated_at": payload["generated_at"],
         "videos": {vid: {"channel_id": row["channel_id"], "channel": row["channel"]} for vid, row in videos.items()},
     }
-    map_path = ROOT / "data" / "uploader-map.json"
     map_path.write_text(json.dumps(compact, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {map_path} ({map_path.stat().st_size} bytes)")
 
     for entry in by_channel:
         print(f"  {entry['videos']:5d}  {entry['channel_id']}  {entry['title']}  {entry['handle']}")
+    return payload
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", default=str(OUT_PATH))
+    parser.add_argument("--budget", type=int, default=400)
+    parser.add_argument("--limit", type=int, default=0, help="stop after this many ids (smoke run)")
+    parser.add_argument("--all", action="store_true",
+                        help="re-read every archived id instead of only the ones the map lacks")
+    args = parser.parse_args(argv)
+
+    key = api_key()
+    if not key:
+        raise SystemExit("YOUTUBE_API_KEY is not set")
+    client = Client(key, budget=args.budget)
+    verify(ROOT, client, everything=args.all, limit=args.limit, out=Path(args.out))
     return 0
 
 

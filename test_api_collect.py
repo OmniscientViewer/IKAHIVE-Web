@@ -83,6 +83,7 @@ class CollectorTestCase(unittest.TestCase):
             "CATALOG_PATH": root / "catalog.json",
             "CHANNELS_PATH": root / "data" / "youtube-channels.json",
             "CURSOR_PATH": root / "data" / "collector-cursor.json",
+            "ON_AIR_PATH": root / "data" / "on-air.json",
         }
         self.saved = {name: getattr(api_collect, name) for name in self.paths}
         for name, path in self.paths.items():
