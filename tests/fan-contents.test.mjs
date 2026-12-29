@@ -15,6 +15,10 @@ const { loadCatalog, catalogContents } = await import("../app/catalog.ts");
 hook.deregister();
 
 const root = new URL("..", import.meta.url);
+// The snapshot is a build product (gitignored), so it is built here instead of
+// read from public/.
+const { build } = await import("../scripts/build_app_snapshot.mjs");
+const snapshot = build(root.pathname);
 const readJson = (name) => JSON.parse(readFileSync(new URL(name, root), "utf8"));
 const items = catalogContents(loadCatalog());
 const fanRows = items.filter((item) => item.source_kind === "fan");
@@ -46,6 +50,5 @@ test("a fan live that was blocked is never in the catalog or the snapshot", () =
   const blocked = readJson("data/fan-live-block.json").items ?? [];
   const ids = new Set(items.map((item) => item.id));
   for (const row of blocked) assert.ok(!ids.has(row.video_id), row.video_id);
-  const snapshot = readJson("public/app-snapshot.json");
   for (const row of blocked) assert.ok(snapshot.excluded.includes(row.video_id), row.video_id);
 });
