@@ -51,21 +51,30 @@ jobs:
         run: |
           args=(--fan-requeue --budget "$BUDGET")
           if [[ -n "$LIMIT" ]]; then args+=(--fan-requeue-limit "$LIMIT"); fi
-          python api_collect.py "${args[@]}"
 
-      - name: Commit and push if the archive changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contents.json videos.json youtube_lives.json catalog.json notices.json data/release-notes.json data/quarantine.json data/identity-review.json data/uploader-map.json data/collector-cursor.json
-          if git diff --cached --quiet; then
-            echo "No released holds."
-            exit 0
-          fi
-          git commit -m "Publish fan uploads held before their channel was reviewed"
+          # The five-minute sync commits to main while this job reads the API, so
+          # a rebase over two rewritten JSON files conflicts every time. Each
+          # attempt instead starts from the newest tip and rebuilds the result
+          # there: the same ids are already in the quarantine queue, so a retry
+          # costs units, not data.
           for attempt in 1 2 3; do
-            if git push; then exit 0; fi
-            git pull --rebase --autostash origin main
+            git fetch -q origin main
+            git checkout -q -B main origin/main
+            python api_collect.py "${args[@]}"
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add contents.json videos.json youtube_lives.json catalog.json notices.json data/quarantine.json data/identity-review.json data/uploader-map.json data/collector-cursor.json
+            if git diff --cached --quiet; then
+              echo "No released holds."
+              exit 0
+            fi
+            git commit -q -m "Publish fan uploads held before their channel was reviewed"
+            if git push -q origin HEAD:main; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected on attempt ${attempt}; rebuilding on the new tip."
           done
           echo "Push failed after three attempts."
           exit 1
