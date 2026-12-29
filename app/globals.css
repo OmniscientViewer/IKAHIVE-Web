@@ -1954,6 +1954,7 @@ select {
   background: rgb(255 255 255 / 0.22);
   pointer-events: auto;
   cursor: pointer;
+  touch-action: none;
   transition: height 120ms ease;
 }
 
