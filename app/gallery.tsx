@@ -19,7 +19,7 @@ import {
 import { awardRecordCount, awardYears, matchesDate, searchLabel, type AwardType } from "./pc-premium";
 import { lockBodyScroll } from "./scroll-lock";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
-import { OneUiDock } from "./OneUiDock";
+import { OneUiDock, dockTabFor, type DockTab } from "./OneUiDock";
 import type { AwardsArchive, MvViews } from "./archive-hub";
 import { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist, isPersonalPlaylist, type QuickPlaylist } from "./personal-playlists";
 import { matchesPlaylist, playlistColor, playlistTags, type PlaylistTag } from "./playlists";
@@ -56,6 +56,8 @@ import {
   type ContentVideo,
   type EraPlaylist,
   type GroupFilter,
+  type LivePlatform,
+  type LiveSource,
   type NoticePost,
   type RecentAtMap,
   type SectionTab,
@@ -65,7 +67,7 @@ import {
   type YoutubeLiveBucket,
 } from "./archive-types";
 
-import { CONTENT_BUCKETS, FAN_KINDS, fanKindOf, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { CONTENT_BUCKETS, FAN_KINDS, fanKindOf, LIVE_PLATFORMS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 
 export { CONTENT_BUCKETS, FAN_KINDS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
@@ -153,9 +155,15 @@ export function classifyBerrizLive(video: Video): Exclude<BerrizLiveBucket, "all
 export function sectionListTitle(section: SectionTab) {
   if (section === "fan") return "Fan Contents";
   if (section === "shorts") return "Shorts";
-  if (section === "youtube") return "Youtube Live";
-  if (section === "berriz") return "Berriz Live";
+  if (section === "youtube" || section === "berriz") return "Live";
   return "Contents";
+}
+
+// A merged Live row keeps the platform it came from, so the tag, the label and
+// the shelf order never disagree after the two menus became one.
+function liveSourceOf(video: Video, section: SectionTab): LiveSource {
+  if (video.live_platform) return video.live_platform;
+  return section === "berriz" ? "berriz" : "youtube";
 }
 
 type ProgressMap = Record<string, { time: number; duration: number }>;
@@ -383,8 +391,12 @@ const META_CATEGORY_COLORS: Record<string, string> = {
 };
 
 export function videoCategoryMeta(video: Video, section: SectionTab): { label: string; color: string } {
-  if (section === "youtube") return { label: "Youtube Live", color: META_CATEGORY_COLORS.youtube };
-  if (section === "berriz") return { label: "Berriz Live", color: META_CATEGORY_COLORS.berriz };
+  if (section === "youtube" || section === "berriz") {
+    const source = liveSourceOf(video, section);
+    return source === "berriz"
+      ? { label: "Berriz Live", color: META_CATEGORY_COLORS.berriz }
+      : { label: "Youtube Live", color: META_CATEGORY_COLORS.youtube };
+  }
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
     const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
@@ -1206,8 +1218,7 @@ export function ThumbBadge({ kind }: { kind: ThumbKind }) {
 }
 
 export function thumbKindFor(video: Video, section: SectionTab): ThumbKind {
-  if (section === "youtube") return "youtube";
-  if (section === "berriz") return "berriz";
+  if (section === "youtube" || section === "berriz") return liveSourceOf(video, section);
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : undefined;
     if (bucket === "stage") return "shorts-stage";
@@ -1810,6 +1821,7 @@ function homeUrl() {
 function syncArchiveUrl({
   videoId,
   tab,
+  live,
   group,
   members,
   year,
@@ -1818,6 +1830,7 @@ function syncArchiveUrl({
 }: {
   videoId: string | null;
   tab: SectionTab;
+  live: LivePlatform;
   group: GroupFilter;
   members: string[];
   year: string;
@@ -1827,7 +1840,9 @@ function syncArchiveUrl({
   const url = new URL(window.location.href);
   if (videoId) url.searchParams.set("v", videoId);
   else url.searchParams.delete("v");
-  if (tab !== DEFAULT_TAB) url.searchParams.set("tab", tab);
+  const tabParam =
+    tab === "youtube" || tab === "berriz" ? (live === "all" ? "live" : live) : tab;
+  if (tabParam !== DEFAULT_TAB) url.searchParams.set("tab", tabParam);
   else url.searchParams.delete("tab");
   if (group === "IVE" || group === "KiiiKiii") url.searchParams.set("group", group);
   else url.searchParams.delete("group");
@@ -1914,6 +1929,7 @@ export function Gallery({
   shortsOriginals,
   initialVideoId,
   initialTab,
+  initialLive = null,
   initialGroup,
   initialMembers,
   initialYear,
@@ -1934,6 +1950,7 @@ export function Gallery({
   shortsOriginals: ShortsOriginals;
   initialVideoId: string | null;
   initialTab: SectionTab | null;
+  initialLive?: LivePlatform | null;
   initialGroup: "IVE" | "KiiiKiii" | null;
   initialMembers: string[];
   initialYear: string;
@@ -1947,6 +1964,10 @@ export function Gallery({
     contents.find((video) => video.video_id === initialVideoId) ?? null;
   const initialBerriz = videos.find((video) => video.video_id === initialVideoId) ?? null;
   const initialYoutube = youtubeLives.find((video) => video.video_id === initialVideoId) ?? null;
+  // "live" was never a stored section: the legacy tab names still arrive in
+  // shared links, so they pick the platform filter instead of a new section.
+  const initialLivePlatform: LivePlatform =
+    initialLive ?? (initialTab === "berriz" ? "berriz" : initialTab === "youtube" ? "youtube" : "all");
   const [section, setSection] = useState<SectionTab>(() => {
     if (
       initialTab === "contents" ||
@@ -1985,6 +2006,7 @@ export function Gallery({
   const [shortsBucket, setShortsBucket] = useState<ShortsBucket>("all");
   const [youtubeBucket, setYoutubeBucket] = useState<YoutubeLiveBucket>("all");
   const [berrizBucket, setBerrizBucket] = useState<BerrizLiveBucket>("all");
+  const [livePlatform, setLivePlatform] = useState<LivePlatform>(initialLivePlatform);
   const [contentCategoryFilter, setContentCategoryFilter] = useState<string | null>(null);
   const [contentMembers, setContentMembers] = useState<string[]>(officialInitial ? restoredMembers : []);
   const [contentGroupOnly, setContentGroupOnly] = useState<GroupOnlyFilter>(null);
@@ -2095,7 +2117,16 @@ export function Gallery({
     return enabled;
   }, [fanRows]);
   const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
-  const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : isContentsSection(section) || isHubSection(section) ? officialContents : videos;
+  const liveSection = section === "youtube" || section === "berriz";
+  const liveShelf = useMemo(() => {
+    const tag = (row: Video, platform: LiveSource): Video => ({ ...row, live_platform: platform });
+    const youtubeRows = youtubeLives.map((row) => tag(row, "youtube"));
+    const berrizRows = videos.map((row) => tag(row, "berriz"));
+    if (livePlatform === "youtube") return youtubeRows;
+    if (livePlatform === "berriz") return berrizRows;
+    return [...youtubeRows, ...berrizRows];
+  }, [youtubeLives, videos, livePlatform]);
+  const liveVideos = liveSection ? liveShelf : section === "shorts" ? officialShorts : isContentsSection(section) || isHubSection(section) ? officialContents : videos;
   const liveReplay = Boolean(playing && youtubeLives.some((video) => video.video_id === playing.video_id));
   const catalog = isHubSection(section) ? uniqueContents : section === "fan" ? fanContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -2206,9 +2237,28 @@ export function Gallery({
     return enabled;
   }, [officialShorts, contentMembers, contentGroup]);
 
+  const enabledYoutubeBuckets = useMemo(() => {
+    const enabled = new Set<YoutubeLiveBucket>(["all"]);
+    for (const video of youtubeLives) enabled.add(classifyYoutubeLive(video));
+    return enabled;
+  }, [youtubeLives]);
+  const enabledBerrizBuckets = useMemo(() => {
+    const enabled = new Set<BerrizLiveBucket>(["all"]);
+    for (const video of videos) enabled.add(classifyBerrizLive(video));
+    return enabled;
+  }, [videos]);
+
   useEffect(() => {
     if (year !== "all" && !yearOptions.includes(year)) setYear("all");
   }, [year, yearOptions]);
+
+  useEffect(() => {
+    if (youtubeBucket !== "all" && !enabledYoutubeBuckets.has(youtubeBucket)) setYoutubeBucket("all");
+  }, [youtubeBucket, enabledYoutubeBuckets]);
+
+  useEffect(() => {
+    if (berrizBucket !== "all" && !enabledBerrizBuckets.has(berrizBucket)) setBerrizBucket("all");
+  }, [berrizBucket, enabledBerrizBuckets]);
 
   useEffect(() => {
     if (!isContentsSection(section) || contentBucket === "all") return;
@@ -2291,13 +2341,14 @@ export function Gallery({
     syncArchiveUrl({
       videoId: playing?.video_id ?? null,
       tab: section,
+      live: livePlatform,
       group: official ? contentGroup : group,
       members: official ? contentMembers : members,
       year,
       query,
       channel: channelFilter || null,
     });
-  }, [playing, section, group, members, contentGroup, contentMembers, year, query, channelFilter]);
+  }, [playing, section, group, members, contentGroup, contentMembers, year, query, channelFilter, livePlatform]);
 
   useEffect(() => {
     function applyUrlState() {
@@ -2314,11 +2365,21 @@ export function Gallery({
       const tab: SectionTab =
         nextTab === "contents" ||
         nextTab === "shorts" ||
+        nextTab === "live" ||
         nextTab === "youtube" ||
         nextTab === "berriz" ||
         nextTab === "awards"
-          ? nextTab
+          ? nextTab === "live"
+            ? "youtube"
+            : nextTab
           : nextTab === "music" ? "awards" : DEFAULT_TAB;
+      setLivePlatform((current) => {
+        const next = params.get("live");
+        if (next === "youtube" || next === "berriz") return next;
+        if (nextTab === "youtube" || nextTab === "berriz") return nextTab;
+        if (nextTab === "live") return "all";
+        return current;
+      });
       if (!params.get("v")) {
         restoreScrollRef.current = true;
       }
@@ -2756,11 +2817,11 @@ export function Gallery({
     const list = liveVideos.filter((video) => {
       if (recentOnly && !recentIds.includes(video.video_id)) return false;
       if (watchLaterOnly && !watchLaterSet.has(video.video_id)) return false;
-      if (section === "youtube" && youtubeBucket !== "all") {
+      if (liveSection && livePlatform === "youtube" && youtubeBucket !== "all") {
         const matched = classifyYoutubeLive(video) === youtubeBucket;
         if (bucketExclude ? matched : !matched) return false;
       }
-      if (section === "berriz" && berrizBucket !== "all") {
+      if (liveSection && livePlatform === "berriz" && berrizBucket !== "all") {
         const matched = classifyBerrizLive(video) === berrizBucket;
         if (bucketExclude ? matched : !matched) return false;
       }
@@ -3000,6 +3061,29 @@ export function Gallery({
       }
     }
     if (!isMobileViewport) closePlayer();
+  }
+
+  // The Live menu keeps one section per platform so every stored link, bucket
+  // and player route stays valid; only the visible tab and the shelf are merged.
+  function selectLivePlatform(next: LivePlatform) {
+    if (!isMobileViewport) closePlayer();
+    setLivePlatform(next);
+    setSection(next === "berriz" ? "berriz" : "youtube");
+    setYoutubeBucket("all");
+    setBerrizBucket("all");
+    setBucketExclude(false);
+    setQuery("");
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setYearOpen(false);
+  }
+
+  function selectDockTab(next: DockTab) {
+    if (next === "live") {
+      if (!liveSection) selectSection("youtube");
+      return;
+    }
+    selectSection(next);
   }
 
   function clearPastScope() {
@@ -3576,7 +3660,7 @@ export function Gallery({
       onClear: () => setPlaylistFilter(null),
     });
   }
-  if (section === "youtube" && youtubeBucket !== "all") {
+  if (liveSection && livePlatform === "youtube" && youtubeBucket !== "all") {
     const label = YOUTUBE_LIVE_BUCKETS.find((item) => item.id === youtubeBucket)?.label ?? youtubeBucket;
     activeFilterChips.push({
       id: "youtube-bucket",
@@ -3587,7 +3671,7 @@ export function Gallery({
       },
     });
   }
-  if (section === "berriz" && berrizBucket !== "all") {
+  if (liveSection && livePlatform === "berriz" && berrizBucket !== "all") {
     const label = BERRIZ_LIVE_BUCKETS.find((item) => item.id === berrizBucket)?.label ?? berrizBucket;
     activeFilterChips.push({
       id: "berriz-bucket",
@@ -3746,6 +3830,9 @@ export function Gallery({
         yearOptions={yearOptions}
         enabledContentBuckets={[...enabledContentBuckets]}
         enabledShortsBuckets={[...enabledShortsBuckets]}
+        livePlatform={livePlatform}
+        enabledYoutubeBuckets={[...enabledYoutubeBuckets]}
+        enabledBerrizBuckets={[...enabledBerrizBuckets]}
         group={isOfficialSection(section) || isHubSection(section) ? contentGroup : group}
         members={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
@@ -3795,6 +3882,7 @@ canSeek={isContentsSection(section)}
         onShortsBucket={selectShortsBucket}
         onYoutubeBucket={selectYoutubeBucket}
         onBerrizBucket={selectBerrizBucket}
+        onLivePlatform={selectLivePlatform}
         onCategory={selectContentCategory}
         onShelfSelect={selectCategoryShelfItem}
         onChannel={jumpToChannel}
@@ -3937,7 +4025,7 @@ onAll={selectAllGroups}
           </button>
           {pcPremium && !focusMode ? (
             <div id="archive-explorer" className="pc-header-nav flex justify-center">
-              <OneUiDock section={section} onSection={selectSection} />
+              <OneUiDock tab={dockTabFor(section)} onTab={selectDockTab} />
             </div>
           ) : null}
         </div>
@@ -3948,7 +4036,7 @@ onAll={selectAllGroups}
             <div className={`pc-archive-controls mx-auto flex box-border w-full max-w-full flex-col gap-6 px-4 pt-6 sm:px-6 ${section === "shorts" ? "sm:max-w-6xl" : "sm:max-w-5xl"}`}>
               {!pcPremium ? (
                 <div id="archive-explorer" className="flex justify-center">
-                  <OneUiDock section={section} onSection={selectSection} />
+                  <OneUiDock tab={dockTabFor(section)} onTab={selectDockTab} />
                 </div>
               ) : null}
               <GroupMemberPanel
@@ -3960,16 +4048,57 @@ onAll={selectAllGroups}
                 onAll={selectAllGroups}
               />
               <div className="console-bar">
-              <div className="console-category-row">
+              <div className={`console-category-row${liveSection || isContentsSection(section) ? "" : " is-search-only"}`}>
+              {liveSection || isContentsSection(section) ? (
               <div className="console-category-pills">
-              {section === "fan" ? (
+              {liveSection ? (
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("라이브 플랫폼")}>
+                  {LIVE_PLATFORMS.map((platform) => (
+                    <button
+                      key={platform.id}
+                      type="button"
+                      aria-pressed={livePlatform === platform.id}
+                      onClick={() => selectLivePlatform(platform.id)}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${livePlatform === platform.id ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {ui(platform.label)}
+                    </button>
+                  ))}
+                  {livePlatform !== "all" ? <span className="content-bucket-divider" aria-hidden="true" /> : null}
+                  {livePlatform === "youtube"
+                    ? YOUTUBE_LIVE_BUCKETS.filter((bucket) => bucket.id !== "all" && enabledYoutubeBuckets.has(bucket.id)).map((bucket) => (
+                        <button
+                          key={`yt-${bucket.id}`}
+                          type="button"
+                          aria-pressed={youtubeBucket === bucket.id}
+                          onClick={() => setYoutubeBucket(bucket.id)}
+                          className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                        >
+                          {ui(bucket.label)}
+                        </button>
+                      ))
+                    : null}
+                  {livePlatform === "berriz"
+                    ? BERRIZ_LIVE_BUCKETS.filter((bucket) => bucket.id !== "all" && enabledBerrizBuckets.has(bucket.id)).map((bucket) => (
+                        <button
+                          key={`bz-${bucket.id}`}
+                          type="button"
+                          aria-pressed={berrizBucket === bucket.id}
+                          onClick={() => setBerrizBucket(bucket.id)}
+                          className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                        >
+                          {ui(bucket.label)}
+                        </button>
+                      ))
+                    : null}
+                </div>
+              ) : section === "fan" ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("팬 콘텐츠 분류")}>
-                  {FAN_KINDS.map((kind) => (
+                  {FAN_KINDS.filter((kind) => kind.id === "all" || enabledFanKinds.has(kind.id)).map((kind) => (
                     <button
                       key={kind.id}
                       type="button"
                       aria-pressed={fanKind === kind.id}
-                      disabled={kind.id !== "all" && !enabledFanKinds.has(kind.id)}
                       onClick={() => selectFanKind(kind.id)}
                       className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${fanKind === kind.id ? "is-active theme-glow-active" : ""}`}
                     >
@@ -3979,12 +4108,11 @@ onAll={selectAllGroups}
                 </div>
               ) : isContentsSection(section) ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("컨텐츠 분류")}>
-                  {CONTENT_BUCKETS.map((bucket) => (
+                  {CONTENT_BUCKETS.filter((bucket) => bucket.id === "all" || enabledContentBuckets.has(bucket.id)).map((bucket) => (
                     <button
                       key={bucket.id}
                       type="button"
                       aria-pressed={contentBucket === bucket.id}
-                      disabled={bucket.id !== "all" && !enabledContentBuckets.has(bucket.id)}
                       onClick={() => selectContentBucket(bucket.id)}
                       className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                     >
@@ -3994,6 +4122,7 @@ onAll={selectAllGroups}
                 </div>
               ) : null}
               </div>
+              ) : null}
               <div className="console-search">
                 {searchOpen ? (
                   <ArchiveSearch

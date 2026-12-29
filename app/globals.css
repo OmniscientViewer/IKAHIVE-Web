@@ -873,6 +873,12 @@
   box-sizing: border-box;
 }
 
+.console-bar .console-category-row.is-search-only {
+  min-height: 0;
+  padding-top: 0.25rem;
+  padding-bottom: 0;
+}
+
 .console-bar .console-category-row {
   display: flex;
   align-items: center;
@@ -2524,6 +2530,13 @@ select {
   max-height: 9.5rem;
 }
 
+.content-bucket-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 1.25rem;
+  background: rgb(255 255 255 / 0.16);
+}
+
 .oneui-dock {
   display: flex;
   flex-wrap: wrap;
@@ -2568,9 +2581,8 @@ select {
 
 .oneui-tab[data-tab="contents"] { --tab-glow: #38bdf8; }
 .oneui-tab[data-tab="shorts"] { --tab-glow: #f472b6; }
-.oneui-tab[data-tab="youtube"] { --tab-glow: #fb923c; }
-.oneui-tab[data-tab="berriz"] { --tab-glow: #c084fc; }
-.oneui-tab[data-tab="music"] { --tab-glow: #34d399; }
+.oneui-tab[data-tab="live"] { --tab-glow: #fb7185; }
+.oneui-tab[data-tab="fan"] { --tab-glow: #a78bfa; }
 .oneui-tab[data-tab="awards"] { --tab-glow: #f59e0b; }
 
 .oneui-dock.is-compact .oneui-tab {

@@ -181,7 +181,7 @@ test("PC header keeps a compact logo composition and no backdrop blur", () => {
 });
 
 test("PC inline header moves only the existing dock and preserves group panel and focus behavior", () => {
-  assert.match(gallery, /\{pcPremium && !focusMode \? \(\s*<div id="archive-explorer" className="pc-header-nav flex justify-center">\s*<OneUiDock section=\{section\} onSection=\{selectSection\}/);
+  assert.match(gallery, /\{pcPremium && !focusMode \? \(\s*<div id="archive-explorer" className="pc-header-nav flex justify-center">\s*<OneUiDock tab=\{dockTabFor\(section\)\} onTab=\{selectDockTab\}/);
   assert.match(gallery, /\{!pcPremium \? \(\s*<div id="archive-explorer" className="flex justify-center">\s*<OneUiDock/);
   assert.match(gallery, /grid-cols-1 gap-2 md:grid-cols-\[1fr_auto_1fr\]/);
   assert.match(gallery, /const topRow = names.slice\(0, 3\);\s*const bottomRow = names.slice\(3\);/);

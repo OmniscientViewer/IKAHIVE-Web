@@ -73,7 +73,7 @@ export function safePage(value: string, max: number) {
   return Number.isSafeInteger(n) && n >= 1 && n <= max ? n : null;
 }
 export function searchLabel(section: string) {
-  return ({contents:"콘텐츠 검색",shorts:"쇼츠 검색",youtube:"유튜브 라이브 검색",berriz:"베리즈 라이브 검색",music:"곡·앨범 검색",awards:"차트·수상·M/V 검색"} as Record<string,string>)[section] ?? "검색";
+  return ({contents:"콘텐츠 검색",shorts:"쇼츠 검색",youtube:"라이브 검색",berriz:"라이브 검색",music:"곡·앨범 검색",awards:"차트·수상·M/V 검색"} as Record<string,string>)[section] ?? "검색";
 }
 
 // Additive desktop overlay. Main data and automatic collectors are not changed.

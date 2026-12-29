@@ -5,7 +5,7 @@ import path from "node:path";
 import { validVersion } from "./live-content";
 import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
-import { type ContentVideo, type SectionTab, type Video } from "./archive-types";
+import { type ContentVideo, type LivePlatform, type SectionTab, type Video } from "./archive-types";
 import { GalleryLoader } from "./gallery-loader";
 import { loadAwardsArchive, loadMvViews, loadChartContext } from "./archive-hub";
 import { loadReleaseNotes } from "./release-notes";
@@ -43,7 +43,17 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
 
 function tabFromParams(value: string | string[] | undefined): SectionTab | null {
   if (value === "music") return "awards"; // legacy Music links retain access to the chart archive
+  if (value === "live") return "youtube"; // the Live menu renders the platform section
   if (value === "contents" || value === "fan" || value === "shorts" || value === "youtube" || value === "berriz" || value === "awards") return value;
+  return null;
+}
+
+// `tab=live` opens the merged shelf; the two old tab names still select the
+// platform they always named.
+function liveFromParams(value: string | string[] | undefined): LivePlatform | null {
+  if (value === "live") return "all";
+  if (value === "youtube") return "youtube";
+  if (value === "berriz") return "berriz";
   return null;
 }
 
@@ -127,6 +137,7 @@ export default async function HomePage({
   searchParams: Promise<{
     v?: string | string[];
     tab?: string | string[];
+    live?: string | string[];
     group?: string | string[];
     member?: string | string[];
     year?: string | string[];
@@ -139,6 +150,7 @@ export default async function HomePage({
   const params = await searchParams;
   const initialVideoId = videoIdFromParams(params.v);
   const initialTab = tabFromParams(params.tab);
+  const initialLive = liveFromParams(params.live);
   const lastUpdated = latestDate([...videos, ...contents, ...youtubeLives, ...notices]);
   const releaseNotes = loadReleaseNotes();
   // The generated build manifest is the starting version, not a dependency on
@@ -166,6 +178,7 @@ export default async function HomePage({
         chartContext={loadChartContext()}
         initialVideoId={initialVideoId}
         initialTab={initialTab}
+        initialLive={initialLive}
         initialGroup={groupFromParams(params.group)}
         initialMembers={membersFromParams(params.member)}
         initialYear={firstParam(params.year)}

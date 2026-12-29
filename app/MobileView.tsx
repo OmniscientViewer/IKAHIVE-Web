@@ -39,12 +39,12 @@ import {
   isContentsSection,
   formatCount,
 } from "./gallery";
-import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type FanKind, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
+import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type FanKind, type ContentVideo, type EraPlaylist, type LivePlatform, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
 import { eraPlaylistLabel } from "./search";
 import { quickPlaylists, type QuickPlaylist } from "./personal-playlists";
 import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import { originalHashtags, simplifiedDescription } from "./description";
-import { CONTENT_BUCKETS, FAN_KINDS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { CONTENT_BUCKETS, FAN_KINDS, LIVE_PLATFORMS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import type { AwardsArchive, MvViews } from "./archive-hub";
@@ -96,6 +96,9 @@ export function MobileView({
   shortsBucket,
   youtubeBucket,
   berrizBucket,
+  livePlatform,
+  enabledYoutubeBuckets,
+  enabledBerrizBuckets,
   contentCategoryFilter,
   channelFilter,
   contentCategories,
@@ -135,6 +138,7 @@ export function MobileView({
   onShortsBucket,
   onYoutubeBucket,
   onBerrizBucket,
+  onLivePlatform,
   onCategory,
   onShelfSelect,
   onChannel,
@@ -186,6 +190,9 @@ export function MobileView({
   shortsBucket: ShortsBucket;
   youtubeBucket: YoutubeLiveBucket;
   berrizBucket: BerrizLiveBucket;
+  livePlatform: LivePlatform;
+  enabledYoutubeBuckets: YoutubeLiveBucket[];
+  enabledBerrizBuckets: BerrizLiveBucket[];
   contentCategoryFilter: string | null;
   channelFilter: string;
   contentCategories: string[];
@@ -225,6 +232,7 @@ export function MobileView({
   onShortsBucket: (bucket: ShortsBucket) => void;
   onYoutubeBucket: (bucket: YoutubeLiveBucket) => void;
   onBerrizBucket: (bucket: BerrizLiveBucket) => void;
+  onLivePlatform: (platform: LivePlatform) => void;
   onCategory: (name: string) => void;
   onShelfSelect: (name: string) => void;
   onChannel: (channel: string) => void;
@@ -331,7 +339,7 @@ export function MobileView({
           toggle: onToggleCategoryExclude,
         }
       : null,
-    section === "youtube" && youtubeBucket !== "all"
+    section === "youtube" && livePlatform === "youtube" && youtubeBucket !== "all"
       ? {
           key: "youtube-bucket",
           label: `${bucketExclude ? "-" : ""}${YOUTUBE_LIVE_BUCKETS.find((bucket) => bucket.id === youtubeBucket)?.label ?? youtubeBucket}`,
@@ -340,7 +348,7 @@ export function MobileView({
           toggle: onToggleCategoryExclude,
         }
       : null,
-    section === "berriz" && berrizBucket !== "all"
+    section === "berriz" && livePlatform === "berriz" && berrizBucket !== "all"
       ? {
           key: "berriz-bucket",
           label: `${bucketExclude ? "-" : ""}${BERRIZ_LIVE_BUCKETS.find((bucket) => bucket.id === berrizBucket)?.label ?? berrizBucket}`,
@@ -851,16 +859,57 @@ export function MobileView({
 
         {section === "awards" ? null : (
           <div className="console-bar mobile-console">
-            <div className="console-category-row">
+            <div className={`console-category-row${section === "youtube" || section === "berriz" || isContentsSection(section) ? "" : " is-search-only"}`}>
+              {section === "youtube" || section === "berriz" || isContentsSection(section) ? (
               <div className="console-category-pills">
-                {section === "fan" ? (
+                {section === "youtube" || section === "berriz" ? (
+                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("라이브 플랫폼")}>
+                    {LIVE_PLATFORMS.map((platform) => (
+                      <button
+                        key={platform.id}
+                        type="button"
+                        aria-pressed={livePlatform === platform.id}
+                        onClick={() => onLivePlatform(platform.id)}
+                        className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${livePlatform === platform.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {ui(platform.label)}
+                      </button>
+                    ))}
+                    {livePlatform !== "all" ? <span className="content-bucket-divider" aria-hidden="true" /> : null}
+                    {livePlatform === "youtube"
+                      ? YOUTUBE_LIVE_BUCKETS.filter((bucket) => bucket.id !== "all" && enabledYoutubeBuckets.includes(bucket.id)).map((bucket) => (
+                          <button
+                            key={`yt-${bucket.id}`}
+                            type="button"
+                            aria-pressed={youtubeBucket === bucket.id}
+                            onClick={() => onYoutubeBucket(bucket.id)}
+                            className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${youtubeBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                          >
+                            {ui(bucket.label)}
+                          </button>
+                        ))
+                      : null}
+                    {livePlatform === "berriz"
+                      ? BERRIZ_LIVE_BUCKETS.filter((bucket) => bucket.id !== "all" && enabledBerrizBuckets.includes(bucket.id)).map((bucket) => (
+                          <button
+                            key={`bz-${bucket.id}`}
+                            type="button"
+                            aria-pressed={berrizBucket === bucket.id}
+                            onClick={() => onBerrizBucket(bucket.id)}
+                            className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${berrizBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
+                          >
+                            {ui(bucket.label)}
+                          </button>
+                        ))
+                      : null}
+                  </div>
+                ) : section === "fan" ? (
                   <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("팬 콘텐츠 분류")}>
-                    {FAN_KINDS.map((kind) => (
+                    {FAN_KINDS.filter((kind) => kind.id === "all" || enabledFanKinds.includes(kind.id)).map((kind) => (
                       <button
                         key={kind.id}
                         type="button"
                         aria-pressed={fanKind === kind.id}
-                        disabled={kind.id !== "all" && !enabledFanKinds.includes(kind.id)}
                         onClick={() => onFanKind(kind.id)}
                         className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${fanKind === kind.id ? "is-active theme-glow-active" : ""}`}
                       >
@@ -870,12 +919,11 @@ export function MobileView({
                   </div>
                 ) : isContentsSection(section) ? (
                   <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("컨텐츠 분류")}>
-                    {CONTENT_BUCKETS.map((bucket) => (
+                    {CONTENT_BUCKETS.filter((bucket) => bucket.id === "all" || enabledContentBuckets.includes(bucket.id)).map((bucket) => (
                       <button
                         key={bucket.id}
                         type="button"
                         aria-pressed={contentBucket === bucket.id}
-                        disabled={bucket.id !== "all" && !enabledContentBuckets.includes(bucket.id)}
                         onClick={() => onBucket(bucket.id)}
                         className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${contentBucket === bucket.id ? "is-active theme-glow-active" : ""}`}
                       >
@@ -885,6 +933,7 @@ export function MobileView({
                   </div>
                 ) : null}
               </div>
+              ) : null}
             </div>
             <div className="archive-toolbar relative flex w-full items-center justify-between gap-2">
               <div className="relative shrink-0">
@@ -1135,12 +1184,19 @@ export function MobileView({
         aria-label={ui("모바일 하단 메뉴")}
       >
         <div className="mobile-bottom-bar flex h-14 shrink-0 items-stretch">
-          <div className="grid min-w-0 flex-1 grid-cols-6" role="tablist" aria-label={ui("상위 메뉴")}>
+          <div className="grid min-w-0 flex-1 grid-cols-5" role="tablist" aria-label={ui("상위 메뉴")}>
             <TabButton active={!watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" tabId="contents" onClick={() => handleTab("contents")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "fan"} label="Fan Contents" lines={["Fan", "Contents"]} icon="fan" tabId="fan" onClick={() => handleTab("fan")} />
             <TabButton active={!watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" tabId="shorts" onClick={() => handleTab("shorts")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" tabId="youtube" onClick={() => handleTab("youtube")} />
-            <TabButton active={!watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" tabId="berriz" onClick={() => handleTab("berriz")} />
+            <TabButton
+              active={!watchLaterOnly && !recentOnly && (section === "youtube" || section === "berriz")}
+              label="Live"
+              icon="live"
+              tabId="live"
+              onClick={() => {
+                if (section !== "youtube" && section !== "berriz") handleTab("youtube");
+              }}
+            />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "fan"} label="Fan Contents" lines={["Fan", "Contents"]} icon="fan" tabId="fan" onClick={() => handleTab("fan")} />
             <TabButton active={!watchLaterOnly && !recentOnly && section === "awards"} label="Chart & Awards" lines={["Chart &", "Awards"]} icon="awards" tabId="awards" onClick={() => handleTab("awards")} />
           </div>
         </div>
@@ -1160,11 +1216,10 @@ export function MobileView({
 
             {section === "fan" ? (
               <FilterSection title={ui("팬 콘텐츠 분류")}>
-                {FAN_KINDS.map((kind) => (
+                {FAN_KINDS.filter((kind) => kind.id === "all" || enabledFanKinds.includes(kind.id)).map((kind) => (
                   <FilterChip
                     key={kind.id}
                     active={fanKind === kind.id}
-                    disabled={kind.id !== "all" && !enabledFanKinds.includes(kind.id)}
                     onClick={() => onFanKind(kind.id)}
                   >
                     {ui(kind.label)}
@@ -1176,11 +1231,10 @@ export function MobileView({
                 <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
                   All
                 </FilterChip>
-                {MOBILE_BUCKETS.map((bucket) => (
+                {MOBILE_BUCKETS.filter((bucket) => enabledContentBuckets.includes(bucket.id)).map((bucket) => (
                   <FilterChip
                     key={bucket.id}
                     active={contentBucket === bucket.id}
-                    disabled={!enabledContentBuckets.includes(bucket.id)}
                     color={BUCKET_COLORS[bucket.id]}
                     onClick={() => onBucket(bucket.id)}
                   >
@@ -1609,8 +1663,10 @@ function classifyContent(video: ContentVideo): Exclude<ContentBucket, "all" | "n
 }
 
 function categoryKind(video: Video, section: SectionTab): { label: string; color: string } {
-  if (section === "youtube") return { label: "YT Live", color: "#dc2626" };
-  if (section === "berriz") return { label: "Berriz", color: "#be123c" };
+  if (section === "youtube" || section === "berriz") {
+    const source = video.live_platform ?? (section === "berriz" ? "berriz" : "youtube");
+    return source === "berriz" ? { label: "Berriz", color: "#be123c" } : { label: "YT Live", color: "#dc2626" };
+  }
   if (section === "shorts" || isShortVideo(video)) {
     const bucket = video.shorts_bucket ? SHORTS_BUCKET_FROM_LABEL[video.shorts_bucket] : "official";
     const label = SHORTS_BUCKETS.find((item) => item.id === bucket)?.label ?? "Official / Challenge";
