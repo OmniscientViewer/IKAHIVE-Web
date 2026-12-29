@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T05:01:20Z",
-  "count": 2038,
+  "updated_at": "2026-12-29T06:13:31Z",
+  "count": 2050,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -1889,24 +1889,6 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "yfXVMnsgJow",
-      "reason": "미등록 채널",
-      "channel_id": "UC0qiMFqVFnkqPUWpQX21rnw",
-      "channel": "推しの10秒",
-      "source": "api",
-      "title": "【KiiiKiii】キヤの後ろで表情が忙しいイソル",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "dtpOdht0JUE",
-      "reason": "미등록 채널",
-      "channel_id": "UCJrtzsKbwUQMj1oSIW903Fw",
-      "channel": "Kドル図鑑",
-      "source": "api",
-      "title": "修正前後で意外と印象が変わるKiiiKiii 404の振付",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
       "video_id": "3pQCn0anGhU",
       "reason": "미등록 채널",
       "channel_id": "UCMdm-M0beEG_PLN-nWiMqNw",
@@ -1934,15 +1916,6 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "nzPth9euvxg",
-      "reason": "미등록 채널",
-      "channel_id": "UCUr1A-0yY4U3pA7uOpnfS8Q",
-      "channel": "Just Kpop Counts",
-      "source": "api",
-      "title": "[KiiiKiii] LEESOL- Pop Off Pop Off (STAGE MIX) | 키키 이솔 #kiiikiii #leesol #kpop #shorts #viral",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
       "video_id": "j24x2giE9-A",
       "reason": "미등록 채널",
       "channel_id": "UCUr1A-0yY4U3pA7uOpnfS8Q",
@@ -1961,24 +1934,6 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "yDBHa2QoehE",
-      "reason": "미등록 채널",
-      "channel_id": "UCoo-FLVnRNpxzevRzdiQ9VQ",
-      "channel": "순삭 인물파일",
-      "source": "api",
-      "title": "이 비율이 진짜 사람 맞음? ㄷㄷ",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "ZkvtI9fDDxI",
-      "reason": "미등록 채널",
-      "channel_id": "UCyQNwtdwmOLYtxn3unF4OEQ",
-      "channel": "이유is아",
-      "source": "api",
-      "title": "러브 다이브 - 아이브 3개 무대 교차편집 | 260322 vs 260321 vs 250405 #Shorts",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
       "video_id": "ZJCSvz6N7dE",
       "reason": "미등록 채널",
       "channel_id": "UCrL-50-LPvmWI7_HJpaEkgA",
@@ -1994,24 +1949,6 @@
       "channel": "Queen of Beach",
       "source": "api",
       "title": "261224 아이브 장원영 \"Looks Can Kill\" 직캠",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "EJIeN9IELeQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCIj8MVBmX1XspEWTxYhdEqw",
-      "channel": "이힛",
-      "source": "api",
-      "title": "졸업 - 달담 8인 합작 모집| #kpop #편집대결 #ive #직캠 #리센느 #제나",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "e6eyXyohgdo",
-      "reason": "미등록 채널",
-      "channel_id": "UCSQocyV2OsJ4pofr6O0UBtA",
-      "channel": "돈줘",
-      "source": "api",
-      "title": "장원영 지린다...#장원영 #원영 #IVE #아이브 #JANGWONYOUNG #장원영직캠 #아이브직캠 #아이돌직캠 #여자아이돌 #KPOP #KPOPShorts #쇼츠 #직캠",
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
@@ -2111,15 +2048,6 @@
       "channel": "하츄몽",
       "source": "api",
       "title": "아이브 직캠, 장원영 81.8만 뷰에 4위 이서의 반전 | IVE I AM – JangWonyoung vs. Leeseo",
-      "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "wY-F3PcMEoE",
-      "reason": "미등록 채널",
-      "channel_id": "UCadBa0BdclxrgES2HrtTzHw",
-      "channel": "라미",
-      "source": "api",
-      "title": "아이브 장원영 'Looks Can Kill' 직캠 (IVE WONYOUNG FanCam) 261224 가요대전",
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
@@ -9341,51 +9269,6 @@
       "held_at": "2026-12-28T19:38:41Z"
     },
     {
-      "video_id": "Q1owK3naceg",
-      "reason": "미등록 채널",
-      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
-      "channel": "lollapalooza",
-      "source": "api",
-      "title": "Lollapalooza 2021",
-      "held_at": "2026-12-28T19:38:41Z"
-    },
-    {
-      "video_id": "hx7gf_iUf2c",
-      "reason": "미등록 채널",
-      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
-      "channel": "lollapalooza",
-      "source": "api",
-      "title": "What Shapes Us with Selema Masekela - Perry Farrell",
-      "held_at": "2026-12-28T19:38:41Z"
-    },
-    {
-      "video_id": "o4LaXRzjq8o",
-      "reason": "미등록 채널",
-      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
-      "channel": "lollapalooza",
-      "source": "api",
-      "title": "What Shapes Us with Selema Masekela - PineappleCITI",
-      "held_at": "2026-12-28T19:38:41Z"
-    },
-    {
-      "video_id": "LVQA4QT-cYg",
-      "reason": "미등록 채널",
-      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
-      "channel": "lollapalooza",
-      "source": "api",
-      "title": "What Shapes Us with Selema Masekela - Marc Rebillet",
-      "held_at": "2026-12-28T19:38:41Z"
-    },
-    {
-      "video_id": "CPqGkxxoXpY",
-      "reason": "미등록 채널",
-      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
-      "channel": "lollapalooza",
-      "source": "api",
-      "title": "What Shapes Us with Selema Masekela - Louis the Child",
-      "held_at": "2026-12-28T19:38:41Z"
-    },
-    {
       "video_id": "aUkcCFyOnwg",
       "reason": "미등록 채널",
       "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
@@ -9788,51 +9671,6 @@
       "channel": "lollapalooza",
       "source": "api",
       "title": "Lollapalooza - Platinum Experience",
-      "held_at": "2026-12-28T19:38:42Z"
-    },
-    {
-      "video_id": "k3xS6y6zoZA",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 After Movie 公開🎬",
-      "held_at": "2026-12-28T19:38:42Z"
-    },
-    {
-      "video_id": "B4SK5qllBp8",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
-      "held_at": "2026-12-28T19:38:42Z"
-    },
-    {
-      "video_id": "vLjcGfbgrdE",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
-      "held_at": "2026-12-28T19:38:42Z"
-    },
-    {
-      "video_id": "AGp9_BfRJbI",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "🌈 #サマソニ DAY2 終了！",
-      "held_at": "2026-12-28T19:38:42Z"
-    },
-    {
-      "video_id": "MqvWSF3Nt6o",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "🫡 #サマソニ DAY1 終了！",
       "held_at": "2026-12-28T19:38:42Z"
     },
     {
@@ -10895,15 +10733,6 @@
       "channel": "딸깍연결",
       "source": "api",
       "title": "안유진부터 곰돌이 푸까지 연결하기 #안유진 #IVE #아이브 #쇼츠 #shorts #fyp #viral #trending #추천 #밈 #meme #장원영 #안유진 직캠 #인기",
-      "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
-      "video_id": "Vp9orknJ7MQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCDfDZh9zy7htdZ8W0tsvobA",
-      "channel": "NatInSep",
-      "source": "api",
-      "title": "안유진 빨간 가죽 진짜 찰떡이네",
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
@@ -17242,15 +17071,6 @@
       "held_at": "2026-12-28T22:36:05Z"
     },
     {
-      "video_id": "4kr9zPqB3tc",
-      "reason": "미등록 채널",
-      "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
-      "channel": "STAY CAM",
-      "source": "api",
-      "title": "261224 아이브 가을 직캠 (IVE GAEUL FanCam) 'Looks Can Kill' @ SBS 가요대전 #KPOP #アイヴ #KPOP",
-      "held_at": "2026-12-28T22:36:05Z"
-    },
-    {
       "video_id": "qe5ZE3OEwHs",
       "reason": "미등록 채널",
       "channel_id": "UC_9hJLzp9qBdxdrUYcCvlhQ",
@@ -17356,15 +17176,6 @@
       "channel": "まーくん IVE🐥ニュジ🐰チャンネル",
       "source": "api",
       "title": "IVE 『Fireworks』やっぱ最高だよ‼️",
-      "held_at": "2026-12-28T22:36:05Z"
-    },
-    {
-      "video_id": "dH8AekxcvBs",
-      "reason": "미등록 채널",
-      "channel_id": "UC26b_O23M5uI9u-Dcju0Eiw",
-      "channel": "Nixie_AU",
-      "source": "api",
-      "title": "Wonyoung - IVE (아이브) | Sydney 260613 | Show What I Am World Tour | 4K60 | 직캠 #wonyoung  #ive",
       "held_at": "2026-12-28T22:36:05Z"
     },
     {
@@ -17564,15 +17375,6 @@
       "source": "api",
       "title": "Guess my ive bias #아이브 #안유진 #가을 #레이 #장원영 #리즈 #이서 #ive #anyujin #gaeul #rei #jangwonyoung #liz#leeseo",
       "held_at": "2026-12-28T22:36:05Z"
-    },
-    {
-      "video_id": "X3amfb9Txnw",
-      "reason": "미등록 채널",
-      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
-      "channel": "kirei",
-      "source": "api",
-      "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
-      "held_at": "2026-12-28T22:36:06Z"
     },
     {
       "video_id": "JoNA4htofIs",
@@ -19445,6 +19247,312 @@
       "source": "api",
       "title": "[4K] 261213 리센느 미나미 뮤직뱅크 글로벌 페스티벌 “만찬가” 직캠 (RESCENE MINAMI FANCAM)",
       "held_at": "2026-12-29T05:01:20Z"
+    },
+    {
+      "video_id": "yfXVMnsgJow",
+      "reason": "미등록 채널",
+      "channel_id": "UC0qiMFqVFnkqPUWpQX21rnw",
+      "channel": "推しの10秒",
+      "source": "api",
+      "title": "【KiiiKiii】キヤの後ろで表情が忙しいイソル",
+      "held_at": "2026-12-29T06:13:23Z"
+    },
+    {
+      "video_id": "dtpOdht0JUE",
+      "reason": "미등록 채널",
+      "channel_id": "UCJrtzsKbwUQMj1oSIW903Fw",
+      "channel": "Kドル図鑑",
+      "source": "api",
+      "title": "修正前後で意外と印象が変わるKiiiKiii 404の振付",
+      "held_at": "2026-12-29T06:13:23Z"
+    },
+    {
+      "video_id": "nzPth9euvxg",
+      "reason": "미등록 채널",
+      "channel_id": "UCUr1A-0yY4U3pA7uOpnfS8Q",
+      "channel": "Just Kpop Counts",
+      "source": "api",
+      "title": "[KiiiKiii] LEESOL- Pop Off Pop Off (STAGE MIX) | 키키 이솔 #kiiikiii #leesol #kpop #shorts #viral",
+      "held_at": "2026-12-29T06:13:23Z"
+    },
+    {
+      "video_id": "Ez3UnKLn5Y0",
+      "reason": "미등록 채널",
+      "channel_id": "UCMJoZZjpvBq-bq2w2tMVB7g",
+      "channel": "카이",
+      "source": "api",
+      "title": "직캠)​시작부터 미친 비주얼 가요대전 30주년 역시 장원영 #가요대전 #아이브 #장원영 #리즈 #IVE #쇼츠",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "-Ij2_U8nejs",
+      "reason": "미등록 채널",
+      "channel_id": "UC8M7WW4eWmSNJ56QgQ1hi9g",
+      "channel": "Danceology Club",
+      "source": "api",
+      "title": "261224 아이브 원영 Looks Can Kill 직캠#IVE #아이브 #원영 #장원영 #WONYOUNG  #kpop  #fancam #ive  #wonyoung",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "sKCMtkP1t1Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCqgOA524Te2Vwyw1eM2zaOQ",
+      "channel": "kpop music opera",
+      "source": "api",
+      "title": "아이브 DIVE into IVE 직캠 모음",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "cNLKm8yn8Gg",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "WJBZCGWwjpY",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "X0ggvfjg-ik",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "nBhphFUspc4",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "0lDDZShDUdQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "xKuHiGkc4IA",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "RFc6tmYxBFs",
+      "reason": "미등록 채널",
+      "channel_id": "UCJ2jrQVaTTwOwbkm47oR6JQ",
+      "channel": "사운드랩 · 감성 BGM",
+      "source": "api",
+      "title": "아이브 장원영 직캠｜WOW 화이트 무대 #Shorts",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "Bk8DG6Gp4os",
+      "reason": "미등록 채널",
+      "channel_id": "UC0ClhiemKKSRG3ncfeIMFEQ",
+      "channel": "빵콜이",
+      "source": "api",
+      "title": "선넘는 장원영 직캠 댓글",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "fq1AxVgwh0M",
+      "reason": "팬 재업로드 (@아이브ii)",
+      "channel_id": "UCQP970WEadVV3rQZxL61sxg",
+      "channel": "아이브",
+      "source": "api",
+      "title": "LA 콘서트 찢어 놓은 아이브 레이 ‘In Your Heart’ 직캠! 저장 4천 돌파 🌸 #레이 #아이브 #아이브 #kpop #짱원영",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "dH8AekxcvBs",
+      "reason": "미등록 채널",
+      "channel_id": "UC26b_O23M5uI9u-Dcju0Eiw",
+      "channel": "Nixie_AU",
+      "source": "api",
+      "title": "Wonyoung - IVE (아이브) | Sydney 260613 | Show What I Am World Tour | 4K60 | 직캠 #wonyoung  #ive",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "Vp9orknJ7MQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCDfDZh9zy7htdZ8W0tsvobA",
+      "channel": "NatInSep",
+      "source": "api",
+      "title": "안유진 빨간 가죽 진짜 찰떡이네",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "X3amfb9Txnw",
+      "reason": "미등록 채널",
+      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
+      "channel": "kirei",
+      "source": "api",
+      "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "4kr9zPqB3tc",
+      "reason": "미등록 채널",
+      "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
+      "channel": "STAY CAM",
+      "source": "api",
+      "title": "261224 아이브 가을 직캠 (IVE GAEUL FanCam) 'Looks Can Kill' @ SBS 가요대전 #KPOP #アイヴ #KPOP",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "wY-F3PcMEoE",
+      "reason": "미등록 채널",
+      "channel_id": "UCadBa0BdclxrgES2HrtTzHw",
+      "channel": "라미",
+      "source": "api",
+      "title": "아이브 장원영 'Looks Can Kill' 직캠 (IVE WONYOUNG FanCam) 261224 가요대전",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "yDBHa2QoehE",
+      "reason": "미등록 채널",
+      "channel_id": "UCoo-FLVnRNpxzevRzdiQ9VQ",
+      "channel": "순삭 인물파일",
+      "source": "api",
+      "title": "이 비율이 진짜 사람 맞음? ㄷㄷ",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "ZkvtI9fDDxI",
+      "reason": "미등록 채널",
+      "channel_id": "UCyQNwtdwmOLYtxn3unF4OEQ",
+      "channel": "이유is아",
+      "source": "api",
+      "title": "러브 다이브 - 아이브 3개 무대 교차편집 | 260322 vs 260321 vs 250405 #Shorts",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "EJIeN9IELeQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCIj8MVBmX1XspEWTxYhdEqw",
+      "channel": "이힛",
+      "source": "api",
+      "title": "졸업 - 달담 8인 합작 모집| #kpop #편집대결 #ive #직캠 #리센느 #제나",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "e6eyXyohgdo",
+      "reason": "미등록 채널",
+      "channel_id": "UCSQocyV2OsJ4pofr6O0UBtA",
+      "channel": "돈줘",
+      "source": "api",
+      "title": "장원영 지린다...#장원영 #원영 #IVE #아이브 #JANGWONYOUNG #장원영직캠 #아이브직캠 #아이돌직캠 #여자아이돌 #KPOP #KPOPShorts #쇼츠 #직캠",
+      "held_at": "2026-12-29T06:13:24Z"
+    },
+    {
+      "video_id": "Q1owK3naceg",
+      "reason": "미등록 채널",
+      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
+      "channel": "lollapalooza",
+      "source": "api",
+      "title": "Lollapalooza 2021",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "hx7gf_iUf2c",
+      "reason": "미등록 채널",
+      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
+      "channel": "lollapalooza",
+      "source": "api",
+      "title": "What Shapes Us with Selema Masekela - Perry Farrell",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "o4LaXRzjq8o",
+      "reason": "미등록 채널",
+      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
+      "channel": "lollapalooza",
+      "source": "api",
+      "title": "What Shapes Us with Selema Masekela - PineappleCITI",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "LVQA4QT-cYg",
+      "reason": "미등록 채널",
+      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
+      "channel": "lollapalooza",
+      "source": "api",
+      "title": "What Shapes Us with Selema Masekela - Marc Rebillet",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "CPqGkxxoXpY",
+      "reason": "미등록 채널",
+      "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
+      "channel": "lollapalooza",
+      "source": "api",
+      "title": "What Shapes Us with Selema Masekela - Louis the Child",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "k3xS6y6zoZA",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 After Movie 公開🎬",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "B4SK5qllBp8",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "vLjcGfbgrdE",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "AGp9_BfRJbI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "🌈 #サマソニ DAY2 終了！",
+      "held_at": "2026-12-29T06:13:31Z"
+    },
+    {
+      "video_id": "MqvWSF3Nt6o",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "🫡 #サマソニ DAY1 終了！",
+      "held_at": "2026-12-29T06:13:31Z"
     }
   ]
 }
