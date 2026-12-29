@@ -107,8 +107,21 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
   84단위, uploads 400단위 안), 다국어·매거진 질의는 `keyword_dictionary.py`의 `press`·
   `multilingual` 계열로 검색 매트릭스에 들어간다. 검색 실행당 질의 수는 그대로라
   (`EXTENDED_SHARE`) 하루 사용량은 늘지 않고 순환 주기만 길어진다.
+- 한 편씩 올리는 발행처는 제목이 유일한 근거다. `channel_registry.TITLE_EVIDENCE_ROLES`
+  (`global-media`·`press`·`event`·`studio`·`music-platform`)에 속한 채널은 설명란의
+  출연진 목록으로 통과할 수 없고, `identity.subject_evidence(title, description, group)`를
+  통과해야 한다. 스튜디오(1theK)는 가수당 MV 하나, 음원 플랫폼(멜론)은 수상자당 수상소감
+  하나를 올리므로 같은 이유다.
+- 전곡·전체 생중계처럼 제목이 행사명인 영상은 `identity.chapter_names_subject`가 구제한다.
+  설명란의 타임스탬프 챕터(`1:12:11 IVE (아이브)`)는 구간 근거이고, 맨 위 출연진 문장은
+  근거가 아니다. 이 구분이 없으면 MMA 다시보기 같은 정상 행이 함께 지워진다.
+- 지금 카탈로그의 음원 플랫폼은 Spotify Korea·멜론 Melon, 스튜디오는 1theK·1theK
+  Originals·STONE MUSIC이다(모두 `--probe`로 핸들·id·업로드 근거 확인).
+- 사후 감사는 `scripts/audit_external_rows.py`(`--apply`면 행 삭제 + 카탈로그 재생성).
+  `data/external-row-audit.json`의 `dropped`는 **누적**이고 각 행에 `dropped_at`이 붙으며,
+  `off_topic_now`가 이번 실행 결과다. 깨끗한 재실행이 이전 삭제 기록을 지우지 않는다.
 - 계약: `test_external_channels.py` (카탈로그 형식, 다른 종류와의 id 충돌 금지, 수집 로스터·
-  검색망 포함, 검증기 동작, 질의군).
+  검색망 포함, 검증기 동작, 질의군, 제목·챕터 근거 규칙).
 
 ## 팬 채널 레인 (`fan_lane.py`)
 
