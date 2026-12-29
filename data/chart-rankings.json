@@ -1,53 +1,53 @@
 {
-  "updated_at": "2026-12-29T13:04:53+09:00",
+  "updated_at": "2026-12-29T14:53:26+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-29T13:04:50+09:00",
+      "updated_at": "2026-12-29T14:53:22+09:00",
       "entries": [
         {
           "rank": 16,
-          "change": "same",
-          "delta": 0,
+          "change": "up",
+          "delta": 1,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 16,
+          "previous_rank": 17,
           "history": [
             16,
             16
           ]
         },
         {
-          "rank": 60,
-          "change": "up",
-          "delta": 3,
+          "rank": 63,
+          "change": "down",
+          "delta": 2,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 63,
+          "previous_rank": 61,
           "history": [
-            63,
-            60
+            61,
+            63
           ]
         },
         {
-          "rank": 69,
-          "change": "down",
-          "delta": 2,
+          "rank": 66,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 67,
+          "previous_rank": 66,
           "history": [
-            67,
-            69
+            66,
+            66
           ]
         }
       ]
@@ -56,50 +56,48 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-29T13:04:51+09:00",
+      "updated_at": "2026-12-29T14:53:24+09:00",
       "entries": [
         {
-          "rank": 41,
-          "change": "up",
-          "delta": 7,
+          "rank": 43,
+          "change": "down",
+          "delta": 1,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 48,
+          "previous_rank": 42,
           "history": [
-            49,
-            48,
-            41
+            42,
+            43
           ]
         },
         {
-          "rank": 81,
+          "rank": 77,
           "change": "up",
-          "delta": 1,
-          "title": "BANG BANG",
-          "artist": "IVE",
-          "group": "IVE",
-          "artist_verified": true,
-          "previous_rank": 82,
-          "history": [
-            82,
-            81
-          ]
-        },
-        {
-          "rank": 82,
-          "change": "up",
-          "delta": 1,
+          "delta": 4,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 83,
+          "previous_rank": 81,
           "history": [
             81,
-            83,
-            82
+            77
+          ]
+        },
+        {
+          "rank": 80,
+          "change": "down",
+          "delta": 2,
+          "title": "BANG BANG",
+          "artist": "IVE",
+          "group": "IVE",
+          "artist_verified": true,
+          "previous_rank": 78,
+          "history": [
+            78,
+            80
           ]
         },
         {
@@ -122,7 +120,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-29T13:04:52+09:00",
+      "updated_at": "2026-12-29T14:53:25+09:00",
       "entries": [
         {
           "rank": 28,
@@ -186,7 +184,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-29T13:04:53+09:00",
+      "updated_at": "2026-12-29T14:53:26+09:00",
       "entries": [
         {
           "rank": 20,
