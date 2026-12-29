@@ -178,6 +178,21 @@ def _hashtags(text: str) -> str:
     return " ".join(HASHTAG.findall(text or ""))
 
 
+def title_names_subject(title: str, group: str | None = None) -> bool:
+    """Whether the *title* itself names the group or one of its members.
+
+    A distributor or an event organiser uploads one clip per artist and lists
+    the whole line-up in every description, so description evidence proves
+    nothing there: only the title says whose video this is. Brands and magazines
+    are the opposite, and keep their description evidence.
+    """
+    if not title:
+        return False
+    if group_evidence(title):
+        return True
+    return bool(member_detect.extract_members(title, group))
+
+
 def group_evidence(text: str) -> tuple[str, ...]:
     """Real group spellings, never the shared agency name or its account links."""
     if not text:

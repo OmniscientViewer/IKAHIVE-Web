@@ -20,8 +20,10 @@ import unittest
 from pathlib import Path
 
 import api_collect
+import api_records
 import channel_registry
 import collect_external
+import identity
 import keyword_dictionary
 
 ROOT = Path(__file__).resolve().parent
@@ -98,6 +100,60 @@ class CollectorRosterTest(unittest.TestCase):
         handles = {handle for handle, _queries in collect_external.CHANNEL_SEARCHES}
         for entry in channel_registry.EXTERNAL_CATALOG.values():
             self.assertIn(entry["handle"], handles)
+
+
+class TitleEvidenceTest(unittest.TestCase):
+    """A line-up description is not evidence about a single clip."""
+
+    def test_title_names_the_subject(self):
+        self.assertTrue(identity.title_names_subject("IVE - Looks Can Kill | 2026 SBS Gayo Daejeon", "IVE"))
+        self.assertTrue(identity.title_names_subject("장원영 화보 비하인드", "IVE"))
+        self.assertTrue(identity.title_names_subject("WEGO 2026 SUMMER VISUAL with REI from IVE", "IVE"))
+        self.assertFalse(identity.title_names_subject("SHINee - Replay | 2026 SBS Gayo Daejeon 30th", "IVE"))
+        self.assertFalse(identity.title_names_subject("Thursday Island 26 SUMMER CAMPAIGN", "KiiiKiii"))
+        self.assertFalse(identity.title_names_subject("", "IVE"))
+
+    def test_only_multi_artist_roles_need_the_title(self):
+        self.assertTrue(channel_registry.title_evidence_required("UCAqlxq4Bs9PjI86M9lM18TA"))  # KOCOWA
+        self.assertTrue(channel_registry.title_evidence_required("UChDyxL-ofcSqvBAStmAnNgQ"))  # PICKCON
+        self.assertFalse(channel_registry.title_evidence_required("UCBzYJbusdla_D-aLpM1j0Gw"))  # Thursday Island
+        self.assertFalse(channel_registry.title_evidence_required("UC4LADtN8xwppFydHUB1s5uA"))  # Cosmopolitan
+        self.assertFalse(channel_registry.title_evidence_required("UCS_hnpJLQTvBkqALgapi_4g"))  # official
+
+    def test_api_record_keeps_ours_and_drops_the_lineup(self):
+        def item(video_id, title, channel_id, channel, description):
+            return {
+                "id": video_id,
+                "snippet": {
+                    "title": title,
+                    "description": description,
+                    "channelId": channel_id,
+                    "channelTitle": channel,
+                    "publishedAt": "2026-12-25T10:00:00Z",
+                },
+                "contentDetails": {"duration": "PT3M20S"},
+                "status": {"privacyStatus": "public"},
+            }
+
+        share = "2026 SBS Gayo Daejeon 30th line-up #IVE #AnYuJin #kpop"
+        ours = api_records.build_api_record(item("fqIseZPzmjX", "IVE - Looks Can Kill", "UCAqlxq4Bs9PjI86M9lM18TA", "KOCOWA TV", share))
+        theirs = api_records.build_api_record(item("fqIseZPzmjY", "SHINee - Replay", "UCAqlxq4Bs9PjI86M9lM18TA", "KOCOWA TV", share))
+        brand = api_records.build_api_record(
+            item("fqIseZPzmjZ", "Thursday Island 26 SUMMER CAMPAIGN", "UCBzYJbusdla_D-aLpM1j0Gw", "Thursday Island",
+                 "키키와 써스데이 아일랜드가 함께한 26 SUMMER 캠페인")
+        )
+        self.assertIsNotNone(ours)
+        self.assertIsNone(theirs)
+        self.assertIsNotNone(brand)
+
+    def test_no_off_topic_row_is_published(self):
+        journal = load_script("audit_external_rows")
+        self.assertEqual(journal.find_off_topic([{"video_id": "x" * 11, "title": "SHINee - Replay",
+                                                  "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+                                                  "group": "IVE", "channel": "KOCOWA TV"}])[0]["role"],
+                         "global-media")
+        contents = json.loads((ROOT / "contents.json").read_text(encoding="utf-8"))
+        self.assertEqual(journal.find_off_topic(contents), [])
 
 
 class SurveyQueryTest(unittest.TestCase):

@@ -590,6 +590,10 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
     group = verdict.group
     if not group:
         return None
+    if channel_id and channel_registry.title_evidence_required(channel_id) and not identity.title_names_subject(
+        title, group.split(",")[0].strip()
+    ):
+        return None
     if not channel_id:
         # The player hid the owner, so the Data API has to settle it before this
         # row may be published; the pending queue keeps it until then.

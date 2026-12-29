@@ -434,6 +434,15 @@ def role_of(channel_id: str | None) -> str | None:
     return role or None
 
 
+# Publishers that upload one clip per artist. Their descriptions list the whole
+# line-up, so only the title can say that the video is about IVE or KiiiKiii.
+TITLE_EVIDENCE_ROLES = frozenset({"global-media", "press", "event"})
+
+
+def title_evidence_required(channel_id: str | None) -> bool:
+    return role_of(channel_id) in TITLE_EVIDENCE_ROLES
+
+
 def catalog_entry(channel_id: str | None) -> dict:
     return EXTERNAL_CATALOG.get((channel_id or "").strip()) or {}
 
