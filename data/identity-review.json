@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T12:08:51Z",
-  "count": 258,
+  "updated_at": "2026-12-29T12:41:23Z",
+  "count": 272,
   "items": [
     {
       "video_id": "-k5bjuczAak",
@@ -8507,7 +8507,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:14Z"
     },
     {
       "video_id": "SLFbfRDxsCw",
@@ -8520,7 +8520,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:14Z"
     },
     {
       "video_id": "1hwsqRkzKSk",
@@ -8533,7 +8533,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:14Z"
     },
     {
       "video_id": "N6R24TrmSmo",
@@ -8546,7 +8546,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:15Z"
     },
     {
       "video_id": "4Rf3Jz9ty4Q",
@@ -8559,7 +8559,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:15Z"
     },
     {
       "video_id": "2bZat1-61sI",
@@ -8572,7 +8572,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:15Z"
     },
     {
       "video_id": "3gyhMwl1b38",
@@ -8585,7 +8585,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:15Z"
     },
     {
       "video_id": "5v7uCnP9Tp0",
@@ -8598,7 +8598,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-29T12:04:12Z"
+      "last_seen": "2026-12-29T12:36:15Z"
     },
     {
       "video_id": "64P2jFY8FDw",
@@ -8611,7 +8611,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "iGCakivHg1s",
@@ -8622,7 +8622,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "3Ie9rL48M5Y",
@@ -8633,7 +8633,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "EKXX2W3dKsM",
@@ -8644,7 +8644,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "eQSfJ-vkDpU",
@@ -8655,7 +8655,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "Fl631IZJ6HE",
@@ -8666,7 +8666,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "WhwpNC3wMsY",
@@ -8677,7 +8677,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "vw4GQeWd1HE",
@@ -8699,7 +8699,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "TA_-0Q3edBo",
@@ -8710,7 +8710,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "OKH-67bqJ7A",
@@ -8732,7 +8732,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "EWSU81X0YTs",
@@ -8754,7 +8754,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "D6Twkw83HQs",
@@ -8765,7 +8765,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "bf3c60ihPbA",
@@ -8789,7 +8789,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "_Du5YAw6Hlg",
@@ -8800,7 +8800,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "RfARu_tXK5U",
@@ -8926,7 +8926,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:37Z",
-      "last_seen": "2026-12-29T12:04:37Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "pRdKUME8CEA",
@@ -8939,7 +8939,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:45Z",
-      "last_seen": "2026-12-29T12:04:45Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "TKb20RSYh6g",
@@ -8952,7 +8952,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:45Z",
-      "last_seen": "2026-12-29T12:04:45Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "NPSuIFzfPT8",
@@ -8965,7 +8965,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:45Z",
-      "last_seen": "2026-12-29T12:04:45Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "Pzjq5xTluDI",
@@ -8978,7 +8978,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:45Z",
-      "last_seen": "2026-12-29T12:04:45Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "hK95XV94FSU",
@@ -8991,7 +8991,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:50Z",
-      "last_seen": "2026-12-29T12:04:50Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "hwiNV8zLzCU",
@@ -9004,7 +9004,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:50Z",
-      "last_seen": "2026-12-29T12:04:50Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "HoINPyVwSgA",
@@ -9017,7 +9017,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T12:04:50Z",
-      "last_seen": "2026-12-29T12:04:50Z"
+      "last_seen": "2026-12-29T12:36:46Z"
     },
     {
       "video_id": "XdSARSVzVks",
@@ -9028,7 +9028,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "uuAkJUYN4KE",
@@ -9083,7 +9083,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "8IKRxWth8bM",
@@ -9097,7 +9097,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "SZdQMGRVpus",
@@ -9108,7 +9108,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "QVxWD7doqcs",
@@ -9126,7 +9126,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "JtqFY6Dv-WM",
@@ -9144,7 +9144,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "mzJJDMAIgyw",
@@ -9162,7 +9162,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "PeyNa_wbPsU",
@@ -9173,7 +9173,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "UmaBGz59vhA",
@@ -9184,7 +9184,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "j-cqz59UL-A",
@@ -9197,7 +9197,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "zuXm1f928gk",
@@ -9215,7 +9215,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "iBD7qM0xJWA",
@@ -9233,7 +9233,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "tVN-dDNmY5Q",
@@ -9246,7 +9246,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "Q3fzjYw9LKQ",
@@ -9257,7 +9257,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "Hw_Vaajset0",
@@ -9268,7 +9268,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "lLI8YO5uTf4",
@@ -9286,7 +9286,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "LsVaXoXHlP4",
@@ -9300,7 +9300,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "qGZEVnjdf1M",
@@ -9313,7 +9313,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "B6rpqOPGUA8",
@@ -9324,7 +9324,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "YL2vscoLXkQ",
@@ -9337,7 +9337,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "ocabp5dq45s",
@@ -9351,7 +9351,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "B7GqF72T9OM",
@@ -9364,7 +9364,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "yzsBoQ4LCwU",
@@ -9379,7 +9379,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "DsmFBfT5bF0",
@@ -9390,7 +9390,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "HROsDToID6c",
@@ -9404,7 +9404,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "Kuy68z8o9Pg",
@@ -9418,7 +9418,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "vvyPAh0ptYw",
@@ -9431,7 +9431,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "SX-aF0fg_fk",
@@ -9444,7 +9444,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "GN2Rp_pjdMk",
@@ -9455,7 +9455,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "ezDVcovhT9c",
@@ -9469,7 +9469,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "CM7ajhpPnzk",
@@ -9485,7 +9485,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "2t_Y2tP1574",
@@ -9496,7 +9496,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "OQv1P0o__Uw",
@@ -9513,7 +9513,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "xj_rcW8O1dc",
@@ -9537,7 +9537,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "tfeJARYnel8",
@@ -9582,7 +9582,7 @@
       "reason": "그룹 표기 확인, IZ*ONE 활동",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "vADdFk3yjHY",
@@ -9595,7 +9595,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "nDg3yLtT7bE",
@@ -9608,7 +9608,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "kcz9MW9P7l4",
@@ -9622,7 +9622,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "ank57U7443M",
@@ -9635,7 +9635,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "LE_rM6jrYo4",
@@ -9661,7 +9661,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "g3kP05_7PiQ",
@@ -9674,7 +9674,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:22Z"
     },
     {
       "video_id": "6bOraF81s0M",
@@ -9711,7 +9711,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "QdYNjM-fziM",
@@ -9728,7 +9728,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "L1jzb2MtFsM",
@@ -9739,7 +9739,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "Ho7BdxkQ53w",
@@ -9750,7 +9750,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "yeyk8RM5b7A",
@@ -9761,7 +9761,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "_AWCBZ9n_qI",
@@ -9779,7 +9779,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "PZCNNYrYnCc",
@@ -9840,7 +9840,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "iM60oLFp7vY",
@@ -9851,7 +9851,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
-      "last_seen": "2026-12-29T12:08:51Z"
+      "last_seen": "2026-12-29T12:41:23Z"
     },
     {
       "video_id": "Yci4X0VTDY8",
@@ -9876,6 +9876,183 @@
       "source": "collect_external",
       "first_seen": "2026-12-29T12:08:51Z",
       "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "lqEmemkoi2o",
+      "title": "IVE THE 1ST WORLD TOUR ＜SHOW WHAT I HAVE＞ in LONDON ✨런던에서도, It’s IVE TIME❣️#IVE #아이브 #Shorts",
+      "channel": "IVE",
+      "description": "",
+      "members": [],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:22Z",
+      "last_seen": "2026-12-29T12:41:22Z"
+    },
+    {
+      "video_id": "weSVVyu0EA4",
+      "title": "[펩시 X 아이브] NEW PEPSI 엑스트라 피즈 !_6s",
+      "channel": "STARSHIP",
+      "description": "Enjoy it with Pepsi! Your own unique taste, your own thrill 💙 Enjoy your own thrill with NEW PEPSI! #IVE #PEPSI #Pepsi #LotteChilsungBeverage #ExtraFizz #Advertisement",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:22Z",
+      "last_seen": "2026-12-29T12:41:22Z"
+    },
+    {
+      "video_id": "rwRbDVkM8Gc",
+      "title": "INTRO + ELEVEN - IVE [뮤직뱅크/Music Bank] | KBS 211203 방송",
+      "channel": "KBS Kpop",
+      "description": "INTRO + ELEVEN - IVE\nKBS2 TV 뮤직뱅크｜매주 금요일 오후 5시에 방송됩니다.",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:22Z",
+      "last_seen": "2026-12-29T12:41:22Z"
+    },
+    {
+      "video_id": "tj1PWoTrXmQ",
+      "title": "50초로 보는 아이브 장원영의 성장😎| STUDIO CHOOM ORIGINAL #shorts",
+      "channel": "STUDIO CHOOM [스튜디오 춤]",
+      "description": "50초로 보는 아이브 장원영의 성장😎 | STUDIO CHOOM ORIGINAL #shorts\n\nStream various performance video on #STUDIOCHOOM!\n\n👉SUBSCRIBE👈\nYouTube: https://www.youtube.com/STUDIOCHOOM...",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:22Z",
+      "last_seen": "2026-12-29T12:41:22Z"
+    },
+    {
+      "video_id": "GsljTspfpsw",
+      "title": "[4K Slow-Mo] 댓글 요청 클립🔥 불가리 뒤집어놓은 레전드 🤍🖤 6인 | 김지원·장원영·ATEEZ 산·MOSTA X 셔누·차준환·ALD1 상원",
+      "channel": "PICKCON / 픽콘",
+      "description": "[4K Slow-Mo] 댓글 요청 클립🔥 불가리 뒤집어놓은 레전드 비주얼 6인 | 김지원·장원영·ATEEZ 산·MOSTA X 셔누·차준환·ALD1 상원\n\n00:00 차준환 / Cha Jun-hwan...",
+      "members": [
+        "장원영"
+      ],
+      "reason": "정식 활동명 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:22Z",
+      "last_seen": "2026-12-29T12:41:22Z"
+    },
+    {
+      "video_id": "4vvKpISdtvw",
+      "title": "[Airport Fashion] 아이브(IVE), Arrive safely in Korea (안유진, 가을, 원영, 이서, 리즈 + 레이)",
+      "channel": "PICKCON / 픽콘",
+      "description": "[Airport Fashion] 아이브(IVE), Arrive safely in Korea 한국에 안전하게 도착",
+      "members": [
+        "가을",
+        "안유진",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "Ugu0T1XF2NM",
+      "title": "IVE Fan Concert the Prom Queens in Taipei 20230624 Eleven",
+      "channel": "Just another Dive for IVE",
+      "description": "IVE Fan Concert the Prom Queens in Taipei 20230624 Eleven.",
+      "members": [],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "Dw096sWxfrw",
+      "title": "[아이브] 유진이가 리더라 왠지모르게 서운했던 원영이",
+      "channel": "아이브 큐 [IVE Q]",
+      "description": "#Ive",
+      "members": [
+        "안유진",
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "I6bqvA83Zew",
+      "title": "[#놀라운토요일] 아이브 레이가 제대로 말아주는 초깜찍 〈POPPY〉💘 이렇게 귀엽기 있’기니’?🐷",
+      "channel": "샾잉 #ing",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/fl15ehf6 #놀라운토요일 #놀토 세대 초월 음악 예능 〈놀라운 토요일〉 매주 [토] ...",
+      "members": [
+        "레이"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "IQ5wmaK21Nw",
+      "title": "[#놀라운토요일] 🎉놀토 5주년에 5로라빛 다채로운 아이브 완전체의 등장이라,,🎉 이거 꽤 재밌겠는데? 너네 T야? 큐티 프리티 뷰티 아이브의 놀토 방문기💕",
+      "channel": "디글 :Diggle",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/fl15ehf6 #놀라운토요일 #놀토 세대 초월 음악 예능 〈놀라운 토요일〉 매주 [토] ...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "gtzsbmnzLB8",
+      "title": "[아이브] 아픈 걸 참고 연습하는 레이 ㅠㅠ",
+      "channel": "아이브 큐 [IVE Q]",
+      "description": "#Ive",
+      "members": [
+        "레이"
+      ],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "X_6Ifp5Ur1g",
+      "title": "[아이브] ‘박박’을 이상하게 써버린 레이 ㅋㅋㅋㅋㅋㅋ",
+      "channel": "아이브 큐 [IVE Q]",
+      "description": "#Ive",
+      "members": [
+        "레이"
+      ],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "ssFWEe0RMfI",
+      "title": "[#뿅뿅지구오락실] 놀랍게도 알코올 농도 0% 텐션입니다...^^ 곧 죽어도 엔딩 요정은 해야 하는 유진이의 🌟아이돌 자아🌟",
+      "channel": "샾잉 #ing",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/30a78d6f #뿅뿅지구오락실 #이은지 #미미 #이영지 #안유진 we're :DIGGLE ...",
+      "members": [
+        "안유진"
+      ],
+      "reason": "정식 활동명 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
+    },
+    {
+      "video_id": "Dwf53bhSTYg",
+      "title": "[#우주떡집] 바빠 죽겠는데 요리까지 시키냐💦 권성준 가게 가서 제작진 뒷얘기한 이영지 X 안유진🤣",
+      "channel": "tvN D ENT",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/tiajiw0z 떡에서 요리까지! 토롱이의 계략으로 우주떡집 알바생이 된 지락이들.",
+      "members": [
+        "안유진"
+      ],
+      "reason": "정식 활동명 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:41:23Z",
+      "last_seen": "2026-12-29T12:41:23Z"
     }
   ]
 }

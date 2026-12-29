@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T12:09:17Z",
+  "generated_at": "2026-12-29T12:42:03Z",
   "provider": "youtube-data-api",
-  "records": 6850,
+  "records": 6889,
   "channels": 323,
   "playlists": [
     {
@@ -3784,6 +3784,7 @@
       "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
       "item_count": 64,
       "videos": [
+        "WBpXF25J_pY",
         "UeHNeBFe-_8",
         "bt2UulRQD0c",
         "p8yXx2aNXMw",
@@ -4611,6 +4612,30 @@
       ]
     },
     {
+      "id": "PLdRFuX3JN7Kk",
+      "title": "아이브 (IVE)",
+      "channel": "spd studio",
+      "channel_id": "UCdGvo6PB2kpBQ8nDHY7Keqw",
+      "item_count": 60,
+      "videos": [
+        "3W1vMppah8s",
+        "mNGWDpvw16c",
+        "-g0sz4_NF8I",
+        "ht_W9R2TC7E",
+        "0z67TtzJ6bI",
+        "EL8jDL12UDA",
+        "JAPrb7TnjPs",
+        "c5NNHcTddvA",
+        "OFTPVTo6KmU",
+        "51QfAzVT1Fw",
+        "U9O8S1ualNY",
+        "W-Y2dwsbev0",
+        "CvyAkSmTKUY",
+        "yCp84UKE3MY",
+        "exGgKc0cYp8"
+      ]
+    },
+    {
       "id": "PL3wuLNl0lvxXQZGrSh-LfSi5-658Urbp3",
       "title": "CHOREOGRAPHY",
       "channel": "KiiiKiii",
@@ -4818,45 +4843,16 @@
       ]
     },
     {
-      "id": "PLSqdvpUhVJJk",
-      "title": "uu",
-      "channel": "supergaga",
-      "channel_id": "UC03QfSvEby-JERBBFm62pgA",
-      "item_count": 1593,
-      "videos": [
-        "r4DGnfXs4W8",
-        "wdT4oMaMlBg",
-        "RBaW5aK35os",
-        "uQp8gxnVNN8",
-        "SsogfDBQ2E0",
-        "6-3SQ9yy2H4"
-      ]
-    },
-    {
-      "id": "PLBp2ieSYkghZ2a_6p_a2apWM9S_ZySpy2",
+      "id": "PLjOmBLQO_2UhzujV0RZoh0O3oEibOHAUr",
       "title": "IVE",
-      "channel": "VZ FANCAM",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "item_count": 194,
+      "channel": "도리",
+      "channel_id": "UCX5EYpJt-cJWTpU2yXbDdAA",
+      "item_count": 208,
       "videos": [
-        "qg8dHbw_0TY",
-        "yYpFGRoH0eI",
-        "Q4fuoxYKsnY",
-        "7Cx9HhOpUrA",
-        "DgocVA-mu8Y"
-      ]
-    },
-    {
-      "id": "PLBp2ieSYkghZCxiD8ylMKeqWq6ObAgGbc",
-      "title": "KiiiKiii",
-      "channel": "VZ FANCAM",
-      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
-      "item_count": 52,
-      "videos": [
-        "v5I8nMFrfvk",
-        "yof2fwf_L4M",
-        "mUA5F9iaai4",
-        "LiA2rfmWe1s"
+        "FP0GFcK8kHo",
+        "6KQudoEPBos",
+        "8boVhIjeTMw",
+        "seU1be9ErPo"
       ]
     },
     {
@@ -4881,18 +4877,6 @@
         "e91HyUPLaMM",
         "4pjWi5POJvI",
         "--FmExEAsM8"
-      ]
-    },
-    {
-      "id": "PLbfIe6qlLwSIWzeyUFKwhQBpZ3frHGfXH",
-      "title": "KiiiKiii 키키",
-      "channel": "K-POP 날것이 좋아",
-      "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
-      "item_count": 22,
-      "videos": [
-        "vuhMD2W-hLc",
-        "J4X_a9-Te1M",
-        "7AUJpuiEooI"
       ]
     },
     {
