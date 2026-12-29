@@ -200,20 +200,26 @@
   ],
   "rss_fallback_at": "2026-12-29T07:43:51Z",
   "fan_index": 2,
-  "fan_at": "2026-12-29T08:37:21Z",
+  "fan_at": "2026-12-29T11:50:32Z",
   "fan_total": 101,
   "fan_history_at": {
-    "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z"
+    "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z",
+    "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T11:50:32Z"
   },
   "fan_history": {
-    "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw"
+    "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw",
+    "UC-RiM1oewCrfs3YqQP2mYNQ": "EAAaHlBUOkNESWlFRUV4UmpJeVFrUXpRVE0xTlRjMVFqYw"
   },
   "fan_checked": {
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T08:37:21Z",
-    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T08:37:21Z"
+    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T08:37:21Z",
+    "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T11:50:32Z",
+    "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T11:50:32Z"
   },
   "fan_recent_groups": [
     "IVE",
-    "KiiiKiii"
+    "KiiiKiii",
+    "IVE",
+    "IVE"
   ]
 }
