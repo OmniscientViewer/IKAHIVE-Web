@@ -24,6 +24,7 @@ import api_collect
 import api_records
 import channel_registry
 import fan_lane
+import quarantine
 import quota_plan
 
 ROOT = Path(__file__).resolve().parent
@@ -102,6 +103,16 @@ class FanAdmissionTest(unittest.TestCase):
         self.assertEqual(fan_lane.refusal("아이브 원영 라방 하이라이트", {}), "fan-live-clip")
         self.assertEqual(fan_lane.refusal(FAN_TITLE, {}, "라방에서 잘라낸 영상입니다"), "fan-live-clip")
         self.assertEqual(fan_lane.refusal("IVE 풀 라이브 다시보기", {}), "fan-live-clip")
+
+    def test_a_concert_title_that_says_live_is_still_a_stage(self):
+        for title in ("IVE 라이브 전체 직캠 4K", "IVE 콘서트 LIVE 4K", "KiiiKiii 풀 라이브 무대"):
+            with self.subTest(title=title):
+                self.assertIsNone(fan_lane.inspect(title).reason)
+
+    def test_a_full_recording_of_a_platform_live_is_refused(self):
+        for title in ("아이브 유튜브 라이브 전체", "KiiiKiii full live stream", "IVE 치지직 풀 라이브"):
+            with self.subTest(title=title):
+                self.assertEqual(fan_lane.inspect(title).reason, "fan-live-clip")
 
     def test_an_unrelated_upload_from_a_fan_channel_is_refused(self):
         self.assertEqual(fan_lane.refusal("오늘 날씨 어때", {}), "fan-title-unproven")
@@ -207,8 +218,46 @@ class FanRowTest(unittest.TestCase):
         self.assertEqual(record["fan_kind"], "stage")
 
 
+class FanRequeueTest(unittest.TestCase):
+    def test_only_unknown_channel_holds_of_fan_crews_are_settled(self):
+        queue = {"items": [
+            {"video_id": "fan1", "channel_id": FAN_ID, "reason": "미등록 채널"},
+            {"video_id": "fan2", "channel_id": FAN_ID, "reason": "팬 재업로드"},
+            {"video_id": "other", "channel_id": "UCzd95ubjsLjmp6j-l0WbZeA", "reason": "미등록 채널"},
+        ]}
+        collector = api_collect.Collector(mock.Mock(), dry_run=True)
+        with mock.patch.object(api_collect.quarantine, "load", lambda path=None: queue):
+            self.assertEqual(collector.requeue_fan_holds(), 1)
+        self.assertEqual(list(collector.candidates), ["fan1"])
+
+    def test_a_settled_hold_leaves_the_queue(self):
+        directory = tempfile.mkdtemp()
+        path = Path(directory) / "quarantine.json"
+        quarantine.hold([{"video_id": "fan1", "reason": "미등록 채널"},
+                         {"video_id": "fan2", "reason": "미등록 채널"}], path=path)
+        self.assertEqual(quarantine.release(["fan1"], path=path), 1)
+        self.assertEqual(quarantine.held_ids(path=path), {"fan2"})
+
+
 class FanRotationTest(unittest.TestCase):
-    def test_each_run_walks_two_channels_and_wraps(self):
+    def test_the_crew_waiting_longest_is_read_first(self):
+        ids = ["A", "B", "C", "D"]
+        self.assertEqual(api_collect.pick_fan_channels(ids, {}, 2), ["A", "B"])
+        checked = {"A": "2026-12-29T10:00:00Z", "B": "2026-12-29T11:00:00Z"}
+        self.assertEqual(api_collect.pick_fan_channels(ids, checked, 2), ["C", "D"])
+        checked = {"A": "2026-12-29T10:00:00Z", "B": "2026-12-29T11:00:00Z",
+                   "C": "2026-12-29T12:00:00Z", "D": "2026-12-29T13:00:00Z"}
+        self.assertEqual(api_collect.pick_fan_channels(ids, checked, 2), ["A", "B"])
+
+    def test_a_starved_group_is_preferred_at_the_waterline(self):
+        ids = ["IVE1", "IVE2", "KIII1", "KIII2"]
+        groups = {"IVE1": "IVE", "IVE2": "IVE", "KIII1": "KiiiKiii", "KIII2": "KiiiKiii"}
+        checked = {"IVE1": "2026-12-29T10:00:00Z", "IVE2": "2026-12-29T10:00:00Z"}
+        picked = api_collect.pick_fan_channels(ids, checked, 2, groups.get, ["IVE", "IVE"])
+        self.assertEqual(picked[0], "KIII1")
+        self.assertEqual(sorted(picked), ["KIII1", "KIII2"])
+
+    def test_a_run_reads_two_newest_and_one_history_page(self):
         seen = []
         fake_client = mock.Mock()
         fake_client.playlist_items = lambda playlist, max_results=0, page_token=None: (
@@ -217,12 +266,10 @@ class FanRotationTest(unittest.TestCase):
         with mock.patch.object(api_collect, "load_json", lambda path, default=None: {}), \
              mock.patch.object(api_collect, "save_json", lambda path, payload: None):
             collector.fan_uploads(per_run=2, min_interval=0)
-            collector.fan_uploads(per_run=2, min_interval=0)
-        ids = list(channel_registry.FAN_CHANNELS)
-        self.assertEqual(seen[0], "UU" + ids[0][2:])
-        self.assertEqual(seen[1], "UU" + ids[1][2:])
-        # The third planned unit is one historical page of the first channel.
-        self.assertEqual(seen[2], "UU" + ids[0][2:])
+        self.assertEqual(len(seen), 3)
+        roster = sorted(channel_registry.FAN_CHANNELS)
+        self.assertEqual(seen[:2], ["UU" + roster[0][2:], "UU" + roster[1][2:]])
+        self.assertNotIn(seen[2], seen[:2])
 
     def test_history_pages_are_kept_per_channel(self):
         saved = {}
@@ -235,6 +282,7 @@ class FanRotationTest(unittest.TestCase):
              mock.patch.object(api_collect, "save_json", lambda path, payload: saved.update(payload)):
             collector.fan_history(channels=[FAN_ID], pages=1)
         self.assertEqual(saved["fan_history"][FAN_ID], "next-first")
+        self.assertIn(FAN_ID, saved["fan_history_at"])
 
     def test_the_schedule_gate_respects_the_interval(self):
         collector = api_collect.Collector(mock.Mock(), dry_run=True)

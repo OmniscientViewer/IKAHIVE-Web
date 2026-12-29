@@ -74,5 +74,22 @@ def hold_video(video_id: str, reason: str, channel_id: str = "", channel: str = 
     return hold([entry])
 
 
+def release(video_ids, path: Path = QUEUE_PATH) -> int:
+    """Forget holds that were settled, so a reviewed channel is not re-read daily."""
+    drop = {str(video_id) for video_id in video_ids or [] if video_id}
+    if not drop:
+        return 0
+    payload = load(path)
+    items = [item for item in payload.get("items") or [] if str(item.get("video_id")) not in drop]
+    removed = len(payload.get("items") or []) - len(items)
+    if not removed:
+        return 0
+    payload.update({"updated_at": iso_now(), "count": len(items), "note": NOTE, "items": items})
+    temp = path.with_name(f".{path.name}.tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
+    return removed
+
+
 def held_ids(path: Path = QUEUE_PATH) -> set[str]:
     return {str(item.get("video_id")) for item in load(path).get("items") or [] if isinstance(item, dict)}

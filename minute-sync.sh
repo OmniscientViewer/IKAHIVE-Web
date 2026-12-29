@@ -45,10 +45,12 @@ archive() {
     timeout 60 python api_collect.py --uploads --handles "$FAST_UPLOAD_HANDLES" \
       --per-channel 5 --budget 4 || echo "::warning::Fast upload check deferred"
   fi
-  # Fan crews publish their own fancams; the lane rotates two channels per tick
-  # and refuses live broadcasts and anything cut from one (fan_lane.py).
+  # Fan crews publish their own fancams; the lane reads the two crews waiting
+  # longest and refuses live broadcasts and anything cut from one (fan_lane.py).
+  # 25 newest uploads per channel cost the same one unit as five, so a crew that
+  # posts a festival's worth of clips between visits loses none of them.
   if [[ -n "${YOUTUBE_API_KEY:-}" ]] && (( $1 == 0 )); then
-    timeout 45 python api_collect.py --fan-uploads --fan-per-run 2 --per-channel 5 \
+    timeout 45 python api_collect.py --fan-uploads --fan-per-run 2 --per-channel 25 \
       --budget 3 --min-interval 175 || echo "::warning::Fan upload check deferred"
   fi
 

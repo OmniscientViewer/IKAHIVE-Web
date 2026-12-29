@@ -67,7 +67,7 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 행의 `category`는 "어떤 시리즈인가"이고, 그 시리즈가 공식인지는 **업로더 채널 id**가 정한다. 채널 이름이나 행에 적힌 이름으로 추정하지 않는다.
 
 - `data/uploader-map.json`: `video_id → {channel_id, channel}`. `scripts/verify_uploaders.py`가 YouTube `videos.list`의 `snippet.channelId`로 채운다.
-- `channel_registry.py`: `OFFICIAL_CHANNELS`(11), `EXTERNAL_CHANNELS`(206), `QUARANTINED_CHANNELS`(19). 목록에 없는 채널은 격리 대상이다.
+- `channel_registry.py`: `OFFICIAL_CHANNELS`(11), `EXTERNAL_CHANNELS`(206), `FAN_CHANNELS`(101), `QUARANTINED_CHANNELS`(17). 목록에 없는 채널은 격리 대상이다.
 - `scripts/classify_uploaders.py`: 업로더 맵과 registry로 `category`·`channel`·`source_kind`를 다시 쓰고, 격리 행은 `data/quarantine.json`으로 옮긴다. `--apply` 없이 실행하면 계획만 출력한다.
 - `api_records.build_api_record`와 `collect_external.py`는 registry에 없는 업로더를 발행하지 않는다. 채널 id를 모르면 `identity.note_pending`, 금지 채널이면 `quarantine.hold_video`.
 - 외부(방송국·외부 채널) 행의 `category`는 그 채널의 실제 이름이다. `IVE STAGE`·`KK'stage` 같은 공식 시리즈 이름은 공식 업로더 행에만 남는다.
@@ -95,13 +95,26 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
   레인을 확인하고, 거절되면 `quarantine.hold_video`에 이유를 남긴다. `collect_external
   .passes_filter`의 `FAN_CREATIVE_TITLE`은 공식·방송사 행에만 적용되므로 팬 크루의 팬메이드
   창작물은 팬 레인에서 살아남는다.
-- 수집은 `api_collect.py --fan-uploads`(회전 업로드 재생목록 2채널 = 2단위 + 과거 페이지
-  1단위, `quota_plan`의 `fan_uploads` 8회/일 3단위)이고 `minute-sync.sh`가 호출한다. 과거
-  페이지 토큰은 `data/collector-cursor.json`의 `fan_history`에 채널별로 남고, 수동 전체
-  수집은 `--fan-backfill --fan-pages N`이다.
-- 팬 채널 발견은 `scripts/discover_fan_channels.py`가 격리 파일만 읽어서 한다(API 0단위).
-  채널의 보관 업로드 중 절반 이상이 팬 레인을 통과해야 후보로 올라가고(`MIN_SHARE`),
-  등록은 사람이 `channel_registry.FAN_CHANNELS`에서 한다 — 자동 등록은 하지 않는다.
+- 수집은 `api_collect.py --fan-uploads`(업로드 재생목록 2채널 = 2단위 + 과거 페이지
+  1단위, `quota_plan`의 `fan_uploads` 8회/일 3단위)이고 `minute-sync.sh`가 호출한다. 한
+  채널에서 5개든 25개든 1단위이므로 25개를 읽는다(`--per-channel 25`) — 순회가 6일이어도
+  그 사이 올라온 영상을 잃지 않는다. 순서는 `pick_fan_channels`의 waterline이다: 오래
+  읽지 않은 크루가 먼저(`cursor.fan_checked`), 최근에 읽은 그룹이 뒤로 밀린다
+  (`fan_recent_groups`, `data/fan-channel-groups.json`의 그룹 표). 과거 페이지도
+  `fan_history_at` waterline으로 돌고 토큰은 `fan_history`에 채널별로 남는다. 수동 전체
+  수집은 `--fan-backfill --fan-pages N`.
+- 채널 발견은 `scripts/discover_fan_channels.py`(격리 파일만 읽음, API 0단위) → 검증은
+  `scripts/verify_fan_channels.py`가 한다. 판정은 approved / conditional / review /
+  rejected 넷이고, 근거는 보관 업로드 표본의 제목 적중률(`hits`·`share`)과 공개 채널
+  페이지(`--fetch`: 제목·채널 ID, 쿼터 0)다. 이미 `QUARANTINED_CHANNELS`에 적힌 채널과
+  공식·기관 사칭 이름은 rejected로 남는다. `--apply`가 approved·conditional만
+  `channel_registry.FAN_CHANNELS`(생성 블록)에 등록하고 그룹 표를 쓴다. 검토 결과는
+  `data/fan-channel-review.json`에 남는다.
+- 순회가 밀린 사이 격리에 쌓인 업로드는 `api_collect.py --fan-requeue`가 한 번에 정산한다
+  (50개당 1단위, `data/quarantine.json`에서 정산된 행은 `quarantine.release`로 제거). 일정
+  작업이 아니라 `.github/workflows/fan-requeue.yml`의 수동 실행이고, 하루 계획의 700단위
+  여유 안에서만 쓴다. 현재 수용력은 `scripts/fan_collection_status.py`가 계산한다(101채널:
+  최신 순회 6.3일, 과거 50개 페이지 12.6일).
 - 발행 행은 `source_kind: fan` + `fan_kind`이고 `category`는 채널 이름이다. 웹은 `Fan
   Contents` 탭(`SectionTab = "fan"`)에서만 보여 주고 `Contents` 선반에는 섞지 않는다. 탭의
   분류 칩은 `FAN_KINDS`(PC `gallery.tsx`, 모바일 `MobileView.tsx` 공통)이고, 앱은 스냅샷의
