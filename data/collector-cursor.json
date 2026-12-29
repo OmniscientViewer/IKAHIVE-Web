@@ -198,5 +198,8 @@
       "units": 1
     }
   ],
-  "rss_fallback_at": "2026-12-29T05:01:23Z"
+  "rss_fallback_at": "2026-12-29T05:01:23Z",
+  "fan_index": 2,
+  "fan_at": "2026-12-29T05:28:10Z",
+  "fan_total": 8
 }
