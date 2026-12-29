@@ -71,7 +71,7 @@
     "updated_at": "2026-12-29T12:37:11Z"
   },
   "radar_index": 8,
-  "radar_at": "2026-12-29T13:38:14Z",
+  "radar_at": "2026-12-29T15:12:49Z",
   "query_last_run": {
     "IVE": 1798180164.7359672,
     "아이브": 1798180164.7359672,
@@ -138,8 +138,8 @@
     "IVE 인터뷰": 1798547582.658843,
     "KiiiKiii 인터뷰": 1798547807.236096,
     "IVE 비하인드": 1798547807.236096,
-    "KiiiKiii 비하인드": 1798429889.7109802,
-    "IVE 리허설": 1798429889.7109802,
+    "KiiiKiii 비하인드": 1798557168.726264,
+    "IVE 리허설": 1798557168.726264,
     "KiiiKiii 리허설": 1798433507.515523,
     "IVE 티저": 1798433507.515523,
     "KiiiKiii 티저": 1798440105.591607,
@@ -240,26 +240,32 @@
   ],
   "rss_fallback_at": "2026-12-29T07:43:51Z",
   "fan_index": 2,
-  "fan_at": "2026-12-29T11:50:32Z",
+  "fan_at": "2026-12-29T15:12:52Z",
   "fan_total": 101,
   "fan_history_at": {
     "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z",
-    "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T11:50:32Z"
+    "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T11:50:32Z",
+    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T15:12:52Z"
   },
   "fan_history": {
     "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw",
-    "UC-RiM1oewCrfs3YqQP2mYNQ": "EAAaHlBUOkNESWlFRUV4UmpJeVFrUXpRVE0xTlRjMVFqYw"
+    "UC-RiM1oewCrfs3YqQP2mYNQ": "EAAaHlBUOkNESWlFRUV4UmpJeVFrUXpRVE0xTlRjMVFqYw",
+    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "EAAaHlBUOkNESWlFRFZEUWpVM01VSkdNRVkyUWpjMlJqQQ"
   },
   "fan_checked": {
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T08:37:21Z",
     "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T08:37:21Z",
     "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T11:50:32Z",
-    "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T11:50:32Z"
+    "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T11:50:32Z",
+    "UC0ArnJjIgp4_zbIR4oBVpZQ": "2026-12-29T15:12:52Z",
+    "UC0XslLO7evHgOJZYO5bkqqw": "2026-12-29T15:12:52Z"
   },
   "fan_recent_groups": [
     "IVE",
     "KiiiKiii",
     "IVE",
-    "IVE"
+    "IVE",
+    "IVE",
+    "KiiiKiii"
   ]
 }
