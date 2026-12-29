@@ -175,7 +175,7 @@ def pick_fan_channels(ids: list[str], checked: dict, per_run: int,
     return picked
 
 
-def write_on_air(items, *, seen=(), path: Path = ON_AIR_PATH, now: float | None = None) -> int:
+def write_on_air(items, *, seen=(), path: Path | None = None, now: float | None = None) -> int:
     """Keep the live banner's state from what the collector already read.
 
     ``app/api/on-air/route.ts`` used to call the Data API once a minute per site
@@ -184,8 +184,11 @@ def write_on_air(items, *, seen=(), path: Path = ON_AIR_PATH, now: float | None 
     file instead: a broadcast stays listed only while a later sweep confirms it,
     and an ended stream leaves at once when ``seen`` says YouTube answered for it.
     """
+    # Resolved at call time: a test that patches ON_AIR_PATH must not fall back to
+    # the repository copy through a default bound at import.
+    target = ON_AIR_PATH if path is None else path
     stamp = time.time() if now is None else now
-    payload = load_json(path, {}) or {}
+    payload = load_json(target, {}) or {}
     kept = {str(item.get("id")): item for item in payload.get("items") or []
             if isinstance(item, dict) and item.get("id")}
     confirmed = {str(key): value for key, value in (payload.get("confirmed") or {}).items()}
@@ -217,7 +220,7 @@ def write_on_air(items, *, seen=(), path: Path = ON_AIR_PATH, now: float | None 
         "items": list(kept.values()),
         "confirmed": confirmed,
     }
-    save_json(path, merged)
+    save_json(target, merged)
     return len(kept)
 
 
@@ -615,7 +618,7 @@ class Collector:
                 raise
             print(f"details error: {error}")
         if details and not self.dry_run:
-            write_on_air(details)
+            write_on_air(details, seen=list(details), path=ON_AIR_PATH)
         examined: set[str] = set()
         for video_id, candidate in self.candidates.items():
             item = details.get(video_id)

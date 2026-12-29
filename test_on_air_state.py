@@ -86,6 +86,17 @@ class WriteOnAirTest(unittest.TestCase):
         self.assertEqual([item["id"] for item in self.read()["items"]], ["liveVideo01"])
 
 
+class CallTimePathTest(unittest.TestCase):
+    def test_a_patched_path_is_used_without_passing_it(self):
+        # The default used to bind the module constant at import, so a test (or a
+        # local run) wrote the repository copy while it thought it was isolated.
+        directory = Path(tempfile.mkdtemp())
+        path = directory / "on-air.json"
+        with mock.patch.object(api_collect, "ON_AIR_PATH", path):
+            api_collect.write_on_air([broadcast(live={"actualStartTime": "2026-12-29T09:00:00Z"})])
+        self.assertEqual(len(json.loads(path.read_text(encoding="utf-8"))["items"]), 1)
+
+
 class RefreshOnAirTest(unittest.TestCase):
     def test_one_call_covers_every_watched_channel(self):
         directory = Path(tempfile.mkdtemp())

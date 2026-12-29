@@ -287,7 +287,8 @@ class FanRequeueTest(unittest.TestCase):
         }
         real_release = quarantine.release
         recorder = mock.Mock(side_effect=lambda ids, path=None: real_release(ids, path=path or target))
-        with mock.patch.object(api_collect.quarantine, "release", recorder):
+        with mock.patch.object(api_collect.quarantine, "release", recorder), \
+                mock.patch.object(api_collect, "ON_AIR_PATH", Path(directory) / "on-air.json"):
             self.assertEqual(collector.publish(), 0)
         self.assertEqual(recorder.call_args.args[0], ["fan1"])
         self.assertEqual(quarantine.held_ids(path=path), set())
