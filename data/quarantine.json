@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T06:31:42Z",
-  "count": 1468,
+  "updated_at": "2026-12-29T07:43:51Z",
+  "count": 1470,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -1691,48 +1691,12 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "9HOkSr1bgT0",
-      "reason": "미등록 채널",
-      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
-      "channel": "myo",
-      "source": "api",
-      "title": "✶⋆.˚ 하지하지마.ᐟ",
-      "held_at": "2026-12-27T21:36:38Z"
-    },
-    {
-      "video_id": "H12CEBxsnjk",
-      "reason": "미등록 채널",
-      "channel_id": "UCGl_PTyRqafwSCzAgYlOJYw",
-      "channel": "z!zi",
-      "source": "api",
-      "title": "[4K] 261108 | Pop Off Pop Off - KiiiKiii HAUM & KYA 키키 하음 키야 함냐즈 직캠 멀티캠 FANMULTICAM @2026 KGMA",
-      "held_at": "2026-12-27T21:36:38Z"
-    },
-    {
       "video_id": "cRe6c2mR7FQ",
       "reason": "미등록 채널",
       "channel_id": "UCe02RPOaYXd7KHSudW2mATA",
       "channel": "무대찢었다",
       "source": "api",
       "title": "KiiiKiii, 이 반전 뭐야…'TOUCH MY BODY' 세로 직캠",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "ONACAmE5J-8",
-      "reason": "미등록 채널",
-      "channel_id": "UCAUs9Y65LCFuP_xcdzGmIUg",
-      "channel": "K News Central",
-      "source": "api",
-      "title": "[fancam] KiiiKiii KYA - 'BAD' Challenge | 261025 Full Focus",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "rUJ6J0E8Lbk",
-      "reason": "미등록 채널",
-      "channel_id": "UCxUgA2Lb4-yE_yMp8XsoOVQ",
-      "channel": "ThehistoryofK-pop",
-      "source": "api",
-      "title": "KiiiKiii Kya 'Pop Off Pop Off'",
       "held_at": "2026-12-27T21:36:39Z"
     },
     {
@@ -1751,78 +1715,6 @@
       "channel": "치어팝 CHEERPOP",
       "source": "api",
       "title": "[4K] 260228 우리카드 하지원 치어리더 'KiiiKiii - 404 (New Era)' 직캠",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "y8uHZLPRDyc",
-      "reason": "미등록 채널",
-      "channel_id": "UCLVzl-3_inR2m8SQULhYK9Q",
-      "channel": "건빵n테츠",
-      "source": "api",
-      "title": "261206 | 몬큐 (MonQ) | チュキと夢見よ? CHUKI B-DAY LIVE [풀캠]",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "OUNBt8n9Zm8",
-      "reason": "미등록 채널",
-      "channel_id": "UCLVzl-3_inR2m8SQULhYK9Q",
-      "channel": "건빵n테츠",
-      "source": "api",
-      "title": "261206 | 뮤로 (Mewro) | チュキと夢見よ? CHUKI B-DAY LIVE [풀캠]",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "1UjuUFkUglQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCNu5912CA61lL0CETVLjYwg",
-      "channel": "나오리_레이안고슝",
-      "source": "api",
-      "title": "가장 빛나는 너에게, HAPPY BIRTHDAY ✨#ive #장원영 #안유진 #생일주간",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "ebQRNeKTqiM",
-      "reason": "미등록 채널",
-      "channel_id": "UCkVbWLs60QaCIGPw61KBHeA",
-      "channel": "Bamp VIDEO 8K",
-      "source": "api",
-      "title": "260821 아이브 IVE - 풀버전 Full Ver. | 가로 직캠 | 대구 세계마스터즈 육상경기대회 개회식 [KPOP FanCam 4K]",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "T3oSC0Jf61o",
-      "reason": "미등록 채널",
-      "channel_id": "UC6BKT3iS9-2m6q3lEqz4a4Q",
-      "channel": "사악키",
-      "source": "api",
-      "title": "[260816]아이브 직캠 풀버전 캐비 워터 뮤직 풀파티 IVE FANCAM FULL VER.",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "VudbJIZxzeI",
-      "reason": "미등록 채널",
-      "channel_id": "UCEEu9UFBD4HvdWFUd7UzhOg",
-      "channel": "전람회",
-      "source": "api",
-      "title": "아이브 IVE '장원영' 무빙 모음 캐리비안베이 워터뮤직 풀 파티 FANCAM",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "U07aMEaLthI",
-      "reason": "미등록 채널",
-      "channel_id": "UCLJlgmNo0DpqXCCiMdRNK_w",
-      "channel": "IM.INFINITEMOVE",
-      "source": "api",
-      "title": "2026 아이엠 IM (InfiniteMove) 횃불제 무대영상ㅣBANG BANG - IVE (풀캠)ㅣDance cover",
-      "held_at": "2026-12-27T21:36:39Z"
-    },
-    {
-      "video_id": "T6VwVTY_5uA",
-      "reason": "미등록 채널",
-      "channel_id": "UC6BKT3iS9-2m6q3lEqz4a4Q",
-      "channel": "사악키",
-      "source": "api",
-      "title": "[4K]아이브 팬콘서트 막콘 직캠 풀버전 IVE FANCAM FULL VER. 260322 IVE 4TH FAN CONCERT 〈DIVE into IVE〉",
       "held_at": "2026-12-27T21:36:39Z"
     },
     {
@@ -5273,48 +5165,12 @@
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
-      "video_id": "EZ0Tr7aN_g8",
-      "reason": "미등록 채널",
-      "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
-      "channel": "덕질포착",
-      "source": "api",
-      "title": "키키 지유 SWEET SOUR 직캠, 프릴 원피스에 리본 부츠 미쳤다 #KiiiKiii #키키 #지유 #JIYU #SBS가요대전 #직캠 #shorts",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
       "video_id": "qvVvTadxuf0",
       "reason": "미등록 채널",
       "channel_id": "UCAfWfBJ_JIJHFvhW3BD6YHw",
       "channel": "신유나",
       "source": "api",
       "title": "키키 하음 ‘404 (New Era)’ 직캠 믹스｜블랙 vs 핑크, 2026 SBS 가요대전 × 음악중심 [4K]",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "IV_gZF1ensU",
-      "reason": "미등록 채널",
-      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
-      "channel": "Solberry",
-      "source": "api",
-      "title": "[4K] 261225 KiiiKiii LEESOL 키키 이솔 SBS GAYO DAEJEON 가요대전 fancam 직캠",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "fF_gjbeaHLY",
-      "reason": "미등록 채널",
-      "channel_id": "UC3H_hrDOV0G5FnyLdTfbz6g",
-      "channel": "Salvia🌿",
-      "source": "api",
-      "title": "[4K][FANCAM] 261225 KiiiKiii KYA 키키 키야 ‘SWEET SOUR + 404 (New Era)’ 직캠 | 2026 SBS 가요대전",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "ffO6kzz2aDo",
-      "reason": "미등록 채널",
-      "channel_id": "UCga5RIhal8spvNRYWLwx31A",
-      "channel": "𝗹𝗼𝘃𝗲 𝘀𝘄𝗲𝗲𝘁 𝗯𝗶𝘁𝘁𝗲𝗿",
-      "source": "api",
-      "title": "261225 KiiiKiii SUI 키키 수이 SBS 가요대전 ‘SWEET SOUR’ 직캠 fancam (4K)",
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
@@ -5327,66 +5183,12 @@
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
-      "video_id": "jA07QEWSgcE",
-      "reason": "미등록 채널",
-      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
-      "channel": "진아",
-      "source": "api",
-      "title": "261225 키키 (KiiiKiii) 키야 (KYA) - SWEET SOUR 직캠 | 가요대전 (Fancam)",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "Ds7PKodBbJo",
-      "reason": "미등록 채널",
-      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
-      "channel": "진아",
-      "source": "api",
-      "title": "261225 키키 (KiiiKiii) 수이 (SUI) - 404(New Era) 직캠 | 2026 SBS 가요대전 (Fancam)",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
       "video_id": "uIOdK4l8Jns",
       "reason": "미등록 채널",
       "channel_id": "UC2Ijww7lh-B0fsDMFYF_Vhg",
       "channel": "ODS",
       "source": "api",
       "title": "261225 키키(KiiiKiii) 가요대전",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "EO6_ADP6VUk",
-      "reason": "미등록 채널",
-      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
-      "channel": "saleidem",
-      "source": "api",
-      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "xXW0UQ_FxtU",
-      "reason": "미등록 채널",
-      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
-      "channel": "saleidem",
-      "source": "api",
-      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "96x0xtfnH3c",
-      "reason": "미등록 채널",
-      "channel_id": "UCQy43u8jHqBOhTpG09CU0qg",
-      "channel": "Feles_LEESOL",
-      "source": "api",
-      "title": "[4K] 261225 키키 이솔 KiiiKiii LEESOL 'Sweet Sour + 404 (New Era)' [2026 SBS 가요대전 30th] 직캠",
-      "held_at": "2026-12-28T14:18:55Z"
-    },
-    {
-      "video_id": "O-FGzkVjKJI",
-      "reason": "미등록 채널",
-      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
-      "channel": "myo",
-      "source": "api",
-      "title": "[4K] 261225 'SWEET SOUR + 404 (New Era)' KiiiKiii HAUM FOCUS FANCAM | 2026 SBS GAYODAEJEON 30TH",
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
@@ -11176,15 +10978,6 @@
       "held_at": "2026-12-28T19:39:08Z"
     },
     {
-      "video_id": "DVlmReSxtLg",
-      "reason": "미등록 채널",
-      "channel_id": "UCsL1ayrCa4EnJDg3ZmW4sPw",
-      "channel": "여친사랑해",
-      "source": "api",
-      "title": "261225 키키 KiiKii 404 (New Era) 직캠 fancam- 2026 SBS 가요대전",
-      "held_at": "2026-12-28T19:39:08Z"
-    },
-    {
       "video_id": "K5_NO8Pg18o",
       "reason": "미등록 채널",
       "channel_id": "UCCdK9PO828ZQQMK1FiLn5hw",
@@ -14227,13 +14020,238 @@
       "held_at": "2026-12-29T06:13:24Z"
     },
     {
+      "video_id": "_Kc6OZwlE_8",
+      "reason": "미등록 채널",
+      "channel_id": "UC2DzQyGDji_brvgjC2ema7g",
+      "channel": "입덕노트",
+      "source": "api",
+      "title": "도입부 걔, 키야를 알아보자 #키야 #KYA #키키 #KiiiKiii",
+      "held_at": "2026-12-29T07:43:43Z"
+    },
+    {
+      "video_id": "8NqbE2IeL14",
+      "reason": "미등록 채널",
+      "channel_id": "UCh5cwRhC738bgksnaWWc_Jw",
+      "channel": "salt.",
+      "source": "api",
+      "title": "261227 팬싸 이벤트 ‘Sweet Sour’ -키키 키야 직캠(KiiiKiii KYA fancam)",
+      "held_at": "2026-12-29T07:43:43Z"
+    },
+    {
+      "video_id": "EZ0Tr7aN_g8",
+      "reason": "미등록 채널",
+      "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
+      "channel": "덕질포착",
+      "source": "api",
+      "title": "키키 지유 SWEET SOUR 직캠, 프릴 원피스에 리본 부츠 미쳤다 #KiiiKiii #키키 #지유 #JIYU #SBS가요대전 #직캠 #shorts",
+      "held_at": "2026-12-29T07:43:43Z"
+    },
+    {
+      "video_id": "IV_gZF1ensU",
+      "reason": "미등록 채널",
+      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
+      "channel": "Solberry",
+      "source": "api",
+      "title": "[4K] 261225 KiiiKiii LEESOL 키키 이솔 SBS GAYO DAEJEON 가요대전 fancam 직캠",
+      "held_at": "2026-12-29T07:43:43Z"
+    },
+    {
+      "video_id": "9HOkSr1bgT0",
+      "reason": "미등록 채널",
+      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
+      "channel": "myo",
+      "source": "api",
+      "title": "✶⋆.˚ 하지하지마.ᐟ",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "H12CEBxsnjk",
+      "reason": "미등록 채널",
+      "channel_id": "UCGl_PTyRqafwSCzAgYlOJYw",
+      "channel": "z!zi",
+      "source": "api",
+      "title": "[4K] 261108 | Pop Off Pop Off - KiiiKiii HAUM & KYA 키키 하음 키야 함냐즈 직캠 멀티캠 FANMULTICAM @2026 KGMA",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "fF_gjbeaHLY",
+      "reason": "미등록 채널",
+      "channel_id": "UC3H_hrDOV0G5FnyLdTfbz6g",
+      "channel": "Salvia🌿",
+      "source": "api",
+      "title": "[4K][FANCAM] 261225 KiiiKiii KYA 키키 키야 ‘SWEET SOUR + 404 (New Era)’ 직캠 | 2026 SBS 가요대전",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "ffO6kzz2aDo",
+      "reason": "미등록 채널",
+      "channel_id": "UCga5RIhal8spvNRYWLwx31A",
+      "channel": "𝗹𝗼𝘃𝗲 𝘀𝘄𝗲𝗲𝘁 𝗯𝗶𝘁𝘁𝗲𝗿",
+      "source": "api",
+      "title": "261225 KiiiKiii SUI 키키 수이 SBS 가요대전 ‘SWEET SOUR’ 직캠 fancam (4K)",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "jA07QEWSgcE",
+      "reason": "미등록 채널",
+      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
+      "channel": "진아",
+      "source": "api",
+      "title": "261225 키키 (KiiiKiii) 키야 (KYA) - SWEET SOUR 직캠 | 가요대전 (Fancam)",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "Ds7PKodBbJo",
+      "reason": "미등록 채널",
+      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
+      "channel": "진아",
+      "source": "api",
+      "title": "261225 키키 (KiiiKiii) 수이 (SUI) - 404(New Era) 직캠 | 2026 SBS 가요대전 (Fancam)",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "EO6_ADP6VUk",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "xXW0UQ_FxtU",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "O-FGzkVjKJI",
+      "reason": "미등록 채널",
+      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
+      "channel": "myo",
+      "source": "api",
+      "title": "[4K] 261225 'SWEET SOUR + 404 (New Era)' KiiiKiii HAUM FOCUS FANCAM | 2026 SBS GAYODAEJEON 30TH",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "96x0xtfnH3c",
+      "reason": "미등록 채널",
+      "channel_id": "UCQy43u8jHqBOhTpG09CU0qg",
+      "channel": "Feles_LEESOL",
+      "source": "api",
+      "title": "[4K] 261225 키키 이솔 KiiiKiii LEESOL 'Sweet Sour + 404 (New Era)' [2026 SBS 가요대전 30th] 직캠",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "DVlmReSxtLg",
+      "reason": "미등록 채널",
+      "channel_id": "UCsL1ayrCa4EnJDg3ZmW4sPw",
+      "channel": "여친사랑해",
+      "source": "api",
+      "title": "261225 키키 KiiKii 404 (New Era) 직캠 fancam- 2026 SBS 가요대전",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "ONACAmE5J-8",
+      "reason": "미등록 채널",
+      "channel_id": "UCAUs9Y65LCFuP_xcdzGmIUg",
+      "channel": "K News Central",
+      "source": "api",
+      "title": "[fancam] KiiiKiii KYA - 'BAD' Challenge | 261025 Full Focus",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "rUJ6J0E8Lbk",
+      "reason": "미등록 채널",
+      "channel_id": "UCxUgA2Lb4-yE_yMp8XsoOVQ",
+      "channel": "ThehistoryofK-pop",
+      "source": "api",
+      "title": "KiiiKiii Kya 'Pop Off Pop Off'",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "y8uHZLPRDyc",
+      "reason": "미등록 채널",
+      "channel_id": "UCLVzl-3_inR2m8SQULhYK9Q",
+      "channel": "건빵n테츠",
+      "source": "api",
+      "title": "261206 | 몬큐 (MonQ) | チュキと夢見よ? CHUKI B-DAY LIVE [풀캠]",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "OUNBt8n9Zm8",
+      "reason": "미등록 채널",
+      "channel_id": "UCLVzl-3_inR2m8SQULhYK9Q",
+      "channel": "건빵n테츠",
+      "source": "api",
+      "title": "261206 | 뮤로 (Mewro) | チュキと夢見よ? CHUKI B-DAY LIVE [풀캠]",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "1UjuUFkUglQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCNu5912CA61lL0CETVLjYwg",
+      "channel": "나오리_레이안고슝",
+      "source": "api",
+      "title": "가장 빛나는 너에게, HAPPY BIRTHDAY ✨#ive #장원영 #안유진 #생일주간",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "ebQRNeKTqiM",
+      "reason": "미등록 채널",
+      "channel_id": "UCkVbWLs60QaCIGPw61KBHeA",
+      "channel": "Bamp VIDEO 8K",
+      "source": "api",
+      "title": "260821 아이브 IVE - 풀버전 Full Ver. | 가로 직캠 | 대구 세계마스터즈 육상경기대회 개회식 [KPOP FanCam 4K]",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "T3oSC0Jf61o",
+      "reason": "미등록 채널",
+      "channel_id": "UC6BKT3iS9-2m6q3lEqz4a4Q",
+      "channel": "사악키",
+      "source": "api",
+      "title": "[260816]아이브 직캠 풀버전 캐비 워터 뮤직 풀파티 IVE FANCAM FULL VER.",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "VudbJIZxzeI",
+      "reason": "미등록 채널",
+      "channel_id": "UCEEu9UFBD4HvdWFUd7UzhOg",
+      "channel": "전람회",
+      "source": "api",
+      "title": "아이브 IVE '장원영' 무빙 모음 캐리비안베이 워터뮤직 풀 파티 FANCAM",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "U07aMEaLthI",
+      "reason": "미등록 채널",
+      "channel_id": "UCLJlgmNo0DpqXCCiMdRNK_w",
+      "channel": "IM.INFINITEMOVE",
+      "source": "api",
+      "title": "2026 아이엠 IM (InfiniteMove) 횃불제 무대영상ㅣBANG BANG - IVE (풀캠)ㅣDance cover",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
+      "video_id": "T6VwVTY_5uA",
+      "reason": "미등록 채널",
+      "channel_id": "UC6BKT3iS9-2m6q3lEqz4a4Q",
+      "channel": "사악키",
+      "source": "api",
+      "title": "[4K]아이브 팬콘서트 막콘 직캠 풀버전 IVE FANCAM FULL VER. 260322 IVE 4TH FAN CONCERT 〈DIVE into IVE〉",
+      "held_at": "2026-12-29T07:43:44Z"
+    },
+    {
       "video_id": "Q1owK3naceg",
       "reason": "미등록 채널",
       "channel_id": "UC-QVOEJcRTmqXTEwUFbPRLA",
       "channel": "lollapalooza",
       "source": "api",
       "title": "Lollapalooza 2021",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "hx7gf_iUf2c",
@@ -14242,7 +14260,7 @@
       "channel": "lollapalooza",
       "source": "api",
       "title": "What Shapes Us with Selema Masekela - Perry Farrell",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "o4LaXRzjq8o",
@@ -14251,7 +14269,7 @@
       "channel": "lollapalooza",
       "source": "api",
       "title": "What Shapes Us with Selema Masekela - PineappleCITI",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "LVQA4QT-cYg",
@@ -14260,7 +14278,7 @@
       "channel": "lollapalooza",
       "source": "api",
       "title": "What Shapes Us with Selema Masekela - Marc Rebillet",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "CPqGkxxoXpY",
@@ -14269,7 +14287,7 @@
       "channel": "lollapalooza",
       "source": "api",
       "title": "What Shapes Us with Selema Masekela - Louis the Child",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "k3xS6y6zoZA",
@@ -14278,7 +14296,7 @@
       "channel": "summer sonic",
       "source": "api",
       "title": "SUMMER SONIC 2026 After Movie 公開🎬",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "B4SK5qllBp8",
@@ -14287,7 +14305,7 @@
       "channel": "summer sonic",
       "source": "api",
       "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "vLjcGfbgrdE",
@@ -14296,7 +14314,7 @@
       "channel": "summer sonic",
       "source": "api",
       "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "AGp9_BfRJbI",
@@ -14305,7 +14323,7 @@
       "channel": "summer sonic",
       "source": "api",
       "title": "🌈 #サマソニ DAY2 終了！",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     },
     {
       "video_id": "MqvWSF3Nt6o",
@@ -14314,7 +14332,7 @@
       "channel": "summer sonic",
       "source": "api",
       "title": "🫡 #サマソニ DAY1 終了！",
-      "held_at": "2026-12-29T06:13:31Z"
+      "held_at": "2026-12-29T07:43:51Z"
     }
   ]
 }
