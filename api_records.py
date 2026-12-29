@@ -119,8 +119,8 @@ def build_api_record(item: dict) -> dict | None:
     group = verdict.group
     if not group:
         return None
-    if channel_registry.title_evidence_required(channel_id) and not identity.title_names_subject(
-        title, group.split(",")[0].strip()
+    if channel_registry.title_evidence_required(channel_id) and not identity.subject_evidence(
+        title, description, group.split(",")[0].strip()
     ):
         # A distributor's line-up description is not evidence about this clip.
         return None

@@ -193,6 +193,34 @@ def title_names_subject(title: str, group: str | None = None) -> bool:
     return bool(member_detect.extract_members(title, group))
 
 
+CHAPTER_LINE = re.compile(r"^\s*(?:\d{1,2}:)?\d{1,2}:\d{2}\s*(?:[-–—]\s*)?(.+)$")
+
+
+def chapter_names_subject(description: str, group: str | None = None) -> bool:
+    """Whether a timestamped chapter in the description names the group.
+
+    A full-show replay has no title evidence but its chapter list is per-segment
+    evidence ("1:12:11 IVE (아이브)"), which is a different thing from the
+    line-up sentence at the top of the same description: that one lists every
+    artist of the night and says nothing about who the video is about.
+    """
+    if not description:
+        return False
+    for line in description.splitlines():
+        match = CHAPTER_LINE.match(line)
+        if not match:
+            continue
+        label = match.group(1)
+        if group_evidence(label) or member_detect.extract_members(label, group):
+            return True
+    return False
+
+
+def subject_evidence(title: str, description: str, group: str | None = None) -> bool:
+    """Clip-level evidence for a one-clip-per-artist publisher."""
+    return title_names_subject(title, group) or chapter_names_subject(description, group)
+
+
 def group_evidence(text: str) -> tuple[str, ...]:
     """Real group spellings, never the shared agency name or its account links."""
     if not text:

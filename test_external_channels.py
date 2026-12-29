@@ -113,6 +113,28 @@ class TitleEvidenceTest(unittest.TestCase):
         self.assertFalse(identity.title_names_subject("Thursday Island 26 SUMMER CAMPAIGN", "KiiiKiii"))
         self.assertFalse(identity.title_names_subject("", "IVE"))
 
+    def test_chapters_count_as_clip_evidence(self):
+        show = "0:00 intro 0:25 ZEROBASEONE 18:03 aespa 53:00 IVE (아이브) 1:14:20 SHINee"
+        self.assertTrue(identity.chapter_names_subject(show, "IVE"))
+        self.assertFalse(identity.chapter_names_subject("IVE is the best group, watch us", "IVE"))
+        self.assertFalse(identity.chapter_names_subject("0:30 CORTIS\n15:05 아일릿(ILLIT)", "IVE"))
+        self.assertTrue(identity.chapter_names_subject("15:05 KiiiKiii (키키)\n28:41 ILLIT", "KiiiKiii"))
+
+    def test_subject_evidence_accepts_either(self):
+        self.assertTrue(identity.subject_evidence("IVE - I AM", "", "IVE"))
+        self.assertTrue(identity.subject_evidence("[MMA2026] DAY2 Part 2", "0:30 CORTIS\n1:12:11 IVE (아이브)", "IVE"))
+        self.assertFalse(identity.subject_evidence("[MMA2026] DAY2 Part 2", "0:30 CORTIS\n15:05 ILLIT", "IVE"))
+
+    def test_studios_and_platforms_need_the_title(self):
+        self.assertTrue(channel_registry.title_evidence_required("UCweOkPb1wVVH0Q0Tlj4a5Pw"))  # 1theK
+        self.assertTrue(channel_registry.title_evidence_required("UCpBlDSUyOpP1WqWVJxZpGLg"))  # Melon
+        self.assertTrue(channel_registry.title_evidence_required("UCnvajgaZO1bjqLpQ6l77lcg"))  # Spotify Korea
+
+    def test_catalog_names_the_music_platforms_and_studios(self):
+        roles = {channel_registry.role_of(cid) for cid in channel_registry.EXTERNAL_CATALOG}
+        self.assertIn("music-platform", roles)
+        self.assertIn("studio", roles)
+
     def test_only_multi_artist_roles_need_the_title(self):
         self.assertTrue(channel_registry.title_evidence_required("UCAqlxq4Bs9PjI86M9lM18TA"))  # KOCOWA
         self.assertTrue(channel_registry.title_evidence_required("UChDyxL-ofcSqvBAStmAnNgQ"))  # PICKCON

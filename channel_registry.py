@@ -436,7 +436,10 @@ def role_of(channel_id: str | None) -> str | None:
 
 # Publishers that upload one clip per artist. Their descriptions list the whole
 # line-up, so only the title can say that the video is about IVE or KiiiKiii.
-TITLE_EVIDENCE_ROLES = frozenset({"global-media", "press", "event"})
+# Studios and music platforms belong here too: 1theK posts one MV per artist and
+# Melon posts one acceptance speech per winner, so a description naming a member
+# of the group says nothing about the clip.
+TITLE_EVIDENCE_ROLES = frozenset({"global-media", "press", "event", "studio", "music-platform"})
 
 
 def title_evidence_required(channel_id: str | None) -> bool:
