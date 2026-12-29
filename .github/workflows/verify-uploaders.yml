@@ -3,6 +3,8 @@ name: Verify uploaders
 # Manual only. Records the uploader YouTube reports for every archived video, so
 # classification can follow the publisher instead of a channel name someone
 # typed. Read-only against the archive; the result is a data file for review.
+# --all re-reads the archive here; the script's default only asks about ids the
+# map still lacks, which is what the fan requeue needs.
 on:
   workflow_dispatch:
     inputs:
@@ -37,7 +39,7 @@ jobs:
       - name: Record the uploader of every archived video
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python scripts/verify_uploaders.py --limit "${{ inputs.limit }}"
+        run: python scripts/verify_uploaders.py --all --limit "${{ inputs.limit }}"
 
       - name: Show the uploader table
         run: python -c "import json;d=json.load(open('data/uploader-audit.json'));print(json.dumps(d['summary'],ensure_ascii=False,indent=1)[:4000])"
