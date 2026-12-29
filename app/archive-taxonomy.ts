@@ -1,4 +1,4 @@
-import type { ContentBucket, ShortsBucket, YoutubeLiveBucket, BerrizLiveBucket } from "./archive-types";
+import type { ContentBucket, FanKind, ShortsBucket, YoutubeLiveBucket, BerrizLiveBucket } from "./archive-types";
 
 // One list, one order, one set of English labels for PC web, mobile web,
 // Android QA and the production app. Only the Contents tab shows it.
@@ -10,6 +10,26 @@ export const CONTENT_BUCKETS: Array<{ id: ContentBucket; label: string }> = [
   { id: "mv", label: "MV" },
   { id: "cover", label: "Cover" },
 ];
+
+// The Fan Contents tab is classified by what the fan made, not by the shelf the
+// work would sit on. The ids are the stored ``fan_kind`` values, so one list
+// serves the PC web, the mobile web and the Android apps.
+export const FAN_KINDS: Array<{ id: FanKind; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "fancam", label: "Fancam" },
+  { id: "edit", label: "Fan Edit" },
+  { id: "creative", label: "Fan Creative" },
+  { id: "info", label: "Info / Analysis" },
+  { id: "stage", label: "Stage Compilation" },
+  { id: "other", label: "Other" },
+];
+
+const FAN_KIND_IDS = new Set(FAN_KINDS.map((kind) => kind.id));
+
+export function fanKindOf(row: { fan_kind?: string | null }): Exclude<FanKind, "all"> {
+  const stored = String(row?.fan_kind ?? "").trim();
+  return (FAN_KIND_IDS.has(stored as FanKind) && stored !== "all" ? stored : "other") as Exclude<FanKind, "all">;
+}
 
 // Stored labels, including ones retired in 0.9.31 so old snapshots and cached
 // copies keep rendering instead of losing their category.

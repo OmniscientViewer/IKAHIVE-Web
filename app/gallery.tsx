@@ -52,6 +52,7 @@ import {
   KIIIKIII_MEMBERS,
   type BerrizLiveBucket,
   type ContentBucket,
+  type FanKind,
   type ContentVideo,
   type EraPlaylist,
   type GroupFilter,
@@ -64,10 +65,10 @@ import {
   type YoutubeLiveBucket,
 } from "./archive-types";
 
-import { CONTENT_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { CONTENT_BUCKETS, FAN_KINDS, fanKindOf, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 
-export { CONTENT_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
+export { CONTENT_BUCKETS, FAN_KINDS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
 export { memberNames, signatureColor, formatDate, formatDuration };
 export { detectAndroidApp, detectPhoneView };
 export {
@@ -1977,6 +1978,7 @@ export function Gallery({
     officialInitial ? (restoredGroup === "all" && (initialTab === "awards") ? "IVE" : restoredGroup) : "all",
   );
   const [contentBucket, setContentBucket] = useState<ContentBucket>("all");
+  const [fanKind, setFanKind] = useState<FanKind>("all");
   const [bucketExclude, setBucketExclude] = useState(false);
   const [playlistFilter, setPlaylistFilter] = useState<QuickPlaylist | null>(null);
   const [ytPlaylistFilter, setYtPlaylistFilter] = useState<PlaylistTag | null>(null);
@@ -2077,10 +2079,21 @@ export function Gallery({
     () => uniqueContents.filter((video) => !isShortVideo(video) && !isFanRow(video)),
     [uniqueContents],
   );
-  const fanContents = useMemo(
+  const fanRows = useMemo(
     () => uniqueContents.filter((video) => !isShortVideo(video) && isFanRow(video)),
     [uniqueContents],
   );
+  // The Fan tab is classified by the fan work, so its own chips narrow the shelf
+  // before the group, category and year filters see it.
+  const fanContents = useMemo(
+    () => (fanKind === "all" ? fanRows : fanRows.filter((video) => fanKindOf(video) === fanKind)),
+    [fanRows, fanKind],
+  );
+  const enabledFanKinds = useMemo(() => {
+    const enabled = new Set<FanKind>(["all"]);
+    for (const video of fanRows) enabled.add(fanKindOf(video));
+    return enabled;
+  }, [fanRows]);
   const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
   const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : isContentsSection(section) || isHubSection(section) ? officialContents : videos;
   const liveReplay = Boolean(playing && youtubeLives.some((video) => video.video_id === playing.video_id));
@@ -3118,6 +3131,14 @@ export function Gallery({
     closePlayerForBrowsing();
   }
 
+  function selectFanKind(next: FanKind) {
+    setWatchLaterOnly(false);
+    setRecentOnly(false);
+    setFanKind(next === fanKind ? "all" : next);
+    setContentCategoryFilter(null);
+    closePlayerForBrowsing();
+  }
+
   function selectShortsBucket(next: ShortsBucket) {
     setWatchLaterOnly(false);
     setRecentOnly(false);
@@ -3728,6 +3749,9 @@ export function Gallery({
         group={isOfficialSection(section) || isHubSection(section) ? contentGroup : group}
         members={isOfficialSection(section) || isHubSection(section) ? contentMembers : members}
         contentBucket={contentBucket}
+        fanKind={fanKind}
+        enabledFanKinds={[...enabledFanKinds]}
+        onFanKind={selectFanKind}
         bucketExclude={bucketExclude}
         playlistFilter={playlistFilter}
         shortsBucket={shortsBucket}
@@ -3938,7 +3962,22 @@ onAll={selectAllGroups}
               <div className="console-bar">
               <div className="console-category-row">
               <div className="console-category-pills">
-              {isContentsSection(section) ? (
+              {section === "fan" ? (
+                <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("팬 콘텐츠 분류")}>
+                  {FAN_KINDS.map((kind) => (
+                    <button
+                      key={kind.id}
+                      type="button"
+                      aria-pressed={fanKind === kind.id}
+                      disabled={kind.id !== "all" && !enabledFanKinds.has(kind.id)}
+                      onClick={() => selectFanKind(kind.id)}
+                      className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${fanKind === kind.id ? "is-active theme-glow-active" : ""}`}
+                    >
+                      {ui(kind.label)}
+                    </button>
+                  ))}
+                </div>
+              ) : isContentsSection(section) ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("컨텐츠 분류")}>
                   {CONTENT_BUCKETS.map((bucket) => (
                     <button

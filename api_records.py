@@ -48,16 +48,20 @@ def rejection_reason(item: dict) -> str | None:
     details = item.get("contentDetails") or {}
     status = item.get("status") or {}
     live = item.get("liveStreamingDetails") or {}
+    video_id = item.get("id")
     title = str(snippet.get("title") or "").strip()
     description = str(snippet.get("description") or "")
     channel = str(snippet.get("channelTitle") or "").strip()
-    if not item.get("id") or not title:
+    channel_id = str(snippet.get("channelId") or "").strip()
+    if not video_id or not title:
         return "off-topic"
+    if fan_lane.is_blocked(video_id):
+        return "off-topic"  # a fan live can never come back, whatever decides the rest
     if status.get("privacyStatus") not in {None, "public"}:
         return "private"
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return "upcoming"
-    if not passes_filter(title, description, channel) or not detect_group(title, description, channel):
+    if not passes_filter(title, description, channel, channel_id) or not detect_group(title, description, channel):
         # A short member name with no group evidence is not a rejection; it is a
         # question for review (see ``identity.PENDING``).
         return "needs-review" if identity.verify(title, description, channel).status == identity.PENDING else "off-topic"
@@ -79,6 +83,8 @@ def build_api_record(item: dict) -> dict | None:
     channel = str(snippet.get("channelTitle") or "").strip()
     if not video_id or not title:
         return None
+    if fan_lane.is_blocked(video_id):
+        return None  # a fan live is banned forever, never rebuilt
     if "description" not in snippet:
         # videos.list always returns snippet.description. If it is absent the
         # lookup is incomplete, not a genuinely blank description.
@@ -94,11 +100,15 @@ def build_api_record(item: dict) -> dict | None:
         quarantine.hold_video(video_id, channel_registry.quarantine_reason(channel_id),
                               channel_id=channel_id, channel=channel, source="api", title=title)
         return None
+    decision = None
     if channel_registry.is_fan(channel_id):
-        blocked = fan_lane.refusal(title, live, description)
-        if blocked:
-            quarantine.hold_video(video_id, blocked, channel_id=channel_id, channel=channel,
+        decision = fan_lane.inspect(title, live, description)
+        if not decision.ok:
+            quarantine.hold_video(video_id, decision.reason, channel_id=channel_id, channel=channel,
                                   source="api", title=title)
+            if decision.reason in fan_lane.BLOCKED_REASONS:
+                fan_lane.block(video_id, decision.reason, channel_id=channel_id, channel=channel,
+                               title=title)
             return None
     verdict = identity.verify(title, description, channel)
     if not passes_filter(title, description, channel, channel_id):
@@ -153,6 +163,8 @@ def build_api_record(item: dict) -> dict | None:
         record["duration_state"] = VERIFIED
         record["duration_source"] = SOURCE
         record["duration_verified_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if decision and decision.kind:
+        record["fan_kind"] = decision.kind
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
     if blocked_wonyoung_record(record) or blocked_berriz_record(record):

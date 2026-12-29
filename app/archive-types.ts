@@ -38,6 +38,8 @@ export type ContentVideo = Video & {
   bucket?: string | null;
   /** "official", "external" or "fan", decided by the uploader's channel id. */
   source_kind?: string | null;
+  /** For fan rows: "fancam", "stage", "creative", "info", "edit" or "other". */
+  fan_kind?: string | null;
 };
 
 export type NoticePost = {
@@ -56,6 +58,11 @@ export type SectionTab = "contents" | "fan" | "shorts" | "youtube" | "berriz" | 
 export type RecentAtMap = Record<string, number>;
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
 export type SortOrder = "newest" | "oldest";
+
+// What kind of fan work an external fan upload is. ``fan_lane.py`` decides it
+// from the title with the archive's own keyword rules, and the Fan Contents tab,
+// the mobile web and the Android apps all read the same stored value.
+export type FanKind = "all" | "fancam" | "stage" | "creative" | "info" | "edit" | "other";
 // The five representative categories plus the "all" view. "notice" is the
 // notice strip and "review" is held for a human, so neither is a menu entry.
 export type ContentBucket =

@@ -16,6 +16,7 @@ from crosscheck import apply_archive_crosscheck
 from era_tags import apply_contents_tags
 from release_notes import sync_release_notes
 from berriz_source import blocked_berriz_record, drop_blocked_berriz
+import fan_lane
 from wonyoung_guard import blocked_wonyoung_record, drop_blocked_wonyoung
 
 
@@ -103,6 +104,7 @@ def video_item(record: dict, item_type: str, category: str | None) -> dict:
         "channel": record.get("channel") or record.get("channelTitle") or None,
         "channel_id": record.get("channel_id"),
         "source_kind": record.get("source_kind"),
+        "fan_kind": record.get("fan_kind"),
         "era_tags": record.get("era_tags") if isinstance(record.get("era_tags"), list) else None,
         "playlists": record.get("playlists") if isinstance(record.get("playlists"), list) else None,
     }
@@ -131,13 +133,19 @@ def notice_item(record: dict) -> dict:
 
 
 def excluded_ids() -> set[str]:
-    """Ids the identity audit removed. They must never come back by accident."""
+    """Ids that may never appear again: the identity audit and the fan live block.
+
+    A fan live, a re-upload of one and any edit cut from one are out of scope
+    forever, so the catalog drops them the same way it drops a rejected row.
+    """
     try:
         payload = json.loads(EXCLUDED_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return set()
+        payload = {}
     items = payload.get("items") if isinstance(payload, dict) else payload
-    return {str(item.get("video_id")) for item in (items or []) if isinstance(item, dict) and item.get("video_id")}
+    ids = {str(item.get("video_id")) for item in (items or [])
+           if isinstance(item, dict) and item.get("video_id")}
+    return ids | fan_lane.blocked_ids()
 
 
 def build_catalog() -> list[dict]:

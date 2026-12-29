@@ -43,10 +43,16 @@ NOTICES_PATH = ROOT / "notices.json"
 REPORT_PATH = ROOT / "collect_report.json"
 
 UNAVAILABLE_TITLES = {"[private video]", "[deleted video]", "[unavailable video]"}
+# Titles that are never the upload this archive keeps: an impersonation, a
+# reaction, or a re-hosted audio track with lyrics. They apply to every source.
 UNOFFICIAL_TITLE = re.compile(
-    r"비공식| unofficial|reaction|리액션|가사|lyrics|color coded|colour coded|"
-    r"fan\s*made|팬메이드|직캠\s*\(일반인\)|fancam\s*\(fan\)",
+    r"비공식| unofficia?l|reaction|리액션|가사|lyrics|color coded|colour coded",
     re.IGNORECASE,
+)
+# A fan crew's own creative work is archived under the fan lane and its kind,
+# so this half only excludes those titles from official and broadcaster rows.
+FAN_CREATIVE_TITLE = re.compile(
+    r"fan\s*made|팬메이드|직캠\s*\(일반인\)|fancam\s*\(fan\)", re.IGNORECASE
 )
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 IVE_WORD = re.compile(r"\bIVE\b")
@@ -394,6 +400,8 @@ def passes_filter(title: str, description: str, channel: str, channel_id: str = 
     """
     if UNOFFICIAL_TITLE.search(title):
         return False
+    if FAN_CREATIVE_TITLE.search(title) and not channel_registry.is_fan(channel_id):
+        return False
     verdict = detection(title, description, channel)
     if not verdict.ok:
         return False
@@ -539,7 +547,7 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         or ""
     ).strip()
     verdict = detection(title, description, channel)
-    if not passes_filter(title, description, channel):
+    if not passes_filter(title, description, channel, channel_id):
         if verdict.status == identity.PENDING:
             identity.note_pending(candidate["video_id"], title, channel,
                                   description=description, source="collect_external", verdict=verdict)
@@ -557,11 +565,15 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         quarantine.hold_video(candidate["video_id"], channel_registry.quarantine_reason(channel_id),
                               channel_id=channel_id, channel=channel, source="collect_external", title=title)
         return None
+    decision = None
     if channel_registry.is_fan(channel_id):
-        blocked = fan_lane.refusal(title, candidate.get("live") or {}, description)
-        if blocked:
-            quarantine.hold_video(candidate["video_id"], blocked, channel_id=channel_id,
+        decision = fan_lane.inspect(title, candidate.get("live") or {}, description)
+        if not decision.ok:
+            quarantine.hold_video(candidate["video_id"], decision.reason, channel_id=channel_id,
                                   channel=channel, source="collect_external", title=title)
+            if decision.reason in fan_lane.BLOCKED_REASONS:
+                fan_lane.block(candidate["video_id"], decision.reason, channel_id=channel_id,
+                               channel=channel, title=title)
             return None
     published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or "")
     if not published or not description or not channel:
@@ -611,6 +623,8 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         record["duration_state"] = VERIFIED
         record["duration_source"] = PLAYER_SOURCE
         record["duration_verified_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if decision and decision.kind:
+        record["fan_kind"] = decision.kind
     apply_bucket(record)
     apply_crosscheck(record, contents=True)
     if blocked_wonyoung_record(record) or blocked_berriz_record(record):

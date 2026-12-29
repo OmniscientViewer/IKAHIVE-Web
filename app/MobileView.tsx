@@ -39,12 +39,12 @@ import {
   isContentsSection,
   formatCount,
 } from "./gallery";
-import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
+import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type FanKind, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
 import { eraPlaylistLabel } from "./search";
 import { quickPlaylists, type QuickPlaylist } from "./personal-playlists";
 import { playlistColor, playlistTags, type PlaylistTag } from "./playlists";
 import { originalHashtags, simplifiedDescription } from "./description";
-import { CONTENT_BUCKETS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { CONTENT_BUCKETS, FAN_KINDS, MOBILE_BUCKETS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 import { ArchiveSectionHead, AwardsArchiveView } from "./ArchiveHub";
 import type { AwardsArchive, MvViews } from "./archive-hub";
@@ -89,6 +89,8 @@ export function MobileView({
   group,
   members,
   contentBucket,
+  fanKind,
+  enabledFanKinds,
   bucketExclude,
   playlistFilter,
   shortsBucket,
@@ -127,6 +129,7 @@ export function MobileView({
   onMember,
   onAll,
   onBucket,
+  onFanKind,
   onToggleCategoryExclude,
   onPlaylist,
   onShortsBucket,
@@ -176,6 +179,8 @@ export function MobileView({
   group: GroupFilter;
   members: string[];
   contentBucket: ContentBucket;
+  fanKind: FanKind;
+  enabledFanKinds: FanKind[];
   bucketExclude: boolean;
   playlistFilter: QuickPlaylist | null;
   shortsBucket: ShortsBucket;
@@ -214,6 +219,7 @@ export function MobileView({
   onMember: (name: string) => void;
   onAll?: () => void;
   onBucket: (bucket: ContentBucket) => void;
+  onFanKind: (kind: FanKind) => void;
   onToggleCategoryExclude: () => void;
   onPlaylist: (playlist: QuickPlaylist | null) => void;
   onShortsBucket: (bucket: ShortsBucket) => void;
@@ -847,7 +853,22 @@ export function MobileView({
           <div className="console-bar mobile-console">
             <div className="console-category-row">
               <div className="console-category-pills">
-                {isContentsSection(section) ? (
+                {section === "fan" ? (
+                  <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("팬 콘텐츠 분류")}>
+                    {FAN_KINDS.map((kind) => (
+                      <button
+                        key={kind.id}
+                        type="button"
+                        aria-pressed={fanKind === kind.id}
+                        disabled={kind.id !== "all" && !enabledFanKinds.includes(kind.id)}
+                        onClick={() => onFanKind(kind.id)}
+                        className={`content-bucket-pill glass-pill h-9 whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 ${fanKind === kind.id ? "is-active theme-glow-active" : ""}`}
+                      >
+                        {ui(kind.label)}
+                      </button>
+                    ))}
+                  </div>
+                ) : isContentsSection(section) ? (
                   <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("컨텐츠 분류")}>
                     {CONTENT_BUCKETS.map((bucket) => (
                       <button
@@ -1137,7 +1158,20 @@ export function MobileView({
               </button>
             </div>
 
-            {isContentsSection(section) ? (
+            {section === "fan" ? (
+              <FilterSection title={ui("팬 콘텐츠 분류")}>
+                {FAN_KINDS.map((kind) => (
+                  <FilterChip
+                    key={kind.id}
+                    active={fanKind === kind.id}
+                    disabled={kind.id !== "all" && !enabledFanKinds.includes(kind.id)}
+                    onClick={() => onFanKind(kind.id)}
+                  >
+                    {ui(kind.label)}
+                  </FilterChip>
+                ))}
+              </FilterSection>
+            ) : isContentsSection(section) ? (
               <FilterSection title={ui("카테고리")}>
                 <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
                   All

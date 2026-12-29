@@ -1,17 +1,21 @@
-"""The fan lane: who may publish, what must be refused, and what it costs.
+"""The fan lane: who may publish, in which kind, and what is banned forever.
 
-Three promises are pinned here.
+Four promises are pinned here.
 
 1. A fan crew is a separate kind. It publishes into the archive, it is never
    official, and an unlisted id is still quarantined.
-2. A fan upload enters only when its own title is a fancam of the group, and a
-   fan's live broadcast - or a clip cut from one - never enters at all.
-3. The rotation stays inside the units ``quota_plan.py`` promised.
+2. The Fan Contents tab is not fancam-only: every fan work about IVE or KiiiKiii
+   enters already classified - 직캠, 팬 편집, 팬 창작물, 정보·분석, 무대 모음, 기타.
+3. Relevance is proven by the title. A hashtag in the description is discovery,
+   never evidence, because a multi-group crew tags every artist every time.
+4. A fan's live broadcast, a re-upload of one and any edit cut from one are
+   blocked forever: the id is remembered, held once, and never published again.
 """
 
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -28,9 +32,10 @@ FAN_TITLE = "[4K] 261213 아이브 원영 (IVE Wonyoung) - 'REBEL HEART' 직캠"
 
 
 def item(title: str, channel_id: str = FAN_ID, description: str = "IVE Wonyoung focus cam",
-         live: dict | None = None, duration: str = "PT1M", published: str = "2026-12-13T09:00:00Z"):
+         live: dict | None = None, duration: str = "PT1M", published: str = "2026-12-13T09:00:00Z",
+         video_id: str = "fanVideo001"):
     payload = {
-        "id": "fanVideo001",
+        "id": video_id,
         "snippet": {
             "title": title,
             "description": description,
@@ -74,6 +79,19 @@ class FanAdmissionTest(unittest.TestCase):
     def test_a_fancam_of_the_group_is_admitted(self):
         self.assertIsNone(fan_lane.refusal(FAN_TITLE, {}))
 
+    def test_fan_content_beyond_fancams_is_admitted(self):
+        # The tab is not a fancam tab; each of these is fan content about IVE.
+        for title, kind in (
+            ("아이브 2026 활동 총정리", "info"),
+            ("IVE 무대 모음 | 2026", "stage"),
+            ("아이브 팬메이드 패러디", "creative"),
+            ("IVE 예쁜 장면 편집", "edit"),
+            ("아이브 비하인드", "other"),
+        ):
+            decision = fan_lane.inspect(title, {})
+            self.assertTrue(decision.ok, title)
+            self.assertEqual(decision.kind, kind, title)
+
     def test_a_live_broadcast_is_refused(self):
         self.assertEqual(fan_lane.refusal(FAN_TITLE, {"actualStartTime": "2026-12-13T09:00:00Z"}),
                          "fan-live")
@@ -83,10 +101,53 @@ class FanAdmissionTest(unittest.TestCase):
     def test_a_clip_cut_from_a_fan_live_is_refused(self):
         self.assertEqual(fan_lane.refusal("아이브 원영 라방 하이라이트", {}), "fan-live-clip")
         self.assertEqual(fan_lane.refusal(FAN_TITLE, {}, "라방에서 잘라낸 영상입니다"), "fan-live-clip")
+        self.assertEqual(fan_lane.refusal("IVE 풀 라이브 다시보기", {}), "fan-live-clip")
 
-    def test_a_plain_upload_from_a_fan_channel_is_refused(self):
-        self.assertEqual(fan_lane.refusal("아이브 원영 브이로그", {}), "fan-not-fancam")
-        self.assertEqual(fan_lane.refusal("오늘 날씨 어때", {}), "fan-not-fancam")
+    def test_an_unrelated_upload_from_a_fan_channel_is_refused(self):
+        self.assertEqual(fan_lane.refusal("오늘 날씨 어때", {}), "fan-title-unproven")
+
+    def test_a_hashtag_in_the_description_is_not_evidence(self):
+        # A multi-group channel lists every hashtag in every description.
+        self.assertEqual(fan_lane.refusal("다른 그룹 직캠", {}, "#IVE #KiiiKiii #아이브 #키키"),
+                         "fan-title-unproven")
+
+    def test_a_group_word_needs_a_real_boundary(self):
+        self.assertIsNone(fan_lane.relevance("LIVE STAGE 2026"))
+        self.assertIsNone(fan_lane.relevance("DRIVE THRU"))
+        self.assertIsNone(fan_lane.relevance("FIVE MINUTES OF FUN"))
+        self.assertEqual(fan_lane.relevance("LIVE - IVE FAN CONCERT"), "IVE")
+
+    def test_a_member_surname_is_not_a_member(self):
+        # 이서진 and 이서현 are people, not 이서.
+        self.assertIsNone(fan_lane.relevance("이서진 인터뷰"))
+        self.assertIsNone(fan_lane.relevance("가을비 오는 날"))
+        self.assertEqual(fan_lane.relevance("장원영 편집"), "IVE")
+
+
+class FanBlockTest(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.path = Path(self.directory.name) / "fan-live-block.json"
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def test_a_block_is_written_once_and_read_back(self):
+        self.assertEqual(fan_lane.block("abc123", "fan-live", path=self.path,
+                                        channel_id=FAN_ID, title="IVE 라이브"), 1)
+        self.assertEqual(fan_lane.block("abc123", "fan-live", path=self.path), 0)
+        self.assertTrue(fan_lane.is_blocked("abc123", path=self.path))
+        self.assertEqual(fan_lane.blocked_ids(path=self.path), {"abc123"})
+        stored = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertEqual(stored["items"][0]["channel_id"], FAN_ID)
+        self.assertIn("blocked_at", stored["items"][0])
+
+    def test_a_blocked_id_never_becomes_a_row_again(self):
+        with mock.patch.object(api_records.fan_lane, "BLOCK_PATH", self.path), \
+             mock.patch.object(api_records.fan_lane, "is_blocked",
+                               lambda video_id: video_id == "fanVideo001"):
+            self.assertEqual(api_records.rejection_reason(item(FAN_TITLE)), "off-topic")
+            self.assertIsNone(api_records.build_api_record(item(FAN_TITLE)))
 
 
 class FanRowTest(unittest.TestCase):
@@ -98,18 +159,29 @@ class FanRowTest(unittest.TestCase):
         self.assertEqual(record["group"], "IVE")
         self.assertEqual(record["member"], "장원영")
         self.assertEqual(record["duration_state"], "verified")
+        self.assertEqual(record["fan_kind"], "fancam")
+
+    def test_a_fan_edit_becomes_a_fan_row_with_its_kind(self):
+        record = api_records.build_api_record(item("아이브 2026 활동 총정리", description="IVE recap"))
+        self.assertIsNotNone(record)
+        self.assertEqual(record["source_kind"], "fan")
+        self.assertEqual(record["fan_kind"], "info")
 
     def test_a_fan_live_never_becomes_a_row(self):
         held = []
+        blocked = []
         with mock.patch.object(api_records.quarantine, "hold_video",
-                               lambda video_id, reason, **kw: held.append((video_id, reason))):
+                               lambda video_id, reason, **kw: held.append((video_id, reason))), \
+             mock.patch.object(api_records.fan_lane, "block",
+                               lambda video_id, reason, **kw: blocked.append((video_id, reason))):
             record = api_records.build_api_record(
                 item("IVE 원영 라이브", live={"actualStartTime": "2026-12-13T09:00:00Z"}))
         self.assertIsNone(record)
         self.assertEqual(held, [("fanVideo001", "fan-live")])
+        # Held once and also banned forever, so a later sweep cannot revive it.
+        self.assertEqual(blocked, [("fanVideo001", "fan-live")])
 
     def test_a_keyword_in_the_description_alone_is_not_evidence(self):
-        # A multi-group channel lists every hashtag in every description.
         with mock.patch.object(api_records.quarantine, "hold_video", lambda *a, **kw: 0):
             with mock.patch.object(api_records.identity, "note_pending", lambda *a, **kw: 0):
                 record = api_records.build_api_record(
@@ -122,13 +194,24 @@ class FanRowTest(unittest.TestCase):
                                                   description="IVE official music video"))
         self.assertIsNotNone(record)
         self.assertEqual(record["source_kind"], "official")
+        self.assertIsNone(record.get("fan_kind"))
+
+    def test_the_ytdlp_path_carries_the_same_kind(self):
+        # The archive must not classify the same upload differently by collector.
+        import collect_external
+        candidate = {"video_id": "fanVideo002", "title": "IVE 무대 모음 2026",
+                     "channel": "Luz Liz", "channel_id": FAN_ID, "duration": "PT2M"}
+        with mock.patch.object(collect_external, "fetch_ytdlp_meta", lambda video_id: {}):
+            record = collect_external.build_record(candidate, {"playable": True})
+        self.assertIsNotNone(record)
+        self.assertEqual(record["fan_kind"], "stage")
 
 
 class FanRotationTest(unittest.TestCase):
     def test_each_run_walks_two_channels_and_wraps(self):
         seen = []
         fake_client = mock.Mock()
-        fake_client.playlist_items = lambda playlist, max_results=0: (
+        fake_client.playlist_items = lambda playlist, max_results=0, page_token=None: (
             seen.append(playlist), {"items": []})[1]
         collector = api_collect.Collector(fake_client, dry_run=True)
         with mock.patch.object(api_collect, "load_json", lambda path, default=None: {}), \
@@ -138,6 +221,20 @@ class FanRotationTest(unittest.TestCase):
         ids = list(channel_registry.FAN_CHANNELS)
         self.assertEqual(seen[0], "UU" + ids[0][2:])
         self.assertEqual(seen[1], "UU" + ids[1][2:])
+        # The third planned unit is one historical page of the first channel.
+        self.assertEqual(seen[2], "UU" + ids[0][2:])
+
+    def test_history_pages_are_kept_per_channel(self):
+        saved = {}
+        fake_client = mock.Mock()
+        fake_client.playlist_items = lambda playlist, max_results=0, page_token=None: {
+            "items": [], "nextPageToken": f"next-{page_token or 'first'}"}
+        collector = api_collect.Collector(fake_client, dry_run=False)
+        cursor = {}
+        with mock.patch.object(api_collect, "load_json", lambda path, default=None: cursor), \
+             mock.patch.object(api_collect, "save_json", lambda path, payload: saved.update(payload)):
+            collector.fan_history(channels=[FAN_ID], pages=1)
+        self.assertEqual(saved["fan_history"][FAN_ID], "next-first")
 
     def test_the_schedule_gate_respects_the_interval(self):
         collector = api_collect.Collector(mock.Mock(), dry_run=True)
@@ -151,6 +248,8 @@ class FanRotationTest(unittest.TestCase):
     def test_the_fan_lane_fits_the_published_quota_plan(self):
         plan = quota_plan.JOBS["fan_uploads"]
         self.assertEqual(plan["workflow"], "auto-sync")
+        # Two newest reads plus one history page.
+        self.assertGreaterEqual(plan["budget"], 3)
         self.assertLessEqual(plan["runs_per_day"] * (plan["budget"] + plan["detail"]), 24)
         self.assertTrue(quota_plan.check()["ok"], json.dumps(quota_plan.check(), ensure_ascii=False))
 

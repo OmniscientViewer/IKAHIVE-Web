@@ -76,24 +76,41 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 
 ## 팬 채널 레인 (`fan_lane.py`)
 
-팬 직캠·팬캠 크루는 격리가 아니라 네 번째 분류(`channel_registry.FAN`)로 들어온다.
-팬 재업로드·편집·사칭·댄스 커버는 여전히 `QUARANTINED_CHANNELS`이고, 목록에 없는 채널은
-기본값이 격리다.
+팬 채널은 격리가 아니라 네 번째 분류(`channel_registry.FAN`)다. 팬 재업로드·사칭·댄스
+커버는 `QUARANTINED_CHANNELS`에 남고, 목록에 없는 채널의 기본값은 격리다.
 
-- `fan_lane.refusal(title, live, description)`이 유일한 판정기다. 제목에 직캠 표기
-  (`직캠`, `fancam`, `FanCam`, `4K` + 표기)가 있어야 하고, 진행 중이거나 끝난 라이브 방송,
-  방송을 다시 올린 영상은 거절한다. 설명에만 키워드가 있는 경우는 근거가 아니다.
-- `api_records.build_api_record`와 `collect_external`은 격리 판정 **전에** 팬 레인을
-  확인하고, 거절되면 `quarantine.hold_video`에 이유(`fan-not-fancam` 등)를 남긴다.
-- 수집은 `api_collect.py --fan-uploads`(회전 업로드 재생목록, `quota_plan`의 `fan_uploads`
-  8회/일 3단위)이고 `minute-sync.sh`가 한 시간 간격 틱에서 호출한다.
-- 발행 행은 `source_kind: fan`이고 `category`는 채널 이름이다. 웹은 `Fan Contents` 탭
-  (`SectionTab = "fan"`)에서만 보여 주고 `Contents` 선반에는 섞지 않는다.
-- `unified.video_item`이 `channel_id`와 `source_kind`를 `catalog.json`까지 넘기고
-  `app/catalog.ts`가 그대로 옮긴다. 두 값이 빠지면 선반 구분이 전부 비므로, 카탈로그
-  필드를 줄일 때는 `tests/personal-playlists.test.mjs`와 함께 본다.
-- 계약: `test_fan_lane.py`(판정 규칙), `test_channel_registry.py`(업로더 신원),
-  `tests/personal-playlists.test.mjs`(상단 6개 탭).
+- `fan_lane.inspect(title, live, description)`이 유일한 판정기다. `Fan Contents` 탭은
+  직캠 전용이 아니므로 **모든 팬 콘텐츠**(직캠·팬 편집·팬 창작물·정보·분석·무대 모음·기타)를
+  받고, `fan_lane.kind_of`가 기존 키워드 규칙(`classify_contents.STAGE_COMPILATION` 재사용)으로
+  `fan_kind`를 정한다. 값은 `KINDS` 여섯 개이고 `app/archive-taxonomy.ts`의 `FAN_KINDS`와
+  같아야 한다(`tests/fan-contents.test.mjs`).
+- 근거는 **제목**이다. 그룹 표기는 `identity.group_evidence`의 단어 경계를 쓰고(LIVE/GIVE는
+  IVE가 아니다), 회원 이름은 `member_detect`가 허용한 표면만 인정한다. 설명·해시태그만으로는
+  `fan-title-unproven`이다. 해시태그는 발견용이지 근거가 아니다(여러 그룹을 태그하는 크루).
+- 팬의 개인 라이브, 그 재업로드, 라이브에서 잘라낸 편집물은 **영구 차단**이다. 판정 이유
+  `fan-live`·`fan-live-clip`이면 `fan_lane.block`이 `data/fan-live-block.json`에 id를 적고,
+  `unified.excluded_ids`·`build_api_record`·앱 스냅샷 `excluded`가 그 id를 다시는 내보내지
+  않는다. 대기열에 남겨 재시도하지 않는다.
+- `api_records.build_api_record`와 `collect_external.build_record`는 격리 판정 **전에** 팬
+  레인을 확인하고, 거절되면 `quarantine.hold_video`에 이유를 남긴다. `collect_external
+  .passes_filter`의 `FAN_CREATIVE_TITLE`은 공식·방송사 행에만 적용되므로 팬 크루의 팬메이드
+  창작물은 팬 레인에서 살아남는다.
+- 수집은 `api_collect.py --fan-uploads`(회전 업로드 재생목록 2채널 = 2단위 + 과거 페이지
+  1단위, `quota_plan`의 `fan_uploads` 8회/일 3단위)이고 `minute-sync.sh`가 호출한다. 과거
+  페이지 토큰은 `data/collector-cursor.json`의 `fan_history`에 채널별로 남고, 수동 전체
+  수집은 `--fan-backfill --fan-pages N`이다.
+- 팬 채널 발견은 `scripts/discover_fan_channels.py`가 격리 파일만 읽어서 한다(API 0단위).
+  채널의 보관 업로드 중 절반 이상이 팬 레인을 통과해야 후보로 올라가고(`MIN_SHARE`),
+  등록은 사람이 `channel_registry.FAN_CHANNELS`에서 한다 — 자동 등록은 하지 않는다.
+- 발행 행은 `source_kind: fan` + `fan_kind`이고 `category`는 채널 이름이다. 웹은 `Fan
+  Contents` 탭(`SectionTab = "fan"`)에서만 보여 주고 `Contents` 선반에는 섞지 않는다. 탭의
+  분류 칩은 `FAN_KINDS`(PC `gallery.tsx`, 모바일 `MobileView.tsx` 공통)이고, 앱은 스냅샷의
+  같은 필드를 읽는다.
+- `unified.video_item`이 `channel_id`·`source_kind`·`fan_kind`를 `catalog.json`까지 넘기고
+  `app/catalog.ts`가 그대로 옮긴다. 이 값이 빠지면 선반 구분이 비므로, 카탈로그 필드를 줄일
+  때는 `tests/personal-playlists.test.mjs`·`tests/fan-contents.test.mjs`와 함께 본다.
+- 계약: `test_fan_lane.py`(판정·종류·차단), `tests/fan-contents.test.mjs`(분류 일관성,
+  차단 id), `test_channel_registry.py`(업로더 신원), `tests/personal-playlists.test.mjs`(상단 6개 탭).
 
 ## 공식 업데이트 노트 규칙 (누적 관리)
 

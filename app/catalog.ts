@@ -33,6 +33,7 @@ export type CatalogItem = {
   channel?: string | null;
   channel_id?: string | null;
   source_kind?: string | null;
+  fan_kind?: string | null;
   era_tags?: string[] | null;
   playlists?: string[] | null;
   post_id?: string;
@@ -214,6 +215,7 @@ export function catalogContents(items: CatalogItem[]): ContentVideo[] {
       channel: item.channel ?? null,
       channel_id: item.channel_id ?? null,
       source_kind: item.source_kind ?? null,
+      fan_kind: item.fan_kind ?? null,
       era_tags: item.era_tags ?? null,
       playlists: item.playlists ?? null,
       yt_playlists: playlistTagsFor(playlistIndex, item.video_id ?? item.id, item.shorts ?? item.type === "shorts"),

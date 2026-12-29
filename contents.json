@@ -169624,7 +169624,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:40Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169647,7 +169648,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:41Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169670,7 +169672,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:42Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169693,7 +169696,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:43Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169716,7 +169720,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:43Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169739,7 +169744,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:45Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169762,7 +169768,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:46Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-09-28",
@@ -169785,7 +169792,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:47Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-07-21",
@@ -169808,7 +169816,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:48Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-07-21",
@@ -169831,7 +169840,8 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:49Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   },
   {
     "date": "2025-07-21",
@@ -169854,6 +169864,7 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2026-12-29T04:43:50Z",
-    "bucket": "Stage"
+    "bucket": "Stage",
+    "fan_kind": "fancam"
   }
 ]
