@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T19:41:47Z",
+  "updated_at": "2026-12-29T21:05:29Z",
   "count": 2499,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
@@ -1264,15 +1264,6 @@
       "source": "api",
       "title": "qual foi sua favorita?/#kpop #mama #illit #kiiikiii #lesserafim #ive",
       "held_at": "2026-12-27T12:07:56Z"
-    },
-    {
-      "video_id": "461sG2vSuD4",
-      "reason": "미등록 채널",
-      "channel_id": "UC66-2z7n6rbNsWNa9h1pGZQ",
-      "channel": "aeputtarchiveew",
-      "source": "api",
-      "title": "JIHOON TREASURE X JIYU KIIIKIII - Comet (혜성 (윤하)) at The Fact Music Awards (TMA) 2026",
-      "held_at": "2026-12-28T09:04:33Z"
     },
     {
       "video_id": "48460erYU8s",
@@ -6218,15 +6209,6 @@
       "held_at": "2026-12-29T12:05:13Z"
     },
     {
-      "video_id": "PuXFOu9v9Dg",
-      "reason": "미등록 채널",
-      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
-      "channel": "3N Korea",
-      "source": "api",
-      "title": "#TREASURE Jihoon and #KiiiKiii Jiyu Special Stage TMA 2026 The Fact Music Awards #kpop #shorts",
-      "held_at": "2026-12-28T09:04:33Z"
-    },
-    {
       "video_id": "PvA7yVaVrNI",
       "reason": "미등록 채널",
       "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
@@ -7842,15 +7824,6 @@
       "source": "api",
       "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
       "held_at": "2026-12-29T06:13:24Z"
-    },
-    {
-      "video_id": "X6Gp0B58BxE",
-      "reason": "미등록 채널",
-      "channel_id": "UCldCt2UuYuydpcfuGrR4EZw",
-      "channel": "Lovelynaa",
-      "source": "api",
-      "title": "Jihoon (TREASURE) x Jiyu (KIIIKIII) - COMET [SPECIAL STAGE TMA] Easy lyrics",
-      "held_at": "2026-12-28T21:25:21Z"
     },
     {
       "video_id": "X8TFKjVMI2E",
@@ -10952,15 +10925,6 @@
       "held_at": "2026-12-28T19:38:49Z"
     },
     {
-      "video_id": "jQBef9atdTQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCCiiNOwUFXlqHXWxvOeBOgw",
-      "channel": "Today's Sunshine (레뮤라스)",
-      "source": "api",
-      "title": "260405 리센느(RESCENE) 메이 댄스챌린지 - 404 (New Era) [ KiiiKiii ] / 걸그루브 스페셜 콘서트",
-      "held_at": "2026-12-28T09:04:33Z"
-    },
-    {
       "video_id": "jQGnPlRRhLI",
       "reason": "미등록 채널",
       "channel_id": "UChkZX1e6YIWGhSPrudEILrw",
@@ -12812,15 +12776,6 @@
       "source": "api",
       "title": "261225 2026 SBS 가요대전 Sbs gayo daejeon Shinee -reply",
       "held_at": "2026-12-29T12:05:14Z"
-    },
-    {
-      "video_id": "tBn5dUGxAQ0",
-      "reason": "미등록 채널",
-      "channel_id": "UCNuvMSluLogD3-7RTBBDjGw",
-      "channel": "오프 영상업로드YCH",
-      "source": "api",
-      "title": "혜성(원곡 : 윤하) 듀엣 스페셜 무대 - 키키(KiiiKiii) 지유, 트레저(TREASURE) 지훈 2026 더팩트 뮤직 어워즈(2026 TMA) [260919]",
-      "held_at": "2026-12-28T10:42:02Z"
     },
     {
       "video_id": "tDzIV479OiY",
@@ -23594,6 +23549,51 @@
       "source": "api",
       "title": "[4K] 261206 'With' 원이 리센느 WONI RESCENE | AAA 2026 (직캠 Fancam)",
       "held_at": "2026-12-29T19:41:47Z"
+    },
+    {
+      "video_id": "X6Gp0B58BxE",
+      "reason": "미등록 채널",
+      "channel_id": "UCldCt2UuYuydpcfuGrR4EZw",
+      "channel": "Lovelynaa",
+      "source": "api",
+      "title": "Jihoon (TREASURE) x Jiyu (KIIIKIII) - COMET [SPECIAL STAGE TMA] Easy lyrics",
+      "held_at": "2026-12-29T21:05:29Z"
+    },
+    {
+      "video_id": "tBn5dUGxAQ0",
+      "reason": "미등록 채널",
+      "channel_id": "UCNuvMSluLogD3-7RTBBDjGw",
+      "channel": "오프 영상업로드YCH",
+      "source": "api",
+      "title": "혜성(원곡 : 윤하) 듀엣 스페셜 무대 - 키키(KiiiKiii) 지유, 트레저(TREASURE) 지훈 2026 더팩트 뮤직 어워즈(2026 TMA) [260919]",
+      "held_at": "2026-12-29T21:05:29Z"
+    },
+    {
+      "video_id": "PuXFOu9v9Dg",
+      "reason": "미등록 채널",
+      "channel_id": "UCnyYnsGivDte8Lt9FLYJTMg",
+      "channel": "3N Korea",
+      "source": "api",
+      "title": "#TREASURE Jihoon and #KiiiKiii Jiyu Special Stage TMA 2026 The Fact Music Awards #kpop #shorts",
+      "held_at": "2026-12-29T21:05:29Z"
+    },
+    {
+      "video_id": "461sG2vSuD4",
+      "reason": "미등록 채널",
+      "channel_id": "UC66-2z7n6rbNsWNa9h1pGZQ",
+      "channel": "aeputtarchiveew",
+      "source": "api",
+      "title": "JIHOON TREASURE X JIYU KIIIKIII - Comet (혜성 (윤하)) at The Fact Music Awards (TMA) 2026",
+      "held_at": "2026-12-29T21:05:29Z"
+    },
+    {
+      "video_id": "jQBef9atdTQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCCiiNOwUFXlqHXWxvOeBOgw",
+      "channel": "Today's Sunshine (레뮤라스)",
+      "source": "api",
+      "title": "260405 리센느(RESCENE) 메이 댄스챌린지 - 404 (New Era) [ KiiiKiii ] / 걸그루브 스페셜 콘서트",
+      "held_at": "2026-12-29T21:05:29Z"
     }
   ]
 }
