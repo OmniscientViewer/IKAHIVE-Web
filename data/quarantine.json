@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T18:06:29Z",
-  "count": 2261,
+  "updated_at": "2026-12-29T19:38:53Z",
+  "count": 2275,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -1155,15 +1155,6 @@
       "held_at": "2026-12-28T19:39:06Z"
     },
     {
-      "video_id": "3jDbsLh805E",
-      "reason": "미등록 채널",
-      "channel_id": "UCEbGZ_M2iMK5dy-1ga5WJKg",
-      "channel": "Luma Vibes",
-      "source": "api",
-      "title": "IVE + EXO 💫 PICK A NUMBER #shorts #kpop #dance #music #ive #exo #dancing #fyp #viral #trending",
-      "held_at": "2026-12-28T06:41:47Z"
-    },
-    {
       "video_id": "3kEm7cL9a8U",
       "reason": "미등록 채널",
       "channel_id": "UCDdSZEvGdWptPNEUHy8_bhg",
@@ -1320,15 +1311,6 @@
       "held_at": "2026-12-27T12:07:56Z"
     },
     {
-      "video_id": "44vgLB-gZ2E",
-      "reason": "미등록 채널",
-      "channel_id": "UCFgvM9Q92CdVDVwFGnV57QA",
-      "channel": "‎𓈒 ˖ ࣪meii ‎𓈒 ˖ ࣪ 𝜗𝜚",
-      "source": "api",
-      "title": "#KiiiKiii :: [COMING SOON] #cover #teaser #kpop",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "461sG2vSuD4",
       "reason": "미등록 채널",
       "channel_id": "UC66-2z7n6rbNsWNa9h1pGZQ",
@@ -1336,15 +1318,6 @@
       "source": "api",
       "title": "JIHOON TREASURE X JIYU KIIIKIII - Comet (혜성 (윤하)) at The Fact Music Awards (TMA) 2026",
       "held_at": "2026-12-28T09:04:33Z"
-    },
-    {
-      "video_id": "480XEFw_oZI",
-      "reason": "미등록 채널",
-      "channel_id": "UC18CndAn6tEIgEZbpWeqwGw",
-      "channel": "KRO BRIEF",
-      "source": "api",
-      "title": "IVE Announces Two Tokyo Stadium Concerts for July 2027 #Shorts",
-      "held_at": "2026-12-28T06:41:47Z"
     },
     {
       "video_id": "48460erYU8s",
@@ -4179,15 +4152,6 @@
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
-      "video_id": "FS_9BiCQLXk",
-      "reason": "미등록 채널",
-      "channel_id": "UCvURa1-l74spMGUp-XIZzqQ",
-      "channel": "𝓨𝓾𝔂𝓾. ⋆𓏲𑁘",
-      "source": "api",
-      "title": "‘Pop off’ teaser but it was made by me #kiiikiii",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "FWu6ZgjQJEc",
       "reason": "미등록 채널",
       "channel_id": "UCLytFXcOLUALfuqMkRGT0fA",
@@ -4348,15 +4312,6 @@
       "source": "api",
       "title": "KiiiKiii(키키) 'Pop Off Pop Off'🔥 딩가딩가 KPOP Random Dance Cover @DDP 엔터테크",
       "held_at": "2026-12-28T10:42:02Z"
-    },
-    {
-      "video_id": "GReQV0aJgNs",
-      "reason": "미등록 채널",
-      "channel_id": "UCDnhouN0mLPBBV8LwZHc3Aw",
-      "channel": "Pinksoz",
-      "source": "api",
-      "title": "LE SSERAFIM Accused of Copying aespa and KiiiKiii in New Teaser",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "GSYlp-PPV9A",
@@ -5094,15 +5049,6 @@
       "held_at": "2026-12-27T20:34:10Z"
     },
     {
-      "video_id": "K52KUb7X_8E",
-      "reason": "미등록 채널",
-      "channel_id": "UCTepr7GpO9mPq2juJ6KRr9Q",
-      "channel": "Yujinnniieee",
-      "source": "api",
-      "title": "Dear Cupid, i want Wonyoung! 🔥 #jangwonyoung #wonyoung #ive #shorts #viral",
-      "held_at": "2026-12-29T12:05:01Z"
-    },
-    {
       "video_id": "K7dGLzO7A0g",
       "reason": "미등록 채널",
       "channel_id": "UCOG3OJ8CTlghjLYlClV5suA",
@@ -5668,15 +5614,6 @@
       "source": "api",
       "title": "【KiiiKiii】「本当に毛が舞います」初めてのMAMA舞台裏！末っ子キヤにizna・I.O.Iもメロメロ｜2026 MAMA AWARDS 日本語解説",
       "held_at": "2026-12-28T19:38:50Z"
-    },
-    {
-      "video_id": "MXB3W1meRR4",
-      "reason": "미등록 채널",
-      "channel_id": "UCPAoo6Xv6TRR6-kM3prvsWQ",
-      "channel": "G STUDIO",
-      "source": "api",
-      "title": "404 (New Era) | DANCE FILM TEASER | Original by KiiiKiii",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "MZ7GvDMvFHY",
@@ -6407,15 +6344,6 @@
       "held_at": "2026-12-29T12:05:01Z"
     },
     {
-      "video_id": "OvrFo-y4F2M",
-      "reason": "미등록 채널",
-      "channel_id": "UC6wiGr4OSIs1VUJhmx8dzxg",
-      "channel": "ℬunni.z𝒾p⁸",
-      "source": "api",
-      "title": "What if I made the 404 (NEW ERA) MV teaser??? #kiiikiii #404newera #kpop #fyp",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "P07dB25lPRY",
       "reason": "미등록 채널",
       "channel_id": "UCjRm36Y5zc_o6h1Qb7AQnOA",
@@ -6531,15 +6459,6 @@
       "source": "api",
       "title": "#장원영 #아이브 #アイヴ #다이브 #ive #dive #gaeul #wonyoung #yujin #rei #liz #leeseo #streamive #lookscankill",
       "held_at": "2026-12-28T22:36:05Z"
-    },
-    {
-      "video_id": "PXHtOzFQ9wA",
-      "reason": "미등록 채널",
-      "channel_id": "UCOd6ftusk16_Ms_btzhj8Pg",
-      "channel": "레코딩한 RecordingHan",
-      "source": "api",
-      "title": "KiiiKiii (키키) - 404(NewEra) TEASER l coverdance",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "P_XmM0ikYtA",
@@ -7054,15 +6973,6 @@
       "held_at": "2026-12-28T19:39:02Z"
     },
     {
-      "video_id": "S1DT8-GlaZs",
-      "reason": "미등록 채널",
-      "channel_id": "UCHaXNUP8299tRpYTz6GuzQg",
-      "channel": "isaflopped",
-      "source": "api",
-      "title": "mine is mythic 🥹 || #shorts#viral#trending#blowup#fyp#ive#kpop#music || happy boxing day my loves",
-      "held_at": "2026-12-28T06:41:47Z"
-    },
-    {
       "video_id": "S2lA6vYTPxs",
       "reason": "미등록 채널",
       "channel_id": "UCwkP0Yh434hk_zeyT2B_YCQ",
@@ -7287,15 +7197,6 @@
       "held_at": "2026-12-29T12:05:16Z"
     },
     {
-      "video_id": "SnmhCXpEVHQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCb3LcglkLEWZPsAxWnip9nw",
-      "channel": "TTN Live",
-      "source": "api",
-      "title": "[English Language] #KPOPToday : KiiiKiii drops ‘Pop Off Pop Off’ MV teaser ahead of comeback.",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "SuFuYO6bGrI",
       "reason": "미등록 채널",
       "channel_id": "UCGLDFDIQgK1bEXcsQQCJDdw",
@@ -7375,15 +7276,6 @@
       "source": "api",
       "title": "[4K] 261225 SBS 가요대전 2026 '안녕이란 말 대신' 코르티스 주훈 직캠 CORTIS JUHOON FANCAM",
       "held_at": "2026-12-28T15:54:08Z"
-    },
-    {
-      "video_id": "TAngKS5ABFY",
-      "reason": "미등록 채널",
-      "channel_id": "UC1D9SoeksUrOJbcL4GCq9qg",
-      "channel": "KIWIS LYRS",
-      "source": "api",
-      "title": "KiiiKiii 키키 'Pop Off Pop Off' MV Teaser",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "TBQZe4DihdA",
@@ -7834,15 +7726,6 @@
       "held_at": "2026-12-28T15:54:09Z"
     },
     {
-      "video_id": "V-TN57ctegg",
-      "reason": "미등록 채널",
-      "channel_id": "UC5YN8G-lxtuwASKrb5TclHA",
-      "channel": "Armesion",
-      "source": "api",
-      "title": "KiiiKiii (키키) - Pop Off Pop Off [KPOP IN PUBLIC | ONE TAKE] TEASER",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "V1fHBDOb1EQ",
       "reason": "미등록 채널",
       "channel_id": "UCg37WHEL8DZtlNXXgWct0Kg",
@@ -8115,15 +7998,6 @@
       "source": "api",
       "title": "안무 다 꼬여버린 아이브가 끝까지 추면 생기는 일",
       "held_at": "2026-12-28T22:36:06Z"
-    },
-    {
-      "video_id": "WHrJ64CTZK0",
-      "reason": "미등록 채널",
-      "channel_id": "UCmz_KQhU3XKc5-5C47REMGw",
-      "channel": "SSESTEAM DC OFFICIAL",
-      "source": "api",
-      "title": "[M/V TEASER] KiiiKiii (키키) \"I DO ME\" (가사) Cover by SSESTEAM",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "WJBZCGWwjpY",
@@ -8420,15 +8294,6 @@
       "held_at": "2026-12-28T19:39:07Z"
     },
     {
-      "video_id": "XQm4LPJg5k4",
-      "reason": "미등록 채널",
-      "channel_id": "UCzj4PR2gOC9xOeyrBbLmPLA",
-      "channel": "shanaa",
-      "source": "api",
-      "title": "what if kiiikiii had a movie teaser? || made by me!",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "XRpgQ_zr_F8",
       "reason": "미등록 채널",
       "channel_id": "UCNfUR1wVOkM5caN-vxuRlwQ",
@@ -8682,15 +8547,6 @@
       "source": "api",
       "title": "[아이브(IVE)] 아이브 연말결산",
       "held_at": "2026-12-28T19:38:49Z"
-    },
-    {
-      "video_id": "YEBCPT22gSg",
-      "reason": "미등록 채널",
-      "channel_id": "UCv98BCRi2A3Yad7vrDSCEJw",
-      "channel": "입덕각",
-      "source": "api",
-      "title": "옆에서 손하트 내밀자 장원영 반응 🫰 #장원영 #IVE #shorts",
-      "held_at": "2026-12-28T06:41:47Z"
     },
     {
       "video_id": "YFV_NNIyUBA",
@@ -9288,15 +9144,6 @@
       "source": "api",
       "title": "퀵실버 비하인드 #안유진 #아이브 #ive",
       "held_at": "2026-12-28T02:13:41Z"
-    },
-    {
-      "video_id": "_DDVyrTjEU8",
-      "reason": "미등록 채널",
-      "channel_id": "UC3QlEC9BT-DxTOCFcvakeWQ",
-      "channel": "アニチン",
-      "source": "api",
-      "title": "サンタカリナ vs サンタチェウォン vs サンタユジン #aespa #IVE #LESSERAFIM #shorts",
-      "held_at": "2026-12-28T06:41:47Z"
     },
     {
       "video_id": "_Du5YAw6Hlg",
@@ -10208,15 +10055,6 @@
       "held_at": "2026-12-28T19:39:01Z"
     },
     {
-      "video_id": "d2z_-cxeQJM",
-      "reason": "미등록 채널",
-      "channel_id": "UCoIrzLs1npNI3IxXQq4wxxw",
-      "channel": "꒰ა mei",
-      "source": "api",
-      "title": "KiiiKiii 키키 'I DO ME' MV⁠ TEASER",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "dA_bnCJdN74",
       "reason": "미등록 채널",
       "channel_id": "UC4W_k3Z4KMwY5WCtVDGTf3A",
@@ -10721,15 +10559,6 @@
       "held_at": "2026-12-28T20:12:03Z"
     },
     {
-      "video_id": "fQ91niGQeF8",
-      "reason": "미등록 채널",
-      "channel_id": "UCAgokNQxTwlHKJ0u3DnsfMw",
-      "channel": "Hikari Tales",
-      "source": "api",
-      "title": "IVE – BANG BANG 💥🔥 | K-Pop Energy & Attitude | #shorts",
-      "held_at": "2026-12-28T06:41:47Z"
-    },
-    {
       "video_id": "fQYRtSntxD8",
       "reason": "미등록 채널",
       "channel_id": "UCIiqvqF6jatoM2uYt1V-xUw",
@@ -11159,15 +10988,6 @@
       "held_at": "2026-12-28T15:54:08Z"
     },
     {
-      "video_id": "hGft8llGJv8",
-      "reason": "미등록 채널",
-      "channel_id": "UCSlOL6XVkHpgMMxigFrjOPQ",
-      "channel": "TEUDOGGIE's Kpop Mashups",
-      "source": "api",
-      "title": "KiiiKiii-BABYMONSTER (mashup teaser!)",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "hHgOXnjplFs",
       "reason": "미등록 채널",
       "channel_id": "UCJu6cwwhhLiOPmNCmf4_0Vw",
@@ -11427,15 +11247,6 @@
       "source": "api",
       "title": "251101 아이브 레이 IVE REI #IVE #아이브 #레이 #REI",
       "held_at": "2026-12-28T22:36:05Z"
-    },
-    {
-      "video_id": "ibmK7BcUavQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCsM5i0di2fKmx2LPbWtGZmw",
-      "channel": "K-POP DAILY NEWS",
-      "source": "api",
-      "title": "KiiiKiii new mv teaser",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "iit58iv5X8M",
@@ -11897,15 +11708,6 @@
       "held_at": "2026-12-28T19:38:50Z"
     },
     {
-      "video_id": "kdoMpVIysmo",
-      "reason": "미등록 채널",
-      "channel_id": "UCzhqyuf4r1p3szIzLzsLlFQ",
-      "channel": "댄스팀 NE:ST 네스트",
-      "source": "api",
-      "title": "KiiiKiii(키키) `Candy Pink Magic Hole Flip Phone (나 어떡해)‘ Dance Cover Teaser 2026.11.26 6PM#댄스커버 #댄스팀",
-      "held_at": "2026-12-28T06:41:46Z"
-    },
-    {
       "video_id": "kflOP13b2XI",
       "reason": "미등록 채널",
       "channel_id": "UC1uURgqgs_fSK49dzWtNNPA",
@@ -12102,15 +11904,6 @@
       "source": "api",
       "title": "IVE - JANG WON YOUNG 4K AAA MUSE (Asia Artist Awards 2026)",
       "held_at": "2026-12-28T21:25:20Z"
-    },
-    {
-      "video_id": "ljEB-6cDBv4",
-      "reason": "미등록 채널",
-      "channel_id": "UCw1DsweY9b2AKGjV4kGJP1A",
-      "channel": "LCK",
-      "source": "api",
-      "title": "Leave Your Mark pt.2 | 2026 LCK Season Song (Vocals by KiiiKiii)",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "lk8DZuJU2VA",
@@ -13475,15 +13268,6 @@
       "source": "api",
       "title": "[8K] \"Pop Off Pop Off\" 키키 하음 직캠 kiiikiii haum fancam 261108 | 여의도 마라톤 행사 #kiiikiii #키키 #하음",
       "held_at": "2026-12-27T23:41:10Z"
-    },
-    {
-      "video_id": "sigoXkCIzsY",
-      "reason": "미등록 채널",
-      "channel_id": "UCoBcjaSab_CLwBOKe-8Fvjw",
-      "channel": "웅키",
-      "source": "api",
-      "title": "KiiiKiii (키키) - Pop Off Pop Off [가사/Lyrics]",
-      "held_at": "2026-12-28T06:41:46Z"
     },
     {
       "video_id": "snD8KX7WJXc",
@@ -14902,15 +14686,6 @@
       "source": "api",
       "title": "장원영 'Looks Can Kill' 직캠 261224 SBS 가요대전 #Wonyoung #IVE #SBSGayoDaejeon #Fancam #장원영 #아이브 #직캠",
       "held_at": "2026-12-29T12:05:14Z"
-    },
-    {
-      "video_id": "yzDJodQKaK0",
-      "reason": "미등록 채널",
-      "channel_id": "UC4A9NxD-dok4aXE9ortwm3Q",
-      "channel": "딸깍연결",
-      "source": "api",
-      "title": "안유진부터 곰돌이 푸까지 연결하기 #안유진 #IVE #아이브 #쇼츠 #shorts #fyp #viral #trending #추천 #밈 #meme #장원영 #안유진 직캠 #인기",
-      "held_at": "2026-12-28T19:38:50Z"
     },
     {
       "video_id": "z-9a5iTwJ6k",
@@ -17577,15 +17352,6 @@
       "channel": "YUKI",
       "source": "api",
       "title": "KiiiKiii 'WhyKiiiKiii' | Full Album",
-      "held_at": "2026-12-29T12:37:03Z"
-    },
-    {
-      "video_id": "rtLXyqUTUj8",
-      "reason": "미등록 채널",
-      "channel_id": "UCw0KtPYFEkwfo5HJLw73vqQ",
-      "channel": "mimii 𝜗𝜚 🐾",
-      "source": "api",
-      "title": "i may have made another mv teaser..🥹💔 #kiiikiii #popoffpopoff #whykiiikiii #kiiikiii_popoffpopoff",
       "held_at": "2026-12-29T12:37:03Z"
     },
     {
@@ -21452,6 +21218,366 @@
       "source": "api",
       "title": "清唱 IU 《预祝圣诞快乐》 261224 #KiiiKiii #키키 #李守彬 #수이 #SUI",
       "held_at": "2026-12-29T18:06:29Z"
+    },
+    {
+      "video_id": "XQm4LPJg5k4",
+      "reason": "미등록 채널",
+      "channel_id": "UCzj4PR2gOC9xOeyrBbLmPLA",
+      "channel": "shanaa୨ৎ",
+      "source": "api",
+      "title": "what if kiiikiii had a movie teaser? || made by me!",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "rtLXyqUTUj8",
+      "reason": "미등록 채널",
+      "channel_id": "UCw0KtPYFEkwfo5HJLw73vqQ",
+      "channel": "mimii 𝜗𝜚 🐾",
+      "source": "api",
+      "title": "i may have made another mv teaser..🥹💔 #kiiikiii #popoffpopoff #whykiiikiii #kiiikiii_popoffpopoff",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "44vgLB-gZ2E",
+      "reason": "미등록 채널",
+      "channel_id": "UCFgvM9Q92CdVDVwFGnV57QA",
+      "channel": "‎𓈒 ˖ ࣪meii ‎𓈒 ˖ ࣪ 𝜗𝜚",
+      "source": "api",
+      "title": "#KiiiKiii :: [COMING SOON] #cover #teaser #kpop",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "V-TN57ctegg",
+      "reason": "미등록 채널",
+      "channel_id": "UC5YN8G-lxtuwASKrb5TclHA",
+      "channel": "Armesion",
+      "source": "api",
+      "title": "KiiiKiii (키키) - Pop Off Pop Off [KPOP IN PUBLIC | ONE TAKE] TEASER",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "FS_9BiCQLXk",
+      "reason": "미등록 채널",
+      "channel_id": "UCvURa1-l74spMGUp-XIZzqQ",
+      "channel": "𝓨𝓾𝔂𝓾. ⋆𓏲𑁘",
+      "source": "api",
+      "title": "‘Pop off’ teaser but it was made by me #kiiikiii",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "WHrJ64CTZK0",
+      "reason": "미등록 채널",
+      "channel_id": "UCmz_KQhU3XKc5-5C47REMGw",
+      "channel": "SSESTEAM DC OFFICIAL",
+      "source": "api",
+      "title": "[M/V TEASER] KiiiKiii (키키) \"I DO ME\" (가사) Cover by SSESTEAM",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "OvrFo-y4F2M",
+      "reason": "미등록 채널",
+      "channel_id": "UC6wiGr4OSIs1VUJhmx8dzxg",
+      "channel": "ℬunni.z𝒾p⁸",
+      "source": "api",
+      "title": "What if I made the 404 (NEW ERA) MV teaser??? #kiiikiii #404newera #kpop #fyp",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "kdoMpVIysmo",
+      "reason": "미등록 채널",
+      "channel_id": "UCzhqyuf4r1p3szIzLzsLlFQ",
+      "channel": "댄스팀 NE:ST 네스트",
+      "source": "api",
+      "title": "KiiiKiii(키키) `Candy Pink Magic Hole Flip Phone (나 어떡해)‘ Dance Cover Teaser 2026.11.26 6PM#댄스커버 #댄스팀",
+      "held_at": "2026-12-29T19:38:52Z"
+    },
+    {
+      "video_id": "MXB3W1meRR4",
+      "reason": "미등록 채널",
+      "channel_id": "UCPAoo6Xv6TRR6-kM3prvsWQ",
+      "channel": "G STUDIO",
+      "source": "api",
+      "title": "404 (New Era) | DANCE FILM TEASER | Original by KiiiKiii",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "d2z_-cxeQJM",
+      "reason": "미등록 채널",
+      "channel_id": "UCoIrzLs1npNI3IxXQq4wxxw",
+      "channel": "꒰ა mei",
+      "source": "api",
+      "title": "KiiiKiii 키키 'I DO ME' MV⁠ TEASER",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "TAngKS5ABFY",
+      "reason": "미등록 채널",
+      "channel_id": "UC1D9SoeksUrOJbcL4GCq9qg",
+      "channel": "KIWIS LYRS",
+      "source": "api",
+      "title": "KiiiKiii 키키 'Pop Off Pop Off' MV Teaser",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "GReQV0aJgNs",
+      "reason": "미등록 채널",
+      "channel_id": "UCDnhouN0mLPBBV8LwZHc3Aw",
+      "channel": "Pinksoz",
+      "source": "api",
+      "title": "LE SSERAFIM Accused of Copying aespa and KiiiKiii in New Teaser",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "PXHtOzFQ9wA",
+      "reason": "미등록 채널",
+      "channel_id": "UCOd6ftusk16_Ms_btzhj8Pg",
+      "channel": "레코딩한 RecordingHan",
+      "source": "api",
+      "title": "KiiiKiii (키키) - 404(NewEra) TEASER l coverdance",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "ljEB-6cDBv4",
+      "reason": "미등록 채널",
+      "channel_id": "UCw1DsweY9b2AKGjV4kGJP1A",
+      "channel": "LCK",
+      "source": "api",
+      "title": "Leave Your Mark pt.2 | 2026 LCK Season Song (Vocals by KiiiKiii)",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "hGft8llGJv8",
+      "reason": "미등록 채널",
+      "channel_id": "UCSlOL6XVkHpgMMxigFrjOPQ",
+      "channel": "TEUDOGGIE's Kpop Mashups",
+      "source": "api",
+      "title": "KiiiKiii-BABYMONSTER (mashup teaser!)",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "sigoXkCIzsY",
+      "reason": "미등록 채널",
+      "channel_id": "UCoBcjaSab_CLwBOKe-8Fvjw",
+      "channel": "웅키",
+      "source": "api",
+      "title": "KiiiKiii (키키) - Pop Off Pop Off [가사/Lyrics]",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "SnmhCXpEVHQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCb3LcglkLEWZPsAxWnip9nw",
+      "channel": "TTN Live",
+      "source": "api",
+      "title": "[English Language] #KPOPToday : KiiiKiii drops ‘Pop Off Pop Off’ MV teaser ahead of comeback.",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "ibmK7BcUavQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCsM5i0di2fKmx2LPbWtGZmw",
+      "channel": "K-POP DAILY NEWS",
+      "source": "api",
+      "title": "KiiiKiii new mv teaser",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "RXdXg1YSZTY",
+      "reason": "미등록 채널",
+      "channel_id": "UC2Sh-MEHbL9fkipJbAhOsaQ",
+      "channel": "K-Jisoo",
+      "source": "api",
+      "title": "espero q gostem #kpop #ive #redvelvet #illit #aespa #shorts #viral #vaiprofycaramba  #kpopgrupo",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "hmE3NbfF4wQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCawf-xfUFLfWXPQ2CnFQzDQ",
+      "channel": "𝗺𝗶𝘀𝗮𝗸𝗶  ♡  𝗿𝗲𝗶 ⋆",
+      "source": "api",
+      "title": "Gaeul virando alien 💕 KKKK #kpop #viral #shorts #ive",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "wwxAj82-UzA",
+      "reason": "미등록 채널",
+      "channel_id": "UCX3svv43TTkfDMytcjakwpg",
+      "channel": "@KPOP_BLUSH",
+      "source": "api",
+      "title": "No hate to Won-young #fypシ #kpop #kpopedit #ive #wonyoung #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "1eZDQkC6go4",
+      "reason": "미등록 채널",
+      "channel_id": "UCPtrf7Le2fl5SbQd-VMq3vw",
+      "channel": "EN-Hoonverse~",
+      "source": "api",
+      "title": "IVE IS GOAT AND I NEVER REALIZED #kpop #millionviews #fyp #shorts #viral #ive #goat #goodmusic",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "coiNVbZDk3M",
+      "reason": "미등록 채널",
+      "channel_id": "UCVEITOE8TTU88pujeYKlLcg",
+      "channel": "𝒴ooɳ",
+      "source": "api",
+      "title": "@Hee_STY  VÃO SEGUIR ELA SIM 👺 #kpop #ive #fyp #shorts #viral #viraliza #blackpink #bts #viral",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "xSxcaJov2oU",
+      "reason": "미등록 채널",
+      "channel_id": "UCdTHDCdus-j6MJ4U-MgvqHg",
+      "channel": "[sym.official🎀]",
+      "source": "api",
+      "title": "#LooksCanKill era! #kpop#IVE#kpoprank#viral#fypシ゚#Shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "LphD0lFNSNE",
+      "reason": "미등록 채널",
+      "channel_id": "UC0EZ6D_3G0Y7ruXpaH7b5Uw",
+      "channel": "𝚈𝙾𝙾𝙼𝙸 🪽",
+      "source": "api",
+      "title": "#wonyoung #ive #kpop #subscribe #study #fyp #2026 #youtube #shorts #cool",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "3CAcvmhIsJ4",
+      "reason": "미등록 채널",
+      "channel_id": "UCLFCwEMUlryMeTsbaicYc6Q",
+      "channel": "Mary Daydreams ᶻ 𝗓 𐰁",
+      "source": "api",
+      "title": "Looks can kill 💗#lookscankill #ive #kpop #kpopdance #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "K52KUb7X_8E",
+      "reason": "미등록 채널",
+      "channel_id": "UCTepr7GpO9mPq2juJ6KRr9Q",
+      "channel": "Yujinnniieee",
+      "source": "api",
+      "title": "Dear Cupid, i want Wonyoung! 🔥 #jangwonyoung #wonyoung #ive #shorts #viral",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "CGJpwIYzQtA",
+      "reason": "미등록 채널",
+      "channel_id": "UC9C0okwfugM--Q2m_mjpzKg",
+      "channel": "픽센느",
+      "source": "api",
+      "title": "아이브 장원영이 억까를 이기는 법 ##shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "Gl80domaWo0",
+      "reason": "미등록 채널",
+      "channel_id": "UCEjrM6PHxD342dfKD5q8-6Q",
+      "channel": "Kiki's Holiday",
+      "source": "api",
+      "title": "Wonyoung in This Captain Outfit Is Unreal 😭🔥 | IVE #Shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "sYpvUikUoVE",
+      "reason": "미등록 채널",
+      "channel_id": "UCbH9BdAERtc1j3gFE5Tsw0g",
+      "channel": "Armlink_k-pop_edit",
+      "source": "api",
+      "title": "#blackpink #IVE #shorts #edit",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "9CubxRElqqI",
+      "reason": "미등록 채널",
+      "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+      "channel": "Snowflakes",
+      "source": "api",
+      "title": "Gaeul really took DIVE into IVE literally #kpop #ive #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "nA0-cw-ujQU",
+      "reason": "미등록 채널",
+      "channel_id": "UCMg1LEGM2U0OuBzKdnfnPZg",
+      "channel": "minju latte ᵗ᷒ᰰ!!",
+      "source": "api",
+      "title": "my opinion btw #kpop #ive #illit #h2h #blackpink #fypシ #shorts #hottakesport #xyzbca",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "gWuGMywjTUc",
+      "reason": "미등록 채널",
+      "channel_id": "UCQlVhdej__xLZ3Jp-f2uZdg",
+      "channel": "𖥻 ׁ ׅ  ѕтєℓℓα ! . 𝜗𝜚",
+      "source": "api",
+      "title": "my queensss🥹🫰🏼 #ive #ivestarship #kpop #ktuber #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "yzDJodQKaK0",
+      "reason": "미등록 채널",
+      "channel_id": "UC4A9NxD-dok4aXE9ortwm3Q",
+      "channel": "딸깍연결",
+      "source": "api",
+      "title": "안유진부터 곰돌이 푸까지 연결하기 #안유진 #IVE #아이브 #쇼츠 #shorts #fyp #viral #trending #추천 #밈 #meme #장원영 #안유진 직캠 #인기",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "3jDbsLh805E",
+      "reason": "미등록 채널",
+      "channel_id": "UCEbGZ_M2iMK5dy-1ga5WJKg",
+      "channel": "Luma Vibes",
+      "source": "api",
+      "title": "IVE + EXO 💫 PICK A NUMBER #shorts #kpop #dance #music #ive #exo #dancing #fyp #viral #trending",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "_DDVyrTjEU8",
+      "reason": "미등록 채널",
+      "channel_id": "UC3QlEC9BT-DxTOCFcvakeWQ",
+      "channel": "アニチン",
+      "source": "api",
+      "title": "サンタカリナ vs サンタチェウォン vs サンタユジン #aespa #IVE #LESSERAFIM #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "480XEFw_oZI",
+      "reason": "미등록 채널",
+      "channel_id": "UC18CndAn6tEIgEZbpWeqwGw",
+      "channel": "KRO BRIEF",
+      "source": "api",
+      "title": "IVE Announces Two Tokyo Stadium Concerts for July 2027 #Shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "fQ91niGQeF8",
+      "reason": "미등록 채널",
+      "channel_id": "UCAgokNQxTwlHKJ0u3DnsfMw",
+      "channel": "Hikari Tales",
+      "source": "api",
+      "title": "IVE – BANG BANG 💥🔥 | K-Pop Energy & Attitude | #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "YEBCPT22gSg",
+      "reason": "미등록 채널",
+      "channel_id": "UCv98BCRi2A3Yad7vrDSCEJw",
+      "channel": "입덕각",
+      "source": "api",
+      "title": "옆에서 손하트 내밀자 장원영 반응 🫰 #장원영 #IVE #shorts",
+      "held_at": "2026-12-29T19:38:53Z"
+    },
+    {
+      "video_id": "S1DT8-GlaZs",
+      "reason": "미등록 채널",
+      "channel_id": "UCHaXNUP8299tRpYTz6GuzQg",
+      "channel": "isaflopped",
+      "source": "api",
+      "title": "mine is mythic 🥹 || #shorts#viral#trending#blowup#fyp#ive#kpop#music || happy boxing day my loves",
+      "held_at": "2026-12-29T19:38:53Z"
     }
   ]
 }
