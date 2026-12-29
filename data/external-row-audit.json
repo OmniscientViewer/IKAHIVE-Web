@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T12:12:46Z",
+ "generated_at": "2026-12-29T12:28:35Z",
  "title_evidence_roles": [
   "event",
   "global-media",
@@ -7,8 +7,8 @@
  ],
  "sources": {
   "contents": {
-   "rows": 6583,
-   "off_topic": 16
+   "rows": 6567,
+   "off_topic": 0
   },
   "videos": {
    "rows": 163,
@@ -19,105 +19,17 @@
    "off_topic": 0
   }
  },
+ "off_topic_now": 0,
  "dropped": [
   {
-   "video_id": "giyTa0NX2qw",
+   "video_id": "1cFXXpqAdQ8",
    "channel": "KOCOWA TV",
    "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
    "role": "global-media",
-   "date": "2026-12-26",
-   "title": "SHINee - Replay | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "cObWOLertN0",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "CL - ICONIC | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "kkkiWhukmN4",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "JISOO - ADDICTED | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "pU4Xy8KHpq0",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "Stray Kids - RUN IT | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "bxCkFOvKDWw",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "ATEEZ - BAD | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "WDmX1YUO_fc",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "T-ARA - Roly Poly | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "_zJHmnXKpP8",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "GAWON x NARIN x ANNIE x BAILEY - BANG BANG BANG (BIGBANG) | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "oW4i7fZbzuE",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "BABYMONSTER - CHOOM | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "HBvOIF8GZ2g",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "CORTIS - REDRED | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "igVFSFoasQA",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "A2O LITE - NEON | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
-  },
-  {
-   "video_id": "xrhT5f1bYiE",
-   "channel": "KOCOWA TV",
-   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
-   "role": "global-media",
-   "date": "2026-12-26",
-   "title": "A2O SOUL - SUPERSTAR + Dancing in the Dark | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
+   "date": "2026-12-25",
+   "title": "NCT 127 - Piñata | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
   },
   {
    "video_id": "2zap4dh-m60",
@@ -126,7 +38,8 @@
    "role": "global-media",
    "date": "2026-12-25",
    "title": "Hearts2Hearts - RUDE! | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
   },
   {
    "video_id": "GcrlSx9-Qv4",
@@ -135,16 +48,18 @@
    "role": "global-media",
    "date": "2026-12-25",
    "title": "NAYEON - BABY ANGEL | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
   },
   {
-   "video_id": "1cFXXpqAdQ8",
+   "video_id": "HBvOIF8GZ2g",
    "channel": "KOCOWA TV",
    "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
    "role": "global-media",
-   "date": "2026-12-25",
-   "title": "NCT 127 - Piñata | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
+   "date": "2026-12-26",
+   "title": "CORTIS - REDRED | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
   },
   {
    "video_id": "VXbwsPPH0lg",
@@ -153,7 +68,48 @@
    "role": "global-media",
    "date": "2026-12-25",
    "title": "ENHYPEN - Bloody Paradise | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "WDmX1YUO_fc",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "T-ARA - Roly Poly | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "_zJHmnXKpP8",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "GAWON x NARIN x ANNIE x BAILEY - BANG BANG BANG (BIGBANG) | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "bxCkFOvKDWw",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "ATEEZ - BAD | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "cObWOLertN0",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "CL - ICONIC | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
   },
   {
    "video_id": "fqIseZPzmjg",
@@ -162,8 +118,69 @@
    "role": "global-media",
    "date": "2026-12-25",
    "title": "Hearts2Hearts - Growl (EXO Cover) | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
-   "source": "contents"
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "giyTa0NX2qw",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "SHINee - Replay | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "igVFSFoasQA",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "A2O LITE - NEON | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "kkkiWhukmN4",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "JISOO - ADDICTED | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "oW4i7fZbzuE",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "BABYMONSTER - CHOOM | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "pU4Xy8KHpq0",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "Stray Kids - RUN IT | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
+  },
+  {
+   "video_id": "xrhT5f1bYiE",
+   "channel": "KOCOWA TV",
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "role": "global-media",
+   "date": "2026-12-26",
+   "title": "A2O SOUL - SUPERSTAR + Dancing in the Dark | 2026 SBS Gayo Daejeon 30th | KOCOWA+",
+   "source": "contents",
+   "dropped_at": "2026-12-29T12:12:46Z"
   }
  ],
- "applied": true
+ "applied": false
 }
