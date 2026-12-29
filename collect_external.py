@@ -86,6 +86,20 @@ CHANNEL_SEARCHES = (
     ("@youngji_boxmedia", ("아이브", "IVE", "키키", "KiiiKiii", "안유진", "장원영")),
 )
 
+# The reviewed non-agency publishers (brands, magazines, foreign media, event
+# organisers). The survey found them, ``data/external-channels.json`` records
+# that a person reviewed them, and this tuple keeps them in the local discovery
+# net instead of leaving them to one backfill run.
+EXTERNAL_CHANNEL_SEARCHES = tuple(
+    (
+        str(entry.get("handle") or "").strip(),
+        ("IVE", "아이브", "KiiiKiii", "키키"),
+    )
+    for entry in channel_registry.EXTERNAL_CATALOG.values()
+    if str(entry.get("handle") or "").strip()
+)
+CHANNEL_SEARCHES = CHANNEL_SEARCHES + EXTERNAL_CHANNEL_SEARCHES
+
 GLOBAL_SEARCHES = (
     "IVE SHOW WHAT I HAVE",
     "아이브 SHOW WHAT I HAVE",
@@ -418,6 +432,27 @@ def yt_dlp_module():
     # import this module without paying for the dependency.
     import yt_dlp
     return yt_dlp
+
+
+def flatten_entries(info: dict | None) -> list[dict]:
+    """Search or playlist results reduced to the fields a survey/review needs."""
+    rows = []
+    for entry in (info or {}).get("entries") or []:
+        if not entry:
+            continue
+        video_id = str(entry.get("id") or "").strip()
+        channel_id = str(entry.get("channel_id") or "").strip()
+        if len(video_id) != 11 or not channel_id:
+            continue
+        rows.append(
+            {
+                "video_id": video_id,
+                "channel_id": channel_id,
+                "channel": str(entry.get("channel") or entry.get("uploader") or "").strip(),
+                "title": str(entry.get("title") or ""),
+            }
+        )
+    return rows
 
 
 def extract_entries(url: str, playlist_end: int) -> list[dict]:

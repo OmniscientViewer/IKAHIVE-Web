@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "note": "Discovery net for non-broadcaster sources: ads, magazines, music platforms, foreign media, studios, events and collaborations. Each query is a YouTube search; a hit only proposes a channel, the channel id and the video itself still have to be verified.",
+  "families": {
+    "ad": [
+      "IVE CF",
+      "IVE 광고",
+      "아이브 광고",
+      "장원영 CF",
+      "안유진 광고",
+      "KiiiKiii 광고",
+      "키키 광고",
+      "IVE 브랜드 필름",
+      "IVE 앰배서더",
+      "IVE 메이킹 필름"
+    ],
+    "magazine": [
+      "IVE VOGUE",
+      "IVE ELLE",
+      "IVE BAZAAR",
+      "IVE Marie Claire",
+      "IVE DAZED",
+      "IVE GQ",
+      "IVE Cosmopolitan",
+      "IVE Allure",
+      "IVE Esquire",
+      "IVE Singles",
+      "장원영 화보",
+      "안유진 화보",
+      "KiiiKiii 화보"
+    ],
+    "music_platform": [
+      "IVE Spotify",
+      "IVE Apple Music",
+      "IVE Melon",
+      "IVE Genie",
+      "IVE FLO",
+      "IVE VIBE",
+      "IVE Bugs",
+      "IVE LINE MUSIC",
+      "IVE AWA",
+      "IVE Deezer",
+      "IVE Amazon Music",
+      "IVE TIDAL",
+      "KiiiKiii Spotify"
+    ],
+    "global_media": [
+      "IVE Billboard",
+      "IVE MTV",
+      "IVE GRAMMY",
+      "IVE NME",
+      "IVE Rolling Stone",
+      "IVE People interview",
+      "IVE Japan interview",
+      "IVE アイヴ インタビュー",
+      "KiiiKiii Billboard"
+    ],
+    "studio": [
+      "IVE 라이브 세션",
+      "IVE 퍼포먼스 필름",
+      "IVE dance practice",
+      "IVE 밴드 라이브",
+      "IVE acoustic",
+      "KiiiKiii live session"
+    ],
+    "multilingual": [
+      "キキ インタビュー",
+      "IVE 采访",
+      "IVE 專訪",
+      "IVE ไทย สัมภาษณ์",
+      "IVE Indonesia interview",
+      "IVE Philippines interview",
+      "IVE español entrevista"
+    ],
+    "event": [
+      "IVE 컬래버 무대",
+      "IVE dance challenge",
+      "KiiiKiii dance challenge",
+      "IVE 페스티벌",
+      "IVE 팬사인회",
+      "IVE 쇼케이스",
+      "KiiiKiii 쇼케이스"
+    ]
+  }
+}

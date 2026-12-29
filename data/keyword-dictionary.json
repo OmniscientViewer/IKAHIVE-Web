@@ -1,24 +1,26 @@
 {
  "version": 1,
  "generated_at": "2026-12-29",
- "cap": 120,
+ "cap": 160,
  "family_caps": {
   "event": 30,
   "album": 24,
   "song": 40,
-  "ad": 8,
+  "ad": 12,
   "combo": 10,
   "predebut": 6,
-  "multilingual": 24
+  "multilingual": 34,
+  "press": 26
  },
  "counts": {
-  "ad": 8,
+  "ad": 10,
   "album": 20,
   "combo": 10,
-  "event": 26,
-  "multilingual": 24,
+  "event": 30,
+  "multilingual": 29,
   "predebut": 6,
-  "song": 26
+  "press": 25,
+  "song": 30
  },
  "queries": [
   {
@@ -42,6 +44,12 @@
   {
    "query": "IVE アイヴ",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE VOGUE",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -88,6 +96,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE ELLE",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "유진 원영",
    "kind": "combo",
    "source": "seed",
@@ -126,6 +140,12 @@
   {
    "query": "IVE 日本語",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Harper's BAZAAR",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -172,6 +192,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE W Korea",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "가을 레이",
    "kind": "combo",
    "source": "seed",
@@ -210,6 +236,12 @@
   {
    "query": "IVE 中文",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Marie Claire",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -256,6 +288,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE Cosmopolitan",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "리즈 이서",
    "kind": "combo",
    "source": "seed",
@@ -298,6 +336,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE DAZED",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "LIZ LEESEO",
    "kind": "combo",
    "source": "seed",
@@ -330,6 +374,12 @@
   {
    "query": "IVE ไทย",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE GQ",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -370,9 +420,21 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE Allure",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "JIYU LEESOL",
    "kind": "combo",
    "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE 패션",
+   "kind": "ad",
+   "source": "title-scan",
    "added": "2026-12-29"
   },
   {
@@ -400,9 +462,21 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE Esquire",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "수이 하음 키야",
    "kind": "combo",
    "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "KiiiKiii 패션",
+   "kind": "ad",
+   "source": "title-scan",
    "added": "2026-12-29"
   },
   {
@@ -426,6 +500,12 @@
   {
    "query": "IVE español",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Singles",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -454,6 +534,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "KiiiKiii VOGUE",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "페스티벌 IVE",
    "kind": "event",
    "source": "title-scan",
@@ -474,6 +560,12 @@
   {
    "query": "KiiiKiii キキ",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "KiiiKiii ELLE",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -502,6 +594,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "KiiiKiii Harper's BAZAAR",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "가요대제전 IVE",
    "kind": "event",
    "source": "title-scan",
@@ -522,6 +620,12 @@
   {
    "query": "KiiiKiii 中国",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Billboard",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -550,6 +654,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE NME",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "가요대축제 IVE",
    "kind": "event",
    "source": "title-scan",
@@ -570,6 +680,12 @@
   {
    "query": "KiiiKiii ไทย",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Rolling Stone",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -598,6 +714,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "KiiiKiii Billboard",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "인기가요 IVE",
    "kind": "event",
    "source": "title-scan",
@@ -618,6 +740,12 @@
   {
    "query": "KiiiKiii Philippines",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Spotify",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -646,6 +774,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE Apple Music",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "TMA IVE",
    "kind": "event",
    "source": "title-scan",
@@ -660,6 +794,12 @@
   {
    "query": "ユジン IVE",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE Melon",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -682,6 +822,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE Genie",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "AAA IVE",
    "kind": "event",
    "source": "title-scan",
@@ -696,6 +842,12 @@
   {
    "query": "ガウル IVE",
    "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "IVE FLO",
+   "kind": "press",
    "source": "seed",
    "added": "2026-12-29"
   },
@@ -718,6 +870,12 @@
    "added": "2026-12-29"
   },
   {
+   "query": "IVE LINE MUSIC",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "골든디스크 IVE",
    "kind": "event",
    "source": "title-scan",
@@ -730,6 +888,18 @@
    "added": "2026-12-29"
   },
   {
+   "query": "スイ KiiiKiii",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "KiiiKiii Spotify",
+   "kind": "press",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
    "query": "골든디스크 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
@@ -737,6 +907,78 @@
   },
   {
    "query": "Mungnyang KiiiKiii",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "レイ IVE",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "KGMA IVE",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "Dizzy KiiiKiii",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "リズ IVE",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "KGMA KiiiKiii",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "To Me From Me KiiiKiii",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "イソ IVE",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "멜론뮤직어워드 IVE",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "XOXZ IVE",
+   "kind": "song",
+   "source": "music-archive",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "ジユ KiiiKiii",
+   "kind": "multilingual",
+   "source": "seed",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "멜론뮤직어워드 KiiiKiii",
+   "kind": "event",
+   "source": "title-scan",
+   "added": "2026-12-29"
+  },
+  {
+   "query": "Wild Bird IVE",
    "kind": "song",
    "source": "music-archive",
    "added": "2026-12-29"

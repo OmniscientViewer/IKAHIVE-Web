@@ -48,7 +48,16 @@ jobs:
       - name: Sweep every official channel uploads playlist (Data API)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python api_collect.py --uploads --budget 400
+        run: python api_collect.py --uploads --pool official --budget 400
+
+      # Brands, magazines, foreign media and event organisers reviewed into
+      # data/external-channels.json. Four pages each (200 uploads, 4 units) is
+      # what reaches an ad campaign that sits behind a busy publisher's newest
+      # fifty uploads; the whole roster is 84 units, inside the uploads line.
+      - name: Read the reviewed external publishers (Data API)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python api_collect.py --uploads --pool external --per-channel 200 --budget 200 || echo "::warning::External publisher sweep deferred; the next run resumes it"
 
       - name: Run the group, member, and event search matrix (Data API)
         env:

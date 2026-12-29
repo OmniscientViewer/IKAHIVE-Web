@@ -86,6 +86,18 @@ OFFICIAL_HANDLES = (
     "@TEO_universe", "@ZIP_DS", "@youngji_boxmedia", "@GoldenDiscAwards",
 )
 
+# Publishers outside the agency that a person reviewed into
+# ``data/external-channels.json``: brands, magazines, foreign media, event
+# organisers. They are read through the same uploads sweep because that is the
+# only path that costs one unit per channel; the near-real-time lane stays with
+# the group channels so an ad campaign cannot delay a music-show stage.
+EXTERNAL_HANDLES = tuple(
+    str(entry.get("handle") or "").strip().lstrip("/")
+    for entry in channel_registry.EXTERNAL_CATALOG.values()
+    if str(entry.get("handle") or "").strip()
+)
+UPLOAD_HANDLES = OFFICIAL_HANDLES + EXTERNAL_HANDLES
+
 
 def load_json(path: Path, default):
     if not path.exists():
@@ -578,7 +590,9 @@ def main(argv=None) -> int:
     parser.add_argument("--min-interval", type=int, default=0,
                         help="skip search when the last one was under N minutes ago")
     parser.add_argument("--per-channel", type=int, default=50)
-    parser.add_argument("--handles", help="comma separated handles for --uploads (default: every official channel)")
+    parser.add_argument("--handles", help="comma separated handles for --uploads (default: every official channel plus the reviewed external catalog)")
+    parser.add_argument("--pool", choices=("all", "official", "external"), default="all",
+                        help="which roster --uploads reads when --handles is absent")
     parser.add_argument("--backfill-days", type=int, default=7)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--status", action="store_true")
@@ -600,7 +614,8 @@ def main(argv=None) -> int:
         if args.uploads or not (args.search or args.backfill or args.fan_uploads
                                or args.fan_backfill or args.fan_requeue):
             handles = tuple(h.strip() for h in (args.handles or "").split(",") if h.strip())
-            collector.channel_uploads(handles or OFFICIAL_HANDLES, per_channel=args.per_channel)
+            pool = {"all": UPLOAD_HANDLES, "official": OFFICIAL_HANDLES, "external": EXTERNAL_HANDLES}
+            collector.channel_uploads(handles or pool[args.pool], per_channel=args.per_channel)
         if args.fan_requeue:
             print(json.dumps({"fan_requeue": collector.requeue_fan_holds(limit=args.fan_requeue_limit or None)},
                              ensure_ascii=False))

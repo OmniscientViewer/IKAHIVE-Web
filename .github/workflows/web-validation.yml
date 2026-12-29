@@ -15,6 +15,14 @@ on:
       - 'api_collect.py'
       - 'api_records.py'
       - 'collector_queries.py'
+      - 'channel_registry.py'
+      - 'collect_external.py'
+      - 'test_external_channels.py'
+      - 'scripts/survey_external_channels.py'
+      - 'scripts/verify_external_channels.py'
+      - 'scripts/backfill_external_channels.py'
+      - 'data/external-channels.json'
+      - 'data/external-survey-queries.json'
       - 'fetch_videos.py'
       - 'watch_youtube.py'
       - 'test_youtube_api.py'
@@ -68,7 +76,7 @@ jobs:
       - name: Verify chart artist identity and the API-first collector
         run: |
           python -m pip install --quiet yt-dlp
-          python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api test_date_contract test_collector_queries test_pending_verification test_description_hashtags test_quota_plan test_websub test_rss_broadcast test_keyword_dictionary test_event_audit test_ingest_paths test_berriz_live_descriptions test_berriz_uploads_audit test_classification_taxonomy test_identity_verification test_channel_registry test_fan_lane test_websub_incremental test_websub_direct_worker test_refresh_uploader_map
+          python -m unittest test_sync_charts test_live_metrics test_youtube_duration test_youtube_api test_api_collect test_radar_api test_date_contract test_collector_queries test_pending_verification test_description_hashtags test_quota_plan test_websub test_rss_broadcast test_keyword_dictionary test_event_audit test_ingest_paths test_berriz_live_descriptions test_berriz_uploads_audit test_classification_taxonomy test_identity_verification test_channel_registry test_external_channels test_fan_lane test_websub_incremental test_websub_direct_worker test_refresh_uploader_map
       - name: Check the generated maps match the archive
         run: |
           python keyword_dictionary.py --check

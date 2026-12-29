@@ -40,8 +40,17 @@ MAX_QUERY = 80
 # A slow net is still a net: the pool is capped so one cycle stays inside a
 # season, and the families are capped individually so songs cannot crowd out
 # award shows.
-EXTENDED_CAP = 120
-FAMILY_CAP = {"event": 30, "album": 24, "song": 40, "ad": 8, "combo": 10, "predebut": 6, "multilingual": 24}
+EXTENDED_CAP = 160
+FAMILY_CAP = {
+    "event": 30,
+    "album": 24,
+    "song": 40,
+    "ad": 12,
+    "combo": 10,
+    "predebut": 6,
+    "multilingual": 34,
+    "press": 26,
+}
 
 GROUPS = ("IVE", "KiiiKiii")
 
@@ -74,6 +83,57 @@ MULTILINGUAL_SEEDS = (
     ("ガウル IVE", "multilingual"),
     ("イソ KiiiKiii", "multilingual"),
     ("スイ KiiiKiii", "multilingual"),
+    # Member spellings the Japanese and Southeast Asian press actually print.
+    # The Chinese and Thai forms stay at group level: a member's hanja or
+    # transliteration is not reliable enough to search on.
+    ("レイ IVE", "multilingual"),
+    ("リズ IVE", "multilingual"),
+    ("イソ IVE", "multilingual"),
+    ("ジユ KiiiKiii", "multilingual"),
+    ("イソル KiiiKiii", "multilingual"),
+    ("ハウム KiiiKiii", "multilingual"),
+    ("キヤ KiiiKiii", "multilingual"),
+    ("IVE 采访", "multilingual"),
+    ("IVE 專訪", "multilingual"),
+    ("KiiiKiii 采访", "multilingual"),
+    ("IVE สัมภาษณ์", "multilingual"),
+    ("KiiiKiii สัมภาษณ์", "multilingual"),
+    ("IVE wawancara", "multilingual"),
+    ("IVE konser", "multilingual"),
+    ("IVE entrevista", "multilingual"),
+    ("KiiiKiii entrevista", "multilingual"),
+)
+
+# Where an interview, a pictorial or a platform session is published: the
+# publisher's own channel, never the agency's. These are searched as a family of
+# their own so a magazine query cannot crowd the award shows out of the pool.
+PRESS_SEEDS = (
+    ("IVE VOGUE", "press"),
+    ("IVE ELLE", "press"),
+    ("IVE Harper's BAZAAR", "press"),
+    ("IVE W Korea", "press"),
+    ("IVE Marie Claire", "press"),
+    ("IVE Cosmopolitan", "press"),
+    ("IVE DAZED", "press"),
+    ("IVE GQ", "press"),
+    ("IVE Allure", "press"),
+    ("IVE Esquire", "press"),
+    ("IVE Singles", "press"),
+    ("KiiiKiii VOGUE", "press"),
+    ("KiiiKiii ELLE", "press"),
+    ("KiiiKiii Harper's BAZAAR", "press"),
+    ("KiiiKiii 화보", "press"),
+    ("IVE Billboard", "press"),
+    ("IVE NME", "press"),
+    ("IVE Rolling Stone", "press"),
+    ("KiiiKiii Billboard", "press"),
+    ("IVE Spotify", "press"),
+    ("IVE Apple Music", "press"),
+    ("IVE Melon", "press"),
+    ("IVE Genie", "press"),
+    ("IVE FLO", "press"),
+    ("IVE LINE MUSIC", "press"),
+    ("KiiiKiii Spotify", "press"),
 )
 
 # Unit and pair stages are published under both names and rarely carry the
@@ -142,7 +202,7 @@ def entry(query: str, kind: str, source: str, added: str) -> dict:
 
 def seed_entries(added: str) -> list[dict]:
     rows = []
-    for query, kind in (*MULTILINGUAL_SEEDS, *COMBINATION_SEEDS, *AD_SEEDS, *PREDEBUT_SEEDS):
+    for query, kind in (*MULTILINGUAL_SEEDS, *COMBINATION_SEEDS, *AD_SEEDS, *PREDEBUT_SEEDS, *PRESS_SEEDS):
         text = clean(query)
         if text:
             rows.append(entry(text, kind, "seed", added))
@@ -221,7 +281,7 @@ def build(music_path: Path = MUSIC_PATH, contents_path: Path = CONTENTS_PATH, no
 
     # Round-robin instead of first-come: a hundred song titles would otherwise
     # use the whole cap and leave the award shows out of the net.
-    order = ("event", "album", "song", "multilingual", "combo", "ad", "predebut")
+    order = ("event", "album", "song", "multilingual", "press", "combo", "ad", "predebut")
     picked: list[dict] = []
     depth = 0
     while len(picked) < EXTENDED_CAP:

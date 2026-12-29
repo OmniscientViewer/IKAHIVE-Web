@@ -81,6 +81,35 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 - 새 채널을 추가할 때는 `data/uploader-audit.json`의 실제 채널 제목을 확인하고, 팬 채널·사칭·다른 아티스트는 `QUARANTINED_CHANNELS`에 둔다. 격리된 행은 채널을 등록하면 `classify_uploaders.py --apply`로 되살아난다.
 - 지켜야 할 계약: `test_channel_registry.py` (공개 행의 업로더, 격리 누출, 수집기 게이트).
 
+## 외부 발행처 카탈로그 (`data/external-channels.json`)
+
+방송국·공식 채널 밖의 출처(광고주, 화보·매거진, 해외 매체, 음원 플랫폼, 행사 주최)는
+`data/external-channels.json`에 사람이 검토한 행으로만 들어온다. registry의
+`EXTERNAL_CHANNELS`는 "발행 가능한가"를, 이 파일은 "어떤 종류의 발행처인가"(`role`)를
+답한다. 파일에 없는 채널은 지금처럼 격리 대상이다.
+
+- `role` 값은 `brand`·`magazine`·`music-platform`·`global-media`·`studio`·`event`·`press`
+  일곱 개다. `channel_registry.role_of(id)`로 읽고, 행의 `source_kind`는 여전히
+  `external`이다(역할은 분류가 아니라 설명이다).
+- 발견은 `scripts/survey_external_channels.py`가 한다. `data/external-survey-queries.json`의
+  질의군(광고·화보·음원 플랫폼·해외 매체·스튜디오·다국어·행사)으로 검색해 **채널 id**를
+  모으고, registry가 모르는 채널만 `unregistered`로 보고한다. 검색 결과는 제안일 뿐이며
+  수집하지 않는다.
+- 검증은 `scripts/verify_external_channels.py`가 한다. 핸들 → `externalId` → 핸들이 같은
+  채널을 가리키는지, 그 채널이 IVE·KiiiKiii를 제목에 쓴 업로드를 실제로 가졌는지를 확인하고
+  `verified_at`·`evidence`를 채운다. 핸들이 바뀐 경우 id를 기준으로 핸들만 고친다.
+  `--probe @handle`로 후보 한 건을 검토한다.
+- 깊은 과거분은 `scripts/backfill_external_channels.py`(운영자용, yt-dlp)가 채널 자체를
+  훑어 `collect_external.build_record` 게이트를 그대로 통과시킨다. 날짜나 재생시간이 없는
+  행은 발행하지 않는다.
+- 자동 수집은 두 갈래다. `update-videos.yml`이 `api_collect.py --uploads --pool official`과
+  `--pool external --per-channel 200`을 나눠 실행하고(공식 27채널 27단위 + 외부 21채널
+  84단위, uploads 400단위 안), 다국어·매거진 질의는 `keyword_dictionary.py`의 `press`·
+  `multilingual` 계열로 검색 매트릭스에 들어간다. 검색 실행당 질의 수는 그대로라
+  (`EXTENDED_SHARE`) 하루 사용량은 늘지 않고 순환 주기만 길어진다.
+- 계약: `test_external_channels.py` (카탈로그 형식, 다른 종류와의 id 충돌 금지, 수집 로스터·
+  검색망 포함, 검증기 동작, 질의군).
+
 ## 팬 채널 레인 (`fan_lane.py`)
 
 팬 채널은 격리가 아니라 네 번째 분류(`channel_registry.FAN`)다. 팬 재업로드·사칭·댄스
