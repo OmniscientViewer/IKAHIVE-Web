@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T06:30:38Z",
-  "count": 185,
+  "updated_at": "2026-12-29T12:08:51Z",
+  "count": 258,
   "items": [
     {
       "video_id": "-k5bjuczAak",
@@ -8507,7 +8507,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "SLFbfRDxsCw",
@@ -8520,7 +8520,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "1hwsqRkzKSk",
@@ -8533,7 +8533,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "N6R24TrmSmo",
@@ -8546,7 +8546,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "4Rf3Jz9ty4Q",
@@ -8559,7 +8559,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "2bZat1-61sI",
@@ -8572,7 +8572,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "3gyhMwl1b38",
@@ -8585,7 +8585,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "5v7uCnP9Tp0",
@@ -8598,7 +8598,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-28T19:38:41Z",
-      "last_seen": "2026-12-28T19:38:41Z"
+      "last_seen": "2026-12-29T12:04:12Z"
     },
     {
       "video_id": "64P2jFY8FDw",
@@ -8611,7 +8611,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "iGCakivHg1s",
@@ -8622,7 +8622,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "3Ie9rL48M5Y",
@@ -8633,7 +8633,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "EKXX2W3dKsM",
@@ -8644,7 +8644,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "eQSfJ-vkDpU",
@@ -8655,7 +8655,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "Fl631IZJ6HE",
@@ -8666,7 +8666,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "WhwpNC3wMsY",
@@ -8699,7 +8699,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "TA_-0Q3edBo",
@@ -8710,7 +8710,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "OKH-67bqJ7A",
@@ -8721,7 +8721,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "FIDtRsNzBMg",
@@ -8754,7 +8754,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "D6Twkw83HQs",
@@ -8765,7 +8765,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "bf3c60ihPbA",
@@ -8789,7 +8789,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "_Du5YAw6Hlg",
@@ -8800,7 +8800,7 @@
       "reason": "그룹 표기 확인, 공식 채널",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "RfARu_tXK5U",
@@ -8811,7 +8811,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "SLSgeQoqYU0",
@@ -8822,7 +8822,7 @@
       "reason": "그룹 표기 확인",
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
-      "last_seen": "2026-12-28T19:45:20Z"
+      "last_seen": "2026-12-29T12:08:51Z"
     },
     {
       "video_id": "W3n58hNIx-U",
@@ -8848,7 +8848,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T06:24:55Z",
-      "last_seen": "2026-12-29T06:24:55Z"
+      "last_seen": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "nNt10Glqfyw",
@@ -8914,6 +8914,968 @@
       "source": "api",
       "first_seen": "2026-12-29T06:30:38Z",
       "last_seen": "2026-12-29T06:30:38Z"
+    },
+    {
+      "video_id": "0Xct0Pwl8Ho",
+      "title": "Biggest Music Business Stories of 2026: AI, Live Nation, Labels | On the Record",
+      "channel": "Billboard",
+      "description": "From acquisitions and chart topping tours to a new influx of AI music on streaming platforms, 2026 shaped up to be an eventful year in the music industry. On this special bonus episode of Billboard On The Record, host Kristin Robinson sits down with a few colleagues at Billboard to dive into the biggest music headlines of the year.\nLove what you hear? Don’t forget to rate, review and subscribe so ",
+      "members": [
+        "리즈"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:37Z",
+      "last_seen": "2026-12-29T12:04:37Z"
+    },
+    {
+      "video_id": "pRdKUME8CEA",
+      "title": "Thursday Island 24 FALL 'Digital detox in Mongolia'",
+      "channel": "Thursday Island",
+      "description": "𝓓𝓲𝓰𝓲𝓽𝓪𝓵 𝓓𝓮𝓽𝓸𝔁  𝗶𝗻 𝗠𝗢𝗡𝗚𝗢𝗟𝗜𝗔\n\n몽골의 드넓은 초원을 즐기며 문명으로부터 벗어나 \n자유로움을 찾아 나서는 써스데이 아일랜드의 가을 몽골 여행",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:45Z",
+      "last_seen": "2026-12-29T12:04:45Z"
+    },
+    {
+      "video_id": "TKb20RSYh6g",
+      "title": "Thursday Island 24 FALL 'Digital detox in Mongolia'",
+      "channel": "Thursday Island",
+      "description": "𝓓𝓲𝓰𝓲𝓽𝓪𝓵 𝓓𝓮𝓽𝓸𝔁  𝗶𝗻 𝗠𝗢𝗡𝗚𝗢𝗟𝗜𝗔\n\n몽골의 드넓은 초원을 즐기며 문명으로부터 벗어나 \n자유로움을 찾아 나서는 써스데이 아일랜드의 가을 몽골 여행",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:45Z",
+      "last_seen": "2026-12-29T12:04:45Z"
+    },
+    {
+      "video_id": "NPSuIFzfPT8",
+      "title": "Thursday Island 24 FALL 'Digital detox in Mongolia'",
+      "channel": "Thursday Island",
+      "description": "𝓓𝓲𝓰𝓲𝓽𝓪𝓵 𝓓𝓮𝓽𝓸𝔁  𝗶𝗻 𝗠𝗢𝗡𝗚𝗢𝗟𝗜𝗔\n\n몽골의 드넓은 초원을 즐기며 문명으로부터 벗어나 \n자유로움을 찾아 나서는 써스데이 아일랜드의 가을 몽골 여행",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:45Z",
+      "last_seen": "2026-12-29T12:04:45Z"
+    },
+    {
+      "video_id": "Pzjq5xTluDI",
+      "title": "Thursday Island 24 FALL 'Digital detox in Mongolia'",
+      "channel": "Thursday Island",
+      "description": "𝓓𝓲𝓰𝓲𝓽𝓪𝓵 𝓓𝓮𝓽𝓸𝔁  𝗶𝗻 𝗠𝗢𝗡𝗚𝗢𝗟𝗜𝗔\n\n몽골의 드넓은 초원을 즐기며 문명으로부터 벗어나 \n자유로움을 찾아 나서는 써스데이 아일랜드의 가을 몽골 여행\n\n일상을 여행하듯,\n몽골 전통 가옥인 '게르'에 살고 있는 유목민 가족과 함께,\n그리고 그들과 늘 함께 하는 말, 소, 양과 함께 뛰어 놀며 \n디지털 문명을 떠나 이색적인 풍광 속 순수하고 자유로운 하루하루를 보내는\n두 친구의 이야기를 지금 만나보세요 !",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:45Z",
+      "last_seen": "2026-12-29T12:04:45Z"
+    },
+    {
+      "video_id": "hK95XV94FSU",
+      "title": "「The 気になるアーティスト紹介します」NYANPiPi 米原康正 動画連載企画 Vol.35",
+      "channel": "WEGO OFFICIAL",
+      "description": "アーティスト・編集者／米原康正氏による連載企画！\n動画で注目アーティストをピックアップ。\n第35回目はNYANPiPiさんを紹介します。\n\n■アーティスト詳細\nNYANPiPi\n【profile】\n東京発の韓国人・バイリンガルアーティスト\n“リアルをそのまま音にする、圧倒的表現力のアーティスト”\n\n韓国語・日本語・英語を駆使したリリックで、ハードテクノ、トラップ、ドリル、ヒップホップなど多彩なジャンルを表現。すべて実体験をベースにしたリアルな楽曲制作を行い、MVもセルフプロデュース。\n\n2025年4月活動開始ながら、重度の鬱病や母親との死別などの経験を糧に、エッジの効いた現代的アーティストとして注目される存在。\n\nBilingual Artist from Tokyo\n“Turning raw life experiences into sound, a powerful voice in",
+      "members": [
+        "리즈"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:50Z",
+      "last_seen": "2026-12-29T12:04:50Z"
+    },
+    {
+      "video_id": "hwiNV8zLzCU",
+      "title": "[내셔널지오그래픽 어패럴 키즈] We Are Little Adventurers VOL.8",
+      "channel": "내셔널지오그래픽어패럴",
+      "description": "NATIONAL GEOGRAPHIC KIDS\n\n주어진 시간 안에 수목원 내 곳곳을 탐험하며 다양한 생물을 찾아보고,\n생물종 탐색지도를 완성하는 미션형 에코티어링 프로그램\n'We Are Little Adventurers(우리는 작은 탐험가)'\n\n가을 숲으로 떠난 여덟 번째 탐험\n\n#키즈탐험대 #내셔널지오그래픽어패럴키즈탐험대",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:50Z",
+      "last_seen": "2026-12-29T12:04:50Z"
+    },
+    {
+      "video_id": "HoINPyVwSgA",
+      "title": "[내셔널지오그래픽어패럴] 너를 만난 계절 | EP.1 윤정의 진심",
+      "channel": "내셔널지오그래픽어패럴",
+      "description": "너를 만난 계절\nCHAPTER. 1 가을, 그녀의 코스토니\n\nEP. 01\nCOSTONI REVERSIBLE FLEECE\n\n드디어 시작된 첫 번째 이야기.\n\n10년 만에 돌아온 밀리언셀러,\n코스토니 리버시블과 함께 시작된\n고윤정 x 허남준의 포근한 로맨스.\n\n그런데,\n보이는 것이 전부라고 생각했다면\n아직 반쪽만 본 겁니다.\n\n앞과 뒤, 두 가지 모습을 가진 코스토니처럼\n이 이야기에도 반전이 숨어 있으니까. 🎞\n\n고윤정 x 허남준 x 돌고래유괴단\n\nMAIN FILM은 내셔널지오그래픽 어패럴\n공식 온라인 자사몰에서도 만나보실수 있습니다.\n\n영상 속 코스토니 리버시블이 궁금하다면?\n자사몰 페이지를 확인해보세요.\n\nhttps://www.nstationmall.com/event/planning/1124\n\n-\n#내셔널지",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T12:04:50Z",
+      "last_seen": "2026-12-29T12:04:50Z"
+    },
+    {
+      "video_id": "XdSARSVzVks",
+      "title": "아이브만의 ATTITUDE를 한눈에💖 데뷔곡 'ELEVEN'부터 'REBEL HEART'까지 아이브 무대 몰아보기 | IVE Stage Compilation",
+      "channel": "KBS Kpop",
+      "description": "핫 걸의 에티튜드를 보여줄 #아이브 의 컴백 기념🎉\n데뷔곡 'ELEVEN'부터 'REBEL HEART'에 이르기까지 \n아이브만의 무드를 한눈에 담을 수 있는 무대...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "uuAkJUYN4KE",
+      "title": "IVE - BANG BANG #IVE #アイヴ #아이브 #BANG_BANG #Shorts #MusicBank | KBS WORLD TV",
+      "channel": "KBS WORLD TV",
+      "description": "#MusicBank #뮤직뱅크 #ミュージックバンク #音乐银行 #Shorts\n\nFri 17:05 | Re-run : Sun 04:35, 12:45 (Seoul, UTC+9)\nKBS WORLD TV YouTube LIVE : 5:05PM (Seoul, UTC+9)\n\nCopyright...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "mBl8-rvVQeg",
+      "title": "IVE - XOXZ #IVE #アイヴ #아이브 #XOXZ #Shorts #MusicBank | KBS WORLD TV",
+      "channel": "KBS WORLD TV",
+      "description": "#MusicBank #뮤직뱅크 #ミュージックバンク #音乐银行 #Shorts\n\nFri 17:05 | Re-run : Sun 04:35, 12:45 (Seoul, UTC+9)\nKBS WORLD TV YouTube LIVE : 5:05PM (Seoul, UTC+9)",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "TIstdhxV0nw",
+      "title": "IVE - BLACKHOLE #IVE #アイヴ #아이브 #BLACKHOLE #Shorts #MusicBank | KBS WORLD TV",
+      "channel": "KBS WORLD TV",
+      "description": "#MusicBank #뮤직뱅크 #ミュージックバンク #音乐银行 #Shorts\n\nFri 17:05 | Re-run : Sun 04:35, 12:45 (Seoul, UTC+9)\nKBS WORLD TV YouTube LIVE : 5:05PM (Seoul, UTC+9)\n\nCopyright...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "xItMLdv5ioc",
+      "title": "[🔊8D Bank] KiiiKiii (키키) - DANCING ALONE | KBS WORLD TV 250822",
+      "channel": "KBS WORLD TV",
+      "description": "[🔊8D Bank] KiiiKiii (키키) - DANCING ALONE | KBS WORLD TV 250822\n\nUse Headphones!\n\n#KiiiKiii #キキ #키키 #DANCING_ALONE\n#뮤직뱅크 #ミュージックバンク #音乐银行\n#8D...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "mvzhF_uD9p8",
+      "title": "KiiiKiii - DANCING ALONE #KiiiKiii #キキ #키키 #DANCING_ALONE #Shorts #MusicBank | KBS WORLD TV",
+      "channel": "KBS WORLD TV",
+      "description": "#MusicBank #뮤직뱅크 #ミュージックバンク #音乐银行 #Shorts\n\nFri 17:05 | Re-run : Sun 04:35, 12:45 (Seoul, UTC+9)\nKBS WORLD TV YouTube LIVE : 5:05PM (Seoul, UTC+9)",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "8IKRxWth8bM",
+      "title": "공항출국하는 아이브(IVE), '멤버들의 사이를 갈라 놓은 🚥' Feat. 느긋한 안유진, 웃겨죽는 이서",
+      "channel": "PICKCON / 픽콘",
+      "description": "공항출국하는 아이브(IVE), '멤버들의 사이를 갈라 놓은 🚥' Feat. 느긋한 안유진, 웃겨죽는 이서",
+      "members": [
+        "안유진",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "SZdQMGRVpus",
+      "title": "[전체 Full 영상] ive(아이브) 비바람 쳐도 Don't care 'bout it 오히려 럭키비키! 성대 찢는 'Rebels in ive's Heart' | 성균관대학교 축제",
+      "channel": "PICKCON / 픽콘",
+      "description": "[전체 Full 영상] ive(아이브), 비바람을 뚫고 성대를 찢는 'Rebels in ive's Heart'  | 성균관 대학교 대동제 '유람' | 4K 60P\n\n00:00 ive in SKKU\n00:50 Rebel Heart\n03:59...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "QVxWD7doqcs",
+      "title": "[DEBUT] 아이브(IVE) -  ELEVEN STAGE | STARSHIP NEW GIRL GROUP (유진X원영X레이X가을X이서X리즈) SHOWCASE",
+      "channel": "PICKCON / 픽콘",
+      "description": "[DEBUT] IVE (Yujin·Wonyoung·Gaeul·Rei·Liz·Leeseo) -  ELEVEN DEBUT STAGE | STARSHIP NEW GIRL GROUP   DEBUT SHOWCASE",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "JtqFY6Dv-WM",
+      "title": "오늘은 심히 청순 원영 | IVE(아이브) 안유진, 가을, 레이, 장원영, 리즈, 이서 출국패션",
+      "channel": "PICKCON / 픽콘",
+      "description": "#아이브 (#안유진 #장원영 #가을 #레이 #리즈 #이서 ) 17일 오전 8시 김포국제공항을 통해 일본 도쿄로 출국했다.\n\n아이브는 오는 18~19일 일본 요코하마,...",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "mzJJDMAIgyw",
+      "title": "[LIVE] IVE -  Love Dive Title Track STAGE |  The 2nd Single Album [LOVE DIVE] Press Showcase",
+      "channel": "PICKCON / 픽콘",
+      "description": "영상제공 : 스타쉽엔터테인먼트\nGirl Group Ive (Yujin, Wonyoung, Gaeul, Liz, Rei, and Leeseo) is performing the stage of their second mini-album title song \"LOVE DIVE.\"\n\n걸그룹...",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "PeyNa_wbPsU",
+      "title": "[한글자막] 다시 찾은 도쿄돔 찢은 아이브 ive 공연 현장 하이라이트",
+      "channel": "PICKCON / 픽콘",
+      "description": "[On-site Video] Highlights of .ive's Performance That Smashed Tokyo Dome Back\n\nProvided and Source: Starship Entertainment, AMUSE",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "UmaBGz59vhA",
+      "title": "[직캠]함성을 부르는 치어리더 아이브(IVE) 'LOVE DIVE' 축하 공연 | KBO 리그 두산 vs KT 20220619",
+      "channel": "PICKCON / 픽콘",
+      "description": "함성을 부르는 치어리더. 아이브(IVE) 'LOVE DIVE' | KBO 리그 두산 vs KT 승리 축하공연 20220619",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "j-cqz59UL-A",
+      "title": "IVE YUJIN 아이브 안유진, \"포토제닉 찰떡 똑단발, Photogenic Short haircuts\"",
+      "channel": "PICKCON / 픽콘",
+      "description": "Photogenic IVE YUJIN 아이브 안유진, \"포토제닉 찰떡 똑단발\"",
+      "members": [
+        "안유진"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "zuXm1f928gk",
+      "title": "[출근길 라이브 LIVE] 아이브(IVE) 완전체 아는 형님 출연! | 아는형님(Knowing Bros) 안유진·가을·레이·장원영·리즈·이서",
+      "channel": "PICKCON / 픽콘",
+      "description": "[출근길 라이브 LIVE] 아이브(IVE) 완전체 아는 형님 출연! | 아는형님(Knowing Bros) 안유진·가을·레이·장원영·리즈·이서",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "iBD7qM0xJWA",
+      "title": "아이브 (IVE) '뮤뱅' 출근길 | 레이 빈자리에 등장한 콩순이 포즈",
+      "channel": "PICKCON / 픽콘",
+      "description": "KBS 2TV ‘뮤직뱅크’ 리허설이 4월 28일 오전 서울 영등포구 여의도동 KBS 신관에서 열려, #아이브 #IVE 멤버 안유진, 가을, 장원영, 리즈, 이서가 참석했다.",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "tVN-dDNmY5Q",
+      "title": "활짝🌼웃는 #안유진 은 대학축제가 퍼컬 #아이브 #성균관대학교 #대학축제 #ive #kpop",
+      "channel": "PICKCON / 픽콘",
+      "description": "활짝🌼웃는 #안유진 은 대학축제가 퍼컬 #아이브 #성균관대학교 #대학축제 #ive #kpop",
+      "members": [
+        "안유진"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "Q3fzjYw9LKQ",
+      "title": "[한글자막] 아이브 ive 'SHOW WHAT I AM' 북미투어 공연 현장 하이라이트",
+      "channel": "PICKCON / 픽콘",
+      "description": "IVE WORLD TOUR 'SHOW WHAT I AM' in NORTH AMERICA",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "Hw_Vaajset0",
+      "title": "아이브(IVE), 오늘도 다채로운 매력 | 뮤직뱅크 출근길",
+      "channel": "PICKCON / 픽콘",
+      "description": "뮤직뱅크 출근길에서 포착된 #아이브 #IVE",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "lLI8YO5uTf4",
+      "title": "#IVE 장원영·안유진·가을·레이·리즈·이서, 오늘은 가을가을한 #아이브 입니다!",
+      "channel": "PICKCON / 픽콘",
+      "description": "그룹 아이브가 14일 케이콘 2022-일본'(K-CON 2022 - JAPAN) 출연 차 인천국제공항에서 일본 도쿄로 출국했다.",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "LsVaXoXHlP4",
+      "title": "성대 축제중 최고의 20초 Are you Ready! #안유진 #장원영 #아이브 #성균관대학교 #대학축제 #ive #kpop",
+      "channel": "PICKCON / 픽콘",
+      "description": "성대 축제중 최고의 20초 Are you Ready! #안유진 #장원영 #아이브 #성균관대학교 #대학축제 #ive #kpop",
+      "members": [
+        "안유진",
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "qGZEVnjdf1M",
+      "title": "성숙해진 #장원영 #아이브",
+      "channel": "PICKCON / 픽콘",
+      "description": "",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "B6rpqOPGUA8",
+      "title": "[ENG,JPN] 아이브(IVE), 어서와 드림 콘서트는 처음이지? | 2022 드림 콘서트 레드카펫",
+      "channel": "PICKCON / 픽콘",
+      "description": "IVE, 'FIRST DREAM CONCERT'",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "YL2vscoLXkQ",
+      "title": "'그거 해도 돼요?' 포즈 취하다 당황한 #아이브 #레이 #ive #콩순이",
+      "channel": "PICKCON / 픽콘",
+      "description": "'Can I do that?' #IVE #Ray #Kongsooni flustered while striking a pose",
+      "members": [
+        "레이"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "ocabp5dq45s",
+      "title": "#가을 언니 따라하는 #이서  어린이 | 성대 축제 #아이브 #ive #대학축제",
+      "channel": "PICKCON / 픽콘",
+      "description": "#가을 언니 따라하는 #이서 어린이 | 성대 축제 #아이브 #ive #대학축제",
+      "members": [
+        "가을",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "B7GqF72T9OM",
+      "title": "비를 다스리는 여신 #아이브  #장원영 #성균관대학교 #대학축제 #ive #kpop",
+      "channel": "PICKCON / 픽콘",
+      "description": "비를 다스리는 여신 #아이브  #장원영 #성균관대학교 #대학축제 #ive",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "yzsBoQ4LCwU",
+      "title": "[공항] 골든디스크 참석차 출국하는 아이브(ive) 장원영·가을·레이",
+      "channel": "PICKCON / 픽콘",
+      "description": "[AIRPORT FASHION] JANG WONYOUNG(チャン・ウォニョン) X REI(レイ) X GAEUL(ガウル)",
+      "members": [
+        "가을",
+        "장원영",
+        "레이"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "DsmFBfT5bF0",
+      "title": "아이브(IVE) '2022 AAA' 인천공항 출국 | IVE Departure",
+      "channel": "PICKCON / 픽콘",
+      "description": "아이브(IVE) '2022 AAA' 인천공항 출국 | IVE Departure",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "HROsDToID6c",
+      "title": "[공항패션] 파리 출국하는 IVE 아이브, \"막내 이서 사랑, 리즈는 부끄러워요~\" 뮤직뱅크 in 파리 출국",
+      "channel": "PICKCON / 픽콘",
+      "description": "[공항패션] 파리 출국하는 IVE 아이브, \"막내 이서 사랑, 부끄러워요~\" 뮤직뱅크 in 파리 출국",
+      "members": [
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "Kuy68z8o9Pg",
+      "title": "[Seoul Fashion Week] IVE (Rei X Leeseo) '떨리는 첫 패션위크' | 2022 SFW",
+      "channel": "PICKCON / 픽콘",
+      "description": "[Seoul Fashion Week] IVE (Rei X Leeseo) '떨리는 첫 패션위크'\n\n#IVE #아이브 #アイヴ",
+      "members": [
+        "레이",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "vvyPAh0ptYw",
+      "title": "[뮤뱅출근길] IVE 안유진(An Yu-jin), 가을맞은 패션 반유진 | On the way to Musicbank 220902",
+      "channel": "PICKCON / 픽콘",
+      "description": "[뮤뱅출근길] IVE 안유진(An Yu-jin), 가을맞은 패션 반유진 | On the way to Musicbank 220902",
+      "members": [
+        "안유진"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "SX-aF0fg_fk",
+      "title": "[Airport Fashion] 아이브(IVE), 레이 몫까지 열심히 공연하고 올께요~ | 김포공항 출국",
+      "channel": "PICKCON / 픽콘",
+      "description": "[Airport Fashion] 아이브(IVE), 레이 몫까지 열심히 공연하고 올께요~ | 김포공항 출국",
+      "members": [
+        "레이"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "GN2Rp_pjdMk",
+      "title": "'나도 모르게 웃으면서 손 흔들게 하는' IVE 아이브 공항출국길",
+      "channel": "PICKCON / 픽콘",
+      "description": "'나도 모르게 웃으면서 손 흔들게 하는' IVE 아이브 공항출국길,",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "ezDVcovhT9c",
+      "title": "아이브 가을♥ 레이 실물느낌 다이슨 스타일 랩 팝업스토어 포토월",
+      "channel": "PICKCON / 픽콘",
+      "description": "아이브 가을♥ 레이 실물느낌 다이슨 스타일 랩 팝업스토어 포토월",
+      "members": [
+        "가을",
+        "레이"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "CM7ajhpPnzk",
+      "title": "[아는형님 출근길] IVE(아이브) 완전체, 원영X유진X레이X가을X이서X리즈, 빨간 교복이 이렇게 잘 어울릴 일인가요?",
+      "channel": "PICKCON / 픽콘",
+      "description": "IVE(아이브) 완전체, 원영X유진X레이X가을X이서X리즈, 빨간 교복이 이렇게 잘 어울릴 일인가요?",
+      "members": [
+        "가을",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "2t_Y2tP1574",
+      "title": "[언박싱] IVE(아이브) - 'ELEVEN(일레븐)' 1st Single  ALBUM UNBOXING",
+      "channel": "PICKCON / 픽콘",
+      "description": "[UNBOXING] IVE, DEBUT ALBUM 'ELEVEN' Unboxing [PICKCON]\n\n#IVE #ELEVEN #アイヴ",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "OQv1P0o__Uw",
+      "title": "[풀영상 4K] IVE 아이브 미니팬미팅, \"먹는데 진심인 아이브\" 안유진, 장원영, 가을, 리즈, 이서 | 'MusicBank Mini Fan Meeting'",
+      "channel": "PICKCON / 픽콘",
+      "description": "[풀영상 4K] IVE 아이브 미니팬미팅, \"먹는데 진심인 아이브\" 안유진, 장원영, 가을, 리즈, 이서 | 'MusicBank Mini Fan Meeting'",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "xj_rcW8O1dc",
+      "title": "[Airport] 아이브(IVE) 장원영 입국, 일본 공연 마치고 무사히❤️ 돌아왔어요~  | 220812 GMP",
+      "channel": "PICKCON / 픽콘",
+      "description": "[Airport] 아이브(IVE) 장원영 입국, 일본 쇼케이스 마치고 무사히 돌아왔어요~  | 220812 GMP",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "SY5NjdgP9B8",
+      "title": "[LIVE] 아이브 ive - Attitude  | 비바람을 뚫어내는 성대자랑 라이브 | 성균관 대학교 대동제 '유람' 무대 공연",
+      "channel": "PICKCON / 픽콘",
+      "description": "[LIVE] 아이브 ive - Attitude  | 비바람을 뚫어내는 라이브 | 성균관 대학교 대동제 '유람' 무대 공연",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "tfeJARYnel8",
+      "title": "'아는 형님' 출연하는 '장원영X안유진' 오늘도 다채로운 ive' 안녕즈(Jang won-young, Ahn yu- jin)' 출근길",
+      "channel": "PICKCON / 픽콘",
+      "description": "'아는 형님' 출연하는 '장원영X안유진' 오늘도 다채로운 ive' 안녕즈' 출근길",
+      "members": [
+        "안유진",
+        "장원영"
+      ],
+      "reason": "정식 활동명 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "qcVwfhI_ucU",
+      "title": "장원영(Jang WonYoung) 원영 turn!💃🏻~ 포토월이야, 팬미팅😍이야?",
+      "channel": "PICKCON / 픽콘",
+      "description": "",
+      "members": [
+        "장원영"
+      ],
+      "reason": "정식 활동명 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "n-OSAzipg04",
+      "title": "줌땡길수록 우월한 아이브 유진 원영 가을 레이 리즈 이서 | 데뷔 쇼케이스 포토타임 #shorts",
+      "channel": "PICKCON / 픽콘",
+      "description": "아이즈원 출신 #안유진 #장원영 이 포함된 6인조 걸그룹 1일 #아이브 #IVE 는 스타쉽엔터테인먼트 공식 유튜브 채널을 통해 데뷔 싱글 'ELEVEN'(일레븐)...",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인, IZ*ONE 활동",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "vADdFk3yjHY",
+      "title": "미요시 아야카 X 아이브 리즈 X 고현정 | 예쁘고 귀엽고 멋있고 다하는 포토월 | YCH 플래그십스토어 오픈",
+      "channel": "PICKCON / 픽콘",
+      "description": "미요시 아야카 X 아이브 리즈 X 고현정 | 예쁘고 귀엽고 멋있고 다하는 포토월 | YCH 플래그십스토어 오픈",
+      "members": [
+        "리즈"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "nDg3yLtT7bE",
+      "title": "[ENG, JPN] ive 아이브 이서(Leeseo), \"이제 진짜 성인이에요\" 교복 입은 마지막 모습 【한림예고 졸업식】",
+      "channel": "PICKCON / 픽콘",
+      "description": "\"Goodbye School Uniform\" IVE LEESEO's Last Day at Hanlim High School",
+      "members": [
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "kcz9MW9P7l4",
+      "title": "아이브(ive) '리즈(Liz)·레이(Rei)',치명적인 비주얼 팜므파탈 '커플즈' | 메종 발렌티노 포토월 행사",
+      "channel": "PICKCON / 픽콘",
+      "description": "아이브 '리즈·레이', 메종 발렌티노 포토월 행사 | 고전 추리 영화 여주인공?",
+      "members": [
+        "레이",
+        "리즈"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "ank57U7443M",
+      "title": "아이브 리즈(Liz) 숨 막히게 아름다운 바람의 여신 | Breathtaking Liz, the Goddess of the Wind. (",
+      "channel": "PICKCON / 픽콘",
+      "description": "아이브 리즈(Liz) 숨 막히게 아름다운 바람의 여신 | Breathtaking Liz, the Goddess of the Wind. (\n\n00:00 리즈 Liz\n02:50 Slo-Mo",
+      "members": [
+        "리즈"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "LE_rM6jrYo4",
+      "title": "아이브 이서·르세라핌 홍은채, 같은 행사장에서 만난 4세대 황금막내들  | 마쥬 maje 2026 S/S 프리젠테이션",
+      "channel": "PICKCON / 픽콘",
+      "description": "아이브 이서·르세라핌 홍은채, 같은행사장에서 만난 황금막내즈  | 마쥬 maje 2026 S/S 프리젠테이션",
+      "members": [
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "VeRno47fsGA",
+      "title": "#아이브 #리즈 #바람아멈추어다오",
+      "channel": "PICKCON / 픽콘",
+      "description": "",
+      "members": [
+        "리즈"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "g3kP05_7PiQ",
+      "title": "[4K Feat. Slomo] IVE 장원영, 출구 없는 매력의 '풀메 장원영' \"러블리의 의인화 그 자체\" 포토월 현장 [Fancam]",
+      "channel": "PICKCON / 픽콘",
+      "description": "[4K] IVE 장원영(Jang Won-young), 눈을 뗄 수 없는 독보적 비주얼...'풀메 장원영'의 완벽한 포토타임 (IVE WONYOUNG)\n\n00:00 장원영 Jang Wonyoung\n03:00 Slomo Version",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "6bOraF81s0M",
+      "title": "[풀영상] 아이브 레이(IVE Rei), 오늘의 콩순이는 눈부신 '봄 요정' | 폴로 랄프로렌 사운즈 한남 오픈 기념",
+      "channel": "PICKCON / 픽콘",
+      "description": "[풀영상] 아이브 레이, 오늘의 콩순이는 눈부신 '봄 요정' | 폴로 랄프로렌 사운즈 한남 오픈 기념",
+      "members": [
+        "레이"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "6tX2EPBd6ic",
+      "title": "[뮤뱅출근길] IVE 장원영(Jang Won-young), 아무리 봐도 비현실적인 예쁨 | On the way to Musicbank 220902",
+      "channel": "PICKCON / 픽콘",
+      "description": "[뮤뱅출근길] IVE 장원영(Jang Won-young), 아무리 봐도 비현실적인 예쁨 | On the way to Musicbank 220902",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "OW17NpoVgWg",
+      "title": "[LIVE] 키키 KiiiKiii - 'I Do Me' + 'Dancing Alone'  | TicToc Awards 2025",
+      "channel": "PICKCON / 픽콘",
+      "description": "[LIVE] 키키 KiiiKiii - 'I Do Me' + 'Dancing Alone'  | TicToc Awards 2025",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "QdYNjM-fziM",
+      "title": "여의도에 키키(KiiiKiii)가 🌸 활짝 피었습니다 | 지유·이솔·수이·하음·키야 | 이은지의 가요광장 출근길",
+      "channel": "PICKCON / 픽콘",
+      "description": "여의도에 키키(KiiiKiii)가 활짝 피었습니다 | 이은지의 가요광장 출근길",
+      "members": [
+        "이솔",
+        "지유",
+        "수이",
+        "하음",
+        "키야"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "L1jzb2MtFsM",
+      "title": "KiiiKiii | 키키 -  I DO ME + BTG  | 'SEOUL SPRING FESTA' 🎶 직캠",
+      "channel": "PICKCON / 픽콘",
+      "description": "KiiiKiii | 키키 -  I DO ME + BTG  | 'SEOUL SPRING FESTA' 🎶 직캠\n\n➡️ 서울 스프링 페스타 전체 보기\nhttps://youtube.com/playlist?list=PLQ-u278d1erkZsh-l_4l_sdr586ynmwA0&si=4Xxxs...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "Ho7BdxkQ53w",
+      "title": "'키키(KiiiKiii)' 데뷔 초 풋풋함 그 자체! | 250314 뮤직뱅크 아침 출근길",
+      "channel": "PICKCON / 픽콘",
+      "description": "'키키(KiiiKiii)' 데뷔 초 풋풋함 그 자체! | 250314 뮤직뱅크 아침 출근길",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "yeyk8RM5b7A",
+      "title": "[LIVE] IVE(아이브) & CRAVITY(크래비티) 출국 현장 | ive Cravity departure to Japan",
+      "channel": "PICKCON / 픽콘",
+      "description": "1일 오후 걸그룹 IVE(아이브) 보이그룹 Cravity(크래비티)가 김포공항을 통해 일본으로 출국하고 있다.",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "_AWCBZ9n_qI",
+      "title": "IVE 'SHOW WHAT I AM' NEWARK [4K 60]",
+      "channel": "AsianMarketMan",
+      "description": "IVE 'SHOW WHAT I AM' NEWARK #ive #yujin #gaeul #rei #wonyoung #liz #leeseo #kpop #아이브 #안유진 #가을 #레이 #장원영 ...",
+      "members": [
+        "가을",
+        "안유진",
+        "장원영",
+        "레이",
+        "리즈",
+        "이서"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "PZCNNYrYnCc",
+      "title": "KiiiKiii KiiiKiii FesTiiival First Fan Concert News",
+      "channel": "스타뉴스 STARPLUS",
+      "description": "https://www.starnewskorea.com/music/2026/05/16/2026051610423923922 ...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "eBSHbfo_Hu8",
+      "title": "아이브, \"마마🏆를 접수하러 6공주님들💗 출격!⭐️\"ㅣIVE, \"6 Princesses💗 heading for MAMA Awards⭐️\" [현장]",
+      "channel": "디스패치 / Dispatch",
+      "description": "Get your free K-pop postcard https://www.dipe.app/ [Dispatch l 인천공항=장인희기자] 아이브(IVE)가 '2026 마마 어워즈(2026 ...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "xlHHsi13c7c",
+      "title": "키키 하움이의 장난꾸러기 모먼트 (해피 하움데이 모음집)",
+      "channel": "KiiiKiiiTV",
+      "description": "HiiiHiii TiiiKiiis! It's Haum's bday! (well.... still is here ) I made a little compilation of some funny and cute moments of her from ...",
+      "members": [
+        "하음"
+      ],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "vCPI0OlxZnk",
+      "title": "[#뿅뿅지구오락실2] 토롱이 너, 거기 있었구나?👀 토롱이 발견하자 전력질주하는 맑눈광 안유진ㅋㅋ",
+      "channel": "디글 :Diggle",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/30a78d6f tvN 레전드 끌어, 올려↗ #끌올 #뿅뿅지구오락실2 #이은지 #미미 ...",
+      "members": [
+        "안유진"
+      ],
+      "reason": "정식 활동명 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "2jDNkzwILgM",
+      "title": "[#놀라운토요일] (100분) 'I AM'으로 갓벽하게 컴백한 아이브 안유진의 천재적인 예능감❤ 도대체 부족한 게 뭐야..?",
+      "channel": "디글 :Diggle",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/fl15ehf6 #놀라운토요일 #놀토 세대 초월 음악 예능 〈놀라운 토요일〉 매주 [토] ...",
+      "members": [
+        "안유진"
+      ],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "iM60oLFp7vY",
+      "title": "[#놀라운토요일] 🌟축 아이브 컴백🌟 예쁜 애 옆에 예쁜 애 옆에 예쁜 애💖 눈이 뱅뱅😵 돌아가는 아이브 완전체 놀토 읏-쨔♪",
+      "channel": "디글 :Diggle",
+      "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/fl15ehf6 #놀라운토요일 #놀토 세대 초월 음악 예능 〈놀라운 토요일〉 매주 [토] ...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "Yci4X0VTDY8",
+      "title": "[아이브] 런닝맨에 간접출연한 원영이 ㅋㅋㅋㅋㅋ",
+      "channel": "아이브 큐 [IVE Q]",
+      "description": "아이브 #장원영 #런닝맨.",
+      "members": [
+        "장원영"
+      ],
+      "reason": "그룹 표기 확인, 공식 채널",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
+    },
+    {
+      "video_id": "9UWvrhWJVuo",
+      "title": "아이브 (IVE) 출연 [레디액션! 테이크X] 공식 예고편 | Official Trailer",
+      "channel": "1theK Originals - 원더케이 오리지널",
+      "description": "아이브 (IVE) 출연 [레디액션! 테이크X] 공식 예고편 | Official Trailer ...",
+      "members": [],
+      "reason": "그룹 표기 확인",
+      "source": "collect_external",
+      "first_seen": "2026-12-29T12:08:51Z",
+      "last_seen": "2026-12-29T12:08:51Z"
     }
   ]
 }
