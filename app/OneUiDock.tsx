@@ -6,6 +6,7 @@ import type { SectionTab } from "./archive-types";
 
 const TABS: Array<{ id: SectionTab; label: string; from: string; to: string }> = [
   { id: "contents", label: "Contents", from: "#38BDF8", to: "#818CF8" },
+  { id: "fan", label: "Fan Contents", from: "#A78BFA", to: "#F472B6" },
   { id: "shorts", label: "Shorts", from: "#FB7185", to: "#F472B6" },
   { id: "youtube", label: "Youtube Live", from: "#F43F5E", to: "#FB923C" },
   { id: "berriz", label: "Berriz Live", from: "#C084FC", to: "#60A5FA" },
@@ -24,6 +25,9 @@ function DockIcon({ id, from, to }: { id: SectionTab; from: string; to: string }
       </defs>
       {id === "contents" ? (
         <path d="M5 6.5h14v11H5zM8 10h8M8 13.5h5" fill="none" stroke={`url(#${gid})`} strokeWidth="1.8" strokeLinecap="round" />
+      ) : null}
+      {id === "fan" ? (
+        <path d="M12 19.2 6.9 14a3.3 3.3 0 0 1 4.7-4.7l.4.4.4-.4A3.3 3.3 0 0 1 17.1 14L12 19.2Z" fill={`url(#${gid})`} />
       ) : null}
       {id === "shorts" ? (
         <path d="M9 5.5h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm2.2 4.2 4 2.3-4 2.3V9.7Z" fill={`url(#${gid})`} />

@@ -43,7 +43,7 @@ function videoIdFromParams(value: string | string[] | undefined): string | null 
 
 function tabFromParams(value: string | string[] | undefined): SectionTab | null {
   if (value === "music") return "awards"; // legacy Music links retain access to the chart archive
-  if (value === "contents" || value === "shorts" || value === "youtube" || value === "berriz" || value === "awards") return value;
+  if (value === "contents" || value === "fan" || value === "shorts" || value === "youtube" || value === "berriz" || value === "awards") return value;
   return null;
 }
 

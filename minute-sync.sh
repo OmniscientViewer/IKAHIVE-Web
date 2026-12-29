@@ -45,6 +45,13 @@ archive() {
     timeout 60 python api_collect.py --uploads --handles "$FAST_UPLOAD_HANDLES" \
       --per-channel 5 --budget 4 || echo "::warning::Fast upload check deferred"
   fi
+  # Fan crews publish their own fancams; the lane rotates two channels per tick
+  # and refuses live broadcasts and anything cut from one (fan_lane.py).
+  if [[ -n "${YOUTUBE_API_KEY:-}" ]] && (( $1 == 0 )); then
+    timeout 45 python api_collect.py --fan-uploads --fan-per-run 2 --per-channel 5 \
+      --budget 3 --min-interval 175 || echo "::warning::Fan upload check deferred"
+  fi
+
   # Authoritative durations (Data API); a failed lookup keeps the last verified value.
   timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
   # A broadcast upload held by a blocked watch page is settled here, at most

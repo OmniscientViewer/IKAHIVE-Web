@@ -29,6 +29,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import channel_registry
 import collector_queries
 from api_records import build_api_record, build_berriz_record
 from berriz_source import is_berriz_title, is_operator_channel
@@ -195,6 +196,97 @@ class Collector:
             print(f"uploads {handle}: items {len(items)} new_ids {self.stats['new_ids']}")
         if not self.dry_run:
             save_json(CHANNELS_PATH, registry)
+        return outcomes
+
+    def fan_uploads(self, per_run: int = 2, per_channel: int = 5, min_interval: int = 25) -> dict:
+        """Read a rotating slice of the fan crews' uploads playlists.
+
+        Two channels per run keeps the whole rotation inside one day of the
+        planned fan budget; ``min_interval`` stops a five-minute schedule from
+        spending it in an hour.
+        """
+        cursor = load_json(CURSOR_PATH, {})
+        if min_interval and not self._interval_elapsed(cursor.get("fan_at"), min_interval):
+            print(f"fan uploads skipped: last run was under {min_interval} minutes ago")
+            return {}
+        ids = list(channel_registry.FAN_CHANNELS)
+        start = int(cursor.get("fan_index") or 0) % len(ids)
+        picked = [ids[(start + offset) % len(ids)] for offset in range(min(per_run, len(ids)))]
+        outcomes: dict[str, str] = {}
+        for channel_id in picked:
+            label = channel_registry.FAN_CHANNELS[channel_id]
+            try:
+                payload = self.client.playlist_items(uploads_playlist({"id": channel_id}),
+                                                     max_results=per_channel)
+            except BudgetError as error:
+                print(f"budget stop in fan uploads: {error}")
+                outcomes[channel_id] = "budget"
+                break
+            except ApiError as error:
+                print(f"fan channel error {label}: {error}")
+                outcomes[channel_id] = "error"
+                continue
+            items = payload.get("items") or []
+            for item in items:
+                self.add_candidate(candidate_from_playlist_item(item))
+            outcomes[channel_id] = "checked"
+            print(f"fan uploads {label}: items {len(items)} new_ids {self.stats['new_ids']}")
+        # The third planned unit: one older page, so history fills while the
+        # newest uploads keep arriving. A stop here is not a run failure.
+        history = self.fan_history(channels=picked[:1], pages=1, per_page=50)
+        outcomes.update({f"history:{key}": value for key, value in history.items()})
+        if not self.dry_run:
+            cursor.update({"fan_index": (start + len(picked)) % len(ids), "fan_at": iso_now(),
+                           "fan_total": len(ids)})
+            save_json(CURSOR_PATH, cursor)
+        return outcomes
+
+    def fan_history(self, channels=None, pages: int = 1, per_page: int = 50) -> dict:
+        """Walk older pages of the fan crews' uploads playlists, a page at a time.
+
+        The fan roster grows faster than the newest-five read can follow, so the
+        spare unit of each ``fan_uploads`` run goes to one historical page. The
+        page token is kept per channel in the cursor, so a channel with 400
+        uploads is swept over several days without ever re-reading a page.
+        """
+        cursor = load_json(CURSOR_PATH, {})
+        state = cursor.get("fan_history")
+        state = dict(state) if isinstance(state, dict) else {}
+        targets = list(channels or channel_registry.FAN_CHANNELS)
+        outcomes: dict[str, str] = {}
+        for channel_id in targets:
+            if channel_registry.classify(channel_id) != channel_registry.FAN:
+                continue
+            token = state.get(channel_id)
+            token = token if isinstance(token, str) and token else None
+            for _ in range(max(1, pages)):
+                try:
+                    payload = self.client.playlist_items(uploads_playlist({"id": channel_id}),
+                                                         max_results=per_page, page_token=token)
+                except BudgetError as error:
+                    print(f"budget stop in fan history: {error}")
+                    outcomes[channel_id] = "budget"
+                    break
+                except ApiError as error:
+                    print(f"fan history error {channel_id}: {error}")
+                    outcomes[channel_id] = "error"
+                    break
+                items = payload.get("items") or []
+                for item in items:
+                    self.add_candidate(candidate_from_playlist_item(item))
+                outcomes[channel_id] = f"page {len(items)}"
+                token = payload.get("nextPageToken") or None
+                if not token:
+                    break
+            if outcomes.get(channel_id) == "budget":
+                break
+            if token:
+                state[channel_id] = token
+            else:
+                state.pop(channel_id, None)
+        if not self.dry_run:
+            cursor["fan_history"] = state
+            save_json(CURSOR_PATH, cursor)
         return outcomes
 
     def search_matrix(self, limit: int = 3, max_results: int = 25, min_interval: int = 0) -> dict:
@@ -368,6 +460,11 @@ class Collector:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uploads", action="store_true", help="scan official channel uploads")
+    parser.add_argument("--fan-uploads", action="store_true", help="scan the fan crews' uploads")
+    parser.add_argument("--fan-per-run", type=int, default=2, help="fan channels per run")
+    parser.add_argument("--fan-backfill", action="store_true",
+                        help="walk older pages of every fan crew's uploads")
+    parser.add_argument("--fan-pages", type=int, default=1, help="history pages per fan channel")
     parser.add_argument("--search", action="store_true", help="run the rotating query matrix")
     parser.add_argument("--backfill", action="store_true", help="walk one historical date window")
     parser.add_argument("--budget", type=int, default=900, help="unit budget for this run")
@@ -394,9 +491,16 @@ def main(argv=None) -> int:
     client = Client(key, budget=args.budget)
     collector = Collector(client, dry_run=args.dry_run)
     try:
-        if args.uploads or not (args.search or args.backfill):
+        if args.uploads or not (args.search or args.backfill or args.fan_uploads or args.fan_backfill):
             handles = tuple(h.strip() for h in (args.handles or "").split(",") if h.strip())
             collector.channel_uploads(handles or OFFICIAL_HANDLES, per_channel=args.per_channel)
+        if args.fan_uploads:
+            collector.fan_uploads(per_run=args.fan_per_run, per_channel=args.per_channel,
+                                  min_interval=args.min_interval)
+        if args.fan_backfill:
+            print(json.dumps({"fan_backfill": collector.fan_history(pages=args.fan_pages,
+                                                                    per_page=args.per_channel)},
+                             ensure_ascii=False))
         if args.search:
             collector.search_matrix(limit=args.search_queries, min_interval=args.min_interval)
         if args.backfill:

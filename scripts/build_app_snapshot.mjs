@@ -17,6 +17,8 @@ export const SOURCES = [
   ["shorts_originals", "data/shorts-originals.json"],
 ];
 
+// Kept in step with ``fan_lane.KINDS`` and ``app/archive-taxonomy.ts``.
+const FAN_KINDS = new Set(["fancam", "stage", "creative", "info", "edit", "other"]);
 const GROUPS = new Set(["IVE", "KiiiKiii"]);
 const VIDEO_ID = /^[\w-]{11}$/;
 
@@ -27,7 +29,15 @@ export function readJson(root, name) {
 function excludedIds(root) {
   const trail = readJson(root, "data/identity-excluded.json");
   const items = Array.isArray(trail) ? trail : trail.items || [];
-  return new Set(items.map(item => String(item.video_id)));
+  const ids = new Set(items.map(item => String(item.video_id)));
+  // A fan's live broadcast, a re-upload of one and any edit cut from one are
+  // blocked forever, so the apps are told about them even if a row survived a
+  // source sweep.
+  const blocked = readJson(root, "data/fan-live-block.json");
+  for (const row of (Array.isArray(blocked) ? blocked : blocked.items || [])) {
+    if (row?.video_id) ids.add(String(row.video_id));
+  }
+  return ids;
 }
 
 // The app shows whatever this file contains, so every rule the web applies has to
@@ -56,6 +66,11 @@ export function validate(files, excluded) {
       // A stage that aired but carries no publish time yet (an upcoming Gayo Daejeon
       // upload) is still archived by the web; the app renders it without a date.
       if (!/^\d{4}-\d{2}-\d{2}/.test(String(row?.published_at ?? ""))) warnings.push(`${key}/${id}: no publish date`);
+      // The Fan Contents tab is classified by ``fan_kind``; an unlabelled fan row
+      // would look like a different kind on every screen.
+      if (row?.source_kind === "fan" && !FAN_KINDS.has(String(row?.fan_kind ?? ""))) {
+        problems.push(`${key}/${id}: fan row without a fan kind`);
+      }
     }
   }
   if (!files.charts?.charts?.length) problems.push("charts: no charts");
