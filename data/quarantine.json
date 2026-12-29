@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T22:15:36Z",
-  "count": 2502,
+  "updated_at": "2026-12-29T23:19:32Z",
+  "count": 2506,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -546,15 +546,6 @@
       "held_at": "2026-12-27T11:00:06Z"
     },
     {
-      "video_id": "1RiMEaUEmlU",
-      "reason": "미등록 채널",
-      "channel_id": "UCMCAClFtH5ZH_yYSyOKjLWg",
-      "channel": "ruda",
-      "source": "api",
-      "title": "아이브(ive) 'best female group' 수상소감 speech @2026mama 마마어워즈 261120",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "1UP2NoIMUCE",
       "reason": "미등록 채널",
       "channel_id": "UCLmzzvSSJhV3W4TBJtGYkSA",
@@ -937,15 +928,6 @@
       "source": "api",
       "title": "오늘 K-POP 3건 요약 | 윤산하 'SUN & GLOVES' 컴백·기현 '키키 타운' 전석 매진·SBS 가요대전 합동 무대 (12/24)",
       "held_at": "2026-12-28T19:39:08Z"
-    },
-    {
-      "video_id": "2pcN4FHE_iw",
-      "reason": "미등록 채널",
-      "channel_id": "UC3QK-si2kNWV6CviivjQIAw",
-      "channel": "최애i돌",
-      "source": "api",
-      "title": "아이브가 대상 소감 중 눈물 흘린 진짜 이유 #ive #kpop #수상소감",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "2sPnwxPWUlI",
@@ -1732,15 +1714,6 @@
       "held_at": "2026-12-28T13:14:06Z"
     },
     {
-      "video_id": "63M7PrIkUWU",
-      "reason": "미등록 채널",
-      "channel_id": "UCSrUOjPamd67GxcMTdE8p7A",
-      "channel": "티브이데일리",
-      "source": "api",
-      "title": "[4K] 키키(KiiiKiii), '기념사진 찍는 모습도 귀여우면 어떻게...😍' 통통튀는 매력 그대로 느껴지는 수상소감🏆 | 2026 KWDA 수상소감",
-      "held_at": "2026-12-28T12:13:07Z"
-    },
-    {
       "video_id": "652jlejvv4U",
       "reason": "fan-title-unproven",
       "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
@@ -2047,15 +2020,6 @@
       "source": "api",
       "title": "[Playlist] 아이브 신곡부터 레전드 히트곡까지 💖 | IVE · Looks Can Kill 전곡 + 인기곡 20곡",
       "held_at": "2026-12-28T23:56:59Z"
-    },
-    {
-      "video_id": "7Ih0jx3D75c",
-      "reason": "미등록 채널",
-      "channel_id": "UCQZ6oWHhC8mH3t-7Z0EftPg",
-      "channel": "팝콘gak",
-      "source": "api",
-      "title": "마이크가 너무 높으면 생기는 일 #아이브 #IVE #시상식 #웃긴짤",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "7KfCcSxeZJU",
@@ -2977,15 +2941,6 @@
       "held_at": "2026-12-29T12:05:16Z"
     },
     {
-      "video_id": "B9QxnsR6NME",
-      "reason": "미등록 채널",
-      "channel_id": "UC8K9_srHSHnbL5R2qrwVdtg",
-      "channel": "스타한줌",
-      "source": "api",
-      "title": "시상 소감에서 포착된 귀여운 막내들 #리센느 #키키",
-      "held_at": "2026-12-28T12:13:07Z"
-    },
-    {
       "video_id": "BCTz83rfLJ8",
       "reason": "미등록 채널",
       "channel_id": "UCF9ftze24n6uybewUxUv79Q",
@@ -3344,15 +3299,6 @@
       "source": "api",
       "title": "SNS에서 난리 난 장원영 중국 팬의 독특한 행동",
       "held_at": "2026-12-29T12:05:01Z"
-    },
-    {
-      "video_id": "CsgVomPDXqY",
-      "reason": "미등록 채널",
-      "channel_id": "UCSTijfcK_ooSTZH2ZyAJL0A",
-      "channel": "connect",
-      "source": "api",
-      "title": "261115 아이브 직캠 👑전체출연진 인사 (KiiiKiii + ILLIT 인사) | Group Fancam 4K 60P (IVE)",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "CuaiMxqexeo",
@@ -3864,15 +3810,6 @@
       "held_at": "2026-12-29T12:05:15Z"
     },
     {
-      "video_id": "FOP2pPcaVZs",
-      "reason": "미등록 채널",
-      "channel_id": "UC4i3FiN_gez6yni5x16qQJQ",
-      "channel": "거북목",
-      "source": "api",
-      "title": "[#KiiiKiii #키키] 올해의 노래 대상 수상소감 #SKA: 260906 SPOTV K-POP AWARDS",
-      "held_at": "2026-12-28T12:13:07Z"
-    },
-    {
       "video_id": "FOie_3RlnaE",
       "reason": "미등록 채널",
       "channel_id": "UCtJld3hYVf6m7rbzFmM98nQ",
@@ -4183,15 +4120,6 @@
       "held_at": "2026-12-29T12:05:13Z"
     },
     {
-      "video_id": "H5Xrmp3Yejk",
-      "reason": "미등록 채널",
-      "channel_id": "UC4i3FiN_gez6yni5x16qQJQ",
-      "channel": "거북목",
-      "source": "api",
-      "title": "[#KiiiKiii #키키] 수상소감 #SKA: 260906 SPOTV K-POP AWARDS",
-      "held_at": "2026-12-28T12:13:07Z"
-    },
-    {
       "video_id": "HAGJT0KiKTI",
       "reason": "미등록 채널",
       "channel_id": "UCZ64eEm46b05CoskUYAr-Zw",
@@ -4255,15 +4183,6 @@
       "held_at": "2026-12-29T12:05:14Z"
     },
     {
-      "video_id": "HbeB3NUm9Xg",
-      "reason": "미등록 채널",
-      "channel_id": "UCIlib6Pw8ewV80lB3T7XxuA",
-      "channel": "아이돌zip",
-      "source": "api",
-      "title": "첫 MAMA에서 첫 트로피 리센느의 수상소감",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "HhUzS58G4QI",
       "reason": "미등록 채널",
       "channel_id": "UCeItC9p-fybzlhtlIU2I-MA",
@@ -4307,15 +4226,6 @@
       "source": "api",
       "title": "30주년 SBS 가요대전 오늘 개막 | 사상 첫 양일 44팀 · 13팀 선후배 컬래버 · 8인조 유닛 최초 공개 | K-컬처 2선",
       "held_at": "2026-12-28T19:39:06Z"
-    },
-    {
-      "video_id": "Hz3MdesJCq8",
-      "reason": "미등록 채널",
-      "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
-      "channel": "포텐케이팝",
-      "source": "api",
-      "title": "수상 소감 하다가 난리 난 아이돌 TOP5",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "HzEWMDO21wY",
@@ -4633,15 +4543,6 @@
       "source": "api",
       "title": "#Lisa อินฟลูตัวแม่ Vogue สนใจยันเล็บ  ช่วยไม่ได้เป็นอิลฟลูมีรางวัล 3 ปีซ้อน",
       "held_at": "2026-12-29T12:05:02Z"
-    },
-    {
-      "video_id": "JRXZIGJ38qw",
-      "reason": "미등록 채널",
-      "channel_id": "UC5EvMz_XliMULpqQHkjnzgQ",
-      "channel": "해달특파원",
-      "source": "api",
-      "title": "최근 불거진 MAMA 아이브 수상 논란",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "JoNA4htofIs",
@@ -7547,15 +7448,6 @@
       "held_at": "2026-12-28T19:39:07Z"
     },
     {
-      "video_id": "WkPr5kxr6tY",
-      "reason": "미등록 채널",
-      "channel_id": "UCBdSfTx0ttR-d_NlIwHC5Zw",
-      "channel": "뒷서사",
-      "source": "api",
-      "title": "블랙핑크·에스파 제친 아이브… 2026 MAMA 여자 그룹상 수상 소감 #shorts",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "WnWQ0i4wyZs",
       "reason": "미등록 채널",
       "channel_id": "UCC5bcb4cqHmJvcBJ1jJmQpw",
@@ -7662,15 +7554,6 @@
       "source": "api",
       "title": "【ひとくち】IVEがサンタ姿でクールな新曲？クリスマス版が反則級 #Shorts",
       "held_at": "2026-12-28T19:38:51Z"
-    },
-    {
-      "video_id": "XJ9e8q_RPqI",
-      "reason": "미등록 채널",
-      "channel_id": "UCnKVIOEb-u1RLUCrj1GlPUA",
-      "channel": "IVE ELIO (아이브 엘리오)",
-      "source": "api",
-      "title": "결국 다 울어버린 아이브 맏언니 가을의 대상 소감",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "XKJ7wcoKahk",
@@ -8525,15 +8408,6 @@
       "held_at": "2026-12-29T03:06:09Z"
     },
     {
-      "video_id": "_EXGXLc-I2Y",
-      "reason": "미등록 채널",
-      "channel_id": "UC15xO6UbHtv0CN3FmMdPLng",
-      "channel": "반짝이는 무대",
-      "source": "api",
-      "title": "아이브가 전한 마마 수상 소감 🤍",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "_IwjgHCpOeY",
       "reason": "미등록 채널",
       "channel_id": "UCArjpaf5NKcbwxjpuITChBA",
@@ -8577,15 +8451,6 @@
       "source": "api",
       "title": "SBS 가요대전 스페셜 무대·날짜별 출연진 총정리 #가요대전 #SBS가요대전",
       "held_at": "2026-12-28T19:39:06Z"
-    },
-    {
-      "video_id": "_ecXk0JfkKA",
-      "reason": "미등록 채널",
-      "channel_id": "UCpGXmU7pQMWnF-0H9msFp0w",
-      "channel": "이뻐잇뽀",
-      "source": "api",
-      "title": "서로 먼저 하라던 아이브, 소감 중에 다 같이 운 이유 😭 #IVE #아이브 #MMA2026",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "_fJybBose4I",
@@ -8768,15 +8633,6 @@
       "held_at": "2026-12-28T08:04:11Z"
     },
     {
-      "video_id": "aINdX0uYknM",
-      "reason": "미등록 채널",
-      "channel_id": "UCT-Eq9TH74cRdyY3_PuT6HQ",
-      "channel": "밥뭇나",
-      "source": "api",
-      "title": "\"티키 너무너무 고마워요\" 키키 #키키 #KiiiKiii 데뷔 2년 차에 MMA TOP10",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "aLOfq-Z_gV4",
       "reason": "미등록 채널",
       "channel_id": "UCEoJz1d8IoGEHgaNiS1I2TQ",
@@ -8856,15 +8712,6 @@
       "source": "api",
       "title": "ITZY MOTTO CHAERYEONG FOUCS 🤎 [KGMA 261108] #itzy #chaeryeong #kpop",
       "held_at": "2026-12-28T23:56:59Z"
-    },
-    {
-      "video_id": "am7cMThrqNI",
-      "reason": "미등록 채널",
-      "channel_id": "UC334mNqTpEsdw2szNFOzLLA",
-      "channel": "에이스",
-      "source": "api",
-      "title": "261108 키키[KiiiKiii] 2026 KGMA DAY2 베스트 뮤직 수상소감 #키키 #kiiikiii #베스트뮤직 #수상소감 #KGMA2026",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "amHGMZfLUKU",
@@ -9050,15 +8897,6 @@
         "shorts": false,
         "url": "https://www.youtube.com/watch?v=baEGDt9p5ew"
       }
-    },
-    {
-      "video_id": "beYD9kVxp80",
-      "reason": "미등록 채널",
-      "channel_id": "UCVmwDbdynRwo6VmGKfv7qcw",
-      "channel": "오늘 뭐있냥",
-      "source": "api",
-      "title": "아이브의 수상으로 공정성 논란 터진 마마 상황",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "bf3c60ihPbA",
@@ -9515,24 +9353,6 @@
       "held_at": "2026-12-29T12:05:13Z"
     },
     {
-      "video_id": "dv8y0Cg3y4A",
-      "reason": "미등록 채널",
-      "channel_id": "UCcLgkq0XoIfb-6GYrwkX8AA",
-      "channel": "\b짤돌이",
-      "source": "api",
-      "title": "소감 순서 넘어간 하투하 유하",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
-      "video_id": "dxqOfnK9Vn8",
-      "reason": "미등록 채널",
-      "channel_id": "UCPCcfrlZBvtas5rQLlHEx0Q",
-      "channel": "아이소",
-      "source": "api",
-      "title": "수상소감 도중 뜻밖의 사자후 ㅋㅋ (아이브 장원영, 코르티스 제임스)",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "dz5zfvI0zAo",
       "reason": "미등록 채널",
       "channel_id": "UCrBNeyOysy33lUqdVtAR0Eg",
@@ -9576,15 +9396,6 @@
       "source": "api",
       "title": "EVAN at 2026 SBS Gayo Daejeon - Red Carpet Full Cut",
       "held_at": "2026-12-29T12:05:15Z"
-    },
-    {
-      "video_id": "eEk5wQqaY5U",
-      "reason": "미등록 채널",
-      "channel_id": "UChFDvvtsEtjB5uAuJyZ7w3A",
-      "channel": "04장원영",
-      "source": "api",
-      "title": "261206 AAA 베스트 아티스트 수상 아이브 장원영 IVE JANGWONYOUNG #IVE #JANGWONYOUNG #アイヴ #ウォニョン #아이브 #장원영 #SHORTS",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "eF7eXdUUo2k",
@@ -9765,15 +9576,6 @@
       "source": "api",
       "title": "Rei - IVE (아이브) | Sydney 260613 | Show What I Am World Tour | 4K60 | 직캠 #rei #ive",
       "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
-      "video_id": "f5HKU9XT9mY",
-      "reason": "미등록 채널",
-      "channel_id": "UCLFPxM2_PpuTENyFMVznPog",
-      "channel": "SHURVIBE",
-      "source": "api",
-      "title": "[4K] 261120 엔하이픈 성훈 마마 대상 수상 소감 직캠 ENHYPEN SUNGHOON MAMA AWARDS 2026 FAN'S CHOICE OF THE YEAR FANCAM",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "f6EGfp2rpRg",
@@ -9963,15 +9765,6 @@
       "source": "api",
       "title": "30주년 SBS 가요대전, 인기가요 MC들이 다시 만난다",
       "held_at": "2026-12-28T19:39:06Z"
-    },
-    {
-      "video_id": "fyYkZ1qnmzE",
-      "reason": "미등록 채널",
-      "channel_id": "UCufQ0og6NXmum9Q0eTtpk2g",
-      "channel": "떴다 K",
-      "source": "api",
-      "title": "MAMA 베스트 여자그룹, 아이브 수상 소감 #아이브 #IVE #MAMA2026 #Kpop #BANGBANG",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "g4uI0iCSddM",
@@ -10230,15 +10023,6 @@
       "source": "api",
       "title": "2026SBS가요대전 비주얼 살벌한 성화🩶",
       "held_at": "2026-12-29T12:05:13Z"
-    },
-    {
-      "video_id": "hDUOYEnwqgE",
-      "reason": "미등록 채널",
-      "channel_id": "UCmlu6PvTggbrlV9E4BbQgYA",
-      "channel": "WBHCAM",
-      "source": "api",
-      "title": "261115 2026 MMA 키키 KiiiKiii 베스트 퍼모먼스 여자 수상소감 가수대기석 아이브 IVE 아일릿",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "hED-1i0HNuw",
@@ -11564,15 +11348,6 @@
       "held_at": "2026-12-29T12:05:13Z"
     },
     {
-      "video_id": "niSQYUkQ74w",
-      "reason": "미등록 채널",
-      "channel_id": "UCsI0fTvpWDgEiJUFv-bbWzg",
-      "channel": "4KLive",
-      "source": "api",
-      "title": "[Idols Reaction] IVE 아이브 receiving Best Female Group Award at MAMA 261120",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "nwIbcKrwmas",
       "reason": "미등록 채널",
       "channel_id": "UCZTaJMPLO99vtAvu5EHwOGQ",
@@ -12082,15 +11857,6 @@
       "held_at": "2026-12-28T18:49:27Z"
     },
     {
-      "video_id": "qxxGSeWvypE",
-      "reason": "미등록 채널",
-      "channel_id": "UCRTGwMuaQM3UUC-EFXwQVTw",
-      "channel": "Last Pang",
-      "source": "api",
-      "title": "[4K] 20261115 IVE 안유진 MMA - 수상소감",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "r5xmP2ShlfA",
       "reason": "fan-title-unproven",
       "channel_id": "UC5ykfhwt5qbjKmoxhv3KJ6A",
@@ -12098,15 +11864,6 @@
       "source": "api",
       "title": "261225 JISOO (지수) 'ADDICTED' SBS Gayo Daejeon 2026 SBS 가요대전 SBS歌謡大戦",
       "held_at": "2026-12-29T12:05:14Z"
-    },
-    {
-      "video_id": "rAU8VeqvdT0",
-      "reason": "미등록 채널",
-      "channel_id": "UCnKVIOEb-u1RLUCrj1GlPUA",
-      "channel": "IVE ELIO (아이브 엘리오)",
-      "source": "api",
-      "title": "관왕 받고 모두가 눈물 난 이유, 아이브 MMA 수상소감 #브 #IVE #MMA2026 #멜론뮤직어워드 #안유진 #가을 #레이 #장원영 #리즈 #이서",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "rG0Oke-5D9A",
@@ -12796,15 +12553,6 @@
       "held_at": "2026-12-28T20:12:03Z"
     },
     {
-      "video_id": "v5mgkE52q9I",
-      "reason": "미등록 채널",
-      "channel_id": "UCIq3DK2in2Y9N3KLqYjFi_A",
-      "channel": "Keep Going",
-      "source": "api",
-      "title": "김유정 변우석 TXT 박지훈 대상 수상 reaction [RESCENE KiiiKiii MEOVV QWER RESCENE 쯔위 윤경호 이상이]/2026 AAA",
-      "held_at": "2026-12-28T12:13:06Z"
-    },
-    {
       "video_id": "v6EzEVwsxJY",
       "reason": "미등록 채널",
       "channel_id": "UCuOnHR1wZIl30qhc1ZGH-pA",
@@ -13001,15 +12749,6 @@
       "source": "api",
       "title": "에투라 네온 인기가요 1위 아이브 엔믹스 점수차이?",
       "held_at": "2026-12-28T23:56:59Z"
-    },
-    {
-      "video_id": "wA_EyI40fk8",
-      "reason": "미등록 채널",
-      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
-      "channel": "myo",
-      "source": "api",
-      "title": "✶⋆.˚ 수상축하해🥰 #하음 #키키 #HAUM #kiiikiii",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "wFQjCXsc2hI",
@@ -13255,15 +12994,6 @@
       "held_at": "2026-12-29T12:05:14Z"
     },
     {
-      "video_id": "xO5DtORCD3I",
-      "reason": "미등록 채널",
-      "channel_id": "UCaGsWj_3sfEtSF8LOvxwXLg",
-      "channel": "불갸리스",
-      "source": "api",
-      "title": "260906 KiiiKiii 〈 SPOTV K-POP AWARDS 〉 올해의 노래 수상소감 (Auto-sub)",
-      "held_at": "2026-12-28T12:13:07Z"
-    },
-    {
       "video_id": "xQwi8YM3huM",
       "reason": "미등록 채널",
       "channel_id": "UCcyuKuCveHwBEY3yfKd3dXA",
@@ -13498,15 +13228,6 @@
       "source": "api",
       "title": "크리스마스 오늘, '2026 SBS 가요대전' 30주년…사상 첫 양일 44팀 총출동 #shorts",
       "held_at": "2026-12-29T12:05:15Z"
-    },
-    {
-      "video_id": "y4f0zf8JlFc",
-      "reason": "미등록 채널",
-      "channel_id": "UCkWJfwKswNEtSB5or3sElMw",
-      "channel": "고래뿜",
-      "source": "api",
-      "title": "안유진의 첫날 수상 소감, 아이브가 마마 트로피 두 개를 들기까지",
-      "held_at": "2026-12-28T12:13:06Z"
     },
     {
       "video_id": "y8uHZLPRDyc",
@@ -23621,6 +23342,321 @@
       "source": "api",
       "title": "[2K] 키키 (KiiiKiii) - Pop Off Pop Off 무대 믹스 (STAGE MIX)(It's Live Audio🎧)☀️🩵",
       "held_at": "2026-12-29T22:15:36Z"
+    },
+    {
+      "video_id": "MYIlHNpClc0",
+      "reason": "미등록 채널",
+      "channel_id": "UCJUhqfaXxhUa9rWTQ8wAUxA",
+      "channel": "걸그룹 해설실",
+      "source": "api",
+      "title": "연말 '대상' 받은 걸그룹 셋의 공통점",
+      "held_at": "2026-12-29T23:19:31Z"
+    },
+    {
+      "video_id": "Hz3MdesJCq8",
+      "reason": "미등록 채널",
+      "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
+      "channel": "포텐케이팝",
+      "source": "api",
+      "title": "수상 소감 하다가 난리 난 아이돌 TOP5",
+      "held_at": "2026-12-29T23:19:31Z"
+    },
+    {
+      "video_id": "7Ih0jx3D75c",
+      "reason": "미등록 채널",
+      "channel_id": "UCQZ6oWHhC8mH3t-7Z0EftPg",
+      "channel": "팝콘gak",
+      "source": "api",
+      "title": "마이크가 너무 높으면 생기는 일 #아이브 #IVE #시상식 #웃긴짤",
+      "held_at": "2026-12-29T23:19:31Z"
+    },
+    {
+      "video_id": "eEk5wQqaY5U",
+      "reason": "미등록 채널",
+      "channel_id": "UChFDvvtsEtjB5uAuJyZ7w3A",
+      "channel": "04장원영",
+      "source": "api",
+      "title": "261206 AAA 베스트 아티스트 수상 아이브 장원영 IVE JANGWONYOUNG #IVE #JANGWONYOUNG #アイヴ #ウォニョン #아이브 #장원영 #SHORTS",
+      "held_at": "2026-12-29T23:19:31Z"
+    },
+    {
+      "video_id": "fyYkZ1qnmzE",
+      "reason": "미등록 채널",
+      "channel_id": "UCufQ0og6NXmum9Q0eTtpk2g",
+      "channel": "떴다 K",
+      "source": "api",
+      "title": "MAMA 베스트 여자그룹, 아이브 수상 소감 #아이브 #IVE #MAMA2026 #Kpop #BANGBANG",
+      "held_at": "2026-12-29T23:19:31Z"
+    },
+    {
+      "video_id": "dv8y0Cg3y4A",
+      "reason": "미등록 채널",
+      "channel_id": "UCcLgkq0XoIfb-6GYrwkX8AA",
+      "channel": "\b짤돌이",
+      "source": "api",
+      "title": "소감 순서 넘어간 하투하 유하",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "XJhb350BSuE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCG_ybyFrrssSL8zDvI0L7MA",
+      "channel": "셀럽모드",
+      "source": "api",
+      "title": "까먹을까봐 초조한 까엉이(AAA 리센느 제나 수상소감)",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "2pcN4FHE_iw",
+      "reason": "미등록 채널",
+      "channel_id": "UC3QK-si2kNWV6CviivjQIAw",
+      "channel": "최애i돌",
+      "source": "api",
+      "title": "아이브가 대상 소감 중 눈물 흘린 진짜 이유 #ive #kpop #수상소감",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "y4f0zf8JlFc",
+      "reason": "미등록 채널",
+      "channel_id": "UCkWJfwKswNEtSB5or3sElMw",
+      "channel": "고래뿜",
+      "source": "api",
+      "title": "안유진의 첫날 수상 소감, 아이브가 마마 트로피 두 개를 들기까지",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "WkPr5kxr6tY",
+      "reason": "미등록 채널",
+      "channel_id": "UCBdSfTx0ttR-d_NlIwHC5Zw",
+      "channel": "뒷서사",
+      "source": "api",
+      "title": "블랙핑크·에스파 제친 아이브… 2026 MAMA 여자 그룹상 수상 소감 #shorts",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "dxqOfnK9Vn8",
+      "reason": "미등록 채널",
+      "channel_id": "UCPCcfrlZBvtas5rQLlHEx0Q",
+      "channel": "아이소",
+      "source": "api",
+      "title": "수상소감 도중 뜻밖의 사자후 ㅋㅋ (아이브 장원영, 코르티스 제임스)",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "XJ9e8q_RPqI",
+      "reason": "미등록 채널",
+      "channel_id": "UCnKVIOEb-u1RLUCrj1GlPUA",
+      "channel": "IVE ELIO (아이브 엘리오)",
+      "source": "api",
+      "title": "결국 다 울어버린 아이브 맏언니 가을의 대상 소감",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "qxxGSeWvypE",
+      "reason": "미등록 채널",
+      "channel_id": "UCRTGwMuaQM3UUC-EFXwQVTw",
+      "channel": "Last Pang",
+      "source": "api",
+      "title": "[4K] 20261115 IVE 안유진 MMA - 수상소감",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "m2HqL70CMdc",
+      "reason": "미등록 채널",
+      "channel_id": "UCHnJ0IgiMSNbM_n104xxLdA",
+      "channel": "Jiniflower",
+      "source": "api",
+      "title": "2026 mama osaka 아이브 수상소감  IVE",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "_ecXk0JfkKA",
+      "reason": "미등록 채널",
+      "channel_id": "UCpGXmU7pQMWnF-0H9msFp0w",
+      "channel": "이뻐잇뽀",
+      "source": "api",
+      "title": "서로 먼저 하라던 아이브, 소감 중에 다 같이 운 이유 😭 #IVE #아이브 #MMA2026",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "_EXGXLc-I2Y",
+      "reason": "미등록 채널",
+      "channel_id": "UC15xO6UbHtv0CN3FmMdPLng",
+      "channel": "반짝이는 무대",
+      "source": "api",
+      "title": "아이브가 전한 마마 수상 소감 🤍",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "JRXZIGJ38qw",
+      "reason": "미등록 채널",
+      "channel_id": "UC5EvMz_XliMULpqQHkjnzgQ",
+      "channel": "해달특파원",
+      "source": "api",
+      "title": "최근 불거진 MAMA 아이브 수상 논란",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "niSQYUkQ74w",
+      "reason": "미등록 채널",
+      "channel_id": "UCsI0fTvpWDgEiJUFv-bbWzg",
+      "channel": "4KLive",
+      "source": "api",
+      "title": "[Idols Reaction] IVE 아이브 receiving Best Female Group Award at MAMA 261120",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "beYD9kVxp80",
+      "reason": "미등록 채널",
+      "channel_id": "UCVmwDbdynRwo6VmGKfv7qcw",
+      "channel": "오늘 뭐있냥",
+      "source": "api",
+      "title": "아이브의 수상으로 공정성 논란 터진 마마 상황",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "f5HKU9XT9mY",
+      "reason": "미등록 채널",
+      "channel_id": "UCLFPxM2_PpuTENyFMVznPog",
+      "channel": "SHURVIBE",
+      "source": "api",
+      "title": "[4K] 261120 엔하이픈 성훈 마마 대상 수상 소감 직캠 ENHYPEN SUNGHOON MAMA AWARDS 2026 FAN'S CHOICE OF THE YEAR FANCAM",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "rAU8VeqvdT0",
+      "reason": "미등록 채널",
+      "channel_id": "UCnKVIOEb-u1RLUCrj1GlPUA",
+      "channel": "IVE ELIO (아이브 엘리오)",
+      "source": "api",
+      "title": "관왕 받고 모두가 눈물 난 이유, 아이브 MMA 수상소감 #브 #IVE #MMA2026 #멜론뮤직어워드 #안유진 #가을 #레이 #장원영 #리즈 #이서",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "1RiMEaUEmlU",
+      "reason": "미등록 채널",
+      "channel_id": "UCMCAClFtH5ZH_yYSyOKjLWg",
+      "channel": "ruda",
+      "source": "api",
+      "title": "아이브(ive) 'best female group' 수상소감 speech @2026mama 마마어워즈 261120",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "HbeB3NUm9Xg",
+      "reason": "미등록 채널",
+      "channel_id": "UCIlib6Pw8ewV80lB3T7XxuA",
+      "channel": "아이돌zip",
+      "source": "api",
+      "title": "첫 MAMA에서 첫 트로피 리센느의 수상소감",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "EdqqxoWf9Z4",
+      "reason": "미등록 채널",
+      "channel_id": "UCIq3DK2in2Y9N3KLqYjFi_A",
+      "channel": "Keep Going",
+      "source": "api",
+      "title": "CORTIS  NMIXX 대상 수상 reaction [RESCENE KiiiKiii MEOVV QWER RESCENE 쯔위 허성태 이상이]/2026 AAA",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "v5mgkE52q9I",
+      "reason": "미등록 채널",
+      "channel_id": "UCIq3DK2in2Y9N3KLqYjFi_A",
+      "channel": "Keep Going",
+      "source": "api",
+      "title": "김유정 변우석 TXT 박지훈 대상 수상 reaction [RESCENE KiiiKiii MEOVV QWER RESCENE 쯔위 윤경호 이상이]/2026 AAA",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "aINdX0uYknM",
+      "reason": "미등록 채널",
+      "channel_id": "UCT-Eq9TH74cRdyY3_PuT6HQ",
+      "channel": "밥뭇나",
+      "source": "api",
+      "title": "\"티키 너무너무 고마워요\" 키키 #키키 #KiiiKiii 데뷔 2년 차에 MMA TOP10",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "CsgVomPDXqY",
+      "reason": "미등록 채널",
+      "channel_id": "UCSTijfcK_ooSTZH2ZyAJL0A",
+      "channel": "connect",
+      "source": "api",
+      "title": "261115 아이브 직캠 👑전체출연진 인사 (KiiiKiii + ILLIT 인사) | Group Fancam 4K 60P (IVE)",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "hDUOYEnwqgE",
+      "reason": "미등록 채널",
+      "channel_id": "UCmlu6PvTggbrlV9E4BbQgYA",
+      "channel": "WBHCAM",
+      "source": "api",
+      "title": "261115 2026 MMA 키키 KiiiKiii 베스트 퍼모먼스 여자 수상소감 가수대기석 아이브 IVE 아일릿",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "am7cMThrqNI",
+      "reason": "미등록 채널",
+      "channel_id": "UC334mNqTpEsdw2szNFOzLLA",
+      "channel": "에이스",
+      "source": "api",
+      "title": "261108 키키[KiiiKiii] 2026 KGMA DAY2 베스트 뮤직 수상소감 #키키 #kiiikiii #베스트뮤직 #수상소감 #KGMA2026",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "wA_EyI40fk8",
+      "reason": "미등록 채널",
+      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
+      "channel": "myo",
+      "source": "api",
+      "title": "✶⋆.˚ 수상축하해🥰 #하음 #키키 #HAUM #kiiikiii",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "FOP2pPcaVZs",
+      "reason": "미등록 채널",
+      "channel_id": "UC4i3FiN_gez6yni5x16qQJQ",
+      "channel": "거북목",
+      "source": "api",
+      "title": "[#KiiiKiii #키키] 올해의 노래 대상 수상소감 #SKA: 260906 SPOTV K-POP AWARDS",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "H5Xrmp3Yejk",
+      "reason": "미등록 채널",
+      "channel_id": "UC4i3FiN_gez6yni5x16qQJQ",
+      "channel": "거북목",
+      "source": "api",
+      "title": "[#KiiiKiii #키키] 수상소감 #SKA: 260906 SPOTV K-POP AWARDS",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "xO5DtORCD3I",
+      "reason": "미등록 채널",
+      "channel_id": "UCaGsWj_3sfEtSF8LOvxwXLg",
+      "channel": "불갸리스",
+      "source": "api",
+      "title": "260906 KiiiKiii 〈 SPOTV K-POP AWARDS 〉 올해의 노래 수상소감 (Auto-sub)",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "B9QxnsR6NME",
+      "reason": "미등록 채널",
+      "channel_id": "UC8K9_srHSHnbL5R2qrwVdtg",
+      "channel": "스타한줌",
+      "source": "api",
+      "title": "시상 소감에서 포착된 귀여운 막내들 #리센느 #키키",
+      "held_at": "2026-12-29T23:19:32Z"
+    },
+    {
+      "video_id": "63M7PrIkUWU",
+      "reason": "미등록 채널",
+      "channel_id": "UCSrUOjPamd67GxcMTdE8p7A",
+      "channel": "티브이데일리",
+      "source": "api",
+      "title": "[4K] 키키(KiiiKiii), '기념사진 찍는 모습도 귀여우면 어떻게...😍' 통통튀는 매력 그대로 느껴지는 수상소감🏆 | 2026 KWDA 수상소감",
+      "held_at": "2026-12-29T23:19:32Z"
     }
   ]
 }
