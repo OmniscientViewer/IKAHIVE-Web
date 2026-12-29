@@ -240,17 +240,19 @@
   ],
   "rss_fallback_at": "2026-12-29T07:43:51Z",
   "fan_index": 2,
-  "fan_at": "2026-12-29T15:12:52Z",
+  "fan_at": "2026-12-29T18:54:09Z",
   "fan_total": 101,
   "fan_history_at": {
     "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z",
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T11:50:32Z",
-    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T15:12:52Z"
+    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "2026-12-29T15:12:52Z",
+    "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T18:54:09Z"
   },
   "fan_history": {
     "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw",
     "UC-RiM1oewCrfs3YqQP2mYNQ": "EAAaHlBUOkNESWlFRUV4UmpJeVFrUXpRVE0xTlRjMVFqYw",
-    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "EAAaHlBUOkNESWlFRFZEUWpVM01VSkdNRVkyUWpjMlJqQQ"
+    "UC-VOcmfX8oz4ZkSQ_fjR4fg": "EAAaHlBUOkNESWlFRFZEUWpVM01VSkdNRVkyUWpjMlJqQQ",
+    "UC07DsvSupvUdGrqi4GnlLYg": "EAAaHlBUOkNESWlFRGsyTnpoQ05UVkNRamszTnpVek4wSQ"
   },
   "fan_checked": {
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T08:37:21Z",
@@ -258,13 +260,15 @@
     "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T11:50:32Z",
     "UC07DsvSupvUdGrqi4GnlLYg": "2026-12-29T11:50:32Z",
     "UC0ArnJjIgp4_zbIR4oBVpZQ": "2026-12-29T15:12:52Z",
-    "UC0XslLO7evHgOJZYO5bkqqw": "2026-12-29T15:12:52Z"
+    "UC0XslLO7evHgOJZYO5bkqqw": "2026-12-29T15:12:52Z",
+    "UC0HmHpWW5U16ueQkP5NMewg": "2026-12-29T18:54:09Z",
+    "UC5_2fynXBhMjL3IFcierQbQ": "2026-12-29T18:54:09Z"
   },
   "fan_recent_groups": [
     "IVE",
+    "IVE",
+    "IVE",
     "KiiiKiii",
-    "IVE",
-    "IVE",
     "IVE",
     "KiiiKiii"
   ]
