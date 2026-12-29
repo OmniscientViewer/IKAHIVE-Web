@@ -119,6 +119,11 @@ def build_api_record(item: dict) -> dict | None:
     group = verdict.group
     if not group:
         return None
+    if channel_registry.title_evidence_required(channel_id) and not identity.title_names_subject(
+        title, group.split(",")[0].strip()
+    ):
+        # A distributor's line-up description is not evidence about this clip.
+        return None
     stamp = snippet.get("publishedAt")
     published = published_date(stamp)
     if not published:

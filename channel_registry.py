@@ -28,6 +28,8 @@ channel instead of trusting a title.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Literal
 
 Kind = Literal["official", "external", "fan", "quarantine"]
@@ -398,6 +400,51 @@ QUARANTINED_CHANNELS: dict[str, str] = {
     "UC98Dpw8CHzoPuEYbL9SnXWQ": "다른 아티스트 (M:USB)",
     "UC4Jxwum4U7lwpgdyPX0NvvA": "다른 아티스트 (IDID)",
 }
+
+
+EXTERNAL_CATALOG_PATH = Path(__file__).resolve().parent / "data" / "external-channels.json"
+
+
+def load_external_catalog(path: Path = EXTERNAL_CATALOG_PATH) -> dict[str, dict]:
+    """Reviewed non-agency publishers, with what kind of publisher they are.
+
+    The big dict above answers "may this channel publish at all"; this file adds
+    the role (brand, magazine, music platform, foreign media, studio, event,
+    press) so the archive can say *why* an outside upload is here. A row whose
+    channel is missing from the file is not an error: the dict above still
+    decides admission.
+    """
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    channels = payload.get("channels") or {}
+    return {str(key).strip(): value for key, value in channels.items() if str(key).strip()}
+
+
+EXTERNAL_CATALOG: dict[str, dict] = load_external_catalog()
+for _channel_id, _entry in EXTERNAL_CATALOG.items():
+    EXTERNAL_CHANNELS.setdefault(_channel_id, str(_entry.get("label") or _channel_id))
+
+
+def role_of(channel_id: str | None) -> str | None:
+    """brand / magazine / music-platform / global-media / studio / event / press."""
+    entry = EXTERNAL_CATALOG.get((channel_id or "").strip())
+    role = str((entry or {}).get("role") or "").strip()
+    return role or None
+
+
+# Publishers that upload one clip per artist. Their descriptions list the whole
+# line-up, so only the title can say that the video is about IVE or KiiiKiii.
+TITLE_EVIDENCE_ROLES = frozenset({"global-media", "press", "event"})
+
+
+def title_evidence_required(channel_id: str | None) -> bool:
+    return role_of(channel_id) in TITLE_EVIDENCE_ROLES
+
+
+def catalog_entry(channel_id: str | None) -> dict:
+    return EXTERNAL_CATALOG.get((channel_id or "").strip()) or {}
 
 
 def classify(channel_id: str | None) -> Kind:

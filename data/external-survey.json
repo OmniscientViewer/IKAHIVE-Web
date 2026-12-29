@@ -1,0 +1,2917 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-29T11:34:19Z",
+ "queries": {
+  "music_platform": 13,
+  "global_media": 9,
+  "studio": 6,
+  "multilingual": 7,
+  "event": 7
+ },
+ "results": {
+  "music_platform": 137,
+  "global_media": 102,
+  "studio": 66,
+  "multilingual": 84,
+  "event": 83
+ },
+ "entries": 472,
+ "channels": [
+  {
+   "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+   "channel": "IVE",
+   "kind": "official",
+   "registered_label": "IVE",
+   "in_archive": true,
+   "seen": 40,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "channel": "KBS Kpop",
+   "kind": "external",
+   "registered_label": "KBS Kpop",
+   "in_archive": true,
+   "seen": 18,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCnvajgaZO1bjqLpQ6l77lcg",
+   "channel": "Spotify Korea",
+   "kind": "external",
+   "registered_label": "Spotify Korea",
+   "in_archive": true,
+   "seen": 9,
+   "new_videos": [
+    {
+     "video_id": "AS1Ja7xNs2g",
+     "title": "KiiiKiii attempts to get through Spotify Immigration 🛂 ㅣSpotify Super Rookie"
+    },
+    {
+     "video_id": "Rszxt51NPdc",
+     "title": "All aboard the WhyKiiiKiii Tour | Spotify Idol Party"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCPRUgAl_MV9PajsrG_BmT9w",
+   "channel": "BuzzFeed Celeb",
+   "kind": "external",
+   "registered_label": "BuzzFeed Celeb",
+   "in_archive": true,
+   "seen": 8,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel": "KBS WORLD TV",
+   "kind": "external",
+   "registered_label": "KBS WORLD TV",
+   "in_archive": true,
+   "seen": 8,
+   "new_videos": [
+    {
+     "video_id": "znreRkdXve0",
+     "title": "(Interview) Interview with IVE アイヴ 아이브 [Music Bank] | KBS WORLD TV 260306"
+    },
+    {
+     "video_id": "EBjHCS2qckk",
+     "title": "(Interview) Interview with IVE アイヴ 아이브 [Music Bank] | (Includes Paid Promotion)"
+    },
+    {
+     "video_id": "vB7E5KjRH7s",
+     "title": "(Interview) Interview with IVE [Music Bank] | KBS WORLD TV 231013"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+   "channel": "KiiiKiii",
+   "kind": "official",
+   "registered_label": "KiiiKiii",
+   "in_archive": true,
+   "seen": 8,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCuR-sFDiTsgUIG3bJm9VViA",
+   "channel": "IveCzechDive",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 7,
+   "new_videos": [
+    {
+     "video_id": "BSbfSlo3CeQ",
+     "title": "IVE | Spotify DIVE ACADEMY LIVE | Looks Can Kill & Girls Girls Girls"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCftwRNsjfRo08xYE31tkiyw",
+   "channel": "WIRED",
+   "kind": "external",
+   "registered_label": "WIRED",
+   "in_archive": true,
+   "seen": 7,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCAJnnJPeWf45gPDuQ15-Z6w",
+   "channel": "Zach Sang Show",
+   "kind": "external",
+   "registered_label": "Zach Sang Show",
+   "in_archive": true,
+   "seen": 7,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel": "멜론 Melon",
+   "kind": "external",
+   "registered_label": "멜론 Melon",
+   "in_archive": true,
+   "seen": 6,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCB9e3pof1o83aa0kkaoeJGA",
+   "channel": "it's Live",
+   "kind": "external",
+   "registered_label": "it's Live",
+   "in_archive": true,
+   "seen": 5,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "kind": "external",
+   "registered_label": "1theK Originals",
+   "in_archive": true,
+   "seen": 4,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC9LcN9O8amxNcfu0fwGqwgQ",
+   "channel": "MUPLY 뮤플리",
+   "kind": "external",
+   "registered_label": "MUPLY 뮤플리",
+   "in_archive": true,
+   "seen": 4,
+   "new_videos": [
+    {
+     "video_id": "QFfpTHy878A",
+     "title": "[HOOK CLIP💿] 'IVE - I AM' by 권진아 | KWON JINAH | EP.2"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCbD8EppRX3ZwJSou-TVo90A",
+   "channel": "Mnet K-POP",
+   "kind": "external",
+   "registered_label": "Mnet K-POP",
+   "in_archive": true,
+   "seen": 4,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCtVkz-vrQ0uoq-d6Jk4KjwA",
+   "channel": "NMZ KPOP",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 4,
+   "new_videos": [
+    {
+     "video_id": "ZXF-jghepF0",
+     "title": "IVE INTERVIEW ON INKIGAYO 260215"
+    },
+    {
+     "video_id": "xrTqxHtt38A",
+     "title": "IVE INTERVIEW ON INKIGAYO 260301"
+    },
+    {
+     "video_id": "ZXF-jghepF0",
+     "title": "IVE INTERVIEW ON INKIGAYO 260215"
+    },
+    {
+     "video_id": "ZXF-jghepF0",
+     "title": "IVE INTERVIEW ON INKIGAYO 260215"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCHfF8wFnipMeDpJf8OmMxDg",
+   "channel": "FOX 11 Los Angeles",
+   "kind": "external",
+   "registered_label": "FOX 11 Los Angeles",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC_YhP0zDrE0pjBNdXCXrVFA",
+   "channel": "K-contents Voyage",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 3,
+   "new_videos": [
+    {
+     "video_id": "CtNQOm2SJqc",
+     "title": "[Interview] IVE's 'BLACKHOLE', Marking Their New Chapter 💖 Killing Part Revealed 💥 | JTBC Newsroom"
+    },
+    {
+     "video_id": "qOudwwrNgyo",
+     "title": "KiiiKiii キキ 'I DO ME+404 (New Era)' Performane Moments 🌟"
+    },
+    {
+     "video_id": "jOg2Q4a6JfE",
+     "title": "Who's 5th Gen Top Tier?!👑Hearts2Hearts vs KiiiKiii Performance Comparison🔥"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCTQVIXvcHrR9jYoJ6qaBAow",
+   "channel": "M2",
+   "kind": "external",
+   "registered_label": "M2",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCmjNKt6kITwaZTqvWuaSPLg",
+   "channel": "SBS Entertainment",
+   "kind": "external",
+   "registered_label": "SBS Entertainment",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC9zY_E8mcAo_Oq772LEZq8Q",
+   "channel": "THE FIRST TAKE",
+   "kind": "external",
+   "registered_label": "THE FIRST TAKE",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCIxkoptbMs72N2b6kzzZR9w",
+   "channel": "ZCAM",
+   "kind": "fan",
+   "registered_label": "ZCAM",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": [
+    {
+     "video_id": "JYJ_bf9IOQA",
+     "title": "IVE Fan Concert 'Make a Wish (Genie)' / IVE THE 4TH FAN CONCERT 〈DIVE into IVE〉 260321 4K 60P"
+    },
+    {
+     "video_id": "yn5_obYo_0g",
+     "title": "아이브 ive 'Bang Bang' 컴백 쇼케이스 showcase 260223 4K"
+    },
+    {
+     "video_id": "ohjK5ioIdpo",
+     "title": "키키 kiiikiii 데뷔 쇼케이스 showcase ending 4K 250324"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC1HHeTLXHMM5FiEyQpS1toA",
+   "channel": "hello82",
+   "kind": "external",
+   "registered_label": "hello82",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCtCiO5t2voB14CmZKTkIzPQ",
+   "channel": "딩고 뮤직 / dingo music",
+   "kind": "external",
+   "registered_label": "딩고 뮤직 / dingo music",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC64aGo-8uz1dndBAB3VtL2w",
+   "channel": "집대성",
+   "kind": "external",
+   "registered_label": "집대성",
+   "in_archive": true,
+   "seen": 3,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCQrvzGHFkNkVBlqqe46kuYQ",
+   "channel": "Entertainment - Mediacorp",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "3rZA10EwiY0",
+     "title": "IVE reveals members' behaviours they can't stand!? IVE 互相爆料，她的这个行为最难忍！？#justswipelah"
+    },
+    {
+     "video_id": "3rZA10EwiY0",
+     "title": "IVE reveals members' behaviours they can't stand!? IVE 互相爆料，她的这个行为最难忍！？#justswipelah"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCF_76U7I7UxadB0O3yLg_dw",
+   "channel": "FANTUBE ARCHIVE",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "7mOYj0EZKq4",
+     "title": "[7K] kiiikiii (키키) 지유,이솔,수이,키야,하음 showcase DANCING ALONE 세로 직캠 260126"
+    },
+    {
+     "video_id": "wvfuKGlkUtA",
+     "title": "[세로직캠] kiiikiii 키키 쇼케이스 지유 모음.zip 260126"
+    }
+   ]
+  },
+  {
+   "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+   "channel": "K-PLANET",
+   "kind": "fan",
+   "registered_label": "K-PLANET",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "BtfRRS2mdLg",
+     "title": "【2026 MMA】IVE (아이브) 'DEAR. CUPID + BANG BANG + Looks Can Kill' 4K Fancam 직캠 | 멜론 뮤직 어워드 261115"
+    },
+    {
+     "video_id": "-e10csrsjWc",
+     "title": "【2025 MMA】IVE (아이브) 'XOXZ + ATTITUDE + REBEL HEART' 4K Fancam 직캠｜MELON MUSIC AWARDS 멜론 뮤직 어워드 251220"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3gpMwCtTQDXHLiqUhxmPEw",
+   "channel": "K-Wave Daily",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "YpBGSXS3orY",
+     "title": "31 Shows & 2 Domes: How IVE Silenced Every Live-Vocal Critic (2026)"
+    },
+    {
+     "video_id": "NDTvlUJZhzE",
+     "title": "16 Days to #1: How KiiiKiii Turned a \"404 Error\" Into a Grammy-Nominated K-Pop Phenomenon"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC8WQI_pbIl1lyafKFWGE-gQ",
+   "channel": "K-潮流",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "kWIRrILfb38",
+     "title": "IVE李瑞用英語回答採訪姐姐們滿臉欣慰 Liz說英語兪眞員瑛隨時支援| [K-潮流]"
+    },
+    {
+     "video_id": "kWIRrILfb38",
+     "title": "IVE李瑞用英語回答採訪姐姐們滿臉欣慰 Liz說英語兪眞員瑛隨時支援| [K-潮流]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCCAWHeiy1vOexwlLVz_lHWw",
+   "channel": "KiiiKiiiD",
+   "kind": "external",
+   "registered_label": "KiiiKiiiD",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "TMa2DrvSUFM",
+     "title": "KiiiKiii Full Performance | 260809 Head in the Cloud (HITC 2026)"
+    },
+    {
+     "video_id": "vA8PuWtlBFY",
+     "title": "KiiiKiii - I DO ME + DANCING ALONE | 251025 TikTok Awards Korea 2025"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC_PQqqpBDwwQx9XKaDRRdAw",
+   "channel": "Kpop Quiz",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "wLK6rPXbWzU",
+     "title": "DE NUEVO LES FALTAN EL RESPETO A IVE EN ENTREVISTA + CONFUNDEN A GAEUL CON OTRA IDOL+ NO LAS VALORAN"
+    },
+    {
+     "video_id": "pjzK9Xd4PV8",
+     "title": "WONYOUNG DE IVE REVELA SU MAYOR INSEGURIDAD FÍSICA"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+   "channel": "LuvBe",
+   "kind": "fan",
+   "registered_label": "LuvBe",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "oy059g3kkhY",
+     "title": "키키 데뷔 쇼케이스 \"한 개뿐인(ONE OFF)\" KiiiKiii Debut ShowCase /25.03.24/"
+    },
+    {
+     "video_id": "zVIDuUPV4yk",
+     "title": "키키 데뷔 쇼케이스 \"I DO ME\" KiiiKiii Debut showcase /25.03.24/"
+    }
+   ]
+  },
+  {
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel": "PICKCON / 픽콘",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "SZdQMGRVpus",
+     "title": "[전체 Full 영상] ive(아이브) 비바람 쳐도 Don't care 'bout it 오히려 럭키비키! 성대 찢는 'Rebels in ive's Heart' | 성균관대학교 축제"
+    },
+    {
+     "video_id": "mzJJDMAIgyw",
+     "title": "[LIVE] IVE -  Love Dive Title Track STAGE |  The 2nd Single Album [LOVE DIVE] Press Showcase"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC0v-tlzsn0QZwJnkiaUSJVQ",
+   "channel": "REACT",
+   "kind": "external",
+   "registered_label": "REACT",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
+   "channel": "STUDIO CHOOM [스튜디오 춤]",
+   "kind": "external",
+   "registered_label": "STUDIO CHOOM",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "kind": "fan",
+   "registered_label": "Spinel CAM",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "2DUhx-9N6i4",
+     "title": "IVE 아이브 '소원을 말해봐' (Genie) 4K 직캠｜IVE THE 4TH FAN CONCERT 〈DIVE into IVE〉"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCJFp8uSYCjXOMnkUyb3CQ3Q",
+   "channel": "Tasty",
+   "kind": "external",
+   "registered_label": "Tasty",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCr7ZFxNlDvb3waeoTN1_3mA",
+   "channel": "Teen Vogue",
+   "kind": "external",
+   "registered_label": "Teen Vogue",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC0Ecp-GtoM5xxRC4hvSLirg",
+   "channel": "coach",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "a21K1ulIuW4",
+     "title": "Coach x Spotify Tabby Tour l Song Sessions l SOYEON & KiiiKiii l Live Your Story"
+    },
+    {
+     "video_id": "a21K1ulIuW4",
+     "title": "Coach x Spotify Tabby Tour l Song Sessions l SOYEON & KiiiKiii l Live Your Story"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCpjm6R2yqu1GZjYtsIiXR5w",
+   "channel": "odg",
+   "kind": "external",
+   "registered_label": "odg",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCuDkfHSxn9MGwl8NMWFL4uA",
+   "channel": "골든리즈리버",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "U4Fe6rKhb0A",
+     "title": "아이브 - 메이크스타 1차 팬싸인회 FULL (261025)"
+    },
+    {
+     "video_id": "luGlpjiMZbM",
+     "title": "아이브 - 메이크스타 1차 팬싸인회 FULL (250831) [재업]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCX5EYpJt-cJWTpU2yXbDdAA",
+   "channel": "도리",
+   "kind": "fan",
+   "registered_label": "도리",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "rjU0vhGx2o0",
+     "title": "[8K] 260322 아이브 IVE - 소원을 말해봐 (Genie) 직캠 Fancam @4TH FAN CONCERT [DIVE into IVE]"
+    },
+    {
+     "video_id": "_BQhkba8Slw",
+     "title": "261019 아이브 IVE - Looks Can Kill 폰카 직캠 ｜컴백 쇼케이스"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCWaWvDRyhmSKOQWah7t7wuA",
+   "channel": "일일칠 - 117",
+   "kind": "external",
+   "registered_label": "일일칠 - 117",
+   "in_archive": true,
+   "seen": 2,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCsI0fTvpWDgEiJUFv-bbWzg",
+   "channel": "4KLive",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "gmwcDCf6658",
+     "title": "[8K] IVE 아이브 Dance Challenge - SHOW WHAT I AM Concert in Hong Kong Day 1 260904"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCCiCtW7P3jaef6Y2kF-fCIQ",
+   "channel": "95 PERCENT",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "vEJi98AOWJo",
+     "title": "[KPOP IN PUBLIC CHALLENGE] KiiiKiii - 404(New Era) (ONE TAKE ver.) | Dance Cover By 95% From TAIWAN"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC_LXtEs90FdmN5ad503J3pA",
+   "channel": "BC 1テレビ",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Vn5paKHEz-c",
+     "title": "KiiiKiii「WhyKiiiKiii」がBillboard年間ベストK-POPアルバム10位に！世界が注目する理由とは？"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsVcseUYbYjldc-XgcsiEbg",
+   "channel": "Billboard",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "gEmsmXgnVjA",
+     "title": "IVE Shares Why “해야 HEYA” & “Accendio'' Are Favorite Songs Off Of New Album ‘IVE SWITCH’ | Billboard"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCO7pfX6aTCpPhenbgO1M8IA",
+   "channel": "Bomiloo",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "LlvvU1xGU1c",
+     "title": "IVE - After Like (Guitar Acoustic Mix)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCfgPM5YrIzRaciYllktF4MA",
+   "channel": "Bunny Playlist",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "ZkNBGJZ9uMQ",
+     "title": "아이브(IVE) - REBEL HEART | Band Live  | 아이유의 팔레트🎨"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCQXGqxhKJM-pHm3HNjDcqfg",
+   "channel": "BuzzFeed Japan",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "YvLNR6H4Msk",
+     "title": "【IVE】「誰が一番〇〇？」メンバーに質問してみた！【インタビュー】（日本語字幕）IVE Plays Who's Who"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCpTqmKVg0qil0j3ITSsGUCQ",
+   "channel": "Chenyeol",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "AxMjUG4dH-M",
+     "title": "IVE Genie (original by Girls’ Generation) Lyrics (Color Coded Lyrics)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCxULeWxhED-m7atRhEH8ujQ",
+   "channel": "Clare__Kong",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "ZNLGWui4hj0",
+     "title": "260903 아이브 홍콩 팬싸인회 IVE Fansign in Hong Kong FULL (Yetimall)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCLTJYYov2PJ3zVft9HY616Q",
+   "channel": "Coffee4U",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "tcpdXvUvrCI",
+     "title": "230520 IVE (아이브) \"Kitsch, After LIKE, LOVE DIVE, I AM\" 전체 직캠(Fancam) [4K 60p] @연세대학교 축제 아카라카"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC6J4-XMKl4iGzlOxWm1uPsw",
+   "channel": "DDカズ",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "o6t9gPBEJMc",
+     "title": "260731 KiiiKiii 키키 '404 (New Era)'"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+   "channel": "DaftTaengk",
+   "kind": "fan",
+   "registered_label": "DaftTaengk",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCKUSnWgHxNdXXTmwm_Ub9IQ",
+   "channel": "Daydream",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "p87Xb44_Q2I",
+     "title": "IVE (아이브) '소원을 말해봐 (Genie)' Stage Dance Mirrored | Daydream"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCY0PTc_sOhRvtYNtvyA9i7Q",
+   "channel": "Dolby Atmos Kpop",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "tkJZKJbWRn8",
+     "title": "IVE - REBEL HEART [Apple Music Dolby Atmos]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCTcEu0jaf3DrsTjnGwwvsvA",
+   "channel": "EPIK HIGH",
+   "kind": "external",
+   "registered_label": "EPIK HIGH",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCY0_rYh3uDi6UI4jGr9r5ag",
+   "channel": "GIOIA",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "hmG5YLaGVzs",
+     "title": "IVE KPOP RANDOM DANCE 2026 (ALL SONGS + POPULAR) (MIRRORED)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCqYw-CTd1dU2yGI71sEyqNw",
+   "channel": "GMA News",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "IC3jfkatw4s",
+     "title": "K-pop girl group na \"IVE\", nasa bansa na para sa kanilang \"IVE The First Fan Concert... | 24 Oras"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC7dHp0r2_QFgqZhj0bQ0H5w",
+   "channel": "IVEy daeng",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "-MKPy6upny4",
+     "title": "IVE REI and LE SSERAFIM KAZUHA casually talking in Korean and Japanese at the same time"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCqkxgFB7CRjyj0vSgZn1JIA",
+   "channel": "JeunJi 전지 K-POP",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Apl36vrUfVs",
+     "title": "[2022 MMA] IVE(아이브) 'LOVE DIVE + After LIKE' @ 2022 Melon Music Awards (MMA 2022)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCHzW_7Mf8G0JxP4b0LoAd7A",
+   "channel": "K-Culture NOW by 연합뉴스",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "pbDw94_Ffw8",
+     "title": "[LIVE] IVE 아이브 'ELEVEN' (일레븐) Showcase Stage 쇼케이스 무대 (안유진, 가을, 레이, 장원영, 리즈, 이서) /연합뉴스통통컬처"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsrIU16AU3JwRKRgCysJuaQ",
+   "channel": "K-潮流頻道",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "8lUbBViskus",
+     "title": "IVE Rei突然飆日語李瑞聽得滿臉問號瞬間笑翻 Liz需要用日語採訪別人畏縮在角落超可愛| [K-潮流]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCbVRtqsTmYh1xhrDSTfSQLg",
+   "channel": "KBS CoolFM",
+   "kind": "external",
+   "registered_label": "KBS CoolFM",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "LtIADVWCTnk",
+     "title": "[Hanhae’s Kiss the Radio] Amazing Guest with. KiiiKiii | KBS Broadcast 08/26/26"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "channel": "KOCOWA TV",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "QIsIfco4lKE",
+     "title": "IVE - \"Genie\" by Girls Generation Cover l Weekly Idol Ep 540 [ENG SUB]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsGpnWxqJ6-9Ox66NVI58gw",
+   "channel": "KPOPlink",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "CuapLzLEGFw",
+     "title": "IU Teases January 4 Comeback — IVE & KiiiKiii, ILLIT & ENHYPEN | K-pop News Dec 14"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCvnfkYWAT6GmypcVV-UA-Hw",
+   "channel": "KiiiKiii em Português",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Szqs4m6iTI0",
+     "title": "KiiiKiii tenta passar pela Imigração do Spotify 🛂  |  Em PT-BR"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCKVpSPso23l-PWNG1c_b8qg",
+   "channel": "Kitty Kiat",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "SZf2benEMBg",
+     "title": "[KPOP IN PUBLIC | 4K] KiiiKiii 키키 '404 (New Era)' Dance Cover | LONDON"
+    }
+   ]
+  },
+  {
+   "channel_id": "UChqXHZhO0-l-4oM12G5RA3g",
+   "channel": "Kpop in Minutes",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Jqrx9EfvaxI",
+     "title": "Every IVE Member Explained in 13 Minutes"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC99JKg1cZm4_f-GOPN6qJzQ",
+   "channel": "Kpopworks",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Jd37AK7VnjA",
+     "title": "IVE 아이브 LOVE DIVE [Live Band Studio Version]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCRTGwMuaQM3UUC-EFXwQVTw",
+   "channel": "Last Pang",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "IcRsyiFDvOk",
+     "title": "[4K] 20251226 IVE 안유진 팬사인회 (feat. 장원영)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCzxImLJKhaDwn2Q1iWPiW4Q",
+   "channel": "Lau Friendly",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "ZvdGHyhiCcE",
+     "title": "IVE 演唱會 Dance Challenge"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4sFt_VsM0zEO-6Pg5oCwxw",
+   "channel": "Lunatic Soul",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "4ZMFxYIF9uw",
+     "title": "230807 IVE (아이브) - Kitsch / I AM @ 울산서머페스티벌 직캠 (Fullcam) #ive #아이브"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+   "channel": "Luz Liz",
+   "kind": "fan",
+   "registered_label": "Luz Liz",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "e3ySyk_Ca04",
+     "title": "251227 아이브 리즈 (IVE LIZ) - 팬사인회 짧은 포토타임 직캠 (IVE LIZ Fancam) | 위드뮤 WITHMUU"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC70u2e8gK14R7QfFs7ehNDw",
+   "channel": "MBC WORLD",
+   "kind": "external",
+   "registered_label": "MBC WORLD",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCiTFwf4VFGMyfg3cQlXP9JQ",
+   "channel": "NME",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "3CcUygT4QYw",
+     "title": "KiiiKiii on BLACKPINK, first text they sent this morning & first childhood memory | Firsts"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCCfK3X9L0VluGljsHlWKdmQ",
+   "channel": "PDDKR 피디디",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "o-URZ3wzYMU",
+     "title": "[MMA 2022] 아이브(IVE) 'After LIKE' & 'LOVE DIVE' | Full Perf."
+    }
+   ]
+  },
+  {
+   "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+   "channel": "Rock Music",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "0dzSlluBTZM",
+     "title": "아이브(IVE) WMAC DAEGU 2026 대구 세계마스터즈 육상 경기대회 Full Ver.(BANG BANG + 오프더레코드 + XOXZ + REBEL HEART + I AM)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCS_hnpJLQTvBkqALgapi_4g",
+   "channel": "SBSKPOP X INKIGAYO",
+   "kind": "external",
+   "registered_label": "SBSKPOP X INKIGAYO",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
+   "channel": "STAY CAM",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "3OGU4dkIQJs",
+     "title": "260906 키키(KiiiKiii) SPOTV K-POP AWARDS #SKA #404 #NewEra #아두미 #PopOffPopOff #kpop"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC0IXvMUUPeYNVGe88ieMDEg",
+   "channel": "Seventeen",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "NYrS3OyC62E",
+     "title": "K-Pop Girl Group IVE Did *NOT* Want To Tell Us This | Besties on Besties | Seventeen"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC6Dot0dgBH9odsD_XKhci_w",
+   "channel": "ShadowByYoongi",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "eCM7xz7FnAQ",
+     "title": "IVE 'FLU' Lyrics (아이브 FLU 가사) [Color Coded Han_Rom_Eng] | ShadowByYoongi"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCd09ztChTkJ9dlY6RLawSog",
+   "channel": "Speedy Boykins",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Skx2hwGc2nY",
+     "title": "iShowSpeed PERFORMS With K-POP Girl Group KiiiKiii In South Korea!"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCxHiNZ8Md1ZlaVRcbl80MGA",
+   "channel": "THE NOITE",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "XEcc0nhL9Rs",
+     "title": "Why Does KiiiKiii Sound Like They Have Been Here for Years?"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4rELfQdk6ykEslDwPc7UAg",
+   "channel": "Unnie Bulletin",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "KJ9i9b7Agb4",
+     "title": "ARMY, BTS Made Billboard History! K-Pop's 2026 Year-End Wins 🏆 CORTIS, JENNIE, IVE, KiiiKiii"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+   "channel": "VZ FANCAM",
+   "kind": "fan",
+   "registered_label": "VZ FANCAM",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "4C4Fknox7N4",
+     "title": "IVE THE 2ND ALBUM [REVIVE+] FACE TO FACE FAN SIGN EVENT in TAIPEI #ive #아이브 #アイヴ"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCphXm7TyJKC1IQWrSed8C2w",
+   "channel": "ViVi channel",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "hH0BESJnky8",
+     "title": "【KiiiKiii】こんなに賑やかで可愛いって知ってた？♡ 5人の自由過ぎる回答に思わず笑顔になっちゃう20分をどうぞ"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCzNxifL1kepYtYavRn_WBmw",
+   "channel": "Vinpoe",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "AVIgWn7TDtg",
+     "title": "KiiiKiii The 2nd EP [Delulu Pack] Showcase | KiiiKiii YouTube LIVE [SUB] 260126"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3vSowEJ70-h7AJGLvOP1YQ",
+   "channel": "VivienneKpopNews",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "h66qsHu8TZM",
+     "title": "KiiiKiii Name Drama / Jeongyeon@twice Leaves JYP / Stray Kids Billboard Record #kpopnews"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC1xIOIPAqDdwWtByII6P5BA",
+   "channel": "YEP",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "SFUQGU6QqnE",
+     "title": "[GENIE] 260322 IVE Rei Focus Fancam"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCgud4bNJAXI8BwcPG8SIcMQ",
+   "channel": "YTL 隨拍",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Ns8eBd7aShU",
+     "title": "261031 IVE 아이브 簽售會-photo time 1/2"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCMGn0Ns8k-2M-hZDoxlBUCA",
+   "channel": "YTN star",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "PVn_w98Tqiw",
+     "title": "장원영 팬사인회서 무슨 일? 중국 인플루언서 뭇매 / YTN star"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCAshqBTxVSkgi2n7lM-Nbqw",
+   "channel": "Yami⚡",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "6cr_EvNH5tY",
+     "title": "Kya KiiiKiii performance - cover | Bloodsucker - Cil | Knowing Bros episode 520 | sub Indonesia"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCF12OQPtMl-_fWDZ367wudg",
+   "channel": "Yeon",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "JhJmQhaDDso",
+     "title": "260223 IVE 아이브 REVIVE+ SHOWCASE focus 원영 유진"
+    }
+   ]
+  },
+  {
+   "channel_id": "UChxGssztwkvq18Y8qhyOFkw",
+   "channel": "bwunni 🎶",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Y1Nl7iVcC_U",
+     "title": "KPOP RANDOM DANCE [IVE ver.] 7min #ive #kpop #kpoprandomdancechallenge #kpoprandomdance #wonyoung "
+    }
+   ]
+  },
+  {
+   "channel_id": "UCL3Z0Iq5ekH_lJYe26PS_rw",
+   "channel": "dal",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "0hdEY4PdcVA",
+     "title": "IVE 아이브 'BLACKHOLE' [REVIVE+] SHOWCASE"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCxaZJvBdpOYSvt9-VrchwPA",
+   "channel": "fuka",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "BycDKttoLb0",
+     "title": "KiiiKiii, Candy Pink Magic Hole Flip Phone, What Do I Do??????????????????????????"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCC_VJUHx0gFWnGZZyDTJ0sA",
+   "channel": "imyourfilter",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "jNdXirK65lU",
+     "title": "[with names] IVE 아이브 ‘ELEVEN’ MV"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4ZsldG0Zo-gyxC0yheIw2A",
+   "channel": "ive ive",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "5zZVsL5JF_8",
+     "title": "20211201 아이브 IVE  데뷔 쇼케이스 -  Take It"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCnhCmSdXQ0TebJIai89Sb4Q",
+   "channel": "manuelvi",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "GpJMuFB70q0",
+     "title": "ILLIT 'Billyeoon Goyangi (Do the Dance)' challenge - Yujin IVE 2026 Fan Concert"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCbZvkG2uAgr6Oiva4FytscQ",
+   "channel": "oricon",
+   "kind": "external",
+   "registered_label": "oricon",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "9XDe5rktGVA",
+     "title": "【ノーカット】IVE アン・ユジン来日！流暢な日本語披露に報道陣も驚き　日本で食べたいものは「とろろそば！」　『CLIO』新商品発表会"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCijMFPOf39WzABuHBsQHh3A",
+   "channel": "sunset",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "E-KE9Ofp7TM",
+     "title": "260321 IVE fan concert '소원을 말해봐(Genie)' 아이브 가을 직캠 IVE GAEUL Genie 4k fan cam"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCPQ7sh6Oi4aEA8uDYGTE5Pw",
+   "channel": "twentyfour news",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "XBoGkLvpB9I",
+     "title": "Interview... IVE radiates charm and reveals they're so excited to meet all the DIVEs at the concert"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCIugMQ2P0wNR5T99u1uaM3Q",
+   "channel": "want",
+   "kind": "fan",
+   "registered_label": "want",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": []
+  },
+  {
+   "channel_id": "UCNMOf5hJ-pJtX3vWKYpyKRw",
+   "channel": "zjiapan",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "5O494icVzY0",
+     "title": "20260322 IVE 아이브 - INTRO + Genie  IVE THE 4TH FAN CONCERT DIVE into IVE"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3WyfUir0HD8sFI4AVAl6SQ",
+   "channel": "ข่าวเวิร์คพอยท์ 23",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "1DgZw3ngiPI",
+     "title": "สดใสสมวัย! 6 สาว \"IVE\" ฟินเต็มอิ่ม สัมภาษณ์สุด EXCLUSIVE  I 15-07-66"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3gp1pr5NYX87DU7nPjlmpA",
+   "channel": "めざましmedia",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "vjy4V5Lq7KU",
+     "title": "IVEインタビュー！好きな日本語と韓国語を教えて！"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "kind": "fan",
+   "registered_label": "日テレNEWSカルチャー【公式】",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "u6CEeGvGP4c",
+     "title": "【5人組ガールズグループ・KiiiKiii】インタビュー　世界中のファンを魅了する5人の素顔に迫る"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4UeuSqXXUedGXIe7OVKw8Q",
+   "channel": "蛋狗 EggDog",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "NqmmcHOCB20",
+     "title": "[IVE] The juniors who are reforming the military discipline of their predecessors"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCAG8dN1Azro6xNhc3NbMtmg",
+   "channel": "音楽ナタリー",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "tjNKrTxfuyY",
+     "title": "IVE debut commemorative interview! Behind-the-scenes story behind the production of \"ELEVEN\""
+    }
+   ]
+  },
+  {
+   "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
+   "channel": "걸그룹갤러리",
+   "kind": "fan",
+   "registered_label": "걸그룹갤러리",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "QvhowbB90vg",
+     "title": "261018 아이브 장원영 직캠 4K60p 놀페스티벌 IVE fancam"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCorQ2_2ylADiF5IvTt1r6Ng",
+   "channel": "고려대학교 TV방송국 KTN",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "UYK-6omPBrM",
+     "title": "[4K]250522 아이브 (IVE) Full Ver | 2025 고려대학교 석탑대동제 (REBEL HEART, IAM, etc)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCIlhESAyTLC7dV7-0qdNr_w",
+   "channel": "길몽 GILMONG",
+   "kind": "fan",
+   "registered_label": "길몽 GILMONG",
+   "in_archive": true,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "9TlIMqGuaXU",
+     "title": "IDOLS Reaction to IVE (아이브 무대 보는 코르티스 아일릿 엔시티위시 앤더블 키키 알디원) | MMA • 261115"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC2ktqOdW1YEQV03OUOO-hDQ",
+   "channel": "녕앤온리",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "R6i5JH_diyw",
+     "title": "[IVE] Reviewing Legendary Lives Before the Comeback | Live Recap | 08/26/08 YouTube Live"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCa5F9KzJe7IYOMyGHXk52Yg",
+   "channel": "백수의 심장",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "oqRE2OBySZQ",
+     "title": "261108 KGMA 키키 KiiiKiii - Pop Off Pop Off + 404(New Era)📍고척돔 4층 F열 시야"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCQ_TumTecRTDgDzpHtfeOMQ",
+   "channel": "쇼비즈 해부",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Z5fqkhthukw",
+     "title": "독특한 컬래버레이션이 화제: 장민호와 아이브 스트레이 키즈, 무대에서 첫 만남! 두 세대 팬들의 마음을 녹이는 '폭발적인' 공연."
+    }
+   ]
+  },
+  {
+   "channel_id": "UCcwgbUiXobjSE8wsa7TvSWA",
+   "channel": "아이조아이돌",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "xLrsTuUF3Jg",
+     "title": "팬싸 진상이름빌런 상황극하는 원영과 유진ㅋㅋㅋㅋ(아이브 장원영, 안유진)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCRYfOzGJb0MmsxhotIAYvlw",
+   "channel": "인다하우스",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "k2KUuwivBAE",
+     "title": "261018 IVE(아이브) Full Ver. @ NOL FESTIVAL(놀 페스티벌) K-POP STAGE"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCJEOUKIj_yXYnFnMcax9yOA",
+   "channel": "키키보드 KiiiKiiiBoard",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "6SCj9jYjWMg",
+     "title": "KiiiKiii Debut Showcase 무대 모음 Stages Compilation - I DO ME, BTG, 한 개뿐인 (ONE OFF) | [UNCUT GEM]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCSrUOjPamd67GxcMTdE8p7A",
+   "channel": "티브이데일리",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "gK1Z0kg7UWA",
+     "title": "[세로직캠] 아이브(IVE) - LOVE DIVE (펩시 썸머 페스타 2023 PEPSI SUMMER FESTA)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCfhw_ZGfY5mkumwza01e5kg",
+   "channel": "해질녁",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Ie_XFME-Y_o",
+     "title": "[눈물 바다가 된 아이브 IVE 올해의 앨범상+VCR ] 에스파,NCT DREAM,뉴진스,제로베이스원,라이즈, Reaction @231202 2023 mma 멜론뮤직어워드 직캠"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCO6WFbKW9yIx_J_8jgw_jEg",
+   "channel": "𝖞𝖚𝖓",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "cAQ173tP7ck",
+     "title": "251031 IVE - DIVE dance challenge | IVE WORLD TOUR ＜SHOW WHAT I AM＞"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCDXC88WDNyjENjuAskoA5VA",
+   "channel": "𝙇𝙪𝙢𝙞𝙣𝙤𝙪𝙨.",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Q16lXcan5bc",
+     "title": "[4K] 250324 KiiiKiii DEBUT SHOWCASE — BTG | HAUM FOCUS | 하음 직캠"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "channels": 124,
+  "unregistered": 80,
+  "registered": 44,
+  "with_new_videos": 96
+ },
+ "unregistered": [
+  {
+   "channel_id": "UCuR-sFDiTsgUIG3bJm9VViA",
+   "channel": "IveCzechDive",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 7,
+   "new_videos": [
+    {
+     "video_id": "BSbfSlo3CeQ",
+     "title": "IVE | Spotify DIVE ACADEMY LIVE | Looks Can Kill & Girls Girls Girls"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    },
+    {
+     "video_id": "QpwoMxWG230",
+     "title": "[ENG SUB] IVE (아이브) – 2026 SBS Gayo Daejeon Red Carpet & Interview | 261224"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCtVkz-vrQ0uoq-d6Jk4KjwA",
+   "channel": "NMZ KPOP",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 4,
+   "new_videos": [
+    {
+     "video_id": "ZXF-jghepF0",
+     "title": "IVE INTERVIEW ON INKIGAYO 260215"
+    },
+    {
+     "video_id": "xrTqxHtt38A",
+     "title": "IVE INTERVIEW ON INKIGAYO 260301"
+    },
+    {
+     "video_id": "ZXF-jghepF0",
+     "title": "IVE INTERVIEW ON INKIGAYO 260215"
+    },
+    {
+     "video_id": "ZXF-jghepF0",
+     "title": "IVE INTERVIEW ON INKIGAYO 260215"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC_YhP0zDrE0pjBNdXCXrVFA",
+   "channel": "K-contents Voyage",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 3,
+   "new_videos": [
+    {
+     "video_id": "CtNQOm2SJqc",
+     "title": "[Interview] IVE's 'BLACKHOLE', Marking Their New Chapter 💖 Killing Part Revealed 💥 | JTBC Newsroom"
+    },
+    {
+     "video_id": "qOudwwrNgyo",
+     "title": "KiiiKiii キキ 'I DO ME+404 (New Era)' Performane Moments 🌟"
+    },
+    {
+     "video_id": "jOg2Q4a6JfE",
+     "title": "Who's 5th Gen Top Tier?!👑Hearts2Hearts vs KiiiKiii Performance Comparison🔥"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCQrvzGHFkNkVBlqqe46kuYQ",
+   "channel": "Entertainment - Mediacorp",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "3rZA10EwiY0",
+     "title": "IVE reveals members' behaviours they can't stand!? IVE 互相爆料，她的这个行为最难忍！？#justswipelah"
+    },
+    {
+     "video_id": "3rZA10EwiY0",
+     "title": "IVE reveals members' behaviours they can't stand!? IVE 互相爆料，她的这个行为最难忍！？#justswipelah"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCF_76U7I7UxadB0O3yLg_dw",
+   "channel": "FANTUBE ARCHIVE",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "7mOYj0EZKq4",
+     "title": "[7K] kiiikiii (키키) 지유,이솔,수이,키야,하음 showcase DANCING ALONE 세로 직캠 260126"
+    },
+    {
+     "video_id": "wvfuKGlkUtA",
+     "title": "[세로직캠] kiiikiii 키키 쇼케이스 지유 모음.zip 260126"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3gpMwCtTQDXHLiqUhxmPEw",
+   "channel": "K-Wave Daily",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "YpBGSXS3orY",
+     "title": "31 Shows & 2 Domes: How IVE Silenced Every Live-Vocal Critic (2026)"
+    },
+    {
+     "video_id": "NDTvlUJZhzE",
+     "title": "16 Days to #1: How KiiiKiii Turned a \"404 Error\" Into a Grammy-Nominated K-Pop Phenomenon"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC8WQI_pbIl1lyafKFWGE-gQ",
+   "channel": "K-潮流",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "kWIRrILfb38",
+     "title": "IVE李瑞用英語回答採訪姐姐們滿臉欣慰 Liz說英語兪眞員瑛隨時支援| [K-潮流]"
+    },
+    {
+     "video_id": "kWIRrILfb38",
+     "title": "IVE李瑞用英語回答採訪姐姐們滿臉欣慰 Liz說英語兪眞員瑛隨時支援| [K-潮流]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC_PQqqpBDwwQx9XKaDRRdAw",
+   "channel": "Kpop Quiz",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "wLK6rPXbWzU",
+     "title": "DE NUEVO LES FALTAN EL RESPETO A IVE EN ENTREVISTA + CONFUNDEN A GAEUL CON OTRA IDOL+ NO LAS VALORAN"
+    },
+    {
+     "video_id": "pjzK9Xd4PV8",
+     "title": "WONYOUNG DE IVE REVELA SU MAYOR INSEGURIDAD FÍSICA"
+    }
+   ]
+  },
+  {
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel": "PICKCON / 픽콘",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "SZdQMGRVpus",
+     "title": "[전체 Full 영상] ive(아이브) 비바람 쳐도 Don't care 'bout it 오히려 럭키비키! 성대 찢는 'Rebels in ive's Heart' | 성균관대학교 축제"
+    },
+    {
+     "video_id": "mzJJDMAIgyw",
+     "title": "[LIVE] IVE -  Love Dive Title Track STAGE |  The 2nd Single Album [LOVE DIVE] Press Showcase"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC0Ecp-GtoM5xxRC4hvSLirg",
+   "channel": "coach",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "a21K1ulIuW4",
+     "title": "Coach x Spotify Tabby Tour l Song Sessions l SOYEON & KiiiKiii l Live Your Story"
+    },
+    {
+     "video_id": "a21K1ulIuW4",
+     "title": "Coach x Spotify Tabby Tour l Song Sessions l SOYEON & KiiiKiii l Live Your Story"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCuDkfHSxn9MGwl8NMWFL4uA",
+   "channel": "골든리즈리버",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 2,
+   "new_videos": [
+    {
+     "video_id": "U4Fe6rKhb0A",
+     "title": "아이브 - 메이크스타 1차 팬싸인회 FULL (261025)"
+    },
+    {
+     "video_id": "luGlpjiMZbM",
+     "title": "아이브 - 메이크스타 1차 팬싸인회 FULL (250831) [재업]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsI0fTvpWDgEiJUFv-bbWzg",
+   "channel": "4KLive",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "gmwcDCf6658",
+     "title": "[8K] IVE 아이브 Dance Challenge - SHOW WHAT I AM Concert in Hong Kong Day 1 260904"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCCiCtW7P3jaef6Y2kF-fCIQ",
+   "channel": "95 PERCENT",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "vEJi98AOWJo",
+     "title": "[KPOP IN PUBLIC CHALLENGE] KiiiKiii - 404(New Era) (ONE TAKE ver.) | Dance Cover By 95% From TAIWAN"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC_LXtEs90FdmN5ad503J3pA",
+   "channel": "BC 1テレビ",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Vn5paKHEz-c",
+     "title": "KiiiKiii「WhyKiiiKiii」がBillboard年間ベストK-POPアルバム10位に！世界が注目する理由とは？"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsVcseUYbYjldc-XgcsiEbg",
+   "channel": "Billboard",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "gEmsmXgnVjA",
+     "title": "IVE Shares Why “해야 HEYA” & “Accendio'' Are Favorite Songs Off Of New Album ‘IVE SWITCH’ | Billboard"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCO7pfX6aTCpPhenbgO1M8IA",
+   "channel": "Bomiloo",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "LlvvU1xGU1c",
+     "title": "IVE - After Like (Guitar Acoustic Mix)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCfgPM5YrIzRaciYllktF4MA",
+   "channel": "Bunny Playlist",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "ZkNBGJZ9uMQ",
+     "title": "아이브(IVE) - REBEL HEART | Band Live  | 아이유의 팔레트🎨"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCQXGqxhKJM-pHm3HNjDcqfg",
+   "channel": "BuzzFeed Japan",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "YvLNR6H4Msk",
+     "title": "【IVE】「誰が一番〇〇？」メンバーに質問してみた！【インタビュー】（日本語字幕）IVE Plays Who's Who"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCpTqmKVg0qil0j3ITSsGUCQ",
+   "channel": "Chenyeol",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "AxMjUG4dH-M",
+     "title": "IVE Genie (original by Girls’ Generation) Lyrics (Color Coded Lyrics)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCxULeWxhED-m7atRhEH8ujQ",
+   "channel": "Clare__Kong",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "ZNLGWui4hj0",
+     "title": "260903 아이브 홍콩 팬싸인회 IVE Fansign in Hong Kong FULL (Yetimall)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCLTJYYov2PJ3zVft9HY616Q",
+   "channel": "Coffee4U",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "tcpdXvUvrCI",
+     "title": "230520 IVE (아이브) \"Kitsch, After LIKE, LOVE DIVE, I AM\" 전체 직캠(Fancam) [4K 60p] @연세대학교 축제 아카라카"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC6J4-XMKl4iGzlOxWm1uPsw",
+   "channel": "DDカズ",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "o6t9gPBEJMc",
+     "title": "260731 KiiiKiii 키키 '404 (New Era)'"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCKUSnWgHxNdXXTmwm_Ub9IQ",
+   "channel": "Daydream",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "p87Xb44_Q2I",
+     "title": "IVE (아이브) '소원을 말해봐 (Genie)' Stage Dance Mirrored | Daydream"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCY0PTc_sOhRvtYNtvyA9i7Q",
+   "channel": "Dolby Atmos Kpop",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "tkJZKJbWRn8",
+     "title": "IVE - REBEL HEART [Apple Music Dolby Atmos]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCY0_rYh3uDi6UI4jGr9r5ag",
+   "channel": "GIOIA",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "hmG5YLaGVzs",
+     "title": "IVE KPOP RANDOM DANCE 2026 (ALL SONGS + POPULAR) (MIRRORED)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCqYw-CTd1dU2yGI71sEyqNw",
+   "channel": "GMA News",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "IC3jfkatw4s",
+     "title": "K-pop girl group na \"IVE\", nasa bansa na para sa kanilang \"IVE The First Fan Concert... | 24 Oras"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC7dHp0r2_QFgqZhj0bQ0H5w",
+   "channel": "IVEy daeng",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "-MKPy6upny4",
+     "title": "IVE REI and LE SSERAFIM KAZUHA casually talking in Korean and Japanese at the same time"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCqkxgFB7CRjyj0vSgZn1JIA",
+   "channel": "JeunJi 전지 K-POP",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Apl36vrUfVs",
+     "title": "[2022 MMA] IVE(아이브) 'LOVE DIVE + After LIKE' @ 2022 Melon Music Awards (MMA 2022)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCHzW_7Mf8G0JxP4b0LoAd7A",
+   "channel": "K-Culture NOW by 연합뉴스",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "pbDw94_Ffw8",
+     "title": "[LIVE] IVE 아이브 'ELEVEN' (일레븐) Showcase Stage 쇼케이스 무대 (안유진, 가을, 레이, 장원영, 리즈, 이서) /연합뉴스통통컬처"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsrIU16AU3JwRKRgCysJuaQ",
+   "channel": "K-潮流頻道",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "8lUbBViskus",
+     "title": "IVE Rei突然飆日語李瑞聽得滿臉問號瞬間笑翻 Liz需要用日語採訪別人畏縮在角落超可愛| [K-潮流]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCAqlxq4Bs9PjI86M9lM18TA",
+   "channel": "KOCOWA TV",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "QIsIfco4lKE",
+     "title": "IVE - \"Genie\" by Girls Generation Cover l Weekly Idol Ep 540 [ENG SUB]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCsGpnWxqJ6-9Ox66NVI58gw",
+   "channel": "KPOPlink",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "CuapLzLEGFw",
+     "title": "IU Teases January 4 Comeback — IVE & KiiiKiii, ILLIT & ENHYPEN | K-pop News Dec 14"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCvnfkYWAT6GmypcVV-UA-Hw",
+   "channel": "KiiiKiii em Português",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Szqs4m6iTI0",
+     "title": "KiiiKiii tenta passar pela Imigração do Spotify 🛂  |  Em PT-BR"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCKVpSPso23l-PWNG1c_b8qg",
+   "channel": "Kitty Kiat",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "SZf2benEMBg",
+     "title": "[KPOP IN PUBLIC | 4K] KiiiKiii 키키 '404 (New Era)' Dance Cover | LONDON"
+    }
+   ]
+  },
+  {
+   "channel_id": "UChqXHZhO0-l-4oM12G5RA3g",
+   "channel": "Kpop in Minutes",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Jqrx9EfvaxI",
+     "title": "Every IVE Member Explained in 13 Minutes"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC99JKg1cZm4_f-GOPN6qJzQ",
+   "channel": "Kpopworks",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Jd37AK7VnjA",
+     "title": "IVE 아이브 LOVE DIVE [Live Band Studio Version]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCRTGwMuaQM3UUC-EFXwQVTw",
+   "channel": "Last Pang",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "IcRsyiFDvOk",
+     "title": "[4K] 20251226 IVE 안유진 팬사인회 (feat. 장원영)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCzxImLJKhaDwn2Q1iWPiW4Q",
+   "channel": "Lau Friendly",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "ZvdGHyhiCcE",
+     "title": "IVE 演唱會 Dance Challenge"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4sFt_VsM0zEO-6Pg5oCwxw",
+   "channel": "Lunatic Soul",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "4ZMFxYIF9uw",
+     "title": "230807 IVE (아이브) - Kitsch / I AM @ 울산서머페스티벌 직캠 (Fullcam) #ive #아이브"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCiTFwf4VFGMyfg3cQlXP9JQ",
+   "channel": "NME",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "3CcUygT4QYw",
+     "title": "KiiiKiii on BLACKPINK, first text they sent this morning & first childhood memory | Firsts"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCCfK3X9L0VluGljsHlWKdmQ",
+   "channel": "PDDKR 피디디",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "o-URZ3wzYMU",
+     "title": "[MMA 2022] 아이브(IVE) 'After LIKE' & 'LOVE DIVE' | Full Perf."
+    }
+   ]
+  },
+  {
+   "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+   "channel": "Rock Music",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "0dzSlluBTZM",
+     "title": "아이브(IVE) WMAC DAEGU 2026 대구 세계마스터즈 육상 경기대회 Full Ver.(BANG BANG + 오프더레코드 + XOXZ + REBEL HEART + I AM)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
+   "channel": "STAY CAM",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "3OGU4dkIQJs",
+     "title": "260906 키키(KiiiKiii) SPOTV K-POP AWARDS #SKA #404 #NewEra #아두미 #PopOffPopOff #kpop"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC0IXvMUUPeYNVGe88ieMDEg",
+   "channel": "Seventeen",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "NYrS3OyC62E",
+     "title": "K-Pop Girl Group IVE Did *NOT* Want To Tell Us This | Besties on Besties | Seventeen"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC6Dot0dgBH9odsD_XKhci_w",
+   "channel": "ShadowByYoongi",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "eCM7xz7FnAQ",
+     "title": "IVE 'FLU' Lyrics (아이브 FLU 가사) [Color Coded Han_Rom_Eng] | ShadowByYoongi"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCd09ztChTkJ9dlY6RLawSog",
+   "channel": "Speedy Boykins",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Skx2hwGc2nY",
+     "title": "iShowSpeed PERFORMS With K-POP Girl Group KiiiKiii In South Korea!"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCxHiNZ8Md1ZlaVRcbl80MGA",
+   "channel": "THE NOITE",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "XEcc0nhL9Rs",
+     "title": "Why Does KiiiKiii Sound Like They Have Been Here for Years?"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4rELfQdk6ykEslDwPc7UAg",
+   "channel": "Unnie Bulletin",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "KJ9i9b7Agb4",
+     "title": "ARMY, BTS Made Billboard History! K-Pop's 2026 Year-End Wins 🏆 CORTIS, JENNIE, IVE, KiiiKiii"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCphXm7TyJKC1IQWrSed8C2w",
+   "channel": "ViVi channel",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "hH0BESJnky8",
+     "title": "【KiiiKiii】こんなに賑やかで可愛いって知ってた？♡ 5人の自由過ぎる回答に思わず笑顔になっちゃう20分をどうぞ"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCzNxifL1kepYtYavRn_WBmw",
+   "channel": "Vinpoe",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "AVIgWn7TDtg",
+     "title": "KiiiKiii The 2nd EP [Delulu Pack] Showcase | KiiiKiii YouTube LIVE [SUB] 260126"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3vSowEJ70-h7AJGLvOP1YQ",
+   "channel": "VivienneKpopNews",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "h66qsHu8TZM",
+     "title": "KiiiKiii Name Drama / Jeongyeon@twice Leaves JYP / Stray Kids Billboard Record #kpopnews"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC1xIOIPAqDdwWtByII6P5BA",
+   "channel": "YEP",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "SFUQGU6QqnE",
+     "title": "[GENIE] 260322 IVE Rei Focus Fancam"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCgud4bNJAXI8BwcPG8SIcMQ",
+   "channel": "YTL 隨拍",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Ns8eBd7aShU",
+     "title": "261031 IVE 아이브 簽售會-photo time 1/2"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCMGn0Ns8k-2M-hZDoxlBUCA",
+   "channel": "YTN star",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "PVn_w98Tqiw",
+     "title": "장원영 팬사인회서 무슨 일? 중국 인플루언서 뭇매 / YTN star"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCAshqBTxVSkgi2n7lM-Nbqw",
+   "channel": "Yami⚡",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "6cr_EvNH5tY",
+     "title": "Kya KiiiKiii performance - cover | Bloodsucker - Cil | Knowing Bros episode 520 | sub Indonesia"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCF12OQPtMl-_fWDZ367wudg",
+   "channel": "Yeon",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "JhJmQhaDDso",
+     "title": "260223 IVE 아이브 REVIVE+ SHOWCASE focus 원영 유진"
+    }
+   ]
+  },
+  {
+   "channel_id": "UChxGssztwkvq18Y8qhyOFkw",
+   "channel": "bwunni 🎶",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Y1Nl7iVcC_U",
+     "title": "KPOP RANDOM DANCE [IVE ver.] 7min #ive #kpop #kpoprandomdancechallenge #kpoprandomdance #wonyoung "
+    }
+   ]
+  },
+  {
+   "channel_id": "UCL3Z0Iq5ekH_lJYe26PS_rw",
+   "channel": "dal",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "0hdEY4PdcVA",
+     "title": "IVE 아이브 'BLACKHOLE' [REVIVE+] SHOWCASE"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCxaZJvBdpOYSvt9-VrchwPA",
+   "channel": "fuka",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "BycDKttoLb0",
+     "title": "KiiiKiii, Candy Pink Magic Hole Flip Phone, What Do I Do??????????????????????????"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCC_VJUHx0gFWnGZZyDTJ0sA",
+   "channel": "imyourfilter",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "jNdXirK65lU",
+     "title": "[with names] IVE 아이브 ‘ELEVEN’ MV"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4ZsldG0Zo-gyxC0yheIw2A",
+   "channel": "ive ive",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "5zZVsL5JF_8",
+     "title": "20211201 아이브 IVE  데뷔 쇼케이스 -  Take It"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCnhCmSdXQ0TebJIai89Sb4Q",
+   "channel": "manuelvi",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "GpJMuFB70q0",
+     "title": "ILLIT 'Billyeoon Goyangi (Do the Dance)' challenge - Yujin IVE 2026 Fan Concert"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCijMFPOf39WzABuHBsQHh3A",
+   "channel": "sunset",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "E-KE9Ofp7TM",
+     "title": "260321 IVE fan concert '소원을 말해봐(Genie)' 아이브 가을 직캠 IVE GAEUL Genie 4k fan cam"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCPQ7sh6Oi4aEA8uDYGTE5Pw",
+   "channel": "twentyfour news",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "XBoGkLvpB9I",
+     "title": "Interview... IVE radiates charm and reveals they're so excited to meet all the DIVEs at the concert"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCNMOf5hJ-pJtX3vWKYpyKRw",
+   "channel": "zjiapan",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "5O494icVzY0",
+     "title": "20260322 IVE 아이브 - INTRO + Genie  IVE THE 4TH FAN CONCERT DIVE into IVE"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3WyfUir0HD8sFI4AVAl6SQ",
+   "channel": "ข่าวเวิร์คพอยท์ 23",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "1DgZw3ngiPI",
+     "title": "สดใสสมวัย! 6 สาว \"IVE\" ฟินเต็มอิ่ม สัมภาษณ์สุด EXCLUSIVE  I 15-07-66"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC3gp1pr5NYX87DU7nPjlmpA",
+   "channel": "めざましmedia",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "vjy4V5Lq7KU",
+     "title": "IVEインタビュー！好きな日本語と韓国語を教えて！"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC4UeuSqXXUedGXIe7OVKw8Q",
+   "channel": "蛋狗 EggDog",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "NqmmcHOCB20",
+     "title": "[IVE] The juniors who are reforming the military discipline of their predecessors"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCAG8dN1Azro6xNhc3NbMtmg",
+   "channel": "音楽ナタリー",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "tjNKrTxfuyY",
+     "title": "IVE debut commemorative interview! Behind-the-scenes story behind the production of \"ELEVEN\""
+    }
+   ]
+  },
+  {
+   "channel_id": "UCorQ2_2ylADiF5IvTt1r6Ng",
+   "channel": "고려대학교 TV방송국 KTN",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "UYK-6omPBrM",
+     "title": "[4K]250522 아이브 (IVE) Full Ver | 2025 고려대학교 석탑대동제 (REBEL HEART, IAM, etc)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UC2ktqOdW1YEQV03OUOO-hDQ",
+   "channel": "녕앤온리",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "R6i5JH_diyw",
+     "title": "[IVE] Reviewing Legendary Lives Before the Comeback | Live Recap | 08/26/08 YouTube Live"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCa5F9KzJe7IYOMyGHXk52Yg",
+   "channel": "백수의 심장",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "oqRE2OBySZQ",
+     "title": "261108 KGMA 키키 KiiiKiii - Pop Off Pop Off + 404(New Era)📍고척돔 4층 F열 시야"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCQ_TumTecRTDgDzpHtfeOMQ",
+   "channel": "쇼비즈 해부",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Z5fqkhthukw",
+     "title": "독특한 컬래버레이션이 화제: 장민호와 아이브 스트레이 키즈, 무대에서 첫 만남! 두 세대 팬들의 마음을 녹이는 '폭발적인' 공연."
+    }
+   ]
+  },
+  {
+   "channel_id": "UCcwgbUiXobjSE8wsa7TvSWA",
+   "channel": "아이조아이돌",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "xLrsTuUF3Jg",
+     "title": "팬싸 진상이름빌런 상황극하는 원영과 유진ㅋㅋㅋㅋ(아이브 장원영, 안유진)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCRYfOzGJb0MmsxhotIAYvlw",
+   "channel": "인다하우스",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "k2KUuwivBAE",
+     "title": "261018 IVE(아이브) Full Ver. @ NOL FESTIVAL(놀 페스티벌) K-POP STAGE"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCJEOUKIj_yXYnFnMcax9yOA",
+   "channel": "키키보드 KiiiKiiiBoard",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "6SCj9jYjWMg",
+     "title": "KiiiKiii Debut Showcase 무대 모음 Stages Compilation - I DO ME, BTG, 한 개뿐인 (ONE OFF) | [UNCUT GEM]"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCSrUOjPamd67GxcMTdE8p7A",
+   "channel": "티브이데일리",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "gK1Z0kg7UWA",
+     "title": "[세로직캠] 아이브(IVE) - LOVE DIVE (펩시 썸머 페스타 2023 PEPSI SUMMER FESTA)"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCfhw_ZGfY5mkumwza01e5kg",
+   "channel": "해질녁",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Ie_XFME-Y_o",
+     "title": "[눈물 바다가 된 아이브 IVE 올해의 앨범상+VCR ] 에스파,NCT DREAM,뉴진스,제로베이스원,라이즈, Reaction @231202 2023 mma 멜론뮤직어워드 직캠"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCO6WFbKW9yIx_J_8jgw_jEg",
+   "channel": "𝖞𝖚𝖓",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "cAQ173tP7ck",
+     "title": "251031 IVE - DIVE dance challenge | IVE WORLD TOUR ＜SHOW WHAT I AM＞"
+    }
+   ]
+  },
+  {
+   "channel_id": "UCDXC88WDNyjENjuAskoA5VA",
+   "channel": "𝙇𝙪𝙢𝙞𝙣𝙤𝙪𝙨.",
+   "kind": "quarantine",
+   "registered_label": null,
+   "in_archive": false,
+   "seen": 1,
+   "new_videos": [
+    {
+     "video_id": "Q16lXcan5bc",
+     "title": "[4K] 250324 KiiiKiii DEBUT SHOWCASE — BTG | HAUM FOCUS | 하음 직캠"
+    }
+   ]
+  }
+ ]
+}

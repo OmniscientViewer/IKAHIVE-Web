@@ -1,0 +1,272 @@
+{
+ "schema": 1,
+ "note": "Reviewed publishers outside the agency. Every entry is an id that YouTube reported for a channel whose own upload names IVE or KiiiKiii, re-checked by scripts/verify_external_channels.py (handle -> externalId -> handle). role says what the publisher is: brand, magazine, music-platform, global-media, studio, event, press. group null means both groups.",
+ "channels": {
+  "UCsVcseUYbYjldc-XgcsiEbg": {
+   "label": "Billboard",
+   "role": "global-media",
+   "group": null,
+   "members": [],
+   "handle": "@Billboard",
+   "verified_at": "2026-12-29T11:39:01Z",
+   "evidence": [
+    "gEmsmXgnVjA",
+    "n3zRA1xKwHU",
+    "sdX-GsrGasA"
+   ]
+  },
+  "UCiTFwf4VFGMyfg3cQlXP9JQ": {
+   "label": "NME",
+   "role": "global-media",
+   "group": null,
+   "members": [],
+   "handle": "@NME",
+   "verified_at": "2026-12-29T11:39:16Z",
+   "evidence": [
+    "3CcUygT4QYw",
+    "HjOGGh2-CXs"
+   ]
+  },
+  "UCQXGqxhKJM-pHm3HNjDcqfg": {
+   "label": "BuzzFeed Japan",
+   "role": "global-media",
+   "group": "IVE",
+   "members": [],
+   "handle": "@BuzzFeedJapan",
+   "verified_at": "2026-12-29T11:39:03Z",
+   "evidence": [
+    "hzwQ-MPMte4",
+    "YvLNR6H4Msk"
+   ]
+  },
+  "UCQrvzGHFkNkVBlqqe46kuYQ": {
+   "label": "Entertainment - Mediacorp",
+   "role": "global-media",
+   "group": null,
+   "members": [],
+   "handle": "@MediacorpEntertainment",
+   "verified_at": "2026-12-29T11:39:07Z",
+   "evidence": [
+    "3rZA10EwiY0",
+    "KMZhX8bjebY"
+   ]
+  },
+  "UCqYw-CTd1dU2yGI71sEyqNw": {
+   "label": "GMA News",
+   "role": "global-media",
+   "group": "IVE",
+   "members": [],
+   "handle": "@gmanews",
+   "verified_at": "2026-12-29T11:39:09Z",
+   "evidence": [
+    "IC3jfkatw4s",
+    "IWVOsTrZ4x8",
+    "OLLv0cSHfPk"
+   ]
+  },
+  "UC3WyfUir0HD8sFI4AVAl6SQ": {
+   "label": "ข่าวเวิร์คพอยท์ 23",
+   "role": "global-media",
+   "group": "IVE",
+   "members": [],
+   "handle": "@WorkpointNews23",
+   "verified_at": "2026-12-29T11:39:34Z",
+   "evidence": [
+    "1DgZw3ngiPI"
+   ]
+  },
+  "UCAG8dN1Azro6xNhc3NbMtmg": {
+   "label": "音楽ナタリー",
+   "role": "global-media",
+   "group": "IVE",
+   "members": [],
+   "handle": "@music.natalie",
+   "verified_at": "2026-12-29T11:39:38Z",
+   "evidence": [
+    "tjNKrTxfuyY"
+   ]
+  },
+  "UC3gp1pr5NYX87DU7nPjlmpA": {
+   "label": "めざましmedia",
+   "role": "global-media",
+   "group": "IVE",
+   "members": [],
+   "handle": "@mezamashimedia",
+   "verified_at": "2026-12-29T11:39:36Z",
+   "evidence": [
+    "dkh1EbZSPr4",
+    "nZ714zt_N2I",
+    "fcbkhaHmZ00"
+   ]
+  },
+  "UCMGn0Ns8k-2M-hZDoxlBUCA": {
+   "label": "YTN star",
+   "role": "press",
+   "group": null,
+   "members": [],
+   "handle": "@ytnstar",
+   "verified_at": "2026-12-29T11:39:30Z",
+   "evidence": [
+    "j55SQuKFbUU",
+    "V2FjUJLB2ac",
+    "4rwpLb-9dBQ"
+   ]
+  },
+  "UCHzW_7Mf8G0JxP4b0LoAd7A": {
+   "label": "K-Culture NOW by 연합뉴스",
+   "role": "press",
+   "group": "IVE",
+   "members": [],
+   "handle": "@K-Culture-NOW",
+   "verified_at": "2026-12-29T11:39:12Z",
+   "evidence": [
+    "nwu-rUasiys",
+    "pbDw94_Ffw8",
+    "Kl84LHXUXrg"
+   ]
+  },
+  "UCAqlxq4Bs9PjI86M9lM18TA": {
+   "label": "KOCOWA TV",
+   "role": "global-media",
+   "group": "IVE",
+   "members": [],
+   "handle": "@KOCOWA",
+   "verified_at": "2026-12-29T11:39:14Z",
+   "evidence": [
+    "6CY4tqc3elc",
+    "Zjb6mv6E3XE",
+    "iPczucCIjXQ"
+   ]
+  },
+  "UCphXm7TyJKC1IQWrSed8C2w": {
+   "label": "ViVi channel",
+   "role": "magazine",
+   "group": "KiiiKiii",
+   "members": [],
+   "handle": "@vivichannel",
+   "verified_at": "2026-12-29T11:39:26Z",
+   "evidence": [
+    "21eWQCKhUHA",
+    "PeCCey4hsW0",
+    "4D5znJwoKxw"
+   ]
+  },
+  "UC4LADtN8xwppFydHUB1s5uA": {
+   "label": "Cosmopolitan",
+   "role": "magazine",
+   "group": "IVE",
+   "members": [],
+   "handle": "@cosmopolitan",
+   "verified_at": "2026-12-29T11:39:05Z",
+   "evidence": [
+    "Qud7yHQI234"
+   ]
+  },
+  "UC0IXvMUUPeYNVGe88ieMDEg": {
+   "label": "Seventeen",
+   "role": "magazine",
+   "group": "IVE",
+   "members": [],
+   "handle": "@SeventeenMagazine",
+   "verified_at": "2026-12-29T11:39:21Z",
+   "evidence": [
+    "NYrS3OyC62E"
+   ]
+  },
+  "UCBzYJbusdla_D-aLpM1j0Gw": {
+   "label": "Thursday Island",
+   "role": "brand",
+   "group": "KiiiKiii",
+   "members": [],
+   "handle": "@thursdayisland8302",
+   "verified_at": "2026-12-29T11:39:23Z",
+   "evidence": [
+    "ccAYt6-RVQw",
+    "G8h96WMSgJ4",
+    "XeiDxNWot_Q"
+   ]
+  },
+  "UCUBfD6QIsXsldxBhkugDRfg": {
+   "label": "WEGO OFFICIAL",
+   "role": "brand",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "handle": "@WEGOmovies",
+   "verified_at": "2026-12-29T11:39:28Z",
+   "evidence": [
+    "O8KlBF1HFq0",
+    "rbORtFcfWUQ",
+    "TIoU91jAGUo"
+   ]
+  },
+  "UCKVExhV0R41VJr2q74J8ymw": {
+   "label": "내셔널지오그래픽어패럴",
+   "role": "brand",
+   "group": "IVE",
+   "members": [
+    "이서"
+   ],
+   "handle": "@NATIONALGEOGRAPHIC-APPAREL",
+   "verified_at": "2026-12-29T11:39:43Z",
+   "evidence": [
+    "cU-KgGN3-Ko",
+    "ZjhPb0f3DBQ",
+    "2lvdZ14glIE"
+   ]
+  },
+  "UCcnuX_bIl_3k7mOcYIhScFg": {
+   "label": "닥터엘시아_Dr.althea",
+   "role": "brand",
+   "group": "IVE",
+   "members": [
+    "장원영"
+   ],
+   "handle": "@Dralthea",
+   "verified_at": "2026-12-29T11:39:44Z",
+   "evidence": [
+    "h3MIaF2olNE",
+    "GsbYbvFAhX8",
+    "HLKvdptXWPs"
+   ]
+  },
+  "UC0Ecp-GtoM5xxRC4hvSLirg": {
+   "label": "coach",
+   "role": "brand",
+   "group": "KiiiKiii",
+   "members": [],
+   "handle": "@coach",
+   "verified_at": "2026-12-29T11:39:31Z",
+   "evidence": [
+    "a21K1ulIuW4"
+   ]
+  },
+  "UCorQ2_2ylADiF5IvTt1r6Ng": {
+   "label": "고려대학교 TV방송국 KTN",
+   "role": "event",
+   "group": "IVE",
+   "members": [],
+   "handle": "@koreaunivktn",
+   "verified_at": "2026-12-29T11:39:41Z",
+   "evidence": [
+    "axsxGLT0SyE",
+    "GZoX9ZCO0eQ",
+    "UYK-6omPBrM"
+   ]
+  },
+  "UChDyxL-ofcSqvBAStmAnNgQ": {
+   "label": "PICKCON / 픽콘",
+   "role": "event",
+   "group": "IVE",
+   "members": [],
+   "handle": "@THESTAR",
+   "verified_at": "2026-12-29T11:39:19Z",
+   "evidence": [
+    "8IKRxWth8bM",
+    "SZdQMGRVpus",
+    "qGZEVnjdf1M"
+   ]
+  }
+ }
+}

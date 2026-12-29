@@ -114,8 +114,32 @@
   }
  ],
  "strict_group_count": 8,
- "loose_group_count": 15,
+ "loose_group_count": 17,
  "loose_groups": [
+  {
+   "title": "🩵KiiiKiii(키키)🩵Pop Off Pop Off🩵KYA(키야)🩵_Stage Mix(교차 편집)  #KiiiKiii #Pop Off Pop Off #KYA #키키 #키야",
+   "duration": 30,
+   "ids": [
+    "HUfvrhRp_p4",
+    "OqGyVdc_GvE"
+   ],
+   "channels": [
+    "K-POP_idol_Shorts",
+    "엔믹스기특해"
+   ]
+  },
+  {
+   "title": "🩵KiiiKiii(키키)🩵Pop Off Pop Off🩵JIYU(지유)🩵_Stage Mix(교차 편집)  #KiiiKiii #Pop Off Pop Off #JIYU #키키 #지유",
+   "duration": 32,
+   "ids": [
+    "VxYHWs5fD-M",
+    "gbEPNFOml98"
+   ],
+   "channels": [
+    "K-POP_idol_Shorts",
+    "엔믹스기특해"
+   ]
+  },
   {
    "title": "KiiiKiii - BTG #SplitScreen #SplitBank #MusicBank #Shorts | KBS WORLD TV",
    "duration": 35,
@@ -297,6 +321,6 @@
    ]
   }
  ],
- "annotated": 3,
+ "annotated": 0,
  "deleted": 0
 }

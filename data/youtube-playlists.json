@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T19:45:51Z",
+  "generated_at": "2026-12-29T12:09:17Z",
   "provider": "youtube-data-api",
-  "records": 6260,
-  "channels": 217,
+  "records": 6850,
+  "channels": 323,
   "playlists": [
     {
       "id": "PLPhtNKiHTFyob6KUBxHdAdHlliwZTMBFc",
@@ -3289,8 +3289,9 @@
       "title": "KiiiPoiiint",
       "channel": "KiiiKiii",
       "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
-      "item_count": 106,
+      "item_count": 107,
       "videos": [
+        "trn4ijX2y2s",
         "lYHQwqlObfU",
         "s3nxKB_lW2s",
         "4Yg4dKx0Xcs",
@@ -3781,7 +3782,7 @@
       "title": "KiiiKiii Berriz Live(2026)",
       "channel": "전지적시청자의시점",
       "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
-      "item_count": 63,
+      "item_count": 64,
       "videos": [
         "UeHNeBFe-_8",
         "bt2UulRQD0c",
@@ -4817,6 +4818,48 @@
       ]
     },
     {
+      "id": "PLSqdvpUhVJJk",
+      "title": "uu",
+      "channel": "supergaga",
+      "channel_id": "UC03QfSvEby-JERBBFm62pgA",
+      "item_count": 1593,
+      "videos": [
+        "r4DGnfXs4W8",
+        "wdT4oMaMlBg",
+        "RBaW5aK35os",
+        "uQp8gxnVNN8",
+        "SsogfDBQ2E0",
+        "6-3SQ9yy2H4"
+      ]
+    },
+    {
+      "id": "PLBp2ieSYkghZ2a_6p_a2apWM9S_ZySpy2",
+      "title": "IVE",
+      "channel": "VZ FANCAM",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "item_count": 194,
+      "videos": [
+        "qg8dHbw_0TY",
+        "yYpFGRoH0eI",
+        "Q4fuoxYKsnY",
+        "7Cx9HhOpUrA",
+        "DgocVA-mu8Y"
+      ]
+    },
+    {
+      "id": "PLBp2ieSYkghZCxiD8ylMKeqWq6ObAgGbc",
+      "title": "KiiiKiii",
+      "channel": "VZ FANCAM",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "item_count": 52,
+      "videos": [
+        "v5I8nMFrfvk",
+        "yof2fwf_L4M",
+        "mUA5F9iaai4",
+        "LiA2rfmWe1s"
+      ]
+    },
+    {
       "id": "PLPhtNKiHTFyodBRL3inlYtLxK6f4NY3Dc",
       "title": "After LIKE - The 3rd Single Album",
       "channel": "IVE",
@@ -4841,6 +4884,18 @@
       ]
     },
     {
+      "id": "PLbfIe6qlLwSIWzeyUFKwhQBpZ3frHGfXH",
+      "title": "KiiiKiii 키키",
+      "channel": "K-POP 날것이 좋아",
+      "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
+      "item_count": 22,
+      "videos": [
+        "vuhMD2W-hLc",
+        "J4X_a9-Te1M",
+        "7AUJpuiEooI"
+      ]
+    },
+    {
       "id": "PLPhtNKiHTFyq4q_XWuZl0---qgTicdIHS",
       "title": "LOVE DIVE - The 2nd Single Album",
       "channel": "IVE",
@@ -4850,17 +4905,6 @@
         "l-jZOXa7gQY",
         "pXbugSyo0tI",
         "Y8JFxS1HlDo"
-      ]
-    },
-    {
-      "id": "PL5sJym466m43i2VveIvahtzkx7aanPGfC",
-      "title": "[CELEB]",
-      "channel": "Allure Korea",
-      "channel_id": "UCcTWmzBmvxAKtM1tQ0VMwZA",
-      "item_count": 333,
-      "videos": [
-        "PYAfGV1kukA",
-        "_037bSnAyRg"
       ]
     }
   ]
