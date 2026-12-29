@@ -36,6 +36,7 @@ import {
   recentDayLabel,
   type CategoryShelfData,
   sectionListTitle,
+  isContentsSection,
   formatCount,
 } from "./gallery";
 import { ERA_PLAYLISTS, IVE_MEMBERS, KIIIKIII_MEMBERS, type RecentAtMap, type ContentBucket, type ContentVideo, type EraPlaylist, type ShortsBucket, type YoutubeLiveBucket, type BerrizLiveBucket, type GroupFilter, type NoticePost, type SectionTab, type SortOrder, type Video } from "./archive-types";
@@ -270,7 +271,7 @@ export function MobileView({
   const [cinemaMode, setCinemaMode] = useState(false);
   const [landscape, setLandscape] = useState(false);
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
-  const showingNotices = section === "contents" && contentBucket === "notice" && !bucketExclude && !watchLaterOnly && !recentOnly;
+  const showingNotices = isContentsSection(section) && contentBucket === "notice" && !bucketExclude && !watchLaterOnly && !recentOnly;
   const shortsOpen = Boolean(playing && isShortVideo(playing));
   const [miniId,setMiniId]=useState<string|null>(null);
   const [corner,setCorner]=useState(0);
@@ -309,10 +310,10 @@ export function MobileView({
           : [];
   const bucketLabel = MOBILE_BUCKETS.find((bucket) => bucket.id === contentBucket)?.label ?? null;
   const activeFilters = [
-    section === "contents" && contentBucket !== "all" && bucketLabel
+    isContentsSection(section) && contentBucket !== "all" && bucketLabel
       ? { key: "bucket", label: bucketExclude ? `-${bucketLabel}` : bucketLabel, except: bucketExclude, clear: () => onBucket("all"), toggle: onToggleCategoryExclude }
       : null,
-    (section === "contents" || section === "shorts") && playlistFilter
+    (isContentsSection(section) || section === "shorts") && playlistFilter
       ? { key: "playlist", label: `[${eraPlaylistLabel(playlistFilter)}]`, clear: () => onPlaylist(null) }
       : null,
     section === "shorts" && shortsBucket !== "all"
@@ -846,7 +847,7 @@ export function MobileView({
           <div className="console-bar mobile-console">
             <div className="console-category-row">
               <div className="console-category-pills">
-                {section === "contents" ? (
+                {isContentsSection(section) ? (
                   <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("컨텐츠 분류")}>
                     {CONTENT_BUCKETS.map((bucket) => (
                       <button
@@ -878,7 +879,7 @@ export function MobileView({
                   </div>
                 ) : null}
               </div>
-              {(section === "contents" || section === "shorts") && group === "IVE" ? (
+              {(isContentsSection(section) || section === "shorts") && group === "IVE" ? (
                 <div className="relative shrink-0">
                   <button type="button" aria-expanded={playlistOpen} onClick={() => setPlaylistOpen((open) => !open)} className={`toolbar-text h-10 whitespace-nowrap text-xs ${playlistFilter ? "is-active" : ""}`}>
                     {playlistFilter ? `[${eraPlaylistLabel(playlistFilter)}]` : ui("재생목록")} ▾
@@ -940,7 +941,7 @@ export function MobileView({
             ))}
           </div>
         ) : null}
-        {section === "contents" && categoryShelf ? (
+        {isContentsSection(section) && categoryShelf ? (
           <CategoryShelf
             data={categoryShelf}
             active={
@@ -1113,8 +1114,9 @@ export function MobileView({
         aria-label={ui("모바일 하단 메뉴")}
       >
         <div className="mobile-bottom-bar flex h-14 shrink-0 items-stretch">
-          <div className="grid min-w-0 flex-1 grid-cols-5" role="tablist" aria-label={ui("상위 메뉴")}>
+          <div className="grid min-w-0 flex-1 grid-cols-6" role="tablist" aria-label={ui("상위 메뉴")}>
             <TabButton active={!watchLaterOnly && !recentOnly && section === "contents"} label="Contents" icon="contents" tabId="contents" onClick={() => handleTab("contents")} />
+            <TabButton active={!watchLaterOnly && !recentOnly && section === "fan"} label="Fan Contents" lines={["Fan", "Contents"]} icon="fan" tabId="fan" onClick={() => handleTab("fan")} />
             <TabButton active={!watchLaterOnly && !recentOnly && section === "shorts"} label="Shorts" icon="shorts" tabId="shorts" onClick={() => handleTab("shorts")} />
             <TabButton active={!watchLaterOnly && !recentOnly && section === "youtube"} label="Youtube Live" lines={["Youtube", "Live"]} icon="live" tabId="youtube" onClick={() => handleTab("youtube")} />
             <TabButton active={!watchLaterOnly && !recentOnly && section === "berriz"} label="Berriz Live" lines={["Berriz", "Live"]} icon="berriz" tabId="berriz" onClick={() => handleTab("berriz")} />
@@ -1135,7 +1137,7 @@ export function MobileView({
               </button>
             </div>
 
-            {section === "contents" ? (
+            {isContentsSection(section) ? (
               <FilterSection title={ui("카테고리")}>
                 <FilterChip active={contentBucket === "all"} onClick={() => onBucket("all")}>
                   All
@@ -1154,7 +1156,7 @@ export function MobileView({
               </FilterSection>
             ) : null}
 
-            {(section === "contents" || section === "shorts") ? (
+            {(isContentsSection(section) || section === "shorts") ? (
               <FilterSection title={ui("빠른 재생목록")}>
                 <FilterChip active={playlistFilter === null} onClick={() => onPlaylist(null)}>
                   All
@@ -1167,7 +1169,7 @@ export function MobileView({
               </FilterSection>
             ) : null}
 
-            {section === "contents" && contentCategories.length > 0 ? (
+            {isContentsSection(section) && contentCategories.length > 0 ? (
               <FilterSection title={ui("자체 컨텐츠 시리즈")}>
                 {contentCategories.map((name) => (
                   <FilterChip key={name} active={contentCategoryFilter === name} onClick={() => onCategory(name)}>
@@ -1656,7 +1658,7 @@ function TabButton({
   active: boolean;
   label: string;
   lines?: [string, string];
-  icon: "contents" | "shorts" | "live" | "berriz" | "awards" | "bookmark";
+  icon: "contents" | "fan" | "shorts" | "live" | "berriz" | "awards" | "bookmark";
   filled?: boolean;
   tabId?: string;
   onClick: () => void;
@@ -1724,7 +1726,7 @@ function TabIcon({
   name,
   filled = false,
 }: {
-  name: "contents" | "shorts" | "live" | "berriz" | "awards" | "bookmark" | "clock";
+  name: "contents" | "fan" | "shorts" | "live" | "berriz" | "awards" | "bookmark" | "clock";
   filled?: boolean;
 }) {
   const className = `h-[18px] w-[18px] ${filled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""}`;
@@ -1736,6 +1738,19 @@ function TabIcon({
       <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="8.4" />
         <path d="M12 7.6V12l3 1.9" />
+      </svg>
+    );
+  }
+  if (name === "fan") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path
+          d="M12 19.4 6.7 14a3.4 3.4 0 0 1 4.9-4.7l.4.4.4-.4A3.4 3.4 0 0 1 17.3 14L12 19.4Z"
+          fill={filled ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth={filled ? 0 : 1.7}
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }

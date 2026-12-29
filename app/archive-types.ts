@@ -36,7 +36,7 @@ export type BerrizLiveBucket = "all" | "solo" | "unit" | "voice";
 export type ContentVideo = Video & {
   category: string;
   bucket?: string | null;
-  /** "official" or "external", decided by the uploader's channel id. */
+  /** "official", "external" or "fan", decided by the uploader's channel id. */
   source_kind?: string | null;
 };
 
@@ -52,7 +52,7 @@ export type NoticePost = {
   published_at?: string | null;
 };
 
-export type SectionTab = "contents" | "shorts" | "youtube" | "berriz" | "awards";
+export type SectionTab = "contents" | "fan" | "shorts" | "youtube" | "berriz" | "awards";
 export type RecentAtMap = Record<string, number>;
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
 export type SortOrder = "newest" | "oldest";

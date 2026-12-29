@@ -150,6 +150,7 @@ export function classifyBerrizLive(video: Video): Exclude<BerrizLiveBucket, "all
 }
 
 export function sectionListTitle(section: SectionTab) {
+  if (section === "fan") return "Fan Contents";
   if (section === "shorts") return "Shorts";
   if (section === "youtube") return "Youtube Live";
   if (section === "berriz") return "Berriz Live";
@@ -1693,7 +1694,13 @@ function usesShortsWatchLayout(section: SectionTab, video: Video): boolean {
 }
 
 export function isOfficialSection(section: SectionTab): boolean {
-  return section === "contents" || section === "shorts";
+  return section === "contents" || section === "shorts" || section === "fan";
+}
+
+// The fan tab reuses the contents shelf, its filters and its pager; only the
+// publisher differs. Fan crews never mix into the contents shelf itself.
+export function isContentsSection(section: SectionTab): boolean {
+  return section === "contents" || section === "fan";
 }
 
 export function isHubSection(section: SectionTab): boolean {
@@ -1942,6 +1949,7 @@ export function Gallery({
   const [section, setSection] = useState<SectionTab>(() => {
     if (
       initialTab === "contents" ||
+      initialTab === "fan" ||
       initialTab === "shorts" ||
       initialTab === "youtube" ||
       initialTab === "berriz" ||
@@ -2064,11 +2072,19 @@ export function Gallery({
   }), []);
 
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
-  const officialContents = useMemo(() => uniqueContents.filter((video) => !isShortVideo(video)), [uniqueContents]);
+  const isFanRow = (video: ContentVideo) => video.source_kind === "fan";
+  const officialContents = useMemo(
+    () => uniqueContents.filter((video) => !isShortVideo(video) && !isFanRow(video)),
+    [uniqueContents],
+  );
+  const fanContents = useMemo(
+    () => uniqueContents.filter((video) => !isShortVideo(video) && isFanRow(video)),
+    [uniqueContents],
+  );
   const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
-  const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : section === "contents" || isHubSection(section) ? officialContents : videos;
+  const liveVideos = section === "youtube" ? youtubeLives : section === "shorts" ? officialShorts : isContentsSection(section) || isHubSection(section) ? officialContents : videos;
   const liveReplay = Boolean(playing && youtubeLives.some((video) => video.video_id === playing.video_id));
-  const catalog = isHubSection(section) ? uniqueContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
+  const catalog = isHubSection(section) ? uniqueContents : section === "fan" ? fanContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
@@ -2077,7 +2093,7 @@ export function Gallery({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const visibleNotices = useMemo(() => {
-    if (section !== "contents" || contentBucket !== "notice" || bucketExclude) return [];
+    if (!isContentsSection(section) || contentBucket !== "notice" || bucketExclude) return [];
     const needle = query.trim().toLowerCase();
     return notices.filter((notice) => {
       if (!videoInGroup(notice, contentGroup)) return false;
@@ -2104,7 +2120,7 @@ export function Gallery({
   const facetGroup = usesContentScope(section) ? contentGroup : group;
   const yearOptions = useMemo(() => {
     if (pcPremium && isHubSection(section)) return awardYears(awardsArchive, pcScope, mvViews);
-    if (section === "contents" && contentBucket === "notice" && !bucketExclude) {
+    if (isContentsSection(section) && contentBucket === "notice" && !bucketExclude) {
       return yearsFrom(notices.filter((notice) => videoInGroup(notice, contentGroup)));
     }
     const room = usesContentScope(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
@@ -2115,7 +2131,7 @@ export function Gallery({
         } else if (!videoInGroup(video, facetGroup)) return false;
         if (playlistFilter && !matchesQuickPlaylist(video, playlistFilter)) return false;
         if (!matchesPlaylist(video, ytPlaylistFilter?.id ?? null)) return false;
-        if (section === "contents" && contentBucket !== "all" && contentBucket !== "notice") {
+        if (isContentsSection(section) && contentBucket !== "all" && contentBucket !== "notice") {
           if ("category" in video) {
             const matched = classifyContent(video as ContentVideo) === contentBucket;
             if (bucketExclude ? matched : !matched) return false;
@@ -2182,7 +2198,7 @@ export function Gallery({
   }, [year, yearOptions]);
 
   useEffect(() => {
-    if (section !== "contents" || contentBucket === "all") return;
+    if (!isContentsSection(section) || contentBucket === "all") return;
     if (!enabledContentBuckets.has(contentBucket)) {
       setContentBucket("all");
       setBucketExclude(false);
@@ -2197,15 +2213,23 @@ export function Gallery({
     }
   }, [section, shortsBucket, enabledShortsBuckets]);
   const contentCategories = useMemo(
-    () => categoriesFor(contents, contentGroup, contentBucket),
-    [contents, contentGroup, contentBucket],
+    () =>
+      section === "fan"
+        ? categoriesFor(fanContents, contentGroup, "all")
+        : categoriesFor(officialContents, contentGroup, contentBucket),
+    [section, fanContents, officialContents, contentGroup, contentBucket],
   );
   const categoryShelf = useMemo(
     () =>
-      section === "contents" && contentBucket !== "all" && !bucketExclude
-        ? buildCategoryShelf(officialContents, notices, contentGroup, contentBucket)
+      isContentsSection(section) && contentBucket !== "all" && !bucketExclude
+        ? buildCategoryShelf(
+            section === "fan" ? fanContents : officialContents,
+            notices,
+            contentGroup,
+            contentBucket,
+          )
         : null,
-    [section, contentBucket, bucketExclude, officialContents, notices, contentGroup],
+    [section, contentBucket, bucketExclude, fanContents, officialContents, notices, contentGroup],
   );
 
   const watchLaterSet = useMemo(() => new Set(watchLater), [watchLater]);
@@ -2681,8 +2705,8 @@ export function Gallery({
       return sortVideos(list, sort);
     }
     if (isOfficialSection(section)) {
-      if (section === "contents" && contentBucket === "notice" && !bucketExclude) return [];
-      const room = section === "shorts" ? officialShorts : officialContents;
+      if (isContentsSection(section) && contentBucket === "notice" && !bucketExclude) return [];
+      const room = section === "shorts" ? officialShorts : section === "fan" ? fanContents : officialContents;
       const source = contentCategoryFilter
         ? room.filter((video) => video.category === contentCategoryFilter)
         : section === "shorts"
@@ -2772,7 +2796,7 @@ export function Gallery({
   ]);
   filteredRef.current = filtered;
 
-  const showingNoticeList = section === "contents" && contentBucket === "notice" && !bucketExclude;
+  const showingNoticeList = isContentsSection(section) && contentBucket === "notice" && !bucketExclude;
   const listPageSize = pageSizeFor(section);
   const rawListLength = showingNoticeList ? visibleNotices.length : filtered.length;
   const listPageCount = pageCountFor(rawListLength, listPageSize);
@@ -3273,7 +3297,7 @@ export function Gallery({
         selectShortsBucket(tag.value as ShortsBucket);
         return;
       }
-      if (section === "contents") {
+      if (isContentsSection(section)) {
         selectContentBucket(tag.value as ContentBucket);
         return;
       }
@@ -3501,7 +3525,7 @@ export function Gallery({
       },
     });
   }
-  if (section === "contents" && contentBucket !== "all") {
+  if (isContentsSection(section) && contentBucket !== "all") {
     const label = bucketLabel(contentBucket) ?? contentBucket;
     activeFilterChips.push({
       id: "bucket",
@@ -3524,7 +3548,7 @@ export function Gallery({
       },
     });
   }
-  if ((section === "contents" || section === "shorts") && playlistFilter) {
+  if ((isContentsSection(section) || section === "shorts") && playlistFilter) {
     activeFilterChips.push({
       id: "playlist",
       label: `[${eraPlaylistLabel(playlistFilter)}]`,
@@ -3560,7 +3584,7 @@ export function Gallery({
       onClear: () => setYtPlaylistFilter(null),
     });
   }
-  if (section === "contents" && contentCategoryFilter) {
+  if (isContentsSection(section) && contentCategoryFilter) {
     activeFilterChips.push({
       id: "series",
       label: contentCategoryFilter,
@@ -3682,7 +3706,7 @@ export function Gallery({
     ? pcPremium
       ? awardRecordCount(awardsArchive, pcScope, pcAwardType)
       : awardsArchive.awards.length
-    : section === "contents" && contentBucket === "notice" && !bucketExclude
+    : isContentsSection(section) && contentBucket === "notice" && !bucketExclude
       ? visibleNotices.length
       : filtered.length;
 
@@ -3729,7 +3753,7 @@ export function Gallery({
         themeGlow={themeGlow}
         playerHostRef={playerHostRef}
 playerRef={universalPlayerRef}
-canSeek={section === "contents"}
+canSeek={isContentsSection(section)}
         playerFrameRef={playerFrameRef}
         liveReplay={liveReplay}
         liveReplayBar={null}
@@ -3914,7 +3938,7 @@ onAll={selectAllGroups}
               <div className="console-bar">
               <div className="console-category-row">
               <div className="console-category-pills">
-              {section === "contents" ? (
+              {isContentsSection(section) ? (
                 <div className="content-bucket-bar flex flex-nowrap items-center gap-1.5 overflow-x-auto" role="group" aria-label={ui("컨텐츠 분류")}>
                   {CONTENT_BUCKETS.map((bucket) => (
                     <button
@@ -3934,8 +3958,8 @@ onAll={selectAllGroups}
               <div className="console-search">
                 {searchOpen ? (
                   <ArchiveSearch
-                    id={section === "contents" ? "content-title-search" : "live-title-search"}
-                    label={pcPremium ? ui(searchLabel(section)) : section === "contents" ? ui("컨텐츠 제목 검색") : ui("라이브 제목 검색")}
+                    id={isContentsSection(section) ? "content-title-search" : "live-title-search"}
+                    label={pcPremium ? ui(searchLabel(section)) : isContentsSection(section) ? ui("컨텐츠 제목 검색") : ui("라이브 제목 검색")}
                     query={query}
                     inputRef={searchInputRef}
                     onQuery={setQuery}
@@ -4060,7 +4084,7 @@ onAll={selectAllGroups}
                     ) : null}
                   </div>
                   {pcPremium && year !== "all" && <select className="toolbar-text h-9 max-w-[76px] text-xs" value={month} aria-label={ui("월 선택")} onChange={e => setPcMonth(e.target.value)}><option value="all">{ui("전체 월")}</option>{Array.from({length:12}, (_, i) => <option key={i} value={String(i+1).padStart(2,"0")}>{i+1}{ui("월")}</option>)}</select>}
-                  {(section === "contents" || section === "shorts") && contentGroup === "IVE" ? (
+                  {(isContentsSection(section) || section === "shorts") && contentGroup === "IVE" ? (
                     <div ref={playlistMenuRef} className="relative z-50 shrink-0">
                       <button
                         type="button"

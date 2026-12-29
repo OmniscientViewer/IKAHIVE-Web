@@ -54,10 +54,10 @@ async function runProfile(profile) {
   try {
     await openHome(page, profile);
     const home = await snapshot(page);
-    assert.deepEqual(home.tabs, ["contents", "shorts", "youtube", "berriz", "awards"]);
+    assert.deepEqual(home.tabs, ["contents", "fan", "shorts", "youtube", "berriz", "awards"]);
     results.push({ step: "home", ...home });
 
-    for (const tab of ["contents", "shorts", "youtube", "berriz", "awards"]) {
+    for (const tab of ["contents", "fan", "shorts", "youtube", "berriz", "awards"]) {
       await clickTab(page, tab);
       await page.waitFor("document.body.innerText.length > 20");
       const state = await snapshot(page);

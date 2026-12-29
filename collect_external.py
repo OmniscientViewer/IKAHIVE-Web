@@ -21,6 +21,7 @@ from pathlib import Path
 import channel_registry
 from classify_contents import apply_bucket
 import identity
+import fan_lane
 import quarantine
 from date_contract import iso_instant, kst_date
 from description_hashtags import original_hashtags
@@ -556,6 +557,12 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         quarantine.hold_video(candidate["video_id"], channel_registry.quarantine_reason(channel_id),
                               channel_id=channel_id, channel=channel, source="collect_external", title=title)
         return None
+    if channel_registry.is_fan(channel_id):
+        blocked = fan_lane.refusal(title, candidate.get("live") or {}, description)
+        if blocked:
+            quarantine.hold_video(candidate["video_id"], blocked, channel_id=channel_id,
+                                  channel=channel, source="collect_external", title=title)
+            return None
     published = iso_date(micro.get("publishDate") or micro.get("uploadDate") or "")
     if not published or not description or not channel:
         meta = fetch_ytdlp_meta(candidate["video_id"])

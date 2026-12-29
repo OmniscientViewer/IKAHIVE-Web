@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timezone
 
 import channel_registry
+import fan_lane
 import quarantine
 from classify_contents import apply_bucket
 from date_contract import iso_instant, kst_date
@@ -93,6 +94,12 @@ def build_api_record(item: dict) -> dict | None:
         quarantine.hold_video(video_id, channel_registry.quarantine_reason(channel_id),
                               channel_id=channel_id, channel=channel, source="api", title=title)
         return None
+    if channel_registry.is_fan(channel_id):
+        blocked = fan_lane.refusal(title, live, description)
+        if blocked:
+            quarantine.hold_video(video_id, blocked, channel_id=channel_id, channel=channel,
+                                  source="api", title=title)
+            return None
     verdict = identity.verify(title, description, channel)
     if not passes_filter(title, description, channel, channel_id):
         if verdict.status == identity.PENDING:

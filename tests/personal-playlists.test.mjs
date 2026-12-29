@@ -34,10 +34,10 @@ test("verified records match by series and owner channel, not arbitrary title me
   assert.equal(new Set(rows.map(r=>r.video_id)).size,rows.length);
   assert.ok(matchesQuickPlaylist({group:"IVE, KiiiKiii",category:"따라해볼레이",channel:"따라해볼레이",playlists:[]},"따라해볼레이"));
 });
-test("both web views expose five main tabs and chart service is retained",()=>{
+test("both web views expose six main tabs and chart service is retained",()=>{
   const source = p => readFileSync(new URL("../"+p,import.meta.url),"utf8");
-  assert.deepEqual([...source("app/OneUiDock.tsx").matchAll(/\{ id: "(\w+)", label:/g)].map(m=>m[1]),["contents","shorts","youtube","berriz","awards"]);
-  assert.match(source("app/MobileView.tsx"),/grid-cols-5/);
+  assert.deepEqual([...source("app/OneUiDock.tsx").matchAll(/\{ id: "(\w+)", label:/g)].map(m=>m[1]),["contents","fan","shorts","youtube","berriz","awards"]);
+  assert.match(source("app/MobileView.tsx"),/grid-cols-6/);
   assert.doesNotMatch(source("app/MobileView.tsx"),/<MusicArchiveView/);
   assert.doesNotMatch(source("app/gallery.tsx"),/<MusicArchiveView/);
   assert.match(source("app/ArchiveHub.tsx"),/<Trend key=\{hubGroup\} group=\{hubGroup\} context=\{chartContext\} representativeViews=\{mvViews\} \/>/);

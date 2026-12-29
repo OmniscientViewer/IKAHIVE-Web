@@ -34,6 +34,8 @@ JOBS = {
     # Channels whose RSS feed answered 503, read through the uploads playlist
     # instead. One unit per channel, at most once an hour.
     "rss_fallback": {"runs_per_day": 24, "budget": 24, "detail": 0, "workflow": "auto-sync"},
+    # Two fan crews per run, every three hours: the eight channels are swept twice a day.
+    "fan_uploads": {"runs_per_day": 8, "budget": 3, "detail": 0, "workflow": "auto-sync"},
     "duration": {"runs_per_day": 1, "budget": 200, "detail": 0, "workflow": "update-videos"},
     "playlists": {"runs_per_day": 1, "budget": 300, "detail": 0, "workflow": "update-videos"},
     "pending": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "update-videos"},

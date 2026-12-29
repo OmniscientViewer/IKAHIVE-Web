@@ -5,7 +5,7 @@ A channel *name* is not evidence. ``STARSHIP`` uploads for every act it manages,
 itself ``IVE`` - three different meanings behind one word. The id YouTube reports
 in ``snippet.channelId`` has one meaning, so this registry keys on ids only.
 
-Three kinds, and the default for anything unlisted is quarantine:
+Four kinds, and the default for anything unlisted is quarantine:
 
 ``OFFICIAL``  the group, its label-generated Topic/VEVO channels, the agency, the
               two member channels and the archive operator. These may be shown as
@@ -13,9 +13,14 @@ Three kinds, and the default for anything unlisted is quarantine:
 ``EXTERNAL``  broadcasters, radio, web shows, magazines, awards, brands and
               distributors. They publish *about* the groups, so they stay in the
               archive but never as official.
-``QUARANTINE`` fan edits, re-uploads, impostors, other artists, and any id nobody
-              has reviewed yet. Held in ``data/quarantine.json`` until a human
-              adds the id here.
+``FAN``       fan crews that shoot their own fancams. They publish *about* the
+              groups from a fan seat, so they are neither official nor external;
+              a row is admitted only when its own title is a fancam of the group
+              and it carries no live broadcast (``fan_lane.py``). Fan edits,
+              re-uploads and clips cut from a fan's live stay quarantine.
+``QUARANTINE`` re-uploads, impostors, other artists, and any id nobody has
+              reviewed yet. Held in ``data/quarantine.json`` until a human adds
+              the id here.
 
 Every entry carries the handle it was verified under, so a review can re-check the
 channel instead of trusting a title.
@@ -25,10 +30,11 @@ from __future__ import annotations
 
 from typing import Literal
 
-Kind = Literal["official", "external", "quarantine"]
+Kind = Literal["official", "external", "fan", "quarantine"]
 
 OFFICIAL = "official"
 EXTERNAL = "external"
+FAN = "fan"
 QUARANTINE = "quarantine"
 
 # channel_id -> (kind, group or None, label, handle)
@@ -261,6 +267,19 @@ EXTERNAL_CHANNELS: dict[str, str] = {
     "UC37J4muGd0rNeh4lV5ctIRA": "dddm | 두두두뮤직",
 }
 
+# Fan crews. Each id was read from ``videos.list`` while the upload was held in
+# quarantine, and every one of them shoots fancams of IVE or KiiiKiii itself.
+FAN_CHANNELS: dict[str, str] = {
+    "UCME0Hl3TSqu6YjtWiF7mrbA": "Just another Dive for IVE (@berettafamily)",
+    "UCiKneqJRKYikYIK7tWb-N0w": "Luz Liz",
+    "UCdGvo6PB2kpBQ8nDHY7Keqw": "spd studio",
+    "UCRK0B74TSnFtOFN69M4e4Ow": "idol_cam",
+    "UCwVBHt53SGWokru7Nco_URg": "kcameracrew",
+    "UCnrK4ZDEmeDkvu9GhnfCPrg": "Spotted",
+    "UCPf45aZQnEHn1J9C-HPlMSA": "RARP",
+    "UCrL-50-LPvmWI7_HJpaEkgA": "Queen of Beach",
+}
+
 # Held back until a human decides. The reason travels with the row.
 QUARANTINED_CHANNELS: dict[str, str] = {
     "UCQP970WEadVV3rQZxL61sxg": "팬 재업로드 (@아이브ii)",
@@ -269,7 +288,6 @@ QUARANTINED_CHANNELS: dict[str, str] = {
     "UCxy8KepDLd30MDWtxz6EMPQ": "팬 뉴스 (@today_izone)",
     "UCjsKeCQnZFP7dTM0pdu3MZw": "사칭 채널 (@starship_notofficial)",
     "UCgZLQUQ7PKFeaWB9PMy8esA": "팬 편집 (@블루지니-c6i)",
-    "UCME0Hl3TSqu6YjtWiF7mrbA": "팬 직캠 (@berettafamily)",
     "UCpoX9EN5793JgFKtqllCqPA": "팬 편집 (@kiiikiiimoments)",
     "UCJEOUKIj_yXYnFnMcax9yOA": "팬 편집 (@kiiiboard)",
     "UCCGtjymK-PSGYPi3wmqRyhw": "팬 채널 (@ivephilippines)",
@@ -291,11 +309,17 @@ def classify(channel_id: str | None) -> Kind:
         return OFFICIAL
     if key in EXTERNAL_CHANNELS:
         return EXTERNAL
+    if key in FAN_CHANNELS:
+        return FAN
     return QUARANTINE
 
 
 def is_publishable(channel_id: str | None) -> bool:
-    return classify(channel_id) in (OFFICIAL, EXTERNAL)
+    return classify(channel_id) in (OFFICIAL, EXTERNAL, FAN)
+
+
+def is_fan(channel_id: str | None) -> bool:
+    return classify(channel_id) == FAN
 
 
 def is_official(channel_id: str | None) -> bool:
@@ -318,12 +342,13 @@ def label_of(channel_id: str | None, fallback: str = "") -> str:
     entry = OFFICIAL_CHANNELS.get(key)
     if entry:
         return entry["label"]
-    return EXTERNAL_CHANNELS.get(key) or fallback
+    return EXTERNAL_CHANNELS.get(key) or FAN_CHANNELS.get(key) or fallback
 
 
 def registry_size() -> dict[str, int]:
     return {
         "official": len(OFFICIAL_CHANNELS),
         "external": len(EXTERNAL_CHANNELS),
+        "fan": len(FAN_CHANNELS),
         "quarantined": len(QUARANTINED_CHANNELS),
     }

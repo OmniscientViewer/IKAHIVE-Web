@@ -72,7 +72,7 @@ class RegistryTest(unittest.TestCase):
         self.assertTrue(registry.is_publishable(kbs))
         self.assertFalse(registry.is_official(kbs))
 
-    def test_a_fan_channel_is_never_publishable(self):
+    def test_a_fan_reupload_or_impostor_channel_is_never_publishable(self):
         for channel_id in (FAN_CHANNEL, IMPOSTOR_CHANNEL):
             self.assertEqual(registry.classify(channel_id), registry.QUARANTINE)
             self.assertTrue(registry.quarantine_reason(channel_id))
@@ -86,7 +86,7 @@ class PublishedRowsTest(unittest.TestCase):
                 self.assertTrue(channel_id, f"{name} {row.get('video_id')} has no channel_id")
                 self.assertIn(
                     registry.classify(channel_id),
-                    {registry.OFFICIAL, registry.EXTERNAL},
+                    {registry.OFFICIAL, registry.EXTERNAL, registry.FAN},
                     f"{name} {row.get('video_id')} comes from {channel_id} ({row.get('channel')})",
                 )
 
