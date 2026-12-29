@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T04:32:54Z",
-  "count": 178,
+  "updated_at": "2026-12-29T06:30:38Z",
+  "count": 185,
   "items": [
     {
       "video_id": "-k5bjuczAak",
@@ -8823,6 +8823,97 @@
       "source": "collect_external",
       "first_seen": "2026-12-28T19:45:20Z",
       "last_seen": "2026-12-28T19:45:20Z"
+    },
+    {
+      "video_id": "W3n58hNIx-U",
+      "title": "she’s so pretty 🤍 [ #wonyoung #ive #IVEatMAMA2026 ]",
+      "channel": "WY",
+      "description": "she’s so pretty 🤍 [ #wonyoung #ive #IVEatMAMA2026 ]",
+      "members": [
+        "장원영"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:24:10Z",
+      "last_seen": "2026-12-29T06:24:10Z"
+    },
+    {
+      "video_id": "TtZRJscotCo",
+      "title": "red carpet mama2026 🤎 [ #wonyoung #ive #IVEatMAMA2026 ]",
+      "channel": "WY",
+      "description": "red carpet mama2026 🤎 [ #wonyoung #ive #IVEatMAMA2026 ]",
+      "members": [
+        "장원영"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:24:55Z",
+      "last_seen": "2026-12-29T06:24:55Z"
+    },
+    {
+      "video_id": "nNt10Glqfyw",
+      "title": "⊹دايـفـوء⊹||🐿حــســابــنــا لــك 🪽 #ive #gaeul #kpop",
+      "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+      "description": "",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:30:30Z",
+      "last_seen": "2026-12-29T06:30:30Z"
+    },
+    {
+      "video_id": "N-b7qFZP-cc",
+      "title": "⊹دايـفـوء⊹||🐿حــســابــنــا لــك 🪽 #ive #gaeul #kpop",
+      "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+      "description": "",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:30:31Z",
+      "last_seen": "2026-12-29T06:30:31Z"
+    },
+    {
+      "video_id": "nP1pu2nECs4",
+      "title": "⊹دايـفـوء⊹||🐿حــســابــنــا لــك 🪽 #ive #gaeul #kpop",
+      "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+      "description": "",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:30:33Z",
+      "last_seen": "2026-12-29T06:30:33Z"
+    },
+    {
+      "video_id": "hEzR1wL8bvQ",
+      "title": "⊹دايـفـوء⊹||🐿حــســابــنــا لــك 🪽 #ive #gaeul #kpop",
+      "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+      "description": "",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:30:33Z",
+      "last_seen": "2026-12-29T06:30:33Z"
+    },
+    {
+      "video_id": "t6tP1OUD-wI",
+      "title": "⊹دايـفـوء⊹||🐿حــســابــنــا لــك 🪽 #ive #gaeul #kpop",
+      "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+      "description": "",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-29T06:30:38Z",
+      "last_seen": "2026-12-29T06:30:38Z"
     }
   ]
 }
