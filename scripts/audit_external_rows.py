@@ -54,11 +54,24 @@ def find_off_topic(records: list[dict]) -> list[dict]:
     return flagged
 
 
+def previous_dropped() -> list[dict]:
+    """Rows an earlier run removed, so a clean re-run keeps the record."""
+    try:
+        payload = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    rows = payload.get("dropped") if isinstance(payload, dict) else None
+    return [row for row in (rows or []) if isinstance(row, dict) and row.get("video_id")]
+
+
 def run(apply: bool) -> dict:
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    history = {str(row["video_id"]): row for row in previous_dropped()}
     report: dict = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": stamp,
         "title_evidence_roles": sorted(channel_registry.TITLE_EVIDENCE_ROLES),
         "sources": {},
+        "off_topic_now": 0,
         "dropped": [],
     }
     for path, kind in SOURCES:
@@ -70,13 +83,15 @@ def run(apply: bool) -> dict:
         if not flagged:
             continue
         for row in flagged:
-            report["dropped"].append({**row, "source": kind})
+            history[str(row["video_id"])] = {**row, "source": kind, "dropped_at": stamp}
         if apply:
             drop = {row["video_id"] for row in flagged}
             kept = [record for record in records if record.get("video_id") not in drop]
             path.write_text(json.dumps(kept, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    report["applied"] = bool(apply and report["dropped"])
-    if apply and report["dropped"]:
+    report["off_topic_now"] = len(report["dropped"])
+    report["dropped"] = sorted(history.values(), key=lambda row: str(row["video_id"]))
+    report["applied"] = bool(apply and report["off_topic_now"])
+    if apply and report["off_topic_now"]:
         rebuild_catalog()
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return report
@@ -88,9 +103,11 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     report = run(args.apply)
     for row in report["dropped"]:
-        print(f"{row['source']} {row['video_id']} {row['role']} {row['channel']} :: {row['title'][:70]}")
-    print(json.dumps({"sources": report["sources"], "dropped": len(report["dropped"]),
-                      "applied": report["applied"]}, ensure_ascii=False))
+        if row.get("dropped_at") == report["generated_at"]:
+            print(f"{row['source']} {row['video_id']} {row['role']} {row['channel']} :: {row['title'][:70]}")
+    print(json.dumps({"sources": report["sources"], "off_topic_now": report["off_topic_now"],
+                      "dropped_total": len(report["dropped"]), "applied": report["applied"]},
+                     ensure_ascii=False))
     return 0
 
 
