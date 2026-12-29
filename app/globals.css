@@ -1954,6 +1954,7 @@ select {
   background: rgb(255 255 255 / 0.22);
   pointer-events: auto;
   cursor: pointer;
+  touch-action: none;
   transition: height 120ms ease;
 }
 
@@ -2652,6 +2653,38 @@ select {
   flex-direction: column;
   gap: 2.5rem;
   padding-top: 1.25rem;
+}
+
+/* Chart & Awards shows the M/V analytics beside the award archive; the music
+   chart block stays in the code but is not rendered here. */
+.hub-award-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.hub-award-split-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .hub-award-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hub-award-split.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The award archive runs much longer than the M/V card, so the card follows
+     the scroll instead of leaving half the row empty. */
+  .hub-award-split:not(.is-single) > .hub-award-split-col:first-child {
+    position: sticky;
+    top: 1rem;
+  }
 }
 
 .hub-card,

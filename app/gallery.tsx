@@ -5105,6 +5105,16 @@ function HoverPreviewThumb({
     [syncPreviewClock, video.duration],
   );
 
+  const seekFromPointer = useCallback(
+    (event: { clientX: number; currentTarget: HTMLElement }) => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const ratio = rect.width > 0 ? Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) : 0;
+      const total = durationRef.current || video.duration || 0;
+      if (total > 0) seekPreview(ratio * total);
+    },
+    [seekPreview, video.duration],
+  );
+
   useEffect(() => {
     if (!previewing) {
       seekActiveHoverPreview = null;
@@ -5313,12 +5323,31 @@ function HoverPreviewThumb({
             aria-valuemax={100}
             aria-valuenow={Math.round(previewProgress)}
             onMouseDown={stopPreviewControlEvent}
+            onPointerDown={(event) => {
+              stopPreviewControlEvent(event);
+              if (event.pointerType === "mouse" && event.button !== 0) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              seekFromPointer(event);
+            }}
+            onPointerMove={(event) => {
+              if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+              stopPreviewControlEvent(event);
+              seekFromPointer(event);
+            }}
+            onPointerUp={(event) => {
+              stopPreviewControlEvent(event);
+              if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                event.currentTarget.releasePointerCapture(event.pointerId);
+              }
+            }}
+            onPointerCancel={(event) => {
+              if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                event.currentTarget.releasePointerCapture(event.pointerId);
+              }
+            }}
             onClick={(event) => {
               stopPreviewControlEvent(event);
-              const rect = event.currentTarget.getBoundingClientRect();
-              const ratio = rect.width > 0 ? (event.clientX - rect.left) / rect.width : 0;
-              const total = durationRef.current || video.duration || 0;
-              if (total > 0) seekPreview(ratio * total);
+              seekFromPointer(event);
             }}
           >
             <span style={{ width: `${previewProgress}%` }} />

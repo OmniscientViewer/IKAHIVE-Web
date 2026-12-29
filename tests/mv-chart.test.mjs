@@ -55,8 +55,11 @@ test("record timestamps display KST without claiming real-time collection",()=>{
 });
 test("MV board is in Chart & Awards on both web layouts; no Music menu is restored",()=>{
   const source = read("app/ArchiveHub.tsx");
-  assert.match(source,/<Trend key=\{hubGroup\} group=\{hubGroup\} context=\{chartContext\} representativeViews=\{mvViews\} \/>/);
-  assert.match(source,/!hubMember && <OfficialMvChart views=\{mvViews\}/);
+  // Chart & Awards shows the M/V board and the award archive only: the rank chart
+  // stays in the code base but is not rendered there (owner spec 2026-12-30).
+  assert.doesNotMatch(source,/<Trend key=\{hubGroup\} group=\{hubGroup\} context=\{chartContext\}/);
+  assert.match(source,/hub-award-split/);
+  assert.match(source,/<OfficialMvChart views=\{mvViews\} group=\{hubGroup\} context=\{chartContext\}/);
   assert.match(source,/<Trend key=\{group\} group=\{group\} music mvRows=\{mvRows\}/);
   assert.match(read("app/Trend.tsx"),/저장 기록/);
   assert.match(source,/videoById.get\(row.videoId\)/);

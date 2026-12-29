@@ -867,8 +867,13 @@ export function AwardsArchiveView({
   return (
     <div className="hub-stack">
       <HubScopeBar group={hubGroup} member={hubMember} onGroup={onGroup} onMember={onMember} />
-      {!hubMember && <Trend key={hubGroup} group={hubGroup} context={chartContext} representativeViews={mvViews} />}
-      {!hubMember && <OfficialMvChart views={mvViews} group={hubGroup} context={chartContext} videos={videos} query={query} pcScope={pcScope} onPlay={onPlay} />}
+      <div className={`hub-award-split${hubMember ? " is-single" : ""}`}>
+        {!hubMember && (
+          <div className="hub-award-split-col">
+            <OfficialMvChart views={mvViews} group={hubGroup} context={chartContext} videos={videos} query={query} pcScope={pcScope} onPlay={onPlay} />
+          </div>
+        )}
+        <div className="hub-award-split-col">
       <section className="hub-card">
         <div className="hub-award-summary">
           <ArchiveSectionHead tone="award" title={ui("역대 수상 기록")} meta={sortMeta} />
@@ -998,6 +1003,8 @@ export function AwardsArchiveView({
           ) : null}
         </section>
       ))}
+        </div>
+      </div>
     </div>
   );
 }

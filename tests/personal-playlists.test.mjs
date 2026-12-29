@@ -42,7 +42,11 @@ test("both web views expose five main tabs and chart service is retained",()=>{
   assert.match(source("app/MobileView.tsx"),/grid-cols-5/);
   assert.doesNotMatch(source("app/MobileView.tsx"),/<MusicArchiveView/);
   assert.doesNotMatch(source("app/gallery.tsx"),/<MusicArchiveView/);
-  assert.match(source("app/ArchiveHub.tsx"),/<Trend key=\{hubGroup\} group=\{hubGroup\} context=\{chartContext\} representativeViews=\{mvViews\} \/>/);
+  // The rank chart is no longer rendered in Chart & Awards, but the chart service
+  // and its data stay in the repository.
+  assert.match(source("app/Trend.tsx"),/export function Trend\(/);
+  assert.match(source("app/ArchiveHub.tsx"),/<Trend key=\{group\} group=\{group\} music mvRows=\{mvRows\}/);
+  assert.doesNotMatch(source("app/ArchiveHub.tsx"),/context=\{chartContext\} representativeViews=\{mvViews\} \/>/);
 });
 
 test("catalog merges the verified snapshot by video ID and retains legacy guest appearances",()=>{

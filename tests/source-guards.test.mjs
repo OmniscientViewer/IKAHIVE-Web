@@ -190,3 +190,29 @@ test("PC inline header moves only the existing dock and preserves group panel an
   assert.match(css, /\.pc-premium \.pc-header-nav \.oneui-dock \.oneui-tab \{[^}]*flex-direction: row;/);
   assert.match(css, /\.pc-premium \.pc-header-inline \.site-logo-stage:hover \.site-logo-wordmark \{[^}]*font-size: 1.7rem;/);
 });
+
+test("hover preview progress bar seeks by click and drag and never leaves the preview", () => {
+  const at = gallery.indexOf('className="hover-preview-progress"');
+  assert.ok(at > 0, "hover preview progress bar missing");
+  const close = gallery.indexOf("</span>\n        </>", at);
+  assert.ok(close > at, "hover preview progress bar markup missing");
+  const markup = gallery.slice(at, close);
+  assert.match(markup, /role="slider"/);
+  assert.match(markup, /onPointerDown=\{\(event\) => \{[\s\S]*?setPointerCapture\(event\.pointerId\)[\s\S]*?seekFromPointer\(event\)/);
+  assert.match(markup, /onPointerMove=\{\(event\) => \{[\s\S]*?hasPointerCapture\(event\.pointerId\)[\s\S]*?seekFromPointer\(event\)/);
+  assert.match(markup, /onPointerUp=\{\(event\) => \{[\s\S]*?releasePointerCapture/);
+  assert.match(markup, /onClick=\{\(event\) => \{[\s\S]*?seekFromPointer\(event\)/);
+  assert.equal(
+    (markup.match(/stopPreviewControlEvent\(event\)/g) || []).length >= 4,
+    true,
+    "every seek gesture must stop before the card click",
+  );
+  assert.match(gallery, /const seekFromPointer = useCallback\(/);
+  assert.match(
+    gallery,
+    /const ratio = rect\.width > 0 \? Math\.min\(1, Math\.max\(0, \(event\.clientX - rect\.left\) \/ rect\.width\)\) : 0;/,
+  );
+  assert.match(gallery, /aria-label=\{muted \? ui\("미리보기 소리 켜기"\)/);
+  assert.match(gallery, /applyCaptions\(!captionsRef\.current\)/);
+  assert.match(css, /\.hover-preview-progress \{[^}]*bottom: 0;[^}]*touch-action: none;/);
+});
