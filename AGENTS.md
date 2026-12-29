@@ -115,6 +115,14 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
   작업이 아니라 `.github/workflows/fan-requeue.yml`의 수동 실행이고, 하루 계획의 700단위
   여유 안에서만 쓴다. 현재 수용력은 `scripts/fan_collection_status.py`가 계산한다(101채널:
   최신 순회 6.3일, 과거 50개 페이지 12.6일).
+- 팬 행은 `shorts`를 갖지 않는다. `shorts_tabs.apply_shorts_flag`가 먼저
+  `source_kind == "fan"`을 확인해 형식 탐색 없이 false로 두고 시청 주소를 쓴다. 팬 영상은
+  Fan Contents 선반에만 남고 Shorts 탭은 그룹 자체 세로 영상만 담는다. 이 규칙이 없으면
+  Shorts 엔드포인트로 제공되는 직캠이 쇼츠 탭에 섞여 `tests/fan-contents.test.mjs`가 빌드를
+  멈춘다(2026-12-29 349행 사고). `test_fan_lane.FanShortsShelfTest`가 함께 검사한다.
+- 정산 재시도는 리베이스가 아니라 최신 tip에서 수집기를 다시 돌린다. 5분 동기화가 같은 JSON에
+  커밋하므로 `contents.json`·`catalog.json` 병합은 매번 충돌하고, 정산할 id는 정산 전까지
+  `data/quarantine.json`에 남아 있어 재실행이 데이터를 잃지 않는다(`fan-requeue.yml`).
 - 발행 행은 `source_kind: fan` + `fan_kind`이고 `category`는 채널 이름이다. 웹은 `Fan
   Contents` 탭(`SectionTab = "fan"`)에서만 보여 주고 `Contents` 선반에는 섞지 않는다. 탭의
   분류 칩은 `FAN_KINDS`(PC `gallery.tsx`, 모바일 `MobileView.tsx` 공통)이고, 앱은 스냅샷의
