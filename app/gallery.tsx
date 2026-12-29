@@ -1844,6 +1844,9 @@ function syncArchiveUrl({
     tab === "youtube" || tab === "berriz" ? (live === "all" ? "live" : live) : tab;
   if (tabParam !== DEFAULT_TAB) url.searchParams.set("tab", tabParam);
   else url.searchParams.delete("tab");
+  // `tab` already carries the platform, so a leftover `live=` from a shared
+  // link must not answer for it after a later switch.
+  url.searchParams.delete("live");
   if (group === "IVE" || group === "KiiiKiii") url.searchParams.set("group", group);
   else url.searchParams.delete("group");
   if (members.length > 0) url.searchParams.set("member", members.join(","));
