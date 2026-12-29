@@ -272,6 +272,17 @@ def classify_shorts_bucket(record: dict) -> str:
 
 def apply_shorts_flag(record: dict, shorts_ids: set[str] | None = None, format_probe: dict | None = None) -> bool:
     video_id = str(record.get("video_id") or "")
+    if str(record.get("source_kind") or "") == "fan":
+        # A fan upload belongs to the Fan Contents shelf. The Shorts tab carries
+        # the groups' own vertical artwork, so a crew's clip is never re-filed
+        # there and needs no format probe.
+        changed = record.get("shorts") not in (None, False) or "shorts_bucket" in record
+        record["shorts"] = False
+        record.pop("shorts_bucket", None)
+        if video_id and record.get("url") != f"https://www.youtube.com/watch?v={video_id}":
+            record["url"] = f"https://www.youtube.com/watch?v={video_id}"
+            changed = True
+        return changed
     probe = format_probe or (probe_shorts_format(video_id) if video_id else {"shorts": False})
     shorts = bool(video_id) and bool(probe.get("shorts"))
     changed = record.get("shorts") is not shorts
