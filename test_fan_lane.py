@@ -248,6 +248,50 @@ class FanRequeueTest(unittest.TestCase):
             self.assertEqual(collector.requeue_fan_holds(), 1)
         self.assertEqual(list(collector.candidates), ["fan1"])
 
+    def test_a_hold_of_a_channel_reviewed_since_is_settled(self):
+        # The channel was unknown when the upload was met; it is a reviewed
+        # publisher now, so the backlog is settled instead of waiting forever.
+        external = next(iter(channel_registry.EXTERNAL_CHANNELS))
+        queue = {"items": [{"video_id": "ext1", "channel_id": external, "reason": "미등록 채널",
+                            "title": "IVE 스튜디오 비하인드"}]}
+        collector = api_collect.Collector(mock.Mock(), dry_run=True)
+        with mock.patch.object(api_collect.quarantine, "load", lambda path=None: queue):
+            self.assertEqual(collector.requeue_fan_holds(), 1)
+        self.assertEqual(list(collector.candidates), ["ext1"])
+
+    def test_an_unproven_fan_title_stays_held(self):
+        # fan-title-unproven is re-read only when the evidence rule now proves the
+        # group: re-submitting every other artist's fancam would waste units.
+        queue = {"items": [
+            {"video_id": "other1", "channel_id": FAN_ID, "reason": "fan-title-unproven",
+             "title": "BABYMONSTER ASA 직캠"},
+            {"video_id": "ours1", "channel_id": FAN_ID, "reason": "fan-title-unproven",
+             "title": FAN_TITLE},
+        ]}
+        collector = api_collect.Collector(mock.Mock(), dry_run=True)
+        with mock.patch.object(api_collect.quarantine, "load", lambda path=None: queue):
+            self.assertEqual(collector.requeue_fan_holds(), 1)
+        self.assertEqual(list(collector.candidates), ["ours1"])
+
+    def test_an_examined_hold_leaves_the_queue_even_when_nothing_is_published(self):
+        directory = tempfile.mkdtemp()
+        path = Path(directory) / "quarantine.json"
+        quarantine.hold([{"video_id": "fan1", "reason": "미등록 채널"}], path=path)
+        target = path
+        collector = api_collect.Collector(mock.Mock(), dry_run=False)
+        collector.candidates = {"fan1": {"video_id": "fan1"}}
+        collector.requeued = ["fan1"]
+        collector.client.video_details.return_value = {
+            "fan1": {"id": "fan1", "snippet": {"title": "다른 아티스트 직캠", "channelId": FAN_ID},
+                     "contentDetails": {"duration": "PT1M"}, "status": {"privacyStatus": "public"}},
+        }
+        real_release = quarantine.release
+        recorder = mock.Mock(side_effect=lambda ids, path=None: real_release(ids, path=path or target))
+        with mock.patch.object(api_collect.quarantine, "release", recorder):
+            self.assertEqual(collector.publish(), 0)
+        self.assertEqual(recorder.call_args.args[0], ["fan1"])
+        self.assertEqual(quarantine.held_ids(path=path), set())
+
     def test_a_settled_hold_leaves_the_queue(self):
         directory = tempfile.mkdtemp()
         path = Path(directory) / "quarantine.json"
