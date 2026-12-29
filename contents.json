@@ -31,9 +31,8 @@
     "duration_verified_at": "2026-12-29T06:24:05Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/-Ta7dB4Y-gk",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=-Ta7dB4Y-gk"
   },
   {
     "date": "2026-01-01",
@@ -234,9 +233,8 @@
     "duration_verified_at": "2026-12-29T06:24:07Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/MZAzcg1pHx0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=MZAzcg1pHx0"
   },
   {
     "date": "2026-01-13",
@@ -358,9 +356,8 @@
     "duration_verified_at": "2026-12-29T06:24:08Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KG1CmW9mOaw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KG1CmW9mOaw"
   },
   {
     "date": "2026-12-24",
@@ -395,9 +392,8 @@
     "duration_verified_at": "2026-12-29T06:24:10Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/M3MhSidCi8U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=M3MhSidCi8U"
   },
   {
     "date": "2026-12-25",
@@ -429,9 +425,8 @@
     "duration_verified_at": "2026-12-29T06:24:11Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KjtI5TEQZr0",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KjtI5TEQZr0"
   },
   {
     "date": "2026-11-29",
@@ -483,9 +478,8 @@
     "duration_verified_at": "2026-12-29T06:24:12Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/VnXHBb16xmU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=VnXHBb16xmU"
   },
   {
     "date": "2026-12-24",
@@ -518,9 +512,8 @@
     "duration_verified_at": "2026-12-29T06:24:13Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/fCE75GCyKXs",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=fCE75GCyKXs"
   },
   {
     "date": "2026-12-21",
@@ -556,9 +549,8 @@
     "duration_verified_at": "2026-12-29T06:24:15Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/1ZiWzNDPzoA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=1ZiWzNDPzoA"
   },
   {
     "date": "2026-09-22",
@@ -621,9 +613,8 @@
     "duration_verified_at": "2026-12-29T06:24:16Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8ip44vv9B_E",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8ip44vv9B_E"
   },
   {
     "date": "2026-12-21",
@@ -665,9 +656,8 @@
     "duration_verified_at": "2026-12-29T06:24:17Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8JimOcuDluE",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8JimOcuDluE"
   },
   {
     "date": "2026-12-21",
@@ -700,9 +690,8 @@
     "duration_verified_at": "2026-12-29T06:24:18Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/y9M6zwrU5dk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=y9M6zwrU5dk"
   },
   {
     "date": "2026-12-21",
@@ -737,9 +726,8 @@
     "duration_verified_at": "2026-12-29T06:24:19Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/2HLMKV19-yo",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=2HLMKV19-yo"
   },
   {
     "date": "2026-12-19",
@@ -773,9 +761,8 @@
     "duration_verified_at": "2026-12-29T06:24:20Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/9NFm3NDK5eQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=9NFm3NDK5eQ"
   },
   {
     "date": "2026-12-11",
@@ -814,9 +801,8 @@
     "duration_verified_at": "2026-12-29T06:24:22Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ZwFhRtycgT8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ZwFhRtycgT8"
   },
   {
     "date": "2026-08-28",
@@ -843,9 +829,8 @@
     "duration_verified_at": "2026-12-29T06:24:23Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/rlPT_cfrG9M",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=rlPT_cfrG9M"
   },
   {
     "date": "2026-08-28",
@@ -916,9 +901,8 @@
     "duration_verified_at": "2026-12-29T06:24:24Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/xV9RAJbRYdM",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=xV9RAJbRYdM"
   },
   {
     "date": "2026-12-27",
@@ -948,9 +932,8 @@
     "duration_verified_at": "2026-12-29T06:24:25Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ZJCSvz6N7dE",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ZJCSvz6N7dE"
   },
   {
     "date": "2026-12-27",
@@ -980,9 +963,8 @@
     "duration_verified_at": "2026-12-29T06:24:26Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/BfK_T-Cr7KM",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=BfK_T-Cr7KM"
   },
   {
     "date": "2026-12-27",
@@ -1024,9 +1006,8 @@
     "duration_verified_at": "2026-12-29T06:24:28Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8B6d9Pq22hY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8B6d9Pq22hY"
   },
   {
     "date": "2026-12-27",
@@ -1058,9 +1039,8 @@
     "duration_verified_at": "2026-12-29T06:24:29Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/f3EpokRXi9I",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=f3EpokRXi9I"
   },
   {
     "date": "2026-12-26",
@@ -1090,9 +1070,8 @@
     "duration_verified_at": "2026-12-29T06:24:30Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/xkct8z6L7rk",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=xkct8z6L7rk"
   },
   {
     "date": "2026-12-26",
@@ -1134,9 +1113,8 @@
     "duration_verified_at": "2026-12-29T06:24:31Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QQt7qzGlGEA",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QQt7qzGlGEA"
   },
   {
     "date": "2026-12-26",
@@ -1178,9 +1156,8 @@
     "duration_verified_at": "2026-12-29T06:24:32Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/gT7CDuYRceI",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=gT7CDuYRceI"
   },
   {
     "date": "2026-12-26",
@@ -1222,9 +1199,8 @@
     "duration_verified_at": "2026-12-29T06:24:34Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/PbGWM2UMCCY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=PbGWM2UMCCY"
   },
   {
     "date": "2026-12-26",
@@ -1307,9 +1283,8 @@
     "duration_verified_at": "2026-12-29T06:24:35Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/-g0sz4_NF8I",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=-g0sz4_NF8I"
   },
   {
     "date": "2026-12-27",
@@ -1370,9 +1345,8 @@
     "duration_verified_at": "2026-12-29T06:24:36Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/yxZDYndyq6M",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=yxZDYndyq6M"
   },
   {
     "date": "2026-12-27",
@@ -1402,9 +1376,8 @@
     "duration_verified_at": "2026-12-29T06:24:37Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/g5wUj5nRKIw",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=g5wUj5nRKIw"
   },
   {
     "date": "2026-12-27",
@@ -1434,9 +1407,8 @@
     "duration_verified_at": "2026-12-29T06:24:38Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/x-ckVK7rOtQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=x-ckVK7rOtQ"
   },
   {
     "date": "2026-12-26",
@@ -1466,9 +1438,8 @@
     "duration_verified_at": "2026-12-29T06:24:39Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/htX7OpmP12w",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=htX7OpmP12w"
   },
   {
     "date": "2026-12-26",
@@ -1498,9 +1469,8 @@
     "duration_verified_at": "2026-12-29T06:24:41Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/RZLoXBDqkGw",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=RZLoXBDqkGw"
   },
   {
     "date": "2026-12-24",
@@ -1530,9 +1500,8 @@
     "duration_verified_at": "2026-12-29T06:24:42Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CZ4xRddcvuQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CZ4xRddcvuQ"
   },
   {
     "date": "2026-12-24",
@@ -1569,9 +1538,8 @@
     "duration_verified_at": "2026-12-29T06:24:43Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/hkEzNBFbmA0",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=hkEzNBFbmA0"
   },
   {
     "date": "2026-12-24",
@@ -1632,9 +1600,8 @@
     "duration_verified_at": "2026-12-29T06:24:45Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/fyui-SXMuFc",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=fyui-SXMuFc"
   },
   {
     "date": "2026-12-23",
@@ -1664,9 +1631,8 @@
     "duration_verified_at": "2026-12-29T06:24:46Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Man9HMSJqmA",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Man9HMSJqmA"
   },
   {
     "date": "2026-12-23",
@@ -1696,9 +1662,8 @@
     "duration_verified_at": "2026-12-29T06:24:47Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/2WGPTTc6fJI",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=2WGPTTc6fJI"
   },
   {
     "date": "2026-08-17",
@@ -1723,9 +1688,8 @@
     "duration_verified_at": "2026-12-29T06:24:48Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QhPmD1dOsVI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QhPmD1dOsVI"
   },
   {
     "date": "2026-08-16",
@@ -1950,9 +1914,8 @@
     "duration_verified_at": "2026-12-29T06:24:50Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UtLy2wFSQmE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UtLy2wFSQmE"
   },
   {
     "date": "2026-11-25",
@@ -2144,9 +2107,8 @@
     "duration_verified_at": "2026-12-29T06:24:52Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/wdT4oMaMlBg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=wdT4oMaMlBg"
   },
   {
     "date": "2026-12-27",
@@ -2171,9 +2133,8 @@
     "duration_verified_at": "2026-12-29T06:24:53Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/E80Xrt6HrQk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=E80Xrt6HrQk"
   },
   {
     "date": "2026-12-26",
@@ -2205,9 +2166,8 @@
     "duration_verified_at": "2026-12-29T06:24:54Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/62NZJ39Px6Q",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=62NZJ39Px6Q"
   },
   {
     "date": "2026-12-26",
@@ -2248,9 +2208,8 @@
     "duration_verified_at": "2026-12-29T06:24:55Z",
     "fan_kind": "info",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/X1rpA5W4U2Q",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=X1rpA5W4U2Q"
   },
   {
     "date": "2026-12-25",
@@ -2290,9 +2249,8 @@
     "duration_verified_at": "2026-12-29T06:24:57Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/TRZEWApFWio",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=TRZEWApFWio"
   },
   {
     "date": "2026-12-25",
@@ -2326,9 +2284,8 @@
     "duration_verified_at": "2026-12-29T06:24:58Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/sJ-wu_4tI_U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=sJ-wu_4tI_U"
   },
   {
     "date": "2026-12-25",
@@ -2362,9 +2319,8 @@
     "duration_verified_at": "2026-12-29T06:24:59Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/InlLedC6e6g",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=InlLedC6e6g"
   },
   {
     "date": "2026-12-25",
@@ -2389,9 +2345,8 @@
     "duration_verified_at": "2026-12-29T06:25:00Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/yHcuPqNwprs",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=yHcuPqNwprs"
   },
   {
     "date": "2026-12-25",
@@ -2416,9 +2371,8 @@
     "duration_verified_at": "2026-12-29T06:25:02Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/RBaW5aK35os",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=RBaW5aK35os"
   },
   {
     "date": "2026-12-25",
@@ -2443,9 +2397,8 @@
     "duration_verified_at": "2026-12-29T06:25:03Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/uQp8gxnVNN8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=uQp8gxnVNN8"
   },
   {
     "date": "2026-12-26",
@@ -2479,9 +2432,8 @@
     "duration_verified_at": "2026-12-29T06:25:04Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/V7pC-eCMjxo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=V7pC-eCMjxo"
   },
   {
     "date": "2026-12-25",
@@ -2516,9 +2468,8 @@
     "duration_verified_at": "2026-12-29T06:25:06Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UCQOxlvKpas",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UCQOxlvKpas"
   },
   {
     "date": "2026-12-25",
@@ -2554,9 +2505,8 @@
     "duration_verified_at": "2026-12-29T06:25:07Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CtcTn2nHYaY",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CtcTn2nHYaY"
   },
   {
     "date": "2026-11-29",
@@ -2581,9 +2531,8 @@
     "duration_verified_at": "2026-12-29T06:25:08Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/nnnYPCmFI4w",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=nnnYPCmFI4w"
   },
   {
     "date": "2026-11-25",
@@ -2617,9 +2566,8 @@
     "duration_verified_at": "2026-12-29T06:25:09Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/du3IFeSxu_8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=du3IFeSxu_8"
   },
   {
     "date": "2026-12-26",
@@ -2644,9 +2592,8 @@
     "duration_verified_at": "2026-12-29T06:25:10Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Snu-FjYNqPQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Snu-FjYNqPQ"
   },
   {
     "date": "2026-12-26",
@@ -2680,9 +2627,8 @@
     "duration_verified_at": "2026-12-29T06:25:11Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Ne7nRZX_4NA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ne7nRZX_4NA"
   },
   {
     "date": "2026-12-24",
@@ -2716,9 +2662,8 @@
     "duration_verified_at": "2026-12-29T06:25:13Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/suQc93YiUEI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=suQc93YiUEI"
   },
   {
     "date": "2026-12-24",
@@ -2758,9 +2703,8 @@
     "duration_verified_at": "2026-12-29T06:25:14Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/4OLKQpI8t6Y",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=4OLKQpI8t6Y"
   },
   {
     "date": "2026-10-25",
@@ -2817,9 +2761,8 @@
     "duration_verified_at": "2026-12-29T06:25:16Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/pj_qCBvCbVI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=pj_qCBvCbVI"
   },
   {
     "date": "2026-12-16",
@@ -2859,9 +2802,8 @@
     "duration_verified_at": "2026-12-29T06:25:17Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WwBsJVOQf90",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WwBsJVOQf90"
   },
   {
     "date": "2026-12-15",
@@ -2892,9 +2834,8 @@
     "duration_verified_at": "2026-12-29T06:25:18Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/REbNr3YVI7Y",
-    "shorts_bucket": "Variety"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=REbNr3YVI7Y"
   },
   {
     "date": "2026-11-16",
@@ -2979,9 +2920,8 @@
     "duration_verified_at": "2026-12-29T06:25:20Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8u7u7S2tyHU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8u7u7S2tyHU"
   },
   {
     "date": "2026-08-23",
@@ -3006,9 +2946,8 @@
     "duration_verified_at": "2026-12-29T06:25:21Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/tVIQ7JvxzQI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=tVIQ7JvxzQI"
   },
   {
     "date": "2026-08-17",
@@ -3033,9 +2972,8 @@
     "duration_verified_at": "2026-12-29T06:25:22Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/XtX_xzh1Lkk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=XtX_xzh1Lkk"
   },
   {
     "date": "2026-08-16",
@@ -3103,9 +3041,8 @@
     "duration_verified_at": "2026-12-29T06:25:24Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/JuOloIE12hs",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=JuOloIE12hs"
   },
   {
     "date": "2026-12-16",
@@ -3175,9 +3112,8 @@
     "duration_verified_at": "2026-12-29T06:25:25Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/lpmiFZRDRZw",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=lpmiFZRDRZw"
   },
   {
     "date": "2026-12-01",
@@ -3224,9 +3160,8 @@
     "duration_verified_at": "2026-12-29T06:25:26Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Mnry_uRVseI",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Mnry_uRVseI"
   },
   {
     "date": "2026-11-27",
@@ -3256,9 +3191,8 @@
     "duration_verified_at": "2026-12-29T06:25:28Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vZh3j67qsDU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vZh3j67qsDU"
   },
   {
     "date": "2026-11-18",
@@ -3290,9 +3224,8 @@
     "duration_verified_at": "2026-12-29T06:25:29Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/S9D1AWAkNac",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=S9D1AWAkNac"
   },
   {
     "date": "2026-11-13",
@@ -3369,9 +3302,8 @@
     "duration_verified_at": "2026-12-29T06:25:30Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Fx0qP0cfNPo",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Fx0qP0cfNPo"
   },
   {
     "date": "2026-11-11",
@@ -3448,9 +3380,8 @@
     "duration_verified_at": "2026-12-29T06:25:31Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/RuORS_WI2Ng",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=RuORS_WI2Ng"
   },
   {
     "date": "2026-11-10",
@@ -3527,9 +3458,8 @@
     "duration_verified_at": "2026-12-29T06:25:33Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WPJwoADqn4A",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WPJwoADqn4A"
   },
   {
     "date": "2026-11-07",
@@ -3639,9 +3569,8 @@
     "duration_verified_at": "2026-12-29T06:25:34Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/uuMGplc3lds",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=uuMGplc3lds"
   },
   {
     "date": "2026-11-06",
@@ -3670,9 +3599,8 @@
     "duration_verified_at": "2026-12-29T06:25:35Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/kUTjPreQnlw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=kUTjPreQnlw"
   },
   {
     "date": "2026-11-05",
@@ -3787,9 +3715,8 @@
     "duration_verified_at": "2026-12-29T06:25:36Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/-8JtWJr1vyI",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=-8JtWJr1vyI"
   },
   {
     "date": "2026-11-04",
@@ -3821,9 +3748,8 @@
     "duration_verified_at": "2026-12-29T06:25:37Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/u-ceIwEljlY",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=u-ceIwEljlY"
   },
   {
     "date": "2026-11-03",
@@ -3901,9 +3827,8 @@
     "duration_verified_at": "2026-12-29T06:25:39Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vPoL7_bb51A",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vPoL7_bb51A"
   },
   {
     "date": "2026-10-31",
@@ -3989,9 +3914,8 @@
     "duration_verified_at": "2026-12-29T06:25:40Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/pCgxE4aIeSQ",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=pCgxE4aIeSQ"
   },
   {
     "date": "2026-10-30",
@@ -4076,9 +4000,8 @@
     "duration_verified_at": "2026-12-29T06:25:41Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/MehH3MhnhXI",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=MehH3MhnhXI"
   },
   {
     "date": "2026-12-04",
@@ -4165,9 +4088,8 @@
     "duration_verified_at": "2026-12-29T06:25:43Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/n_490kAeI2A",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=n_490kAeI2A"
   },
   {
     "date": "2026-10-29",
@@ -4264,9 +4186,8 @@
     "duration_verified_at": "2026-12-29T06:25:44Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/uX7Zs1b719s",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=uX7Zs1b719s"
   },
   {
     "date": "2026-10-13",
@@ -4294,9 +4215,8 @@
     "duration_verified_at": "2026-12-29T06:25:45Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/R40NMWyjfao",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=R40NMWyjfao"
   },
   {
     "date": "2026-10-12",
@@ -4394,9 +4314,8 @@
     "duration_verified_at": "2026-12-29T06:25:46Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7u6rE0zt9fE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7u6rE0zt9fE"
   },
   {
     "date": "2026-11-25",
@@ -4421,9 +4340,8 @@
     "duration_verified_at": "2026-12-29T06:25:47Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LdMfIQRUZO0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LdMfIQRUZO0"
   },
   {
     "date": "2026-11-24",
@@ -4464,9 +4382,8 @@
     "duration_verified_at": "2026-12-29T06:25:49Z",
     "fan_kind": "other",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/G1MT79Z6dOA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=G1MT79Z6dOA"
   },
   {
     "date": "2026-03-09",
@@ -4779,9 +4696,8 @@
     "duration_verified_at": "2026-12-29T06:25:50Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/40wjOk8MQG4",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=40wjOk8MQG4"
   },
   {
     "date": "2026-11-30",
@@ -4849,9 +4765,8 @@
     "duration_verified_at": "2026-12-29T06:25:52Z",
     "fan_kind": "creative",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/YHEycscf1K0",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=YHEycscf1K0"
   },
   {
     "date": "2026-12-01",
@@ -4879,9 +4794,8 @@
     "duration_verified_at": "2026-12-29T06:25:53Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QQxRRhe3Sj0",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QQxRRhe3Sj0"
   },
   {
     "date": "2026-11-30",
@@ -4939,9 +4853,8 @@
     "duration_verified_at": "2026-12-29T06:25:54Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/2kfps6ctZNg",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=2kfps6ctZNg"
   },
   {
     "date": "2026-11-01",
@@ -5057,9 +4970,8 @@
     "duration_verified_at": "2026-12-29T06:25:55Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/PLBFlAc7wQA",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=PLBFlAc7wQA"
   },
   {
     "date": "2026-10-30",
@@ -5093,9 +5005,8 @@
     "duration_verified_at": "2026-12-29T06:25:56Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/mqJ6crjMmo8",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=mqJ6crjMmo8"
   },
   {
     "date": "2026-10-28",
@@ -5133,9 +5044,8 @@
     "duration_verified_at": "2026-12-29T06:25:58Z",
     "fan_kind": "creative",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/gYyRS94Prk4",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=gYyRS94Prk4"
   },
   {
     "date": "2026-10-20",
@@ -5166,9 +5076,8 @@
     "duration_verified_at": "2026-12-29T06:25:59Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ViYmCHM-F5U",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ViYmCHM-F5U"
   },
   {
     "date": "2026-10-20",
@@ -5199,9 +5108,8 @@
     "duration_verified_at": "2026-12-29T06:26:00Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ZTxaC3QekPU",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ZTxaC3QekPU"
   },
   {
     "date": "2026-10-08",
@@ -5271,9 +5179,8 @@
     "duration_verified_at": "2026-12-29T06:26:01Z",
     "fan_kind": "creative",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/TZwkLnBkDxk",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=TZwkLnBkDxk"
   },
   {
     "date": "2026-12-28",
@@ -5305,9 +5212,8 @@
     "duration_verified_at": "2026-12-29T06:26:03Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/NJgBCm9L660",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=NJgBCm9L660"
   },
   {
     "date": "2026-12-28",
@@ -5343,9 +5249,8 @@
     "duration_verified_at": "2026-12-29T06:26:04Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/K1alwsKo_mU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=K1alwsKo_mU"
   },
   {
     "date": "2026-12-27",
@@ -5376,9 +5281,8 @@
     "duration_verified_at": "2026-12-29T06:26:05Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/EiE9w094ono",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=EiE9w094ono"
   },
   {
     "date": "2026-12-26",
@@ -5409,9 +5313,8 @@
     "duration_verified_at": "2026-12-29T06:26:06Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/opKobL3WxTc",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=opKobL3WxTc"
   },
   {
     "date": "2026-12-26",
@@ -5447,9 +5350,8 @@
     "duration_verified_at": "2026-12-29T06:26:07Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/GshAEn0hmd4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=GshAEn0hmd4"
   },
   {
     "date": "2026-12-26",
@@ -5485,9 +5387,8 @@
     "duration_verified_at": "2026-12-29T06:26:09Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CVi-0I8CELA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CVi-0I8CELA"
   },
   {
     "date": "2026-12-26",
@@ -5523,9 +5424,8 @@
     "duration_verified_at": "2026-12-29T06:26:10Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/3KvF5kM9DJU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=3KvF5kM9DJU"
   },
   {
     "date": "2026-12-25",
@@ -5561,9 +5461,8 @@
     "duration_verified_at": "2026-12-29T06:26:11Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vZYL5CF1oRM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vZYL5CF1oRM"
   },
   {
     "date": "2026-12-25",
@@ -5597,9 +5496,8 @@
     "duration_verified_at": "2026-12-29T06:26:12Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/gqvnELCO_Cg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=gqvnELCO_Cg"
   },
   {
     "date": "2026-12-27",
@@ -5630,9 +5528,8 @@
     "duration_verified_at": "2026-12-29T06:26:13Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/tw3xeUD4vbw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=tw3xeUD4vbw"
   },
   {
     "date": "2026-12-27",
@@ -5866,9 +5763,8 @@
     "duration_verified_at": "2026-12-29T06:26:14Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/C9GTA79PHDw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=C9GTA79PHDw"
   },
   {
     "date": "2026-12-27",
@@ -5900,9 +5796,8 @@
     "duration_verified_at": "2026-12-29T06:26:16Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Ol25QoMFkTo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ol25QoMFkTo"
   },
   {
     "date": "2026-12-26",
@@ -5933,9 +5828,8 @@
     "duration_verified_at": "2026-12-29T06:26:17Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/MXQP0vagtJM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=MXQP0vagtJM"
   },
   {
     "date": "2026-12-26",
@@ -6171,9 +6065,8 @@
     "duration_verified_at": "2026-12-29T06:26:18Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/YyiNUQnA2rg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=YyiNUQnA2rg"
   },
   {
     "date": "2026-12-25",
@@ -6408,9 +6301,8 @@
     "duration_verified_at": "2026-12-29T06:26:19Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WG3INAQlqYo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WG3INAQlqYo"
   },
   {
     "date": "2026-12-25",
@@ -6443,9 +6335,8 @@
     "duration_verified_at": "2026-12-29T06:26:20Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/VDlYAPWqoIg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=VDlYAPWqoIg"
   },
   {
     "date": "2026-12-24",
@@ -6683,9 +6574,8 @@
     "duration_verified_at": "2026-12-29T06:26:22Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UM2fRa8qEP8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UM2fRa8qEP8"
   },
   {
     "date": "2026-11-09",
@@ -6808,9 +6698,8 @@
     "duration_verified_at": "2026-12-29T06:26:23Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/TGzGm9QWqGU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=TGzGm9QWqGU"
   },
   {
     "date": "2026-12-18",
@@ -6844,9 +6733,8 @@
     "duration_verified_at": "2026-12-29T06:26:25Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LSjhp7Dh89M",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LSjhp7Dh89M"
   },
   {
     "date": "2026-12-17",
@@ -6908,9 +6796,8 @@
     "duration_verified_at": "2026-12-29T06:26:26Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/3t2BJtPEfjs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=3t2BJtPEfjs"
   },
   {
     "date": "2026-11-30",
@@ -7017,9 +6904,8 @@
     "duration_verified_at": "2026-12-29T06:26:28Z",
     "fan_kind": "other",
     "bucket": "Cover",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/DgocVA-mu8Y",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=DgocVA-mu8Y"
   },
   {
     "date": "2026-10-16",
@@ -7123,9 +7009,8 @@
     "duration_verified_at": "2026-12-29T06:26:29Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/FwHXj_vKYSA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=FwHXj_vKYSA"
   },
   {
     "date": "2026-12-08",
@@ -7160,9 +7045,8 @@
     "duration_verified_at": "2026-12-29T06:26:31Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Eiyyw-gx3h4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Eiyyw-gx3h4"
   },
   {
     "date": "2026-12-02",
@@ -7197,9 +7081,8 @@
     "duration_verified_at": "2026-12-29T06:26:32Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8HCc0hZ04Gw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8HCc0hZ04Gw"
   },
   {
     "date": "2026-12-01",
@@ -7302,9 +7185,8 @@
     "duration_verified_at": "2026-12-29T06:26:34Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/GDBvsAF7Zl8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=GDBvsAF7Zl8"
   },
   {
     "date": "2026-11-23",
@@ -7333,9 +7215,8 @@
     "duration_verified_at": "2026-12-29T06:26:35Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/03iO3Iw27D4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=03iO3Iw27D4"
   },
   {
     "date": "2026-11-22",
@@ -7369,9 +7250,8 @@
     "duration_verified_at": "2026-12-29T06:26:36Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/_8Y-mgqzo6s",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=_8Y-mgqzo6s"
   },
   {
     "date": "2026-11-21",
@@ -7400,9 +7280,8 @@
     "duration_verified_at": "2026-12-29T06:26:38Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vvnbCVE_KJQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vvnbCVE_KJQ"
   },
   {
     "date": "2026-11-21",
@@ -7544,9 +7423,8 @@
     "duration_verified_at": "2026-12-29T06:26:39Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/HvTTe9Eipdo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=HvTTe9Eipdo"
   },
   {
     "date": "2026-11-20",
@@ -7666,9 +7544,8 @@
     "duration_verified_at": "2026-12-29T06:26:42Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KCeUKoIjw1c",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KCeUKoIjw1c"
   },
   {
     "date": "2026-11-20",
@@ -7699,9 +7576,8 @@
     "duration_verified_at": "2026-12-29T06:26:43Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/U5q7q6Gwxpw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=U5q7q6Gwxpw"
   },
   {
     "date": "2026-11-20",
@@ -7728,9 +7604,8 @@
     "duration_verified_at": "2026-12-29T06:26:44Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7qSOfH4yAVI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7qSOfH4yAVI"
   },
   {
     "date": "2026-12-01",
@@ -8089,9 +7964,8 @@
     "duration_verified_at": "2026-12-29T06:26:47Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/uijXIaXjRzw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=uijXIaXjRzw"
   },
   {
     "date": "2026-12-27",
@@ -8122,9 +7996,8 @@
     "duration_verified_at": "2026-12-29T06:26:48Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/3v41zi2Lhho",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=3v41zi2Lhho"
   },
   {
     "date": "2026-12-27",
@@ -8149,9 +8022,8 @@
     "duration_verified_at": "2026-12-29T06:26:49Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/x3ApbYIBWWM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=x3ApbYIBWWM"
   },
   {
     "date": "2026-12-27",
@@ -8176,9 +8048,8 @@
     "duration_verified_at": "2026-12-29T06:26:50Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/s9YqKxQ0wvQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=s9YqKxQ0wvQ"
   },
   {
     "date": "2026-12-27",
@@ -8208,9 +8079,8 @@
     "duration_verified_at": "2026-12-29T06:26:52Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/qg8dHbw_0TY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=qg8dHbw_0TY"
   },
   {
     "date": "2026-12-27",
@@ -8235,9 +8105,8 @@
     "duration_verified_at": "2026-12-29T06:26:53Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/0q-7N0q-7u4",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=0q-7N0q-7u4"
   },
   {
     "date": "2026-12-27",
@@ -8262,9 +8131,8 @@
     "duration_verified_at": "2026-12-29T06:26:54Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/K6kJwSoyB1I",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=K6kJwSoyB1I"
   },
   {
     "date": "2026-12-27",
@@ -8289,9 +8157,8 @@
     "duration_verified_at": "2026-12-29T06:26:56Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/OS6ZoCPTRmU",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=OS6ZoCPTRmU"
   },
   {
     "date": "2026-12-27",
@@ -8316,9 +8183,8 @@
     "duration_verified_at": "2026-12-29T06:26:58Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/qN_Zwjmolh4",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=qN_Zwjmolh4"
   },
   {
     "date": "2026-12-25",
@@ -8369,9 +8235,8 @@
     "duration_verified_at": "2026-12-29T06:26:59Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UoykN_0_SnI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UoykN_0_SnI"
   },
   {
     "date": "2026-12-26",
@@ -8402,9 +8267,8 @@
     "duration_verified_at": "2026-12-29T06:27:00Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/kGaRNHXp86A",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=kGaRNHXp86A"
   },
   {
     "date": "2026-12-26",
@@ -8464,9 +8328,8 @@
     "duration_verified_at": "2026-12-29T06:27:02Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/kDf9aKkv_J0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=kDf9aKkv_J0"
   },
   {
     "date": "2026-12-27",
@@ -8496,9 +8359,8 @@
     "duration_verified_at": "2026-12-29T06:27:03Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/bUXgRuNo2T4",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=bUXgRuNo2T4"
   },
   {
     "date": "2026-12-27",
@@ -8528,9 +8390,8 @@
     "duration_verified_at": "2026-12-29T06:27:04Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Pm2WQf39d30",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Pm2WQf39d30"
   },
   {
     "date": "2026-12-28",
@@ -8634,9 +8495,8 @@
     "duration_verified_at": "2026-12-29T06:27:06Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/xKeDlFvusEU",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=xKeDlFvusEU"
   },
   {
     "date": "2026-12-26",
@@ -8679,9 +8539,8 @@
     "duration_verified_at": "2026-12-29T06:27:07Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/aqI9nwdfJxA",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=aqI9nwdfJxA"
   },
   {
     "date": "2026-12-26",
@@ -8724,9 +8583,8 @@
     "duration_verified_at": "2026-12-29T06:27:08Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/67rs6gFUiQQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=67rs6gFUiQQ"
   },
   {
     "date": "2026-12-26",
@@ -8769,9 +8627,8 @@
     "duration_verified_at": "2026-12-29T06:27:10Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/gfW-kjknMbQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=gfW-kjknMbQ"
   },
   {
     "date": "2026-12-26",
@@ -8814,9 +8671,8 @@
     "duration_verified_at": "2026-12-29T06:27:11Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7c6dyeTL9oE",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7c6dyeTL9oE"
   },
   {
     "date": "2026-12-26",
@@ -8859,9 +8715,8 @@
     "duration_verified_at": "2026-12-29T06:27:12Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/f3eT986ydZs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=f3eT986ydZs"
   },
   {
     "date": "2026-12-26",
@@ -8891,9 +8746,8 @@
     "duration_verified_at": "2026-12-29T06:27:14Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/v5I8nMFrfvk",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=v5I8nMFrfvk"
   },
   {
     "date": "2026-12-26",
@@ -8948,9 +8802,8 @@
     "duration_verified_at": "2026-12-29T06:27:16Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/TIf1FABknRc",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=TIf1FABknRc"
   },
   {
     "date": "2026-12-28",
@@ -8980,9 +8833,8 @@
     "duration_verified_at": "2026-12-29T06:27:17Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/j8XcRL1AaHE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=j8XcRL1AaHE"
   },
   {
     "date": "2026-12-28",
@@ -9021,9 +8873,8 @@
     "duration_verified_at": "2026-12-29T06:27:18Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/aIai3Qr3Rq8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=aIai3Qr3Rq8"
   },
   {
     "date": "2026-12-27",
@@ -9062,9 +8913,8 @@
     "duration_verified_at": "2026-12-29T06:27:20Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/4xmVtL0iv8s",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=4xmVtL0iv8s"
   },
   {
     "date": "2026-12-27",
@@ -9097,9 +8947,8 @@
     "duration_verified_at": "2026-12-29T06:27:21Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/C4RU5pIbMNc",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=C4RU5pIbMNc"
   },
   {
     "date": "2026-12-27",
@@ -9211,9 +9060,8 @@
     "duration_verified_at": "2026-12-29T06:27:22Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KTEHk9nvy3E",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KTEHk9nvy3E"
   },
   {
     "date": "2026-12-26",
@@ -9295,9 +9143,8 @@
     "duration_verified_at": "2026-12-29T06:27:24Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/3W1vMppah8s",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=3W1vMppah8s"
   },
   {
     "date": "2026-12-26",
@@ -9322,9 +9169,8 @@
     "duration_verified_at": "2026-12-29T06:27:25Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QhDbPOUJixQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QhDbPOUJixQ"
   },
   {
     "date": "2026-12-26",
@@ -9406,9 +9252,8 @@
     "duration_verified_at": "2026-12-29T06:27:26Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/mNGWDpvw16c",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=mNGWDpvw16c"
   },
   {
     "date": "2026-12-26",
@@ -9447,9 +9292,8 @@
     "duration_verified_at": "2026-12-29T06:27:27Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LXMtx9hTrQI",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LXMtx9hTrQI"
   },
   {
     "date": "2026-12-26",
@@ -9489,9 +9333,8 @@
     "duration_verified_at": "2026-12-29T06:27:29Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/64jKSDi-dN0",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=64jKSDi-dN0"
   },
   {
     "date": "2026-12-24",
@@ -9562,9 +9405,8 @@
     "duration_verified_at": "2026-12-29T06:27:32Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7g-ao3-4Kao",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7g-ao3-4Kao"
   },
   {
     "date": "2026-12-25",
@@ -9609,9 +9451,8 @@
     "duration_verified_at": "2026-12-29T06:27:33Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/oNgxQZEPnQk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=oNgxQZEPnQk"
   },
   {
     "date": "2026-12-23",
@@ -9649,9 +9490,8 @@
     "duration_verified_at": "2026-12-29T06:27:34Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LOY0Vp3Ss68",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LOY0Vp3Ss68"
   },
   {
     "date": "2026-12-22",
@@ -9716,9 +9556,8 @@
     "duration_verified_at": "2026-12-29T06:27:35Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/SJHP1OR5pio",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=SJHP1OR5pio"
   },
   {
     "date": "2026-12-22",
@@ -9748,9 +9587,8 @@
     "duration_verified_at": "2026-12-29T06:27:36Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/MwW0awYVp7Q",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=MwW0awYVp7Q"
   },
   {
     "date": "2026-12-21",
@@ -9806,9 +9644,8 @@
     "duration_verified_at": "2026-12-29T06:27:38Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Ym8FvqzaTI0",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ym8FvqzaTI0"
   },
   {
     "date": "2026-12-20",
@@ -9833,9 +9670,8 @@
     "duration_verified_at": "2026-12-29T06:27:39Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/SsogfDBQ2E0",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=SsogfDBQ2E0"
   },
   {
     "date": "2026-12-20",
@@ -9929,9 +9765,8 @@
     "duration_verified_at": "2026-12-29T06:27:40Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/jha6XIZEUQ8",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=jha6XIZEUQ8"
   },
   {
     "date": "2026-12-19",
@@ -9972,9 +9807,8 @@
     "duration_verified_at": "2026-12-29T06:27:41Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/q-5nnalfUHE",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=q-5nnalfUHE"
   },
   {
     "date": "2026-12-19",
@@ -10015,9 +9849,8 @@
     "duration_verified_at": "2026-12-29T06:27:42Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/J3VRLpTe5Bs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=J3VRLpTe5Bs"
   },
   {
     "date": "2026-12-19",
@@ -10058,9 +9891,8 @@
     "duration_verified_at": "2026-12-29T06:27:43Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/oQoo2mFRXyE",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=oQoo2mFRXyE"
   },
   {
     "date": "2026-12-19",
@@ -10101,9 +9933,8 @@
     "duration_verified_at": "2026-12-29T06:27:45Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Zu3huBhyxCY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Zu3huBhyxCY"
   },
   {
     "date": "2026-12-19",
@@ -10144,9 +9975,8 @@
     "duration_verified_at": "2026-12-29T06:27:46Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ouOjpBcAoAs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ouOjpBcAoAs"
   },
   {
     "date": "2026-12-19",
@@ -10187,9 +10017,8 @@
     "duration_verified_at": "2026-12-29T06:27:47Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/JZp6lQIU3oc",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=JZp6lQIU3oc"
   },
   {
     "date": "2026-12-19",
@@ -10230,9 +10059,8 @@
     "duration_verified_at": "2026-12-29T06:27:48Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KxDT9dyiaKk",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KxDT9dyiaKk"
   },
   {
     "date": "2026-12-19",
@@ -10273,9 +10101,8 @@
     "duration_verified_at": "2026-12-29T06:27:49Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/GxeVA11V-ls",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=GxeVA11V-ls"
   },
   {
     "date": "2026-12-19",
@@ -10304,9 +10131,8 @@
     "duration_verified_at": "2026-12-29T06:27:50Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Lz_swv2tcIk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Lz_swv2tcIk"
   },
   {
     "date": "2026-12-19",
@@ -10364,9 +10190,8 @@
     "duration_verified_at": "2026-12-29T06:27:51Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Dl-5SUMJOP8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Dl-5SUMJOP8"
   },
   {
     "date": "2026-12-15",
@@ -10401,9 +10226,8 @@
     "duration_verified_at": "2026-12-29T06:27:53Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/FqDR_S2jNA4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=FqDR_S2jNA4"
   },
   {
     "date": "2026-02-02",
@@ -10444,9 +10268,8 @@
     "duration_verified_at": "2026-12-29T06:27:54Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LL58K5C6Jg4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LL58K5C6Jg4"
   },
   {
     "date": "2026-02-01",
@@ -10487,9 +10310,8 @@
     "duration_verified_at": "2026-12-29T06:27:56Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/eyWB3vxHp0E",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=eyWB3vxHp0E"
   },
   {
     "date": "2026-09-24",
@@ -10518,9 +10340,8 @@
     "duration_verified_at": "2026-12-29T06:27:57Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ruDYA_I8Iic",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ruDYA_I8Iic"
   },
   {
     "date": "2026-01-01",
@@ -10606,9 +10427,8 @@
     "duration_verified_at": "2026-12-29T06:27:58Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UQk-WZrF-bM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UQk-WZrF-bM"
   },
   {
     "date": "2026-01-01",
@@ -10668,9 +10488,8 @@
     "duration_verified_at": "2026-12-29T06:28:00Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/2HRNIHerDjA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=2HRNIHerDjA"
   },
   {
     "date": "2026-01-19",
@@ -10701,9 +10520,8 @@
     "duration_verified_at": "2026-12-29T06:28:02Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/o5d0p3rRQkk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=o5d0p3rRQkk"
   },
   {
     "date": "2026-01-19",
@@ -10734,9 +10552,8 @@
     "duration_verified_at": "2026-12-29T06:28:03Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/j0pvYChThoY",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=j0pvYChThoY"
   },
   {
     "date": "2026-01-19",
@@ -10767,9 +10584,8 @@
     "duration_verified_at": "2026-12-29T06:28:04Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/nYaMOtVYQoc",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=nYaMOtVYQoc"
   },
   {
     "date": "2026-01-19",
@@ -10800,9 +10616,8 @@
     "duration_verified_at": "2026-12-29T06:28:06Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/I3x-epSy1Kk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=I3x-epSy1Kk"
   },
   {
     "date": "2026-01-19",
@@ -10970,9 +10785,8 @@
     "duration_verified_at": "2026-12-29T06:28:07Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/HG-7S9WtVGg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=HG-7S9WtVGg"
   },
   {
     "date": "2026-12-23",
@@ -11005,9 +10819,8 @@
     "duration_verified_at": "2026-12-29T06:28:09Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/toVgxt3upSc",
-    "shorts_bucket": "Variety"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=toVgxt3upSc"
   },
   {
     "date": "2026-12-28",
@@ -11037,9 +10850,8 @@
     "duration_verified_at": "2026-12-29T06:28:10Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/736ZeOTh4Ik",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=736ZeOTh4Ik"
   },
   {
     "date": "2026-12-28",
@@ -11072,9 +10884,8 @@
     "duration_verified_at": "2026-12-29T06:28:11Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QFYTViVqQ8g",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QFYTViVqQ8g"
   },
   {
     "date": "2026-12-28",
@@ -11109,9 +10920,8 @@
     "duration_verified_at": "2026-12-29T06:28:12Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ICL_HDYZSU4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ICL_HDYZSU4"
   },
   {
     "date": "2026-12-29",
@@ -11143,9 +10953,8 @@
     "duration_verified_at": "2026-12-29T06:28:13Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ND4DFYFzx9Q",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ND4DFYFzx9Q"
   },
   {
     "date": "2026-12-28",
@@ -11178,9 +10987,8 @@
     "duration_verified_at": "2026-12-29T06:28:15Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/25zUR013iqk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=25zUR013iqk"
   },
   {
     "date": "2026-12-28",
@@ -11213,9 +11021,8 @@
     "duration_verified_at": "2026-12-29T06:28:16Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UaZU4nCkMMA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UaZU4nCkMMA"
   },
   {
     "date": "2026-12-27",
@@ -11245,9 +11052,8 @@
     "duration_verified_at": "2026-12-29T06:28:17Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/0kFRBj0N0OE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=0kFRBj0N0OE"
   },
   {
     "date": "2026-12-27",
@@ -11281,9 +11087,8 @@
     "duration_verified_at": "2026-12-29T06:28:18Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/_1H5qEESJvU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=_1H5qEESJvU"
   },
   {
     "date": "2026-12-29",
@@ -11316,9 +11121,8 @@
     "duration_verified_at": "2026-12-29T06:28:19Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/JpZohkU12l0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=JpZohkU12l0"
   },
   {
     "date": "2026-12-29",
@@ -11352,9 +11156,8 @@
     "duration_verified_at": "2026-12-29T06:28:20Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QgBv-NFlv6U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QgBv-NFlv6U"
   },
   {
     "date": "2026-12-29",
@@ -11388,9 +11191,8 @@
     "duration_verified_at": "2026-12-29T06:28:22Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/z9lb-2ZirAI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=z9lb-2ZirAI"
   },
   {
     "date": "2026-12-29",
@@ -11424,9 +11226,8 @@
     "duration_verified_at": "2026-12-29T06:28:23Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/oc10ASo5R_M",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=oc10ASo5R_M"
   },
   {
     "date": "2026-12-29",
@@ -11460,9 +11261,8 @@
     "duration_verified_at": "2026-12-29T06:28:24Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/aFXoqvbsRxI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=aFXoqvbsRxI"
   },
   {
     "date": "2026-12-28",
@@ -11492,9 +11292,8 @@
     "duration_verified_at": "2026-12-29T06:28:26Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/C2FAfsSWN8I",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=C2FAfsSWN8I"
   },
   {
     "date": "2026-12-28",
@@ -11523,9 +11322,8 @@
     "duration_verified_at": "2026-12-29T06:28:27Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WrYn6uZ8PR4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WrYn6uZ8PR4"
   },
   {
     "date": "2026-12-28",
@@ -11554,9 +11352,8 @@
     "duration_verified_at": "2026-12-29T06:28:28Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/L6RmQmcgx64",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=L6RmQmcgx64"
   },
   {
     "date": "2026-12-28",
@@ -11589,9 +11386,8 @@
     "duration_verified_at": "2026-12-29T06:28:29Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/j42yF5b4_1U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=j42yF5b4_1U"
   },
   {
     "date": "2026-12-28",
@@ -11658,9 +11454,8 @@
     "duration_verified_at": "2026-12-29T06:28:31Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/oelJKktlUtg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=oelJKktlUtg"
   },
   {
     "date": "2026-12-27",
@@ -11730,9 +11525,8 @@
     "duration_verified_at": "2026-12-29T06:28:32Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/u9meY50SHJs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=u9meY50SHJs"
   },
   {
     "date": "2026-12-26",
@@ -11768,9 +11562,8 @@
     "duration_verified_at": "2026-12-29T06:28:33Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/IEo86-Lf7cM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=IEo86-Lf7cM"
   },
   {
     "date": "2026-12-25",
@@ -11815,9 +11608,8 @@
     "duration_verified_at": "2026-12-29T06:28:35Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/VRZyQV272go",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=VRZyQV272go"
   },
   {
     "date": "2026-12-25",
@@ -11851,9 +11643,8 @@
     "duration_verified_at": "2026-12-29T06:28:36Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7uqJ5X0nEmQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7uqJ5X0nEmQ"
   },
   {
     "date": "2026-12-25",
@@ -11890,9 +11681,8 @@
     "duration_verified_at": "2026-12-29T06:28:37Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/28zG-sbeMp4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=28zG-sbeMp4"
   },
   {
     "date": "2026-12-25",
@@ -11932,9 +11722,8 @@
     "duration_verified_at": "2026-12-29T06:28:38Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/YI2FOULJ46s",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=YI2FOULJ46s"
   },
   {
     "date": "2026-12-25",
@@ -11965,9 +11754,8 @@
     "duration_verified_at": "2026-12-29T06:28:40Z",
     "fan_kind": "edit",
     "bucket": "Original Contents",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/FbUmXFef700",
-    "shorts_bucket": "Behind / Teaser"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=FbUmXFef700"
   },
   {
     "date": "2026-12-25",
@@ -12002,9 +11790,8 @@
     "duration_verified_at": "2026-12-29T06:28:41Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/jT6pjdFe8tA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=jT6pjdFe8tA"
   },
   {
     "date": "2026-12-25",
@@ -12035,9 +11822,8 @@
     "duration_verified_at": "2026-12-29T06:28:42Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QjBbNuTDYzA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QjBbNuTDYzA"
   },
   {
     "date": "2026-12-25",
@@ -12082,9 +11868,8 @@
     "duration_verified_at": "2026-12-29T06:28:43Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/X6Owj30RHgg",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=X6Owj30RHgg"
   },
   {
     "date": "2026-12-25",
@@ -12178,9 +11963,8 @@
     "duration_verified_at": "2026-12-29T06:28:44Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ZX0h8osFfck",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ZX0h8osFfck"
   },
   {
     "date": "2026-12-25",
@@ -12225,9 +12009,8 @@
     "duration_verified_at": "2026-12-29T06:28:45Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/FWOU7NyBw9s",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=FWOU7NyBw9s"
   },
   {
     "date": "2026-12-25",
@@ -12309,9 +12092,8 @@
     "duration_verified_at": "2026-12-29T06:28:47Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ht_W9R2TC7E",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ht_W9R2TC7E"
   },
   {
     "date": "2026-12-25",
@@ -12356,9 +12138,8 @@
     "duration_verified_at": "2026-12-29T06:28:48Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/4laVXEu2EIA",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=4laVXEu2EIA"
   },
   {
     "date": "2026-12-25",
@@ -12453,9 +12234,8 @@
     "duration_verified_at": "2026-12-29T06:28:49Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/nenmX_aBXfA",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=nenmX_aBXfA"
   },
   {
     "date": "2026-12-25",
@@ -12485,9 +12265,8 @@
     "duration_verified_at": "2026-12-29T06:28:50Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/-bCYwVGCzxk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=-bCYwVGCzxk"
   },
   {
     "date": "2026-12-25",
@@ -12532,9 +12311,8 @@
     "duration_verified_at": "2026-12-29T06:28:52Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Fbn7WDinxtU",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Fbn7WDinxtU"
   },
   {
     "date": "2026-12-25",
@@ -12579,9 +12357,8 @@
     "duration_verified_at": "2026-12-29T06:28:53Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/iGwhMY2hVVo",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=iGwhMY2hVVo"
   },
   {
     "date": "2026-12-25",
@@ -12626,9 +12403,8 @@
     "duration_verified_at": "2026-12-29T06:28:54Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QRBb1cSUl5Y",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QRBb1cSUl5Y"
   },
   {
     "date": "2026-12-25",
@@ -12666,9 +12442,8 @@
     "duration_verified_at": "2026-12-29T06:28:55Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/SalGITtbhms",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=SalGITtbhms"
   },
   {
     "date": "2026-12-25",
@@ -12703,9 +12478,8 @@
     "duration_verified_at": "2026-12-29T06:28:56Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/wba4fHKcP5A",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=wba4fHKcP5A"
   },
   {
     "date": "2026-12-25",
@@ -12750,9 +12524,8 @@
     "duration_verified_at": "2026-12-29T06:28:58Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vCc4pMG1HjQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vCc4pMG1HjQ"
   },
   {
     "date": "2026-12-25",
@@ -12797,9 +12570,8 @@
     "duration_verified_at": "2026-12-29T06:28:59Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/4KPRS475a2I",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=4KPRS475a2I"
   },
   {
     "date": "2026-12-25",
@@ -12844,9 +12616,8 @@
     "duration_verified_at": "2026-12-29T06:29:00Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Ir45NpJT75g",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ir45NpJT75g"
   },
   {
     "date": "2026-12-25",
@@ -12891,9 +12662,8 @@
     "duration_verified_at": "2026-12-29T06:29:01Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/hf_C5Yd5IXs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=hf_C5Yd5IXs"
   },
   {
     "date": "2026-12-25",
@@ -12923,9 +12693,8 @@
     "duration_verified_at": "2026-12-29T06:29:02Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/pOLwtJ1MFuQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=pOLwtJ1MFuQ"
   },
   {
     "date": "2026-12-25",
@@ -12958,9 +12727,8 @@
     "duration_verified_at": "2026-12-29T06:29:04Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WwVAY1Rsrq0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WwVAY1Rsrq0"
   },
   {
     "date": "2026-12-25",
@@ -12993,9 +12761,8 @@
     "duration_verified_at": "2026-12-29T06:29:05Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/J4Zf2V8r_uk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=J4Zf2V8r_uk"
   },
   {
     "date": "2026-12-25",
@@ -13052,9 +12819,8 @@
     "duration_verified_at": "2026-12-29T06:29:07Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/oOa512rIiqE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=oOa512rIiqE"
   },
   {
     "date": "2026-12-25",
@@ -13087,9 +12853,8 @@
     "duration_verified_at": "2026-12-29T06:29:08Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/tnSocY4O9yU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=tnSocY4O9yU"
   },
   {
     "date": "2026-12-25",
@@ -13209,9 +12974,8 @@
     "duration_verified_at": "2026-12-29T06:29:09Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Mn9O6Asmb5U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Mn9O6Asmb5U"
   },
   {
     "date": "2026-12-25",
@@ -13245,9 +13009,8 @@
     "duration_verified_at": "2026-12-29T06:29:11Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/VLtzK84k2MI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=VLtzK84k2MI"
   },
   {
     "date": "2026-12-25",
@@ -13272,9 +13035,8 @@
     "duration_verified_at": "2026-12-29T06:29:13Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/XKVCtSEl3qw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=XKVCtSEl3qw"
   },
   {
     "date": "2026-12-25",
@@ -13331,9 +13093,8 @@
     "duration_verified_at": "2026-12-29T06:29:14Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/lr_PQlgbBj4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=lr_PQlgbBj4"
   },
   {
     "date": "2026-12-24",
@@ -13363,9 +13124,8 @@
     "duration_verified_at": "2026-12-29T06:29:15Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Kt2q12QVhxY",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Kt2q12QVhxY"
   },
   {
     "date": "2026-12-24",
@@ -13423,9 +13183,8 @@
     "duration_verified_at": "2026-12-29T06:29:17Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/uxb3lD0tdls",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=uxb3lD0tdls"
   },
   {
     "date": "2026-12-24",
@@ -13513,9 +13272,8 @@
     "duration_verified_at": "2026-12-29T06:29:19Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/6-EKxyximUo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6-EKxyximUo"
   },
   {
     "date": "2026-12-24",
@@ -13558,9 +13316,8 @@
     "duration_verified_at": "2026-12-29T06:29:20Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/iRRfKPORSOI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=iRRfKPORSOI"
   },
   {
     "date": "2026-12-24",
@@ -13595,9 +13352,8 @@
     "duration_verified_at": "2026-12-29T06:29:21Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CChDw5G_O5E",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CChDw5G_O5E"
   },
   {
     "date": "2026-12-24",
@@ -13638,9 +13394,8 @@
     "duration_verified_at": "2026-12-29T06:29:22Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/lKQsOnmE608",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=lKQsOnmE608"
   },
   {
     "date": "2026-12-24",
@@ -13675,9 +13430,8 @@
     "duration_verified_at": "2026-12-29T06:29:23Z",
     "fan_kind": "info",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/_A19aDuWUm0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=_A19aDuWUm0"
   },
   {
     "date": "2026-12-24",
@@ -13702,9 +13456,8 @@
     "duration_verified_at": "2026-12-29T06:29:25Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/69YcUjKGaSg",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=69YcUjKGaSg"
   },
   {
     "date": "2026-12-24",
@@ -13821,9 +13574,8 @@
     "duration_verified_at": "2026-12-29T06:29:26Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/JAPrb7TnjPs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=JAPrb7TnjPs"
   },
   {
     "date": "2026-12-24",
@@ -13879,9 +13631,8 @@
     "duration_verified_at": "2026-12-29T06:29:27Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Q4fuoxYKsnY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Q4fuoxYKsnY"
   },
   {
     "date": "2026-12-24",
@@ -13921,9 +13672,8 @@
     "duration_verified_at": "2026-12-29T06:29:29Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ttVUZbNGi_A",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ttVUZbNGi_A"
   },
   {
     "date": "2026-12-24",
@@ -14005,9 +13755,8 @@
     "duration_verified_at": "2026-12-29T06:29:30Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/51QfAzVT1Fw",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=51QfAzVT1Fw"
   },
   {
     "date": "2026-12-24",
@@ -14126,9 +13875,8 @@
     "duration_verified_at": "2026-12-29T06:29:31Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/f5bxYxCZYMs",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=f5bxYxCZYMs"
   },
   {
     "date": "2026-12-24",
@@ -14210,9 +13958,8 @@
     "duration_verified_at": "2026-12-29T06:29:32Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/W-Y2dwsbev0",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=W-Y2dwsbev0"
   },
   {
     "date": "2026-12-24",
@@ -14246,9 +13993,8 @@
     "duration_verified_at": "2026-12-29T06:29:33Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/nJ3daCEiu4c",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=nJ3daCEiu4c"
   },
   {
     "date": "2026-12-24",
@@ -14324,9 +14070,8 @@
     "duration_verified_at": "2026-12-29T06:29:35Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/xhHU6SJjMbk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=xhHU6SJjMbk"
   },
   {
     "date": "2026-12-24",
@@ -14361,9 +14106,8 @@
     "duration_verified_at": "2026-12-29T06:29:36Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/6PBsiDhUqHg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6PBsiDhUqHg"
   },
   {
     "date": "2026-12-24",
@@ -14445,9 +14189,8 @@
     "duration_verified_at": "2026-12-29T06:29:37Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CvyAkSmTKUY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CvyAkSmTKUY"
   },
   {
     "date": "2026-12-24",
@@ -14561,9 +14304,8 @@
     "duration_verified_at": "2026-12-29T06:29:38Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/exGgKc0cYp8",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=exGgKc0cYp8"
   },
   {
     "date": "2026-12-24",
@@ -14597,9 +14339,8 @@
     "duration_verified_at": "2026-12-29T06:29:39Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/h5hXO1xDFHo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=h5hXO1xDFHo"
   },
   {
     "date": "2026-12-24",
@@ -14745,9 +14486,8 @@
     "duration_verified_at": "2026-12-29T06:29:41Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KcS4J7s3FHE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KcS4J7s3FHE"
   },
   {
     "date": "2026-12-23",
@@ -14778,9 +14518,8 @@
     "duration_verified_at": "2026-12-29T06:29:42Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/9prbjPhoXo4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=9prbjPhoXo4"
   },
   {
     "date": "2026-12-20",
@@ -14812,9 +14551,8 @@
     "duration_verified_at": "2026-12-29T06:29:43Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/h_uOJlzoU80",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=h_uOJlzoU80"
   },
   {
     "date": "2026-12-20",
@@ -14847,9 +14585,8 @@
     "duration_verified_at": "2026-12-29T06:29:45Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QYqgSshs6ek",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QYqgSshs6ek"
   },
   {
     "date": "2026-12-19",
@@ -14881,9 +14618,8 @@
     "duration_verified_at": "2026-12-29T06:29:46Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KIpuLpz8wLQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KIpuLpz8wLQ"
   },
   {
     "date": "2026-12-26",
@@ -15136,9 +14872,8 @@
     "duration_verified_at": "2026-12-29T06:29:48Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WFtM4PS-hU8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WFtM4PS-hU8"
   },
   {
     "date": "2026-12-25",
@@ -15249,9 +14984,8 @@
     "duration_verified_at": "2026-12-29T06:29:49Z",
     "fan_kind": "info",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LADh_wd1DKs",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LADh_wd1DKs"
   },
   {
     "date": "2026-12-28",
@@ -15286,9 +15020,8 @@
     "duration_verified_at": "2026-12-29T06:29:51Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ZQek3QHxkB0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ZQek3QHxkB0"
   },
   {
     "date": "2026-12-28",
@@ -15342,9 +15075,8 @@
     "duration_verified_at": "2026-12-29T06:29:52Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/5zdhIbLiduc",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=5zdhIbLiduc"
   },
   {
     "date": "2026-12-27",
@@ -15377,9 +15109,8 @@
     "duration_verified_at": "2026-12-29T06:29:53Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/peQTargxBhs",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=peQTargxBhs"
   },
   {
     "date": "2026-12-27",
@@ -15408,9 +15139,8 @@
     "duration_verified_at": "2026-12-29T06:29:55Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/-8TOQFq1rZc",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=-8TOQFq1rZc"
   },
   {
     "date": "2026-12-27",
@@ -15441,9 +15171,8 @@
     "duration_verified_at": "2026-12-29T06:29:56Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/uy3X_Lyd4LI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=uy3X_Lyd4LI"
   },
   {
     "date": "2026-12-27",
@@ -15481,9 +15210,8 @@
     "duration_verified_at": "2026-12-29T06:29:57Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WNCCC51-lLk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WNCCC51-lLk"
   },
   {
     "date": "2026-12-26",
@@ -15513,9 +15241,8 @@
     "duration_verified_at": "2026-12-29T06:29:59Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/1eSlO_q1jm8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=1eSlO_q1jm8"
   },
   {
     "date": "2026-11-29",
@@ -15545,9 +15272,8 @@
     "duration_verified_at": "2026-12-29T06:30:00Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7JVt5KjEME8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7JVt5KjEME8"
   },
   {
     "date": "2026-11-28",
@@ -15572,9 +15298,8 @@
     "duration_verified_at": "2026-12-29T06:30:01Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Xm6iN-RO9uE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Xm6iN-RO9uE"
   },
   {
     "date": "2026-11-26",
@@ -15599,9 +15324,8 @@
     "duration_verified_at": "2026-12-29T06:30:03Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/GAvzIKsO79U",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=GAvzIKsO79U"
   },
   {
     "date": "2026-11-25",
@@ -15631,9 +15355,8 @@
     "duration_verified_at": "2026-12-29T06:30:04Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/yof2fwf_L4M",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=yof2fwf_L4M"
   },
   {
     "date": "2026-11-24",
@@ -15663,9 +15386,8 @@
     "duration_verified_at": "2026-12-29T06:30:05Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/mUA5F9iaai4",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=mUA5F9iaai4"
   },
   {
     "date": "2026-11-24",
@@ -15695,9 +15417,8 @@
     "duration_verified_at": "2026-12-29T06:30:06Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LiA2rfmWe1s",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LiA2rfmWe1s"
   },
   {
     "date": "2026-12-26",
@@ -15722,9 +15443,8 @@
     "duration_verified_at": "2026-12-29T06:30:07Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/e1A1HwHQsNw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=e1A1HwHQsNw"
   },
   {
     "date": "2026-12-25",
@@ -15788,9 +15508,8 @@
     "duration_verified_at": "2026-12-29T06:30:09Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UsZMzKXfvhE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UsZMzKXfvhE"
   },
   {
     "date": "2026-12-22",
@@ -15854,9 +15573,8 @@
     "duration_verified_at": "2026-12-29T06:30:10Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vKim2XYK72Q",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vKim2XYK72Q"
   },
   {
     "date": "2026-12-17",
@@ -15889,9 +15607,8 @@
     "duration_verified_at": "2026-12-29T06:30:12Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UsrKQ_8vXUU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UsrKQ_8vXUU"
   },
   {
     "date": "2026-12-16",
@@ -15919,9 +15636,8 @@
     "duration_verified_at": "2026-12-29T06:30:13Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/tYUBXcoTOuM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=tYUBXcoTOuM"
   },
   {
     "date": "2026-12-16",
@@ -15957,9 +15673,8 @@
     "duration_verified_at": "2026-12-29T06:30:14Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/IAYce_6v0Sw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=IAYce_6v0Sw"
   },
   {
     "date": "2026-12-06",
@@ -16060,9 +15775,8 @@
     "duration_verified_at": "2026-12-29T06:30:17Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/hlAPyTEM0SE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=hlAPyTEM0SE"
   },
   {
     "date": "2026-12-14",
@@ -16087,9 +15801,8 @@
     "duration_verified_at": "2026-12-29T06:30:18Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/6-3SQ9yy2H4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6-3SQ9yy2H4"
   },
   {
     "date": "2026-11-12",
@@ -16153,9 +15866,8 @@
     "duration_verified_at": "2026-12-29T06:30:20Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/LxD57KEzFCk",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=LxD57KEzFCk"
   },
   {
     "date": "2026-10-01",
@@ -16185,9 +15897,8 @@
     "duration_verified_at": "2026-12-29T06:30:21Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8Y8OggwcJWY",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8Y8OggwcJWY"
   },
   {
     "date": "2026-09-30",
@@ -16217,9 +15928,8 @@
     "duration_verified_at": "2026-12-29T06:30:23Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/6lyLDirXJyU",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6lyLDirXJyU"
   },
   {
     "date": "2026-09-27",
@@ -16275,9 +15985,8 @@
     "duration_verified_at": "2026-12-29T06:30:24Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/XxwfWSqynuI",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=XxwfWSqynuI"
   },
   {
     "date": "2026-09-29",
@@ -16307,9 +16016,8 @@
     "duration_verified_at": "2026-12-29T06:30:26Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/fzoi6tWBg6g",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=fzoi6tWBg6g"
   },
   {
     "date": "2026-09-28",
@@ -16334,9 +16042,8 @@
     "duration_verified_at": "2026-12-29T06:30:27Z",
     "fan_kind": "info",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CNgzrdyt1K8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CNgzrdyt1K8"
   },
   {
     "date": "2026-09-28",
@@ -16506,9 +16213,8 @@
     "duration_verified_at": "2026-12-29T06:30:29Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/ebdAWxfU3Xg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ebdAWxfU3Xg"
   },
   {
     "date": "2026-12-29",
@@ -16544,9 +16250,8 @@
     "duration_verified_at": "2026-12-29T06:30:30Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/GPu9FogVLwI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=GPu9FogVLwI"
   },
   {
     "date": "2026-12-29",
@@ -16579,9 +16284,8 @@
     "duration_verified_at": "2026-12-29T06:30:31Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/4EGExRVlzyA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=4EGExRVlzyA"
   },
   {
     "date": "2026-12-29",
@@ -16617,9 +16321,8 @@
     "duration_verified_at": "2026-12-29T06:30:32Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/0JAbZrnQxNI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=0JAbZrnQxNI"
   },
   {
     "date": "2026-12-28",
@@ -16654,9 +16357,8 @@
     "duration_verified_at": "2026-12-29T06:30:33Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/aCpTRWS27AU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=aCpTRWS27AU"
   },
   {
     "date": "2026-12-28",
@@ -16692,9 +16394,8 @@
     "duration_verified_at": "2026-12-29T06:30:34Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/WzIo7ac6_ns",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=WzIo7ac6_ns"
   },
   {
     "date": "2026-12-28",
@@ -16728,9 +16429,8 @@
     "duration_verified_at": "2026-12-29T06:30:36Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/03A1HSCwXD4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=03A1HSCwXD4"
   },
   {
     "date": "2026-12-28",
@@ -16765,9 +16465,8 @@
     "duration_verified_at": "2026-12-29T06:30:37Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/F1oHpAhYJv8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=F1oHpAhYJv8"
   },
   {
     "date": "2026-12-28",
@@ -16803,9 +16502,8 @@
     "duration_verified_at": "2026-12-29T06:30:38Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/g0BCKyopaI8",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=g0BCKyopaI8"
   },
   {
     "date": "2026-12-28",
@@ -16845,9 +16543,8 @@
     "duration_verified_at": "2026-12-29T06:30:39Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/0dKk2zaFNvM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=0dKk2zaFNvM"
   },
   {
     "date": "2026-12-29",
@@ -16880,9 +16577,8 @@
     "duration_verified_at": "2026-12-29T06:30:40Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/TRP2-leSjdM",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=TRP2-leSjdM"
   },
   {
     "date": "2026-12-28",
@@ -16913,9 +16609,8 @@
     "duration_verified_at": "2026-12-29T06:30:42Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/7LaAAzFFqLw",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=7LaAAzFFqLw"
   },
   {
     "date": "2026-12-28",
@@ -16947,9 +16642,8 @@
     "duration_verified_at": "2026-12-29T06:30:43Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/8VmEiL7ZmEg",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=8VmEiL7ZmEg"
   },
   {
     "date": "2026-12-28",
@@ -16986,9 +16680,8 @@
     "duration_verified_at": "2026-12-29T06:30:44Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/2p0amKip9aA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=2p0amKip9aA"
   },
   {
     "date": "2026-12-28",
@@ -17022,9 +16715,8 @@
     "duration_verified_at": "2026-12-29T06:30:46Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/PTQf0dp8NGE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=PTQf0dp8NGE"
   },
   {
     "date": "2026-12-28",
@@ -17060,9 +16752,8 @@
     "duration_verified_at": "2026-12-29T06:30:47Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CEB3cy4aF6M",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CEB3cy4aF6M"
   },
   {
     "date": "2026-12-28",
@@ -17121,9 +16812,8 @@
     "duration_verified_at": "2026-12-29T06:30:48Z",
     "fan_kind": "edit",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/bkUy0HD48Ho",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=bkUy0HD48Ho"
   },
   {
     "date": "2026-12-28",
@@ -17168,9 +16858,8 @@
     "duration_verified_at": "2026-12-29T06:30:49Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/UxNEV4YEbjw",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=UxNEV4YEbjw"
   },
   {
     "date": "2026-12-28",
@@ -17209,9 +16898,8 @@
     "duration_verified_at": "2026-12-29T06:30:51Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/zTJYdftVkws",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=zTJYdftVkws"
   },
   {
     "date": "2026-12-28",
@@ -17244,9 +16932,8 @@
     "duration_verified_at": "2026-12-29T06:30:52Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/bV6Ow5dGj_A",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=bV6Ow5dGj_A"
   },
   {
     "date": "2026-12-28",
@@ -17279,9 +16966,8 @@
     "duration_verified_at": "2026-12-29T06:30:53Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/L7u7W3Gn_MA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=L7u7W3Gn_MA"
   },
   {
     "date": "2026-12-28",
@@ -17313,9 +16999,8 @@
     "duration_verified_at": "2026-12-29T06:30:54Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/P8VHiQQQnHw",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=P8VHiQQQnHw"
   },
   {
     "date": "2026-12-28",
@@ -17348,9 +17033,8 @@
     "duration_verified_at": "2026-12-29T06:30:55Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/0l6VjIz77kQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=0l6VjIz77kQ"
   },
   {
     "date": "2026-12-28",
@@ -17389,9 +17073,8 @@
     "duration_verified_at": "2026-12-29T06:30:57Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/hO7-jajS4-g",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=hO7-jajS4-g"
   },
   {
     "date": "2026-12-28",
@@ -17426,9 +17109,8 @@
     "duration_verified_at": "2026-12-29T06:30:58Z",
     "fan_kind": "info",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/dulLRtWwas4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=dulLRtWwas4"
   },
   {
     "date": "2026-12-27",
@@ -17459,9 +17141,8 @@
     "duration_verified_at": "2026-12-29T06:30:59Z",
     "fan_kind": "other",
     "bucket": "Variety",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/oF9d-f5zqRo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=oF9d-f5zqRo"
   },
   {
     "date": "2026-12-23",
@@ -17496,9 +17177,8 @@
     "duration_verified_at": "2026-12-29T06:31:01Z",
     "fan_kind": "other",
     "bucket": "Review",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/f9Qw-QJA7Z0",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=f9Qw-QJA7Z0"
   },
   {
     "date": "2026-12-22",
@@ -17523,9 +17203,8 @@
     "duration_verified_at": "2026-12-29T06:31:02Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/6hKBbYI8hMU",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6hKBbYI8hMU"
   },
   {
     "date": "2026-12-01",
@@ -17630,9 +17309,8 @@
     "duration_verified_at": "2026-12-29T06:31:03Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/h6NNM4M7kTA",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=h6NNM4M7kTA"
   },
   {
     "date": "2026-11-01",
@@ -17696,9 +17374,8 @@
     "duration_verified_at": "2026-12-29T06:31:05Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/L4SqgGvzJyY",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=L4SqgGvzJyY"
   },
   {
     "date": "2026-11-01",
@@ -17730,9 +17407,8 @@
     "duration_verified_at": "2026-12-29T06:31:06Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/KgGIrqwDhhw",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KgGIrqwDhhw"
   },
   {
     "date": "2026-11-01",
@@ -17765,9 +17441,8 @@
     "duration_verified_at": "2026-12-29T06:31:07Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Qtj92awPjro",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Qtj92awPjro"
   },
   {
     "date": "2026-11-01",
@@ -17800,9 +17475,8 @@
     "duration_verified_at": "2026-12-29T06:31:11Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/iMu_ITQ9OoQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=iMu_ITQ9OoQ"
   },
   {
     "date": "2026-11-01",
@@ -17836,9 +17510,8 @@
     "duration_verified_at": "2026-12-29T06:31:12Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/VcT2d0FdpKo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=VcT2d0FdpKo"
   },
   {
     "date": "2026-09-22",
@@ -18086,9 +17759,8 @@
     "duration_verified_at": "2026-12-29T06:31:14Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Ehx1OSyqem8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ehx1OSyqem8"
   },
   {
     "date": "2026-10-31",
@@ -18121,9 +17793,8 @@
     "duration_verified_at": "2026-12-29T06:31:15Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Xtads8qvzsQ",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Xtads8qvzsQ"
   },
   {
     "date": "2026-12-20",
@@ -18160,9 +17831,8 @@
     "duration_verified_at": "2026-12-29T06:31:16Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/4dbknU_qeBg",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=4dbknU_qeBg"
   },
   {
     "date": "2026-10-26",
@@ -18200,9 +17870,8 @@
     "duration_verified_at": "2026-12-29T06:31:18Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/CS3C7cpo_4E",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=CS3C7cpo_4E"
   },
   {
     "date": "2026-08-28",
@@ -18234,9 +17903,8 @@
     "duration_verified_at": "2026-12-29T06:31:19Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/HUfvrhRp_p4",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=HUfvrhRp_p4"
   },
   {
     "date": "2026-08-28",
@@ -18268,9 +17936,8 @@
     "duration_verified_at": "2026-12-29T06:31:20Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/OqGyVdc_GvE",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=OqGyVdc_GvE"
   },
   {
     "date": "2026-08-27",
@@ -18302,9 +17969,8 @@
     "duration_verified_at": "2026-12-29T06:31:21Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/zJDKrW-R8z8",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=zJDKrW-R8z8"
   },
   {
     "date": "2026-08-26",
@@ -18336,9 +18002,8 @@
     "duration_verified_at": "2026-12-29T06:31:23Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/GW95-6awGBA",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=GW95-6awGBA"
   },
   {
     "date": "2026-08-25",
@@ -18370,9 +18035,8 @@
     "duration_verified_at": "2026-12-29T06:31:24Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/XxmbO304YIo",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=XxmbO304YIo"
   },
   {
     "date": "2026-08-24",
@@ -18404,9 +18068,8 @@
     "duration_verified_at": "2026-12-29T06:31:25Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/VxYHWs5fD-M",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=VxYHWs5fD-M"
   },
   {
     "date": "2026-08-24",
@@ -18438,9 +18101,8 @@
     "duration_verified_at": "2026-12-29T06:31:27Z",
     "fan_kind": "edit",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/gbEPNFOml98",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=gbEPNFOml98"
   },
   {
     "date": "2026-12-25",
@@ -18482,9 +18144,8 @@
     "duration_verified_at": "2026-12-29T06:31:28Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/Npw0PVtfM1Q",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Npw0PVtfM1Q"
   },
   {
     "date": "2026-12-20",
@@ -18524,9 +18185,8 @@
     "duration_verified_at": "2026-12-29T06:31:29Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/QHDoqdZRmNU",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=QHDoqdZRmNU"
   },
   {
     "date": "2026-11-01",
@@ -18600,9 +18260,8 @@
     "duration_verified_at": "2026-12-29T06:31:30Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/zyh2Cd174ok",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=zyh2Cd174ok"
   },
   {
     "date": "2026-12-27",
@@ -18644,9 +18303,8 @@
     "duration_verified_at": "2026-12-29T06:31:31Z",
     "fan_kind": "fancam",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/vCKuJzwKwjI",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=vCKuJzwKwjI"
   },
   {
     "date": "2026-12-18",
@@ -18678,9 +18336,8 @@
     "duration_verified_at": "2026-12-29T06:31:32Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/MNyo_tf5jXQ",
-    "shorts_bucket": "Official / Challenge"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=MNyo_tf5jXQ"
   },
   {
     "date": "2026-12-16",
@@ -18744,9 +18401,8 @@
     "duration_verified_at": "2026-12-29T06:31:34Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/kRx5uYsTdfs",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=kRx5uYsTdfs"
   },
   {
     "date": "2026-12-15",
@@ -18886,9 +18542,8 @@
     "duration_verified_at": "2026-12-29T06:31:36Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/6S-DpUbFAvk",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6S-DpUbFAvk"
   },
   {
     "date": "2026-12-14",
@@ -18971,9 +18626,8 @@
     "duration_verified_at": "2026-12-29T06:31:37Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/p43ArElQVFc",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=p43ArElQVFc"
   },
   {
     "date": "2026-12-14",
@@ -19006,9 +18660,8 @@
     "duration_verified_at": "2026-12-29T06:31:39Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/bGdN2lY01zE",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=bGdN2lY01zE"
   },
   {
     "date": "2026-12-14",
@@ -19044,9 +18697,8 @@
     "duration_verified_at": "2026-12-29T06:31:40Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/h8ncIrTSnAU",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=h8ncIrTSnAU"
   },
   {
     "date": "2026-12-14",
@@ -19167,9 +18819,8 @@
     "duration_verified_at": "2026-12-29T06:31:41Z",
     "fan_kind": "other",
     "bucket": "Stage",
-    "shorts": true,
-    "url": "https://www.youtube.com/shorts/isnkVdh_HYc",
-    "shorts_bucket": "Stage"
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=isnkVdh_HYc"
   },
   {
     "date": "2026-08-24",

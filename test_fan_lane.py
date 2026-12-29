@@ -25,6 +25,7 @@ import api_records
 import channel_registry
 import fan_lane
 import quarantine
+import shorts_tabs
 import quota_plan
 
 ROOT = Path(__file__).resolve().parent
@@ -216,6 +217,23 @@ class FanRowTest(unittest.TestCase):
             record = collect_external.build_record(candidate, {"playable": True})
         self.assertIsNotNone(record)
         self.assertEqual(record["fan_kind"], "stage")
+
+
+class FanShortsShelfTest(unittest.TestCase):
+    def test_a_fan_row_is_never_filed_under_the_shorts_tab(self):
+        record = {"video_id": "abc123", "title": "IVE 원영 직캠", "source_kind": "fan",
+                  "url": "https://www.youtube.com/shorts/abc123", "shorts": True,
+                  "shorts_bucket": "Official / Challenge"}
+        shorts_tabs.apply_shorts_flag(record, format_probe={"shorts": True})
+        self.assertFalse(record["shorts"])
+        self.assertNotIn("shorts_bucket", record)
+        self.assertEqual(record["url"], "https://www.youtube.com/watch?v=abc123")
+
+    def test_the_archive_keeps_no_fan_row_in_the_shorts_tab(self):
+        rows = json.loads((Path(__file__).resolve().parent / "contents.json").read_text(encoding="utf-8"))
+        offenders = [row["video_id"] for row in rows
+                     if str(row.get("source_kind") or "") == "fan" and (row.get("shorts") or row.get("shorts_bucket"))]
+        self.assertEqual(offenders, [])
 
 
 class FanRequeueTest(unittest.TestCase):
