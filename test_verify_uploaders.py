@@ -104,13 +104,35 @@ class IncrementalVerifyTest(unittest.TestCase):
     def test_nothing_to_verify_makes_no_call(self):
         verify_uploaders.verify(self.directory, self.client)
         again = FakeClient({})
-        payload = verify_uploaders.verify(self.directory, again)
+        verify_uploaders.verify(self.directory, again)
         self.assertEqual(again.requested, [])
-        self.assertEqual(payload["summary"]["resolved"], 3)
+        written = json.loads((self.directory / "data" / "uploader-map.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(written["videos"]), 3)
 
     def test_all_rereads_every_id(self):
         verify_uploaders.verify(self.directory, self.client, everything=True)
         self.assertEqual(sorted(self.client.requested[0]), ["AAAAAAAAAAA", "BBBBBBBBBBB", "CCCCCCCCCCC"])
+
+    def test_the_map_survives_a_repo_without_an_audit_snapshot(self):
+        # The requeue runner checks out a tree where data/uploader-audit.json is
+        # absent; seeding the merged evidence from it alone left a 129 byte map.
+        (self.directory / "data" / "uploader-audit.json").unlink()
+        verify_uploaders.verify(self.directory, self.client)
+        written = json.loads((self.directory / "data" / "uploader-map.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(written["videos"]), ["AAAAAAAAAAA", "BBBBBBBBBBB", "CCCCCCCCCCC"])
+        self.assertEqual(written["videos"]["BBBBBBBBBBB"], {"channel_id": OTHER, "channel": "IVE"})
+
+    def test_an_incremental_run_leaves_the_review_snapshot_alone(self):
+        before = (self.directory / "data" / "uploader-audit.json").read_text(encoding="utf-8")
+        verify_uploaders.verify(self.directory, self.client)
+        self.assertEqual((self.directory / "data" / "uploader-audit.json").read_text(encoding="utf-8"), before)
+
+    def test_channels_list_asks_only_about_the_new_uploader(self):
+        asked: list[str] = []
+        self.client.channel = lambda channel_id: asked.append(channel_id) or {
+            "id": channel_id, "snippet": {"title": "KOCOWA TV"}, "statistics": {"videoCount": 9}}
+        verify_uploaders.verify(self.directory, self.client)
+        self.assertEqual(asked, [REVIEWED])
 
 
 if __name__ == "__main__":

@@ -88,7 +88,14 @@ def verify(root: Path, client, *, everything: bool = False, limit: int = 0,
     details = client.video_details(ids)
     print(f"videos.list answered for {len(details)}/{len(ids)} ids in {client.calls} calls, {client.used} units")
 
-    videos: dict[str, dict] = dict(previous.get("videos") or {})
+    # Seed from the map, not only the audit: the audit is a full-archive snapshot
+    # that may be absent, and seeding from it alone truncated the map to the ids a
+    # requeue had just verified.
+    videos: dict[str, dict] = {}
+    for video_id, row in covered.items():
+        videos[video_id] = {"channel_id": row.get("channel_id") or "", "channel": row.get("channel") or ""}
+    for video_id, row in (previous.get("videos") or {}).items():
+        videos.setdefault(video_id, row)
     for video_id in ids:
         item = details.get(video_id)
         if not item:
@@ -103,7 +110,7 @@ def verify(root: Path, client, *, everything: bool = False, limit: int = 0,
         }
 
     channels: dict[str, dict] = dict(previous.get("channels") or {})
-    uploaders = sorted({row["channel_id"] for row in videos.values() if row["channel_id"]})
+    uploaders = sorted({videos[vid]["channel_id"] for vid in ids if videos.get(vid, {}).get("channel_id")})
     print(f"distinct uploaders {len(uploaders)}")
 
     for channel_id in [cid for cid in uploaders if cid not in channels]:
@@ -150,8 +157,12 @@ def verify(root: Path, client, *, everything: bool = False, limit: int = 0,
             "by_channel": by_channel,
         },
     }
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {out_path} ({out_path.stat().st_size} bytes)")
+    # The audit is the review snapshot of the whole archive. A requeue verifies a
+    # handful of ids, and writing those over the snapshot would leave a file that
+    # claims the rest of the archive has no uploader.
+    if everything or len(ids) == len(archived):
+        out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {out_path} ({out_path.stat().st_size} bytes)")
 
     # The archive only needs the uploader per video; the rest of the audit is for
     # the human review that decides which channels are allowed.
