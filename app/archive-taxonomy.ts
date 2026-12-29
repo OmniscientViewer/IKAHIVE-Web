@@ -82,3 +82,11 @@ export const BERRIZ_LIVE_BUCKETS: Array<{ id: BerrizLiveBucket; label: string }>
 export const MOBILE_BUCKETS = CONTENT_BUCKETS.filter(
   (bucket): bucket is { id: Exclude<ContentBucket, "all">; label: string } => bucket.id !== "all",
 );
+
+// One Live menu holds both platforms; the filter order is fixed here so the PC
+// and mobile shells never drift apart.
+export const LIVE_PLATFORMS: Array<{ id: "all" | "youtube" | "berriz"; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "youtube", label: "YouTube Live" },
+  { id: "berriz", label: "Berriz Live" },
+];

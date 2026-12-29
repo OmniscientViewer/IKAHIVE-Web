@@ -54,20 +54,40 @@ async function runProfile(profile) {
   try {
     await openHome(page, profile);
     const home = await snapshot(page);
-    assert.deepEqual(home.tabs, ["contents", "fan", "shorts", "youtube", "berriz", "awards"]);
+    assert.deepEqual(home.tabs, ["contents", "shorts", "live", "fan", "awards"]);
     results.push({ step: "home", ...home });
 
-    for (const tab of ["contents", "fan", "shorts", "youtube", "berriz", "awards"]) {
+    for (const tab of ["contents", "shorts", "live", "fan", "awards"]) {
       await clickTab(page, tab);
       await page.waitFor("document.body.innerText.length > 20");
       const state = await snapshot(page);
       assert.equal(state.tabs.includes(tab), true);
-      if (tab === "contents" || tab === "shorts" || tab === "youtube" || tab === "berriz") {
+      if (tab === "contents" || tab === "shorts" || tab === "live") {
         assert.ok(state.cards > 0, `${profile} ${tab} rendered no cards`);
         if (tab === "shorts") assert.ok(state.cards <= 24, `${profile} shorts exceeded page size`);
         else assert.ok(state.cards <= 30, `${profile} ${tab} exceeded page size`);
       }
       results.push({ step: `tab:${tab}`, cards: state.cards, nodes: state.nodes, pager: state.pager });
+      if (tab === "live") {
+        // The merged shelf lists both platforms; the filter narrows it without
+        // losing the second platform's rows.
+        const platforms = await page.evaluate(`(() => {
+          const pills = [...document.querySelectorAll('[aria-label="라이브 플랫폼"] button, .content-bucket-pill')].map((el) => (el.textContent || '').trim());
+          return ['All', 'YouTube Live', 'Berriz Live'].every((label) => pills.includes(label));
+        })()`);
+        assert.equal(platforms, true, `${profile} live platform filter missing`);
+        const youtubeOnly = await page.evaluate(`(() => {
+          const button = [...document.querySelectorAll('button')].find((el) => (el.textContent || '').trim() === 'YouTube Live');
+          button?.click();
+          return Boolean(button);
+        })()`);
+        assert.equal(youtubeOnly, true, `${profile} live platform filter not clickable`);
+        await page.waitFor("document.body.innerText.length > 20");
+        const filtered = await snapshot(page);
+        assert.ok(filtered.cards > 0, `${profile} youtube filter rendered no cards`);
+        results.push({ step: "tab:live:youtube", cards: filtered.cards, nodes: filtered.nodes });
+        await page.evaluate(`[...document.querySelectorAll('button')].find((el) => (el.textContent || '').trim() === 'All')?.click()`);
+      }
     }
 
     await clickTab(page, "contents");

@@ -39,6 +39,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Music-show and broadcaster channels (`BROADCAST_CHANNELS` in `watch_youtube.py`) carry several artists, so `build_record` detects the group per video and drops off-topic uploads before any watch-page fetch. The batch stops after three blocked fetches to stay inside the job's 150-second budget.
 - WebSub: `https://ikahive.kr` answers 308 to `https://www.ikahive.kr`, and a hub does not follow redirects, so `WEBSUB_CALLBACK_URL` must be the `www` host. `websub.py --verify-callback` fails on a redirect and prints the host to use. `websub-renew.yml` renews leases inside a 36-hour horizon and fails loudly when a secret is missing (the silent version left `repository_dispatch` at zero).
 
+## Menu structure (one line on both shells)
+
+- `app/OneUiDock.tsx` owns the main menu: `contents`, `shorts`, `live`, `fan`, `awards` — five tabs, so the row fits one line on PC (`dockRows=1` at 1280) and the mobile bar (`grid-cols-5`).
+- `live` is one menu for two platforms. The stored `SectionTab` values stay `youtube` / `berriz` (URLs, players, buckets, exclusion logic), and `dockTabFor()` / `selectDockTab()` map between them; the UI narrowing lives in `livePlatform` (`all` | `youtube` | `berriz`) driven by `LIVE_PLATFORMS` in `app/archive-taxonomy.ts`.
+- Deep links: `?tab=live` opens the merged shelf, `?tab=youtube` / `?tab=berriz` (also `?live=youtube|berriz`) pick the platform, and the app writes `?tab=live` for All and `?tab=<platform>` otherwise. `page.tsx` reads the platform from `params.live`, never from `params.tab` (`tests/live-content.test.mjs` pins this).
+- Every merged row keeps its origin: `video.live_platform` (fallback `liveSourceOf`) drives the card label, and a platform chip only offers the category chips that platform actually has. Bucket chips with zero rows are hidden, not disabled — including the Shorts row, which has no category chips at all (`console-category-row.is-search-only` collapses it).
+
 ## Berriz uploads and the 60-second path
 
 - The operator channel (`@Omniscient_Viewpoint`, `UCrc2h8rVQ8reval5l8bYzcw`) is part of the every-second fast upload sweep in `minute-sync.sh`, and the Data API fallback writes its episodes to `videos.json` through `api_records.build_berriz_record`, never to `contents.json`. The record keeps the original description and hashtags and records `description_source: youtube-data-api`; a missing `snippet.description` is an incomplete lookup, not an empty description.

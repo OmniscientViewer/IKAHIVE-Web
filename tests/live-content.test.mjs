@@ -14,3 +14,14 @@ test('mismatched channel/version/hash or duplicate never replaces good archive',
   assert.equal(current.contents.length,2);
 });
 test('cache keys rotate independently of deployment, with snapshot version',()=>{assert.equal(CONTENT_CHECK_MS,15_000);assert.notEqual(versionAddress(0),versionAddress(10000));assert.match(snapshotAddress(probe.version,0),new RegExp(probe.version));});
+
+test('live deep link reads its own query param, and the legacy tabs still resolve', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /liveFromParams\(params\.live\)/);
+  assert.doesNotMatch(page, /liveFromParams\(params\.tab\)/);
+  const dock = readFileSync(new URL('../app/OneUiDock.tsx', import.meta.url), 'utf8');
+  assert.match(dock, /id: "live"/);
+  const gallery = readFileSync(new URL('../app/gallery.tsx', import.meta.url), 'utf8');
+  assert.match(gallery, /initialLive \?\? \(initialTab === "berriz" \? "berriz" : initialTab === "youtube" \? "youtube" : "all"\)/);
+});

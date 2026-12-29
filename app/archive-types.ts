@@ -10,6 +10,8 @@ export type Video = {
   published_at?: string | null;
   description?: string | null;
   shorts?: boolean;
+  /** Set on rows of the merged Live shelf so a card keeps its own platform. */
+  live_platform?: LiveSource | null;
   shorts_bucket?: string | null;
   url?: string | null;
   channel?: string | null;
@@ -54,6 +56,10 @@ export type NoticePost = {
   published_at?: string | null;
 };
 
+// ``youtube`` and ``berriz`` stay the stored sections; the UI shows one Live tab
+// and a platform filter decides which of the two shelves (or both) is listed.
+export type LiveSource = "youtube" | "berriz";
+export type LivePlatform = "all" | LiveSource;
 export type SectionTab = "contents" | "fan" | "shorts" | "youtube" | "berriz" | "awards";
 export type RecentAtMap = Record<string, number>;
 export type GroupFilter = "all" | "IVE" | "KiiiKiii";
