@@ -61,10 +61,15 @@ jobs:
             git fetch -q origin main
             git checkout -q -B main origin/main
             python api_collect.py "${args[@]}"
+            # A record without an uploader-map entry blocks publication, and this
+            # job is the only place those ids are known: one videos.list call per
+            # fifty ids records exactly the rows that were just released.
+            python scripts/verify_uploaders.py --budget 60
+            python scripts/refresh_uploader_map.py
 
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add contents.json videos.json youtube_lives.json catalog.json notices.json data/quarantine.json data/identity-review.json data/uploader-map.json data/collector-cursor.json
+            git add contents.json videos.json youtube_lives.json catalog.json notices.json data/quarantine.json data/identity-review.json data/uploader-map.json data/uploader-audit.json data/collector-cursor.json
             if git diff --cached --quiet; then
               echo "No released holds."
               exit 0
