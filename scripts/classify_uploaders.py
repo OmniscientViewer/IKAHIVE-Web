@@ -76,6 +76,14 @@ def quarantined_ids(path: Path = QUARANTINE_PATH) -> set[str]:
     return {str(item.get("video_id")) for item in items or [] if isinstance(item, dict)}
 
 
+def retain_quarantine(items: list[dict], published: set[str], held: list[dict]) -> list[dict]:
+    """Drop rows that are published or held again, then append the fresh holds."""
+    held_ids = {h["video_id"] for h in held}
+    kept = [item for item in items
+            if str(item.get("video_id")) not in published and str(item.get("video_id")) not in held_ids]
+    return kept + list(held)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
@@ -158,11 +166,11 @@ def main(argv: list[str] | None = None) -> int:
     for name, rows in kept_rows.items():
         save(ROOT / name, rows)
 
-    if held:
-        payload = load(QUARANTINE_PATH) if QUARANTINE_PATH.exists() else {"items": []}
-        items = [item for item in payload.get("items") or [] if str(item.get("video_id")) not in
-                 {h["video_id"] for h in held}]
-        items.extend(held)
+    published = {str(row.get("video_id")) for rows in kept_rows.values() for row in rows if row.get("video_id")}
+    payload = load(QUARANTINE_PATH) if QUARANTINE_PATH.exists() else {"items": []}
+    stale = {str(item.get("video_id")) for item in payload.get("items") or []} & published
+    if held or stale:
+        items = retain_quarantine(payload.get("items") or [], published, held)
         payload = {
             "updated_at": iso_now(),
             "count": len(items),
