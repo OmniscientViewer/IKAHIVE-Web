@@ -1,55 +1,11 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-29T17:08:09Z",
-  "checked": 1798564089237,
+  "generated_at": "2026-12-29T17:24:43Z",
+  "checked": 1798565083055,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
   ],
-  "items": [
-    {
-      "id": "iveLive0001",
-      "snippet": {
-        "title": "IVE LIVE",
-        "channelId": "UC-Fnix71vRP64WXeo0ikd0Q",
-        "channelTitle": "IVE",
-        "publishedAt": "2026-12-29T09:00:00Z",
-        "liveBroadcastContent": "live"
-      },
-      "status": {
-        "privacyStatus": "public",
-        "embeddable": true
-      },
-      "contentDetails": {
-        "duration": "P0D"
-      },
-      "liveStreamingDetails": {
-        "actualStartTime": "2026-12-29T09:00:00Z"
-      }
-    },
-    {
-      "id": "kiiiLive001",
-      "snippet": {
-        "title": "IVE LIVE",
-        "channelId": "UCaHwGJXFb28TekZMf7iFg5Q",
-        "channelTitle": "IVE",
-        "publishedAt": "2026-12-29T09:00:00Z",
-        "liveBroadcastContent": "live"
-      },
-      "status": {
-        "privacyStatus": "public",
-        "embeddable": true
-      },
-      "contentDetails": {
-        "duration": "P0D"
-      },
-      "liveStreamingDetails": {
-        "actualStartTime": "2026-12-29T09:30:00Z"
-      }
-    }
-  ],
-  "confirmed": {
-    "iveLive0001": 1798563438.681594,
-    "kiiiLive001": 1798563438.681594
-  }
+  "items": [],
+  "confirmed": {}
 }
