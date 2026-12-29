@@ -74,6 +74,27 @@ Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱�
 - 새 채널을 추가할 때는 `data/uploader-audit.json`의 실제 채널 제목을 확인하고, 팬 채널·사칭·다른 아티스트는 `QUARANTINED_CHANNELS`에 둔다. 격리된 행은 채널을 등록하면 `classify_uploaders.py --apply`로 되살아난다.
 - 지켜야 할 계약: `test_channel_registry.py` (공개 행의 업로더, 격리 누출, 수집기 게이트).
 
+## 팬 채널 레인 (`fan_lane.py`)
+
+팬 직캠·팬캠 크루는 격리가 아니라 네 번째 분류(`channel_registry.FAN`)로 들어온다.
+팬 재업로드·편집·사칭·댄스 커버는 여전히 `QUARANTINED_CHANNELS`이고, 목록에 없는 채널은
+기본값이 격리다.
+
+- `fan_lane.refusal(title, live, description)`이 유일한 판정기다. 제목에 직캠 표기
+  (`직캠`, `fancam`, `FanCam`, `4K` + 표기)가 있어야 하고, 진행 중이거나 끝난 라이브 방송,
+  방송을 다시 올린 영상은 거절한다. 설명에만 키워드가 있는 경우는 근거가 아니다.
+- `api_records.build_api_record`와 `collect_external`은 격리 판정 **전에** 팬 레인을
+  확인하고, 거절되면 `quarantine.hold_video`에 이유(`fan-not-fancam` 등)를 남긴다.
+- 수집은 `api_collect.py --fan-uploads`(회전 업로드 재생목록, `quota_plan`의 `fan_uploads`
+  8회/일 3단위)이고 `minute-sync.sh`가 한 시간 간격 틱에서 호출한다.
+- 발행 행은 `source_kind: fan`이고 `category`는 채널 이름이다. 웹은 `Fan Contents` 탭
+  (`SectionTab = "fan"`)에서만 보여 주고 `Contents` 선반에는 섞지 않는다.
+- `unified.video_item`이 `channel_id`와 `source_kind`를 `catalog.json`까지 넘기고
+  `app/catalog.ts`가 그대로 옮긴다. 두 값이 빠지면 선반 구분이 전부 비므로, 카탈로그
+  필드를 줄일 때는 `tests/personal-playlists.test.mjs`와 함께 본다.
+- 계약: `test_fan_lane.py`(판정 규칙), `test_channel_registry.py`(업로더 신원),
+  `tests/personal-playlists.test.mjs`(상단 6개 탭).
+
 ## 공식 업데이트 노트 규칙 (누적 관리)
 
 업데이트 노트의 유일한 원본은 `data/release-notes.json`이다. PC 웹·모바일 웹·
