@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-30T00:54:13+09:00",
+  "updated_at": "2026-12-30T01:54:17+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-30T00:54:09+09:00",
+      "updated_at": "2026-12-30T01:54:13+09:00",
       "entries": [
         {
-          "rank": 21,
-          "change": "down",
-          "delta": 3,
+          "rank": 16,
+          "change": "up",
+          "delta": 5,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 18,
+          "previous_rank": 21,
           "history": [
             16,
             16,
@@ -24,18 +24,19 @@
             16,
             17,
             18,
-            21
+            21,
+            16
           ]
         },
         {
-          "rank": 66,
-          "change": "down",
-          "delta": 1,
+          "rank": 55,
+          "change": "up",
+          "delta": 11,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 65,
+          "previous_rank": 66,
           "history": [
             58,
             58,
@@ -45,18 +46,19 @@
             57,
             56,
             65,
-            66
+            66,
+            55
           ]
         },
         {
-          "rank": 74,
-          "change": "down",
-          "delta": 1,
+          "rank": 60,
+          "change": "up",
+          "delta": 14,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 73,
+          "previous_rank": 74,
           "history": [
             66,
             66,
@@ -67,7 +69,22 @@
             64,
             63,
             73,
-            74
+            74,
+            60
+          ]
+        },
+        {
+          "rank": 96,
+          "change": "new",
+          "delta": 0,
+          "title": "Pop Off Pop Off",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii",
+          "artist_verified": true,
+          "previous_rank": 96,
+          "history": [
+            96,
+            96
           ]
         }
       ]
@@ -76,17 +93,17 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-30T00:54:10+09:00",
+      "updated_at": "2026-12-30T01:54:14+09:00",
       "entries": [
         {
-          "rank": 29,
+          "rank": 40,
           "change": "down",
-          "delta": 2,
+          "delta": 11,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 27,
+          "previous_rank": 29,
           "history": [
             42,
             43,
@@ -94,18 +111,19 @@
             30,
             28,
             27,
-            29
+            29,
+            40
           ]
         },
         {
-          "rank": 73,
+          "rank": 74,
           "change": "down",
           "delta": 1,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 72,
+          "previous_rank": 73,
           "history": [
             81,
             77,
@@ -113,13 +131,14 @@
             68,
             64,
             72,
-            73
+            73,
+            74
           ]
         },
         {
-          "rank": 76,
-          "change": "same",
-          "delta": 0,
+          "rank": 77,
+          "change": "down",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -132,18 +151,19 @@
             75,
             71,
             72,
-            76
+            76,
+            77
           ]
         },
         {
-          "rank": 99,
-          "change": "down",
-          "delta": 2,
+          "rank": 98,
+          "change": "up",
+          "delta": 1,
           "title": "Pop Off Pop Off",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 97,
+          "previous_rank": 99,
           "history": [
             99,
             98,
@@ -152,7 +172,8 @@
             97,
             98,
             97,
-            99
+            99,
+            98
           ]
         }
       ]
@@ -161,7 +182,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-30T00:54:11+09:00",
+      "updated_at": "2026-12-30T01:54:14+09:00",
       "entries": [
         {
           "rank": 28,
@@ -225,7 +246,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-30T00:54:12+09:00",
+      "updated_at": "2026-12-30T01:54:15+09:00",
       "entries": [
         {
           "rank": 20,
