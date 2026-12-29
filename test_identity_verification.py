@@ -1,9 +1,11 @@
 """The identification rule, against the mistakes it exists to stop."""
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
+import audit_identity
 import identity
 from member_detect import extract_members, member_mentions
 
@@ -200,6 +202,18 @@ class VerdictTest(unittest.TestCase):
         verdict = identity.verify("#비서진 #이서진", "#IVE #이서", "SBS Entertainment")
         self.assertEqual(verdict.status, identity.VERIFIED)
         self.assertEqual(verdict.members, ("이서",))
+
+
+class ReviewTrailTest(unittest.TestCase):
+    def test_a_verified_row_is_dropped_from_the_review_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "identity-review.json"
+            path.write_text(json.dumps({"items": [
+                {"video_id": "AAAAAAAAAAA"}, {"video_id": "BBBBBBBBBBB"},
+            ]}), encoding="utf-8")
+            audit_identity.merge_trail(path, [], "note", drop={"AAAAAAAAAAA"})
+            items = json.loads(path.read_text(encoding="utf-8"))["items"]
+            self.assertEqual([item["video_id"] for item in items], ["BBBBBBBBBBB"])
 
 
 class AuditDataTest(unittest.TestCase):

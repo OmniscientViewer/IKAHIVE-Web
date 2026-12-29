@@ -13,6 +13,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from scripts import classify_uploaders
 import api_records
 import channel_registry as registry
 import quarantine
@@ -154,6 +155,11 @@ class PublishedRowsTest(unittest.TestCase):
 
 
 class QuarantineRetentionTest(unittest.TestCase):
+    def test_a_published_row_is_removed_from_the_quarantine_queue(self):
+        items = [{"video_id": "AAAAAAAAAAA"}, {"video_id": "BBBBBBBBBBB"}]
+        held = classify_uploaders.retain_quarantine(items, {"AAAAAAAAAAA"}, [{"video_id": "CCCCCCCCCCC"}])
+        self.assertEqual([item["video_id"] for item in held], ["BBBBBBBBBBB", "CCCCCCCCCCC"])
+
     def test_metadata_only_rediscovery_preserves_the_original_archive_row(self):
         original = {"video_id": "AAAAAAAAAAA", "reason": "hold", "source": "contents.json",
                     "row": {"video_id": "AAAAAAAAAAA", "title": "original", "duration": 60}}

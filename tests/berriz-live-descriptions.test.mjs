@@ -54,7 +54,8 @@ test("Berriz hashtags come from the stored text, in original spelling", () => {
 test("the p8yXx2aNXMw Berriz row keeps its exact description and hashtags", () => {
   const video = videos.find((row) => row.video_id === "p8yXx2aNXMw");
   assert.ok(video, "the Berriz row that used to fail validation is missing");
-  const expected = "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live\n@KiiiKiii_starship";
+  // YouTube reports this line as "#kya #키야 #berriz #live " (trailing space).
+  const expected = "#kiiikiii #키키 #haum #하음\n#kya #키야 #berriz #live \n@KiiiKiii_starship";
   assert.equal(video.description, expected);
   assert.deepEqual(video.description_hashtags, ["#kiiikiii", "#키키", "#haum", "#하음", "#kya", "#키야", "#berriz", "#live"]);
   const item = byId.get("p8yXx2aNXMw");

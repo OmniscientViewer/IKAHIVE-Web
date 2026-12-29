@@ -305,9 +305,11 @@ def previous_items(path: Path) -> list[dict]:
     return [item for item in (items or []) if isinstance(item, dict) and item.get("video_id")]
 
 
-def merge_trail(path: Path, fresh: list[dict], note: str) -> list[dict]:
-    """Keep the audit trail across runs — it is a record, not a snapshot."""
+def merge_trail(path: Path, fresh: list[dict], note: str, drop: set[str] | None = None) -> list[dict]:
+    """Merge the audit trail, optionally dropping ids that are now published."""
     merged = {str(item["video_id"]): item for item in previous_items(path)}
+    for video_id in drop or ():
+        merged.pop(str(video_id), None)
     for item in fresh:
         merged[str(item["video_id"])] = item
     items = sorted(merged.values(), key=lambda item: str(item.get("video_id")))
@@ -326,7 +328,11 @@ def write_outputs(report: dict, kept: dict[str, list[dict]], excluded: list[dict
         encoding="utf-8",
     )
     merge_trail(EXCLUDED_PATH, excluded, EXCLUSION_NOTE)
-    merge_trail(REVIEW_PATH, report["pending"], REVIEW_NOTE)
+    published = {str(record.get("video_id")) for records in kept.values() for record in records
+                 if record.get("video_id")}
+    # The review file is the live hold queue, so a verified row must not remain
+    # in it. Rejections keep their history in identity-excluded.json.
+    merge_trail(REVIEW_PATH, report["pending"], REVIEW_NOTE, drop=published)
     for kind, path in SOURCES:
         records = kept[kind]
         original = load_records(path)

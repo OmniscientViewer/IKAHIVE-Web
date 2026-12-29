@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T03:06:09Z",
-  "count": 2032,
+  "updated_at": "2026-12-29T04:32:54Z",
+  "count": 2031,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -522,36 +522,6 @@
           "#원데이케이팝",
           "#주말케이팝"
         ]
-      }
-    },
-    {
-      "video_id": "6JKKErbCTbA",
-      "reason": "업로더 확인 불가",
-      "channel_id": "",
-      "channel": "SBSKPOP X INKIGAYO",
-      "source": "contents.json",
-      "title": "LEESEO x KYUJIN x MINAMI(이서 x 규진 x 미나미) -  주문 (MIROTIC) (원곡 : 동방신기) (2008)@2026 SBS GayoDaejeon 30TH",
-      "held_at": "2026-12-25T22:03:49Z",
-      "row": {
-        "date": null,
-        "published_at": null,
-        "title": "LEESEO x KYUJIN x MINAMI(이서 x 규진 x 미나미) -  주문 (MIROTIC) (원곡 : 동방신기) (2008)@2026 SBS GayoDaejeon 30TH",
-        "member": "이서",
-        "group": "IVE",
-        "category": "SBSKPOP X INKIGAYO",
-        "channel": "SBSKPOP X INKIGAYO",
-        "video_id": "6JKKErbCTbA",
-        "duration": 168,
-        "thumbnail_url": "https://i.ytimg.com/vi/6JKKErbCTbA/hqdefault.jpg",
-        "description": "LEESEO x KYUJIN x MINAMI(이서 x 규진 x 미나미) - 주문 (MIROTIC) (원곡 : 동방신기) (2008) @2026 SBS GayoDaejeon 30TH ...",
-        "playable": true,
-        "bucket": "Stage",
-        "shorts": false,
-        "url": "https://www.youtube.com/watch?v=6JKKErbCTbA",
-        "duration_state": "verified",
-        "duration_source": "youtube-data-api",
-        "duration_verified_at": "2026-12-25T00:14:21Z",
-        "description_hashtags": []
       }
     },
     {
