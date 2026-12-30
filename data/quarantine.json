@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T20:42:47Z",
-  "count": 2689,
+  "updated_at": "2026-12-30T20:44:03Z",
+  "count": 2692,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -25304,6 +25304,33 @@
       "source": "api",
       "title": "가방값 낸 이서진, 한지민 \"처음이에요\" #한지민 #이서진",
       "held_at": "2026-12-30T20:42:47Z"
+    },
+    {
+      "video_id": "fDeJdIt5qhM",
+      "reason": "fan-live",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "IVE와 함께하는 5번째 챕터",
+      "held_at": "2026-12-30T20:44:03Z"
+    },
+    {
+      "video_id": "hVokwbuQ5Lw",
+      "reason": "fan-live",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "source": "api",
+      "title": "[4K]20261224-아이브 리즈 (IVE LIZ fancam) -2026SBS GAYO DAEJEON-Girls Girls Girls",
+      "held_at": "2026-12-30T20:44:03Z"
+    },
+    {
+      "video_id": "jgABYHeuYcI",
+      "reason": "fan-live",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "Stay with Me Covered by IVE JANGWONYOUNG",
+      "held_at": "2026-12-30T20:44:03Z"
     }
   ]
 }
