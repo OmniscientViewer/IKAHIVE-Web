@@ -129,5 +129,23 @@ class CallbackTest(unittest.TestCase):
         self.assertIn("www.ikahive.kr", result["redirect"])
 
 
+class ChannelCoverageTest(unittest.TestCase):
+    def test_fan_and_external_channels_join_the_lease_set(self):
+        import channel_registry
+        pairs = websub.all_channel_pairs()
+        ids = [channel_id for _, channel_id in pairs]
+        self.assertEqual(len(ids), len(set(ids)), "a channel must not be leased twice")
+        fan_id = next(iter(channel_registry.FAN_CHANNELS))
+        external_id = next(iter(channel_registry.EXTERNAL_CATALOG))
+        self.assertIn(fan_id, ids, "approved fan crews must be reachable by WebSub")
+        self.assertIn(external_id, ids, "verified external channels must be reachable by WebSub")
+        self.assertGreater(len(ids), len(websub.all_handles()), "the lease set must grow past the RSS registry")
+
+    def test_quarantined_channels_are_never_leased(self):
+        import channel_registry
+        ids = {channel_id for _, channel_id in websub.all_channel_pairs()}
+        self.assertFalse(ids & set(channel_registry.QUARANTINED_CHANNELS), "quarantine must stay out of WebSub")
+
+
 if __name__ == "__main__":
     unittest.main()

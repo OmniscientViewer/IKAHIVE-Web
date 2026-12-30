@@ -83,6 +83,36 @@ def all_handles() -> list[str]:
     return [handle for handle, entry in load_channels().items() if (entry or {}).get("id")]
 
 
+def extra_channel_pairs() -> list[tuple[str, str]]:
+    """Verified external and approved fan channels that are not RSS-registered.
+
+    They are leased from the same callback so a new upload reaches the collector
+    through the normal verification gate instead of waiting for the fan rotation.
+    Quarantined channels are never in these registries.
+    """
+    try:
+        import channel_registry
+    except Exception:  # noqa: BLE001 - the RSS registry still works on its own
+        return []
+    pairs: list[tuple[str, str]] = []
+    for channel_id, meta in (getattr(channel_registry, "EXTERNAL_CATALOG", {}) or {}).items():
+        meta = meta or {}
+        pairs.append((str(meta.get("handle") or meta.get("label") or channel_id), channel_id))
+    for channel_id, label in (getattr(channel_registry, "FAN_CHANNELS", {}) or {}).items():
+        pairs.append((str(label), channel_id))
+    return pairs
+
+
+def all_channel_pairs() -> list[tuple[str, str]]:
+    pairs = channel_ids(all_handles())
+    seen = {channel_id for _, channel_id in pairs}
+    for handle, channel_id in extra_channel_pairs():
+        if channel_id and channel_id not in seen:
+            pairs.append((handle, channel_id))
+            seen.add(channel_id)
+    return pairs
+
+
 def due_for_renewal(pairs, leases: dict, horizon_hours: int = RENEW_HORIZON_HOURS) -> list[tuple[str, str]]:
     """Channels with no lease, a failed lease, or one expiring inside the horizon."""
     limit = now_utc() + timedelta(hours=horizon_hours)
@@ -206,8 +236,12 @@ def main(argv=None) -> int:
         print("YOUTUBE_HUB_SECRET is required for a signed subscription", file=sys.stderr)
         return 2
 
-    handles = args.handle or (all_handles() if args.all else list(DEFAULT_HANDLES))
-    pairs = channel_ids(handles)
+    if args.handle:
+        pairs = channel_ids(args.handle)
+    elif args.all:
+        pairs = all_channel_pairs()
+    else:
+        pairs = channel_ids(DEFAULT_HANDLES)
     if not pairs:
         print("no channels to manage", file=sys.stderr)
         return 1
