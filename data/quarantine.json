@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T19:39:02Z",
-  "count": 2654,
+  "updated_at": "2026-12-30T20:37:37Z",
+  "count": 2659,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -24989,6 +24989,51 @@
       "source": "api",
       "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
       "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "---Ig4CbKiY",
+      "reason": "fan-live",
+      "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+      "channel": "Look at me",
+      "source": "api",
+      "title": "IVE Top 10 Title (made in 2025) #ive #leeseo #liz #wonyoung #yujin #rei #gaeul",
+      "held_at": "2026-12-30T20:37:35Z"
+    },
+    {
+      "video_id": "2SzFR5WdVms",
+      "reason": "fan-live",
+      "channel_id": "UC0XslLO7evHgOJZYO5bkqqw",
+      "channel": "Hyperpink Mashups",
+      "source": "api",
+      "title": "IVE - Eleven x Love Dive (Mashup)",
+      "held_at": "2026-12-30T20:37:36Z"
+    },
+    {
+      "video_id": "2tjYfHXq6sQ",
+      "reason": "fan-live",
+      "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+      "channel": "Look at me",
+      "source": "api",
+      "title": "Love Dive teaser #ive #wongyoung #liz #rei #gaeul #yujin #leeseo #lovedive",
+      "held_at": "2026-12-30T20:37:36Z"
+    },
+    {
+      "video_id": "42cXKaF_0nY",
+      "reason": "fan-live-clip",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "[IVE] 또 라이브 종료할 뻔한 녕이",
+      "held_at": "2026-12-30T20:37:37Z"
+    },
+    {
+      "video_id": "4LC8nXJNGeo",
+      "reason": "fan-live",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "source": "api",
+      "title": "IVE - 'GOLDEN' (HUNTRIX) M/V Teaser",
+      "held_at": "2026-12-30T20:37:37Z"
     }
   ]
 }
