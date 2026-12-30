@@ -33,7 +33,7 @@ jobs:
       - name: Read page one of every official and external channel
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python api_collect.py --uploads --pool all --per-channel 5 --budget 52
+        run: python api_collect.py --uploads --pool all --per-channel 5 --budget 57
 
       - name: Keep one date rule and one hashtag field
         run: |
