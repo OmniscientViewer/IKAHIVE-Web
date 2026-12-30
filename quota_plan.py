@@ -22,8 +22,17 @@ MARGIN = 700
 
 # runs_per_day x (budget + detail) is the worst case a job can spend.
 JOBS = {
-    "radar": {"runs_per_day": 24, "budget": 200, "detail": 10, "workflow": "auto-sync"},
+    # The near-real-time paths (WebSub, the 5-minute uploads sweep and the hourly
+    # all-channel recheck) now carry discovery, so the rotating search matrix can
+    # run every two hours instead of every hour without delaying an upload.
+    "radar": {"runs_per_day": 12, "budget": 200, "detail": 10, "workflow": "auto-sync"},
     "websub": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "auto-sync"},
+    # Page one of every official and reviewed external channel, every hour: the
+    # exact "recent 24 hours" recheck. 48 channels cost 48 units.
+    "recent24h": {"runs_per_day": 24, "budget": 50, "detail": 0, "workflow": "recent-recheck"},
+    # One sixth of the roster four pages deep each day, so the whole roster is
+    # audited over the last 30 days inside a week.
+    "audit_rotation": {"runs_per_day": 1, "budget": 50, "detail": 0, "workflow": "audit-rotation"},
     "uploads": {"runs_per_day": 1, "budget": 400, "detail": 0, "workflow": "update-videos"},
     "search": {"runs_per_day": 1, "budget": 1000, "detail": 0, "workflow": "update-videos"},
     "backfill": {"runs_per_day": 1, "budget": 1200, "detail": 0, "workflow": "update-videos"},
