@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T20:41:37Z",
-  "count": 2681,
+  "updated_at": "2026-12-30T20:42:47Z",
+  "count": 2689,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -25232,6 +25232,78 @@
       "source": "api",
       "title": "아이브 리즈 내가 태워줄게 ㅋ",
       "held_at": "2026-12-30T20:41:37Z"
+    },
+    {
+      "video_id": "WnOJcTcQIao",
+      "reason": "fan-live",
+      "channel_id": "UC6mx8vHGBawpyPy0t1O79Yw",
+      "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+      "source": "api",
+      "title": "-  شـرح لـ مونـتـاج العٌـضـوة \" حـلا \" ¦ 🐼 !¡ #ive #rei#liz",
+      "held_at": "2026-12-30T20:42:45Z"
+    },
+    {
+      "video_id": "YQAQac0PgOs",
+      "reason": "fan-live",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "SBS GAYO DAEJEON 2026 Ending &TEAM, NEXZ, IDID, NCT WISH, IVE, NMIXX, H2H, RIIZE, ENHYPEN, TXT &More",
+      "held_at": "2026-12-30T20:42:46Z"
+    },
+    {
+      "video_id": "ZXOr46FjUIg",
+      "reason": "fan-live-clip",
+      "channel_id": "UC0HmHpWW5U16ueQkP5NMewg",
+      "channel": "아이브모음",
+      "source": "api",
+      "title": "[아이브] 밥심리즈 라방 중 돌발상황 발생",
+      "held_at": "2026-12-30T20:42:46Z"
+    },
+    {
+      "video_id": "bBMu75uDRVY",
+      "reason": "fan-live-clip",
+      "channel_id": "UCp9rPs8ost-Mlq9s1p-z9cw",
+      "channel": "덕ing",
+      "source": "api",
+      "title": "리즈 라방 중 댓글창이 난리난 이유 #아이브 #리즈",
+      "held_at": "2026-12-30T20:42:47Z"
+    },
+    {
+      "video_id": "bSxNJUUhSMI",
+      "reason": "fan-live",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "source": "api",
+      "title": "IVE 아이브 'POP OFF POP OFF' M/V",
+      "held_at": "2026-12-30T20:42:47Z"
+    },
+    {
+      "video_id": "bjcSmkNVWKA",
+      "reason": "fan-live",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "MUSIC BANK GLOBAL FESTIVAL 2026 DAY 2 IN JAPAN Ending Cortis, Stray Kids,IVE,ITZY, LE SSERAFIM &More",
+      "held_at": "2026-12-30T20:42:47Z"
+    },
+    {
+      "video_id": "cFZCw3hVrPQ",
+      "reason": "fan-live-clip",
+      "channel_id": "UCK0CA_RZ-OyaHr1xxj8s90g",
+      "channel": "아이브아카이브",
+      "source": "api",
+      "title": "라방중 카메라 흔들리자 쫄아버린 아이브 멤버들 ㅋ",
+      "held_at": "2026-12-30T20:42:47Z"
+    },
+    {
+      "video_id": "e6wZcMuIIuk",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "가방값 낸 이서진, 한지민 \"처음이에요\" #한지민 #이서진",
+      "held_at": "2026-12-30T20:42:47Z"
     }
   ]
 }
