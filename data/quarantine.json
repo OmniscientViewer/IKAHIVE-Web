@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T20:37:37Z",
-  "count": 2659,
+  "updated_at": "2026-12-30T20:39:03Z",
+  "count": 2663,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -25034,6 +25034,42 @@
       "source": "api",
       "title": "IVE - 'GOLDEN' (HUNTRIX) M/V Teaser",
       "held_at": "2026-12-30T20:37:37Z"
+    },
+    {
+      "video_id": "7Vm180HXu7s",
+      "reason": "fan-live-clip",
+      "channel_id": "UCK0CA_RZ-OyaHr1xxj8s90g",
+      "channel": "아이브아카이브",
+      "source": "api",
+      "title": "안 무섭다면서 계속 뒤 확인하는 아이브 이서",
+      "held_at": "2026-12-30T20:39:02Z"
+    },
+    {
+      "video_id": "8A_H_k6VrFY",
+      "reason": "fan-live-clip",
+      "channel_id": "UC0HmHpWW5U16ueQkP5NMewg",
+      "channel": "아이브모음",
+      "source": "api",
+      "title": "[아이브] 라방 중 특별 게스트 등장",
+      "held_at": "2026-12-30T20:39:02Z"
+    },
+    {
+      "video_id": "BGHgExgXwCI",
+      "reason": "fan-live",
+      "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+      "channel": "Look at me",
+      "source": "api",
+      "title": "BANG BANG (Fanmade) #ive #bangbang #wonyoung #liz #yujin #leeseo #gaeul #rei #edit",
+      "held_at": "2026-12-30T20:39:03Z"
+    },
+    {
+      "video_id": "BM1ex68CNa4",
+      "reason": "fan-live",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "source": "api",
+      "title": "IVE (아이브) 'BOP BOP!' FM/V",
+      "held_at": "2026-12-30T20:39:03Z"
     }
   ]
 }
