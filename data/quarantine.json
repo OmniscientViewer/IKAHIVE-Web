@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T15:23:16Z",
-  "count": 2624,
+  "updated_at": "2026-12-30T16:53:44Z",
+  "count": 2626,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -793,15 +793,6 @@
       "source": "api",
       "title": "오늘 K-POP 3건 요약 | 윤산하 'SUN & GLOVES' 컴백·기현 '키키 타운' 전석 매진·SBS 가요대전 합동 무대 (12/24)",
       "held_at": "2026-12-28T19:39:08Z"
-    },
-    {
-      "video_id": "2sPnwxPWUlI",
-      "reason": "미등록 채널",
-      "channel_id": "UCHTPX4k1blzI8FPN7j6jjSQ",
-      "channel": "kpop up on",
-      "source": "api",
-      "title": "[4K] KiiiKiii (키키) JIYU (지유) - 'Candy Pink Magic Hole Flip Phone' @  MBC 260815 UNOFFICIAL FANCAM",
-      "held_at": "2026-12-29T03:06:03Z"
     },
     {
       "video_id": "2xJ0U_Rw26U",
@@ -2934,15 +2925,6 @@
       "source": "api",
       "title": "PUBG x IVE Collaboration Trailer (LOVE DIVE - PUBG Mashup ver.) | PUBG",
       "held_at": "2026-12-28T04:51:48Z"
-    },
-    {
-      "video_id": "DDwcrHBo7Wo",
-      "reason": "미등록 채널",
-      "channel_id": "UC6wf2T5ykJvg83T9y8Z6dhQ",
-      "channel": "oozoo KiiiKiii",
-      "source": "api",
-      "title": "KiiiKiii played this stage before they'd even debuted 💗",
-      "held_at": "2026-12-29T03:06:03Z"
     },
     {
       "video_id": "DKS3Ld-UrDg",
@@ -5468,15 +5450,6 @@
       "source": "api",
       "title": "KGMA GENIE MAGIC 예원 💜",
       "held_at": "2026-12-27T15:46:02Z"
-    },
-    {
-      "video_id": "S4vwO5vQ7TI",
-      "reason": "미등록 채널",
-      "channel_id": "UCpmkhpGxzjp7MoCJ5O7EPBg",
-      "channel": "픽소닉 (PICKSONIC)",
-      "source": "api",
-      "title": "아이브 'Looks Can Kill' 엠카 컴백 무대 핵심만 #아이브 #IVE #shorts",
-      "held_at": "2026-12-29T03:06:03Z"
     },
     {
       "video_id": "S57CBa7kpWo",
@@ -9791,15 +9764,6 @@
       "held_at": "2026-12-29T01:03:36Z"
     },
     {
-      "video_id": "n2KdfxEgTWE",
-      "reason": "미등록 채널",
-      "channel_id": "UC3YQSlWqzweMXSt4DrNneVg",
-      "channel": "Alexhlb",
-      "source": "api",
-      "title": "키키 키야 직캠 'Pop Off Pop Off' (KiiiKiii KYA FanCam) @MusicCore 260829",
-      "held_at": "2026-12-29T03:06:03Z"
-    },
-    {
       "video_id": "n6AJDZqQS4A",
       "reason": "미등록 채널",
       "channel_id": "UCD1AhUE9t403v1H5i9xfJSA",
@@ -10192,15 +10156,6 @@
       "held_at": "2026-12-28T19:39:07Z"
     },
     {
-      "video_id": "pu-K5ZkV9ZU",
-      "reason": "미등록 채널",
-      "channel_id": "UCRxeH1U12ZlMkDOujzjddNg",
-      "channel": "짤자판기",
-      "source": "api",
-      "title": "아이브 꿍싯꿍싯파트 멤버별비교",
-      "held_at": "2026-12-29T03:06:03Z"
-    },
-    {
       "video_id": "q9RNsRBKw_Y",
       "reason": "미등록 채널",
       "channel_id": "UCKl2kUyQ0ocJNNfECUgXkgA",
@@ -10469,15 +10424,6 @@
       "source": "api",
       "title": "🔥 생방송 10초, 눈가에 붉은 빛… 안유진 '레이저 포인터' 노출 의혹",
       "held_at": "2026-12-28T19:39:01Z"
-    },
-    {
-      "video_id": "sDvTsg196ak",
-      "reason": "미등록 채널",
-      "channel_id": "UCaZ-lZB1njhgPijuvb7s64g",
-      "channel": "다 잇슈(DA ISSUE)",
-      "source": "api",
-      "title": "키키의 팝옵팝옵 속 꿍실 파트 주인공은?",
-      "held_at": "2026-12-29T03:06:03Z"
     },
     {
       "video_id": "sGNHK1UVXSI",
@@ -11563,15 +11509,6 @@
       "source": "api",
       "title": "가요대전 시작 날짜마다 달라요 #SBS가요대전 #가요대전 #안유진",
       "held_at": "2026-12-28T19:39:06Z"
-    },
-    {
-      "video_id": "yMLGMrpfJAU",
-      "reason": "미등록 채널",
-      "channel_id": "UCX5h4AHr5P_0fo5YvAaciLw",
-      "channel": "김햄",
-      "source": "api",
-      "title": "KiiiKiii(키키) - Pop Off Pop Off 교차편집(stage mix)",
-      "held_at": "2026-12-29T03:06:03Z"
     },
     {
       "video_id": "ySyd5SPJ3HE",
@@ -16025,15 +15962,6 @@
       "source": "api",
       "title": "리허설에서 딱 걸린 A2O LITE 아이찡의 반전 장꾸미 😜✨",
       "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "8yw_Qj-R1Ss",
-      "reason": "미등록 채널",
-      "channel_id": "UCIW5tmU9RmSe300lTgvixFg",
-      "channel": "otter_1218",
-      "source": "api",
-      "title": "260615 울산 음악중심 리허설   404（New Era） #KiiiKiii #키키 #KYA #키야",
-      "held_at": "2026-12-29T16:39:19Z"
     },
     {
       "video_id": "74yyGkmJkMs",
@@ -20689,15 +20617,6 @@
       "held_at": "2026-12-29T22:15:36Z"
     },
     {
-      "video_id": "mLxVo8aa3xQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCEeLoZHKVahirmqICH6gKgQ",
-      "channel": "K-POP SYNC",
-      "source": "api",
-      "title": "아이브 ATTITUDE 실전 음방 무대 칼군무 일치율 분석 #아이브 #ive #attitude",
-      "held_at": "2026-12-29T22:15:36Z"
-    },
-    {
       "video_id": "67asGk_y2I8",
       "reason": "fan-title-unproven",
       "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
@@ -24451,15 +24370,6 @@
       "held_at": "2026-12-30T13:45:38Z"
     },
     {
-      "video_id": "DhefUn1neSE",
-      "reason": "미등록 채널",
-      "channel_id": "UC319zUbgsJDEmgrAmSYNu7g",
-      "channel": "아이돌씬 IDOL SCENE",
-      "source": "api",
-      "title": "몇 살 장원영이 제일 예쁨!? #장원영 #아이브 #IVE",
-      "held_at": "2026-12-30T13:45:38Z"
-    },
-    {
       "video_id": "y1eGBdt3lN0",
       "reason": "미등록 채널",
       "channel_id": "UCss_UO1Sw7lujMOFSV8nQrw",
@@ -24559,33 +24469,6 @@
       "held_at": "2026-12-30T13:45:38Z"
     },
     {
-      "video_id": "JnYVx2GZtYg",
-      "reason": "미등록 채널",
-      "channel_id": "UCif_fDSsn_jig3_jZfrq0dw",
-      "channel": "매보자 STAGE MIX",
-      "source": "api",
-      "title": "KiiiKiii(키키) '404 (New Era)' 교차편집 💜 Stage Mix",
-      "held_at": "2026-12-30T15:23:15Z"
-    },
-    {
-      "video_id": "kXYvS-061eo",
-      "reason": "미등록 채널",
-      "channel_id": "UCif_fDSsn_jig3_jZfrq0dw",
-      "channel": "매보자 STAGE MIX",
-      "source": "api",
-      "title": "KiiiKiii(키키) '404 (New Era)' 30초 하이라이트 💜 교차편집 #Shorts",
-      "held_at": "2026-12-30T15:23:15Z"
-    },
-    {
-      "video_id": "ZZ-WmqOLiN4",
-      "reason": "미등록 채널",
-      "channel_id": "UCvaI9ol8xzPKWnA-0rBiNkQ",
-      "channel": "관심인물",
-      "source": "api",
-      "title": "키키 '404' 무대마다 다른 맛 #shorts #키키 #KiiiKiii #404 #NewEra #지유 #이솔 #수이 #하음 #키야 #교차편집 #관심인물",
-      "held_at": "2026-12-30T15:23:15Z"
-    },
-    {
       "video_id": "M-aEn-aGQfI",
       "reason": "미등록 채널",
       "channel_id": "UCyshPwIO4NVks8zEHvKdG5Q",
@@ -24658,15 +24541,6 @@
       "held_at": "2026-12-30T15:23:15Z"
     },
     {
-      "video_id": "CTenAj5TnOg",
-      "reason": "미등록 채널",
-      "channel_id": "UCko0Mq4y9et41fv5DgBVg3w",
-      "channel": "키야사랑단",
-      "source": "api",
-      "title": "키키 신곡 팝옵팝옵 당신의 최애 파트는? # #kpop #kiiikiii #shorts",
-      "held_at": "2026-12-30T15:23:16Z"
-    },
-    {
       "video_id": "MhnMQFE1LCs",
       "reason": "미등록 채널",
       "channel_id": "UCtTfANToaxY43EoAnW_Vbqw",
@@ -24719,6 +24593,150 @@
       "source": "api",
       "title": "261031 @MBCkpop 쇼음악중심 LOOKS CAN KILL 아이브 이서 IVE LEESEO #IVE #LEESEO #アイヴ #イソ #아이브 #이서 #SHORTS",
       "held_at": "2026-12-30T15:23:16Z"
+    },
+    {
+      "video_id": "JnYVx2GZtYg",
+      "reason": "미등록 채널",
+      "channel_id": "UCif_fDSsn_jig3_jZfrq0dw",
+      "channel": "매보자 STAGE MIX",
+      "source": "api",
+      "title": "KiiiKiii(키키) '404 (New Era)' 교차편집 💜 Stage Mix",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "kXYvS-061eo",
+      "reason": "미등록 채널",
+      "channel_id": "UCif_fDSsn_jig3_jZfrq0dw",
+      "channel": "매보자 STAGE MIX",
+      "source": "api",
+      "title": "KiiiKiii(키키) '404 (New Era)' 30초 하이라이트 💜 교차편집 #Shorts",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "8yw_Qj-R1Ss",
+      "reason": "미등록 채널",
+      "channel_id": "UCIW5tmU9RmSe300lTgvixFg",
+      "channel": "otter_1218",
+      "source": "api",
+      "title": "260615 울산 음악중심 리허설   404（New Era） #KiiiKiii #키키 #KYA #키야",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "yMLGMrpfJAU",
+      "reason": "미등록 채널",
+      "channel_id": "UCX5h4AHr5P_0fo5YvAaciLw",
+      "channel": "김햄",
+      "source": "api",
+      "title": "KiiiKiii(키키) - Pop Off Pop Off 교차편집(stage mix)",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "ZZ-WmqOLiN4",
+      "reason": "미등록 채널",
+      "channel_id": "UCvaI9ol8xzPKWnA-0rBiNkQ",
+      "channel": "관심인물",
+      "source": "api",
+      "title": "키키 '404' 무대마다 다른 맛 #shorts #키키 #KiiiKiii #404 #NewEra #지유 #이솔 #수이 #하음 #키야 #교차편집 #관심인물",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "DDwcrHBo7Wo",
+      "reason": "미등록 채널",
+      "channel_id": "UC6wf2T5ykJvg83T9y8Z6dhQ",
+      "channel": "oozoo KiiiKiii",
+      "source": "api",
+      "title": "KiiiKiii played this stage before they'd even debuted 💗",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "2sPnwxPWUlI",
+      "reason": "미등록 채널",
+      "channel_id": "UCHTPX4k1blzI8FPN7j6jjSQ",
+      "channel": "kpop up on",
+      "source": "api",
+      "title": "[4K] KiiiKiii (키키) JIYU (지유) - 'Candy Pink Magic Hole Flip Phone' @  MBC 260815 UNOFFICIAL FANCAM",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "n2KdfxEgTWE",
+      "reason": "미등록 채널",
+      "channel_id": "UC3YQSlWqzweMXSt4DrNneVg",
+      "channel": "Alexhlb",
+      "source": "api",
+      "title": "키키 키야 직캠 'Pop Off Pop Off' (KiiiKiii KYA FanCam) @MusicCore 260829",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "CTenAj5TnOg",
+      "reason": "미등록 채널",
+      "channel_id": "UCko0Mq4y9et41fv5DgBVg3w",
+      "channel": "키야사랑단",
+      "source": "api",
+      "title": "키키 신곡 팝옵팝옵 당신의 최애 파트는? # #kpop #kiiikiii #shorts",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "sDvTsg196ak",
+      "reason": "미등록 채널",
+      "channel_id": "UCaZ-lZB1njhgPijuvb7s64g",
+      "channel": "다 잇슈(DA ISSUE)",
+      "source": "api",
+      "title": "키키의 팝옵팝옵 속 꿍실 파트 주인공은?",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "KY0jGVf3OKE",
+      "reason": "미등록 채널",
+      "channel_id": "UCyupPCEt75pM-1lxmHKxVwA",
+      "channel": "스윽세상",
+      "source": "api",
+      "title": "아이브 장원영 ‘Looks Can Kill’ | 구미호 원영 vs 핑크 원영 🦊🎀 [4K 직캠 교차편집]",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "v5ZrQViil5s",
+      "reason": "미등록 채널",
+      "channel_id": "UCjlp1e2jUHvCKIyyCIF-3qg",
+      "channel": "moojjah KPOP🏆",
+      "source": "api",
+      "title": "🎉 IVE 'BANG BANG' is TOP 4 most awarded kpop song in Korean music shows in 2026 #ive #아이브 #bangbang",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "pu-K5ZkV9ZU",
+      "reason": "미등록 채널",
+      "channel_id": "UCRxeH1U12ZlMkDOujzjddNg",
+      "channel": "짤자판기",
+      "source": "api",
+      "title": "아이브 꿍싯꿍싯파트 멤버별비교",
+      "held_at": "2026-12-30T16:53:43Z"
+    },
+    {
+      "video_id": "DhefUn1neSE",
+      "reason": "미등록 채널",
+      "channel_id": "UC319zUbgsJDEmgrAmSYNu7g",
+      "channel": "아이돌씬 IDOL SCENE",
+      "source": "api",
+      "title": "몇 살 장원영이 제일 예쁨!? #장원영 #아이브 #IVE",
+      "held_at": "2026-12-30T16:53:44Z"
+    },
+    {
+      "video_id": "mLxVo8aa3xQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCEeLoZHKVahirmqICH6gKgQ",
+      "channel": "K-POP SYNC",
+      "source": "api",
+      "title": "아이브 ATTITUDE 실전 음방 무대 칼군무 일치율 분석 #아이브 #ive #attitude",
+      "held_at": "2026-12-30T16:53:44Z"
+    },
+    {
+      "video_id": "S4vwO5vQ7TI",
+      "reason": "미등록 채널",
+      "channel_id": "UCpmkhpGxzjp7MoCJ5O7EPBg",
+      "channel": "픽소닉 (PICKSONIC)",
+      "source": "api",
+      "title": "아이브 'Looks Can Kill' 엠카 컴백 무대 핵심만 #아이브 #IVE #shorts",
+      "held_at": "2026-12-30T16:53:44Z"
     }
   ]
 }
