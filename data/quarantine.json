@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T20:44:03Z",
-  "count": 2692,
+  "updated_at": "2026-12-30T20:45:24Z",
+  "count": 2699,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -25331,6 +25331,69 @@
       "source": "api",
       "title": "Stay with Me Covered by IVE JANGWONYOUNG",
       "held_at": "2026-12-30T20:44:03Z"
+    },
+    {
+      "video_id": "oJ06k1VYLME",
+      "reason": "fan-live",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "source": "api",
+      "title": "IVE - 'GOLDEN' M/V (CLASSIC VER.)",
+      "held_at": "2026-12-30T20:45:22Z"
+    },
+    {
+      "video_id": "poaB21uyGPk",
+      "reason": "fan-live",
+      "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+      "channel": "VZ FANCAM",
+      "source": "api",
+      "title": "[4K]IVE 아이브 251102 SEL \"I AM\" 직캠 [VZ FANCAM]",
+      "held_at": "2026-12-30T20:45:23Z"
+    },
+    {
+      "video_id": "q6kJ3oeQtEM",
+      "reason": "fan-live",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "아이브와 함께한 4주년",
+      "held_at": "2026-12-30T20:45:23Z"
+    },
+    {
+      "video_id": "rdT4ueKRazo",
+      "reason": "fan-live",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "source": "api",
+      "title": "IVE 에스파 'LEAK IT' M/V (OLD VER.)",
+      "held_at": "2026-12-30T20:45:23Z"
+    },
+    {
+      "video_id": "ruSldD8U0kA",
+      "reason": "fan-live-clip",
+      "channel_id": "UCw-X1fJGZbC_YjLwmM9ZYfw",
+      "channel": "치즈냥이리즈시절",
+      "source": "api",
+      "title": "[IVE] 라방 파업 선언하는 녕이",
+      "held_at": "2026-12-30T20:45:23Z"
+    },
+    {
+      "video_id": "ruzYjgtVmjY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "'야, 이서진'이 나오기까지 19년 | 이산의 왕과 궁녀에서 '그냥사람친구'로",
+      "held_at": "2026-12-30T20:45:23Z"
+    },
+    {
+      "video_id": "ueqZ-2ZyNkE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "짐꾼→상무→사장→매니저, 이서진은 왜 늘 '챙기는 자리'에 있었나 | 예능 13년, 화제성 2·3위",
+      "held_at": "2026-12-30T20:45:23Z"
     }
   ]
 }
