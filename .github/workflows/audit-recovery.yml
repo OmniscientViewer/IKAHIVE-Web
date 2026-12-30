@@ -41,6 +41,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify the daily quota plan still fits the free tier
+        run: python quota_plan.py --check
+
       - name: Verify the audit candidates through the Data API
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
