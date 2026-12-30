@@ -1,0 +1,84 @@
+name: Audit recovery
+
+# Feeds the ids listed by the 2026-12-30 channel audit through the same record
+# builder as the daily sweep. Each run spends one Data API unit per fifty ids and
+# checkpoints what YouTube answered, so the next run continues from there.
+# Shares the update-videos concurrency group: the two must never write together.
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: "official (admissible, missing) / fan (fan lane decision) / all"
+        type: choice
+        options: [official, fan, all]
+        default: official
+      limit:
+        description: "ids verified in this run"
+        default: "500"
+      budget:
+        description: "Data API unit budget for this run"
+        default: "400"
+      apply:
+        description: "Write the archive and publish (false = measure only)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the audit candidates through the Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python scripts/recover_audit_candidates.py \
+            --lane "${{ inputs.lane }}" \
+            --limit "${{ inputs.limit }}" \
+            --budget "${{ inputs.budget }}" \
+            ${{ inputs.apply && '--apply' || '' }}
+
+      - name: Keep one date rule and one hashtag field
+        if: inputs.apply
+        run: |
+          python scripts/unify_dates.py --apply
+          python scripts/backfill_description_hashtags.py --apply
+          python scripts/duplicate_report.py --apply
+          python shorts_original.py --apply
+          python unified.py
+
+      - name: Commit and push if archive files changed
+        if: inputs.apply
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/refresh_uploader_map.py
+          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json data/on-air.json data/audit/recovery-state.json
+          if git diff --cached --quiet; then
+            echo "No archive change from this recovery run."
+            exit 0
+          fi
+          git commit -m "Recover audit candidates verified through the YouTube Data API"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1
+
+      - name: Publish verified data independently of web build
+        if: inputs.apply && github.ref == 'refs/heads/main'
+        run: bash scripts/publish_content_feed.sh
