@@ -281,12 +281,14 @@ class Collector:
         outcomes: dict[str, str] = {}
         pending = list(handles)
         while pending:
-            # Keep one unit for the videos.list call that turns the candidates
-            # into rows. Without this the hourly recheck spent its whole budget
-            # on channel reads and published nothing it found.
+            # Leave room for the two videos.list calls that run after the sweep:
+            # one batch per 50 candidates for publish, plus one for the on-air
+            # banner. Without this the hourly recheck spent its whole budget on
+            # channel reads and published nothing it found.
+            details = max(1, -(-len(self.candidates) // 50)) + 1
             head = registry.get(pending[0]) or {}
-            if self.client.remaining < (1 if head.get("uploads") else 2) + 1:
-                print("budget stop in uploads: keeping 1 unit for details")
+            if self.client.remaining < (1 if head.get("uploads") else 2) + details:
+                print(f"budget stop in uploads: keeping {details} units for details")
                 for rest in pending:
                     outcomes[rest] = "budget"
                 break

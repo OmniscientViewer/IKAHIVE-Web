@@ -397,22 +397,34 @@ class MeteredClient(FakeClient):
 
 
 class UploadsReserveTest(CollectorTestCase):
-    def test_the_sweep_keeps_one_unit_for_the_details_call(self):
+    def test_the_sweep_keeps_units_for_the_publish_and_on_air_calls(self):
         handles = [f"@crew{i}" for i in range(5)]
         self.paths["CHANNELS_PATH"].write_text(
             json.dumps({h: {"uploads": "UU" + "b" * 22} for h in handles}), encoding="utf-8")
         client = MeteredClient(budget=5)
         collector = api_collect.Collector(client, dry_run=True)
         outcomes = collector.channel_uploads(handles, per_channel=1)
-        self.assertGreaterEqual(client.remaining, 1)
-        self.assertEqual(sum(1 for value in outcomes.values() if value == "checked"), 4)
+        self.assertGreaterEqual(client.remaining, 2)
+        self.assertEqual(sum(1 for value in outcomes.values() if value == "checked"), 3)
+
+    def test_the_reserve_grows_with_the_candidate_batches(self):
+        handles = [f"@crew{i}" for i in range(4)]
+        self.paths["CHANNELS_PATH"].write_text(
+            json.dumps({h: {"uploads": "UU" + "b" * 22} for h in handles}), encoding="utf-8")
+        client = MeteredClient(budget=4)
+        collector = api_collect.Collector(client, dry_run=True)
+        collector.candidates = {f"id{i}": {} for i in range(51)}
+        outcomes = collector.channel_uploads(handles, per_channel=1)
+        # 51 candidates need two batches, plus one for the on-air banner.
+        self.assertGreaterEqual(client.remaining, 3)
+        self.assertEqual(sum(1 for value in outcomes.values() if value == "checked"), 1)
 
     def test_a_cached_channel_does_not_need_the_resolution_unit(self):
         handles = ["@cached"]
         self.paths["CHANNELS_PATH"].write_text(
             json.dumps({"@cached": {"uploads": "UU" + "c" * 22}}), encoding="utf-8")
-        client = MeteredClient(budget=2)
+        client = MeteredClient(budget=3)
         collector = api_collect.Collector(client, dry_run=True)
         outcomes = collector.channel_uploads(handles, per_channel=1)
         self.assertEqual(outcomes, {"@cached": "checked"})
-        self.assertEqual(client.remaining, 1)
+        self.assertEqual(client.remaining, 2)

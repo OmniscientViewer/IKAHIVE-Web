@@ -28,9 +28,10 @@ JOBS = {
     "radar": {"runs_per_day": 12, "budget": 200, "detail": 10, "workflow": "auto-sync"},
     "websub": {"runs_per_day": 1, "budget": 100, "detail": 0, "workflow": "auto-sync"},
     # Page one of every official and reviewed external channel, every hour: the
-    # exact "recent 24 hours" recheck. 50 channels cost 50 units, the videos.list
-    # that saves them costs 1, and one unit is spare.
-    "recent24h": {"runs_per_day": 24, "budget": 52, "detail": 0, "workflow": "recent-recheck"},
+    # exact "recent 24 hours" recheck. 50 channels cost 50 units, five
+    # videos.list batches save up to 250 candidates, the on-air banner costs one,
+    # and one unit is spare.
+    "recent24h": {"runs_per_day": 24, "budget": 57, "detail": 0, "workflow": "recent-recheck"},
     # One sixth of the roster four pages deep each day, so the whole roster is
     # audited over the last 30 days inside a week.
     "audit_rotation": {"runs_per_day": 1, "budget": 50, "detail": 0, "workflow": "audit-rotation"},
