@@ -37,4 +37,11 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh IVE and KiiiKiii chart rankings"
-          git push
+          for attempt in 1 2 3; do
+            git rebase --abort 2>/dev/null || true
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep $((attempt * 3))
+          done
+          echo "Push failed after three attempts."
+          exit 1

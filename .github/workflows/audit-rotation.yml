@@ -78,8 +78,12 @@ jobs:
           fi
           git commit -m "Audit one rotating slice of the roster against the last 30 days"
           for attempt in 1 2 3; do
+            # A failed rebase leaves the tree mid-rebase; abort it so the next
+            # attempt pulls a fresh main instead of failing on a stale push.
+            git rebase --abort 2>/dev/null || true
             if git push; then exit 0; fi
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep $((attempt * 3))
           done
           echo "Push failed after three attempts."
           exit 1
