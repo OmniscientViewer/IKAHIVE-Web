@@ -1,6 +1,232 @@
 {
  "strict_groups": [
   {
+   "channel": "official iz*one",
+   "title": "IZ*ONE (아이즈원) Concept Trailer B cut #JANGWONYOUNG",
+   "duration": 25,
+   "ids": [
+    "0utaJsh1tLU",
+    "HTRz4fyr7N8",
+    "LW_buGlAovM",
+    "PR_cBCbfyPA",
+    "SBvUVQnoYMQ",
+    "z7URdxATxq0"
+   ],
+   "dates": [
+    "2018-10-30",
+    "2018-10-30",
+    "2018-10-30",
+    "2018-10-30",
+    "2018-10-30",
+    "2018-10-30"
+   ],
+   "canonical": "0utaJsh1tLU"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #HANRORO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 21,
+   "ids": [
+    "9nXSBZPjbeo",
+    "FW-KNUOueX4",
+    "Dh6-rf39yCE",
+    "A2FmNQPSl1w"
+   ],
+   "dates": [
+    "2026-01-22",
+    "2026-01-23",
+    "2026-02-08",
+    "2026-02-11"
+   ],
+   "canonical": "9nXSBZPjbeo"
+  },
+  {
+   "channel": "ive",
+   "title": "BANG BANG with #TWS #YOUNGJAE #IVE #아이브 #LIZ #리즈 #BANGBANG #IVE_BANGBANG #Shorts",
+   "duration": 30,
+   "ids": [
+    "Q_WFBhbCPcQ",
+    "DzVKyiGLNrw",
+    "Ll6h8vP8NNM",
+    "GdvE-0IobfU"
+   ],
+   "dates": [
+    "2026-02-14",
+    "2026-02-15",
+    "2026-02-16",
+    "2026-02-17"
+   ],
+   "canonical": "Q_WFBhbCPcQ"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #StrayKids #LeeKnow",
+   "duration": 22,
+   "ids": [
+    "GOczOJrfJsc",
+    "EW8jn0gS89c",
+    "5mIy7bOTtno",
+    "FodXQxf1SeI"
+   ],
+   "dates": [
+    "2026-08-18",
+    "2026-08-29",
+    "2026-08-30",
+    "2026-08-30"
+   ],
+   "canonical": "GOczOJrfJsc"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #ZEROBASEONE #ZHANGHAO #KiiiKiii #키키 #HAUM #하음 #404_NewEra #404_뉴에라",
+   "duration": 20,
+   "ids": [
+    "FKM52bSfTtI",
+    "O_icOP2515k",
+    "VNeigXFF-o4",
+    "KY5mD-FDGNw"
+   ],
+   "dates": [
+    "2026-01-23",
+    "2026-01-23",
+    "2026-01-27",
+    "2026-10-09"
+   ],
+   "canonical": "FKM52bSfTtI"
+  },
+  {
+   "channel": "ive",
+   "title": "Looks Can Kill ✨ w/ #LEESANGYI #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+   "duration": 20,
+   "ids": [
+    "I1-VnDbHHkY",
+    "0nqIlfokf5I",
+    "J0D2oa_rSus",
+    "sX1wo_hxdps"
+   ],
+   "dates": [
+    "2026-10-17",
+    "2026-10-22",
+    "2026-10-28",
+    "2026-12-15"
+   ],
+   "canonical": "I1-VnDbHHkY"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "I DO ME 🍀 with #HYEONGJUN #TAEYOUNG #KiiiKiii #키키 #LEESOL #이솔 #HAUM #하음 #IDoMe",
+   "duration": 33,
+   "ids": [
+    "BX__MTRQBoU",
+    "Kma_-Lhp6E8",
+    "6afWuvyLGpc",
+    "AlHU59ndv3Y"
+   ],
+   "dates": [
+    "2025-02-26",
+    "2025-03-02",
+    "2025-03-04",
+    "2025-06-17"
+   ],
+   "canonical": "BX__MTRQBoU"
+  },
+  {
+   "channel": "ive",
+   "title": "원하면 #ATEEZ #YUNHO 이뤄지리라🖤 #IVE #아이브 #GAEUL #가을 #REVIVE_PLUS #BLACKHOLE #IVE_BLACKHOLE #Shorts",
+   "duration": 22,
+   "ids": [
+    "7Y53sHm-Qk8",
+    "MMLmXmpvkmg",
+    "DpaMFV7QjCE"
+   ],
+   "dates": [
+    "2026-02-26",
+    "2026-02-27",
+    "2026-03-02"
+   ],
+   "canonical": "7Y53sHm-Qk8"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #JoHyunAh",
+   "duration": 24,
+   "ids": [
+    "CZCTGLvxio4",
+    "FIZSiLLSynU",
+    "Y9SU199ebyM"
+   ],
+   "dates": [
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-31"
+   ],
+   "canonical": "CZCTGLvxio4"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #ggondaehee",
+   "duration": 18,
+   "ids": [
+    "Km2JyCqFYmE",
+    "CazdOXy90h8",
+    "NzKZZO3fqjE"
+   ],
+   "dates": [
+    "2026-08-11",
+    "2026-08-20",
+    "2026-08-21"
+   ],
+   "canonical": "Km2JyCqFYmE"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #LAPOEM #YouChaehoon #KiiiKiii #키키 #SUI #수이 #404_NewEra #404_뉴에라",
+   "duration": 22,
+   "ids": [
+    "NQNFs_vFynE",
+    "Di390U-LEaY",
+    "17NzSZOiaqc"
+   ],
+   "dates": [
+    "2026-02-13",
+    "2026-10-15",
+    "2026-10-29"
+   ],
+   "canonical": "NQNFs_vFynE"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "I DO ME 🍀 with #kwanghee #KiiiKiii #키키 #HAUM #하음 #KYA #키야 #IDoMe",
+   "duration": 31,
+   "ids": [
+    "R4A7CAKrHHU",
+    "PPYzngSsnVk",
+    "CxxZTcCxr3g"
+   ],
+   "dates": [
+    "2025-03-06",
+    "2025-03-08",
+    "2025-05-26"
+   ],
+   "canonical": "R4A7CAKrHHU"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #SAYMYNAME #SEUNGJOO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 24,
+   "ids": [
+    "QTOGb5u_HJY",
+    "3-TAOzX09Bg",
+    "zjPpWlTU8gw"
+   ],
+   "dates": [
+    "2026-02-03",
+    "2026-02-13",
+    "2026-02-15"
+   ],
+   "canonical": "QTOGb5u_HJY"
+  },
+  {
    "channel": "kiiikiii",
    "title": "Pop Off Pop Off🌴with #ATEEZ #YUNHO",
    "duration": 21,
@@ -18,35 +244,185 @@
   },
   {
    "channel": "kiiikiii",
-   "title": "I DO ME 🍀 with #HYEONGJUN #TAEYOUNG #KiiiKiii #키키 #LEESOL #이솔 #HAUM #하음 #IDoMe",
-   "duration": 33,
+   "title": "DANCING ALONE🕺 with #BTOB #LEEMINHYUK #KiiiKiii #키키 #LEESOL #이솔  #DANCING_ALONE",
+   "duration": 32,
    "ids": [
-    "BX__MTRQBoU",
-    "6afWuvyLGpc",
-    "AlHU59ndv3Y"
+    "DWWsR5hHrP8",
+    "3v9WJJ-qqC8"
    ],
    "dates": [
-    "2025-02-26",
-    "2025-03-04",
-    "2025-06-17"
+    "2025-08-09",
+    "2025-08-25"
    ],
-   "canonical": "BX__MTRQBoU"
+   "canonical": "DWWsR5hHrP8"
   },
   {
    "channel": "kiiikiii",
-   "title": "404 🧢 with #HANRORO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
-   "duration": 21,
+   "title": "Pop Off Pop Off🌴with #nona",
+   "duration": 15,
    "ids": [
-    "9nXSBZPjbeo",
-    "FW-KNUOueX4",
-    "A2FmNQPSl1w"
+    "4qv_AcT-5jw",
+    "EGok7AYUpwE"
    ],
    "dates": [
-    "2026-01-22",
-    "2026-01-23",
-    "2026-02-11"
+    "2026-08-16",
+    "2026-10-19"
    ],
-   "canonical": "9nXSBZPjbeo"
+   "canonical": "4qv_AcT-5jw"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "#광고 Do you have your calvins on? #KiiiKiii #키키 #LEESOL #이솔",
+   "duration": 19,
+   "ids": [
+    "EZP7U_jNVm4",
+    "Et2mJX0RppU"
+   ],
+   "dates": [
+    "2025-10-25",
+    "2025-10-25"
+   ],
+   "canonical": "EZP7U_jNVm4"
+  },
+  {
+   "channel": "ive",
+   "title": "Looks Can Kill ✨ w/ #KYUJIN #NMIXX  #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+   "duration": 23,
+   "ids": [
+    "FCFvyhssLvU",
+    "Nm_IgEd7JuI"
+   ],
+   "dates": [
+    "2026-10-27",
+    "2026-11-01"
+   ],
+   "canonical": "FCFvyhssLvU"
+  },
+  {
+   "channel": "ive",
+   "title": "원하면 #ZEROBASEONE #HANYUJIN 이뤄지리라🖤 #IVE #아이브 #LEESEO #이서 #BLACKHOLE #IVE_BLACKHOLE #Shorts",
+   "duration": 21,
+   "ids": [
+    "14MIITPcTHw",
+    "HhrLvaGMGF0"
+   ],
+   "dates": [
+    "2026-02-24",
+    "2026-02-28"
+   ],
+   "canonical": "14MIITPcTHw"
+  },
+  {
+   "channel": "ive",
+   "title": "#BaddieChallenge #채널십오야 🐱 #Baddie #IVE #아이브 #ANYUJIN #GAEUL #Shorts",
+   "duration": 22,
+   "ids": [
+    "98vMv3xas_g",
+    "IeqDZkL-S6Q"
+   ],
+   "dates": [
+    "2023-10-21",
+    "2023-10-27"
+   ],
+   "canonical": "98vMv3xas_g"
+  },
+  {
+   "channel": "ive",
+   "title": "Behind The Scenes with #ANYUJIN #IVE #아이브 #IVExSaweetie #IVEAllNight #AllNight #PopGoRock",
+   "duration": 22,
+   "ids": [
+    "LtqIVx0-C0I",
+    "92AO50TnbZ4"
+   ],
+   "dates": [
+    "2024-01-21",
+    "2024-01-22"
+   ],
+   "canonical": "LtqIVx0-C0I"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #sunkis",
+   "duration": 17,
+   "ids": [
+    "RXwP1PDD1QA",
+    "Mt46IbJzhZw"
+   ],
+   "dates": [
+    "2026-08-18",
+    "2026-09-08"
+   ],
+   "canonical": "RXwP1PDD1QA"
+  },
+  {
+   "channel": "ive",
+   "title": "지구용사 #이은지 의 #내춤춰챌린지💃🏼 #Kitsch #KitschChallenge #키치챌린지 #IVE #아이브 #IveIVE #아이해브아이브 #뿅뿅지구오락실 #Shorts",
+   "duration": 17,
+   "ids": [
+    "N0QScGnusI4",
+    "OCQNtXuZgUM"
+   ],
+   "dates": [
+    "2023-03-30",
+    "2023-03-31"
+   ],
+   "canonical": "N0QScGnusI4"
+  },
+  {
+   "channel": "ive",
+   "title": "We can't stop, CRUSH 👒🌴 #CRUSH #CRUSHchallenge #IVE #아이브 #REI #레이 #Shorts",
+   "duration": 20,
+   "ids": [
+    "QOne5C5QR9A",
+    "R2j6RTGKPaE"
+   ],
+   "dates": [
+    "2024-08-12",
+    "2024-08-13"
+   ],
+   "canonical": "QOne5C5QR9A"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #THEBOYZ #SUNWOO #KiiiKiii #키키 #LEESOL #이솔  #404_NewEra #404_뉴에라",
+   "duration": 25,
+   "ids": [
+    "RQ4nx3KL6HI",
+    "zVuGzHPFvl0"
+   ],
+   "dates": [
+    "2026-02-06",
+    "2026-07-05"
+   ],
+   "canonical": "RQ4nx3KL6HI"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #DAY6 #YoungK #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 23,
+   "ids": [
+    "RsxcIJen1BE",
+    "BMJ3a_dELjw"
+   ],
+   "dates": [
+    "2026-04-26",
+    "2026-10-19"
+   ],
+   "canonical": "RsxcIJen1BE"
+  },
+  {
+   "channel": "내셔널지오그래픽어패럴",
+   "title": "[내셔널지오그래픽 어패럴] 26SS SHOES with LEESEO(아이브 이서)",
+   "duration": 32,
+   "ids": [
+    "S0q54TNRq6U",
+    "6oY79Co_1ro"
+   ],
+   "dates": [
+    "2026-03-03",
+    "2026-03-25"
+   ],
+   "canonical": "S0q54TNRq6U"
   },
   {
    "channel": "ive",
@@ -63,48 +439,6 @@
    "canonical": "09C5rF4ZlPY"
   },
   {
-   "channel": "ive",
-   "title": "Looks Can Kill ✨ w/ #BANGJEEMIN #izna #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
-   "duration": 20,
-   "ids": [
-    "0nqIlfokf5I",
-    "sX1wo_hxdps"
-   ],
-   "dates": [
-    "2026-10-22",
-    "2026-12-15"
-   ],
-   "canonical": "0nqIlfokf5I"
-  },
-  {
-   "channel": "kiiikiii",
-   "title": "404 🧢 with #GenG #Chovy #Ruler #KiiiKiii #키키 #JIYU #지유 #LEESOL #이솔 #404_NewEra #404_뉴에라",
-   "duration": 22,
-   "ids": [
-    "Di390U-LEaY",
-    "17NzSZOiaqc"
-   ],
-   "dates": [
-    "2026-10-15",
-    "2026-10-29"
-   ],
-   "canonical": "Di390U-LEaY"
-  },
-  {
-   "channel": "kiiikiii",
-   "title": "404 🧢 with #TWS #JIHOON #KiiiKiii #키키 #LEESOL #이솔 #404_NewEra #404_뉴에라",
-   "duration": 24,
-   "ids": [
-    "3-TAOzX09Bg",
-    "zjPpWlTU8gw"
-   ],
-   "dates": [
-    "2026-02-13",
-    "2026-02-15"
-   ],
-   "canonical": "3-TAOzX09Bg"
-  },
-  {
    "channel": "kiiikiii",
    "title": "DANCING ALONE💃 with #VIVIZ #EUNHA #KiiiKiii #키키 #JIYU #지유 #DANCING_ALONE",
    "duration": 30,
@@ -117,34 +451,6 @@
     "2025-08-23"
    ],
    "canonical": "8dd7V-YzgXY"
-  },
-  {
-   "channel": "kiiikiii",
-   "title": "Pop Off Pop Off🌴with #AEN #KAIRA",
-   "duration": 22,
-   "ids": [
-    "5mIy7bOTtno",
-    "FodXQxf1SeI"
-   ],
-   "dates": [
-    "2026-08-30",
-    "2026-08-30"
-   ],
-   "canonical": "5mIy7bOTtno"
-  },
-  {
-   "channel": "kiiikiii",
-   "title": "Pop Off Pop Off🌴with #JoHyunAh",
-   "duration": 24,
-   "ids": [
-    "CZCTGLvxio4",
-    "Y9SU199ebyM"
-   ],
-   "dates": [
-    "2026-08-13",
-    "2026-08-31"
-   ],
-   "canonical": "CZCTGLvxio4"
   },
   {
    "channel": "kiiikiii",
@@ -187,20 +493,6 @@
     "2026-12-07"
    ],
    "canonical": "FET5aGaqbiw"
-  },
-  {
-   "channel": "official iz*one",
-   "title": "IZ*ONE (아이즈원) Concept Trailer B cut #JANGWONYOUNG",
-   "duration": 25,
-   "ids": [
-    "0utaJsh1tLU",
-    "z7URdxATxq0"
-   ],
-   "dates": [
-    "2018-10-30",
-    "2018-10-30"
-   ],
-   "canonical": "0utaJsh1tLU"
   },
   {
    "channel": "mnet k-pop",
@@ -259,9 +551,209 @@
    "canonical": "Is5aaVlva94"
   }
  ],
- "strict_group_count": 18,
- "loose_group_count": 27,
+ "strict_group_count": 36,
+ "loose_group_count": 47,
  "loose_groups": [
+  {
+   "title": "IZ*ONE (아이즈원) Concept Trailer B cut #JOYURI",
+   "duration": 25,
+   "ids": [
+    "HTRz4fyr7N8",
+    "LW_buGlAovM",
+    "PR_cBCbfyPA",
+    "SBvUVQnoYMQ",
+    "0utaJsh1tLU",
+    "z7URdxATxq0"
+   ],
+   "channels": [
+    "official IZ*ONE",
+    "official IZ*ONE",
+    "official IZ*ONE",
+    "official IZ*ONE",
+    "official IZ*ONE",
+    "official IZ*ONE"
+   ]
+  },
+  {
+   "title": "404 🧢 with #BABYMONSTER #RUKA #RORA #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 21,
+   "ids": [
+    "Dh6-rf39yCE",
+    "9nXSBZPjbeo",
+    "A2FmNQPSl1w",
+    "FW-KNUOueX4"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "BANG BANG with #ZEROBASEONE #KIMGYUVIN #IVE #아이브 #LIZ #리즈 #BANGBANG #IVE_BANGBANG #Shorts",
+   "duration": 30,
+   "ids": [
+    "DzVKyiGLNrw",
+    "GdvE-0IobfU",
+    "Ll6h8vP8NNM",
+    "Q_WFBhbCPcQ"
+   ],
+   "channels": [
+    "IVE",
+    "IVE",
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #LE_SSERAFIM #HONGEUNCHAE",
+   "duration": 22,
+   "ids": [
+    "EW8jn0gS89c",
+    "GOczOJrfJsc",
+    "5mIy7bOTtno",
+    "FodXQxf1SeI"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #ZEROBASEONE #ZHANGHAO #KiiiKiii #키키 #HAUM #하음 #404_NewEra #404_뉴에라",
+   "duration": 20,
+   "ids": [
+    "FKM52bSfTtI",
+    "KY5mD-FDGNw",
+    "O_icOP2515k",
+    "VNeigXFF-o4"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "Looks Can Kill ✨ w/ #LEESANGYI #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+   "duration": 20,
+   "ids": [
+    "I1-VnDbHHkY",
+    "J0D2oa_rSus",
+    "0nqIlfokf5I",
+    "sX1wo_hxdps"
+   ],
+   "channels": [
+    "IVE",
+    "IVE",
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "I DO ME 🍀 with #LEESEO #KiiiKiii #키키 #SUI #수이 #KYA #키야 #IDoMe",
+   "duration": 33,
+   "ids": [
+    "Kma_-Lhp6E8",
+    "6afWuvyLGpc",
+    "AlHU59ndv3Y",
+    "BX__MTRQBoU"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "원하면 #andTEAM #EJ 이뤄지리라🖤 #IVE #아이브 #LEESEO #이서 #REVIVE_PLUS\r#BLACKHOLE #IVE_BLACKHOLE #Shorts",
+   "duration": 22,
+   "ids": [
+    "DpaMFV7QjCE",
+    "MMLmXmpvkmg",
+    "7Y53sHm-Qk8"
+   ],
+   "channels": [
+    "IVE",
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #NOWZ #YOON",
+   "duration": 24,
+   "ids": [
+    "FIZSiLLSynU",
+    "CZCTGLvxio4",
+    "Y9SU199ebyM"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #ggondaehee",
+   "duration": 18,
+   "ids": [
+    "Km2JyCqFYmE",
+    "NzKZZO3fqjE",
+    "CazdOXy90h8"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #LAPOEM #YouChaehoon #KiiiKiii #키키 #SUI #수이 #404_NewEra #404_뉴에라",
+   "duration": 22,
+   "ids": [
+    "NQNFs_vFynE",
+    "17NzSZOiaqc",
+    "Di390U-LEaY"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "I DO ME 🍀 with #LeeSeongJong #KiiiKiii #키키 #JIYU #지유 #SUI #수이 #IDoMe",
+   "duration": 31,
+   "ids": [
+    "PPYzngSsnVk",
+    "R4A7CAKrHHU",
+    "CxxZTcCxr3g"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #SAYMYNAME #SEUNGJOO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 24,
+   "ids": [
+    "QTOGb5u_HJY",
+    "3-TAOzX09Bg",
+    "zjPpWlTU8gw"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
   {
    "title": "Pop Off Pop Off🌴with #ATEEZ #YUNHO",
    "duration": 21,
@@ -277,31 +769,183 @@
    ]
   },
   {
-   "title": "I DO ME 🍀 with #YEJI #KiiiKiii #키키 #LEESOL #이솔 #IDoMe",
-   "duration": 33,
+   "title": "DANCING ALONE🕺 with #BTOB #LEEMINHYUK #KiiiKiii #키키 #LEESOL #이솔  #DANCING_ALONE",
+   "duration": 32,
    "ids": [
-    "6afWuvyLGpc",
-    "AlHU59ndv3Y",
-    "BX__MTRQBoU"
+    "DWWsR5hHrP8",
+    "3v9WJJ-qqC8"
    ],
    "channels": [
-    "KiiiKiii",
     "KiiiKiii",
     "KiiiKiii"
    ]
   },
   {
-   "title": "404 🧢 with #HANRORO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
-   "duration": 21,
+   "title": "Pop Off Pop Off🌴with #CUTIESTREET #SAKURABAHARUKA",
+   "duration": 15,
    "ids": [
-    "9nXSBZPjbeo",
-    "A2FmNQPSl1w",
-    "FW-KNUOueX4"
+    "EGok7AYUpwE",
+    "4qv_AcT-5jw"
    ],
    "channels": [
     "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "#광고 Do you have your calvins on? #KiiiKiii #키키 #LEESOL #이솔",
+   "duration": 19,
+   "ids": [
+    "EZP7U_jNVm4",
+    "Et2mJX0RppU"
+   ],
+   "channels": [
     "KiiiKiii",
     "KiiiKiii"
+   ]
+  },
+  {
+   "title": "Looks Can Kill ✨ w/ #KYUJIN #NMIXX  #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+   "duration": 23,
+   "ids": [
+    "FCFvyhssLvU",
+    "Nm_IgEd7JuI"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "KiiiKiii 키키 '404 (New Era)' MV Teaser",
+   "duration": 18,
+   "ids": [
+    "GplhK4ZI7qs",
+    "NdxTiFT7JpA"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "STARSHIP"
+   ]
+  },
+  {
+   "title": "KiiiKiii 키키 'Pop Off Pop Off' MV Teaser",
+   "duration": 11,
+   "ids": [
+    "HJSgp7YQkXQ",
+    "hOg4syHpOoQ"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "STARSHIP"
+   ]
+  },
+  {
+   "title": "원하면 #KiiiKiii #HAUM 이뤄지리라🖤 #IVE #아이브 #REI #레이 #REVIVE_PLUS #BLACKHOLE #IVE_BLACKHOLE #Shorts",
+   "duration": 21,
+   "ids": [
+    "HhrLvaGMGF0",
+    "14MIITPcTHw"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "#BaddieChallenge #RIIZE #ANTON 🐱 #Baddie #IVE #아이브 #GAEUL #Shorts",
+   "duration": 22,
+   "ids": [
+    "IeqDZkL-S6Q",
+    "98vMv3xas_g"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "Behind The Scenes with #ANYUJIN #IVE #아이브 #IVExSaweetie #IVEAllNight #AllNight #PopGoRock",
+   "duration": 22,
+   "ids": [
+    "LtqIVx0-C0I",
+    "92AO50TnbZ4"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #NOZE",
+   "duration": 17,
+   "ids": [
+    "Mt46IbJzhZw",
+    "RXwP1PDD1QA"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "지구용사 #이은지 의 #내춤춰챌린지💃🏼 #Kitsch #KitschChallenge #키치챌린지 #IVE #아이브 #IveIVE #아이해브아이브 #뿅뿅지구오락실 #Shorts",
+   "duration": 17,
+   "ids": [
+    "N0QScGnusI4",
+    "OCQNtXuZgUM"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "We can't stop, CRUSH 👒🌴 #CRUSH #CRUSHchallenge #IVE #아이브 #REI #레이 #Shorts",
+   "duration": 20,
+   "ids": [
+    "QOne5C5QR9A",
+    "R2j6RTGKPaE"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "404 🧢 with #THEBOYZ #SUNWOO #KiiiKiii #키키 #LEESOL #이솔  #404_NewEra #404_뉴에라",
+   "duration": 25,
+   "ids": [
+    "RQ4nx3KL6HI",
+    "zVuGzHPFvl0"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #DAY6 #YoungK #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 23,
+   "ids": [
+    "RsxcIJen1BE",
+    "BMJ3a_dELjw"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "[내셔널지오그래픽 어패럴] 26SS SHOES with LEESEO(아이브 이서)",
+   "duration": 32,
+   "ids": [
+    "S0q54TNRq6U",
+    "6oY79Co_1ro"
+   ],
+   "channels": [
+    "내셔널지오그래픽어패럴",
+    "내셔널지오그래픽어패럴"
    ]
   },
   {
@@ -317,71 +961,11 @@
    ]
   },
   {
-   "title": "Looks Can Kill ✨ w/ #BANGJEEMIN #izna #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
-   "duration": 20,
-   "ids": [
-    "0nqIlfokf5I",
-    "sX1wo_hxdps"
-   ],
-   "channels": [
-    "IVE",
-    "IVE"
-   ]
-  },
-  {
-   "title": "404 🧢 with #FURUYAMASAYUKI #KiiiKiii #키키 #SUI #수이 #404_NewEra #404_뉴에라",
-   "duration": 22,
-   "ids": [
-    "17NzSZOiaqc",
-    "Di390U-LEaY"
-   ],
-   "channels": [
-    "KiiiKiii",
-    "KiiiKiii"
-   ]
-  },
-  {
-   "title": "404 🧢 with #TWS #JIHOON #KiiiKiii #키키 #LEESOL #이솔 #404_NewEra #404_뉴에라",
-   "duration": 24,
-   "ids": [
-    "3-TAOzX09Bg",
-    "zjPpWlTU8gw"
-   ],
-   "channels": [
-    "KiiiKiii",
-    "KiiiKiii"
-   ]
-  },
-  {
    "title": "DANCING ALONE💃 with #ILLIT #MINJU #KiiiKiii #키키 #SUI #수이 #KYA #키야 #DANCING_ALONE",
    "duration": 30,
    "ids": [
     "51sg3qdsoQ4",
     "8dd7V-YzgXY"
-   ],
-   "channels": [
-    "KiiiKiii",
-    "KiiiKiii"
-   ]
-  },
-  {
-   "title": "Pop Off Pop Off🌴with #AEN #KAIRA",
-   "duration": 22,
-   "ids": [
-    "5mIy7bOTtno",
-    "FodXQxf1SeI"
-   ],
-   "channels": [
-    "KiiiKiii",
-    "KiiiKiii"
-   ]
-  },
-  {
-   "title": "Pop Off Pop Off🌴with #JoHyunAh",
-   "duration": 24,
-   "ids": [
-    "CZCTGLvxio4",
-    "Y9SU199ebyM"
    ],
    "channels": [
     "KiiiKiii",
@@ -470,18 +1054,6 @@
    "channels": [
     "KiiiKiii - Topic",
     "KiiiKiii"
-   ]
-  },
-  {
-   "title": "IZ*ONE (아이즈원) Concept Trailer B cut #JANGWONYOUNG",
-   "duration": 25,
-   "ids": [
-    "0utaJsh1tLU",
-    "z7URdxATxq0"
-   ],
-   "channels": [
-    "official IZ*ONE",
-    "official IZ*ONE"
    ]
   },
   {
@@ -593,6 +1165,6 @@
    ]
   }
  ],
- "annotated": 14,
+ "annotated": 42,
  "deleted": 0
 }
