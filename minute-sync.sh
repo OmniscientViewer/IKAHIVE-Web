@@ -43,7 +43,7 @@ archive() {
   # every second tick.
   if [[ -n "${YOUTUBE_API_KEY:-}" ]] && (( $1 % 2 == 0 )); then
     timeout 60 python api_collect.py --uploads --handles "$FAST_UPLOAD_HANDLES" \
-      --per-channel 5 --budget 4 || echo "::warning::Fast upload check deferred"
+      --per-channel 5 --budget 5 || echo "::warning::Fast upload check deferred"
   fi
   # Fan crews publish their own fancams; the lane reads the two crews waiting
   # longest and refuses live broadcasts and anything cut from one (fan_lane.py).
