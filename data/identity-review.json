@@ -1,7 +1,6 @@
 {
-  "updated_at": "2026-12-30T21:24:13Z",
+  "updated_at": "2026-12-30T21:39:57Z",
   "count": 384,
-  "note": "판단이 확정되지 않아 공개 목록에서 보류. 확인 후 audit_identity.py --restore 로 복원한다.",
   "items": [
     {
       "video_id": "-k5bjuczAak",
@@ -5531,7 +5530,7 @@
       "reason": "이름 단독 언급, 그룹 근거 없음",
       "source": "api",
       "first_seen": "2026-12-29T19:41:21Z",
-      "last_seen": "2026-12-29T19:41:21Z"
+      "last_seen": "2026-12-30T21:39:57Z"
     },
     {
       "video_id": "TtZRJscotCo",

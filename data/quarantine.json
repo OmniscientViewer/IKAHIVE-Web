@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T21:03:56Z",
+  "updated_at": "2026-12-30T21:39:57Z",
   "count": 2703,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
@@ -17215,456 +17215,6 @@
       "held_at": "2026-12-29T19:40:50Z"
     },
     {
-      "video_id": "k3xS6y6zoZA",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 After Movie 公開🎬",
-      "held_at": "2026-12-29T19:40:50Z"
-    },
-    {
-      "video_id": "B4SK5qllBp8",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
-      "held_at": "2026-12-29T19:40:50Z"
-    },
-    {
-      "video_id": "vLjcGfbgrdE",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
-      "held_at": "2026-12-29T19:40:50Z"
-    },
-    {
-      "video_id": "AGp9_BfRJbI",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "🌈 #サマソニ DAY2 終了！",
-      "held_at": "2026-12-29T19:40:50Z"
-    },
-    {
-      "video_id": "MqvWSF3Nt6o",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "🫡 #サマソニ DAY1 終了！",
-      "held_at": "2026-12-29T19:40:50Z"
-    },
-    {
-      "video_id": "9DLI3YgaX68",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from hyde(L’Arc-en-Ciel)⚡️",
-      "held_at": "2026-12-29T19:40:50Z"
-    },
-    {
-      "video_id": "HLqKUaBNa_I",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "#サマソニ 史上初！ ヘッドライナーL’Arc-en-Cielの約2年ぶりの新曲「総天然色」を起用したコラボ映像を公開！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "b9kDgKg6tTw",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "#サマソニ 史上初！ ヘッドライナーL’Arc-en-Cielの約2年ぶりの新曲「総天然色」を起用したコラボ映像を公開！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "Fe0TfV4EJvY",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from FATHER OF PEACE⚡️",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "AuwHKlVvku4",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from 山口一郎(サカナクション)⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "XUqxj5jkba8",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from CARÍN LEÓN⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "ywf-tMO7PFo",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from THE WARNING⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "Vyo-dIwQTgk",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from NECTAR WOODE⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "VUKIUObvmoA",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from PENTATONIX⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "-oT55hwYgEY",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from 羊文学⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "-O-6ihbZrZY",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "【Message from ZEBRAHEAD⚡️】",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "0vtBdCkBc1c",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ第6弾アーティスト発表！ (Osaka)",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "2xH9IfAQN3U",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ第6弾アーティスト発表！ (Tokyo)",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "1NwXAh1oVUY",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ第4弾アーティスト発表！ (Osaka)",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "iPcev3CDMmk",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ第4弾アーティスト発表！ (Tokyo)",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "oiJ2r36xues",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2026 Lineup Announcement",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "5CjJnmFZcwo",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2025 After Movie 公開🎬",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "vhDIGmrWfm4",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ大阪 After Movie DAY2📽️",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "dzzr9ZukNwA",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2025 TOKYO -  DAY2 Recap Movie公開📹",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "Qv2tmLrzknc",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ大阪 After Movie DAY1📽️",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "lHmuCofiAzI",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2025 TOKYO -  DAY1 Recap Movie",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "EXNeDXUO8HM",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SONICMANIA Recap Movie 公開🎥",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "cZdPSFYaXzA",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマーソニック2025 東京会場プレビュー！会場レイアウト変更・おすすめスポット・熱中症対策を徹底解説！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "054hDQcqMCk",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマーソニック2025 大阪会場プレビュー！会場レイアウト変更・おすすめスポット・熱中症対策を徹底解説！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "JnxBenpNIec",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "◤ BABYMONSTER ◢",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "k0J0H_gBZD0",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "#サマソニ 開催迫る🔥",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "yTPa1NHZsQI",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SONICMANIA 2025",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "sLPbtwg5aJ4",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SUMMER SONIC 2025",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "JRPvVdIu3LA",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from CAMILA CABELLO ⚡️ Tokyo ver.",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "HsWz09vRoVI",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from CAMILA CABELLO ⚡️  Osaka ver.",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "u63WXyrOtrE",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "◤ TREASURE ◢",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "sjY1XfZ7FbM",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from  i-dle ✨",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "iydQ5jy3Dyc",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "◢◤30 DAYS TO GO◢◤",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "IxxIbRTun9g",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "◤aespa◢",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "FrBEF-a5gTs",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from THE ROSE ⚡️",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "OqXBErZ_OAI",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "◤ JVKE ◢",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "IZVjjBJ2v34",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "◤ HOT MILK ◢",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "Xxq1lHbQaoM",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "Message from YUNGBLUD⚡️",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "wg1q62eJs5U",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "SONICMANIA Teaser",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "8SZowhsskJ0",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "50 DAYS TO GO⚡️",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "FdkegO3nWVU",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマーソニック、ステージ別に加えて、アーティストの追加発表！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "KEp6v4ZuBfU",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマーソニック、ステージ別に加えて、アーティストの追加発表！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "UhreEXg8WNY",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "抽選特典付🎁オフィシャル先行受付中！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "k2zPE_f0XF4",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ 第５弾アーティスト発表！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
-      "video_id": "xPc22T-PWBM",
-      "reason": "미등록 채널",
-      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
-      "channel": "summer sonic",
-      "source": "api",
-      "title": "サマソニ 第４弾アーティスト発表！",
-      "held_at": "2026-12-29T19:40:51Z"
-    },
-    {
       "video_id": "lOUWcpHlSgE",
       "reason": "미등록 채널",
       "channel_id": "UCIf2wFUTNLRJq4HaMGntKig",
@@ -25430,6 +24980,456 @@
       "source": "api",
       "title": "[4K]아이브 팬콘서트 막콘 직캠 풀버전 IVE FANCAM FULL VER. 260322 IVE 4TH FAN CONCERT 〈DIVE into IVE〉",
       "held_at": "2026-12-30T21:03:56Z"
+    },
+    {
+      "video_id": "k3xS6y6zoZA",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 After Movie 公開🎬",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "B4SK5qllBp8",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "vLjcGfbgrdE",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "AGp9_BfRJbI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "🌈 #サマソニ DAY2 終了！",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "MqvWSF3Nt6o",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "🫡 #サマソニ DAY1 終了！",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "9DLI3YgaX68",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from hyde(L’Arc-en-Ciel)⚡️",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "HLqKUaBNa_I",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "#サマソニ 史上初！ ヘッドライナーL’Arc-en-Cielの約2年ぶりの新曲「総天然色」を起用したコラボ映像を公開！",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "b9kDgKg6tTw",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "#サマソニ 史上初！ ヘッドライナーL’Arc-en-Cielの約2年ぶりの新曲「総天然色」を起用したコラボ映像を公開！",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "Fe0TfV4EJvY",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from FATHER OF PEACE⚡️",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "AuwHKlVvku4",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from 山口一郎(サカナクション)⚡️】",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "XUqxj5jkba8",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from CARÍN LEÓN⚡️】",
+      "held_at": "2026-12-30T21:39:55Z"
+    },
+    {
+      "video_id": "ywf-tMO7PFo",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from THE WARNING⚡️】",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "Vyo-dIwQTgk",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from NECTAR WOODE⚡️】",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "VUKIUObvmoA",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from PENTATONIX⚡️】",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "-oT55hwYgEY",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from 羊文学⚡️】",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "-O-6ihbZrZY",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "【Message from ZEBRAHEAD⚡️】",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "0vtBdCkBc1c",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ第6弾アーティスト発表！ (Osaka)",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "2xH9IfAQN3U",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ第6弾アーティスト発表！ (Tokyo)",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "1NwXAh1oVUY",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ第4弾アーティスト発表！ (Osaka)",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "iPcev3CDMmk",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ第4弾アーティスト発表！ (Tokyo)",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "oiJ2r36xues",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2026 Lineup Announcement",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "5CjJnmFZcwo",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2025 After Movie 公開🎬",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "vhDIGmrWfm4",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ大阪 After Movie DAY2📽️",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "dzzr9ZukNwA",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2025 TOKYO -  DAY2 Recap Movie公開📹",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "Qv2tmLrzknc",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ大阪 After Movie DAY1📽️",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "lHmuCofiAzI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2025 TOKYO -  DAY1 Recap Movie",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "EXNeDXUO8HM",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SONICMANIA Recap Movie 公開🎥",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "cZdPSFYaXzA",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマーソニック2025 東京会場プレビュー！会場レイアウト変更・おすすめスポット・熱中症対策を徹底解説！",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "054hDQcqMCk",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマーソニック2025 大阪会場プレビュー！会場レイアウト変更・おすすめスポット・熱中症対策を徹底解説！",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "JnxBenpNIec",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "◤ BABYMONSTER ◢",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "k0J0H_gBZD0",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "#サマソニ 開催迫る🔥",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "yTPa1NHZsQI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SONICMANIA 2025",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "sLPbtwg5aJ4",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SUMMER SONIC 2025",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "JRPvVdIu3LA",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from CAMILA CABELLO ⚡️ Tokyo ver.",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "HsWz09vRoVI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from CAMILA CABELLO ⚡️  Osaka ver.",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "u63WXyrOtrE",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "◤ TREASURE ◢",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "sjY1XfZ7FbM",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from  i-dle ✨",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "iydQ5jy3Dyc",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "◢◤30 DAYS TO GO◢◤",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "IxxIbRTun9g",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "◤aespa◢",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "FrBEF-a5gTs",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from THE ROSE ⚡️",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "OqXBErZ_OAI",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "◤ JVKE ◢",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "IZVjjBJ2v34",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "◤ HOT MILK ◢",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "Xxq1lHbQaoM",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "Message from YUNGBLUD⚡️",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "wg1q62eJs5U",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "SONICMANIA Teaser",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "8SZowhsskJ0",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "50 DAYS TO GO⚡️",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "FdkegO3nWVU",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマーソニック、ステージ別に加えて、アーティストの追加発表！",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "KEp6v4ZuBfU",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマーソニック、ステージ別に加えて、アーティストの追加発表！",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "UhreEXg8WNY",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "抽選特典付🎁オフィシャル先行受付中！",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "k2zPE_f0XF4",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ 第５弾アーティスト発表！",
+      "held_at": "2026-12-30T21:39:56Z"
+    },
+    {
+      "video_id": "xPc22T-PWBM",
+      "reason": "미등록 채널",
+      "channel_id": "UCCNtZnq27w0vu9S81SZylFg",
+      "channel": "summer sonic",
+      "source": "api",
+      "title": "サマソニ 第４弾アーティスト発表！",
+      "held_at": "2026-12-30T21:39:56Z"
     }
   ]
 }
