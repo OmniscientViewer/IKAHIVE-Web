@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T18:07:58Z",
-  "count": 2636,
+  "updated_at": "2026-12-30T19:39:02Z",
+  "count": 2654,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -38,15 +38,6 @@
       "source": "api",
       "title": "소연 (SOYEON) ‘퇴사할게여 (Narr. 기안84)’ + 'icebluerabbit' Choreography Video (가요대전 Ver.)",
       "held_at": "2026-12-29T12:05:14Z"
-    },
-    {
-      "video_id": "-Ij2_U8nejs",
-      "reason": "미등록 채널",
-      "channel_id": "UC8M7WW4eWmSNJ56QgQ1hi9g",
-      "channel": "Danceology Club",
-      "source": "api",
-      "title": "261224 아이브 원영 Looks Can Kill 직캠#IVE #아이브 #원영 #장원영 #WONYOUNG  #kpop  #fancam #ive  #wonyoung",
-      "held_at": "2026-12-29T06:13:24Z"
     },
     {
       "video_id": "-TN4H62TsW4",
@@ -7742,15 +7733,6 @@
       "held_at": "2026-12-29T12:05:15Z"
     },
     {
-      "video_id": "cNLKm8yn8Gg",
-      "reason": "미등록 채널",
-      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
-      "channel": "~xxkatzeyexx~",
-      "source": "api",
-      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
-      "held_at": "2026-12-29T06:13:24Z"
-    },
-    {
       "video_id": "cOMPp7FiK34",
       "reason": "미등록 채널",
       "channel_id": "UC68jKcmkA9DZc2dlrAlGBig",
@@ -8028,15 +8010,6 @@
       "source": "api",
       "title": "261224 리센느 리브 '퍼팩트맨' (Perfect Man)ㅣRESCENE LIV I 2026 SBS 가요대전",
       "held_at": "2026-12-29T12:05:16Z"
-    },
-    {
-      "video_id": "dtpOdht0JUE",
-      "reason": "미등록 채널",
-      "channel_id": "UCJrtzsKbwUQMj1oSIW903Fw",
-      "channel": "Kドル図鑑",
-      "source": "api",
-      "title": "修正前後で意外と印象が変わるKiiiKiii 404の振付",
-      "held_at": "2026-12-29T06:13:23Z"
     },
     {
       "video_id": "du49r95Kx3o",
@@ -9746,15 +9719,6 @@
       "held_at": "2026-12-29T12:05:15Z"
     },
     {
-      "video_id": "nzPth9euvxg",
-      "reason": "미등록 채널",
-      "channel_id": "UCUr1A-0yY4U3pA7uOpnfS8Q",
-      "channel": "Just Kpop Counts",
-      "source": "api",
-      "title": "[KiiiKiii] LEESOL- Pop Off Pop Off (STAGE MIX) | 키키 이솔 #kiiikiii #leesol #kpop #shorts #viral",
-      "held_at": "2026-12-29T06:13:23Z"
-    },
-    {
       "video_id": "o3TAeOO8UfE",
       "reason": "미등록 채널",
       "channel_id": "UCFPXaXN78sKaDXtBWP9kIpw",
@@ -10316,15 +10280,6 @@
       "source": "api",
       "title": "jiyu during rehearsal #jiyu #kiiikiii #kpop #fancam #idol #performance #rehearsal #ytshorts #trend",
       "held_at": "2026-12-28T04:51:48Z"
-    },
-    {
-      "video_id": "sKCMtkP1t1Y",
-      "reason": "미등록 채널",
-      "channel_id": "UCqgOA524Te2Vwyw1eM2zaOQ",
-      "channel": "kpop music opera",
-      "source": "api",
-      "title": "아이브 DIVE into IVE 직캠 모음",
-      "held_at": "2026-12-29T06:13:24Z"
     },
     {
       "video_id": "sLfmy38rYd4",
@@ -11446,15 +11401,6 @@
       "source": "api",
       "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의친필 사인까지 구독해 주세요 🧸❄️",
       "held_at": "2026-12-28T15:54:08Z"
-    },
-    {
-      "video_id": "yfXVMnsgJow",
-      "reason": "미등록 채널",
-      "channel_id": "UC0qiMFqVFnkqPUWpQX21rnw",
-      "channel": "推しの10秒",
-      "source": "api",
-      "title": "【KiiiKiii】キヤの後ろで表情が忙しいイソル",
-      "held_at": "2026-12-29T06:13:23Z"
     },
     {
       "video_id": "yhdsuJ7Uw_I",
@@ -17845,15 +17791,6 @@
       "held_at": "2026-12-29T19:41:30Z"
     },
     {
-      "video_id": "mUuRW57gphQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCUMhzqhcdRogsyASvZIltbw",
-      "channel": "노올JA_A",
-      "source": "api",
-      "title": "AI가 프레임 단위로 분석한 키키 [404 (New Era)] 칼군무 일치율 #키키 #KiiiKiii #404NewEra #뮤직뱅크 #칼군무 #군무분석 #shorts",
-      "held_at": "2026-12-29T19:41:30Z"
-    },
-    {
       "video_id": "V9hQH3Gj2zI",
       "reason": "미등록 채널",
       "channel_id": "UCE0fOfpDiRcge5j5EBIfH1Q",
@@ -21994,24 +21931,6 @@
       "held_at": "2026-12-30T03:12:24Z"
     },
     {
-      "video_id": "Ez3UnKLn5Y0",
-      "reason": "미등록 채널",
-      "channel_id": "UCMJoZZjpvBq-bq2w2tMVB7g",
-      "channel": "카이",
-      "source": "api",
-      "title": "직캠)​시작부터 미친 비주얼 가요대전 30주년 역시 장원영 #가요대전 #아이브 #장원영 #리즈 #IVE #쇼츠",
-      "held_at": "2026-12-30T03:12:24Z"
-    },
-    {
-      "video_id": "ipTDLbDRsTM",
-      "reason": "미등록 채널",
-      "channel_id": "UCflSqIMLb_a-8TxsxvPctnQ",
-      "channel": "오늘의 짤",
-      "source": "api",
-      "title": "아이브 안유진 엔딩직캠 선생님이 White? #안유진 #아이브 #엔딩직캠 #White #알잘딱깔센",
-      "held_at": "2026-12-30T03:12:24Z"
-    },
-    {
       "video_id": "4uEGqfJ2vbc",
       "reason": "미등록 채널",
       "channel_id": "UCxOmRtNHK-qgOz-qxQEDWLQ",
@@ -22048,30 +21967,12 @@
       "held_at": "2026-12-30T03:12:24Z"
     },
     {
-      "video_id": "X3amfb9Txnw",
-      "reason": "미등록 채널",
-      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
-      "channel": "kirei",
-      "source": "api",
-      "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
-      "held_at": "2026-12-30T03:12:24Z"
-    },
-    {
       "video_id": "C9FIFxDNbuI",
       "reason": "미등록 채널",
       "channel_id": "UCoiDcHG4UKqHLNB6lp0KKIw",
       "channel": "핑쿠",
       "source": "api",
       "title": "[4K] 261224 SBS 가요대전 아이브 장원영 'Looks Can Kill’ 직캠 IVE JANGWONYOUNG Fancam",
-      "held_at": "2026-12-30T03:12:24Z"
-    },
-    {
-      "video_id": "4kr9zPqB3tc",
-      "reason": "미등록 채널",
-      "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
-      "channel": "STAY CAM",
-      "source": "api",
-      "title": "261224 아이브 가을 직캠 (IVE GAEUL FanCam) 'Looks Can Kill' @ SBS 가요대전 #KPOP #アイヴ #KPOP",
       "held_at": "2026-12-30T03:12:24Z"
     },
     {
@@ -24748,15 +24649,6 @@
       "held_at": "2026-12-30T18:07:58Z"
     },
     {
-      "video_id": "wY-F3PcMEoE",
-      "reason": "미등록 채널",
-      "channel_id": "UCadBa0BdclxrgES2HrtTzHw",
-      "channel": "라미",
-      "source": "api",
-      "title": "아이브 장원영 'Looks Can Kill' 직캠 (IVE WONYOUNG FanCam) 261224 가요대전",
-      "held_at": "2026-12-30T18:07:58Z"
-    },
-    {
       "video_id": "f6EGfp2rpRg",
       "reason": "미등록 채널",
       "channel_id": "UCdv2u8ZgCOmb1ZPgbi4iKVw",
@@ -24827,6 +24719,276 @@
       "source": "api",
       "title": "연말 대형 시상식 MC 자리를 장원영이 싹쓸이하는 진짜 이유",
       "held_at": "2026-12-30T18:07:58Z"
+    },
+    {
+      "video_id": "mUuRW57gphQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCUMhzqhcdRogsyASvZIltbw",
+      "channel": "노올JA_A",
+      "source": "api",
+      "title": "AI가 프레임 단위로 분석한 키키 [404 (New Era)] 칼군무 일치율 #키키 #KiiiKiii #404NewEra #뮤직뱅크 #칼군무 #군무분석 #shorts",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "yfXVMnsgJow",
+      "reason": "미등록 채널",
+      "channel_id": "UC0qiMFqVFnkqPUWpQX21rnw",
+      "channel": "推しの10秒",
+      "source": "api",
+      "title": "【KiiiKiii】キヤの後ろで表情が忙しいイソル",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "dtpOdht0JUE",
+      "reason": "미등록 채널",
+      "channel_id": "UCJrtzsKbwUQMj1oSIW903Fw",
+      "channel": "Kドル図鑑",
+      "source": "api",
+      "title": "修正前後で意外と印象が変わるKiiiKiii 404の振付",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "nzPth9euvxg",
+      "reason": "미등록 채널",
+      "channel_id": "UCUr1A-0yY4U3pA7uOpnfS8Q",
+      "channel": "Just Kpop Counts",
+      "source": "api",
+      "title": "[KiiiKiii] LEESOL- Pop Off Pop Off (STAGE MIX) | 키키 이솔 #kiiikiii #leesol #kpop #shorts #viral",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "oITbAazzuMM",
+      "reason": "미등록 채널",
+      "channel_id": "UC8D2hTuw_r_jfv4xLSEYBzQ",
+      "channel": "BOT",
+      "source": "api",
+      "title": "아이브 장원영 직캠 IVE JANGWONYOUNG FANCAM #IVE #JANGWONYOUNG #FANCAM",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "J5oD41Cy2GA",
+      "reason": "미등록 채널",
+      "channel_id": "UCQTSijq3mLqodNBHTJQOdZw",
+      "channel": "CUEcam",
+      "source": "api",
+      "title": "261224 아이브 장원영 'Looks Can Kill' 직캠",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "9MWmJP3YaZI",
+      "reason": "미등록 채널",
+      "channel_id": "UCT_nvzx_Mo1SCfIArccCcqg",
+      "channel": "Goofy Intelligence",
+      "source": "api",
+      "title": "MBC 歌謠大祭典 12/31 自製預告 張員瑛 KARINA 雪允 YUNA MBC 가요대제전 #Shorts",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "PYBci1-2xE0",
+      "reason": "미등록 채널",
+      "channel_id": "UCu65v97FzH6d9yqP2WihGnw",
+      "channel": "드라마레시피",
+      "source": "api",
+      "title": "무대 중 벨트 풀려버렸다가 끝까지 안무해 난리난 장원영 #아이브 #장원영 #원영 #무대사고 #프로미 #직캠 #아이돌 #쇼츠 #IVE #JANGWONYOUNG #WONYOUNG",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "m6Upr91Lzt4",
+      "reason": "미등록 채널",
+      "channel_id": "UCky-ihjHxJ4SCM8GhRp3nwA",
+      "channel": "엔딩크레딧",
+      "source": "api",
+      "title": "생방 중 바지 체인 걸렸다가 웃으면서 풀어 난리난 장원영 #아이브 #장원영 #이서 #안유진 #가을 #레이 #리즈 #무대사고 #프로미 #직캠 #아이돌 #쇼츠 #IVE",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "QfMUe7Vkx2s",
+      "reason": "미등록 채널",
+      "channel_id": "UChWMX6ijklRnK7E_WiV3tDQ",
+      "channel": "여운줍",
+      "source": "api",
+      "title": "안유진한테 흰 베레모 씌울 생각 누가 했냐..",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "YAdBDCBzyFY",
+      "reason": "미등록 채널",
+      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+      "channel": "어쩐지 아이돌",
+      "source": "api",
+      "title": "귀신보다 폭죽이 더 무섭다는 리즈가 무대에서 버티는 방법 #아이브 #리즈 #레이 #직캠",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "OPy6--FSaiQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCu65v97FzH6d9yqP2WihGnw",
+      "channel": "드라마레시피",
+      "source": "api",
+      "title": "데뷔 초부터 착장 바뀔 때마다 해외에서 포착된 아이브 레전드 #아이브 #장원영 #레이 #가을 #안유진 #리즈 #이서 #러브다이브 #직캠 #의상 #아이돌 #쇼츠 #IVE",
+      "held_at": "2026-12-30T19:39:01Z"
+    },
+    {
+      "video_id": "-H-0o1CAoP8",
+      "reason": "미등록 채널",
+      "channel_id": "UC8D2hTuw_r_jfv4xLSEYBzQ",
+      "channel": "BOT",
+      "source": "api",
+      "title": "아이브 장원영 직캠 IVE JANGWONYOUNG FANCAM #IVE #JANGWONYOUNG #FANCAM",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "fCfUbcRBDqA",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+      "channel": "RARP",
+      "source": "api",
+      "title": "261224 하츠투하츠 이안 'RUDE!' 직캠",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "rKDobtA6CSA",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+      "channel": "하츄몽",
+      "source": "api",
+      "title": "하츠투하츠 직캠, 엠카 2위 지우의 다음 날 순위는? | Hearts2Hearts STYLE – Ian vs. Jiwoo",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "IWaexe3snhs",
+      "reason": "미등록 채널",
+      "channel_id": "UCnjYvI_SZL8YcH4xfuqLxeg",
+      "channel": "피클쥬스",
+      "source": "api",
+      "title": "2026년을 찢어버린 레전드 올해의 아이돌 직캠 TOP 5",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "QxuiRhpgixc",
+      "reason": "미등록 채널",
+      "channel_id": "UCwSPTkL9TdkDHTlvEXqYWsw",
+      "channel": "보컬데이트 Vocal Date",
+      "source": "api",
+      "title": "원영이 직캠 보다가 꼬리에 입덕함",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "XkFzXmGnN-s",
+      "reason": "미등록 채널",
+      "channel_id": "UC8OUmc6xzlUArF97UKN1Ceg",
+      "channel": "인피니티 비트 & INFINITY BEAT",
+      "source": "api",
+      "title": "IVE - I AM | SoWhatt 여영📍 신촌명물쉼터💃 Dancer :  여영 @arimi._.uu",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "Ez3UnKLn5Y0",
+      "reason": "미등록 채널",
+      "channel_id": "UCMJoZZjpvBq-bq2w2tMVB7g",
+      "channel": "카이",
+      "source": "api",
+      "title": "직캠)​시작부터 미친 비주얼 가요대전 30주년 역시 장원영 #가요대전 #아이브 #장원영 #리즈 #IVE #쇼츠",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "X3amfb9Txnw",
+      "reason": "미등록 채널",
+      "channel_id": "UC9tLMDSivCLB8SgNW0bKX0g",
+      "channel": "kirei",
+      "source": "api",
+      "title": "261224 가요대전 IVE REI 아이브 레이 직캠 - 'Girls Girls Girls'",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "4kr9zPqB3tc",
+      "reason": "미등록 채널",
+      "channel_id": "UC9bwH0lZma9gLZjCxVDt3Bg",
+      "channel": "STAY CAM",
+      "source": "api",
+      "title": "261224 아이브 가을 직캠 (IVE GAEUL FanCam) 'Looks Can Kill' @ SBS 가요대전 #KPOP #アイヴ #KPOP",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "wY-F3PcMEoE",
+      "reason": "미등록 채널",
+      "channel_id": "UCadBa0BdclxrgES2HrtTzHw",
+      "channel": "라미",
+      "source": "api",
+      "title": "아이브 장원영 'Looks Can Kill' 직캠 (IVE WONYOUNG FanCam) 261224 가요대전",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "-Ij2_U8nejs",
+      "reason": "미등록 채널",
+      "channel_id": "UC8M7WW4eWmSNJ56QgQ1hi9g",
+      "channel": "Danceology Club",
+      "source": "api",
+      "title": "261224 아이브 원영 Looks Can Kill 직캠#IVE #아이브 #원영 #장원영 #WONYOUNG  #kpop  #fancam #ive  #wonyoung",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "qcHWezXCI3w",
+      "reason": "미등록 채널",
+      "channel_id": "UCCK_ZvQ7E_K4SCBNKLM2oRw",
+      "channel": "리센느지만괜찮아",
+      "source": "api",
+      "title": "[리센느] 가요대전 본방 풀샷과 4K 직캠 각도 차이 비교",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "O4NH9dm5DcE",
+      "reason": "미등록 채널",
+      "channel_id": "UCQQJaKpsY53y3TIGZCgTWPQ",
+      "channel": "코세네 KOSENE",
+      "source": "api",
+      "title": "보너스 직캠 01 르세라핌 261005",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "ipTDLbDRsTM",
+      "reason": "미등록 채널",
+      "channel_id": "UCflSqIMLb_a-8TxsxvPctnQ",
+      "channel": "오늘의 짤",
+      "source": "api",
+      "title": "아이브 안유진 엔딩직캠 선생님이 White? #안유진 #아이브 #엔딩직캠 #White #알잘딱깔센",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "sKCMtkP1t1Y",
+      "reason": "미등록 채널",
+      "channel_id": "UCqgOA524Te2Vwyw1eM2zaOQ",
+      "channel": "kpop music opera",
+      "source": "api",
+      "title": "아이브 DIVE into IVE 직캠 모음",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "oZnhqq2JxDM",
+      "reason": "미등록 채널",
+      "channel_id": "UCULkf4gj0EuIRLvmjgzPPVA",
+      "channel": "Renoir",
+      "source": "api",
+      "title": "261224 하츠투하츠 이안 (Hearts2Hearts IAN) '으르렁 (Growl)' 직캠 @2026 가요대전 30th",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "cNLKm8yn8Gg",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-30T19:39:02Z"
+    },
+    {
+      "video_id": "zjB0VIJ6vyI",
+      "reason": "미등록 채널",
+      "channel_id": "UCoWNpQWmU3o-Zd5IWpowVPg",
+      "channel": "~xxkatzeyexx~",
+      "source": "api",
+      "title": "아이브 리즈 직캠 ❤️ LooksCanKill #IVE #LooksCanKill #Liz #fancam #trending #shorts #viral #blowthisupp",
+      "held_at": "2026-12-30T19:39:02Z"
     }
   ]
 }
