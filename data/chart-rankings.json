@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-31T02:47:34+09:00",
+  "updated_at": "2026-12-31T03:55:09+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-31T02:47:31+09:00",
+      "updated_at": "2026-12-31T03:55:05+09:00",
       "entries": [
         {
           "rank": 17,
@@ -73,17 +73,17 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-31T02:47:32+09:00",
+      "updated_at": "2026-12-31T03:55:06+09:00",
       "entries": [
         {
           "rank": 41,
-          "change": "down",
-          "delta": 9,
+          "change": "same",
+          "delta": 0,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 32,
+          "previous_rank": 41,
           "history": [
             29,
             29,
@@ -94,13 +94,13 @@
         },
         {
           "rank": 75,
-          "change": "down",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 74,
+          "previous_rank": 75,
           "history": [
             74,
             74,
@@ -144,7 +144,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-31T02:47:32+09:00",
+      "updated_at": "2026-12-31T03:55:07+09:00",
       "entries": [
         {
           "rank": 25,
@@ -211,7 +211,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-31T02:47:33+09:00",
+      "updated_at": "2026-12-31T03:55:08+09:00",
       "entries": [
         {
           "rank": 20,
@@ -262,7 +262,7 @@
       "id": "bugs",
       "name": "Bugs",
       "source": "https://music.bugs.co.kr/chart",
-      "updated_at": "2026-12-31T01:51:56+09:00",
+      "updated_at": "2026-12-31T03:55:09+09:00",
       "entries": [
         {
           "rank": 21,
