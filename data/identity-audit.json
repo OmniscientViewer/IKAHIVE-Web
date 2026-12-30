@@ -1,300 +1,127 @@
 {
-  "generated_at": "2026-12-25T20:12:52Z",
+  "generated_at": "2026-12-30T21:24:13Z",
   "totals": {
-    "scanned": 6186,
-    "verified": 6182,
-    "verified_strong": 6182,
+    "scanned": 19057,
+    "verified": 19056,
+    "verified_strong": 19056,
     "verified_by_name": 0,
-    "member_tags_corrected": 33,
+    "member_tags_corrected": 275,
     "categories_corrected": 0,
     "pending": 0,
-    "rejected": 4
+    "rejected": 1
   },
   "by_source": {
     "contents": {
-      "verified": 5918,
+      "verified": 18787,
       "pending": 0,
-      "rejected": 4
+      "rejected": 1
     },
     "berriz": {
-      "verified": 160,
+      "verified": 164,
       "pending": 0,
       "rejected": 0
     },
     "youtube_live": {
-      "verified": 104,
+      "verified": 105,
       "pending": 0,
       "rejected": 0
     }
   },
   "by_group": {
-    "IVE, KiiiKiii": 29,
-    "IVE": 4851,
-    "KiiiKiii, IVE": 2,
-    "KiiiKiii": 1304
+    "IVE": 15505,
+    "KiiiKiii": 3351,
+    "KiiiKiii, IVE": 97,
+    "IVE, KiiiKiii": 104
   },
   "by_member": {
     "가을": {
-      "REJECTED": 1,
-      "VERIFIED": 1852
+      "VERIFIED": 4650
     },
     "레이": {
-      "REJECTED": 1,
-      "VERIFIED": 1902
+      "VERIFIED": 5258
     },
     "리즈": {
-      "REJECTED": 1,
-      "VERIFIED": 1909
+      "VERIFIED": 5261
     },
     "수이": {
-      "VERIFIED": 743
+      "VERIFIED": 1440
     },
     "안유진": {
-      "REJECTED": 1,
-      "VERIFIED": 2583
+      "VERIFIED": 5897
     },
     "이서": {
-      "REJECTED": 1,
-      "VERIFIED": 1853
+      "VERIFIED": 4401,
+      "REJECTED": 1
     },
     "이솔": {
-      "VERIFIED": 737
+      "VERIFIED": 1400
     },
     "장원영": {
-      "REJECTED": 1,
-      "VERIFIED": 2292
+      "VERIFIED": 5876
     },
     "지유": {
-      "VERIFIED": 735
+      "VERIFIED": 1479
     },
     "키야": {
-      "VERIFIED": 746
+      "VERIFIED": 1467
     },
     "하음": {
-      "VERIFIED": 740
+      "VERIFIED": 1434
     }
   },
   "rejected": [
     {
-      "video_id": "0OliiOgXlJI",
+      "video_id": "_Ro5CH3cdGM",
       "source": "contents",
       "status": "REJECTED",
-      "reason": "다른 아티스트 언급(몬스타엑스), 그룹 근거 없음",
-      "stored_group": "IVE, KiiiKiii",
-      "stored_member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
-      "channel": "STARSHIP",
-      "date": "2022-10-24",
-      "title": "KIHYUN 기현 'Youth' MV",
+      "reason": "다른 인물·단어로 판독(이서진, 이서진이)",
+      "stored_group": "IVE",
+      "stored_member": "이서",
+      "channel": "PICKCON / 픽콘",
+      "date": "2026-11-26",
+      "title": "이서진 한지민, 20년 찐친의 티격태격｜'그냥 사람 친구' 제작발표회 Lee Seo-jin Han Ji-min",
       "signals": {
         "title_groups": [],
         "tag_groups": [],
         "description_groups": [],
         "channel_group": null,
         "channel_member": null,
-        "broadcaster": false,
-        "hashtags": [
-          "#MONSTAX",
-          "#몬스타엑스",
-          "#KIHYUN",
-          "#기현",
-          "#MONBEBE"
-        ],
-        "member_mentions": [],
-        "dual_script": [],
-        "strong_members": [],
-        "blocked_readings": []
-      },
-      "decided_at": "2026-12-25T20:12:50Z",
-      "note": "IVE·KiiiKiii 관련 근거가 확인되지 않아 공개 목록에서 제외. 영상 ID와 판정 근거는 data/identity-excluded.json 에 보존.",
-      "record": {
-        "date": "2022-10-24",
-        "published_at": "2022-10-24T09:00:01Z",
-        "title": "KIHYUN 기현 'Youth' MV",
-        "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
-        "group": "IVE, KiiiKiii",
-        "category": "STARSHIP",
-        "channel": "STARSHIP",
-        "video_id": "0OliiOgXlJI",
-        "channel_id": "UCYDmx2Sfpnaxg488yBpZIGg",
-        "duration": 181,
-        "thumbnail_url": "https://i.ytimg.com/vi/0OliiOgXlJI/hqdefault.jpg",
-        "description": "▶More information\nMONSTA X Official Fan cafe : http://cafe.daum.net/monsta-x\nMONSTA X Official Twitter : http://www.twitter.com/OfficialMonstaX\nMONSTA X Official Facebook : http://www.facebook.com/OfficialMonstaX\nMONSTA X Official Instagram : https://www.instagram.com/official_monsta_x\nMONSTA X Official Weibo : http://www.weibo.com/monstax\n\n#MONSTAX #몬스타엑스 #KIHYUN #기현 #MONBEBE",
-        "description_hashtags": [
-          "#MONSTAX",
-          "#몬스타엑스",
-          "#KIHYUN",
-          "#기현",
-          "#MONBEBE"
-        ],
-        "playable": true,
-        "duration_state": "verified",
-        "duration_source": "youtube-data-api",
-        "duration_verified_at": "2026-12-25T19:42:58Z",
-        "bucket": "MV",
-        "shorts": false,
-        "url": "https://www.youtube.com/watch?v=0OliiOgXlJI"
-      }
-    },
-    {
-      "video_id": "FZ9lJ5ctd0s",
-      "source": "contents",
-      "status": "REJECTED",
-      "reason": "다른 아티스트 언급(몬스타엑스), 그룹 근거 없음",
-      "stored_group": "IVE, KiiiKiii",
-      "stored_member": null,
-      "channel": "STARSHIP",
-      "date": "2015-10-01",
-      "title": "[Special Clip] 몬스타엑스 (MONSTAX) - 히어로 (HERO) Rooftop Ver.",
-      "signals": {
-        "title_groups": [],
-        "tag_groups": [],
-        "description_groups": [],
-        "channel_group": null,
-        "channel_member": null,
-        "broadcaster": false,
+        "broadcaster": true,
         "hashtags": [],
         "member_mentions": [],
         "dual_script": [],
         "strong_members": [],
-        "blocked_readings": []
+        "blocked_readings": [
+          "이서진",
+          "이서진이"
+        ]
       },
-      "decided_at": "2026-12-25T20:12:50Z",
+      "decided_at": "2026-12-30T21:24:11Z",
       "note": "IVE·KiiiKiii 관련 근거가 확인되지 않아 공개 목록에서 제외. 영상 ID와 판정 근거는 data/identity-excluded.json 에 보존.",
       "record": {
-        "date": "2015-10-01",
-        "published_at": "2015-10-01T13:00:00Z",
-        "title": "[Special Clip] 몬스타엑스 (MONSTAX) - 히어로 (HERO) Rooftop Ver.",
-        "member": null,
-        "group": "IVE, KiiiKiii",
-        "category": "STARSHIP",
-        "channel": "STARSHIP",
-        "video_id": "FZ9lJ5ctd0s",
-        "channel_id": "UCYDmx2Sfpnaxg488yBpZIGg",
-        "duration": 255,
-        "thumbnail_url": "https://i.ytimg.com/vi/FZ9lJ5ctd0s/hqdefault.jpg",
-        "description": "▶ itunes Download\nhttps://itunes.apple.com/us/album/rush-ep/id1037729530\n\n▶ More about MONSTA X\nFacebook MONSTA X : https://www.facebook.com/OfficialMonstaX\nOfficial Twitter : https://twitter.com/officialmonstax\nOfficial FANCAFE: http://cafe.daum.net/monsta-x\nOfficial Instagram : https://instagram.com/official_monsta_x/\nOfficial WEIBO : http://weibo.com/monstax",
+        "date": "2026-11-26",
+        "published_at": "2026-11-26T07:55:14Z",
+        "title": "이서진 한지민, 20년 찐친의 티격태격｜'그냥 사람 친구' 제작발표회 Lee Seo-jin Han Ji-min",
+        "member": "이서",
+        "group": "IVE",
+        "category": "PICKCON / 픽콘",
+        "channel": "PICKCON / 픽콘",
+        "video_id": "_Ro5CH3cdGM",
+        "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+        "source_kind": "external",
+        "duration": 501,
+        "thumbnail_url": "https://i.ytimg.com/vi/_Ro5CH3cdGM/hqdefault.jpg",
+        "description": "00:00 오프닝\n00:09 14년 차 짐꾼, 드디어 해방\n01:00 팀장 한지민 vs '나 때는' 이서진\n02:21 밤티가 무슨 뜻?\n03:26 이서진이 본 한지민\n05:06 한지민이 본 이서진\n07:10 마지막 인사",
+        "description_state": "verified",
+        "description_source": "youtube-data-api",
         "description_hashtags": [],
         "playable": true,
         "duration_state": "verified",
         "duration_source": "youtube-data-api",
-        "duration_verified_at": "2026-12-25T19:43:02Z",
-        "bucket": "Original Contents",
-        "shorts": false,
-        "url": "https://www.youtube.com/watch?v=FZ9lJ5ctd0s"
-      }
-    },
-    {
-      "video_id": "KA-ccrefICc",
-      "source": "contents",
-      "status": "REJECTED",
-      "reason": "다른 아티스트 언급(몬스타엑스), 그룹 근거 없음",
-      "stored_group": "IVE, KiiiKiii",
-      "stored_member": null,
-      "channel": "STARSHIP",
-      "date": "2016-12-04",
-      "title": "[몬채널][S] 몬스타엑스 (MONSTA X) - 하얀소녀 (White Love) Special Clip",
-      "signals": {
-        "title_groups": [],
-        "tag_groups": [],
-        "description_groups": [],
-        "channel_group": null,
-        "channel_member": null,
-        "broadcaster": false,
-        "hashtags": [],
-        "member_mentions": [],
-        "dual_script": [],
-        "strong_members": [],
-        "blocked_readings": []
-      },
-      "decided_at": "2026-12-25T20:12:50Z",
-      "note": "IVE·KiiiKiii 관련 근거가 확인되지 않아 공개 목록에서 제외. 영상 ID와 판정 근거는 data/identity-excluded.json 에 보존.",
-      "record": {
-        "date": "2016-12-04",
-        "published_at": "2016-12-04T13:00:01Z",
-        "title": "[몬채널][S] 몬스타엑스 (MONSTA X) - 하얀소녀 (White Love) Special Clip",
-        "member": null,
-        "group": "IVE, KiiiKiii",
-        "category": "STARSHIP",
-        "channel": "STARSHIP",
-        "video_id": "KA-ccrefICc",
-        "channel_id": "UCYDmx2Sfpnaxg488yBpZIGg",
-        "duration": 234,
-        "thumbnail_url": "https://i.ytimg.com/vi/KA-ccrefICc/hqdefault.jpg",
-        "description": "[몬채널][S] 몬스타엑스 (MONSTA X) - 하얀소녀 (White Love) Special Clip\n\n▶More information\nMONSTA X Official Fan cafe : http://cafe.daum.net/monsta-x\nMONSTA X Official Twitter : http://www.twitter.com/OfficialMonstaX\nMONSTA X Official Weibo : http://www.weibo.com/monstax\nMONSTA X Official Facebook : http://www.facebook.com/OfficialMonstaX",
-        "description_hashtags": [],
-        "playable": true,
-        "duration_state": "verified",
-        "duration_source": "youtube-data-api",
-        "duration_verified_at": "2026-12-25T19:43:03Z",
-        "bucket": "Original Contents",
-        "shorts": false,
-        "url": "https://www.youtube.com/watch?v=KA-ccrefICc"
-      }
-    },
-    {
-      "video_id": "LaoWJQxY0Pw",
-      "source": "contents",
-      "status": "REJECTED",
-      "reason": "다른 아티스트 언급(엔하이픈), 그룹 근거 없음",
-      "stored_group": "KiiiKiii",
-      "stored_member": null,
-      "channel": "키키",
-      "date": "2024-11-21",
-      "title": "[엔하이픈] 니키의 덮머…사실 넘 보고싶었어요",
-      "signals": {
-        "title_groups": [],
-        "tag_groups": [],
-        "description_groups": [],
-        "channel_group": null,
-        "channel_member": null,
-        "broadcaster": false,
-        "hashtags": [
-          "#엔하이픈",
-          "#니키",
-          "#엔하이픈_니키",
-          "#ENHYPEN",
-          "#NI_KI",
-          "#ENHYPEN_NI_KI",
-          "#ニキ",
-          "#weverselive"
-        ],
-        "member_mentions": [],
-        "dual_script": [],
-        "strong_members": [],
-        "blocked_readings": []
-      },
-      "decided_at": "2026-12-25T20:12:50Z",
-      "note": "IVE·KiiiKiii 관련 근거가 확인되지 않아 공개 목록에서 제외. 영상 ID와 판정 근거는 data/identity-excluded.json 에 보존.",
-      "record": {
-        "date": "2024-11-21",
-        "published_at": "2024-11-20T16:05:06Z",
-        "title": "[엔하이픈] 니키의 덮머…사실 넘 보고싶었어요",
-        "member": null,
-        "group": "KiiiKiii",
-        "category": "키키",
-        "channel": "키키",
-        "video_id": "LaoWJQxY0Pw",
-        "channel_id": "UC-FGLINXLREbJ05i8Ge0B0g",
-        "duration": 542,
-        "thumbnail_url": "https://i.ytimg.com/vi/LaoWJQxY0Pw/hqdefault.jpg",
-        "description": "241117 … 위버스 라이브\n\nhttps://weverse.io/enhypen/live/3-185465054?hl=ko\n\n#엔하이픈 #니키 #엔하이픈_니키 #ENHYPEN #NI_KI #ENHYPEN_NI_KI #ニキ #weverselive",
-        "description_hashtags": [
-          "#엔하이픈",
-          "#니키",
-          "#엔하이픈_니키",
-          "#ENHYPEN",
-          "#NI_KI",
-          "#ENHYPEN_NI_KI",
-          "#ニキ",
-          "#weverselive"
-        ],
-        "playable": true,
-        "duration_state": "verified",
-        "duration_source": "youtube-data-api",
-        "duration_verified_at": "2026-12-25T19:43:04Z",
+        "duration_verified_at": "2026-12-30T20:02:42Z",
         "bucket": "Variety",
         "shorts": false,
-        "url": "https://www.youtube.com/watch?v=LaoWJQxY0Pw"
+        "url": "https://www.youtube.com/watch?v=_Ro5CH3cdGM"
       }
     }
   ],

@@ -1,0 +1,89 @@
+name: 30-day rotating audit
+
+# Once a day, read one sixth of the roster several pages deep. Four pages reach
+# the last 30 days for a normal publisher, so the whole roster is audited over
+# the last month inside a week without draining the daily quota. Shares the
+# update-videos concurrency group with the other archive writers.
+on:
+  schedule:
+    - cron: "37 20 * * *"
+  workflow_dispatch:
+    inputs:
+      index:
+        description: "Slice index (default: day of year)"
+        required: false
+        type: string
+        default: ""
+      of:
+        description: "Number of daily slices"
+        required: false
+        type: string
+        default: "6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the daily quota plan still fits the free tier
+        run: python quota_plan.py --check
+
+      - name: Choose today's slice of the roster
+        id: slice
+        run: |
+          args=(--of "${{ inputs.of || '6' }}")
+          if [ -n "${{ inputs.index }}" ]; then args+=(--index "${{ inputs.index }}"); fi
+          handles=$(python scripts/audit_rotation_slice.py "${args[@]}")
+          echo "handles=$handles" >> "$GITHUB_OUTPUT"
+          echo "channels=$(printf '%s' "$handles" | tr ',' '\n' | grep -c .)" >> "$GITHUB_OUTPUT"
+
+      - name: Read the slice four pages deep (about the last 30 days)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python api_collect.py --uploads \
+            --handles "${{ steps.slice.outputs.handles }}" \
+            --per-channel 200 --budget 50
+
+      - name: Keep one date rule and one hashtag field
+        run: |
+          python scripts/unify_dates.py --apply
+          python scripts/backfill_description_hashtags.py --apply
+          python scripts/duplicate_report.py --apply
+          python shorts_original.py --apply
+          python unified.py
+
+      - name: Commit and push if archive files changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/refresh_uploader_map.py
+          git add contents.json videos.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json data/on-air.json
+          if git diff --cached --quiet; then
+            echo "No 30-day-audit change."
+            exit 0
+          fi
+          git commit -m "Audit one rotating slice of the roster against the last 30 days"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1
+
+      - name: Publish verified data independently of web build
+        if: github.ref == 'refs/heads/main'
+        run: bash scripts/publish_content_feed.sh

@@ -43,6 +43,12 @@ class MemberBoundaryTest(unittest.TestCase):
         # still a mention; only the 이서진 reading is dropped.
         self.assertEqual(extract_members("이서진과 이서가 함께"), ["이서"])
 
+    def test_a_hyphenated_english_name_is_not_a_member(self):
+        # Lee Seo-jin (배우 이서진) is not LEESEO: the hyphen continues a name.
+        for text in ("Lee Seo-jin Han Ji-min", "Lee Seo-jin", "LEE SEO-JIN"):
+            self.assertEqual(extract_members(text), [], text)
+        self.assertEqual(extract_members("LEE SEO x 이서"), ["이서"])
+
     def test_everyday_words_are_not_members(self):
         for text in ("가을비 오는 날", "레이저 포인터", "플레이리스트", "리즈시절", "이서연의 노래"):
             self.assertEqual(extract_members(text), [], text)

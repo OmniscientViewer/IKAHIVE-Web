@@ -90,10 +90,12 @@ UNIT_ALIASES: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 _KOREAN_PATTERN = re.compile("|".join(sorted(MEMBER_GROUP, key=len, reverse=True)))
+# A hyphen followed by a letter means a compound given name (Lee Seo-jin), not
+# the member's alias, so the trailing boundary also refuses that shape.
 _ENGLISH_PATTERN = re.compile(
     r"(?<![A-Za-z])("
     + "|".join(re.escape(alias) for alias, _ in sorted(ENGLISH_ALIASES, key=lambda item: len(item[0]), reverse=True))
-    + r")(?![A-Za-z])",
+    + r")(?![A-Za-z]|-[A-Za-z])",
     re.IGNORECASE,
 )
 _ALIAS_TO_MEMBER = {alias.upper(): member for alias, member in ENGLISH_ALIASES}

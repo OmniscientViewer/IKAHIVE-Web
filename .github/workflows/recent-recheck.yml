@@ -1,0 +1,66 @@
+name: Recent 24h recheck
+
+# Hourly, page one of every official and reviewed external channel. This is the
+# exact "recent 24 hours" recheck: the uploads playlist is authoritative, so a
+# video the RSS feed or a search query missed is still found here. It shares the
+# update-videos concurrency group so two writers never touch the archive at once.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the daily quota plan still fits the free tier
+        run: python quota_plan.py --check
+
+      - name: Read page one of every official and external channel
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python api_collect.py --uploads --pool all --per-channel 5 --budget 50
+
+      - name: Keep one date rule and one hashtag field
+        run: |
+          python scripts/unify_dates.py --apply
+          python scripts/backfill_description_hashtags.py --apply
+          python scripts/duplicate_report.py --apply
+          python shorts_original.py --apply
+          python unified.py
+
+      - name: Commit and push if archive files changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/refresh_uploader_map.py
+          git add contents.json videos.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json data/on-air.json
+          if git diff --cached --quiet; then
+            echo "No recent-upload change."
+            exit 0
+          fi
+          git commit -m "Recheck the recent uploads of every channel"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after three attempts."
+          exit 1
+
+      - name: Publish verified data independently of web build
+        if: github.ref == 'refs/heads/main'
+        run: bash scripts/publish_content_feed.sh
