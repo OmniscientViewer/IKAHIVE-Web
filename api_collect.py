@@ -281,6 +281,15 @@ class Collector:
         outcomes: dict[str, str] = {}
         pending = list(handles)
         while pending:
+            # Keep one unit for the videos.list call that turns the candidates
+            # into rows. Without this the hourly recheck spent its whole budget
+            # on channel reads and published nothing it found.
+            head = registry.get(pending[0]) or {}
+            if self.client.remaining < (1 if head.get("uploads") else 2) + 1:
+                print("budget stop in uploads: keeping 1 unit for details")
+                for rest in pending:
+                    outcomes[rest] = "budget"
+                break
             handle = pending.pop(0)
             entry = registry.get(handle) or {}
             playlist = entry.get("uploads")

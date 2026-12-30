@@ -385,3 +385,34 @@ class DurationProvenanceTest(CollectorTestCase):
         record = api_collect.build_api_record(
             video_item("I0jBR1dg2AY", title="안유진 - 화이트", duration="P0D"))
         self.assertIsNone(record)
+
+
+class MeteredClient(FakeClient):
+    """A client where each uploads-playlist read costs one unit."""
+
+    def playlist_items(self, playlist_id, max_results=50, page_token=None):
+        self.used += 1
+        self.calls += 1
+        return {"items": self.upload_items}
+
+
+class UploadsReserveTest(CollectorTestCase):
+    def test_the_sweep_keeps_one_unit_for_the_details_call(self):
+        handles = [f"@crew{i}" for i in range(5)]
+        self.paths["CHANNELS_PATH"].write_text(
+            json.dumps({h: {"uploads": "UU" + "b" * 22} for h in handles}), encoding="utf-8")
+        client = MeteredClient(budget=5)
+        collector = api_collect.Collector(client, dry_run=True)
+        outcomes = collector.channel_uploads(handles, per_channel=1)
+        self.assertGreaterEqual(client.remaining, 1)
+        self.assertEqual(sum(1 for value in outcomes.values() if value == "checked"), 4)
+
+    def test_a_cached_channel_does_not_need_the_resolution_unit(self):
+        handles = ["@cached"]
+        self.paths["CHANNELS_PATH"].write_text(
+            json.dumps({"@cached": {"uploads": "UU" + "c" * 22}}), encoding="utf-8")
+        client = MeteredClient(budget=2)
+        collector = api_collect.Collector(client, dry_run=True)
+        outcomes = collector.channel_uploads(handles, per_channel=1)
+        self.assertEqual(outcomes, {"@cached": "checked"})
+        self.assertEqual(client.remaining, 1)
