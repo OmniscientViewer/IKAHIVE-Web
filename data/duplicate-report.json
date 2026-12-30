@@ -1,6 +1,166 @@
 {
  "strict_groups": [
   {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #ATEEZ #YUNHO",
+   "duration": 21,
+   "ids": [
+    "0i_sC97puvg",
+    "BQZpqAUr-c4",
+    "olqKbkefjnM"
+   ],
+   "dates": [
+    "2026-08-29",
+    "2026-08-29",
+    "2026-08-30"
+   ],
+   "canonical": "0i_sC97puvg"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "I DO ME 🍀 with #HYEONGJUN #TAEYOUNG #KiiiKiii #키키 #LEESOL #이솔 #HAUM #하음 #IDoMe",
+   "duration": 33,
+   "ids": [
+    "BX__MTRQBoU",
+    "6afWuvyLGpc",
+    "AlHU59ndv3Y"
+   ],
+   "dates": [
+    "2025-02-26",
+    "2025-03-04",
+    "2025-06-17"
+   ],
+   "canonical": "BX__MTRQBoU"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #HANRORO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 21,
+   "ids": [
+    "9nXSBZPjbeo",
+    "FW-KNUOueX4",
+    "A2FmNQPSl1w"
+   ],
+   "dates": [
+    "2026-01-22",
+    "2026-01-23",
+    "2026-02-11"
+   ],
+   "canonical": "9nXSBZPjbeo"
+  },
+  {
+   "channel": "ive",
+   "title": "#BaddieChallenge #MONSTA_X #SHOWNU #HYUNGWON 🐱 #Baddie #IVE #아이브 #ANYUJIN #LIZ #MONSTAX #Shorts",
+   "duration": 26,
+   "ids": [
+    "09C5rF4ZlPY",
+    "0s8_afbgbc0"
+   ],
+   "dates": [
+    "2023-10-24",
+    "2023-12-04"
+   ],
+   "canonical": "09C5rF4ZlPY"
+  },
+  {
+   "channel": "ive",
+   "title": "Looks Can Kill ✨ w/ #BANGJEEMIN #izna #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+   "duration": 20,
+   "ids": [
+    "0nqIlfokf5I",
+    "sX1wo_hxdps"
+   ],
+   "dates": [
+    "2026-10-22",
+    "2026-12-15"
+   ],
+   "canonical": "0nqIlfokf5I"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #GenG #Chovy #Ruler #KiiiKiii #키키 #JIYU #지유 #LEESOL #이솔 #404_NewEra #404_뉴에라",
+   "duration": 22,
+   "ids": [
+    "Di390U-LEaY",
+    "17NzSZOiaqc"
+   ],
+   "dates": [
+    "2026-10-15",
+    "2026-10-29"
+   ],
+   "canonical": "Di390U-LEaY"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #TWS #JIHOON #KiiiKiii #키키 #LEESOL #이솔 #404_NewEra #404_뉴에라",
+   "duration": 24,
+   "ids": [
+    "3-TAOzX09Bg",
+    "zjPpWlTU8gw"
+   ],
+   "dates": [
+    "2026-02-13",
+    "2026-02-15"
+   ],
+   "canonical": "3-TAOzX09Bg"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "DANCING ALONE💃 with #VIVIZ #EUNHA #KiiiKiii #키키 #JIYU #지유 #DANCING_ALONE",
+   "duration": 30,
+   "ids": [
+    "8dd7V-YzgXY",
+    "51sg3qdsoQ4"
+   ],
+   "dates": [
+    "2025-08-09",
+    "2025-08-23"
+   ],
+   "canonical": "8dd7V-YzgXY"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #AEN #KAIRA",
+   "duration": 22,
+   "ids": [
+    "5mIy7bOTtno",
+    "FodXQxf1SeI"
+   ],
+   "dates": [
+    "2026-08-30",
+    "2026-08-30"
+   ],
+   "canonical": "5mIy7bOTtno"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "Pop Off Pop Off🌴with #JoHyunAh",
+   "duration": 24,
+   "ids": [
+    "CZCTGLvxio4",
+    "Y9SU199ebyM"
+   ],
+   "dates": [
+    "2026-08-13",
+    "2026-08-31"
+   ],
+   "canonical": "CZCTGLvxio4"
+  },
+  {
+   "channel": "kiiikiii",
+   "title": "404 🧢 with #DAYOUNG #KiiiKiii #키키 #JIYU #지유 #404_NewEra #404_뉴에라",
+   "duration": 26,
+   "ids": [
+    "boHv-ktm59U",
+    "Cq0CgbRojAU"
+   ],
+   "dates": [
+    "2026-01-28",
+    "2026-02-15"
+   ],
+   "canonical": "boHv-ktm59U"
+  },
+  {
    "channel": "kbs world tv",
    "title": "KiiiKiii - BTG #SplitScreen #SplitBank #MusicBank #Shorts | KBS WORLD TV",
    "duration": 35,
@@ -13,20 +173,6 @@
     "2025-04-27"
    ],
    "canonical": "NnIyfp4f-3g"
-  },
-  {
-   "channel": "kiiikiii",
-   "title": "Pop Off Pop Off🌴with #ENHYPEN #JUNGWON",
-   "duration": 21,
-   "ids": [
-    "BQZpqAUr-c4",
-    "olqKbkefjnM"
-   ],
-   "dates": [
-    "2026-08-29",
-    "2026-08-30"
-   ],
-   "canonical": "BQZpqAUr-c4"
   },
   {
    "channel": "golden disc",
@@ -113,9 +259,147 @@
    "canonical": "Is5aaVlva94"
   }
  ],
- "strict_group_count": 8,
- "loose_group_count": 17,
+ "strict_group_count": 18,
+ "loose_group_count": 27,
  "loose_groups": [
+  {
+   "title": "Pop Off Pop Off🌴with #ATEEZ #YUNHO",
+   "duration": 21,
+   "ids": [
+    "0i_sC97puvg",
+    "BQZpqAUr-c4",
+    "olqKbkefjnM"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "I DO ME 🍀 with #YEJI #KiiiKiii #키키 #LEESOL #이솔 #IDoMe",
+   "duration": 33,
+   "ids": [
+    "6afWuvyLGpc",
+    "AlHU59ndv3Y",
+    "BX__MTRQBoU"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #HANRORO #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 21,
+   "ids": [
+    "9nXSBZPjbeo",
+    "A2FmNQPSl1w",
+    "FW-KNUOueX4"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "#BaddieChallenge #MONSTA_X #SHOWNU #HYUNGWON 🐱 #Baddie #IVE #아이브 #ANYUJIN #LIZ #MONSTAX #Shorts",
+   "duration": 26,
+   "ids": [
+    "09C5rF4ZlPY",
+    "0s8_afbgbc0"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "Looks Can Kill ✨ w/ #BANGJEEMIN #izna #IVE #아이브 #LooksCanKill #룩스캔킬 #Shorts",
+   "duration": 20,
+   "ids": [
+    "0nqIlfokf5I",
+    "sX1wo_hxdps"
+   ],
+   "channels": [
+    "IVE",
+    "IVE"
+   ]
+  },
+  {
+   "title": "404 🧢 with #FURUYAMASAYUKI #KiiiKiii #키키 #SUI #수이 #404_NewEra #404_뉴에라",
+   "duration": 22,
+   "ids": [
+    "17NzSZOiaqc",
+    "Di390U-LEaY"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #TWS #JIHOON #KiiiKiii #키키 #LEESOL #이솔 #404_NewEra #404_뉴에라",
+   "duration": 24,
+   "ids": [
+    "3-TAOzX09Bg",
+    "zjPpWlTU8gw"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "DANCING ALONE💃 with #ILLIT #MINJU #KiiiKiii #키키 #SUI #수이 #KYA #키야 #DANCING_ALONE",
+   "duration": 30,
+   "ids": [
+    "51sg3qdsoQ4",
+    "8dd7V-YzgXY"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #AEN #KAIRA",
+   "duration": 22,
+   "ids": [
+    "5mIy7bOTtno",
+    "FodXQxf1SeI"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "Pop Off Pop Off🌴with #JoHyunAh",
+   "duration": 24,
+   "ids": [
+    "CZCTGLvxio4",
+    "Y9SU199ebyM"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
+  {
+   "title": "404 🧢 with #IVE #ANYUJIN #KiiiKiii #키키 #KYA #키야 #404_NewEra #404_뉴에라",
+   "duration": 26,
+   "ids": [
+    "Cq0CgbRojAU",
+    "boHv-ktm59U"
+   ],
+   "channels": [
+    "KiiiKiii",
+    "KiiiKiii"
+   ]
+  },
   {
    "title": "🩵KiiiKiii(키키)🩵Pop Off Pop Off🩵KYA(키야)🩵_Stage Mix(교차 편집)  #KiiiKiii #Pop Off Pop Off #KYA #키키 #키야",
    "duration": 30,
@@ -150,18 +434,6 @@
    "channels": [
     "KBS WORLD TV",
     "KBS WORLD TV"
-   ]
-  },
-  {
-   "title": "Pop Off Pop Off🌴with #ENHYPEN #JUNGWON",
-   "duration": 21,
-   "ids": [
-    "BQZpqAUr-c4",
-    "olqKbkefjnM"
-   ],
-   "channels": [
-    "KiiiKiii",
-    "KiiiKiii"
    ]
   },
   {
@@ -321,6 +593,6 @@
    ]
   }
  ],
- "annotated": 0,
+ "annotated": 14,
  "deleted": 0
 }
