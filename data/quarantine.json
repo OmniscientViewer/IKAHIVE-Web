@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T03:12:24Z",
-  "count": 2574,
+  "updated_at": "2026-12-30T04:51:06Z",
+  "count": 2575,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -919,15 +919,6 @@
       "source": "api",
       "title": "261225 A2O LITE SBS Gayo Daejeon 2026 SBS 가요대전 SBS歌謡大戦 #SBSGayoDaejeon #SBS가요대전 #SBS歌謡大戦",
       "held_at": "2026-12-29T12:05:13Z"
-    },
-    {
-      "video_id": "34bwSY7uS2w",
-      "reason": "미등록 채널",
-      "channel_id": "UCPevt7fialeFwgAjtTPe5eQ",
-      "channel": "ランキングWOW",
-      "source": "api",
-      "title": "「すごく緊張してます」と言っていたユジンが5年連続で歌謡大典MCに😭 名シーンTOP5 #IVE #アイヴ #shorts",
-      "held_at": "2026-12-28T19:38:51Z"
     },
     {
       "video_id": "34jDpK1uqa8",
@@ -6268,15 +6259,6 @@
           "#취미댄스"
         ]
       }
-    },
-    {
-      "video_id": "SRUHUzYRsbQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCFtbEh-ea6fPmj6c51JzwKw",
-      "channel": "Nu_ri_studio",
-      "source": "api",
-      "title": "261224 가요대전 아이브 안유진 - 화이트 FANCAM 4K",
-      "held_at": "2026-12-28T19:39:02Z"
     },
     {
       "video_id": "SSKjXr9FrnE",
@@ -12148,15 +12130,6 @@
       "held_at": "2026-12-28T19:39:03Z"
     },
     {
-      "video_id": "uWYTdc0Etng",
-      "reason": "미등록 채널",
-      "channel_id": "UCh5cwRhC738bgksnaWWc_Jw",
-      "channel": "salt.",
-      "source": "api",
-      "title": "261218 KBS 가요대축제 글로벌 페스티벌 ‘ Pop Off Pop Off (Y2K Ver.) ’ -키키 키야 직캠(KiiiKiii KYA fancam)",
-      "held_at": "2026-12-28T17:24:48Z"
-    },
-    {
       "video_id": "uXJVcYoRLRM",
       "reason": "미등록 채널",
       "channel_id": "UC_OyHmzMmtw5asc3wt0qWDA",
@@ -13285,15 +13258,6 @@
       "source": "api",
       "title": "#ive #2026mamaawards",
       "held_at": "2026-12-28T19:38:49Z"
-    },
-    {
-      "video_id": "zoiLXYnmOeg",
-      "reason": "미등록 채널",
-      "channel_id": "UCpv9F3tGttPk7pinyLo6rnw",
-      "channel": "뽀둥",
-      "source": "api",
-      "title": "완벽한 Y2K 비주얼로 가요대전 찢은 아이브",
-      "held_at": "2026-12-28T19:39:04Z"
     },
     {
       "video_id": "zsugkVcJfvs",
@@ -15532,15 +15496,6 @@
       "held_at": "2026-12-29T12:37:15Z"
     },
     {
-      "video_id": "MvN1t7VfasE",
-      "reason": "미등록 채널",
-      "channel_id": "UCiTiOa9geIRymRVf-3PCoDA",
-      "channel": "랭킹와우",
-      "source": "api",
-      "title": "\"저 너무 긴장돼요\" 하던 안유진, 5년째 가요대전 MCㅋㅋ TOP5 #아이브 #안유진 #shorts",
-      "held_at": "2026-12-29T12:37:15Z"
-    },
-    {
       "video_id": "PeJf7qWoUIY",
       "reason": "미등록 채널",
       "channel_id": "UCAET-LbABO-cK8NAghnmZKA",
@@ -15550,30 +15505,12 @@
       "held_at": "2026-12-29T12:37:15Z"
     },
     {
-      "video_id": "Cuo4PtTWPoQ",
-      "reason": "미등록 채널",
-      "channel_id": "UC7bqf-6nt2g3s-rsNuScTGQ",
-      "channel": "1분레코드",
-      "source": "api",
-      "title": "옆모습 압도적… 조회수 52만 터진 KBS 가요대축제 아이찡 & 시리 레전드 팬캠",
-      "held_at": "2026-12-29T12:37:15Z"
-    },
-    {
       "video_id": "G_Ns1jdTezQ",
       "reason": "미등록 채널",
       "channel_id": "UCSIvvwh9IR_hwLCCUZskf9g",
       "channel": "자밍 (앵두걸스)",
       "source": "api",
       "title": "KBS가요무대 본방사수!🔥 #kbs #가요무대 #kbs가요무대 #그래요 #박앵두 #자밍 #앵두걸스자밍 #앵두걸스 #무대 #공연 #라이브 #live #퍼포먼스 #박생두 #추천",
-      "held_at": "2026-12-29T12:37:15Z"
-    },
-    {
-      "video_id": "nHj5OgfL3lE",
-      "reason": "미등록 채널",
-      "channel_id": "UCtEhH4FamhInt5QWsAGTikw",
-      "channel": "화르르",
-      "source": "api",
-      "title": "KBS '18분 오프닝'에 에스파 아이브 빠진 이유",
       "held_at": "2026-12-29T12:37:15Z"
     },
     {
@@ -15595,24 +15532,6 @@
       "held_at": "2026-12-29T12:37:15Z"
     },
     {
-      "video_id": "krY9tFSQ1ds",
-      "reason": "미등록 채널",
-      "channel_id": "UC9f9hN2NCUww2L1y_IwRKTg",
-      "channel": "ZIP",
-      "source": "api",
-      "title": "[4K] 261218 2026 가요대축제 에이투오 라이트 NEON(2026 KBS Song Festival A20 LITE NEON)",
-      "held_at": "2026-12-29T12:37:15Z"
-    },
-    {
-      "video_id": "xvtFBnfvfhU",
-      "reason": "미등록 채널",
-      "channel_id": "UC_e2Ir5dhcxAnI6cKHqfuhw",
-      "channel": "cafeRERE",
-      "source": "api",
-      "title": "아이찡 첫 가요대축제, 웃다가 박자 들어오면 딴사람",
-      "held_at": "2026-12-29T12:37:15Z"
-    },
-    {
       "video_id": "Dw5WrtYgOy4",
       "reason": "미등록 채널",
       "channel_id": "UC9f9hN2NCUww2L1y_IwRKTg",
@@ -15631,48 +15550,12 @@
       "held_at": "2026-12-29T12:37:16Z"
     },
     {
-      "video_id": "d88mAs-xUQA",
-      "reason": "미등록 채널",
-      "channel_id": "UC_e2Ir5dhcxAnI6cKHqfuhw",
-      "channel": "cafeRERE",
-      "source": "api",
-      "title": "NEON 연습실이랑 가요대축제 본무대, 같은 박자로 붙여 봄",
-      "held_at": "2026-12-29T12:37:16Z"
-    },
-    {
-      "video_id": "_6pDx2ho9RY",
-      "reason": "미등록 채널",
-      "channel_id": "UCUps9IODCYJq6EeHD-RsDyA",
-      "channel": "차달남",
-      "source": "api",
-      "title": "2026 KBS 가요대축제, 다시 볼 무대 5 | 차달남 #shorts",
-      "held_at": "2026-12-29T12:37:16Z"
-    },
-    {
-      "video_id": "UIzN2_f72xg",
-      "reason": "미등록 채널",
-      "channel_id": "UCKPrSsi9ztGODvpPRMbcPLQ",
-      "channel": "시티웨이브",
-      "source": "api",
-      "title": "풀캠에선 몰랐던 아이찡의 파워 + 시리 강약조절, 가요대축제 측면 4K 60fps 0.5배속으로 증명된 춤선 #에투라",
-      "held_at": "2026-12-29T12:37:16Z"
-    },
-    {
       "video_id": "H3RbJtP7o5o",
       "reason": "미등록 채널",
       "channel_id": "UClAB9BVDRb_rUuIWgMBaP3Q",
       "channel": "오색극장",
       "source": "api",
       "title": "A2O LITE 시작부터 압도 🔥 NEON 가요대축제",
-      "held_at": "2026-12-29T12:37:16Z"
-    },
-    {
-      "video_id": "4QW-ingQ7d8",
-      "reason": "미등록 채널",
-      "channel_id": "UCPHKHPHNtTMKn0ZWNvjLoHg",
-      "channel": "김이슈",
-      "source": "api",
-      "title": "가요대축제 개회사(?) 18분을 이수만이 다 가져갔다",
       "held_at": "2026-12-29T12:37:16Z"
     },
     {
@@ -16621,42 +16504,6 @@
       "held_at": "2026-12-29T12:37:17Z"
     },
     {
-      "video_id": "tIslLzK_GiI",
-      "reason": "미등록 채널",
-      "channel_id": "UC9f9hN2NCUww2L1y_IwRKTg",
-      "channel": "ZIP",
-      "source": "api",
-      "title": "[4K] 261218 2026 가요대축제 키키 - 404(New Era) + Pop Off Pop Off (2026 KBS Song Festival KiiiKiii)",
-      "held_at": "2026-12-29T12:37:17Z"
-    },
-    {
-      "video_id": "AY1smMZS5TU",
-      "reason": "미등록 채널",
-      "channel_id": "UC0z36Nm3JZQ3URUigGwXi0w",
-      "channel": "THE K-POP LIVE",
-      "source": "api",
-      "title": "키키 KiiiKiii - Pop Off Pop Off (Y2K Ver.) @ 2026 KBS 가요대축제 2026 KBS Gayo Daechukje",
-      "held_at": "2026-12-29T12:37:17Z"
-    },
-    {
-      "video_id": "o2iLH2hkXRs",
-      "reason": "미등록 채널",
-      "channel_id": "UC0z36Nm3JZQ3URUigGwXi0w",
-      "channel": "THE K-POP LIVE",
-      "source": "api",
-      "title": "키키 KiiiKiii - 404 New Era (Y2K Ver.) @ 2026 KBS 가요대축제 2026 KBS Gayo Daechukje",
-      "held_at": "2026-12-29T12:37:17Z"
-    },
-    {
-      "video_id": "FhRYOLi1GUw",
-      "reason": "미등록 채널",
-      "channel_id": "UCagyrU3chmzE2gxWneRaT5g",
-      "channel": "0CCE",
-      "source": "api",
-      "title": "2026 1218 KBS가요대축제 KiiiKiii 404+Pop Off Pop Off",
-      "held_at": "2026-12-29T12:37:17Z"
-    },
-    {
       "video_id": "80jS32gNlOE",
       "reason": "미등록 채널",
       "channel_id": "UCoBhi6VozDKuqMUxzT1DJkw",
@@ -16664,15 +16511,6 @@
       "source": "api",
       "title": "키키 404, 해외 평단도 반했다",
       "held_at": "2026-12-29T12:37:17Z"
-    },
-    {
-      "video_id": "S_Ml6XhfEBs",
-      "reason": "미등록 채널",
-      "channel_id": "UCkWMTjwzJwy-dlB3asxNCdQ",
-      "channel": "이슈TV",
-      "source": "api",
-      "title": "2026 KBS 가요대축제 무대·곡 총정리 (마마무·김재중·키키·베스티)",
-      "held_at": "2026-12-29T12:37:18Z"
     },
     {
       "video_id": "OloZu1NU-Xg",
@@ -16711,15 +16549,6 @@
       "held_at": "2026-12-29T12:37:18Z"
     },
     {
-      "video_id": "9iSECr_6mkY",
-      "reason": "미등록 채널",
-      "channel_id": "UCg3cBTRM5HBYcvT5salNNQw",
-      "channel": "조쉬킴 JoshKim",
-      "source": "api",
-      "title": "전 JYP 트레이너의 KBS 가요대축제 리액션! (엔믹스, 투바투, A2O LITE, 키키, 올데프, 롱샷, 미야오)",
-      "held_at": "2026-12-29T12:37:18Z"
-    },
-    {
       "video_id": "M1Q1VDnpQvA",
       "reason": "미등록 채널",
       "channel_id": "UC7UUnuj3wxbsYOGGW383iGw",
@@ -16744,15 +16573,6 @@
       "channel": "CITRUSCAM_",
       "source": "api",
       "title": "[4K] 261218 KBS KiiiKiii 키키 ‘404’ KYA 키야 FAMCAM",
-      "held_at": "2026-12-29T12:37:18Z"
-    },
-    {
-      "video_id": "PUKp-qZ9uyQ",
-      "reason": "미등록 채널",
-      "channel_id": "UC4LKzYZ4ryLQ1aeHOAaAUyQ",
-      "channel": "연예데스크",
-      "source": "api",
-      "title": "키키 가요대축제 Y2K 무대, 손에 든 건 뭘까 #키키 #KiiiKiii #가요대축제",
       "held_at": "2026-12-29T12:37:18Z"
     },
     {
@@ -21004,15 +20824,6 @@
       "held_at": "2026-12-29T19:41:44Z"
     },
     {
-      "video_id": "j7vYYm0J_gg",
-      "reason": "미등록 채널",
-      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
-      "channel": "스타신드롬",
-      "source": "api",
-      "title": "[아이브 장원영] 2021 vs 2026 '연말 무대' 변천사 ~ing",
-      "held_at": "2026-12-29T19:41:44Z"
-    },
-    {
       "video_id": "6Hp8ZmumRjA",
       "reason": "미등록 채널",
       "channel_id": "UC9nxYPQm724V_kLyXWfeuNA",
@@ -24269,6 +24080,204 @@
       "source": "api",
       "title": "가요대전 이서&규진&미나미 주문 라이브 점수 분석",
       "held_at": "2026-12-30T03:12:24Z"
+    },
+    {
+      "video_id": "34bwSY7uS2w",
+      "reason": "미등록 채널",
+      "channel_id": "UCPevt7fialeFwgAjtTPe5eQ",
+      "channel": "ランキングWOW",
+      "source": "api",
+      "title": "「すごく緊張してます」と言っていたユジンが5年連続で歌謡大典MCに😭 名シーンTOP5 #IVE #アイヴ #shorts",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "MvN1t7VfasE",
+      "reason": "미등록 채널",
+      "channel_id": "UCiTiOa9geIRymRVf-3PCoDA",
+      "channel": "랭킹와우",
+      "source": "api",
+      "title": "\"저 너무 긴장돼요\" 하던 안유진, 5년째 가요대전 MCㅋㅋ TOP5 #아이브 #안유진 #shorts",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "j7vYYm0J_gg",
+      "reason": "미등록 채널",
+      "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
+      "channel": "스타신드롬",
+      "source": "api",
+      "title": "[아이브 장원영] 2021 vs 2026 '연말 무대' 변천사 ~ing",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "Cuo4PtTWPoQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC7bqf-6nt2g3s-rsNuScTGQ",
+      "channel": "1분레코드",
+      "source": "api",
+      "title": "옆모습 압도적… 조회수 52만 터진 KBS 가요대축제 아이찡 & 시리 레전드 팬캠",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "nHj5OgfL3lE",
+      "reason": "미등록 채널",
+      "channel_id": "UCtEhH4FamhInt5QWsAGTikw",
+      "channel": "화르르",
+      "source": "api",
+      "title": "KBS '18분 오프닝'에 에스파 아이브 빠진 이유",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "SRUHUzYRsbQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCFtbEh-ea6fPmj6c51JzwKw",
+      "channel": "Nu_ri_studio",
+      "source": "api",
+      "title": "261224 가요대전 아이브 안유진 - 화이트 FANCAM 4K",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "krY9tFSQ1ds",
+      "reason": "미등록 채널",
+      "channel_id": "UC9f9hN2NCUww2L1y_IwRKTg",
+      "channel": "ZIP",
+      "source": "api",
+      "title": "[4K] 261218 2026 가요대축제 에이투오 라이트 NEON(2026 KBS Song Festival A20 LITE NEON)",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "zoiLXYnmOeg",
+      "reason": "미등록 채널",
+      "channel_id": "UCpv9F3tGttPk7pinyLo6rnw",
+      "channel": "뽀둥",
+      "source": "api",
+      "title": "완벽한 Y2K 비주얼로 가요대전 찢은 아이브",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "xvtFBnfvfhU",
+      "reason": "미등록 채널",
+      "channel_id": "UC_e2Ir5dhcxAnI6cKHqfuhw",
+      "channel": "cafeRERE",
+      "source": "api",
+      "title": "아이찡 첫 가요대축제, 웃다가 박자 들어오면 딴사람",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "d88mAs-xUQA",
+      "reason": "미등록 채널",
+      "channel_id": "UC_e2Ir5dhcxAnI6cKHqfuhw",
+      "channel": "cafeRERE",
+      "source": "api",
+      "title": "NEON 연습실이랑 가요대축제 본무대, 같은 박자로 붙여 봄",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "_6pDx2ho9RY",
+      "reason": "미등록 채널",
+      "channel_id": "UCUps9IODCYJq6EeHD-RsDyA",
+      "channel": "차달남",
+      "source": "api",
+      "title": "2026 KBS 가요대축제, 다시 볼 무대 5 | 차달남 #shorts",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "UIzN2_f72xg",
+      "reason": "미등록 채널",
+      "channel_id": "UCKPrSsi9ztGODvpPRMbcPLQ",
+      "channel": "시티웨이브",
+      "source": "api",
+      "title": "풀캠에선 몰랐던 아이찡의 파워 + 시리 강약조절, 가요대축제 측면 4K 60fps 0.5배속으로 증명된 춤선 #에투라",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "4QW-ingQ7d8",
+      "reason": "미등록 채널",
+      "channel_id": "UCPHKHPHNtTMKn0ZWNvjLoHg",
+      "channel": "김이슈",
+      "source": "api",
+      "title": "가요대축제 개회사(?) 18분을 이수만이 다 가져갔다",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "QvuxPbBkMUY",
+      "reason": "미등록 채널",
+      "channel_id": "UCdFE2Ne-XRpTz91LdB7zhqQ",
+      "channel": "🥖🍞pangphabo",
+      "source": "api",
+      "title": "Robot Dance Challenge Bareng KiiiKiii 😄 Robot KBS Song Festival 2026 #shorts #kpop #kiiikiii",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "tIslLzK_GiI",
+      "reason": "미등록 채널",
+      "channel_id": "UC9f9hN2NCUww2L1y_IwRKTg",
+      "channel": "ZIP",
+      "source": "api",
+      "title": "[4K] 261218 2026 가요대축제 키키 - 404(New Era) + Pop Off Pop Off (2026 KBS Song Festival KiiiKiii)",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "AY1smMZS5TU",
+      "reason": "미등록 채널",
+      "channel_id": "UC0z36Nm3JZQ3URUigGwXi0w",
+      "channel": "THE K-POP LIVE",
+      "source": "api",
+      "title": "키키 KiiiKiii - Pop Off Pop Off (Y2K Ver.) @ 2026 KBS 가요대축제 2026 KBS Gayo Daechukje",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "o2iLH2hkXRs",
+      "reason": "미등록 채널",
+      "channel_id": "UC0z36Nm3JZQ3URUigGwXi0w",
+      "channel": "THE K-POP LIVE",
+      "source": "api",
+      "title": "키키 KiiiKiii - 404 New Era (Y2K Ver.) @ 2026 KBS 가요대축제 2026 KBS Gayo Daechukje",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "FhRYOLi1GUw",
+      "reason": "미등록 채널",
+      "channel_id": "UCagyrU3chmzE2gxWneRaT5g",
+      "channel": "0CCE",
+      "source": "api",
+      "title": "2026 1218 KBS가요대축제 KiiiKiii 404+Pop Off Pop Off",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "S_Ml6XhfEBs",
+      "reason": "미등록 채널",
+      "channel_id": "UCkWMTjwzJwy-dlB3asxNCdQ",
+      "channel": "이슈TV",
+      "source": "api",
+      "title": "2026 KBS 가요대축제 무대·곡 총정리 (마마무·김재중·키키·베스티)",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "9iSECr_6mkY",
+      "reason": "미등록 채널",
+      "channel_id": "UCg3cBTRM5HBYcvT5salNNQw",
+      "channel": "조쉬킴 JoshKim",
+      "source": "api",
+      "title": "전 JYP 트레이너의 KBS 가요대축제 리액션! (엔믹스, 투바투, A2O LITE, 키키, 올데프, 롱샷, 미야오)",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "PUKp-qZ9uyQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC4LKzYZ4ryLQ1aeHOAaAUyQ",
+      "channel": "연예데스크",
+      "source": "api",
+      "title": "키키 가요대축제 Y2K 무대, 손에 든 건 뭘까 #키키 #KiiiKiii #가요대축제",
+      "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "uWYTdc0Etng",
+      "reason": "미등록 채널",
+      "channel_id": "UCh5cwRhC738bgksnaWWc_Jw",
+      "channel": "salt.",
+      "source": "api",
+      "title": "261218 KBS 가요대축제 글로벌 페스티벌 ‘ Pop Off Pop Off (Y2K Ver.) ’ -키키 키야 직캠(KiiiKiii KYA fancam)",
+      "held_at": "2026-12-30T04:51:06Z"
     }
   ]
 }
