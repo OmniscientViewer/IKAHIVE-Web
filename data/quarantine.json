@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T04:51:06Z",
-  "count": 2575,
+  "updated_at": "2026-12-30T06:29:30Z",
+  "count": 2580,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -876,15 +876,6 @@
       "held_at": "2026-12-28T19:39:07Z"
     },
     {
-      "video_id": "2imG8M7Z9vg",
-      "reason": "미등록 채널",
-      "channel_id": "UCEomh_9Bazkr6ncldXKNANA",
-      "channel": "OFF",
-      "source": "api",
-      "title": "250727 가요대전 키키 DANCING ALONE 직캠 / SBS GayoDaejeon Summer Day2 KiiiKiii full cam Fancam",
-      "held_at": "2026-12-28T18:49:27Z"
-    },
-    {
       "video_id": "2nUjSoHAS3k",
       "reason": "미등록 채널",
       "channel_id": "UCDdSZEvGdWptPNEUHy8_bhg",
@@ -1453,15 +1444,6 @@
       "held_at": "2026-12-28T15:54:08Z"
     },
     {
-      "video_id": "5L-mi5pycoM",
-      "reason": "미등록 채널",
-      "channel_id": "UCInv1Gcez0m6ztkDFF1XwBQ",
-      "channel": "에이투올로지",
-      "source": "api",
-      "title": "A2O 콘서트가 따로 없음... #가요대축제",
-      "held_at": "2026-12-28T18:49:26Z"
-    },
-    {
       "video_id": "5OiUihq1w6w",
       "reason": "미등록 채널",
       "channel_id": "UCI6SvujdEJkE-yNTcrbBowg",
@@ -1867,15 +1849,6 @@
       "source": "api",
       "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 💗 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
       "held_at": "2026-12-28T15:54:08Z"
-    },
-    {
-      "video_id": "7-MZRkAFDtw",
-      "reason": "미등록 채널",
-      "channel_id": "UC8usxKYfhDKfuzYkQ6l8csA",
-      "channel": "다시두근",
-      "source": "api",
-      "title": "아이쇼스피드까지 부른 MBC 가요대제전… 소속사 없는 베스티가 13년 만에 처음 뚫은 마지막 밤",
-      "held_at": "2026-12-28T18:49:26Z"
     },
     {
       "video_id": "70oMDuphs94",
@@ -2503,15 +2476,6 @@
       }
     },
     {
-      "video_id": "9t-hNdKlpzI",
-      "reason": "미등록 채널",
-      "channel_id": "UC9A71ZP0dcdxPzY_hT9lnIw",
-      "channel": "스피넬",
-      "source": "api",
-      "title": "KiiiKiii 키키 DANCING ALONE 직캠｜가요대전 썸머 250727",
-      "held_at": "2026-12-28T18:49:27Z"
-    },
-    {
       "video_id": "9yd-g--dMbw",
       "reason": "미등록 채널",
       "channel_id": "UCT2k4zwypzboeHa1LMZi0EQ",
@@ -2912,15 +2876,6 @@
       "source": "api",
       "title": "ウォニョンのCMが5本、でも1位は別にいた｜今年いちばん見られたIVEのCM TOP10",
       "held_at": "2026-12-29T12:05:02Z"
-    },
-    {
-      "video_id": "BPQPtaJKkPQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCJkLyO2HB3zfDUd_W2UOCZg",
-      "channel": "패션탐정냥",
-      "source": "api",
-      "title": "‘아이브 연말 무대’에서 소품을 빼면?",
-      "held_at": "2026-12-28T18:49:26Z"
     },
     {
       "video_id": "BPb3wkIOB7s",
@@ -6100,15 +6055,6 @@
       "held_at": "2026-12-28T14:18:55Z"
     },
     {
-      "video_id": "RvjbRFAK2-I",
-      "reason": "미등록 채널",
-      "channel_id": "UCnMZ4c_PRXYtvylAPhVPJ9w",
-      "channel": "The Jam Jam",
-      "source": "api",
-      "title": "#Kiiikiii Strawberry Cheesegame #IndoLirik",
-      "held_at": "2026-12-28T18:49:27Z"
-    },
-    {
       "video_id": "RyU7kOxqeJc",
       "reason": "미등록 채널",
       "channel_id": "UC5ori9KH6rgTOVBltlHrU0g",
@@ -6712,15 +6658,6 @@
       "source": "api",
       "title": "Hearts2Hearts IAN: RUDE!, KGMA 2026 #Shorts",
       "held_at": "2026-12-28T23:56:59Z"
-    },
-    {
-      "video_id": "UZ-YtgD1aEk",
-      "reason": "미등록 채널",
-      "channel_id": "UCvQ_K52ctHIp06U-nRrFZ_g",
-      "channel": "film_everywhere",
-      "source": "api",
-      "title": "지누션 명곡 장원영이 부르니 새로워짐ㅣIVE 장원영 말해줘 4K LIVE #IVE #가요대축제 #장원영",
-      "held_at": "2026-12-28T18:49:26Z"
     },
     {
       "video_id": "UZh1A9RI22Y",
@@ -7410,15 +7347,6 @@
       "source": "api",
       "title": "에이투오라이트 A20 LITE - NEON @ 2026 SBS 가요대전 30th Day2 (261225)",
       "held_at": "2026-12-29T12:05:15Z"
-    },
-    {
-      "video_id": "XYDkeMHWChg",
-      "reason": "미등록 채널",
-      "channel_id": "UC_x7oinsULTH2koGw9sl6LQ",
-      "channel": "이야얍",
-      "source": "api",
-      "title": "[8K 트래킹]  가요대제전 아이브 장원영   Accendio + 해야HEYA IVE Fullcam ｜ Gayo Daejejeon 2024 ｜250130",
-      "held_at": "2026-12-28T18:49:26Z"
     },
     {
       "video_id": "XdWvJLVZIhs",
@@ -10637,15 +10565,6 @@
       "held_at": "2026-12-28T21:25:20Z"
     },
     {
-      "video_id": "lk8DZuJU2VA",
-      "reason": "미등록 채널",
-      "channel_id": "UCG22gaROVucHjR-BdeNoe4A",
-      "channel": "hletrd",
-      "source": "api",
-      "title": "250727 KiiiKiii - DANCING ALONE 직캠 @ 2025 SBS 가요대전: Summer [4K]",
-      "held_at": "2026-12-28T18:49:27Z"
-    },
-    {
       "video_id": "lr63OV3mDjw",
       "reason": "미등록 채널",
       "channel_id": "UCtqwFdfOFrUjl5w3qxVDLuw",
@@ -10752,15 +10671,6 @@
       "source": "api",
       "title": "2002 신화 'Perfect Man' → 2026 리센느, 24년 만에 다시 켜진 무대 | 2026 SBS 가요대전",
       "held_at": "2026-12-29T12:05:16Z"
-    },
-    {
-      "video_id": "mNKODh2PsKk",
-      "reason": "미등록 채널",
-      "channel_id": "UC0z4OENWNaVsY0PGDSWckJQ",
-      "channel": "NOZE 123",
-      "source": "api",
-      "title": "mbc gayo daejejeon 2025 kiiikiii aespa ive le serafim",
-      "held_at": "2026-12-28T18:49:27Z"
     },
     {
       "video_id": "mPNPI8Ykylw",
@@ -11540,15 +11450,6 @@
       "source": "api",
       "title": "엔믹스 AAA에서 레전드를 갱신한 'Heavy Serenade' #illit #nmixx #heavyserenade",
       "held_at": "2026-12-27T14:44:55Z"
-    },
-    {
-      "video_id": "qvL73TUmC74",
-      "reason": "미등록 채널",
-      "channel_id": "UCF12OQPtMl-_fWDZ367wudg",
-      "channel": "Yeon",
-      "source": "api",
-      "title": "250727 [4K] 키키(KiiiKiii) - DANCING ALONE 신곡 선공개 @ 2025가요대전SUMMER",
-      "held_at": "2026-12-28T18:49:27Z"
     },
     {
       "video_id": "r5xmP2ShlfA",
@@ -15294,15 +15195,6 @@
       "held_at": "2026-12-29T12:37:14Z"
     },
     {
-      "video_id": "GtDdYyhaHjo",
-      "reason": "미등록 채널",
-      "channel_id": "UCiQFdTHNwkMMBwBk9d0vwpw",
-      "channel": "04김지원",
-      "source": "api",
-      "title": "261224 가요대전 아이브 리즈 IVE LIZ #IVE #LIZ #アイヴ #リズ #리즈 #아이브 #SHORTS",
-      "held_at": "2026-12-29T12:37:14Z"
-    },
-    {
       "video_id": "HBJ39WgXlqc",
       "reason": "미등록 채널",
       "channel_id": "UCzZNkOR_m8MyFUbd5g8YABA",
@@ -16576,15 +16468,6 @@
       "held_at": "2026-12-29T12:37:18Z"
     },
     {
-      "video_id": "6c9FRG2QWU0",
-      "reason": "미등록 채널",
-      "channel_id": "UCpuf2L6fQ8wopNAD66z6ZBg",
-      "channel": "강변하늘맨션",
-      "source": "api",
-      "title": "장원영 〈Looks Can Kill〉불꽃이 터지는 무대 | IVE WONYOUNG 4K 직캠",
-      "held_at": "2026-12-29T12:37:18Z"
-    },
-    {
       "video_id": "YCqqnHTPgYs",
       "reason": "미등록 채널",
       "channel_id": "UCxzhmS6mgD3W0hTHlum5XIA",
@@ -16708,15 +16591,6 @@
       "channel": "최케팝",
       "source": "api",
       "title": "데뷔 6년 만에 처음이라고? 에스파 카리나, 올해 마지막 날 MBC 가요대제전 MC 첫 도전 #카리나 #에스파 #aespa #가요대제전 #걸그룹 #kpop",
-      "held_at": "2026-12-29T12:37:18Z"
-    },
-    {
-      "video_id": "TGDTk3rkfg4",
-      "reason": "미등록 채널",
-      "channel_id": "UCMilw9TMHP-zAoWBiuYZvug",
-      "channel": "짤잉 Zzal ing",
-      "source": "api",
-      "title": "레전드 콜라보 뜬 이번 가요대제전",
       "held_at": "2026-12-29T12:37:18Z"
     },
     {
@@ -24091,15 +23965,6 @@
       "held_at": "2026-12-30T04:51:06Z"
     },
     {
-      "video_id": "MvN1t7VfasE",
-      "reason": "미등록 채널",
-      "channel_id": "UCiTiOa9geIRymRVf-3PCoDA",
-      "channel": "랭킹와우",
-      "source": "api",
-      "title": "\"저 너무 긴장돼요\" 하던 안유진, 5년째 가요대전 MCㅋㅋ TOP5 #아이브 #안유진 #shorts",
-      "held_at": "2026-12-30T04:51:06Z"
-    },
-    {
       "video_id": "j7vYYm0J_gg",
       "reason": "미등록 채널",
       "channel_id": "UCB_opL-O7nX5fAm6ofKk09Q",
@@ -24278,6 +24143,186 @@
       "source": "api",
       "title": "261218 KBS 가요대축제 글로벌 페스티벌 ‘ Pop Off Pop Off (Y2K Ver.) ’ -키키 키야 직캠(KiiiKiii KYA fancam)",
       "held_at": "2026-12-30T04:51:06Z"
+    },
+    {
+      "video_id": "bPiNlIZkrEU",
+      "reason": "미등록 채널",
+      "channel_id": "UC6NpLySS-TqMYvXrg6rmJBQ",
+      "channel": "한국이 좋은 로사",
+      "source": "api",
+      "title": "있지 vs 엔믹스 vs 에스파 vs 아이브, 내일 MBC 가요대제전 무대 찢을 걸그룹 원탑은 몇 번? #shorts",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "LtilDIUspAA",
+      "reason": "미등록 채널",
+      "channel_id": "UCljGLUwpKFJ7bRrt8uG-kEw",
+      "channel": "핫스테이지",
+      "source": "api",
+      "title": "내일 MBC 가요대제전! 37팀·컬래버·카운트다운까지 🔥",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "7-MZRkAFDtw",
+      "reason": "미등록 채널",
+      "channel_id": "UC8usxKYfhDKfuzYkQ6l8csA",
+      "channel": "다시두근",
+      "source": "api",
+      "title": "아이쇼스피드까지 부른 MBC 가요대제전… 소속사 없는 베스티가 13년 만에 처음 뚫은 마지막 밤",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "6c9FRG2QWU0",
+      "reason": "미등록 채널",
+      "channel_id": "UCpuf2L6fQ8wopNAD66z6ZBg",
+      "channel": "강변하늘맨션",
+      "source": "api",
+      "title": "장원영 〈Looks Can Kill〉불꽃이 터지는 무대 | IVE WONYOUNG 4K 직캠",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "MvN1t7VfasE",
+      "reason": "미등록 채널",
+      "channel_id": "UCiTiOa9geIRymRVf-3PCoDA",
+      "channel": "랭킹와우",
+      "source": "api",
+      "title": "\"저 너무 긴장돼요\" 하던 안유진, 5년째 가요대전 MCㅋㅋ TOP5 #아이브 #안유진 #shorts",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "GtDdYyhaHjo",
+      "reason": "미등록 채널",
+      "channel_id": "UCiQFdTHNwkMMBwBk9d0vwpw",
+      "channel": "04김지원",
+      "source": "api",
+      "title": "261224 가요대전 아이브 리즈 IVE LIZ #IVE #LIZ #アイヴ #リズ #리즈 #아이브 #SHORTS",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "TGDTk3rkfg4",
+      "reason": "미등록 채널",
+      "channel_id": "UCMilw9TMHP-zAoWBiuYZvug",
+      "channel": "짤잉 Zzal ing",
+      "source": "api",
+      "title": "레전드 콜라보 뜬 이번 가요대제전",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "5L-mi5pycoM",
+      "reason": "미등록 채널",
+      "channel_id": "UCInv1Gcez0m6ztkDFF1XwBQ",
+      "channel": "에이투올로지",
+      "source": "api",
+      "title": "A2O 콘서트가 따로 없음... #가요대축제",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "BPQPtaJKkPQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCJkLyO2HB3zfDUd_W2UOCZg",
+      "channel": "패션탐정냥",
+      "source": "api",
+      "title": "‘아이브 연말 무대’에서 소품을 빼면?",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "UZ-YtgD1aEk",
+      "reason": "미등록 채널",
+      "channel_id": "UCvQ_K52ctHIp06U-nRrFZ_g",
+      "channel": "film_everywhere",
+      "source": "api",
+      "title": "지누션 명곡 장원영이 부르니 새로워짐ㅣIVE 장원영 말해줘 4K LIVE #IVE #가요대축제 #장원영",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "XYDkeMHWChg",
+      "reason": "미등록 채널",
+      "channel_id": "UC_x7oinsULTH2koGw9sl6LQ",
+      "channel": "이야얍",
+      "source": "api",
+      "title": "[8K 트래킹]  가요대제전 아이브 장원영   Accendio + 해야HEYA IVE Fullcam ｜ Gayo Daejejeon 2024 ｜250130",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "zhnK-KHr9Mo",
+      "reason": "미등록 채널",
+      "channel_id": "UCNAI1mh9xerVtkPb8z9mxHg",
+      "channel": "♡Liz k-pop♡",
+      "source": "api",
+      "title": "IVE (LIZ Solo) - 'Unreal' MV",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "K4KN13IElKs",
+      "reason": "미등록 채널",
+      "channel_id": "UC5VcgpvP5cYV18fAyBao6pg",
+      "channel": "ART DIARY",
+      "source": "api",
+      "title": "Kpop idols ending interactions at 2025 MBC Gayo Daejejeon",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "mNKODh2PsKk",
+      "reason": "미등록 채널",
+      "channel_id": "UC0z4OENWNaVsY0PGDSWckJQ",
+      "channel": "NOZE 123",
+      "source": "api",
+      "title": "mbc gayo daejejeon 2025 kiiikiii aespa ive le serafim",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "lk8DZuJU2VA",
+      "reason": "미등록 채널",
+      "channel_id": "UCG22gaROVucHjR-BdeNoe4A",
+      "channel": "hletrd",
+      "source": "api",
+      "title": "250727 KiiiKiii - DANCING ALONE 직캠 @ 2025 SBS 가요대전: Summer [4K]",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "RvjbRFAK2-I",
+      "reason": "미등록 채널",
+      "channel_id": "UCnMZ4c_PRXYtvylAPhVPJ9w",
+      "channel": "The Jam Jam",
+      "source": "api",
+      "title": "#Kiiikiii Strawberry Cheesegame #IndoLirik",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "2imG8M7Z9vg",
+      "reason": "미등록 채널",
+      "channel_id": "UCEomh_9Bazkr6ncldXKNANA",
+      "channel": "OFF",
+      "source": "api",
+      "title": "250727 가요대전 키키 DANCING ALONE 직캠 / SBS GayoDaejeon Summer Day2 KiiiKiii full cam Fancam",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "9t-hNdKlpzI",
+      "reason": "미등록 채널",
+      "channel_id": "UC9A71ZP0dcdxPzY_hT9lnIw",
+      "channel": "스피넬",
+      "source": "api",
+      "title": "KiiiKiii 키키 DANCING ALONE 직캠｜가요대전 썸머 250727",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "qvL73TUmC74",
+      "reason": "미등록 채널",
+      "channel_id": "UCF12OQPtMl-_fWDZ367wudg",
+      "channel": "Yeon",
+      "source": "api",
+      "title": "250727 [4K] 키키(KiiiKiii) - DANCING ALONE 신곡 선공개 @ 2025가요대전SUMMER",
+      "held_at": "2026-12-30T06:29:30Z"
+    },
+    {
+      "video_id": "Bqw99OWib7w",
+      "reason": "미등록 채널",
+      "channel_id": "UC8QH0wy460VuPUGWrBzLS6Q",
+      "channel": "kayatoseuteu",
+      "source": "api",
+      "title": "kya, fokus dek! butuh aqua gak?😅 #kiiikiii #키키 #kpopedit #kpop #shorts #fyp #감별사",
+      "held_at": "2026-12-30T06:29:30Z"
     }
   ]
 }
