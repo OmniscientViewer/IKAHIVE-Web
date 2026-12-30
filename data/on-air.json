@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-30T22:43:51Z",
-  "checked": 1798670631540,
+  "generated_at": "2026-12-30T23:40:00Z",
+  "checked": 1798674000527,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,7 +9,7 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "MPdwOS4N9oLU9ok9EsHaSYcOhtA",
+      "etag": "g05GpnoAZUgsBQXg2heGO9JC2Wo",
       "id": "IfnVkwG_pPk",
       "snippet": {
         "publishedAt": "2026-12-24T01:49:37Z",
@@ -101,13 +101,13 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-30T21:22:37Z",
         "scheduledStartTime": "2026-12-30T21:30:00Z",
-        "concurrentViewers": "8093",
+        "concurrentViewers": "12030",
         "activeLiveChatId": "Cg0KC0lmblZrd0dfcFBrKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILSWZuVmt3R19wUGs"
       }
     },
     {
       "kind": "youtube#video",
-      "etag": "eCDnXK45v_9dc5L491xj-lQYnX4",
+      "etag": "wG--ydOINXaguNCgsk7mE3P5Qy8",
       "id": "Truy5dTwMkY",
       "snippet": {
         "publishedAt": "2026-12-24T01:59:49Z",
@@ -200,13 +200,13 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-30T21:22:07Z",
         "scheduledStartTime": "2026-12-30T21:30:00Z",
-        "concurrentViewers": "12870",
+        "concurrentViewers": "17251",
         "activeLiveChatId": "Cg0KC1RydXk1ZFR3TWtZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILVHJ1eTVkVHdNa1k"
       }
     },
     {
       "kind": "youtube#video",
-      "etag": "Chok0WSjypwggq6mqcObr5nSnuk",
+      "etag": "f7AuQ8zTejvzbSeQ2RsrAif-Rfs",
       "id": "rIhnnZ9XBHI",
       "snippet": {
         "publishedAt": "2026-12-30T01:48:03Z",
@@ -300,14 +300,14 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-30T22:26:11Z",
         "scheduledStartTime": "2026-12-30T22:30:00Z",
-        "concurrentViewers": "3754",
+        "concurrentViewers": "10028",
         "activeLiveChatId": "Cg0KC3JJaG5uWjlYQkhJKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILcklobm5aOVhCSEk"
       }
     }
   ],
   "confirmed": {
-    "IfnVkwG_pPk": 1798670631.5407257,
-    "Truy5dTwMkY": 1798670631.5407257,
-    "rIhnnZ9XBHI": 1798670631.5407257
+    "IfnVkwG_pPk": 1798674000.5273254,
+    "Truy5dTwMkY": 1798674000.5273254,
+    "rIhnnZ9XBHI": 1798674000.5273254
   }
 }
