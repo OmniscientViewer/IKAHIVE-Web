@@ -26,6 +26,13 @@ export const FAN_KINDS: Array<{ id: FanKind; label: string }> = [
 
 const FAN_KIND_IDS = new Set(FAN_KINDS.map((kind) => kind.id));
 
+// Fan work is the source's own lane, not a bucket: a fan fancam keeps the
+// Stage bucket it was shot in, so only this flag can keep it off the official
+// shelves.
+export function isFanVideo(row: { source_kind?: string | null }): boolean {
+  return row?.source_kind === "fan";
+}
+
 export function fanKindOf(row: { fan_kind?: string | null }): Exclude<FanKind, "all"> {
   const stored = String(row?.fan_kind ?? "").trim();
   return (FAN_KIND_IDS.has(stored as FanKind) && stored !== "all" ? stored : "other") as Exclude<FanKind, "all">;

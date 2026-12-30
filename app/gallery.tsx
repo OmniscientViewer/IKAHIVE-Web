@@ -67,7 +67,7 @@ import {
   type YoutubeLiveBucket,
 } from "./archive-types";
 
-import { CONTENT_BUCKETS, FAN_KINDS, fanKindOf, LIVE_PLATFORMS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
+import { CONTENT_BUCKETS, FAN_KINDS, fanKindOf, isFanVideo, LIVE_PLATFORMS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS, BUCKET_FROM_LABEL } from "./archive-taxonomy";
 import { memberNames, signatureColor, formatDate, formatDuration } from "./archive-format";
 
 export { CONTENT_BUCKETS, FAN_KINDS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
@@ -2099,15 +2099,14 @@ export function Gallery({
   }), []);
 
   const uniqueContents = useMemo(() => uniqueByVideoId(contents), [contents]);
-  const isFanRow = (video: ContentVideo) => video.source_kind === "fan";
+  const isFanRow = isFanVideo;
   const officialContents = useMemo(
     () => uniqueContents.filter((video) => !isShortVideo(video) && !isFanRow(video)),
     [uniqueContents],
   );
-  const fanRows = useMemo(
-    () => uniqueContents.filter((video) => !isShortVideo(video) && isFanRow(video)),
-    [uniqueContents],
-  );
+  // Fan work lives only on the Fan shelf, shorts included; an official shelf
+  // never carries a fan upload.
+  const fanRows = useMemo(() => uniqueContents.filter((video) => isFanRow(video)), [uniqueContents]);
   // The Fan tab is classified by the fan work, so its own chips narrow the shelf
   // before the group, category and year filters see it.
   const fanContents = useMemo(
@@ -2119,7 +2118,10 @@ export function Gallery({
     for (const video of fanRows) enabled.add(fanKindOf(video));
     return enabled;
   }, [fanRows]);
-  const officialShorts = useMemo(() => uniqueContents.filter((video) => isShortVideo(video)), [uniqueContents]);
+  const officialShorts = useMemo(
+    () => uniqueContents.filter((video) => isShortVideo(video) && !isFanRow(video)),
+    [uniqueContents],
+  );
   const liveSection = section === "youtube" || section === "berriz";
   const liveShelf = useMemo(() => {
     const tag = (row: Video, platform: LiveSource): Video => ({ ...row, live_platform: platform });
@@ -2131,7 +2133,7 @@ export function Gallery({
   }, [youtubeLives, videos, livePlatform]);
   const liveVideos = liveSection ? liveShelf : section === "shorts" ? officialShorts : isContentsSection(section) || isHubSection(section) ? officialContents : videos;
   const liveReplay = Boolean(playing && youtubeLives.some((video) => video.video_id === playing.video_id));
-  const catalog = isHubSection(section) ? uniqueContents : section === "fan" ? fanContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
+  const catalog = isHubSection(section) ? officialContents : section === "fan" ? fanContents : isOfficialSection(section) ? (section === "shorts" ? officialShorts : officialContents) : liveVideos;
   const [showBackToTop, setShowBackToTop] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 480);
@@ -3918,7 +3920,7 @@ onAll={selectAllGroups}
         awardsArchive={awardsArchive}
         mvViews={mvViews}
         chartContext={chartContext}
-        hubVideos={uniqueContents}
+        hubVideos={officialContents}
         shortsOriginals={shortsOriginals}
         onOpenOriginal={openOriginalVideo}
         androidApp={isAndroidApp}
@@ -4682,7 +4684,7 @@ onAll={selectAllGroups}
               pcScope={pcPremium ? pcScope : undefined}
               pcAwardType={pcAwardType}
               onPcAwardType={setPcAwardType}
-              videos={uniqueContents}
+              videos={officialContents}
               group={contentGroup}
               members={contentMembers}
               query={query}

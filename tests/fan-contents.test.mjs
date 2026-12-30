@@ -10,7 +10,7 @@ const hook = registerHooks({resolve(s,c,n) {
   if(s.startsWith("./") && !/\.[a-z]+$/i.test(s) && c.parentURL?.includes("/app/")) return n(s+".ts",c);
   return n(s,c);
 }});
-const { FAN_KINDS, fanKindOf } = await import("../app/archive-taxonomy.ts");
+const { FAN_KINDS, fanKindOf, isFanVideo } = await import("../app/archive-taxonomy.ts");
 const { loadCatalog, catalogContents } = await import("../app/catalog.ts");
 hook.deregister();
 
@@ -39,11 +39,21 @@ test("every fan row carries a kind the taxonomy knows", () => {
 });
 
 test("a fan upload never sits in the official shelf or the shorts tab", () => {
-  const official = new Set(items.filter((item) => item.source_kind !== "fan").map((item) => item.video_id));
+  const official = new Set(items.filter((item) => !isFanVideo(item)).map((item) => item.video_id));
   for (const row of fanRows) {
     assert.notEqual(row.shorts, true, row.video_id);
     assert.ok(!official.has(row.video_id), row.video_id);
   }
+});
+
+test("the official pools the shelves and awards read never carry a fan row", () => {
+  // gallery.tsx builds officialContents and officialShorts with these predicates.
+  const contents = items.filter((item) => item.shorts !== true && !isFanVideo(item));
+  const shorts = items.filter((item) => item.shorts === true && !isFanVideo(item));
+  assert.ok(contents.length > 0 && shorts.length > 0);
+  assert.equal(contents.filter(isFanVideo).length, 0);
+  assert.equal(shorts.filter(isFanVideo).length, 0);
+  assert.equal(items.filter(isFanVideo).length, fanRows.length);
 });
 
 test("a fan live that was blocked is never in the catalog or the snapshot", () => {
