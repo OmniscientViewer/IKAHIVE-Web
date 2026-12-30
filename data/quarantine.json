@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T22:43:51Z",
-  "count": 2703,
+  "updated_at": "2026-12-30T23:27:06Z",
+  "count": 2704,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -355,15 +355,6 @@
       "source": "api",
       "title": "레드카펫 찢은 여돌 TOP5",
       "held_at": "2026-12-27T23:41:11Z"
-    },
-    {
-      "video_id": "0qmqHIZ26Sg",
-      "reason": "미등록 채널",
-      "channel_id": "UCbQJiQNqAbki6aZ3p3vAeRg",
-      "channel": "The Sin",
-      "source": "api",
-      "title": "이솔 LEESOL KiiiKiii 키키 - 404 (New Era) @260905 여수세계섬박람회 개막식",
-      "held_at": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "0rKJh8j9vCM",
@@ -786,15 +777,6 @@
       "held_at": "2026-12-29T12:05:16Z"
     },
     {
-      "video_id": "37Cku-yTlgw",
-      "reason": "미등록 채널",
-      "channel_id": "UCy8cMsbXq3acYhtKr_STEoA",
-      "channel": "For your moments",
-      "source": "api",
-      "title": "YUJIN’s “Kitsch” Close-Ups | IVE Live",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
       "video_id": "37YTJq7syJ8",
       "reason": "미등록 채널",
       "channel_id": "UCsPfjZSEJH04EsZXQx4CsjQ",
@@ -1199,15 +1181,6 @@
       "source": "api",
       "title": "크리스마스이브 생방송, 안유진 얼굴에 뜬 빨간 점의 정체 #안유진 #아이브 #Shorts",
       "held_at": "2026-12-28T19:39:01Z"
-    },
-    {
-      "video_id": "5-QZ8il6RKY",
-      "reason": "미등록 채널",
-      "channel_id": "UCxDa0oDpElQ0CfmfWmPXXwQ",
-      "channel": "Starrysky",
-      "source": "api",
-      "title": "260905 KiiiKiii (키키) - 여수 세계섬박람회 직캠 (Fancam)",
-      "held_at": "2026-12-27T22:41:07Z"
     },
     {
       "video_id": "548m8UDE1so",
@@ -2058,15 +2031,6 @@
       "held_at": "2026-12-28T19:39:08Z"
     },
     {
-      "video_id": "90xKgjaPvrk",
-      "reason": "미등록 채널",
-      "channel_id": "UCFyxdnPWxXnLkwJOD0eAtUQ",
-      "channel": "KISSTILLUDROP",
-      "source": "api",
-      "title": "#ANYUJIN #IVE Looks Can Kill face-cam close up l SBS Inkigayo 261025 #안유진 #fancam #직캠 #shorts",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
       "video_id": "96ukFkokOzY",
       "reason": "미등록 채널",
       "channel_id": "UCi_Bh6Prml4bHSVrwYvIVlw",
@@ -2644,15 +2608,6 @@
       "held_at": "2026-12-28T19:39:07Z"
     },
     {
-      "video_id": "Bgs9Ps9ZLtA",
-      "reason": "미등록 채널",
-      "channel_id": "UCtizSJ1cjS5JxTC_-rIcnGQ",
-      "channel": "나의달 NAEDAL",
-      "source": "api",
-      "title": "261107 지유 JIYU 키키 KiiiKiii 풀버전 4K 60P 직캠 @Save Race 2026 여의도공원 by 나의달 NAEDAL",
-      "held_at": "2026-12-27T22:41:07Z"
-    },
-    {
       "video_id": "Bi4saHod3aU",
       "reason": "미등록 채널",
       "channel_id": "UC1NWJIzH088rniCEr49sLAg",
@@ -2862,15 +2817,6 @@
       "source": "api",
       "title": "가요대전 찢어버린 미남이 하이라이트 ㄷㄷㄷ #sbs #리센느",
       "held_at": "2026-12-29T12:05:15Z"
-    },
-    {
-      "video_id": "D7PjAaQTNm8",
-      "reason": "미등록 채널",
-      "channel_id": "UChclmqneI2v88SLPsaBCmWQ",
-      "channel": "따봉",
-      "source": "api",
-      "title": "261004 404 (New Era) - 키키 JIYU #KiiiKiii #지유 #직캠 #Fancam 세로캠 02",
-      "held_at": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "D8zexCVDWok",
@@ -4248,15 +4194,6 @@
       "held_at": "2026-12-29T12:05:00Z"
     },
     {
-      "video_id": "LnRB_ERrfJc",
-      "reason": "미등록 채널",
-      "channel_id": "UC628CoffVuMXFSAfSYt1nzg",
-      "channel": "Lucíaa",
-      "source": "api",
-      "title": "(MIRROR) KiiiKiii 키키 - 'Candy Pink Magic Hole Flip Phone' Dance Practice",
-      "held_at": "2026-12-29T09:29:41Z"
-    },
-    {
       "video_id": "LwR-7OcxMs8",
       "reason": "미등록 채널",
       "channel_id": "UCBRZodreXy1V1qJWnh0U3vw",
@@ -4793,15 +4730,6 @@
       "channel": "れいあ",
       "source": "api",
       "title": "♡机紹介♡リクエストありがとう〜！　#ive #레이 #机紹介 #推し活 #illit #kawaii #kpop",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
-      "video_id": "OTdEPqf6hss",
-      "reason": "미등록 채널",
-      "channel_id": "UCLJlgmNo0DpqXCCiMdRNK_w",
-      "channel": "IM.INFINITEMOVE",
-      "source": "api",
-      "title": "2026 아이엠 IM (InfiniteMove) 입학식ㅣI DO ME - KiiiKiii (풀캠)ㅣDance cover",
       "held_at": "2026-12-29T12:05:00Z"
     },
     {
@@ -5859,15 +5787,6 @@
       "held_at": "2026-12-29T12:05:01Z"
     },
     {
-      "video_id": "Uf5-2sjf7HU",
-      "reason": "미등록 채널",
-      "channel_id": "UCSWVCjdp-PAF_Y2NgLeZ74A",
-      "channel": "Ji hoon TV",
-      "source": "api",
-      "title": "키키 (KiiiKiii) 2026 여수세계섬박람회 축하공연 4k60p Full Ver",
-      "held_at": "2026-12-27T22:41:07Z"
-    },
-    {
       "video_id": "Ugu0T1XF2NM",
       "reason": "팬 직캠 (@berettafamily)",
       "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
@@ -6144,15 +6063,6 @@
       "source": "api",
       "title": "구독해 주세요 🧸❄️ 2026 #SBS가요대전 ❤️ 스페셜 무대 비하인드와 아티스트들의 친필 사인까지 공개됩니다 ✨",
       "held_at": "2026-12-28T15:54:08Z"
-    },
-    {
-      "video_id": "WE8MqVICIzw",
-      "reason": "미등록 채널",
-      "channel_id": "UCu4ZRf_GV_fOLhrsuqXUlLA",
-      "channel": "SOLISM",
-      "source": "api",
-      "title": "[4K] 261010 MACAU NBAHOUSE │ KiiiKiii LEESOL 'DANCING ALONE' FOCUS(키키 이솔 'DANCING ALONE' 직캠",
-      "held_at": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "WHLaJ2Bd0Iw",
@@ -6721,15 +6631,6 @@
       }
     },
     {
-      "video_id": "YjocY9Bzfwo",
-      "reason": "미등록 채널",
-      "channel_id": "UCy8cMsbXq3acYhtKr_STEoA",
-      "channel": "For your moments",
-      "source": "api",
-      "title": "WONYOUNG’s “Baddie” Stare | IVE Live",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
       "video_id": "Yn7_qeu9TeY",
       "reason": "미등록 채널",
       "channel_id": "UCRSVRceAZhwFZiaGRnfWVTg",
@@ -7202,15 +7103,6 @@
       "held_at": "2026-12-28T19:39:06Z"
     },
     {
-      "video_id": "_tmMvjohR-U",
-      "reason": "미등록 채널",
-      "channel_id": "UC_ct0WvQdb950JzoHfzpgGA",
-      "channel": "아티스트 도우미",
-      "source": "api",
-      "title": "KiiiKiii (키키) 가천대 공연 풀영상 260916",
-      "held_at": "2026-12-27T22:41:07Z"
-    },
-    {
       "video_id": "_toozKp1F48",
       "reason": "미등록 채널",
       "channel_id": "UCI7-jSm_8n7DFm0hERRbpug",
@@ -7227,15 +7119,6 @@
       "source": "api",
       "title": "261224 하츠투하츠 이안 'RUDE!' 직캠",
       "held_at": "2026-12-27T20:34:10Z"
-    },
-    {
-      "video_id": "_v56owWjX8U",
-      "reason": "미등록 채널",
-      "channel_id": "UCi2gSRWFxaFeKPOe0wGfoPg",
-      "channel": "쇼미더스타 SMTS",
-      "source": "api",
-      "title": "키키(KiiiKiii) 가천대 축제 풀버전 | 260916",
-      "held_at": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "_vqzBSkSQyU",
@@ -7580,15 +7463,6 @@
       "held_at": "2026-12-28T19:39:06Z"
     },
     {
-      "video_id": "btI_4Rf0Nk4",
-      "reason": "미등록 채널",
-      "channel_id": "UCOJ0lMBrsQ0sVHFqN4AXc_w",
-      "channel": "Match",
-      "source": "api",
-      "title": "Looks can kill wonyoung fan cam  #wonyoung #ive",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
       "video_id": "buUSzni6Ngc",
       "reason": "미등록 채널",
       "channel_id": "UCLqDSpqkZ8N9D2pDHypZEBw",
@@ -7740,15 +7614,6 @@
       "source": "api",
       "title": "261225 BABYMONSTER 'SUGAR HONEY ICE TEA' SBS Gayo Daejeon 2026 SBS 가요대전 SBS歌謡大戦",
       "held_at": "2026-12-29T12:05:14Z"
-    },
-    {
-      "video_id": "chEH4_uLxFc",
-      "reason": "미등록 채널",
-      "channel_id": "UCa_ZvignH3RYnAviojiIh2g",
-      "channel": "kpop.mp4",
-      "source": "api",
-      "title": "261009 에스파 카리나 Black Mamba 페이스캠 | Seattle",
-      "held_at": "2026-12-29T09:29:41Z"
     },
     {
       "video_id": "cljkT891lPw",
@@ -8720,24 +8585,6 @@
       "held_at": "2026-12-29T12:05:15Z"
     },
     {
-      "video_id": "iPVEhj6t1mg",
-      "reason": "미등록 채널",
-      "channel_id": "UC1dDnIYrX0-6Tfc4vf3bgsw",
-      "channel": "냠",
-      "source": "api",
-      "title": "[4K] 261108 2026 KGMA 코그뮤 KiiiKiii 키키 Pop Off Pop Off + 404 (New Era) FULLCAM 풀캠",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
-      "video_id": "iUkb6S9Ylx8",
-      "reason": "미등록 채널",
-      "channel_id": "UCF_76U7I7UxadB0O3yLg_dw",
-      "channel": "FANTUBE ARCHIVE",
-      "source": "api",
-      "title": "[4K] KiiiKiii 키키 성신여대 축제 직캠 Full 260917",
-      "held_at": "2026-12-27T22:41:07Z"
-    },
-    {
       "video_id": "iX51bTMqYmU",
       "reason": "미등록 채널",
       "channel_id": "UC1J7vKHA-SHizND9gDHknDg",
@@ -8790,15 +8637,6 @@
       "source": "api",
       "title": "IVE — Jang Wonyoung's First Christmas Day Off Since Her Debut #shorts",
       "held_at": "2026-12-28T06:41:47Z"
-    },
-    {
-      "video_id": "ivfu1XiiPwI",
-      "reason": "미등록 채널",
-      "channel_id": "UChclmqneI2v88SLPsaBCmWQ",
-      "channel": "따봉",
-      "source": "api",
-      "title": "(세로캠  Full ver.) 261004 Delulu - KiiiKiii #지유 2026 강남페스티벌 / 학동사거리 #키키 #JIYU #직캠 #Fancam",
-      "held_at": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "iyc3IithNtU",
@@ -11133,15 +10971,6 @@
       "held_at": "2026-12-28T19:39:01Z"
     },
     {
-      "video_id": "xlXiab57TRE",
-      "reason": "미등록 채널",
-      "channel_id": "UCqILOu8pLZwDnnqmBx5iWyA",
-      "channel": "K POP On Trend",
-      "source": "api",
-      "title": "팝옵팝옵 지유 직캠 안 본 사람 없게 해주세요 #키키 #kiiikiii #jiyu #kpop #shorts",
-      "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
       "video_id": "xnhmBjxIsyw",
       "reason": "미등록 채널",
       "channel_id": "UC9FKsazqvNPHdx9XjZTw7Vw",
@@ -11431,15 +11260,6 @@
       "source": "api",
       "title": "20261224 NMIXX 긴 소원(Birthday Wish) @2026 SBS 가요대전 Gayodaejeon 엔믹스 fan cam",
       "held_at": "2026-12-29T12:05:17Z"
-    },
-    {
-      "video_id": "zHIij2J23E8",
-      "reason": "미등록 채널",
-      "channel_id": "UCvPxclHY_aGNqBvrKxVPzHw",
-      "channel": "이내",
-      "source": "api",
-      "title": "아이브(IVE) - Looks Can Kill 장원영(JANG WON YOUNG)직캠",
-      "held_at": "2026-12-29T12:05:00Z"
     },
     {
       "video_id": "zIZ2gfTrml8",
@@ -25430,6 +25250,195 @@
       "source": "api",
       "title": "🫡 #サマソニ DAY1 終了！",
       "held_at": "2026-12-30T22:43:51Z"
+    },
+    {
+      "video_id": "OTdEPqf6hss",
+      "reason": "미등록 채널",
+      "channel_id": "UCLJlgmNo0DpqXCCiMdRNK_w",
+      "channel": "IM.INFINITEMOVE",
+      "source": "api",
+      "title": "2026 아이엠 IM (InfiniteMove) 입학식ㅣI DO ME - KiiiKiii (풀캠)ㅣDance cover",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "iPVEhj6t1mg",
+      "reason": "미등록 채널",
+      "channel_id": "UC1dDnIYrX0-6Tfc4vf3bgsw",
+      "channel": "냠",
+      "source": "api",
+      "title": "[4K] 261108 2026 KGMA 코그뮤 KiiiKiii 키키 Pop Off Pop Off + 404 (New Era) FULLCAM 풀캠",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "Bgs9Ps9ZLtA",
+      "reason": "미등록 채널",
+      "channel_id": "UCtizSJ1cjS5JxTC_-rIcnGQ",
+      "channel": "나의달 NAEDAL",
+      "source": "api",
+      "title": "261107 지유 JIYU 키키 KiiiKiii 풀버전 4K 60P 직캠 @Save Race 2026 여의도공원 by 나의달 NAEDAL",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "WE8MqVICIzw",
+      "reason": "미등록 채널",
+      "channel_id": "UCu4ZRf_GV_fOLhrsuqXUlLA",
+      "channel": "SOLISM",
+      "source": "api",
+      "title": "[4K] 261010 MACAU NBAHOUSE │ KiiiKiii LEESOL 'DANCING ALONE' FOCUS(키키 이솔 'DANCING ALONE' 직캠",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "ivfu1XiiPwI",
+      "reason": "미등록 채널",
+      "channel_id": "UChclmqneI2v88SLPsaBCmWQ",
+      "channel": "따봉",
+      "source": "api",
+      "title": "(세로캠  Full ver.) 261004 Delulu - KiiiKiii #지유 2026 강남페스티벌 / 학동사거리 #키키 #JIYU #직캠 #Fancam",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "D7PjAaQTNm8",
+      "reason": "미등록 채널",
+      "channel_id": "UChclmqneI2v88SLPsaBCmWQ",
+      "channel": "따봉",
+      "source": "api",
+      "title": "261004 404 (New Era) - 키키 JIYU #KiiiKiii #지유 #직캠 #Fancam 세로캠 02",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "iUkb6S9Ylx8",
+      "reason": "미등록 채널",
+      "channel_id": "UCF_76U7I7UxadB0O3yLg_dw",
+      "channel": "FANTUBE ARCHIVE",
+      "source": "api",
+      "title": "[4K] KiiiKiii 키키 성신여대 축제 직캠 Full 260917",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "_v56owWjX8U",
+      "reason": "미등록 채널",
+      "channel_id": "UCi2gSRWFxaFeKPOe0wGfoPg",
+      "channel": "쇼미더스타 SMTS",
+      "source": "api",
+      "title": "키키(KiiiKiii) 가천대 축제 풀버전 | 260916",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "_tmMvjohR-U",
+      "reason": "미등록 채널",
+      "channel_id": "UC_ct0WvQdb950JzoHfzpgGA",
+      "channel": "아티스트 도우미",
+      "source": "api",
+      "title": "KiiiKiii (키키) 가천대 공연 풀영상 260916",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "xlXiab57TRE",
+      "reason": "미등록 채널",
+      "channel_id": "UCqILOu8pLZwDnnqmBx5iWyA",
+      "channel": "K POP On Trend",
+      "source": "api",
+      "title": "팝옵팝옵 지유 직캠 안 본 사람 없게 해주세요 #키키 #kiiikiii #jiyu #kpop #shorts",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "Uf5-2sjf7HU",
+      "reason": "미등록 채널",
+      "channel_id": "UCSWVCjdp-PAF_Y2NgLeZ74A",
+      "channel": "Ji hoon TV",
+      "source": "api",
+      "title": "키키 (KiiiKiii) 2026 여수세계섬박람회 축하공연 4k60p Full Ver",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "5-QZ8il6RKY",
+      "reason": "미등록 채널",
+      "channel_id": "UCxDa0oDpElQ0CfmfWmPXXwQ",
+      "channel": "Starrysky",
+      "source": "api",
+      "title": "260905 KiiiKiii (키키) - 여수 세계섬박람회 직캠 (Fancam)",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "0qmqHIZ26Sg",
+      "reason": "미등록 채널",
+      "channel_id": "UCbQJiQNqAbki6aZ3p3vAeRg",
+      "channel": "The Sin",
+      "source": "api",
+      "title": "이솔 LEESOL KiiiKiii 키키 - 404 (New Era) @260905 여수세계섬박람회 개막식",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "LnRB_ERrfJc",
+      "reason": "미등록 채널",
+      "channel_id": "UC628CoffVuMXFSAfSYt1nzg",
+      "channel": "Lucíaa",
+      "source": "api",
+      "title": "(MIRROR) KiiiKiii 키키 - 'Candy Pink Magic Hole Flip Phone' Dance Practice",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "YjocY9Bzfwo",
+      "reason": "미등록 채널",
+      "channel_id": "UCy8cMsbXq3acYhtKr_STEoA",
+      "channel": "For your moments",
+      "source": "api",
+      "title": "WONYOUNG’s “Baddie” Stare | IVE Live",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "37Cku-yTlgw",
+      "reason": "미등록 채널",
+      "channel_id": "UCy8cMsbXq3acYhtKr_STEoA",
+      "channel": "For your moments",
+      "source": "api",
+      "title": "YUJIN’s “Kitsch” Close-Ups | IVE Live",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "btI_4Rf0Nk4",
+      "reason": "미등록 채널",
+      "channel_id": "UCOJ0lMBrsQ0sVHFqN4AXc_w",
+      "channel": "Match",
+      "source": "api",
+      "title": "Looks can kill wonyoung fan cam  #wonyoung #ive",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "90xKgjaPvrk",
+      "reason": "미등록 채널",
+      "channel_id": "UCFyxdnPWxXnLkwJOD0eAtUQ",
+      "channel": "KISSTILLUDROP",
+      "source": "api",
+      "title": "#ANYUJIN #IVE Looks Can Kill face-cam close up l SBS Inkigayo 261025 #안유진 #fancam #직캠 #shorts",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "zHIij2J23E8",
+      "reason": "미등록 채널",
+      "channel_id": "UCvPxclHY_aGNqBvrKxVPzHw",
+      "channel": "이내",
+      "source": "api",
+      "title": "아이브(IVE) - Looks Can Kill 장원영(JANG WON YOUNG)직캠",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "chEH4_uLxFc",
+      "reason": "미등록 채널",
+      "channel_id": "UCa_ZvignH3RYnAviojiIh2g",
+      "channel": "kpop.mp4",
+      "source": "api",
+      "title": "261009 에스파 카리나 Black Mamba 페이스캠 | Seattle",
+      "held_at": "2026-12-30T23:27:06Z"
+    },
+    {
+      "video_id": "ig0zffNVLLA",
+      "reason": "미등록 채널",
+      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+      "channel": "Rock Music",
+      "source": "api",
+      "title": "아이브 리즈 '뱅뱅 BANG BANG' 4K 세로직캠 (IVE LIZ FanCam) | #대구세계마스터즈육상경기대회",
+      "held_at": "2026-12-30T23:27:06Z"
     }
   ]
 }
