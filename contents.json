@@ -1,5 +1,36 @@
 [
   {
+    "date": "2027-01-01",
+    "published_at": "2026-12-31T15:43:22Z",
+    "title": "[2026 MBC 가요대제전] IVE (아이브) - INTRO + BANG BANG (Western Ver.), MBC 261231 방송",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "group": "IVE",
+    "category": "MBCkpop",
+    "channel": "MBCkpop",
+    "video_id": "dkTW6IOFt-U",
+    "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+    "source_kind": "external",
+    "duration": 305,
+    "thumbnail_url": "https://i.ytimg.com/vi/dkTW6IOFt-U/hqdefault.jpg",
+    "description": "#IVE #아이브 #BANGBANG #가요대제전 #MBCKPOP\n\n★★★More clips are available★★★\niMBC\nhttps://program.imbc.com/2026gayo\n\nⓒ MBC&iMBC 무단 전재, 재배포 및 이용(AI학습 포함) 금지",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_hashtags": [
+      "#IVE",
+      "#아이브",
+      "#BANGBANG",
+      "#가요대제전",
+      "#MBCKPOP"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-31T15:50:49Z",
+    "bucket": "Stage",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=dkTW6IOFt-U"
+  },
+  {
     "date": "2026-12-31",
     "published_at": "2026-12-30T18:46:45Z",
     "title": "So sweet! (Cr: luvdives3 on tt) #IVE #아이브 #アイヴ #Wonyoung #장원영 #funny #meme #ivearemyults #fansign",
