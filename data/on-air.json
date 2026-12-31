@@ -1,16 +1,16 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2026-12-31T22:42:07Z",
- "checked": 1798756927646,
+ "generated_at": "2026-12-31T23:39:00Z",
+ "checked": 1798760340460,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798756927.646383,
-  "MZH8NFfN5aM": 1798756927.646383,
-  "rfUevQljQgY": 1798756927.646383,
-  "t4zxdWWEbEw": 1798756927.646383
+  "8oaU3R0zkFM": 1798760340.4602368,
+  "MZH8NFfN5aM": 1798760340.4602368,
+  "rfUevQljQgY": 1798760340.4602368,
+  "t4zxdWWEbEw": 1798760340.4602368
  },
  "items": [
   {
@@ -99,7 +99,7 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "Bw2H6-meTDUcKnfVuTXgrujKkqs",
+   "etag": "-6KV0D1wyVbdM7qN0Lmhip7zZwY",
    "id": "MZH8NFfN5aM",
    "snippet": {
     "publishedAt": "2026-12-24T01:50:39Z",
@@ -191,13 +191,13 @@
    "liveStreamingDetails": {
     "actualStartTime": "2026-12-31T21:21:53Z",
     "scheduledStartTime": "2026-12-31T21:30:00Z",
-    "concurrentViewers": "4580",
+    "concurrentViewers": "9896",
     "activeLiveChatId": "Cg0KC01aSDhORmZONWFNKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILTVpIOE5GZk41YU0"
    }
   },
   {
    "kind": "youtube#video",
-   "etag": "57WH7s0p38EQzujkLQofIy7tn6g",
+   "etag": "lzfeTxnP2032cLw5K3bLoLZQWpc",
    "id": "rfUevQljQgY",
    "snippet": {
     "publishedAt": "2026-12-24T02:01:21Z",
@@ -290,13 +290,13 @@
    "liveStreamingDetails": {
     "actualStartTime": "2026-12-31T21:21:30Z",
     "scheduledStartTime": "2026-12-31T21:30:00Z",
-    "concurrentViewers": "5475",
+    "concurrentViewers": "8302",
     "activeLiveChatId": "Cg0KC3JmVWV2UWxqUWdZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILcmZVZXZRbGpRZ1k"
    }
   },
   {
    "kind": "youtube#video",
-   "etag": "hYZ2kq1dNZOP-L9qIGfvY_I2fh8",
+   "etag": "UkutCltkDNuxi6WBUfy3WBornpc",
    "id": "t4zxdWWEbEw",
    "snippet": {
     "publishedAt": "2026-12-31T01:59:15Z",
@@ -390,7 +390,7 @@
    "liveStreamingDetails": {
     "actualStartTime": "2026-12-31T22:26:06Z",
     "scheduledStartTime": "2026-12-31T22:30:00Z",
-    "concurrentViewers": "2141",
+    "concurrentViewers": "7362",
     "activeLiveChatId": "Cg0KC3Q0enhkV1dFYkV3KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILdDR6eGRXV0ViRXc"
    }
   }
