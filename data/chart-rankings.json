@@ -1,12 +1,12 @@
 {
-  "updated_at": "2027-01-01T03:50:48+09:00",
+  "updated_at": "2027-01-01T04:47:44+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2027-01-01T02:49:28+09:00",
+      "updated_at": "2027-01-01T04:47:41+09:00",
       "entries": [
         {
           "rank": 18,
@@ -38,30 +38,16 @@
         },
         {
           "rank": 62,
-          "change": "down",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 61,
+          "previous_rank": 62,
           "history": [
             61,
             62
-          ]
-        },
-        {
-          "rank": 100,
-          "change": "same",
-          "delta": 0,
-          "title": "Pop Off Pop Off",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "artist_verified": true,
-          "previous_rank": 100,
-          "history": [
-            100,
-            100
           ]
         }
       ]
@@ -70,31 +56,31 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2027-01-01T02:49:29+09:00",
+      "updated_at": "2027-01-01T04:47:41+09:00",
       "entries": [
         {
-          "rank": 28,
-          "change": "same",
-          "delta": 0,
+          "rank": 42,
+          "change": "down",
+          "delta": 8,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 28,
+          "previous_rank": 34,
           "history": [
-            28,
-            28
+            34,
+            42
           ]
         },
         {
           "rank": 74,
-          "change": "same",
-          "delta": 0,
+          "change": "up",
+          "delta": 1,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 74,
+          "previous_rank": 75,
           "history": [
             74,
             74
@@ -116,13 +102,13 @@
         },
         {
           "rank": 100,
-          "change": "down",
-          "delta": 1,
+          "change": "same",
+          "delta": 0,
           "title": "Pop Off Pop Off",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 99,
+          "previous_rank": 100,
           "history": [
             99,
             100
@@ -134,7 +120,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2027-01-01T02:49:30+09:00",
+      "updated_at": "2027-01-01T04:47:42+09:00",
       "entries": [
         {
           "rank": 24,
@@ -204,7 +190,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2027-01-01T03:50:46+09:00",
+      "updated_at": "2027-01-01T04:47:43+09:00",
       "entries": [
         {
           "rank": 20,
@@ -255,7 +241,7 @@
       "id": "bugs",
       "name": "Bugs",
       "source": "https://music.bugs.co.kr/chart",
-      "updated_at": "2027-01-01T03:50:48+09:00",
+      "updated_at": "2027-01-01T04:47:44+09:00",
       "entries": [
         {
           "rank": 8,
