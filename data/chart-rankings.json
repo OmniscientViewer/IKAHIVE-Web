@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T18:54:07+09:00",
+  "updated_at": "2026-12-31T19:52:45+09:00",
   "fallback": false,
   "charts": [
     {
       "id": "melon",
       "name": "Melon",
       "source": "https://www.melon.com/chart/index.htm",
-      "updated_at": "2026-12-31T18:54:02+09:00",
+      "updated_at": "2026-12-31T19:52:40+09:00",
       "entries": [
         {
-          "rank": 18,
-          "change": "same",
-          "delta": 0,
+          "rank": 19,
+          "change": "down",
+          "delta": 1,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
@@ -19,7 +19,8 @@
           "previous_rank": 18,
           "history": [
             18,
-            18
+            18,
+            19
           ]
         },
         {
@@ -56,7 +57,7 @@
       "id": "flo",
       "name": "FLO",
       "source": "https://www.music-flo.com/browse",
-      "updated_at": "2026-12-31T18:54:03+09:00",
+      "updated_at": "2026-12-31T19:52:41+09:00",
       "entries": [
         {
           "rank": 27,
@@ -74,13 +75,13 @@
         },
         {
           "rank": 70,
-          "change": "up",
-          "delta": 3,
+          "change": "same",
+          "delta": 0,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 73,
+          "previous_rank": 70,
           "history": [
             73,
             70
@@ -88,30 +89,31 @@
         },
         {
           "rank": 72,
-          "change": "up",
-          "delta": 7,
+          "change": "same",
+          "delta": 0,
           "title": "404 (New Era)",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 79,
+          "previous_rank": 72,
           "history": [
             79,
             72
           ]
         },
         {
-          "rank": 96,
-          "change": "up",
+          "rank": 97,
+          "change": "down",
           "delta": 1,
           "title": "Pop Off Pop Off",
           "artist": "KiiiKiii",
           "group": "KiiiKiii",
           "artist_verified": true,
-          "previous_rank": 97,
+          "previous_rank": 96,
           "history": [
             97,
-            96
+            96,
+            97
           ]
         }
       ]
@@ -120,7 +122,7 @@
       "id": "spotify",
       "name": "Spotify",
       "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-      "updated_at": "2026-12-31T18:54:04+09:00",
+      "updated_at": "2026-12-31T19:52:42+09:00",
       "entries": [
         {
           "rank": 24,
@@ -190,7 +192,7 @@
       "id": "youtube",
       "name": "YouTube Music",
       "source": "https://charts.youtube.com/charts/TopSongs/kr",
-      "updated_at": "2026-12-31T18:54:06+09:00",
+      "updated_at": "2026-12-31T19:52:43+09:00",
       "entries": [
         {
           "rank": 20,
@@ -241,30 +243,51 @@
       "id": "bugs",
       "name": "Bugs",
       "source": "https://music.bugs.co.kr/chart",
-      "updated_at": "2026-12-31T18:54:07+09:00",
+      "updated_at": "2026-12-31T19:52:45+09:00",
       "entries": [
         {
-          "rank": 14,
+          "rank": 13,
           "change": "up",
           "delta": 1,
           "title": "Looks Can Kill",
           "artist": "IVE",
           "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 15,
+          "previous_rank": 14,
           "history": [
             17,
             13,
             12,
             14,
             15,
-            14
+            14,
+            13
           ]
         },
         {
           "rank": 39,
-          "change": "same",
-          "delta": 0,
+          "change": "up",
+          "delta": 20,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii",
+          "artist_verified": true,
+          "previous_rank": 59,
+          "history": [
+            48,
+            52,
+            49,
+            46,
+            39,
+            47,
+            59,
+            39
+          ]
+        },
+        {
+          "rank": 46,
+          "change": "down",
+          "delta": 7,
           "title": "BANG BANG",
           "artist": "IVE",
           "group": "IVE",
@@ -273,32 +296,48 @@
           "history": [
             34,
             56,
-            39
+            39,
+            46
           ]
         },
         {
-          "rank": 59,
-          "change": "down",
-          "delta": 12,
-          "title": "404 (New Era)",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
+          "rank": 57,
+          "change": "up",
+          "delta": 28,
+          "title": "I AM",
+          "artist": "IVE",
+          "group": "IVE",
           "artist_verified": true,
-          "previous_rank": 47,
+          "previous_rank": 85,
           "history": [
-            48,
-            52,
-            49,
-            46,
-            39,
-            47,
-            59
+            85,
+            95,
+            76,
+            85,
+            57
           ]
         },
         {
           "rank": 75,
-          "change": "same",
-          "delta": 0,
+          "change": "up",
+          "delta": 23,
+          "title": "Pop Off Pop Off",
+          "artist": "KiiiKiii",
+          "group": "KiiiKiii",
+          "artist_verified": true,
+          "previous_rank": 98,
+          "history": [
+            64,
+            41,
+            79,
+            98,
+            75
+          ]
+        },
+        {
+          "rank": 90,
+          "change": "down",
+          "delta": 15,
           "title": "REBEL HEART",
           "artist": "IVE",
           "group": "IVE",
@@ -307,39 +346,8 @@
           "history": [
             88,
             94,
-            75
-          ]
-        },
-        {
-          "rank": 85,
-          "change": "down",
-          "delta": 9,
-          "title": "I AM",
-          "artist": "IVE",
-          "group": "IVE",
-          "artist_verified": true,
-          "previous_rank": 76,
-          "history": [
-            85,
-            95,
-            76,
-            85
-          ]
-        },
-        {
-          "rank": 98,
-          "change": "down",
-          "delta": 19,
-          "title": "Pop Off Pop Off",
-          "artist": "KiiiKiii",
-          "group": "KiiiKiii",
-          "artist_verified": true,
-          "previous_rank": 79,
-          "history": [
-            64,
-            41,
-            79,
-            98
+            75,
+            90
           ]
         }
       ]
