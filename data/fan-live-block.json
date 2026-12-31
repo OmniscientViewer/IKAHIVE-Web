@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 14,
   "items": [
     {
       "video_id": "5ApgtonQtXc",
@@ -24,6 +24,14 @@
       "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
       "channel": "KURØMEI",
       "title": "야식 시키기 전 이 대화 꼭 나옴"
+    },
+    {
+      "video_id": "IT3qulidPCk",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T18:46:44Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "2026 MBC Gayo Daejejeon Ending NMIXX, ENHYPEN, ATEEZ, ALLDAY PROJECT, NEXZ, AESPA, ITZY, RIIZE &More"
     },
     {
       "video_id": "L5MbcuXKT60",

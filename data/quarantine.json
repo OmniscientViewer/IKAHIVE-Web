@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T18:41:17Z",
-  "count": 3349,
+  "updated_at": "2026-12-31T18:46:45Z",
+  "count": 3367,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -30301,24 +30301,6 @@
       "held_at": "2026-12-31T17:46:19Z"
     },
     {
-      "video_id": "c_Huq1DJ18w",
-      "reason": "fan-title-unproven",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "source": "api",
-      "title": "MC Karina AESPA & Dohoon TWS at the 2026 MBC Gayo Daejejeon",
-      "held_at": "2026-12-31T17:46:19Z"
-    },
-    {
-      "video_id": "gf_KZTMBc1Y",
-      "reason": "fan-title-unproven",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "source": "api",
-      "title": "CORTIS Seonghyeon's Knee Injury Update | CORTIS at the 2026 MBC Gayo Daejejeon",
-      "held_at": "2026-12-31T17:46:19Z"
-    },
-    {
       "video_id": "ig3RQFI9SpQ",
       "reason": "fan-title-unproven",
       "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
@@ -30787,15 +30769,6 @@
       "held_at": "2026-12-31T18:41:16Z"
     },
     {
-      "video_id": "BYJ88hXB-b4",
-      "reason": "fan-title-unproven",
-      "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
-      "channel": "pupbit",
-      "source": "api",
-      "title": "sweet sour",
-      "held_at": "2026-12-31T18:41:16Z"
-    },
-    {
       "video_id": "qvVvTadxuf0",
       "reason": "미등록 채널",
       "channel_id": "UCAfWfBJ_JIJHFvhW3BD6YHw",
@@ -31244,6 +31217,195 @@
       "source": "api",
       "title": "가요대전 MC 보다가 마차 타고 나와 핑클 화이트 부른 안유진",
       "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "0NbVwkYoex8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+      "channel": "WY",
+      "source": "api",
+      "title": "ท่าเดินไปรับรางวัลแบบสวยๆ วันนี้รับไป 5 รางวัลกลับบ้านนะคะ จริตการเดิ...",
+      "held_at": "2026-12-31T18:46:44Z"
+    },
+    {
+      "video_id": "2SnlzaW67A4",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+      "channel": "마이돌",
+      "source": "api",
+      "title": "소연 노래하다 기안84 한마디에 빵 터짐ㅋㅋ 2026 연말 무대 TOP5 #Shorts",
+      "held_at": "2026-12-31T18:46:44Z"
+    },
+    {
+      "video_id": "BYJ88hXB-b4",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+      "channel": "pupbit",
+      "source": "api",
+      "title": "sweet sour",
+      "held_at": "2026-12-31T18:46:44Z"
+    },
+    {
+      "video_id": "IT3qulidPCk",
+      "reason": "fan-live",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "2026 MBC Gayo Daejejeon Ending NMIXX, ENHYPEN, ATEEZ, ALLDAY PROJECT, NEXZ, AESPA, ITZY, RIIZE &More",
+      "held_at": "2026-12-31T18:46:44Z"
+    },
+    {
+      "video_id": "JvR_Oi4MIiE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCIOhii4nM9QNS3PGTYk8u0Q",
+      "channel": "케이돌프리즘 K-idol Prism",
+      "source": "api",
+      "title": "코디님 이번엔 진짜 보너스 받으셔야 돼 #ive",
+      "held_at": "2026-12-31T18:46:44Z"
+    },
+    {
+      "video_id": "Y18ETRgXvEg",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "261231 I wanna know know know know💛",
+      "held_at": "2026-12-31T18:46:44Z"
+    },
+    {
+      "video_id": "1ugGNBDs8lw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] NCT DREAM - Candy",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "6slSqAkhW78",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] 베스티 - 연애의 조건  #motionhive #dance #kpop",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "8QFPrv1IXeU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "BTS Wrap 'THE CITY ARIRANG - SINGAPORE' Month-Long Takeover With 37 Partners #Shorts",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "JrrfzuACz5A",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+      "channel": "LuvBe",
+      "source": "api",
+      "title": "드레스가 눈에 띄는 배우 임지연 SBS 연기대상 레드카펫 /26.12.31/",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "O3q8mdSk2yU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "N.Flying's Kim Jae Hyun to Sit Out Billboard Korea NIGHT : COUNTDOWN Due to Health #Shorts",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "Va8Ili3jdEs",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] RESCENE - With",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "We-IkRvJmXw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] 베스티 - 연애의 조건",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "iuTKxdwRhtA",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] RESCENE - With  #motionhive #dance #kpop",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "jCxRn_ybHcc",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] RESCENE - With",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "qszdGdgxorY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] NCT DREAM - Candy",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "sD1yTvNdmUY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+      "channel": "MotionHive Dance Studio",
+      "source": "api",
+      "title": "[K-POP] 베스티 - 연애의 조건  #motionhive #dance #kpop",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "Bc-NRO3_Z5g",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "THE BOYZ's Eric Unveils First Concept Photos for Solo EP 'THE ENERGY PART.1' #Shorts",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "XJjqqBOxwLE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "CRAVITY Reveal Serim's Self-Composed 'Byeoldo Ttajeulge' After Contract Renewals #Shorts",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "c_Huq1DJ18w",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "MC Karina AESPA & Dohoon TWS at the 2026 MBC Gayo Daejejeon",
+      "held_at": "2026-12-31T18:46:45Z"
+    },
+    {
+      "video_id": "gf_KZTMBc1Y",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "CORTIS Seonghyeon's Knee Injury Update | CORTIS at the 2026 MBC Gayo Daejejeon",
+      "held_at": "2026-12-31T18:46:45Z"
     }
   ]
 }
