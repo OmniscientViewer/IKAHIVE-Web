@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T01:41:44Z",
-  "count": 384,
+  "updated_at": "2026-12-31T11:46:23Z",
+  "count": 386,
   "items": [
     {
       "video_id": "-k5bjuczAak",
@@ -12159,6 +12159,32 @@
       "source": "collect_external",
       "first_seen": "2026-12-29T19:47:01Z",
       "last_seen": "2026-12-29T19:47:01Z"
+    },
+    {
+      "video_id": "HYR-Y9tjQCA",
+      "title": "[2026 가요대전 30th 4K] 앤더블 한유진 'We Wish You a Merry Christmas+French Kissing'(AND2BLE HAN YUJIN FanCam)",
+      "channel": "SBSKPOP ZOOM",
+      "description": "[2026 가요대전 30th 4K] 앤더블 한유진 'We Wish You a Merry Christmas + French Kissing' (AND2BLE HAN YUJIN FanCam) @SBS GayoDaejeon 261225\n\n#2026가요대전30th #앤더블 #AND2BLE\n--------------------------------------------------------------------------------------\n\n☞ MORE ＂SBS KPOP＂\n\nTwitter : https://twitter.com/kpop_sbs\nFacebook : https://www.facebook.com/sbskpop\nInstagram : https://instagram.com/sbskpop_official",
+      "members": [
+        "안유진"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-31T11:46:23Z",
+      "last_seen": "2026-12-31T11:46:23Z"
+    },
+    {
+      "video_id": "bB0RDMQHO24",
+      "title": "[풀영상] ✨2026 KBS 연기대상 레드카펫✨｜ 남궁민·안은진·남지현·장혁·이현욱·진세연·안희연·하석진·박기웅·최수영·문상민·김대명·이주안·조아람·이상희·엄현경·주종혁 외",
+      "channel": "K-Culture NOW by 연합뉴스",
+      "description": "🔽TIME LINE🔽\n00:00 [결혼의 완성]  남궁민\n02:06 [은애하는 도적님아] 남지현\n03:06 [너 말고 다른 연애] 안은진\n04:59 [사랑이 온다] 하석진·안희연\n06:30 [문무] 이현욱\n07:23 [문무] 장혁\n08:12 [MC] 장성규·최수영·문상민\n09:16 [사랑을 처방해 드립니다] 박기웅·진세연\n10:23 [결혼의 완성] 이상희\n1104 [결혼의 완성] 김대명\n11:45 [사랑이 온다] 윤유선\n12:19 [은애하는 도적님아] 최원영·한소은\n13:24 [기쁜 우리 좋은 날 ] 엄현경\n14:10 [기쁜 우리 좋은 날] 윤종훈\n14:41 [문무] 최수린\n15:18 [너 말고 다른 연애] 조아람\n16:10 [붉은 진주]강다빈·남상지\n16:57 [너 말고 다른 연애] 이주안\n18:17 [결",
+      "members": [
+        "가을"
+      ],
+      "reason": "이름 단독 언급, 그룹 근거 없음",
+      "source": "api",
+      "first_seen": "2026-12-31T11:46:23Z",
+      "last_seen": "2026-12-31T11:46:23Z"
     }
   ]
 }
