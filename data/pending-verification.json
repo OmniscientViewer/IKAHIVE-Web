@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-31T19:33:18Z",
- "count": 1175,
+ "updated_at": "2026-12-31T19:53:52Z",
+ "count": 1148,
  "items": [
   {
    "video_id": "WK2zXhyFK3E",
@@ -5676,11 +5676,11 @@
    "channel": "키키보드 KiiiKiiiBoard",
    "description": "키키 데뷔 쇼케이스 The 1st EP [UNCUT GEM] #KiiiKiii #키키 #BTG #UNCUT_GEM #KiiiKiii_BTG #KiiiKiii_UNCUTGEM.",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -5689,11 +5689,11 @@
    "channel": "Just another Dive for IVE",
    "description": "Excuse the loud fan chants / sing-along and screams- it's a music festival after all! Shot on Samsung S24 Ultra Fourth row from ...",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -5702,11 +5702,11 @@
    "channel": "Just another Dive for IVE",
    "description": "IVE Fan Concert the Prom Queens in Taipei 20230625 Royal.",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -5715,11 +5715,11 @@
    "channel": "Just another Dive for IVE",
    "description": "IVE Fan Concert the Prom Queens in Taipei 20230624 Kitsch.",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -5728,11 +5728,11 @@
    "channel": "IVE PHILIPPINES",
    "description": "DIVEs! As a gift for the successful fan concert by IVE yesterday at Smart Araneta Colliseum, here's our fan video dedicated for our ...",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -5767,11 +5767,11 @@
    "channel": "DIVE INTO IVE",
    "description": "ive #rei.",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -5780,11 +5780,11 @@
    "channel": "blink into ive 🚀",
    "description": "다음주 할명수 예고 #아이브 #IVE https://www.youtube.com/@halmyungsoo.",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2026-12-28T19:45:20Z",
+   "last_seen": "2026-12-31T19:51:41Z",
    "attempts": 6,
    "state": "unverifiable",
    "source": "yt-dlp",
-   "reason": "filtered",
+   "reason": "player-blocked",
    "checked_at": "2026-12-29T03:06:09Z"
   },
   {
@@ -7224,11 +7224,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T14:28:27Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "-XstkNX8keU",
@@ -7471,11 +7471,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T14:28:27Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "4F8U6Ahnayw",
@@ -7666,11 +7666,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "6sgi7CDdVl0",
@@ -7822,11 +7822,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "9dwDuKhwHmQ",
@@ -7913,11 +7913,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "AnLm6Td9QoY",
@@ -7926,11 +7926,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T17:27:34Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "AuwPhvTDMrw",
@@ -8108,11 +8108,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T12:34:47Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "DWP0G-twBLA",
@@ -8719,11 +8719,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "KoeXUEL0NRc",
@@ -8771,11 +8771,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "Lz6iqJRFeKs",
@@ -8875,11 +8875,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "N5xEaOjZFIg",
@@ -8992,11 +8992,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "OLCxQ-oVdmg",
@@ -9005,11 +9005,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "OM-SI78LvMo",
@@ -9252,11 +9252,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "SYdnYxo1u-Q",
@@ -9772,11 +9772,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "YhJ-0YEDzfE",
@@ -10461,11 +10461,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:21Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "g99CkLZiDNg",
@@ -10617,11 +10617,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T14:28:27Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "i2HylGo1w0M",
@@ -10669,11 +10669,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "igiBWv61bwQ",
@@ -10708,11 +10708,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T16:41:30Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "jhzR0a5wy7U",
@@ -10903,11 +10903,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T17:27:34Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "nA6g3A2oMlU",
@@ -11124,11 +11124,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T15:59:45Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "qkx8yHWc3j8",
@@ -11592,11 +11592,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T18:46:42Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "wu3yHrM_vWA",
@@ -11631,11 +11631,11 @@
    "description": "",
    "first_seen": "2026-12-31T11:53:06Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:22Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "x7WZXR8lU2o",
@@ -12229,11 +12229,11 @@
    "description": "",
    "first_seen": "2026-12-31T15:11:37Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:45Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "gf_KZTMBc1Y",
@@ -12242,11 +12242,11 @@
    "description": "",
    "first_seen": "2026-12-31T15:11:37Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 2,
+   "attempts": 3,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:45Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "ig3RQFI9SpQ",
@@ -12359,11 +12359,11 @@
    "description": "",
    "first_seen": "2026-12-31T15:12:47Z",
    "last_seen": "2026-12-31T15:17:00Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:19Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "1yfyl-zxuB0",
@@ -12385,11 +12385,11 @@
    "description": "",
    "first_seen": "2026-12-31T15:54:19Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:19Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "Af1sdOWCvZg",
@@ -12437,11 +12437,11 @@
    "description": "",
    "first_seen": "2026-12-31T15:54:19Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "fan-rss",
    "reason": "filtered",
-   "checked_at": "2026-12-31T17:46:19Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "XS_lD23PPos",
@@ -12644,11 +12644,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12657,11 +12657,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12670,11 +12670,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12683,11 +12683,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12696,11 +12696,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12709,11 +12709,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12722,11 +12722,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12735,11 +12735,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12748,11 +12748,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12761,11 +12761,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12774,11 +12774,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12787,11 +12787,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12800,11 +12800,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12813,11 +12813,11 @@
    "channel": "SBS Entertainment",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12826,11 +12826,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12839,11 +12839,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12852,11 +12852,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12865,11 +12865,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12878,12 +12878,12 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
-   "attempts": 1,
+   "last_seen": "2026-12-31T19:35:54Z",
+   "attempts": 2,
    "state": "pending",
    "source": "event-audit:SBS 가요대전",
    "reason": "needs-review",
-   "checked_at": "2026-12-31T17:46:20Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "IhBHaP_3RfI",
@@ -12891,11 +12891,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12904,11 +12904,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12917,11 +12917,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12930,11 +12930,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12943,11 +12943,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12956,11 +12956,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12969,11 +12969,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12982,11 +12982,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -12995,11 +12995,11 @@
    "channel": "SBS Entertainment",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13008,11 +13008,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13021,11 +13021,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13034,11 +13034,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13047,11 +13047,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13060,11 +13060,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13073,11 +13073,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13086,11 +13086,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13099,11 +13099,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13112,11 +13112,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13125,11 +13125,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13138,11 +13138,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13151,11 +13151,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13164,11 +13164,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13177,11 +13177,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13190,11 +13190,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13203,11 +13203,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13216,11 +13216,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13229,11 +13229,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13242,11 +13242,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13255,11 +13255,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13268,11 +13268,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13281,11 +13281,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13294,11 +13294,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13307,11 +13307,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13320,11 +13320,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13333,11 +13333,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2026-12-31T17:34:53Z",
-   "last_seen": "2026-12-31T17:34:53Z",
+   "last_seen": "2026-12-31T19:35:54Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13346,11 +13346,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13359,11 +13359,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13372,11 +13372,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13385,11 +13385,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13398,11 +13398,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13411,11 +13411,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13424,11 +13424,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13437,11 +13437,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13450,11 +13450,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13463,11 +13463,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13476,11 +13476,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13489,11 +13489,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13502,11 +13502,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13515,11 +13515,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13528,11 +13528,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13541,11 +13541,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13554,11 +13554,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13567,11 +13567,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13580,11 +13580,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13593,11 +13593,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13606,11 +13606,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13619,11 +13619,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13632,11 +13632,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13645,11 +13645,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13658,11 +13658,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13671,11 +13671,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13684,11 +13684,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13697,11 +13697,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13710,11 +13710,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13723,11 +13723,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13736,11 +13736,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13749,11 +13749,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13762,11 +13762,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13775,11 +13775,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13788,11 +13788,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13801,11 +13801,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13814,11 +13814,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13827,11 +13827,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13840,11 +13840,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13853,11 +13853,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13866,11 +13866,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13879,11 +13879,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:20Z"
   },
   {
@@ -13892,11 +13892,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13905,11 +13905,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13918,11 +13918,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13931,11 +13931,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13944,11 +13944,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13957,11 +13957,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13970,11 +13970,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13983,11 +13983,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -13996,11 +13996,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14009,11 +14009,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14022,11 +14022,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14035,11 +14035,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14048,11 +14048,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14061,11 +14061,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14074,11 +14074,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14087,11 +14087,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14100,11 +14100,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14113,11 +14113,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14126,11 +14126,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14139,11 +14139,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14152,11 +14152,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14165,11 +14165,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14178,11 +14178,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14191,11 +14191,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14204,11 +14204,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14217,11 +14217,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14230,11 +14230,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14243,11 +14243,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14256,11 +14256,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14269,11 +14269,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14282,11 +14282,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14295,11 +14295,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14308,11 +14308,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14321,11 +14321,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14334,11 +14334,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14347,11 +14347,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14360,11 +14360,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14373,11 +14373,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14386,11 +14386,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14399,11 +14399,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14412,11 +14412,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14425,11 +14425,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:56Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14438,11 +14438,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14451,11 +14451,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14464,11 +14464,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14477,11 +14477,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14490,11 +14490,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2026-12-31T17:34:54Z",
-   "last_seen": "2026-12-31T17:34:54Z",
+   "last_seen": "2026-12-31T19:35:55Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2026-12-31T17:46:21Z"
   },
   {
@@ -14504,11 +14504,11 @@
    "description": "",
    "first_seen": "2026-12-31T17:48:45Z",
    "last_seen": "2026-12-31T17:48:45Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "rss-audit-2027-01-01",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:44Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "2SnlzaW67A4",
@@ -14517,11 +14517,11 @@
    "description": "",
    "first_seen": "2026-12-31T17:48:45Z",
    "last_seen": "2026-12-31T17:48:45Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "rss-audit-2027-01-01",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:44Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "BYJ88hXB-b4",
@@ -14530,11 +14530,11 @@
    "description": "",
    "first_seen": "2026-12-31T17:48:45Z",
    "last_seen": "2026-12-31T17:48:45Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "rss-audit-2027-01-01",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:44Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "IT3qulidPCk",
@@ -14556,11 +14556,11 @@
    "description": "",
    "first_seen": "2026-12-31T17:48:45Z",
    "last_seen": "2026-12-31T17:48:45Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "rss-audit-2027-01-01",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:44Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "Y18ETRgXvEg",
@@ -14569,11 +14569,11 @@
    "description": "",
    "first_seen": "2026-12-31T17:48:45Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 1,
+   "attempts": 2,
    "state": "pending",
    "source": "rss-audit-2027-01-01",
    "reason": "filtered",
-   "checked_at": "2026-12-31T18:46:44Z"
+   "checked_at": "2026-12-31T19:53:42Z"
   },
   {
    "video_id": "1ugGNBDs8lw",
@@ -14751,58 +14751,11 @@
    "description": "",
    "first_seen": "2026-12-31T19:26:05Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "0IsNPiG4oJ0",
-   "title": "261206 키키 지유 직캠 (KiiiKiii JIYU FanCam) 'Pop Off Pop Off ' 직캠",
-   "channel": "idol_cam",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "15MabnvkWQ4",
-   "title": "261224 아이브 장원영 \"Looks Can Kill\" 직캠",
-   "channel": "Queen of Beach",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "6xS62Trr5DY",
-   "title": "261231 아이브 이서 직캠 BANG BANG (IVE LEESEO FANCAM) 2026 MBC 가요대제전 #shorts",
-   "channel": "spd studio",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "8TsUF2Uc9oA",
-   "title": "261224 아이브 장원영 \"Looks Can Kill\" 직캠",
-   "channel": "Queen of Beach",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:51:50Z"
   },
   {
    "video_id": "H2Z-ot1r-SY",
@@ -14811,58 +14764,11 @@
    "description": "",
    "first_seen": "2026-12-31T19:26:05Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "attempts": 1,
    "state": "pending",
    "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "JmY3bOwX5U0",
-   "title": "261224 아이브 장원영 \"Girls Girls Girls\" 직캠",
-   "channel": "Queen of Beach",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "KBGgKYq4SPo",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "KNja0I4xxvI",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "MtH3Tl6AZw0",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:51:50Z"
   },
   {
    "video_id": "Mx-iV5EUNPw",
@@ -14871,22 +14777,11 @@
    "description": "",
    "first_seen": "2026-12-31T19:26:05Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "OlBmTOrFkfE",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:51:50Z"
   },
   {
    "video_id": "Sr6rK5SmgY0",
@@ -14895,70 +14790,11 @@
    "description": "",
    "first_seen": "2026-12-31T19:26:05Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "URoFDSZQIcQ",
-   "title": "261231 가요대제전 아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "WZfq1cr-v9E",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "X8SNePpPFPU",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "Y7cxh39lNi0",
-   "title": "261224 아이브 장원영 \"Looks Can Kill\" 직캠",
-   "channel": "Queen of Beach",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "aKPGUnoQqHM",
-   "title": "아이브 이서가 말아주는 Looks Can Kill 스파이더 레드 직캠 (IVE LEESEO SPIDER RED FANCAM) #lookscankill #lck #shorts",
-   "channel": "spd studio",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:51:50Z"
   },
   {
    "video_id": "bxwg3sH5ico",
@@ -14967,22 +14803,11 @@
    "description": "",
    "first_seen": "2026-12-31T19:26:05Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "ckSa-QIAM8Q",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:51:51Z"
   },
   {
    "video_id": "e-NYQccTTbQ",
@@ -14991,251 +14816,116 @@
    "description": "",
    "first_seen": "2026-12-31T19:26:05Z",
    "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:51:51Z"
   },
   {
-   "video_id": "ef6k8I2KKGc",
-   "title": "261226 팬싸인회 Fansigning 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "video_id": "3LT1HlA8a44",
+   "title": "1초 챌린지인데 1시간 동안 보고 있어요 ♡(˃͈ દ ˂͈  ) | #오늘말랑해",
+   "channel": "멜론 Melon",
+   "description": "#키키 가 1초 만에 추천받은 노래와\n티키에게 보내는 음악 편지까지!\n지금 #오늘말랑해 에서 확인 🩷\n\n📍멜론 앱 ➡️ ‘지유 편지' or ‘이솔 편지'...",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
    "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "source": "yt-dlp",
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:51:55Z"
   },
   {
-   "video_id": "ezbbo7kEwrI",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "video_id": "Dk7UNt5VA08",
+   "title": "#MMA2026 [Album of the Year] Nominees Revealed💿🏆 Please vote for your favorite album🗳",
+   "channel": "멜론 Melon",
+   "description": "K-POP CONNECT: The New Pulse, MMA2026 🏆\n\n📅 2026.11.14(SAT) - 11.15(SUN), 6PM\n\n📍 Gocheok Sky Dome\n\n#Melon #MelonMusicAwards #VoteByCategory\n\n#AKMU #ADP #BTS #KiiiKiii #CORTIS #IOI #aespa...",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
    "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "source": "yt-dlp",
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:52:06Z"
   },
   {
-   "video_id": "fooDz4hbJZ4",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "video_id": "DmaeRLDxgHY",
+   "title": "[Leemujin Service]- IVE “Blue Blood” Leeseo Ver.",
+   "channel": "DIVE INTO IVE",
+   "description": "ive #leeseo #leemujinservice.",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "yt-dlp",
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:52:06Z"
   },
   {
-   "video_id": "hpeIKhyTUS4",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "video_id": "UYEFMgXYhmY",
+   "title": "[Fancam] KiiiKiii (키키) - BTG ♪ • DEBUT SHOWCASE 데뷔 쇼케이스 직캠 UNCUT GEM 250324",
+   "channel": "shorts with KiiiKiii",
+   "description": "KiiiKiii #키키 #BTG #UncutGem #지유 #이솔 #수이 #하음 #키야 #debut #showcase #JIYU #LEESOL #SUI #HAUM #KYA #언컷잼 ...",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "yt-dlp",
+   "reason": "off-topic",
+   "checked_at": "2026-12-31T19:52:35Z"
   },
   {
-   "video_id": "itqKRfjw4iA",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "video_id": "hlEUApzeHSY",
+   "title": "1초마다 짱이브 큐피드의 미모 저격 =͟͟͞͞➳❥ | #오늘말랑해",
+   "channel": "멜론 Melon",
+   "description": "ㄴ 이런 화살이라면 매일 맞을래요 (ˆ.⸝⸝⸝. ˆ) ໒꒱\n\n#IVE 가 1초 만에 추천받은 노래와\nDIVE에게 보내는 음악 편지까지!\n지금 #오늘말랑해 에서...",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
    "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "source": "yt-dlp",
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:53:03Z"
   },
   {
-   "video_id": "lQKDWl0bolM",
-   "title": "261206 키키 이솔 직캠 (KiiiKiii Leesol FanCam) 'Pop Off Pop Off ' 직캠",
-   "channel": "idol_cam",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "video_id": "oVvCEYRrHA8",
+   "title": "#MMA2025 [올해의 신인] 후보 공개🌟🏆 올해의 신인에게 투표해 주세요🗳",
+   "channel": "멜론 Melon",
+   "description": "Play The Moment, MMA2025🏆\n\n🗓️ 2025.12.20(토) 오후 5시\n📍 고척 스카이돔\n\n#멜론 #Melon #멜론뮤직어워드 #MMA2025\n#ALLDAYPROJECT #Hearts2Hearts\n#KiiiKiii #재쓰비 #조째즈",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
    "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "source": "yt-dlp",
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:53:12Z"
   },
   {
-   "video_id": "mfo4D-N8sfE",
-   "title": "261224 아이브 장원영 \"Looks Can Kill\" 직캠",
-   "channel": "Queen of Beach",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "video_id": "stJ9xzWz_Vw",
+   "title": "#MMA2026 [Best Song of the Year] Nominees Revealed🎶🏆 Please vote for your favorite song🗳",
+   "channel": "멜론 Melon",
+   "description": "K-POP CONNECT: The New Pulse, MMA2026 🏆\n\n📅 2026.11.14(SAT) - 11.15(SUN), 6PM\n\n📍 Gocheok Sky Dome\n\n#Melon #MelonMusicAwards #VoteByCategory\n\n#KiiiKiii #IOI #AKMU #YENA #IVE #Ailit #aespa...",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
    "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "source": "yt-dlp",
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:53:18Z"
   },
   {
-   "video_id": "nAFXNQUDuDg",
-   "title": "Out Now! #blackpink #kiiikiii #h2h  #lesserafim #popoffpopoff #mademynight #lemontang #kissandmakeup",
-   "channel": "Hyperpink Mashups",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
+   "video_id": "uXzOZQL9-v4",
+   "title": "#MMA2026 [Artist of the Year] Nominees Revealed🎤🏆 Vote for your favorite artist🗳",
+   "channel": "멜론 Melon",
+   "description": "K-POP CONNECT: The New Pulse, MMA2026 🏆\n\n📅 2026.11.14(SAT) - 11.15(SUN), 6PM\n\n📍 Gocheok Sky Dome\n\n#Melon #MelonMusicAwards #VoteByCategory\n\n#BTS #IOI #AKMU #CORTIS #Hearts2Hearts #IVE...",
+   "first_seen": "2026-12-31T19:51:41Z",
+   "last_seen": "2026-12-31T19:51:41Z",
+   "attempts": 1,
    "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "onkYBAqbj_U",
-   "title": "261231 가요대제전 아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "pRsWvtb-xaA",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "t0S3_35YO7c",
-   "title": "#IVE #아이브 #アイヴ",
-   "channel": "jaden marko",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "wBNLHr-QBts",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "x0Q9VrGPabY",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "zJHB1bJJ5G4",
-   "title": "261231 가요대제전 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2026-12-31T19:26:05Z",
-   "last_seen": "2026-12-31T19:31:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "PVn_w98Tqiw",
-   "title": "장원영 팬사인회서 무슨 일? 중국 인플루언서 뭇매 / YTN star",
-   "channel": "YTN star",
-   "description": "",
-   "first_seen": "2026-12-31T19:33:18Z",
-   "last_seen": "2026-12-31T19:33:18Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "rss-audit-2027-01-01",
-   "reason": "recent-window-audit"
-  },
-  {
-   "video_id": "WybSnMZqDl0",
-   "title": "دايـفـوء⊹||🍥🐹حـسـابـنـا لـك 🪽#kpop #gaeul #liz #blackpink #rei #wonyoung #leeseo#yujin #ive#اكسبلور",
-   "channel": " 𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-   "description": "",
-   "first_seen": "2026-12-31T19:33:18Z",
-   "last_seen": "2026-12-31T19:33:18Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "rss-audit-2027-01-01",
-   "reason": "recent-window-audit"
-  },
-  {
-   "video_id": "iGUZzSBQa2k",
-   "title": "⊹دايــفــوء⊹||🐼حــســابــنــا لــك #blackpink #gaeul #liz #kpop #kpop #اكسبلور",
-   "channel": " 𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-   "description": "",
-   "first_seen": "2026-12-31T19:33:18Z",
-   "last_seen": "2026-12-31T19:33:18Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "rss-audit-2027-01-01",
-   "reason": "recent-window-audit"
-  },
-  {
-   "video_id": "qO0hgjqMz40",
-   "title": "261213 [4K] IVE LEESEO 'Looks Can Kill' Focus @ Music Bank Global Festival in Japan",
-   "channel": "supergaga",
-   "description": "",
-   "first_seen": "2026-12-31T19:33:18Z",
-   "last_seen": "2026-12-31T19:33:18Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "rss-audit-2027-01-01",
-   "reason": "recent-window-audit"
-  },
-  {
-   "video_id": "vjMWt_SCb9M",
-   "title": "⊹دايـفـوء⊹|| 🐰 حـسـابـنـا لـك 🪽 #rei #leeseo #wonyoung #liz #gaeul#dive #ive #yujin #اكسبلور",
-   "channel": " 𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-   "description": "",
-   "first_seen": "2026-12-31T19:33:18Z",
-   "last_seen": "2026-12-31T19:33:18Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "rss-audit-2027-01-01",
-   "reason": "recent-window-audit"
-  },
-  {
-   "video_id": "ytkrw-i5Pyk",
-   "title": "IVE Ahn Yu-jin Marks 5th Year Hosting SBS Gayo Daejeon",
-   "channel": "Seoul Replay",
-   "description": "",
-   "first_seen": "2026-12-31T19:33:18Z",
-   "last_seen": "2026-12-31T19:33:18Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "rss-audit-2027-01-01",
-   "reason": "recent-window-audit"
+   "source": "yt-dlp",
+   "reason": "filtered",
+   "checked_at": "2026-12-31T19:53:23Z"
   }
  ],
- "last_drain_at": "2026-12-31T18:47:00Z"
+ "last_drain_at": "2026-12-31T19:53:52Z"
 }
