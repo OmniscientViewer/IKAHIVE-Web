@@ -49,6 +49,7 @@ jobs:
         with:
           name: archive-ops
           path: .archive-ops
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
   watch:
@@ -90,6 +91,7 @@ jobs:
         with:
           name: archive-ops
           path: .archive-ops
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
 
