@@ -233,7 +233,7 @@ async function runProfile(profile) {
     }
 
     // 8. Release notes: platform-scoped, never the internal auto-collect log.
-    await clickLabel(page, "업데이트 내역");
+    await clickLabel(page, "개발자 노트");
     await sleep(600);
     const notes = await page.evaluate(`(() => {
       const panel = document.querySelector('[aria-labelledby=release-notes-title]') || document.body;
@@ -245,7 +245,7 @@ async function runProfile(profile) {
       };
     })()`);
     assert.equal(notes.autoLog, false, `${profile}: internal auto-collect log reached the notes panel`);
-    await clickLabel(page, "업데이트 내역 닫기");
+    await clickLabel(page, "개발자 노트 닫기");
 
     // 9. Scroll and marker: nothing remounted the document.
     await page.evaluate("window.scrollTo(0, 600)");

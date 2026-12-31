@@ -3,7 +3,7 @@
 import { useText } from "./language";
 
 import { useEffect } from "react";
-import { sectionsForPlatform, type ReleaseNotesData, type ReleasePlatform } from "./release-notes-model";
+import { ROADMAP_LABELS, sectionsForPlatform, type ReleaseNotesData, type ReleasePlatform } from "./release-notes-model";
 import { useBodyScrollLock } from "./scroll-lock";
 
 function formatUpdatedAt(value: string | null, fallback: string | null): string {
@@ -62,7 +62,7 @@ export function ReleaseNotesModal({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6">
-      <button type="button" aria-label={ui("업데이트 내역 닫기")} className="absolute inset-0 bg-black/55" onClick={onClose} />
+      <button type="button" aria-label={ui("개발자 노트 닫기")} className="absolute inset-0 bg-black/55" onClick={onClose} />
       <section
         role="dialog"
         aria-modal="true"
@@ -72,10 +72,10 @@ export function ReleaseNotesModal({
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <span className="inline-flex items-center rounded-full border border-sky-200/30 bg-sky-300/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-sky-100">
-              PATCH NOTES {latestLabel}
+              DEV NOTES {latestLabel}
             </span>
             <h2 id="release-notes-title" className="mt-2 text-[15px] leading-6 font-semibold tracking-tight text-[var(--text)] sm:text-[17px]">
-              {ui("업데이트 내역")}
+              {ui("개발자 노트")}
             </h2>
           </div>
           <button
@@ -128,6 +128,29 @@ export function ReleaseNotesModal({
               </article>
             ))}
           </section>
+          {notes.roadmap.length ? (
+            <section className="border-b border-white/10 py-4">
+              <h3 className="text-[13px] font-semibold text-[var(--text)]">{ui("향후 해결 과제")}</h3>
+              {notes.roadmap.map((task) => (
+                <div key={`${task.title}-${task.status}`} className="mt-3">
+                  <p className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-[var(--text)]">
+                    <span className="min-w-0 break-words [overflow-wrap:anywhere]">{ui(task.title)}</span>
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-sky-200/30 bg-sky-300/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-sky-100">
+                      {ui(ROADMAP_LABELS[task.status])}
+                    </span>
+                  </p>
+                  <ul className="mt-1 space-y-1 pl-3">
+                    {task.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 leading-7">
+                        <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-sky-200/80" />
+                        <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{ui(item)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          ) : null}
           <section className="py-4">
             {<p className="text-[12px] leading-7 text-slate-300">{notes.disclaimer_ko}</p>}
             <p className="mt-2 text-[12px] leading-7 text-slate-300">{notes.disclaimer}</p>

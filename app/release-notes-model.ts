@@ -23,6 +23,15 @@ export type ReleaseNote = {
   sections: ReleaseNoteSection[];
 };
 
+/** Roadmap states the developer notes can show; one label per state. */
+export type RoadmapStatus = "done" | "in_progress" | "verifying" | "planned" | "needs_user";
+
+export type RoadmapTask = {
+  title: string;
+  status: RoadmapStatus;
+  items: string[];
+};
+
 export type ReleaseNotesData = {
   status: {
     archive_count: number;
@@ -30,11 +39,22 @@ export type ReleaseNotesData = {
     auto_sync: string;
   };
   releases: ReleaseNote[];
+  roadmap: RoadmapTask[];
   disclaimer_ko: string;
   disclaimer: string;
 };
 
 export const PLATFORMS: ReleasePlatform[] = ["common", "pc", "mobile", "android"];
+
+export const ROADMAP_STATUSES: RoadmapStatus[] = ["done", "in_progress", "verifying", "planned", "needs_user"];
+
+export const ROADMAP_LABELS: Record<RoadmapStatus, string> = {
+  done: "완료",
+  in_progress: "진행 중",
+  verifying: "검증 중",
+  planned: "예정",
+  needs_user: "사용자 설정 필요",
+};
 
 /** One shared history: a platform sees the common sections plus its own. */
 export function sectionsForPlatform(
