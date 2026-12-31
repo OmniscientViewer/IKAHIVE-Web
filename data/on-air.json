@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-31T04:21:28Z",
-  "checked": 1798690888470,
+  "generated_at": "2026-12-31T04:58:08Z",
+  "checked": 1798693088976,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,70 +9,74 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "wVgST9uabjkPst6WmtglGJSLxMs",
-      "id": "9kgJ-JlRplE",
+      "etag": "31lJ4K4viCizbQ407CpnYbx_mx4",
+      "id": "I4OAqiwQMIQ",
       "snippet": {
-        "publishedAt": "2026-12-28T00:11:37Z",
-        "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "Balitanghali Livestream: December 31, 2026",
-        "description": "Tumutok sa aming livestream ng Balitanghali ngayong December 31, 2026.\n\nBalitanghali is a noontime GMA Network newscast, anchored by Raffy Tima and Connie Sison. It airs on GTV Mondays to Fridays at 11:00 AM (PHL Time). For more videos from Balitanghali, visit http://www.gmanews.tv/balitanghali\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+        "publishedAt": "2026-12-31T01:52:09Z",
+        "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
+        "title": "🔴Live | Outlook Report | รถติดก็แย่แล้ว ยังต้องจ่ายอีก เก็บค่ารถติดกลางกรุง | 31 ธ.ค.69",
+        "description": "#รถติดก็แย่แล้ว\n#ยังต้องจ่ายอีก\n#เก็บค่ารถติดกลางกรุง\n#ข่าวเวิร์พอยท์ \n#OUTLOOKREPORT\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
         "thumbnails": {
           "default": {
-            "url": "https://i.ytimg.com/vi/9kgJ-JlRplE/default.jpg?v=6b31a939",
+            "url": "https://i.ytimg.com/vi/I4OAqiwQMIQ/default.jpg?v=6b35deb9",
             "width": 120,
             "height": 90
           },
           "medium": {
-            "url": "https://i.ytimg.com/vi/9kgJ-JlRplE/mqdefault.jpg?v=6b31a939",
+            "url": "https://i.ytimg.com/vi/I4OAqiwQMIQ/mqdefault.jpg?v=6b35deb9",
             "width": 320,
             "height": 180
           },
           "high": {
-            "url": "https://i.ytimg.com/vi/9kgJ-JlRplE/hqdefault.jpg?v=6b31a939",
+            "url": "https://i.ytimg.com/vi/I4OAqiwQMIQ/hqdefault.jpg?v=6b35deb9",
             "width": 480,
             "height": 360
           },
           "standard": {
-            "url": "https://i.ytimg.com/vi/9kgJ-JlRplE/sddefault.jpg?v=6b31a939",
+            "url": "https://i.ytimg.com/vi/I4OAqiwQMIQ/sddefault.jpg?v=6b35deb9",
             "width": 640,
             "height": 480
           },
           "maxres": {
-            "url": "https://i.ytimg.com/vi/9kgJ-JlRplE/maxresdefault.jpg?v=6b31a939",
+            "url": "https://i.ytimg.com/vi/I4OAqiwQMIQ/maxresdefault.jpg?v=6b35deb9",
             "width": 1280,
             "height": 720
           },
           "fhd": {
-            "url": "https://i.ytimg.com/vi/9kgJ-JlRplE/fhddefault.jpg?v=6b31a939",
+            "url": "https://i.ytimg.com/vi/I4OAqiwQMIQ/fhddefault.jpg?v=6b35deb9",
             "width": 1920,
             "height": 1080
           }
         },
-        "channelTitle": "GMA News",
+        "channelTitle": "ข่าวเวิร์คพอยท์ 23",
         "tags": [
-          "Balitanghali live now December 31",
-          "Breaking News",
-          "GMA News today",
-          "format: live",
-          "genre: Breaking News",
-          "genre: Newscast",
-          "series: Balitanghali",
-          "gendermale",
-          "Balitanghali livestream today",
-          "BT livestream today",
-          "Balitanghali live now",
-          "balitanghali today December 31 2026",
-          "GMA news live today December 31 2026",
-          "lotto result December 31 2026"
+          "ข่าวเช้าเวิร์คพอยท์",
+          "ข่าวเวิร์คพอยท์",
+          "ข่าวเวิร์คพอยท์ออนไลน์",
+          "ข่าวล่าสุดวันนี้",
+          "ข่าวออนไลน์",
+          "Workpoint News",
+          "WorkpointNews",
+          "Workpoint",
+          "ข่าววันนี้",
+          "ข่าวทั่วไป",
+          "ข่าวย้อนหลัง",
+          "ข่าวเด่น",
+          "เกาะกระแส",
+          "ดูข่าวย้อนหลัง",
+          "news",
+          "onlinenews",
+          "workpointentertainment",
+          "ข่าวการเมือง"
         ],
         "categoryId": "25",
         "liveBroadcastContent": "live",
-        "defaultLanguage": "fil",
+        "defaultLanguage": "th",
         "localized": {
-          "title": "Balitanghali Livestream: December 31, 2026",
-          "description": "Tumutok sa aming livestream ng Balitanghali ngayong December 31, 2026.\n\nBalitanghali is a noontime GMA Network newscast, anchored by Raffy Tima and Connie Sison. It airs on GTV Mondays to Fridays at 11:00 AM (PHL Time). For more videos from Balitanghali, visit http://www.gmanews.tv/balitanghali\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+          "title": "🔴Live | Outlook Report | รถติดก็แย่แล้ว ยังต้องจ่ายอีก เก็บค่ารถติดกลางกรุง | 31 ธ.ค.69",
+          "description": "#รถติดก็แย่แล้ว\n#ยังต้องจ่ายอีก\n#เก็บค่ารถติดกลางกรุง\n#ข่าวเวิร์พอยท์ \n#OUTLOOKREPORT\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
         },
-        "defaultAudioLanguage": "zxx"
+        "defaultAudioLanguage": "th"
       },
       "contentDetails": {
         "duration": "P0D",
@@ -88,18 +92,18 @@
         "privacyStatus": "public",
         "license": "youtube",
         "embeddable": true,
-        "publicStatsViewable": false,
+        "publicStatsViewable": true,
         "madeForKids": false
       },
       "liveStreamingDetails": {
-        "actualStartTime": "2026-12-31T02:30:46Z",
-        "scheduledStartTime": "2026-12-31T03:00:00Z",
-        "concurrentViewers": "14406",
-        "activeLiveChatId": "Cg0KCzlrZ0otSmxScGxFKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILOWtnSi1KbFJwbEU"
+        "actualStartTime": "2026-12-31T04:55:22Z",
+        "scheduledStartTime": "2026-12-31T05:00:00Z",
+        "concurrentViewers": "15",
+        "activeLiveChatId": "Cg0KC0k0T0FxaXdRTUlRKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILSTRPQXFpd1FNSVE"
       }
     }
   ],
   "confirmed": {
-    "9kgJ-JlRplE": 1798689262.5399172
+    "I4OAqiwQMIQ": 1798693088.9761372
   }
 }
