@@ -1,6 +1,38 @@
 [
   {
     "date": "2026-12-31",
+    "published_at": "2026-12-31T06:00:05Z",
+    "title": "넌 나의 vvip #KiiiKiiii #키키 #LEESOL #이솔",
+    "member": "이솔",
+    "group": "KiiiKiii",
+    "category": "KiiiKiii",
+    "channel": "KiiiKiii",
+    "video_id": "IO390sdCxJE",
+    "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+    "source_kind": "official",
+    "duration": 14,
+    "thumbnail_url": "https://i.ytimg.com/vi/IO390sdCxJE/hqdefault.jpg",
+    "description": "#shorts",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_hashtags": [
+      "#KiiiKiiii",
+      "#키키",
+      "#LEESOL",
+      "#이솔",
+      "#shorts"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-31T06:00:10Z",
+    "bucket": "Original Contents",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/IO390sdCxJE",
+    "shorts_bucket": "Official / Challenge"
+  },
+  {
+    "date": "2026-12-31",
     "published_at": "2026-12-31T03:13:29Z",
     "title": "[현장직캠 4K] 아이브 'Looks Can Kill' IVE 4K LIVECAM Ver. @2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN",
     "member": null,
