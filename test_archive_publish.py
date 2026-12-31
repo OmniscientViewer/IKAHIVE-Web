@@ -51,6 +51,50 @@ class PublisherTest(unittest.TestCase):
                               "path": str(pending / "patch.json")}]}
         (self.root / ".pending-patches" / "index.json").write_text(json.dumps(index), encoding="utf-8")
 
+    def _api(self, handler):
+        server = HTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        os.environ["GITHUB_REPOSITORY"] = "o/r"
+        os.environ["GITHUB_TOKEN"] = "secret-token"
+        self.addCleanup(os.environ.pop, "GITHUB_REPOSITORY", None)
+        self.addCleanup(os.environ.pop, "GITHUB_TOKEN", None)
+        self.publisher.API = f"http://127.0.0.1:{server.server_address[1]}"
+
+    def test_prune_deletes_applied_patch_artifacts_and_keeps_the_rest(self):
+        deleted = []
+        listing = {"artifacts": [
+            {"id": 101, "name": "archive-ops", "created_at": "2027-01-01T00:00:00Z",
+             "workflow_run": {"id": 11}},
+            {"id": 102, "name": "archive-ops", "created_at": "2027-01-01T00:00:00Z",
+             "workflow_run": {"id": 12}},
+            {"id": 103, "name": "screenshots", "created_at": "2027-01-01T00:00:00Z",
+             "workflow_run": {"id": 13}},
+        ]}
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = json.dumps(listing).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_DELETE(self):
+                deleted.append(int(self.path.rsplit("/", 1)[-1]))
+                self.send_response(204)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        (self.root / "data" / "apply-state.json").write_text(
+            json.dumps({"applied": {"11": {"workflow": "Auto sync"}}}), encoding="utf-8")
+        self._api(Handler)
+
+        self.assertEqual(self.publisher.prune(keep_hours=48), {"deleted": 1})
+        self.assertEqual(deleted, [101])
+
     def test_artifact_download_keeps_the_token_off_the_redirect(self):
         seen = {}
 
@@ -84,14 +128,7 @@ class PublisherTest(unittest.TestCase):
             def log_message(self, *args):
                 pass
 
-        server = HTTPServer(("127.0.0.1", 0), Handler)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        self.addCleanup(server.shutdown)
-        os.environ["GITHUB_REPOSITORY"] = "o/r"
-        os.environ["GITHUB_TOKEN"] = "secret-token"
-        self.addCleanup(os.environ.pop, "GITHUB_REPOSITORY", None)
-        self.addCleanup(os.environ.pop, "GITHUB_TOKEN", None)
-        self.publisher.API = f"http://127.0.0.1:{server.server_address[1]}"
+        self._api(Handler)
 
         path = self.publisher.download_patch({"id": 42})
 

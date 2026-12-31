@@ -148,6 +148,46 @@ def download_patch(run: dict) -> Path | None:
     return None
 
 
+def delete_artifact(artifact_id: int) -> None:
+    request = urllib.request.Request(
+        f"{API}/repos/{repository()}/actions/artifacts/{artifact_id}",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "archive-publish"},
+        method="DELETE",
+    )
+    request.add_unredirected_header("Authorization", f"Bearer {token()}")
+    with urllib.request.urlopen(request, timeout=30):
+        pass
+
+
+def prune(keep_hours: int = 48) -> dict:
+    """Delete patch artifacts that are applied or older than keep_hours.
+
+    Artifact storage is a hard ceiling on the free plan: when it fills, every
+    collector upload fails and the handoff stops, so it must not accumulate.
+    """
+    from datetime import datetime, timedelta, timezone
+
+    applied = state()["applied"]
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=keep_hours)
+    deleted, page = [], 1
+    while page <= 10:
+        items = api(f"/repos/{repository()}/actions/artifacts?per_page=100&page={page}").get("artifacts") or []
+        if not items:
+            break
+        for artifact in items:
+            if artifact.get("name") != ARTIFACT:
+                continue
+            created = datetime.fromisoformat(artifact["created_at"].replace("Z", "+00:00"))
+            run_id = str((artifact.get("workflow_run") or {}).get("id") or "")
+            if run_id in applied or created < cutoff:
+                delete_artifact(artifact["id"])
+                deleted.append(artifact["id"])
+        if len(items) < 100:
+            break
+        page += 1
+    return {"deleted": len(deleted)}
+
+
 def collect(since_hours: int, only_run: str = "") -> dict:
     applied = state()["applied"]
     PENDING.mkdir(parents=True, exist_ok=True)
@@ -273,10 +313,15 @@ def main(argv=None) -> int:
     push_cmd = sub.add_parser("push")
     push_cmd.add_argument("--message", default="")
     push_cmd.add_argument("--attempts", type=int, default=3)
+    prune_cmd = sub.add_parser("prune")
+    prune_cmd.add_argument("--keep-hours", type=int, default=48)
     args = parser.parse_args(argv)
 
     if args.command == "collect":
         print(json.dumps(collect(args.since_hours, args.run_id), ensure_ascii=False))
+        return 0
+    if args.command == "prune":
+        print(json.dumps(prune(args.keep_hours), ensure_ascii=False))
         return 0
     if args.command == "apply":
         report = apply_all(args.dry_run)

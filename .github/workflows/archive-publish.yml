@@ -73,6 +73,13 @@ jobs:
         if: always() && !cancelled()
         run: bash scripts/publish_content_feed.sh
 
+      - name: Delete patch artifacts that are applied
+        if: always() && !cancelled()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+        run: python scripts/archive_publish.py prune --keep-hours 48
+
       - name: Report what was applied
         if: always()
         run: |
