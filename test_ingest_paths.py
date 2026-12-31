@@ -268,6 +268,10 @@ class DailyPipelineWiringTest(unittest.TestCase):
     def test_the_dictionary_is_regenerated_and_committed(self):
         self.assertIn("keyword_dictionary.py --apply", self.daily)
         self.assertIn("data/keyword-dictionary.json", self.daily)
+        # The five-minute lane is what adds rows between daily runs.
+        minute = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
+        self.assertIn("keyword_dictionary.py --apply", minute)
+        self.assertIn("data/keyword-dictionary.json", minute)
 
     def test_the_year_end_shows_are_audited(self):
         self.assertIn("event_audit.py --year-end", self.daily)
