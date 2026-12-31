@@ -1,5 +1,5 @@
 {
-  "count": 5,
+  "count": 9,
   "items": [
     {
       "video_id": "5ApgtonQtXc",
@@ -26,12 +26,44 @@
       "title": "야식 시키기 전 이 대화 꼭 나옴"
     },
     {
+      "video_id": "L5MbcuXKT60",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T13:30:35Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "SBS Gayo Daejeon 2026 Day 2 Ending SHINee, ‎​T-ARA, ATEEZ, BABYMONSTER, CORTIS, JISOO, TREASURE&More"
+    },
+    {
       "video_id": "O7pCTbDrM5Q",
       "reason": "fan-live",
       "blocked_at": "2026-12-31T11:52:59Z",
       "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
       "channel": "쭌자카 버스킹 채널",
       "title": "미주 [ KiiiKiii (키키) '404' + 리허설 ] (20260222) 리바이브엑스 𝐑𝐄𝐕𝐈𝐕𝐄𝐗 KPOP IN PUBLIC 홍대 쭌자카"
+    },
+    {
+      "video_id": "RIxk_t0feGk",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T13:30:36Z",
+      "channel_id": "UC0XslLO7evHgOJZYO5bkqqw",
+      "channel": "Hyperpink Mashups",
+      "title": "2026 K-POP END OF YEAR MEGAMIX"
+    },
+    {
+      "video_id": "T68KrIUA-uM",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T13:30:36Z",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "title": "IVE 아이브 'MET MY MATCH' M/V"
+    },
+    {
+      "video_id": "TRsgjvOp8ig",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T13:30:36Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "Idols reaction to TREASURE at 2026 SBS Gayo Daejeon Day 2; BLACKPINK Jisoo, Woonhak BOYNEXTDOOR"
     },
     {
       "video_id": "TmQnQO6XisQ",
