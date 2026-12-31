@@ -306,6 +306,15 @@ if __name__ == "__main__":
 
 
 class SingleWriterTest(unittest.TestCase):
+    def test_every_upload_of_the_patch_directory_includes_hidden_files(self):
+        # .archive-ops is a dot-directory and upload-artifact skips hidden paths
+        # by default, so the handoff silently uploaded nothing.
+        uploads = [w for w in sorted(Path('.github/workflows').glob('*.yml')) if 'path: .archive-ops' in w.read_text()]
+        self.assertTrue(uploads, 'no workflow uploads the patch directory')
+        for workflow in uploads:
+            with self.subTest(workflow=workflow.name):
+                self.assertIn('include-hidden-files: true', workflow.read_text())
+
     """Collectors hand over operations; exactly one workflow commits main."""
 
     def test_no_workflow_outside_the_publisher_pushes_main(self):
