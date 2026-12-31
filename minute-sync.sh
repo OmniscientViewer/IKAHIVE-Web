@@ -34,7 +34,14 @@ FAST_UPLOAD_HANDLES="${FAST_UPLOAD_HANDLES:-@IVEstarship,@KiiiKiii_starship,@Omn
 
 archive() {
   log="$RUNNER_TEMP/watch-$1.log"
-  timeout 150 python watch_youtube.py 2>&1 | tee "$log" || { failed=1; git restore --worktree -- contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json; return 0; }
+  rss_tick_down=0
+  # A feed outage ends the RSS pass, not the tick. The Data API lanes below still
+  # see the channels the feeds could not answer, and whatever they verify is
+  # committed; the outage stays visible in the summary and in the exit status.
+  timeout 150 python watch_youtube.py 2>&1 | tee "$log" || {
+    rss_tick_down=1
+    git restore --worktree -- contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json
+  }
   if [[ $1 == 4 ]]; then
     timeout 90 python scan_repair_thumbnails.py --repair || echo "::warning::Thumbnail repair deferred"
   fi
@@ -63,16 +70,25 @@ archive() {
       || echo "::warning::Held-candidate verification deferred"
   fi
   # Whatever the feeds could not answer is read through the API instead, at
-  # most once an hour and inside a fixed budget. A channel covered by neither
-  # path fails the tick: partial collection is reported, never assumed.
+  # most once an hour and inside a fixed budget. Partial coverage is reported as
+  # a warning and recorded; only a tick the API lane could not cover at all fails.
   fallback_log="$RUNNER_TEMP/rss-fallback.log"
-  if timeout 120 python scripts/rss_fallback.py --apply \
-    --budget "${RSS_FALLBACK_BUDGET:-24}" --min-interval 60 --per-channel 5 > "$fallback_log" 2>&1; then
-    tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
-  else
-    tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
-    echo "::error::RSS fallback left channels unmeasured (see $fallback_log)"
-    failed=1
+  fallback_status=0
+  timeout 120 python scripts/rss_fallback.py --apply \
+    --budget "${RSS_FALLBACK_BUDGET:-24}" --min-interval 60 --per-channel 5 > "$fallback_log" 2>&1 \
+    || fallback_status=1
+  tail -1 "$fallback_log" >> "$GITHUB_STEP_SUMMARY"
+  api_covered=$(sed -n 's/.*"rss_ok"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$fallback_log" | tail -1)
+  api_covered=${api_covered:-0}
+  if (( rss_tick_down || fallback_status )); then
+    if (( api_covered > 0 )); then
+      echo "::warning::RSS unavailable; the API lane covered $api_covered channel(s) and the verified rows were committed"
+      echo "rss_partial=1 api_covered=$api_covered" >> "$GITHUB_STEP_SUMMARY"
+    else
+      echo "::error::RSS fallback left channels unmeasured (see $fallback_log)"
+      echo "rss_partial=1 api_covered=0" >> "$GITHUB_STEP_SUMMARY"
+      failed=1
+    fi
   fi
   # A row that arrived without a description (the Berriz RSS lane used to drop
   # it) is repaired through the Data API before the catalog is rebuilt. A failed
