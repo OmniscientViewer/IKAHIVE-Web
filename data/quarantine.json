@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T05:58:30Z",
-  "count": 2720,
+  "updated_at": "2026-12-31T06:53:51Z",
+  "count": 2724,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -274,15 +274,6 @@
       "source": "api",
       "title": "“K팝에 꼭 필요했던 시도” 키키 ‘404 (New Era)’, 할리우드 리포터 선정!",
       "held_at": "2026-12-28T19:39:08Z"
-    },
-    {
-      "video_id": "0SbadtaMWzk",
-      "reason": "미등록 채널",
-      "channel_id": "UCcbfX7OjeXvexPA9OlI8ZKA",
-      "channel": "TMI원영",
-      "source": "api",
-      "title": "아이브 뮤비 비하인드 진짜야 가짜야?",
-      "held_at": "2026-12-28T02:13:41Z"
     },
     {
       "video_id": "0WyGWrKkBdI",
@@ -1228,15 +1219,6 @@
       "held_at": "2026-12-28T15:54:08Z"
     },
     {
-      "video_id": "5RhBz3K2ooc",
-      "reason": "미등록 채널",
-      "channel_id": "UCFU5GJScnW837Yt4ikgokDA",
-      "channel": "덕후이모",
-      "source": "api",
-      "title": "아이브 리즈, 뮤비 찍다 와이어 적성 발견",
-      "held_at": "2026-12-28T02:13:41Z"
-    },
-    {
       "video_id": "5TmTnBjnZZ4",
       "reason": "미등록 채널",
       "channel_id": "UCGxn5npi5ApFznf5MiRRnnA",
@@ -1768,15 +1750,6 @@
       "source": "api",
       "title": "261225 TWS SBS Gayo Daejeon 2026 SBS 가요대전 SBS歌謡大戦 #SBSGayoDaejeon #SBS가요대전 #SBS歌謡大戦",
       "held_at": "2026-12-29T12:05:15Z"
-    },
-    {
-      "video_id": "7wk6kbkNNj0",
-      "reason": "미등록 채널",
-      "channel_id": "UCpGXmU7pQMWnF-0H9msFp0w",
-      "channel": "이뻐잇뽀",
-      "source": "api",
-      "title": "뮤비 속 불길의 정체? 'Looks Can Kill' 찍은 장원영이 직접 밝힌 웃픈 비하인드 #아이브 #장원영",
-      "held_at": "2026-12-28T02:13:41Z"
     },
     {
       "video_id": "7xxKpbYDiF0",
@@ -4273,15 +4246,6 @@
       "source": "api",
       "title": "261224 Hearts2Hearts IAN 하츠투하츠 이안 - 'RUDE!' 직캠 @ 2026 가요대전",
       "held_at": "2026-12-29T12:05:17Z"
-    },
-    {
-      "video_id": "MqafDtanbUg",
-      "reason": "미등록 채널",
-      "channel_id": "UCwhwcuyOTRvXFWGPTZDejUw",
-      "channel": "K-POP MIX MAX",
-      "source": "api",
-      "title": "노래를 듣는듯한 포인트 안무를 배워보자 #kiiikiii  #PopOffPopOff #interview #pointchoreo #kpop",
-      "held_at": "2026-12-28T02:13:41Z"
     },
     {
       "video_id": "MvJRS_19QTI",
@@ -6860,15 +6824,6 @@
       "held_at": "2026-12-29T12:05:17Z"
     },
     {
-      "video_id": "_B0TC1DImTo",
-      "reason": "미등록 채널",
-      "channel_id": "UCNgQnN9KpYvehijDmhKOCHg",
-      "channel": "크뽀",
-      "source": "api",
-      "title": "퀵실버 비하인드 #안유진 #아이브 #ive",
-      "held_at": "2026-12-28T02:13:41Z"
-    },
-    {
       "video_id": "_Du5YAw6Hlg",
       "reason": "미등록 채널",
       "channel_id": "UCjAPVUk5HtpKNy-Gjbt9FZw",
@@ -9069,15 +9024,6 @@
       "source": "api",
       "title": "IVE Vs TWICE: How Long To Reach Japan's National Stadium? #shorts",
       "held_at": "2026-12-28T06:41:47Z"
-    },
-    {
-      "video_id": "mRZ_XUX9bmM",
-      "reason": "미등록 채널",
-      "channel_id": "UC6Jehhe1vgNM4O70chxQxgQ",
-      "channel": "함냐즈키키",
-      "source": "api",
-      "title": "[키키] 하음어 통역사 키야 (함냐즈) #키키 #kiiikiii #키야 #하음 #Kya #Haum / 키야 하음, 하음 키야",
-      "held_at": "2026-12-28T02:13:41Z"
     },
     {
       "video_id": "mTiSJSYBzBE",
@@ -11640,69 +11586,6 @@
       "held_at": "2026-12-29T12:36:51Z"
     },
     {
-      "video_id": "lmqr_LaIRj0",
-      "reason": "미등록 채널",
-      "channel_id": "UCWNiUIA25Cr7PdMV6ygrsBQ",
-      "channel": "더파워연예LIVE",
-      "source": "api",
-      "title": "키키(KiiiKiii), 공항에서도 톡톡 튀는 매력! 개성 만점 겨울 공항패션 | 2026 AAA 김포공항 입국",
-      "held_at": "2026-12-29T12:36:52Z"
-    },
-    {
-      "video_id": "MxNUva5J0FM",
-      "reason": "미등록 채널",
-      "channel_id": "UC-rG4pVCee_ErjiBlI1FRlw",
-      "channel": "동기부여의모든것(데잉스)",
-      "source": "api",
-      "title": "ENHYPEN & KiiiKiii Interview Expressions | 엔하이픈 & 키키 인터뷰 영어 표현 배우기",
-      "held_at": "2026-12-29T12:36:52Z"
-    },
-    {
-      "video_id": "KlpJkQkoFNQ",
-      "reason": "미등록 채널",
-      "channel_id": "UC5c47UiipmNFAdGfrY199AA",
-      "channel": "𝓢𝓽𝓮𝓵𝓵𝓪_𝓽𝓮𝓮𝔃",
-      "source": "api",
-      "title": "ATEEZ Artist Zone Interview with Special MC Yena and KiiiKiii joins the 'BAD' Challenge at 2026 KGMA",
-      "held_at": "2026-12-29T12:36:52Z"
-    },
-    {
-      "video_id": "SRd-PlOMh8c",
-      "reason": "미등록 채널",
-      "channel_id": "UC0FErAuylRhvvD-X2P9XnNQ",
-      "channel": "아이돌대전",
-      "source": "api",
-      "title": "“수이 판박이”라더니 꽃 한 송이 그린 키야 #키키 #KiiiKiii #키야",
-      "held_at": "2026-12-29T12:36:52Z"
-    },
-    {
-      "video_id": "jMC7vv6qZwE",
-      "reason": "미등록 채널",
-      "channel_id": "UCUaiLBIPfYnnUIa05WjaLUw",
-      "channel": "여돌들의 뒷이야기",
-      "source": "api",
-      "title": "길거리 캐스팅 다음 날 연락받은 키키 멤버 #키키 #KiiiKiii #지유 #JIYU",
-      "held_at": "2026-12-29T12:37:00Z"
-    },
-    {
-      "video_id": "SdxdcEx_vGc",
-      "reason": "미등록 채널",
-      "channel_id": "UC5ntwEx5S6yAoyl-3-8Oh2Q",
-      "channel": "길거리데이트",
-      "source": "api",
-      "title": "전원 초미녀 키키와 홍대에서 데이트  | EP.03 키키 (KiiiKiii) | 길거리데이트",
-      "held_at": "2026-12-29T12:37:00Z"
-    },
-    {
-      "video_id": "YYkePhD2Hrc",
-      "reason": "미등록 채널",
-      "channel_id": "UCyb88RPg6ML_SZihuf4rZ0g",
-      "channel": "bordereverie ~ clay",
-      "source": "api",
-      "title": "Jake Sunghoon in their own world during KiiiKiii interview #kiiikiii #enhypen #jakehoon #제이크 #성훈",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
       "video_id": "aJsnMGc6JZA",
       "reason": "미등록 채널",
       "channel_id": "UCC1aCMabLXDwsWYDpGCC-cw",
@@ -11718,42 +11601,6 @@
       "channel": "랩소리",
       "source": "api",
       "title": "아이브 레이의 새 네일 자랑 볼 별 스티커 비하인드 #아이브 #IVE",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "UVNF_6_cL44",
-      "reason": "미등록 채널",
-      "channel_id": "UCUfJEqcZxlw4iCqNH84bU5A",
-      "channel": "최딸기",
-      "source": "api",
-      "title": "하투하 칠성사이다 광고/비하인드 ㅋㅋㅋㅋ",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "8aWK2NuSHos",
-      "reason": "미등록 채널",
-      "channel_id": "UCFjrM-mSCTJ-vxnoETrGkww",
-      "channel": "카더람",
-      "source": "api",
-      "title": "리센느가 노래하다 중국어로 물어본 이유｜가오슝 비하인드 #Shorts",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "BsQFYNveJ-c",
-      "reason": "미등록 채널",
-      "channel_id": "UCgBRz9ypEHvY0oKxIhLKHkA",
-      "channel": "레전드온에어",
-      "source": "api",
-      "title": "아이브가 단체로 입을 막은 이유 #아이브 #IVE #원영 #안유진 #리즈 #이서 #가을",
-      "held_at": "2026-12-29T12:37:01Z"
-    },
-    {
-      "video_id": "V09jy8xo-vw",
-      "reason": "미등록 채널",
-      "channel_id": "UCkR0vSFCu8p9XJXOfHP8xfQ",
-      "channel": "매일보고싶다",
-      "source": "api",
-      "title": "뮤비랑 전혀 달랐던 장원영 촬영 비하인드 #아이브 #장원영",
       "held_at": "2026-12-29T12:37:01Z"
     },
     {
@@ -16564,15 +16411,6 @@
       "channel": "Kpop cute",
       "source": "api",
       "title": "Haum(하음) - Kiiikiii(키키)",
-      "held_at": "2026-12-29T19:41:31Z"
-    },
-    {
-      "video_id": "PJPhzxpOCyQ",
-      "reason": "팬 편집 (@kiiikiiimoments)",
-      "channel_id": "UCpoX9EN5793JgFKtqllCqPA",
-      "channel": "KiiiKiii MOMENTS",
-      "source": "api",
-      "title": "동네 뒷산 말고 곽산 타는 하음ㅋㅋ",
       "held_at": "2026-12-29T19:41:31Z"
     },
     {
@@ -25583,6 +25421,204 @@
       "source": "api",
       "title": "🫡 #サマソニ DAY1 終了！",
       "held_at": "2026-12-31T05:58:30Z"
+    },
+    {
+      "video_id": "PJPhzxpOCyQ",
+      "reason": "팬 편집 (@kiiikiiimoments)",
+      "channel_id": "UCpoX9EN5793JgFKtqllCqPA",
+      "channel": "KiiiKiii MOMENTS",
+      "source": "api",
+      "title": "동네 뒷산 말고 곽산 타는 하음ㅋㅋ",
+      "held_at": "2026-12-31T06:53:50Z"
+    },
+    {
+      "video_id": "lmqr_LaIRj0",
+      "reason": "미등록 채널",
+      "channel_id": "UCWNiUIA25Cr7PdMV6ygrsBQ",
+      "channel": "더파워연예LIVE",
+      "source": "api",
+      "title": "키키(KiiiKiii), 공항에서도 톡톡 튀는 매력! 개성 만점 겨울 공항패션 | 2026 AAA 김포공항 입국",
+      "held_at": "2026-12-31T06:53:50Z"
+    },
+    {
+      "video_id": "MxNUva5J0FM",
+      "reason": "미등록 채널",
+      "channel_id": "UC-rG4pVCee_ErjiBlI1FRlw",
+      "channel": "동기부여의모든것(데잉스)",
+      "source": "api",
+      "title": "ENHYPEN & KiiiKiii Interview Expressions | 엔하이픈 & 키키 인터뷰 영어 표현 배우기",
+      "held_at": "2026-12-31T06:53:50Z"
+    },
+    {
+      "video_id": "KlpJkQkoFNQ",
+      "reason": "미등록 채널",
+      "channel_id": "UC5c47UiipmNFAdGfrY199AA",
+      "channel": "𝓢𝓽𝓮𝓵𝓵𝓪_𝓽𝓮𝓮𝔃",
+      "source": "api",
+      "title": "ATEEZ Artist Zone Interview with Special MC Yena and KiiiKiii joins the 'BAD' Challenge at 2026 KGMA",
+      "held_at": "2026-12-31T06:53:50Z"
+    },
+    {
+      "video_id": "SRd-PlOMh8c",
+      "reason": "미등록 채널",
+      "channel_id": "UC0FErAuylRhvvD-X2P9XnNQ",
+      "channel": "아이돌대전",
+      "source": "api",
+      "title": "“수이 판박이”라더니 꽃 한 송이 그린 키야 #키키 #KiiiKiii #키야",
+      "held_at": "2026-12-31T06:53:50Z"
+    },
+    {
+      "video_id": "jMC7vv6qZwE",
+      "reason": "미등록 채널",
+      "channel_id": "UCUaiLBIPfYnnUIa05WjaLUw",
+      "channel": "여돌들의 뒷이야기",
+      "source": "api",
+      "title": "길거리 캐스팅 다음 날 연락받은 키키 멤버 #키키 #KiiiKiii #지유 #JIYU",
+      "held_at": "2026-12-31T06:53:50Z"
+    },
+    {
+      "video_id": "SdxdcEx_vGc",
+      "reason": "미등록 채널",
+      "channel_id": "UC5ntwEx5S6yAoyl-3-8Oh2Q",
+      "channel": "길거리데이트",
+      "source": "api",
+      "title": "전원 초미녀 키키와 홍대에서 데이트  | EP.03 키키 (KiiiKiii) | 길거리데이트",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "YYkePhD2Hrc",
+      "reason": "미등록 채널",
+      "channel_id": "UCyb88RPg6ML_SZihuf4rZ0g",
+      "channel": "bordereverie ~ clay",
+      "source": "api",
+      "title": "Jake Sunghoon in their own world during KiiiKiii interview #kiiikiii #enhypen #jakehoon #제이크 #성훈",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "mRZ_XUX9bmM",
+      "reason": "미등록 채널",
+      "channel_id": "UC6Jehhe1vgNM4O70chxQxgQ",
+      "channel": "함냐즈키키",
+      "source": "api",
+      "title": "[키키] 하음어 통역사 키야 (함냐즈) #키키 #kiiikiii #키야 #하음 #Kya #Haum / 키야 하음, 하음 키야",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "MqafDtanbUg",
+      "reason": "미등록 채널",
+      "channel_id": "UCwhwcuyOTRvXFWGPTZDejUw",
+      "channel": "K-POP MIX MAX",
+      "source": "api",
+      "title": "노래를 듣는듯한 포인트 안무를 배워보자 #kiiikiii  #PopOffPopOff #interview #pointchoreo #kpop",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "CNYWUoNL6y0",
+      "reason": "미등록 채널",
+      "channel_id": "UCBXUrsHWkwqGDxxITHmn-XQ",
+      "channel": "케이팥",
+      "source": "api",
+      "title": "아이브 6명 중 혼자만 다른 얼굴 각도",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "4Y6govwiTaA",
+      "reason": "미등록 채널",
+      "channel_id": "UCXDUoZpsb7RHjvfiFJeou1g",
+      "channel": "star비하인드",
+      "source": "api",
+      "title": "장원영이 질투까지 한 안유진 선물의 정체?!",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "0g5kq_yHPgg",
+      "reason": "미등록 채널",
+      "channel_id": "UCoQ3iICJgwAl6ZN1lBG-1rg",
+      "channel": "비하인드 트로트진",
+      "source": "api",
+      "title": "빈예서 트롯 공주님 런웨이 20261216 [비하인드][4K] #빈예서 #트롯뮤직어워즈 #드레스 #패션 #BEHIND",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "UVNF_6_cL44",
+      "reason": "미등록 채널",
+      "channel_id": "UCUfJEqcZxlw4iCqNH84bU5A",
+      "channel": "최딸기",
+      "source": "api",
+      "title": "하투하 칠성사이다 광고/비하인드 ㅋㅋㅋㅋ",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "aqgHvSARggY",
+      "reason": "미등록 채널",
+      "channel_id": "UC8wxwDsEQoHuxmoK4VCYO1w",
+      "channel": "케이스타일위브",
+      "source": "api",
+      "title": "아이브 〈Looks Can Kill〉 후렴 한 줄이 녹음실에서 완성되는 순간",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "8aWK2NuSHos",
+      "reason": "미등록 채널",
+      "channel_id": "UCFjrM-mSCTJ-vxnoETrGkww",
+      "channel": "카더람",
+      "source": "api",
+      "title": "리센느가 노래하다 중국어로 물어본 이유｜가오슝 비하인드 #Shorts",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "BsQFYNveJ-c",
+      "reason": "미등록 채널",
+      "channel_id": "UCgBRz9ypEHvY0oKxIhLKHkA",
+      "channel": "레전드온에어",
+      "source": "api",
+      "title": "아이브가 단체로 입을 막은 이유 #아이브 #IVE #원영 #안유진 #리즈 #이서 #가을",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "V09jy8xo-vw",
+      "reason": "미등록 채널",
+      "channel_id": "UCkR0vSFCu8p9XJXOfHP8xfQ",
+      "channel": "매일보고싶다",
+      "source": "api",
+      "title": "뮤비랑 전혀 달랐던 장원영 촬영 비하인드 #아이브 #장원영",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "5RhBz3K2ooc",
+      "reason": "미등록 채널",
+      "channel_id": "UCFU5GJScnW837Yt4ikgokDA",
+      "channel": "덕후이모",
+      "source": "api",
+      "title": "아이브 리즈, 뮤비 찍다 와이어 적성 발견",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "0SbadtaMWzk",
+      "reason": "미등록 채널",
+      "channel_id": "UCcbfX7OjeXvexPA9OlI8ZKA",
+      "channel": "TMI원영",
+      "source": "api",
+      "title": "아이브 뮤비 비하인드 진짜야 가짜야?",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "7wk6kbkNNj0",
+      "reason": "미등록 채널",
+      "channel_id": "UCpGXmU7pQMWnF-0H9msFp0w",
+      "channel": "이뻐잇뽀",
+      "source": "api",
+      "title": "뮤비 속 불길의 정체? 'Looks Can Kill' 찍은 장원영이 직접 밝힌 웃픈 비하인드 #아이브 #장원영",
+      "held_at": "2026-12-31T06:53:51Z"
+    },
+    {
+      "video_id": "_B0TC1DImTo",
+      "reason": "미등록 채널",
+      "channel_id": "UCNgQnN9KpYvehijDmhKOCHg",
+      "channel": "크뽀",
+      "source": "api",
+      "title": "퀵실버 비하인드 #안유진 #아이브 #ive",
+      "held_at": "2026-12-31T06:53:51Z"
     }
   ]
 }
