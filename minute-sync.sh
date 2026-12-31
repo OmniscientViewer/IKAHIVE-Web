@@ -65,7 +65,7 @@ archive() {
   # verification queue the moment it appears instead of waiting days for its
   # rotation turn. The drain below still applies the fan policy before anything
   # is published, and a fan live is still blocked forever.
-  timeout 120 python scripts/fan_feed_sweep.py --limit 400 2>&1 | tail -1 >> "$GITHUB_STEP_SUMMARY" \
+  timeout 120 python scripts/fan_feed_sweep.py --limit 400 2>&1 | tail -1 | tee -a "$GITHUB_STEP_SUMMARY" \
     || echo "::warning::Fan feed sweep deferred"
 
   # Authoritative durations (Data API); a failed lookup keeps the last verified value.
