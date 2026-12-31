@@ -1,6 +1,30 @@
 {
-  "count": 2,
+  "count": 5,
   "items": [
+    {
+      "video_id": "5ApgtonQtXc",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T12:08:32Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "Stray Kids reaction to ATEEZ - 'BAD' at 2026 SBS Gayo Daejeon Day 2"
+    },
+    {
+      "video_id": "A_PpmV5BO8c",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T12:08:33Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "Idols reaction to T-ARA performing “roly poly” at SBS Gayo Daejeon 2026; Jisoo, Woonhak, Shinyu"
+    },
+    {
+      "video_id": "DWP0G-twBLA",
+      "reason": "fan-live-clip",
+      "blocked_at": "2026-12-31T12:08:34Z",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "title": "야식 시키기 전 이 대화 꼭 나옴"
+    },
     {
       "video_id": "O7pCTbDrM5Q",
       "reason": "fan-live",
