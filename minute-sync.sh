@@ -84,10 +84,15 @@ archive() {
     if (( api_covered > 0 )); then
       echo "::warning::RSS unavailable; the API lane covered $api_covered channel(s) and the verified rows were committed"
       echo "rss_partial=1 api_covered=$api_covered" >> "$GITHUB_STEP_SUMMARY"
-    else
+    elif (( fallback_status )); then
       echo "::error::RSS fallback left channels unmeasured (see $fallback_log)"
       echo "rss_partial=1 api_covered=0" >> "$GITHUB_STEP_SUMMARY"
       failed=1
+    else
+      # The fallback is rate limited to once an hour; a tick it is not due for
+      # has not failed, the uncovered channels stay queued for the next run.
+      echo "::warning::RSS unavailable; the API lane is not due yet and keeps the uncovered channels queued"
+      echo "rss_partial=1 api_covered=0 api_lane=not-due" >> "$GITHUB_STEP_SUMMARY"
     fi
   fi
   # A row that arrived without a description (the Berriz RSS lane used to drop
