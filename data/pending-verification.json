@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-31T19:31:41Z",
- "count": 1169,
+ "updated_at": "2026-12-31T19:33:18Z",
+ "count": 1175,
  "items": [
   {
    "video_id": "WK2zXhyFK3E",
@@ -15163,6 +15163,78 @@
    "state": "pending",
    "source": "fan-rss",
    "reason": ""
+  },
+  {
+   "video_id": "PVn_w98Tqiw",
+   "title": "장원영 팬사인회서 무슨 일? 중국 인플루언서 뭇매 / YTN star",
+   "channel": "YTN star",
+   "description": "",
+   "first_seen": "2026-12-31T19:33:18Z",
+   "last_seen": "2026-12-31T19:33:18Z",
+   "attempts": 0,
+   "state": "pending",
+   "source": "rss-audit-2027-01-01",
+   "reason": "recent-window-audit"
+  },
+  {
+   "video_id": "WybSnMZqDl0",
+   "title": "دايـفـوء⊹||🍥🐹حـسـابـنـا لـك 🪽#kpop #gaeul #liz #blackpink #rei #wonyoung #leeseo#yujin #ive#اكسبلور",
+   "channel": " 𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+   "description": "",
+   "first_seen": "2026-12-31T19:33:18Z",
+   "last_seen": "2026-12-31T19:33:18Z",
+   "attempts": 0,
+   "state": "pending",
+   "source": "rss-audit-2027-01-01",
+   "reason": "recent-window-audit"
+  },
+  {
+   "video_id": "iGUZzSBQa2k",
+   "title": "⊹دايــفــوء⊹||🐼حــســابــنــا لــك #blackpink #gaeul #liz #kpop #kpop #اكسبلور",
+   "channel": " 𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+   "description": "",
+   "first_seen": "2026-12-31T19:33:18Z",
+   "last_seen": "2026-12-31T19:33:18Z",
+   "attempts": 0,
+   "state": "pending",
+   "source": "rss-audit-2027-01-01",
+   "reason": "recent-window-audit"
+  },
+  {
+   "video_id": "qO0hgjqMz40",
+   "title": "261213 [4K] IVE LEESEO 'Looks Can Kill' Focus @ Music Bank Global Festival in Japan",
+   "channel": "supergaga",
+   "description": "",
+   "first_seen": "2026-12-31T19:33:18Z",
+   "last_seen": "2026-12-31T19:33:18Z",
+   "attempts": 0,
+   "state": "pending",
+   "source": "rss-audit-2027-01-01",
+   "reason": "recent-window-audit"
+  },
+  {
+   "video_id": "vjMWt_SCb9M",
+   "title": "⊹دايـفـوء⊹|| 🐰 حـسـابـنـا لـك 🪽 #rei #leeseo #wonyoung #liz #gaeul#dive #ive #yujin #اكسبلور",
+   "channel": " 𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+   "description": "",
+   "first_seen": "2026-12-31T19:33:18Z",
+   "last_seen": "2026-12-31T19:33:18Z",
+   "attempts": 0,
+   "state": "pending",
+   "source": "rss-audit-2027-01-01",
+   "reason": "recent-window-audit"
+  },
+  {
+   "video_id": "ytkrw-i5Pyk",
+   "title": "IVE Ahn Yu-jin Marks 5th Year Hosting SBS Gayo Daejeon",
+   "channel": "Seoul Replay",
+   "description": "",
+   "first_seen": "2026-12-31T19:33:18Z",
+   "last_seen": "2026-12-31T19:33:18Z",
+   "attempts": 0,
+   "state": "pending",
+   "source": "rss-audit-2027-01-01",
+   "reason": "recent-window-audit"
   }
  ],
  "last_drain_at": "2026-12-31T18:47:00Z"
