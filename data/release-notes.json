@@ -75,6 +75,94 @@
       ]
     },
     {
+      "version": "1.1.0",
+      "period": "2026.12.31",
+      "pending": false,
+      "title": "2026.12.31 IKAHIVE 1.1.0 — 개발자 노트와 수집 안정화",
+      "sections": [
+        {
+          "heading": "신규 기능",
+          "platform": "common",
+          "items": [
+            {
+              "label": "개발자 노트",
+              "text": "헤더 아이콘을 개발자 노트로 정리하고 앱 다운로드 바로 왼쪽에 같은 크기로 배치했습니다."
+            },
+            {
+              "label": "로드맵",
+              "text": "노트 안에 완료·진행 중·검증 중·예정·사용자 설정 필요 상태로 향후 과제를 표시합니다."
+            }
+          ]
+        },
+        {
+          "heading": "시청 환경",
+          "platform": "common",
+          "items": [
+            {
+              "label": "차트와 어워즈",
+              "text": "차트와 어워즈를 두 영역으로 나누고 미리보기 진행 바를 끌어 이동할 수 있게 했습니다."
+            }
+          ]
+        },
+        {
+          "heading": "화면 및 사용성",
+          "platform": "common",
+          "items": [
+            {
+              "label": "라이브 상태",
+              "text": "라이브 상태를 별도 메모리에서 제공해 데이터 캐시를 다시 쓰지 않도록 정리했습니다."
+            }
+          ]
+        },
+        {
+          "heading": "콘텐츠 및 데이터",
+          "platform": "common",
+          "items": [
+            {
+              "label": "공식·팬 분리",
+              "text": "PR #107로 팬 업로드가 콘텐츠·쇼츠·어워즈 선반에 섞이지 않게 했습니다."
+            },
+            {
+              "label": "감사 후보 복구",
+              "text": "감사 후보를 Data API로 다시 확인해 복구하고 업로더 근거를 한 지도로 합쳤습니다."
+            }
+          ]
+        },
+        {
+          "heading": "자동 수집 및 동기화",
+          "platform": "common",
+          "items": [
+            {
+              "label": "RSS 장애 대응",
+              "text": "PR #108로 RSS가 503을 돌려줘도 API 폴백으로 수집과 발행을 이어갑니다."
+            },
+            {
+              "label": "폴백 오탐 제거",
+              "text": "PR #109로 폴백 차례가 아닌 수집 틱이 실패로 기록되던 문제를 고쳤습니다."
+            },
+            {
+              "label": "24시간 재검사",
+              "text": "최근 24시간 재검사와 30일 순환 감사를 더하고 수집 예산을 다시 나눴습니다."
+            },
+            {
+              "label": "WebSub 구독",
+              "text": "검증된 외부·팬 채널의 신규 업로드를 즉시 받도록 WebSub 구독을 연결했습니다."
+            }
+          ]
+        },
+        {
+          "heading": "안정성 개선",
+          "platform": "common",
+          "items": [
+            {
+              "label": "알려진 문제",
+              "text": "팬 콘텐츠 발견과 5분 주기 수집은 아직 목표보다 느리며 아래 향후 과제에 적었습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.4",
       "period": "2026.12.27",
       "title": "2026.12.27 IKAHIVE 1.0.4 — 통합 안정화 업데이트",
@@ -1177,5 +1265,59 @@
     }
   ],
   "disclaimer_ko": "IKAHIVE는 IVE와 KiiiKiii의 공식 활동 기록을 체계적으로 보존하고 팬들과 함께 나누기 위해 운영되는 Non-Profit Fan Page입니다. 사이트 내 모든 영상 및 미디어의 저작권은 STARSHIP Entertainment, 방송국 및 원저작자에게 있습니다.",
-  "disclaimer": "IKAHIVE is a Non-Profit Fan Page created solely for archiving and celebrating the official activities of IVE and KiiiKiii. All copyrights and media rights belong to STARSHIP Entertainment, broadcasters, and official creators."
+  "disclaimer": "IKAHIVE is a Non-Profit Fan Page created solely for archiving and celebrating the official activities of IVE and KiiiKiii. All copyrights and media rights belong to STARSHIP Entertainment, broadcasters, and official creators.",
+  "roadmap": [
+    {
+      "title": "공식·팬 콘텐츠 분리와 수집 안정화",
+      "status": "done",
+      "items": [
+        "PR #107로 팬 업로드가 공식 선반에 섞이지 않도록 분류를 고정했습니다.",
+        "PR #108로 RSS 장애 중에도 API 폴백으로 수집을 이어갑니다.",
+        "PR #109로 폴백 차례가 아닌 틱의 실패 오탐을 제거했습니다."
+      ]
+    },
+    {
+      "title": "수집 지연 실측 검증",
+      "status": "verifying",
+      "items": [
+        "최근 72시간 콘텐츠 194건의 발견 지연을 측정했습니다.",
+        "공식 콘텐츠 중앙 20분, 방송 콘텐츠 중앙 26분으로 목표 범위에 들어왔습니다.",
+        "팬 콘텐츠는 중앙 16~20시간으로 목표 60분에 크게 못 미칩니다."
+      ]
+    },
+    {
+      "title": "승인 팬 채널 RSS 수집 확대",
+      "status": "planned",
+      "items": [
+        "승인 팬 채널 가운데 5~10곳을 먼저 시험 적용합니다.",
+        "RSS는 API 예산을 쓰지 않아 팬 콘텐츠 발견 시간을 줄일 수 있습니다.",
+        "시험 결과를 확인한 뒤 단계적으로 확대합니다."
+      ]
+    },
+    {
+      "title": "팬 API 수집 예산 재배분",
+      "status": "planned",
+      "items": [
+        "틱당 두 곳 순환을 무료 범위 안에서 늘릴 수 있는지 다시 계산합니다.",
+        "공식 채널 할당량은 줄이지 않습니다."
+      ]
+    },
+    {
+      "title": "WebSub 수신부터 등록까지 검증",
+      "status": "planned",
+      "items": [
+        "구독 갱신 기록과 실제 등록 시각을 함께 확인합니다.",
+        "푸시가 도착해도 등록이 늦는 구간이 있는지 점검합니다."
+      ]
+    },
+    {
+      "title": "5분 주기 수집 복원",
+      "status": "needs_user",
+      "items": [
+        "5분 크론의 대부분이 건너뛰어져 실제 수집 간격이 중앙 44분입니다.",
+        "저장소 설정만으로는 해결되지 않는 GitHub Actions 정책입니다.",
+        "외부 무료 스케줄러나 WebSub 릴레이 도입 여부 결정이 필요합니다."
+      ]
+    }
+  ]
 }

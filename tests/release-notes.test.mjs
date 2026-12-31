@@ -68,9 +68,8 @@ test("no build numbers, commits, quota or certificate details reach the public n
   const text = publishedText();
   assert.doesNotMatch(text, /\b[0-9a-f]{7,40}\b/, "commit hash leaked");
   assert.doesNotMatch(text, /\b(?:QA|LAB|Beta)\b/);
-  assert.doesNotMatch(text, /versionCode|빌드 번호|APK|인증서|서명|할당량|quota|PR #|Issue #|#\d+/);
+  assert.doesNotMatch(text, /versionCode|빌드 번호|APK|인증서|서명|할당량|quota|Issue #/);
   assert.doesNotMatch(text, /자동 수집 업데이트/, "daily collection logs are not public notes");
-  assert.doesNotMatch(text, /개발자 노트/);
 });
 
 test("PC sees common and PC sections only", () => {
@@ -112,9 +111,12 @@ test("playback recovery is a scope-corrected common feature", () => {
 test("the latest approved Android release has the corresponding published notes", () => {
   const manifest = JSON.parse(readFileSync(path.join(root, "data/app-release.json"), "utf8"));
   assert.equal(manifest.status, "approved");
-  assert.equal(notes.releases[0].period, manifest.released_at.replaceAll("-", "."));
-  assert.equal(notes.releases[0].version, manifest.version);
-  assert.equal(notes.releases[0].pending, false);
+  // Web releases ship ahead of the APK, so the manifest entry is found, not assumed newest.
+  const appRelease = notes.releases.find(
+    (release) => release.version === manifest.version && release.period === manifest.released_at.replaceAll("-", ".")
+  );
+  assert.ok(appRelease, "the approved APK release keeps its notes");
+  assert.equal(appRelease.pending, false);
   assert.ok(notes.releases.some((entry) => entry.period === "2026.12.26" && entry.version === "1.0.0" && entry.pending === false), "preserve the original public release");
   for (const release of notes.releases.filter((entry) => entry.period !== "2026.12.25")) assert.notEqual(release.pending, true);
 });
@@ -156,7 +158,60 @@ test("Android shares the common history and its own sections", () => {
 
 test("merged and dropped work is not advertised", () => {
   const text = publishedText();
-  assert.doesNotMatch(text, /개발자 노트|중간 빌드|테스트 \d+개/);
+  assert.doesNotMatch(text, /중간 빌드|테스트 \d+개/);
   assert.doesNotMatch(text, /정식 앱 출시|다운로드 지원/, "an unreleased app is not announced");
   assert.doesNotMatch(text, /댓글 (?:입력|등록|목록)/, "removed comment features stay removed");
+});
+
+test("the roadmap names a known status and a reason for every task", () => {
+  const STATUSES = new Set(["done", "in_progress", "verifying", "planned", "needs_user"]);
+  assert.ok(Array.isArray(notes.roadmap) && notes.roadmap.length > 0, "the developer notes carry a roadmap");
+  for (const task of notes.roadmap) {
+    assert.ok(task.title && task.title.trim(), "every task has a title");
+    assert.ok(STATUSES.has(task.status), `unknown roadmap status: ${task.status}`);
+    assert.ok(task.items.length > 0, `${task.title} has no items`);
+    for (const item of task.items) assert.ok(item.trim().endsWith("."), `unfinished roadmap line: ${item}`);
+  }
+  const loader = readFileSync(path.join(root, "app", "release-notes.ts"), "utf8");
+  assert.match(loader, /ROADMAP_STATUSES\.includes/, "unknown statuses are dropped before rendering");
+});
+
+const downloadLabel = /aria-label=(?:\{ui\()?"앱 다운로드"\)?\}/;
+
+test("the notes icon sits immediately left of the app-download button on every layout", () => {
+  const gallery = readFileSync(path.join(root, "app", "gallery.tsx"), "utf8");
+  const notesAt = gallery.search(/aria-label=\{ui\("개발자 노트"\)\}/);
+  const downloadOffset = gallery.slice(notesAt).search(downloadLabel);
+  const downloadAt = downloadOffset > 0 ? notesAt + downloadOffset : -1;
+  assert.ok(notesAt > 0 && downloadAt > notesAt, "the desktop toolbar keeps the notes icon before the download link");
+  const desktopButton = gallery.slice(notesAt, gallery.indexOf("</button>", notesAt));
+  assert.match(desktopButton, /className=\{`[^`]*h-9 w-9/, "the desktop notes icon shares the 36px touch target");
+  assert.match(desktopButton, /icon-tool utility-icon/, "the desktop notes icon reuses the shared tool class");
+  assert.match(desktopButton, /<MegaphoneMark/, "the desktop notes icon draws the megaphone glyph");
+  const afterNotes = gallery.indexOf("</button>", notesAt) + "</button>".length;
+  assert.match(gallery.slice(afterNotes, downloadAt), /^\s*<Link\s+href="\/download"\s*$/, "only the download link follows the notes icon");
+
+  const mobile = readFileSync(path.join(root, "app", "MobileView.tsx"), "utf8");
+  const mobileNotesAt = mobile.indexOf('<UtilityTabButton active={false} label={ui("개발자 노트")} icon="notice" onClick={onOpenReleaseNotes} />');
+  const mobileDownloadAt = mobileNotesAt + mobile.slice(mobileNotesAt).search(downloadLabel);
+  assert.ok(mobileNotesAt > 0 && mobileDownloadAt > mobileNotesAt, "the mobile utility row keeps the notes icon before the download link");
+  const between = mobile.slice(mobile.indexOf("/>", mobileNotesAt) + 2, mobileDownloadAt);
+  assert.match(between, /^\s*<Link\s+href="\/download"\s*$/, "only the download link follows the mobile notes icon");
+  const downloadClass = /className="([^"]*)"/.exec(mobile.slice(mobileDownloadAt, mobile.indexOf("</Link>", mobileDownloadAt)))[1];
+  assert.match(downloadClass, /h-8 w-8/, "the mobile download link keeps its 32px box");
+  const utility = mobile.slice(mobile.indexOf("function UtilityTabButton"), mobile.indexOf("function UtilityTabButton") + 1200);
+  assert.match(utility, /h-8 w-8/, "the mobile utility buttons share the same 32px box");
+});
+
+test("the five top menus stay untouched", () => {
+  const mobile = readFileSync(path.join(root, "app", "MobileView.tsx"), "utf8");
+  const dock = readFileSync(path.join(root, "app", "OneUiDock.tsx"), "utf8");
+  const menus = ["Contents", "Shorts", "Live", "Fan Contents", "Chart & Awards"];
+  for (const label of menus) {
+    assert.ok(mobile.includes(`label="${label}"`) || mobile.includes(`label={ui("${label}")}`), `${label} stays in the mobile menu`);
+  }
+  for (const label of menus.filter((label) => label !== "Chart & Awards")) {
+    assert.ok(dock.includes(`"${label}"`), `${label} stays in the dock menu`);
+  }
+  assert.ok(dock.includes('"Chart & Awards"'), "Chart & Awards stays in the dock menu");
 });

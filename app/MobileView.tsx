@@ -779,7 +779,7 @@ export function MobileView({
             <div className="mobile-utility-row flex items-center gap-0.5" role="group" aria-label={ui("공통 기능")}>
               <UtilityTabButton active={watchLaterOnly} label={ui("나중에 볼 동영상")} icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
               <UtilityTabButton active={recentOnly} label={ui("최근 시청 기록")} icon="clock" onClick={() => handleTab("recent")} />
-              <UtilityTabButton active={false} label={ui("업데이트 내역")} icon="notice" onClick={onOpenReleaseNotes} />
+              <UtilityTabButton active={false} label={ui("개발자 노트")} icon="notice" onClick={onOpenReleaseNotes} />
               <Link
                 href="/download"
                 aria-label={ui("앱 다운로드")}

@@ -4341,12 +4341,13 @@ onAll={selectAllGroups}
                   </button>
                   <button
                     type="button"
-                    aria-label={ui("업데이트 내역")}
-                    title={ui("업데이트 내역")}
+                    aria-label={ui("개발자 노트")}
+                    title={ui("개발자 노트")}
                     onClick={() => setReleaseNotesOpen(true)}
                     className={`icon-tool utility-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 transition-all hover:border-white/25 hover:bg-white/15 active:scale-90 ${releaseNotesOpen ? "is-active" : ""}`}
                   >
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
+                    <span className="fav-star-tip">{ui("개발자 노트")}</span>
                   </button>
                   <Link
                     href="/download"

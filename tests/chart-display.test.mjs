@@ -121,7 +121,7 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  assert.doesNotMatch(row,/label="좋아요"/);
  assert.match(row,/label=\{ui\("나중에\ 볼\ 동영상"\)\} icon="bookmark"/);
  assert.match(row,/label=\{ui\("최근\ 시청\ 기록"\)\} icon="clock"/);
- assert.match(row,/label=\{ui\("업데이트\ 내역"\)\} icon="notice"/);
+ assert.match(row,/label=\{ui\("개발자\ 노트"\)\} icon="notice"/);
  assert.match(row,/href="\/download"[\s\S]*?aria-label=\{ui\("앱\ 다운로드"\)\}/);
  assert.equal(row.match(/<UtilityTabButton/g)?.length,3);
  assert.equal(row.match(/<Link/g)?.length,1);
