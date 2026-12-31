@@ -1,15 +1,16 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2026-12-31T21:39:54Z",
- "checked": 1798753194219,
+ "generated_at": "2026-12-31T22:42:07Z",
+ "checked": 1798756927646,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798753194.2199829,
-  "MZH8NFfN5aM": 1798753194.2199829,
-  "rfUevQljQgY": 1798753194.2199829
+  "8oaU3R0zkFM": 1798756927.646383,
+  "MZH8NFfN5aM": 1798756927.646383,
+  "rfUevQljQgY": 1798756927.646383,
+  "t4zxdWWEbEw": 1798756927.646383
  },
  "items": [
   {
@@ -98,7 +99,7 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "0EaWrFOZ_ZUWXSRRinY1wDvu-tQ",
+   "etag": "Bw2H6-meTDUcKnfVuTXgrujKkqs",
    "id": "MZH8NFfN5aM",
    "snippet": {
     "publishedAt": "2026-12-24T01:50:39Z",
@@ -190,13 +191,13 @@
    "liveStreamingDetails": {
     "actualStartTime": "2026-12-31T21:21:53Z",
     "scheduledStartTime": "2026-12-31T21:30:00Z",
-    "concurrentViewers": "556",
+    "concurrentViewers": "4580",
     "activeLiveChatId": "Cg0KC01aSDhORmZONWFNKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILTVpIOE5GZk41YU0"
    }
   },
   {
    "kind": "youtube#video",
-   "etag": "Q8tPbXEJCfd4UFUbyI1mQMF0r2c",
+   "etag": "57WH7s0p38EQzujkLQofIy7tn6g",
    "id": "rfUevQljQgY",
    "snippet": {
     "publishedAt": "2026-12-24T02:01:21Z",
@@ -289,10 +290,110 @@
    "liveStreamingDetails": {
     "actualStartTime": "2026-12-31T21:21:30Z",
     "scheduledStartTime": "2026-12-31T21:30:00Z",
-    "concurrentViewers": "1486",
+    "concurrentViewers": "5475",
     "activeLiveChatId": "Cg0KC3JmVWV2UWxqUWdZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILcmZVZXZRbGpRZ1k"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "hYZ2kq1dNZOP-L9qIGfvY_I2fh8",
+   "id": "t4zxdWWEbEw",
+   "snippet": {
+    "publishedAt": "2026-12-31T01:59:15Z",
+    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
+    "title": "🔴Live ตลาดข่าว - ข่าวเวิร์คพอยท์ | ทั่วไทยคึกคัก! เคานต์ดาวน์ปีใหม่ 2570 เนืองเเน่น | 1 ม.ค.70",
+    "description": "ทั่วไทยคึกคัก! เคานต์ดาวน์ปีใหม่ 2570 เนืองเเน่น\n.\nและติดตามประเด็น\n.                         \n- วัดอรุณฯ -วัดสุทัศน์ คนแน่น ร่วมสวดมนต์ข้ามปี\n- แห่เคานต์ดาวน์ ดอยอินทนนท์คึกคัก! แห่ชมพลุ 1,400 นัด รับปีใหม่\n- สว่างไสวเต็มฟ้า! ปล่อยโคม-ชมพลุกว๊านพะเยา\n- แห่เที่ยวปราสาทตาควาย-เนิน 350 ส่งท้ายปี\n- นทท.ไทย–เทศ แต่งชุดไทยจัดเต็มเที่ยววัดไชยฯ\n.\n#ข่าวเวิร์คพอยท์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/t4zxdWWEbEw/default.jpg?v=6b35b6f3",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/t4zxdWWEbEw/mqdefault.jpg?v=6b35b6f3",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/t4zxdWWEbEw/hqdefault.jpg?v=6b35b6f3",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/t4zxdWWEbEw/sddefault.jpg?v=6b35b6f3",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/t4zxdWWEbEw/maxresdefault.jpg?v=6b35b6f3",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/t4zxdWWEbEw/fhddefault.jpg?v=6b35b6f3",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
+    "tags": [
+     "เบนซ์ กิตติกรณ์ ศิลปดนตรี",
+     "หยก รินรดา รวีเลิศ",
+     "ข่าวเช้าเวิร์คพอยท์",
+     "ข่าวเช้าสุดสัปดาห์",
+     "ข่าวเวิร์คพอยท์23",
+     "ข่าวเวิร์คพอยท์23ออนไลน์",
+     "ข่าวล่าสุดวันนี้",
+     "ข่าวออนไลน์",
+     "Workpoint News",
+     "WorkpointNews",
+     "Workpoint",
+     "ข่าววันนี้",
+     "ข่าวทั่วไป",
+     "ข่าวย้อนหลัง",
+     "ข่าวเด่น",
+     "เกาะกระแส",
+     "ดูข่าวย้อนหลัง",
+     "news",
+     "onlinenews",
+     "workpointentertainment",
+     "ข่าวดัง",
+     "ข่าวการเมือง",
+     "ข่าวสด"
+    ],
+    "categoryId": "25",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "th",
+    "localized": {
+     "title": "🔴Live ตลาดข่าว - ข่าวเวิร์คพอยท์ | ทั่วไทยคึกคัก! เคานต์ดาวน์ปีใหม่ 2570 เนืองเเน่น | 1 ม.ค.70",
+     "description": "ทั่วไทยคึกคัก! เคานต์ดาวน์ปีใหม่ 2570 เนืองเเน่น\n.\nและติดตามประเด็น\n.                         \n- วัดอรุณฯ -วัดสุทัศน์ คนแน่น ร่วมสวดมนต์ข้ามปี\n- แห่เคานต์ดาวน์ ดอยอินทนนท์คึกคัก! แห่ชมพลุ 1,400 นัด รับปีใหม่\n- สว่างไสวเต็มฟ้า! ปล่อยโคม-ชมพลุกว๊านพะเยา\n- แห่เที่ยวปราสาทตาควาย-เนิน 350 ส่งท้ายปี\n- นทท.ไทย–เทศ แต่งชุดไทยจัดเต็มเที่ยววัดไชยฯ\n.\n#ข่าวเวิร์คพอยท์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+    },
+    "defaultAudioLanguage": "th"
+   },
+   "contentDetails": {
+    "duration": "P0D",
+    "dimension": "2d",
+    "definition": "sd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-12-31T22:26:06Z",
+    "scheduledStartTime": "2026-12-31T22:30:00Z",
+    "concurrentViewers": "2141",
+    "activeLiveChatId": "Cg0KC3Q0enhkV1dFYkV3KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILdDR6eGRXV0ViRXc"
    }
   }
  ],
- "count": 3
+ "count": 4
 }
