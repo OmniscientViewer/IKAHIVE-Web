@@ -1,5 +1,5 @@
 {
-  "count": 12,
+  "count": 13,
   "items": [
     {
       "video_id": "5ApgtonQtXc",
@@ -96,6 +96,14 @@
       "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
       "channel": "Luckyyy",
       "title": "[4K]20261224-아이브 리즈 (IVE LIZ fancam) -2026SBS GAYO DAEJEON-Girls Girls Girls"
+    },
+    {
+      "video_id": "sGb6rY_YVyg",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T16:36:20Z",
+      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+      "channel": "Luv_yuki",
+      "title": "Birthday Wish (Japanese Version) — NMIXX MV Revamp/remake"
     }
   ]
 }

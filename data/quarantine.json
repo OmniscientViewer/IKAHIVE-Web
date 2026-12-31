@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T15:50:49Z",
-  "count": 3009,
+  "updated_at": "2026-12-31T16:36:21Z",
+  "count": 3123,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -56,15 +56,6 @@
       "source": "api",
       "title": "和一葉交換人生？Rei：想秀腹肌！Kazuha答案讓她大走心！｜小娛樂",
       "held_at": "2026-12-29T12:05:00Z"
-    },
-    {
-      "video_id": "-Z0uQEqeTk8",
-      "reason": "미등록 채널",
-      "channel_id": "UCpzc0K6Y6AxQq9m3dPtQWXw",
-      "channel": "KBS전주",
-      "source": "api",
-      "title": "[🎖️500만]뮤직뱅크 은행장 스페셜 무대 모음~ | KBS 방송",
-      "held_at": "2026-12-28T08:04:11Z"
     },
     {
       "video_id": "-ZjZIACYMCI",
@@ -2132,15 +2123,6 @@
       "source": "api",
       "title": "배그 아이브 2차 캐릭터 내일 나옵니다",
       "held_at": "2026-12-29T12:05:03Z"
-    },
-    {
-      "video_id": "AIyzEeoNay0",
-      "reason": "미등록 채널",
-      "channel_id": "UCfkXDY7vwkcJ8ddFGz8KusA",
-      "channel": "SEVENTEEN",
-      "source": "api",
-      "title": "[SPECIAL VIDEO] SEVENTEEN(세븐틴) - ‘April shower’ Live Clip",
-      "held_at": "2026-12-28T08:04:11Z"
     },
     {
       "video_id": "ALwh_7QTOv0",
@@ -4749,15 +4731,6 @@
       "source": "api",
       "title": "장원영 2026년 AAA 3관왕, 사주에 있었다?",
       "held_at": "2026-12-28T21:25:20Z"
-    },
-    {
-      "video_id": "PIaQxb0krlI",
-      "reason": "미등록 채널",
-      "channel_id": "UC4lcho6qbP4b2YIVdMnmeSQ",
-      "channel": "아이돌 찐모먼트",
-      "source": "api",
-      "title": "2026 가요대전 지수 'Mistletoe' 무대 미모 실화?! 크리스마스 레전드 찢었다 ✨ #지수 #JISOO #블랙핑크 #가요대전 #shorts",
-      "held_at": "2026-12-29T12:05:14Z"
     },
     {
       "video_id": "PJMwYVJC3-g",
@@ -8405,15 +8378,6 @@
       "held_at": "2026-12-29T12:05:16Z"
     },
     {
-      "video_id": "j-A515jRUkw",
-      "reason": "fan-title-unproven",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "source": "api",
-      "title": "Funny Moments TREASURE, ZEROBASEONE & ATEEZ at the SBS Gayo Daejeon 2026 Day 2 Ending",
-      "held_at": "2026-12-29T12:05:14Z"
-    },
-    {
       "video_id": "j0j-rMZTJYc",
       "reason": "미등록 채널",
       "channel_id": "UCYVfRX8Wbxe3E3Or_mdd_TA",
@@ -8916,15 +8880,6 @@
       "source": "api",
       "title": "#kpop #kiiikiii #shorts",
       "held_at": "2026-12-28T08:04:11Z"
-    },
-    {
-      "video_id": "m6qkOgZtVjE",
-      "reason": "fan-title-unproven",
-      "channel_id": "UCqpJKjsoW7KjO0srb1JXnSA",
-      "channel": "Asia-TV K-POP Live [Vod]",
-      "source": "api",
-      "title": "보아 BoA - Better+Intro+Crazier @ 2026 SBS 가요대전 30th (261224)",
-      "held_at": "2026-12-29T12:05:16Z"
     },
     {
       "video_id": "mCTnYwE9c2c",
@@ -15946,15 +15901,6 @@
       "held_at": "2026-12-29T19:41:32Z"
     },
     {
-      "video_id": "fe1Di_AgeEE",
-      "reason": "미등록 채널",
-      "channel_id": "UCNYRVdfKGegNh54f_pTd6ug",
-      "channel": "ItzzChoco⭐️",
-      "source": "api",
-      "title": "Choco Awards! #1||#kpop #kiiikiii #illit #shorts #viralshorts #chocoawards",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
       "video_id": "0bgWUp-iKq8",
       "reason": "미등록 채널",
       "channel_id": "UCW8_0Rr4hFyFMvQPdz6xeSw",
@@ -15964,84 +15910,12 @@
       "held_at": "2026-12-29T19:41:32Z"
     },
     {
-      "video_id": "vulWWupQmW0",
-      "reason": "미등록 채널",
-      "channel_id": "UCm0kvxTfNn6T-lNeQMZJ8gA",
-      "channel": "Jung_Manuh",
-      "source": "api",
-      "title": "ೃ⁀➷: Voltei gente! #illit #babymonster #lesserafim #a2olite #kiiikiii #ktuber # #kpop ##shorts",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "bxUIPHR8S_c",
-      "reason": "미등록 채널",
-      "channel_id": "UCH-DOXeFd849JBxbHRh3QRg",
-      "channel": "Bagus Djiwo",
-      "source": "api",
-      "title": "Speed Sings Along With KiiiKiii and Calls It Beautiful #IShowSpeed #KiiiKiii #Kpop #GirlGroup #Korea",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "-Azga36qsYE",
-      "reason": "미등록 채널",
-      "channel_id": "UCj0QlizhCahcTonw6LBiNBQ",
-      "channel": "𝒮rooৎ",
-      "source": "api",
-      "title": "DODODODO || #fypシ゚viral#kpop#illit#kiiikiii#shorts ||",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
       "video_id": "dMcAlKbPq7w",
       "reason": "미등록 채널",
       "channel_id": "UCKGt-5mpqPu91viIqDTMjog",
       "channel": "I saw animated",
       "source": "api",
       "title": "Speed Sang With KiiiKiii LIVE?! 🎤",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "K8jEx0OjKKw",
-      "reason": "미등록 채널",
-      "channel_id": "UCrkgo8SgSTysDVmediWVdTQ",
-      "channel": "꯱tᥲ𐑾𝓁ıt 𐑾𑄜ꮒᥲ. ৎ",
-      "source": "api",
-      "title": "[kρ𑄜ρ] tꮒᥱı𐑾 ოᴜ꯱ıc ı꯱ ꯱𑄜 g𑄜𑄜ძ!! #kpop #lsrfm #kiiikiii #ive #nmixx #shorts #feed #fypシ",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "EIU0uOo6e00",
-      "reason": "미등록 채널",
-      "channel_id": "UC7R4cWifOxlE3GyiRE85nsg",
-      "channel": "⋆. 𐙚˚𝘥ear cupid",
-      "source": "api",
-      "title": "edit for @gigilit.ৎ  edit comp !! : #kpop #kiiikiii #blowup #edit #fyp #shorts #explore",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "jU_EvIjcbqI",
-      "reason": "미등록 채널",
-      "channel_id": "UChvv98gfeSruml5rYMgnmQw",
-      "channel": "𝖼𝗅𝖺𝗂𝗋𝖾",
-      "source": "api",
-      "title": "part 2! #kiiikiii#ive#nmixx#txt#h2h#ateez#kpop#goviral#shorts#unflop",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "OZQUZR6CPsk",
-      "reason": "미등록 채널",
-      "channel_id": "UCRBqXWuOYx6i89DnUDguhtQ",
-      "channel": "팝클, PopClicker",
-      "source": "api",
-      "title": "KiiiKiii (키키) - Pop Off Pop Off (팝 오프 팝 오프) | PopClicker #Shorts",
-      "held_at": "2026-12-29T19:41:32Z"
-    },
-    {
-      "video_id": "vKiZN5cxlHI",
-      "reason": "미등록 채널",
-      "channel_id": "UCRBva-Ys8GlS4fBOfZeefzw",
-      "channel": "𝓨ujin / 𝓐iko #boycottador&njz",
-      "source": "api",
-      "title": "all bangers #kpop #trending #aespa #boynextdoor #lesserafim #kiiikiii #katseye #shorts #bibi #songs",
       "held_at": "2026-12-29T19:41:32Z"
     },
     {
@@ -16141,87 +16015,6 @@
       "channel": "리마인씬",
       "source": "api",
       "title": "리센느 미나미, 동방신기 주문 찢은 반전 무대",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "3OT1pctW67M",
-      "reason": "미등록 채널",
-      "channel_id": "UC6omqicgGTL5zI-5aWT81EA",
-      "channel": "픽스타",
-      "source": "api",
-      "title": "뮤뱅 결방 대신 축제한 날, 베스티 1위 브레이크 댄스 폼 ㄷㄷ🔥 #베스티 #연애의조건 #쇼츠",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "u6G2Wrj9wmc",
-      "reason": "미등록 채널",
-      "channel_id": "UCP4ne7-0iC7WigeCNOUiAHQ",
-      "channel": "MOACUT",
-      "source": "api",
-      "title": "261121 아이브 장원영 MMA부터 MAMA까지 연말 무대 (IVE WONYOUNG BANG BANG) #아이브 #ive #장원영 #wonyoung #뱅뱅 #shorts",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "Ee7irPtUg38",
-      "reason": "미등록 채널",
-      "channel_id": "UCVY7EG8YTR4NF89SUK2lg0Q",
-      "channel": "아이돌캐치",
-      "source": "api",
-      "title": "2026 MAMA에서 레전드 무대 보여준 아이브",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "yb1USB7n_fM",
-      "reason": "미등록 채널",
-      "channel_id": "UCtTIAAbnMpeoRWiL5LPlvBQ",
-      "channel": "Cheer Focus",
-      "source": "api",
-      "title": "두산 치어리더들의 특별한 무대✨ IVE - BANG BANG",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "Gau3P7THtv8",
-      "reason": "미등록 채널",
-      "channel_id": "UC8K9_srHSHnbL5R2qrwVdtg",
-      "channel": "스타한줌",
-      "source": "api",
-      "title": "테이블 없는 아이브 블랙홀 무대 #ive",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "-H-AHmji3LA",
-      "reason": "미등록 채널",
-      "channel_id": "UCtuvdF8hRgj9jMG3nXouOnw",
-      "channel": "리센느입니다",
-      "source": "api",
-      "title": "[리센느] 프리티걸 엠카 무대 감다살 스페셜 게스트 카라 니콜 등장 삼촌 이모들 눈물 바다 #리센느 #프리티걸 #엠카 #니콜",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "Gj1Gew1_Rrk",
-      "reason": "미등록 채널",
-      "channel_id": "UCVYbaDDzeAU9KMwiyb0uYZA",
-      "channel": "숏피디",
-      "source": "api",
-      "title": "LOVE ATTACK 갸루 버전으로 스페셜 무대한 리센느-✌️",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "l5MCQbfpMkc",
-      "reason": "미등록 채널",
-      "channel_id": "UCCiiNOwUFXlqHXWxvOeBOgw",
-      "channel": "Today's Sunshine (레뮤라스)",
-      "source": "api",
-      "title": "260405 리센느(RESCENE) 제나 댄스챌린지 - BANG BANG [ IVE ] / 걸그루브 스페셜 콘서트",
-      "held_at": "2026-12-29T19:41:33Z"
-    },
-    {
-      "video_id": "1Xgd54KbFbI",
-      "reason": "미등록 채널",
-      "channel_id": "UCxZtSAMIVqkMC45u8m2VS3w",
-      "channel": "홉 HOPE",
-      "source": "api",
-      "title": "IVE 아이브 더 퍼스트 월드투어인시네마 롯데시네마 특전 스페셜티켓",
       "held_at": "2026-12-29T19:41:33Z"
     },
     {
@@ -28184,6 +27977,1239 @@
       "source": "api",
       "title": "🫡 #サマソニ DAY1 終了！",
       "held_at": "2026-12-31T15:50:49Z"
+    },
+    {
+      "video_id": "Pvu5t2vMK4w",
+      "reason": "미등록 채널",
+      "channel_id": "UCGWpiR2b20dJYiU07BI_n0w",
+      "channel": "Snwyshobi",
+      "source": "api",
+      "title": "Título fantástico #kpop #foryou #youtubeshorts #nmixx #itzy #kiiikiii #fyp #shorts",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "nJfcaMOfw98",
+      "reason": "미등록 채널",
+      "channel_id": "UCvYZ8bpnde4fzzsITXfI5vA",
+      "channel": "Cupcake_da_Wonhee",
+      "source": "api",
+      "title": "FELIZ ANO NOVO!!! :D||#kpop#shorts#foryou#unchild#kiiikiii#hearts2hearts#twice#fypシ゚viral",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "5CnY3EGI8FQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCtn2jA4SBuKwHmMEDRWcDqA",
+      "channel": "Delightful quokka",
+      "source": "api",
+      "title": "#kpop #kpopedit #fyp #shorts #illit #enhypen #straykids #ateez #lesserafim #kiiikiii #meovv",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "C7zUowqNVi8",
+      "reason": "미등록 채널",
+      "channel_id": "UCKx4jlqVFFJRs9At70SXj2g",
+      "channel": "°☁️berry_cherryy",
+      "source": "api",
+      "title": "Amei amei || #kpop #blackpink #illit #shorts #vaiprofycaramba #baemon #kiiikiii",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "6CBvjpeOIi8",
+      "reason": "미등록 채널",
+      "channel_id": "UCA3hS1mL7yb4NzuMGmpLQ3A",
+      "channel": "Kpopvirals",
+      "source": "api",
+      "title": "KiiiKiii (키키) – What Is Love? 💗 | TWICE Cover @ 2026 MBC Gayo Daejejeon Clip#Shorts #kiiikiii",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "AgBWzM7TH_U",
+      "reason": "미등록 채널",
+      "channel_id": "UCoDmztfkfbB3rtEa62BoUvw",
+      "channel": "No.1 데프댄스스쿨 DEF DANCE SKOOL",
+      "source": "api",
+      "title": "KiiiKiii(키키) ‘Pop Off Pop Off’ 릴레이로 팝팝팝! #shorts #키키 #KiiiKiii #PopOffPopOff #kpop #dancecover",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "EBOqDKs6oXg",
+      "reason": "미등록 채널",
+      "channel_id": "UC5U8-aluJLpRT-DcsHR18ww",
+      "channel": "HARIN 하린 | AI K-pop Idol Trainee🤭",
+      "source": "api",
+      "title": "BTG - KiiiKiii | AI Trainee HARIN Practice Log #55👑 #shorts",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "zlEIm6PYMXk",
+      "reason": "미등록 채널",
+      "channel_id": "UChvv98gfeSruml5rYMgnmQw",
+      "channel": "𝖼𝗅𝖺𝗂𝗋𝖾",
+      "source": "api",
+      "title": "do u need one? #goviral #kpop #illit #100kview #ive #katseye #kiiikiii #shorts",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "j5-wL2jVnfo",
+      "reason": "미등록 채널",
+      "channel_id": "UCLvV4h46-uwmB7rVJ3RZ1gQ",
+      "channel": "최애의 디테일",
+      "source": "api",
+      "title": "같은 체포하겠어 챌린지인데 분위기 실화? KiiiKiii 카야 vs 츄 #shorts",
+      "held_at": "2026-12-31T16:36:03Z"
+    },
+    {
+      "video_id": "rcH0ML02AOY",
+      "reason": "미등록 채널",
+      "channel_id": "UCr5ylVERG4qZxnDEUfffd8Q",
+      "channel": "n0Rie ᯓ★",
+      "source": "api",
+      "title": "!! #kiiikiii #kpop #shorts #fyp",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "EHMoDmTSDuI",
+      "reason": "미등록 채널",
+      "channel_id": "UCPuhqcXBKaJPmhC7xtQBnMQ",
+      "channel": "Find my Dream",
+      "source": "api",
+      "title": "KiiiKiii Kya SBS Gayo daejeon #kiiikiii #kya #kpop #viral #kpopedit #viral #shorts #beautiful",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "qAZiYAfAhKY",
+      "reason": "미등록 채널",
+      "channel_id": "UCmaMRa390511Oy9LsN_sqNQ",
+      "channel": "~Hanfand~",
+      "source": "api",
+      "title": "KIIIKIII:: Enfim né #kpop #kiiikiii #fyp #opinião #shorts #viral #trend #fyy",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "0e5IdakFO3E",
+      "reason": "미등록 채널",
+      "channel_id": "UCorw0NCwSYHNW4guXGOMSHw",
+      "channel": "Lovely Photo K-POP NEWS",
+      "source": "api",
+      "title": "KiiiKiiiの果物は5分で消える！犯人はハウム…と思ったら全員食いしん坊だった #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "81rCzFIFg8g",
+      "reason": "미등록 채널",
+      "channel_id": "UCeK1695pzvDvNhHT1ttigJQ",
+      "channel": "K-XPLAIN",
+      "source": "api",
+      "title": "Ranking the Best K pop Songs of 2026 #kpop #shorts #aespa #kiiikiii #hearts2hearts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "08iZQtFoN_8",
+      "reason": "미등록 채널",
+      "channel_id": "UCRnUGpzyuQYMrsNLOR1zGwA",
+      "channel": "VOID K-pop Instrumentals",
+      "source": "api",
+      "title": "KiiiKiii - Pop Off Pop Off (Instrumental) #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "dHSu0aDgMYo",
+      "reason": "미등록 채널",
+      "channel_id": "UCRAbJDWeFpkBubElEgVBazQ",
+      "channel": "MOJORI",
+      "source": "api",
+      "title": "KiiiKiii | SWEET SOUR Meets 404 (New Era) at SBS Gayo Daejeon #Shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "Vm_21HuSMqI",
+      "reason": "미등록 채널",
+      "channel_id": "UCx9wjwMC1hOP7bKnGojTCfg",
+      "channel": "ꪖ𝘳i𝘦m𝘪_🍷",
+      "source": "api",
+      "title": "og vid from my other channel @Eyekoniq_gllit_monstiez #kpop #kiiikiii #fyp #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "u0h4nGFFLFY",
+      "reason": "미등록 채널",
+      "channel_id": "UCLvV4h46-uwmB7rVJ3RZ1gQ",
+      "channel": "최애의 디테일",
+      "source": "api",
+      "title": "같은 체포하겠어 챌린지인데 분위기 실화? TWS 지훈 vs KiiiKiii 카야 #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "vD7dNO7AEg8",
+      "reason": "미등록 채널",
+      "channel_id": "UCuzvOM26oemKt0Uc5puoaRg",
+      "channel": "𝕠𝐟𝒻𝕚𝒄𝒾𝒶𝓵_𝒷𝓁𝐢𝓃k🪱",
+      "source": "api",
+      "title": "Co wraca w kpopie #kpop #shorts #kiiikiii @hanisacheesecake @Kpopstanৎ #cocieto #baemon",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "wFJ7m3gNLsc",
+      "reason": "미등록 채널",
+      "channel_id": "UC31QhsvS-SqoEzv9omOABUg",
+      "channel": "Vanilla_kookie𝜗ৎ",
+      "source": "api",
+      "title": "Level: Extremely hard I #trending #kpop #shorts #ehypen #ive #aespa #kiiikiii #a20lite #nmixx #tuide",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "jkY6mODCV88",
+      "reason": "미등록 채널",
+      "channel_id": "UCHDsCb7RXhRucz1U373LQIA",
+      "channel": "하이 민케이",
+      "source": "api",
+      "title": "Kiiikiii(키키)-Pop Off Pop Off / 안무 거울모드 #kiiikiii #popoffpopoff #kpop #dance #mirror #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "UuJFxR83h40",
+      "reason": "미등록 채널",
+      "channel_id": "UC9mQZ3nVqMBNOg7THPkxKrQ",
+      "channel": "ChibiIgel",
+      "source": "api",
+      "title": "ChibiIgel | Kitto \"404 (New Era)\" – KiiiKiii Dance Cover! 🐱⚡ | #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "grdCiiGwVSw",
+      "reason": "미등록 채널",
+      "channel_id": "UCJHTQkufB025Om5oftCzOtg",
+      "channel": "nereza neptune💌",
+      "source": "api",
+      "title": "so cute lol #jiyu #kiiikiii #mingi #ateez #kpop #shorts #viral",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "0AQNDTcSLCA",
+      "reason": "미등록 채널",
+      "channel_id": "UChvv98gfeSruml5rYMgnmQw",
+      "channel": "𝖼𝗅𝖺𝗂𝗋𝖾",
+      "source": "api",
+      "title": "my opinion #goviral#kpop#100kview#illit#cortis#ive#katseye#kiiikiii#aespa#shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "RjbO8s3ir-I",
+      "reason": "미등록 채널",
+      "channel_id": "UCIGSePJYkLaJSvChe2PjKiQ",
+      "channel": "Lyril",
+      "source": "api",
+      "title": "KiiiKiii (키키) - Pop Off Pop Off | Learn Korean Through Kpop! Color-Matched KR / ROM / EN #Shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "u_V0V9VaZgo",
+      "reason": "미등록 채널",
+      "channel_id": "UCXJJHfva5uHtqZdI_GT2qNA",
+      "channel": "𝘯𝘰𝘷𝘢.ৎ",
+      "source": "api",
+      "title": "★⋮ ⌗ ┆:( #shorts #fypシ゚viral #kpop #kiiikiii #kya",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "E_fkJYuEw9I",
+      "reason": "미등록 채널",
+      "channel_id": "UCwxVGj08w4r5VKqiop2TOQw",
+      "channel": "𝖫𝗂𝖺m 𝗇𝖺𝗍𝖺𝗅𝗂𝗇𝗈 '🎄",
+      "source": "api",
+      "title": "Revivendo piloto 😋 | #shorts #kpop #viral #fyp #fy #fypシ #kiiikiii #piloto #foryou #vaiprofy #pie",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "fe1Di_AgeEE",
+      "reason": "미등록 채널",
+      "channel_id": "UCNYRVdfKGegNh54f_pTd6ug",
+      "channel": "ItzzChoco⭐️",
+      "source": "api",
+      "title": "Choco Awards! #1||#kpop #kiiikiii #illit #shorts #viralshorts #chocoawards",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "Gt0UScPCXuc",
+      "reason": "미등록 채널",
+      "channel_id": "UCNt80y7X2URxcEbU4QDDJ4A",
+      "channel": "♡ 𝙙𝙤𝙙𝙤",
+      "source": "api",
+      "title": "ranking 5th gen maknaes #babymonster #illit #izna #meovv #h2h #kiiikiii #kpop #shorts #explore #fypシ",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "vulWWupQmW0",
+      "reason": "미등록 채널",
+      "channel_id": "UCm0kvxTfNn6T-lNeQMZJ8gA",
+      "channel": "Jung_Manuh",
+      "source": "api",
+      "title": "ೃ⁀➷: Voltei gente! #illit #babymonster #lesserafim #a2olite #kiiikiii #ktuber # #kpop ##shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "bxUIPHR8S_c",
+      "reason": "미등록 채널",
+      "channel_id": "UCH-DOXeFd849JBxbHRh3QRg",
+      "channel": "Bagus Djiwo",
+      "source": "api",
+      "title": "Speed Sings Along With KiiiKiii and Calls It Beautiful #IShowSpeed #KiiiKiii #Kpop #GirlGroup #Korea",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "-Azga36qsYE",
+      "reason": "미등록 채널",
+      "channel_id": "UCj0QlizhCahcTonw6LBiNBQ",
+      "channel": "𝒮rooৎ",
+      "source": "api",
+      "title": "DODODODO || #fypシ゚viral#kpop#illit#kiiikiii#shorts ||",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "K8jEx0OjKKw",
+      "reason": "미등록 채널",
+      "channel_id": "UCrkgo8SgSTysDVmediWVdTQ",
+      "channel": "꯱tᥲ𐑾𝓁ıt 𐑾𑄜ꮒᥲ. ৎ",
+      "source": "api",
+      "title": "[kρ𑄜ρ] tꮒᥱı𐑾 ოᴜ꯱ıc ı꯱ ꯱𑄜 g𑄜𑄜ძ!! #kpop #lsrfm #kiiikiii #ive #nmixx #shorts #feed #fypシ",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "EIU0uOo6e00",
+      "reason": "미등록 채널",
+      "channel_id": "UC7R4cWifOxlE3GyiRE85nsg",
+      "channel": "⋆. 𐙚˚𝘥ear cupid",
+      "source": "api",
+      "title": "edit for @gigilit.ৎ  edit comp !! : #kpop #kiiikiii #blowup #edit #fyp #shorts #explore",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "jU_EvIjcbqI",
+      "reason": "미등록 채널",
+      "channel_id": "UChvv98gfeSruml5rYMgnmQw",
+      "channel": "𝖼𝗅𝖺𝗂𝗋𝖾",
+      "source": "api",
+      "title": "part 2! #kiiikiii#ive#nmixx#txt#h2h#ateez#kpop#goviral#shorts#unflop",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "OZQUZR6CPsk",
+      "reason": "미등록 채널",
+      "channel_id": "UCRBqXWuOYx6i89DnUDguhtQ",
+      "channel": "팝클, PopClicker",
+      "source": "api",
+      "title": "KiiiKiii (키키) - Pop Off Pop Off (팝 오프 팝 오프) | PopClicker #Shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "vKiZN5cxlHI",
+      "reason": "미등록 채널",
+      "channel_id": "UCRBva-Ys8GlS4fBOfZeefzw",
+      "channel": "𝓨ujin / 𝓐iko #boycottador&njz",
+      "source": "api",
+      "title": "all bangers #kpop #trending #aespa #boynextdoor #lesserafim #kiiikiii #katseye #shorts #bibi #songs",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "PIaQxb0krlI",
+      "reason": "미등록 채널",
+      "channel_id": "UC4lcho6qbP4b2YIVdMnmeSQ",
+      "channel": "아이돌 찐모먼트",
+      "source": "api",
+      "title": "2026 가요대전 지수 'Mistletoe' 무대 미모 실화?! 크리스마스 레전드 찢었다 ✨ #지수 #JISOO #블랙핑크 #가요대전 #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "3OT1pctW67M",
+      "reason": "미등록 채널",
+      "channel_id": "UC6omqicgGTL5zI-5aWT81EA",
+      "channel": "픽스타",
+      "source": "api",
+      "title": "뮤뱅 결방 대신 축제한 날, 베스티 1위 브레이크 댄스 폼 ㄷㄷ🔥 #베스티 #연애의조건 #쇼츠",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "u6G2Wrj9wmc",
+      "reason": "미등록 채널",
+      "channel_id": "UCP4ne7-0iC7WigeCNOUiAHQ",
+      "channel": "MOACUT",
+      "source": "api",
+      "title": "261121 아이브 장원영 MMA부터 MAMA까지 연말 무대 (IVE WONYOUNG BANG BANG) #아이브 #ive #장원영 #wonyoung #뱅뱅 #shorts",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "Ee7irPtUg38",
+      "reason": "미등록 채널",
+      "channel_id": "UCVY7EG8YTR4NF89SUK2lg0Q",
+      "channel": "아이돌캐치",
+      "source": "api",
+      "title": "2026 MAMA에서 레전드 무대 보여준 아이브",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "yb1USB7n_fM",
+      "reason": "미등록 채널",
+      "channel_id": "UCtTIAAbnMpeoRWiL5LPlvBQ",
+      "channel": "Cheer Focus",
+      "source": "api",
+      "title": "두산 치어리더들의 특별한 무대✨ IVE - BANG BANG",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "Gau3P7THtv8",
+      "reason": "미등록 채널",
+      "channel_id": "UC8K9_srHSHnbL5R2qrwVdtg",
+      "channel": "스타한줌",
+      "source": "api",
+      "title": "테이블 없는 아이브 블랙홀 무대 #ive",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "-H-AHmji3LA",
+      "reason": "미등록 채널",
+      "channel_id": "UCtuvdF8hRgj9jMG3nXouOnw",
+      "channel": "리센느입니다",
+      "source": "api",
+      "title": "[리센느] 프리티걸 엠카 무대 감다살 스페셜 게스트 카라 니콜 등장 삼촌 이모들 눈물 바다 #리센느 #프리티걸 #엠카 #니콜",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "Gj1Gew1_Rrk",
+      "reason": "미등록 채널",
+      "channel_id": "UCVYbaDDzeAU9KMwiyb0uYZA",
+      "channel": "숏피디",
+      "source": "api",
+      "title": "LOVE ATTACK 갸루 버전으로 스페셜 무대한 리센느-✌️",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "l5MCQbfpMkc",
+      "reason": "미등록 채널",
+      "channel_id": "UCCiiNOwUFXlqHXWxvOeBOgw",
+      "channel": "Today's Sunshine (레뮤라스)",
+      "source": "api",
+      "title": "260405 리센느(RESCENE) 제나 댄스챌린지 - BANG BANG [ IVE ] / 걸그루브 스페셜 콘서트",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "1Xgd54KbFbI",
+      "reason": "미등록 채널",
+      "channel_id": "UCxZtSAMIVqkMC45u8m2VS3w",
+      "channel": "홉 HOPE",
+      "source": "api",
+      "title": "IVE 아이브 더 퍼스트 월드투어인시네마 롯데시네마 특전 스페셜티켓",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "-Z0uQEqeTk8",
+      "reason": "미등록 채널",
+      "channel_id": "UCpzc0K6Y6AxQq9m3dPtQWXw",
+      "channel": "KBS전주",
+      "source": "api",
+      "title": "[🎖️500만]뮤직뱅크 은행장 스페셜 무대 모음~ | KBS 방송",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "AIyzEeoNay0",
+      "reason": "미등록 채널",
+      "channel_id": "UCfkXDY7vwkcJ8ddFGz8KusA",
+      "channel": "SEVENTEEN",
+      "source": "api",
+      "title": "[SPECIAL VIDEO] SEVENTEEN(세븐틴) - ‘April shower’ Live Clip",
+      "held_at": "2026-12-31T16:36:04Z"
+    },
+    {
+      "video_id": "hzqbk-L8h_w",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "JISOO dancing to BLACKPINK’s “Whistle” with SHINYU and WOONHAK at the 2026 SBS Gayo Daejeon",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "i2HylGo1w0M",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "Bo Peep Bo Peep🐾 #TWS #HANJIN #YOUNGJAE #TARA #HYOMIN #티아라 #효민",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "iLXn_Z-S-Tg",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "NMIXX CONCERT 'Love Me Like This' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 WORLD TOUR 'ZERO FRONTIER' FINALE 261127",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "iNAndDvAazY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "261213 #Hitomi  #saymyname  #체포하겠어  #히토미  #세이마이네임 SAY MY ACADEMY IN TAIPEI  #shorts 4K",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "iSTMzr7jEQU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCichyuwzuEP2zVd7hdBAX9Q",
+      "channel": "Five",
+      "source": "api",
+      "title": "다 기억할게 수민이의 모든 순간",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "igiBWv61bwQ",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+      "channel": "DaftTaengk",
+      "source": "api",
+      "title": "261227 꽁주 KKONGJU 'KISS N TELL(aespa)' 4K 60P 직캠 @신촌 댄스 버스킹 by DaftTaengk",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "izDPRDsqkDY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "떨어뜨린 트로피 애지중지 닦는  원희  ILLIT  아일릿 Reaction cam 리액션캠",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "j-A515jRUkw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "source": "api",
+      "title": "Funny Moments TREASURE, ZEROBASEONE & ATEEZ at the SBS Gayo Daejeon 2026 Day 2 Ending",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "jhzR0a5wy7U",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "[Debut Stage] 261206 EXO-KASE (엑소-카이세훈) - Waking Up The City | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "jj1u103juDM",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCqpJKjsoW7KjO0srb1JXnSA",
+      "channel": "Asia-TV K-POP Live [Vod]",
+      "source": "api",
+      "title": "소연 Soyeon - 퇴사할게여 (Narr. 기안84)+Icebluerabbit Ver. @ 2026 SBS 가요대전 30th Day2 (261225)",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "jjRRe1GDPyI",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "[4K] Omi focus, サインはB / Sign wa B Cover",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "k4CPbo0LzFQ",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "투모로우바이투게더 Angel Bite챌린지 @ SBS 인기가요 (261129) 방송",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "kY4OmYsXOo0",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "KISS N TELL #kpopinpublic #xmasevent #æspa",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "kj5hhCkgWbE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "K-Tigers Produced Netflix's Official 'KPop Demon Hunters' Saja Boys Performance Videos #Shorts",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "kpkHGu1CA6A",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC0XslLO7evHgOJZYO5bkqqw",
+      "channel": "Hyperpink Mashups",
+      "source": "api",
+      "title": "PinkPantheress, Zara Larsson, & Say Now - \"Stateside\" x \"Met My Match\" Mashup",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "l0cdOgYi5ok",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
+      "channel": "K-POP 날것이 좋아",
+      "source": "api",
+      "title": "표정 미쳐버린 귀여운 킬링파트 ✨ #아사 #베이비몬스터 @261225 SBS 가요대전 ♬ SUGAR HONEY ICE TEA #ASA あさ #BABYMONSTER",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "l2Ohm29NzUI",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "[Comeback Stage] 261129 izna (이즈나) - IWALY (사랑으로 남길) | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "l3irlXfXzhM",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCRK0B74TSnFtOFN69M4e4Ow",
+      "channel": "idol_cam",
+      "source": "api",
+      "title": "231225 lesserafim chaewon 르세라핌 김채원  - Perfect night 직캠",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "l803Wzzfn9k",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCqpJKjsoW7KjO0srb1JXnSA",
+      "channel": "Asia-TV K-POP Live [Vod]",
+      "source": "api",
+      "title": "수안 X 안나 X 엘라 X 영서 - Can't Nobody (2NE1) @ 2026 SBS 가요대전 30th Day2 (261225)",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "lZ4H92tTkdE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "MMA 춘식이봉이 신기한 산 ATEEZ 에이티즈 MMA",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "m6qkOgZtVjE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCqpJKjsoW7KjO0srb1JXnSA",
+      "channel": "Asia-TV K-POP Live [Vod]",
+      "source": "api",
+      "title": "보아 BoA - Better+Intro+Crazier @ 2026 SBS 가요대전 30th (261224)",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "mJNsENwMuqk",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC-VOcmfX8oz4ZkSQ_fjR4fg",
+      "channel": "K-POP_idol_Shorts",
+      "source": "api",
+      "title": "🩵ILLIT(아일릿)🩵체포하겠어🩵_Stage Mix(교차 편집)  #아일릿 #체포하겠어 #ILLIT #교차 편집 #Stage Mix #원희 #이로하 #민주 #윤아 #모카",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "mq-Nv_VGxY0",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "261206 😘😘",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "nA6g3A2oMlU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+      "channel": "Luv_yuki",
+      "source": "api",
+      "title": "Naki being under arrest by his best friend and leader",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "nBk3xkjKq-s",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "아일릿 1위 인터뷰 앵콜 (ILLIT You're Under Arrest 체포하겠어 No.1) @ SBS 인기가요 (261206) 방송",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "nIwTALtdlvY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "261227 Like Star⭐#연애의조건 #BESTie #Hyeyeon #Dahye #Uji  #Haeryung #shorts #likestar FanmeetinginMacau",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "nONYKme3QOs",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+      "channel": "Luz Liz",
+      "source": "api",
+      "title": "261225 티아라 2026 SBS 가요대전 중 지연의 '롤리폴리' 직캠 (2) #티아라 #가요대전 #롤리폴리 #ROLYPOLY #Shorts",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "o4MEd5F5xsw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "NMIXX CONCERT 'Papillon + Slingshot + Reality Hurts' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 FINALE 261127",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "oKGVaoFYUb8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+      "channel": "Kpop Fact",
+      "source": "api",
+      "title": "Where's The Subtitle!? Hearts2Hearts Stella Freezes as Watches Carmen & IShowSpeed Speak Indonesian",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "oRtHFy2MtrI",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC-VOcmfX8oz4ZkSQ_fjR4fg",
+      "channel": "K-POP_idol_Shorts",
+      "source": "api",
+      "title": "🩵RESCENE(리센느)🩵백화요란(Inside Out)🩵_Stage Mix(교차 편집)  #RESCENE #백화요란(Inside Out) #리센느",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "oUI3jNUde5Q",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "261129 KEYVITUP (키빗업) - NAGARI | SBS INKIGAYO [1080P]",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "olNhpK9XSRs",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+      "channel": "Look at me",
+      "source": "api",
+      "title": "Kep1er “Killa” teaser #kep1er #teaser",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "pIcsCX8rbIo",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "261107 올데이프로젝트 영서 ALLDAY PROJECT YOUNGSEO 'CRASH' 직캠",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "pzwXYRFSyCg",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "[Xmas Special | Kpop in PUBLIC] Katie focus, aespa エスパ 'KISS N TELL' Cover",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "q8uOKTD5nGI",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+      "channel": "LuvBe",
+      "source": "api",
+      "title": "수지의 신작영화 \"실조찬\" VIP 시사회 참석한 앳하트 AtHeart",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "qCD1wCuXr2E",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "지렁이 잡으라니 울상 된 조슈아, 태연한 정한 #조슈아 #정한",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "qEsq1_m9ZWM",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+      "channel": "Luz Liz",
+      "source": "api",
+      "title": "261225 티아라 2026 SBS 가요대전 중 지연의 '너 때문에 미쳐' 직캠 (3) #티아라 #가요대전 #너때문에미쳐 #Shorts",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "qHDibOyLUzQ",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbL7odc3PaJ8r0vSab4e4IQ",
+      "channel": "7CLOVER",
+      "source": "api",
+      "title": "WOOAH 우아 | BLUSH | 2026 H:ONE CONCERT | 261227 | 4K60P",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "qbPcCSEfFug",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC0XslLO7evHgOJZYO5bkqqw",
+      "channel": "Hyperpink Mashups",
+      "source": "api",
+      "title": "Out Now! #kpop #mashup #kpopmashup  #kpopmegamix #lesserafim #ive #xg #a2olite #kpopgirlgroup",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "qkx8yHWc3j8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "261129 H1-KEY (하이키) - Unbelievable | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "qpSOoW5zKTE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+      "channel": "LeeK Shot",
+      "source": "api",
+      "title": "[Xmas Special | Kpop in PUBLIC] Lok Lum focus, aespa エスパ 'KISS N TELL' Cover",
+      "held_at": "2026-12-31T16:36:19Z"
+    },
+    {
+      "video_id": "r0b5qQTvLAY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "NMIXX CONCERT 'PAXXWORD + Young, Dumb, Stupid + Break The Wall' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 261127",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "r20j2KK8BgU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+      "channel": "DaftTaengk",
+      "source": "api",
+      "title": "261227 수련수련 sooflower '캐치 캐치(최예나)' 4K 60P 직캠 @신촌 댄스 버스킹 by DaftTaengk",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "r2ifIYmmH0Y",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCdGvo6PB2kpBQ8nDHY7Keqw",
+      "channel": "spd studio",
+      "source": "api",
+      "title": "261218 프로미스나인 이나경 미스터 직캠 댓글모음  (fromis_9 NAGYUNG Mr. FANCAM) 2026 KBS 가요대축제 #fromis_9 #이나경 #프로미스나인",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "r769OaEVDu8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+      "channel": "Luv_yuki",
+      "source": "api",
+      "title": "'stuck on deserving you'-speed/sped up version",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "rDkN7WXMTLM",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCwVBHt53SGWokru7Nco_URg",
+      "channel": "kcameracrew",
+      "source": "api",
+      "title": "261128 Aespa Fan Meeting Karina 'Kiss N Tell'",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "rHzMG5NRgL8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC5ykfhwt5qbjKmoxhv3KJ6A",
+      "channel": "jaden marko",
+      "source": "api",
+      "title": "#LESSERAFIM #LE_SSERAFIM #르세라핌 #ルセラフィム",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "rIg_TQKSp5o",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "NMIXX CONCERT 'Talk 멘트 4' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 1ST WORLD TOUR 'ZERO FRONTIER' FINALE 261127",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "rOVW7dRC0Yk",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbL7odc3PaJ8r0vSab4e4IQ",
+      "channel": "7CLOVER",
+      "source": "api",
+      "title": "CrazAngel 크레이즈엔젤 | 솔미 SOLMI 세로 직캠 | I'm Just Me | 2026 웰컴투 신관동 | 261009 | 4K60P",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "rkU0O9pGP5Y",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
+      "channel": "K-POP 날것이 좋아",
+      "source": "api",
+      "title": "베이비몬스터 @261225 SBS 가요대전 ♬ 춤 (CHOOM)  ♬ SUGAR HONEY ICE TEA #BABYMONSTER",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "rwbqyvA9Jh0",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "키라스 Kiiras - Over U @ SBS 인기가요 (261206) 방송",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "s1iyo69t5ME",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+      "channel": "RARP",
+      "source": "api",
+      "title": "261224 하츠투하츠 이안 'RUDE!' 직캠",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "s7dhOzrsLaM",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "NMIXX CONCERT 'Talk 멘트 1' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 1ST WORLD TOUR 'ZERO FRONTIER' FINALE 261127",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "sDAgOZl6UUc",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbL7odc3PaJ8r0vSab4e4IQ",
+      "channel": "7CLOVER",
+      "source": "api",
+      "title": "8K60P | DXMON 다이몬 | HEE 히 세로 직캠 | Pirate King (ATEEZ) | 2026 H:ONE CONCERT | 261227 | 가람아트홀",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "sGb6rY_YVyg",
+      "reason": "fan-live",
+      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+      "channel": "Luv_yuki",
+      "source": "api",
+      "title": "Birthday Wish (Japanese Version) — NMIXX MV Revamp/remake",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "sgKubHUXyx4",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCiKneqJRKYikYIK7tWb-N0w",
+      "channel": "Luz Liz",
+      "source": "api",
+      "title": "[4K] 261225 티아라 지연 (T-ARA JIYEON) - 'Roly-Poly' 직캠 (T-ARA JIYEON FOCUS Fancam) | 2026 SBS 가요대전 30th",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "svJ_EWlnjkE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCCMsuMtfZ0Fc_z_x0CA931A",
+      "channel": "Jay Chin",
+      "source": "api",
+      "title": "👑 Annalisa 🐎 Music by Shakira \"She Wolf\"❤️‍🔥. #annalisa #regina #canzoneestiva #shakira #shewolf",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "t1-xJ4mMwQ8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+      "channel": "Luv_yuki",
+      "source": "api",
+      "title": "Creatures -dollhouse/gamer girls (Movie edit/fan-made MV)",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "tJ0iLjMiPMQ",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "261107 미야오 안나 MEOVV ANNA 'GO HARD' 직캠",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "tQhalYEuMEI",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "하츠투하츠 카르멘, 18분 만났는데 사흘 뒤 또 나온 이름 | 아이쇼스피드 7시간",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "tz64e2F4LRg",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "전생 체험하다 나온 대답ㅋㅋ 이준호·사나의 엉뚱 토크 #Shorts",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "uBO7tAjRXVs",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
+      "channel": "K-POP 날것이 좋아",
+      "source": "api",
+      "title": "요즘 언니들 왜 이럼? #지연 #티아라 @261225 SBS 가요대전 #JIYEON #T-ARA",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "uLyf2ikY6hI",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "온앤오프 ONF Comeback Interview (컴백인터뷰) @ SBS 인기가요 (261206) 방송",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "uOU7A1_IZ6o",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+      "channel": "RARP",
+      "source": "api",
+      "title": "261213 르세라핌 김채원 'BOOMPALA (Intro)' 직캠",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "umNX7N_Q5Xw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+      "channel": "K-ENT PAPA",
+      "source": "api",
+      "title": "카르멘 \"얼굴? 얼굴?\"에 무너진 뱀뱀ㅋㅋ #카르멘 #뱀뱀",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "uwg9Gv33Jl4",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
+      "channel": "K-POP 날것이 좋아",
+      "source": "api",
+      "title": "CL & ADP & MEOVV 콜라보 @261225 SBS 가요대전 ♬ 뱅뱅뱅 ♬ Can't Nobody ♬ Hello Bi+ches #씨엘 #올데이프로젝트 #미야오",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "uyKD5n8Dicc",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "BTS Jakarta Concert Ticket Scam Victims Rise to 266 as Six Suspects Are Detained #Shorts",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "v9wfoZCSiWw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCbMFQIyv7U2wIt7NlIil01g",
+      "channel": "A.K-MusicLiveTV",
+      "source": "api",
+      "title": "이즈나 사랑으로 남길 챌린지 @ SBS 인기가요 (261129) 방송",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "vAKMhjE2QQQ",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCQLfhv_7w8aa7GDigjxOjVw",
+      "channel": "K-EVER KPOP LIVE [VOD]",
+      "source": "api",
+      "title": "261129 LNGSHOT (롱샷) - Masterpiece | SBS INKIGAYO 인기가요 방송 [1080P]",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "vEotDO_f-7U",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC-VOcmfX8oz4ZkSQ_fjR4fg",
+      "channel": "K-POP_idol_Shorts",
+      "source": "api",
+      "title": "🩵RESCENE(리센느)🩵With🩵ZENA(제나)🩵_Stage Mix(교차 편집)  #RESCENE #With #ZENA #리센느 #위드 #제나 #Stage Mix #교차 편집",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "vFGT37z2e0E",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC-VOcmfX8oz4ZkSQ_fjR4fg",
+      "channel": "K-POP_idol_Shorts",
+      "source": "api",
+      "title": "🩵JISOO(지수)🩵ADDICTED🩵_Stage Mix(교차 편집)  #JISOO #ADDICTED #지수 #Stage Mix #교차 편집 #블랙핑크",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "vR8zA9J26u8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+      "channel": "DaftTaengk",
+      "source": "api",
+      "title": "기혼의 조건 #백이로 #BAEKERO #연애의조건",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "vrxWpY6g1ng",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "261114 에스파 윈터 aespa WINTER 'Switchblade' 직캠",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "wBZZn3pe3Dc",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+      "channel": "DaftTaengk",
+      "source": "api",
+      "title": "261227 꽁주 KKONGJU 'Lovesick(채령)' 4K 60P 직캠 @신촌 댄스 버스킹 by DaftTaengk",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "wR4W4ZDIMpE",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "261218가요대축제 쮸플메💕",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "wu3yHrM_vWA",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+      "channel": "K-POP Issue Pick",
+      "source": "api",
+      "title": "T-ara's Eunjung Tears Up Thanking In-Laws as She Wins Top Excellence at MBC Drama Awards #Shorts",
+      "held_at": "2026-12-31T16:36:20Z"
+    },
+    {
+      "video_id": "wyI01uThif8",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+      "channel": "Luv_yuki",
+      "source": "api",
+      "title": "CORTIS × WAYF BOYS × ENHYPEN — 'TOKYO DRIFT' (Fan-Made teaser 1)",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "wzOdpk03MZw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC867DLFVkjshrricN8oI1mg",
+      "channel": "Bliss",
+      "source": "api",
+      "title": "261227 Sweet Sour💕",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "x7WZXR8lU2o",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC-VOcmfX8oz4ZkSQ_fjR4fg",
+      "channel": "K-POP_idol_Shorts",
+      "source": "api",
+      "title": "🩵RESCENE(리센느)🩵Pretty Girl🩵_Stage Mix(교차 편집)  #RESCENE #Pretty Girl #리센느 #프리티걸 #Stage Mix #교차 편집",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "xMF20psE6EU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UClnLvs0XHzxqhppH0HZ6Ckw",
+      "channel": "K-PLANET",
+      "source": "api",
+      "title": "NMIXX CONCERT ENCORE 'Party O’Clock' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 1ST WORLD TOUR FINALE 앵콜 261127",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "xX6iOapeRzo",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "최애 앞에서 메모장 꺼냄ㅋㅋ 미나미의 찐팬 모먼트 #Shorts",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "xmbDPhumVEc",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCyE9ve6Qf9h_nNE4pIX33Dg",
+      "channel": "LOGMAX 로그맥스",
+      "source": "api",
+      "title": "261205 Keyveatz (키비츠) 강예슬 ILLIT '빌려온 고양이' 댄스 챌린지 직캠 fancam",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "xtr5ViS4GgY",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "갈매기살을 진짜 믿었다고? 정한·조슈아의 고기 토크 #Shorts",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "xvphNsiFdXk",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "261229 🍋 #LEMONADE #aespa #에스파  #karina #winter #giselle #ningning  #shorts 4K",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "y4qBqWR1rjw",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "261114 에스파 윈터 aespa WINTER 'Switchblade' 직캠",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "zGWnQNUHYoU",
+      "reason": "fan-title-unproven",
+      "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+      "channel": "CegooK",
+      "source": "api",
+      "title": "261229 🍋 #LEMONADE #aespa #에스파  #karina #winter #giselle #ningning  #shorts 4K",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "zPxWenKcKZA",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+      "channel": "KURØMEI",
+      "source": "api",
+      "title": "사나의 도라에몽 도전ㅋㅋ 갑자기 시작된 성대모사 #Shorts",
+      "held_at": "2026-12-31T16:36:21Z"
+    },
+    {
+      "video_id": "zeHNX3D1iuc",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCnrK4ZDEmeDkvu9GhnfCPrg",
+      "channel": "Spotted",
+      "source": "api",
+      "title": "261107 미야오 안나 MEOVV ANNA 'GO HARD' 직캠",
+      "held_at": "2026-12-31T16:36:21Z"
     }
   ]
 }
