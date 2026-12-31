@@ -35,10 +35,7 @@ if count >= JOBS['websub']['budget']:
     sys.exit('WebSub daily budget exhausted; scheduled recovery continues')
 p.write_text(json.dumps({'day':day,'reserved':count+1})+'\n')
 PY
-  git add "$ledger"
-  git commit -m 'Reserve one WebSub API unit'
-  if git push origin HEAD:main; then break; fi
-  [[ $try != 3 ]] || exit 1
+  break
 done
 python scripts/websub_incremental.py
 # Recompute derived maps only if a new archive row actually changed.
@@ -46,22 +43,8 @@ if ! git diff --quiet -- contents.json videos.json youtube_lives.json catalog.js
   python shorts_original.py --apply
   python scripts/refresh_uploader_map.py
 fi
-# Include held/review changes as well as validated additions.
-git add contents.json videos.json youtube_lives.json catalog.json shorts_ids.json data/shorts-originals.json data/identity-review.json data/quarantine.json data/fan-live-block.json data/uploader-map.json
-if ! git diff --cached --quiet; then
-  git commit -m 'Collect verified WebSub upload IDs'
-  # Never overwrite a concurrently collected archive. Retry a bounded number of
-  # times; the normal five-minute sweep recovers the ID if all attempts lose.
-  pushed=0
-  for attempt in 1 2 3; do
-    if git push origin HEAD:main; then pushed=1; break; fi
-    if ! git pull --rebase --autostash origin main; then
-      git rebase --abort >/dev/null 2>&1 || true
-      break
-    fi
-  done
-  if [[ $pushed != 1 ]]; then
-    echo '::error::WebSub archive push failed after three attempts' >&2
-    exit 1
-  fi
-fi
+# Include held/review changes as well as validated additions. The archive itself
+# is committed by archive-publish.yml, which applies this operations file on top
+# of the newest main, so a concurrent sweep can never reject these ids.
+python scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" \
+  --message 'Collect verified WebSub upload IDs'

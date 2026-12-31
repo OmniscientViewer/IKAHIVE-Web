@@ -43,47 +43,19 @@ jobs:
       - name: Verify the daily quota plan still fits the free tier
         run: python quota_plan.py --check
 
-      - name: Settle the holds of the registered fan crews
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          BUDGET: ${{ inputs.budget }}
-          LIMIT: ${{ inputs.limit }}
+      - name: Settle the holds and package what passes the gate
         run: |
-          args=(--fan-requeue --budget "$BUDGET")
-          if [[ -n "$LIMIT" ]]; then args+=(--fan-requeue-limit "$LIMIT"); fi
-
-          # The five-minute sync commits to main while this job reads the API, so
-          # a rebase over two rewritten JSON files conflicts every time. Each
-          # attempt instead starts from the newest tip and rebuilds the result
-          # there: the same ids are already in the quarantine queue, so a retry
-          # costs units, not data.
-          for attempt in 1 2 3; do
-            git fetch -q origin main
-            git checkout -q -B main origin/main
-            python api_collect.py "${args[@]}"
-            # A record without an uploader-map entry blocks publication, and this
-            # job is the only place those ids are known: one videos.list call per
-            # fifty ids records exactly the rows that were just released.
-            python scripts/verify_uploaders.py --budget 60
-            python scripts/refresh_uploader_map.py
-
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add contents.json videos.json youtube_lives.json catalog.json notices.json data/quarantine.json data/fan-live-block.json data/identity-review.json data/uploader-map.json data/collector-cursor.json data/on-air.json
-            if git diff --cached --quiet; then
-              echo "No released holds."
-              exit 0
-            fi
-            git commit -q -m "Publish fan uploads held before their channel was reviewed"
-            if git push -q origin HEAD:main; then
-              echo "Pushed on attempt ${attempt}."
-              exit 0
-            fi
-            echo "Push rejected on attempt ${attempt}; rebuilding on the new tip."
-          done
-          echo "Push failed after three attempts."
-          exit 1
-
-      - name: Publish verified data independently of the web build
-        if: always() && !cancelled()
-        run: bash scripts/publish_content_feed.sh
+          python api_collect.py --fan-requeue --apply
+          # A record without an uploader-map entry blocks publication, and this
+          # job is the only place those ids are known.
+          python scripts/verify_uploaders.py --budget 60
+          python scripts/refresh_uploader_map.py
+          python scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" \
+            --message "Publish fan uploads held before their channel was reviewed"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore

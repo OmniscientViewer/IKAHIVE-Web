@@ -1,0 +1,89 @@
+name: Archive publisher
+
+# The only job that writes the archive. Collectors upload an operations artifact
+# and never push, so two collectors can no longer rebase onto each other and a
+# rejected push no longer throws a collection away: the artifact stays queued for
+# a week and this job applies it on the next run.
+#
+# Runs right after any collector finishes and every ten minutes as a retry, so a
+# missed trigger costs minutes, not the batch.
+
+on:
+  workflow_run:
+    workflows:
+      - Auto sync
+      - Update videos
+      - Recent 24h recheck
+      - Audit rotation
+      - Audit recovery
+      - Fan requeue
+      - Sync charts
+      - Sync MV views
+      - Data repair
+      - Repair dates
+      - WebSub renew
+      - Berriz audit
+    types: [completed]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+# One writer. Never cancel a publisher that is mid-push.
+concurrency:
+  group: archive-writer
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Collect every collector output this repository has not applied
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/archive_publish.py collect --since-hours 26
+
+      - name: Apply the pending operations in completion order
+        run: python scripts/archive_publish.py apply
+
+      - name: Commit once and push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/archive_publish.py push --attempts 3
+
+      - name: Publish the verified feed
+        if: always() && !cancelled()
+        run: bash scripts/publish_content_feed.sh
+
+      - name: Report what was applied
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          index = pathlib.Path('.pending-patches/index.json')
+          state = pathlib.Path('data/apply-state.json')
+          pending = json.loads(index.read_text())['patches'] if index.exists() else []
+          applied = json.loads(state.read_text()).get('applied', {}) if state.exists() else {}
+          lines = [f"pending this run: {len(pending)}", f"applied runs: {len(applied)}"]
+          pathlib.Path('.publisher-summary.txt').write_text("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+          cat .publisher-summary.txt >> "$GITHUB_STEP_SUMMARY"

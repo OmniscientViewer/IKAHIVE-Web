@@ -16,3 +16,8 @@ public/__live-feed/
 
 .agent_tmp/
 data/external-backfill.json
+
+# Collector hand-off and publisher scratch space; never committed.
+.archive-ops/
+.pending-patches/
+.publisher-summary.txt
