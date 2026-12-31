@@ -64,3 +64,15 @@
 
 1. WebSub 푸시 실배달 확인(신규 업로드 시 로그 1회 점검).
 2. IVE·KiiiKiii 콘텐츠 범위는 이번 작업 대상이 아니므로 별도 승인 후 진행.
+
+## 최종 검증 (2026-12-31 14:5xZ)
+
+| 항목 | 결과 |
+| --- | --- |
+| 운영 사이트 | `https://www.ikahive.kr/` 200, `sourceCommit` = `0c08c52`(저장소 HEAD) |
+| 데이터 | contents 18,827 / videos 164 / lives 105, id 중복 0 |
+| 분류 | group IVE 15,347 / KiiiKiii 3,279 / 공동 201, bucket 6종 |
+| 재생 | 카드 클릭 → 본편 dialog + YouTube 플레이어 생성, 길이·진행바 표시 확인 |
+| 자동 수집 | `Auto sync` success, 차트 동기화 success |
+| 테스트 | Node 236 / Python 444 |
+| Vercel 프로젝트 | `ikahiveweb` 하나뿐. 중복 없음 |
