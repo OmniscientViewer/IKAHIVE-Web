@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-31T11:46:23Z",
-  "checked": 1798717583214,
+  "generated_at": "2026-12-31T12:56:00Z",
+  "checked": 1798721760252,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,85 +9,93 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "EcuLdIQ34ATE8X31q0C-KNUi1Tk",
-      "id": "2BxtUWC8NkY",
+      "etag": "XV5poqXTtWDAQLupGl2ujqcQivs",
+      "id": "24bNReW4WkQ",
       "snippet": {
-        "publishedAt": "2026-12-31T09:33:03Z",
+        "publishedAt": "2026-12-31T12:50:41Z",
         "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "24 Oras Livestream: December 31, 2026",
-        "description": "24 Oras is GMA Network’s flagship newscast, anchored by Mel Tiangco, Vicky Morales and Emil Sumangil. It airs on GMA-7 Mondays to Fridays at 6:30 PM (PHL Time) and on weekends at 5:30 PM. For more videos from 24 Oras, visit http://www.gmanews.tv/24oras.\n\n#GMANews #SerbisyongTotoo #BreakingNews\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews2026\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+        "title": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on... | The Howie Severino Podcast",
+        "description": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on choosing life\n\n“Bipolar is no longer a curse for me—it’s a gift.” \n\nCan the food on your plate actually help heal your mind? \n\nHowie Severino speaks with artist and chef Jetro Vin Rafael, founder of Quezon City's iconic restaurant, Van Gogh is Bipolar. \n\nJetro opens up about his struggle with clinical depression, his decision to move away from conventional medication, and his exploration of what he calls “mood-healing nutrition.” \n\nHe recounts how his relationship with food, together with his journey alongside his late partner, Robert Alejandro, helped transform personal crisis into a sanctuary of healing for others.\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
         "thumbnails": {
           "default": {
-            "url": "https://i.ytimg.com/vi/2BxtUWC8NkY/default.jpg?v=6b3627d2",
+            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/default.jpg",
             "width": 120,
             "height": 90
           },
           "medium": {
-            "url": "https://i.ytimg.com/vi/2BxtUWC8NkY/mqdefault.jpg?v=6b3627d2",
+            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/mqdefault.jpg",
             "width": 320,
             "height": 180
           },
           "high": {
-            "url": "https://i.ytimg.com/vi/2BxtUWC8NkY/hqdefault.jpg?v=6b3627d2",
+            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/hqdefault.jpg",
             "width": 480,
             "height": 360
           },
           "standard": {
-            "url": "https://i.ytimg.com/vi/2BxtUWC8NkY/sddefault.jpg?v=6b3627d2",
+            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/sddefault.jpg",
             "width": 640,
             "height": 480
           },
           "maxres": {
-            "url": "https://i.ytimg.com/vi/2BxtUWC8NkY/maxresdefault.jpg?v=6b3627d2",
+            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/maxresdefault.jpg",
             "width": 1280,
             "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/fhddefault.jpg",
+            "width": 1920,
+            "height": 1080
           }
         },
         "channelTitle": "GMA News",
         "tags": [
-          "24 Oras live today",
-          "24 Oras today",
-          "Breaking News",
-          "GMA 24 Oras live",
-          "GMA Integrated News",
-          "GMA Network",
+          "News",
           "GMA News",
           "GMA News today",
-          "News",
-          "Philippines News",
-          "format: live",
-          "genre: Breaking News",
-          "genre: Newscast",
+          "GMA live today",
           "latest news today",
-          "person: Emil Sumangil",
-          "person: Mel Tiangco",
-          "person: Vicky Morales",
-          "series: 24 Oras",
-          "topic: interview",
-          "topic: report",
-          "topic: talk",
-          "vertical: news"
+          "genre: Newscast",
+          "genre: Breaking News",
+          "series: GMA News",
+          "vertical: news",
+          "format: highlight",
+          "GMA Livestream today",
+          "Latest news today",
+          "Top News today",
+          "gendermale",
+          "impeachment",
+          "duterte",
+          "impeachment sara duterte",
+          "impeachment trial",
+          "sara duterte impeachment trial",
+          "senate of the philippines",
+          "Senate live",
+          "VP Sara ang Hatol",
+          "VP Sara verdict",
+          "Ang Hatol",
+          "VP Sara Duterte ang hatol",
+          "Verdict day sara duterte"
         ],
         "categoryId": "25",
         "liveBroadcastContent": "live",
         "defaultLanguage": "en",
         "localized": {
-          "title": "24 Oras Livestream: December 31, 2026",
-          "description": "24 Oras is GMA Network’s flagship newscast, anchored by Mel Tiangco, Vicky Morales and Emil Sumangil. It airs on GMA-7 Mondays to Fridays at 6:30 PM (PHL Time) and on weekends at 5:30 PM. For more videos from 24 Oras, visit http://www.gmanews.tv/24oras.\n\n#GMANews #SerbisyongTotoo #BreakingNews\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews2026\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+          "title": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on... | The Howie Severino Podcast",
+          "description": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on choosing life\n\n“Bipolar is no longer a curse for me—it’s a gift.” \n\nCan the food on your plate actually help heal your mind? \n\nHowie Severino speaks with artist and chef Jetro Vin Rafael, founder of Quezon City's iconic restaurant, Van Gogh is Bipolar. \n\nJetro opens up about his struggle with clinical depression, his decision to move away from conventional medication, and his exploration of what he calls “mood-healing nutrition.” \n\nHe recounts how his relationship with food, together with his journey alongside his late partner, Robert Alejandro, helped transform personal crisis into a sanctuary of healing for others.\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
         },
-        "defaultAudioLanguage": "en-US"
+        "defaultAudioLanguage": "fil"
       },
       "contentDetails": {
-        "duration": "P0D",
         "dimension": "2d",
-        "definition": "sd",
+        "definition": "hd",
         "caption": "false",
         "licensedContent": true,
         "contentRating": {},
         "projection": "rectangular"
       },
       "status": {
-        "uploadStatus": "uploaded",
+        "uploadStatus": "processed",
         "privacyStatus": "public",
         "license": "youtube",
         "embeddable": true,
@@ -95,15 +103,14 @@
         "madeForKids": false
       },
       "liveStreamingDetails": {
-        "actualStartTime": "2026-12-31T10:02:12Z",
-        "scheduledStartTime": "2026-12-31T09:33:02Z",
-        "concurrentViewers": "55465",
-        "activeLiveChatId": "Cg0KCzJCeHRVV0M4TmtZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILMkJ4dFVXQzhOa1k"
+        "actualStartTime": "2026-12-31T12:50:41Z",
+        "scheduledStartTime": "2026-12-31T12:49:27Z",
+        "activeLiveChatId": "Cg0KCzI0Yk5SZVc0V2tRKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILMjRiTlJlVzRXa1E"
       }
     },
     {
       "kind": "youtube#video",
-      "etag": "X6BSD9ID5ZE2xUnSK7YR-T7T4Io",
+      "etag": "FsHZe3JtNd3GUu2ZiPV9ijgBLl4",
       "id": "_I3XULNBBdc",
       "snippet": {
         "publishedAt": "2026-12-31T11:36:15Z",
@@ -139,7 +146,7 @@
         },
         "channelTitle": "GMA News",
         "categoryId": "25",
-        "liveBroadcastContent": "upcoming",
+        "liveBroadcastContent": "live",
         "defaultLanguage": "fil",
         "localized": {
           "title": "LIVE: New Year’s Eve Mass (Dec. 31, 2026)",
@@ -165,13 +172,15 @@
         "madeForKids": false
       },
       "liveStreamingDetails": {
+        "actualStartTime": "2026-12-31T11:57:27Z",
         "scheduledStartTime": "2026-12-31T12:00:00Z",
+        "concurrentViewers": "1698",
         "activeLiveChatId": "Cg0KC19JM1hVTE5CQmRjKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILX0kzWFVMTkJCZGM"
       }
     }
   ],
   "confirmed": {
-    "2BxtUWC8NkY": 1798717583.2144232,
-    "_I3XULNBBdc": 1798717583.2144232
+    "24bNReW4WkQ": 1798721760.252347,
+    "_I3XULNBBdc": 1798721760.252347
   }
 }
