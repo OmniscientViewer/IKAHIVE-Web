@@ -1,6 +1,34 @@
 [
   {
     "date": "2026-12-31",
+    "title": "[2026 MBC 가요대제전] IVE 안유진 X ADP 우찬 - Only One, MBC 261231 방송",
+    "member": "안유진",
+    "group": "IVE",
+    "category": "MBCkpop",
+    "video_id": "6xw7inF1GiE",
+    "duration": 184,
+    "thumbnail_url": "https://i.ytimg.com/vi/6xw7inF1GiE/hqdefault.jpg",
+    "description": "#IVE #ADP #OnlyOne #가요대제전 #MBCKPOP\n\n★★★More clips are available★★★\niMBC\nhttps://program.imbc.com/2026gayo\n\nⓒ MBC&iMBC 무단 전재, 재배포 및 이용(AI학습 포함) 금지",
+    "description_hashtags": [
+      "#IVE",
+      "#ADP",
+      "#OnlyOne",
+      "#가요대제전",
+      "#MBCKPOP"
+    ],
+    "channel": "MBCkpop",
+    "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+    "source_kind": "external",
+    "bucket": "Stage",
+    "published_at": "2026-12-31T14:17:10Z",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=6xw7inF1GiE",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-31T14:24:59Z"
+  },
+  {
+    "date": "2026-12-31",
     "title": "[2026 MBC 가요대제전] KiiiKiii (키키) - 404 (New Era) (Rock Ver.), MBC 261231 방송",
     "member": "이솔, 지유, 수이, 하음, 키야",
     "group": "KiiiKiii",
