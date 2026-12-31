@@ -1,0 +1,87 @@
+{
+ "repair": true,
+ "files": [
+  {
+   "file": "catalog.json",
+   "exists": true,
+   "total": 19378,
+   "empty": 0,
+   "invalid": 0,
+   "expired": 0,
+   "dummy": 0,
+   "ok": 19378,
+   "repaired": 0,
+   "notice_fallback": 0
+  },
+  {
+   "file": "contents.json",
+   "exists": true,
+   "total": 19088,
+   "empty": 0,
+   "invalid": 0,
+   "expired": 0,
+   "dummy": 0,
+   "ok": 19088,
+   "repaired": 0,
+   "notice_fallback": 0
+  },
+  {
+   "file": "videos.json",
+   "exists": true,
+   "total": 165,
+   "empty": 0,
+   "invalid": 0,
+   "expired": 0,
+   "dummy": 0,
+   "ok": 165,
+   "repaired": 0,
+   "notice_fallback": 0
+  },
+  {
+   "file": "youtube_lives.json",
+   "exists": true,
+   "total": 105,
+   "empty": 0,
+   "invalid": 0,
+   "expired": 0,
+   "dummy": 0,
+   "ok": 105,
+   "repaired": 0,
+   "notice_fallback": 0
+  },
+  {
+   "file": "notices.json",
+   "exists": true,
+   "total": 20,
+   "empty": 0,
+   "invalid": 0,
+   "expired": 0,
+   "dummy": 0,
+   "ok": 20,
+   "repaired": 0,
+   "notice_fallback": 0
+  },
+  {
+   "file": "posts.json",
+   "exists": false,
+   "total": 0,
+   "empty": 0,
+   "invalid": 0,
+   "expired": 0,
+   "dummy": 0,
+   "ok": 0,
+   "repaired": 0,
+   "notice_fallback": 0
+  }
+ ],
+ "totals": {
+  "total": 38756,
+  "empty": 0,
+  "invalid": 0,
+  "expired": 0,
+  "dummy": 0,
+  "ok": 38756,
+  "repaired": 0,
+  "notice_fallback": 0
+ }
+}
