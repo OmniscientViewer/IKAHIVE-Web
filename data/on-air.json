@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-31T12:56:00Z",
-  "checked": 1798721760252,
+  "generated_at": "2026-12-31T14:00:51Z",
+  "checked": 1798725651571,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,7 +9,328 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "XV5poqXTtWDAQLupGl2ujqcQivs",
+      "etag": "Mi6sKgLpVGI8Jzl9UnZEdsJsc_Y",
+      "id": "7Sly_RPEJHU",
+      "snippet": {
+        "publishedAt": "2026-12-29T09:08:58Z",
+        "channelId": "UCeLPm9yH_a_QH8n6445G-Ow",
+        "title": "[🔴ON AIR] 🎊특별 생방송 2027 카운트다운 쇼 [LIGHT NOW]🌅  | 12월 31일 밤 11시 함께 해요🙌  KBS1 방송🌟",
+        "description": "#2027_카운트다운쇼 #2027_ LIGHT NOW #이찬원 #지예은 #바다 #이승기 #권은비 #SF9 #손태진 #전유진 #STAYC #WEDEMBOYZ #KISSOFLIFE #NouerA\n\n한 해의 마지막과 한 해의 시작을 알릴 2027 카운트다운 쇼 LIGHT NOW\n아름다운 빛의 도시이자, 관광객이 사랑하는 서울 명동의 초대형 미디어 파사드 앞에서\n지난 한 해를 위로하고, 새로운 시작을 응원하는 글로벌 K-POP 스타들의 스페셜 무대가 펼쳐진다.\n\n \n🎉KBS Kpop 채널에서 실황 생중계로 함께하는 새해 카운트다운🎉\n\nKBS 특별 생방송 [2027 카운트다운 쇼 LIGHT NOW]\n☑️DATE : 12월 31일 [목] 밤 11:00 KBS 1TV🌟\n2027 LIGHT NOW : Thursday, Dec 31, 2026. 11:00 PM (KST) KBS1\n\n☑️ Artist\nMC : 이찬원, 지예은\n\n: 바다, 이승기, 권은비, SF9, 손태진, 전유진, STAYC, WE DEM BOYZ, KISSOFLIFE, NouerA\n\n========================\n\n#KBSKPOP\nTwitter:       https://twitter.com/StudioK_twt\nInstagram: https://www.instagram.com/kbs_kpop_official/\n\nCopyright ⓒ KBS. All rights reserved. 무단 전재, 재배포 및 이용(AI 학습 포함) 금지",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/7Sly_RPEJHU/default.jpg?v=6b34902a",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/7Sly_RPEJHU/mqdefault.jpg?v=6b34902a",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/7Sly_RPEJHU/hqdefault.jpg?v=6b34902a",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/7Sly_RPEJHU/sddefault.jpg?v=6b34902a",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/7Sly_RPEJHU/maxresdefault.jpg?v=6b34902a",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/7Sly_RPEJHU/fhddefault.jpg?v=6b34902a",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "KBS Kpop",
+        "tags": [
+          "KBS",
+          "KPOP",
+          "뮤직",
+          "KBSKPOP",
+          "K-POP",
+          "케이팝",
+          "kpop",
+          "KBSKpop",
+          "음악",
+          "kbs kpop",
+          "SUNMI",
+          "HWASA",
+          "Young K",
+          "NCT 127",
+          "NCT DREAM",
+          "fromis_9",
+          "(G)I-DLE",
+          "ONEUS",
+          "TOMORROW X TOGETHER",
+          "CRAVITY",
+          "aespa",
+          "IVE",
+          "Xdinary Heroes",
+          "H1-KEY",
+          "xikers",
+          "ZEROBASEONE",
+          "RIIZE",
+          "FANTASY BOYS",
+          "J.Y. Park",
+          "SHINee",
+          "MeloMance",
+          "KANG DANIEL",
+          "THE BOYZ",
+          "Stray Kids",
+          "ATEEZ",
+          "ITZY",
+          "Young Ji Lee",
+          "P1Harmony",
+          "STAYC",
+          "ENHYPEN",
+          "NiziU",
+          "Kep1er",
+          "NMIXX",
+          "LE SSERAFIM",
+          "NewJeans",
+          "&TEAM",
+          "BOYNEXTDOOR.",
+          "goldengirls",
+          "카톨릭"
+        ],
+        "categoryId": "10",
+        "liveBroadcastContent": "live",
+        "defaultLanguage": "ko",
+        "localized": {
+          "title": "[🔴ON AIR] 🎊특별 생방송 2027 카운트다운 쇼 [LIGHT NOW]🌅  | 12월 31일 밤 11시 함께 해요🙌  KBS1 방송🌟",
+          "description": "#2027_카운트다운쇼 #2027_ LIGHT NOW #이찬원 #지예은 #바다 #이승기 #권은비 #SF9 #손태진 #전유진 #STAYC #WEDEMBOYZ #KISSOFLIFE #NouerA\n\n한 해의 마지막과 한 해의 시작을 알릴 2027 카운트다운 쇼 LIGHT NOW\n아름다운 빛의 도시이자, 관광객이 사랑하는 서울 명동의 초대형 미디어 파사드 앞에서\n지난 한 해를 위로하고, 새로운 시작을 응원하는 글로벌 K-POP 스타들의 스페셜 무대가 펼쳐진다.\n\n \n🎉KBS Kpop 채널에서 실황 생중계로 함께하는 새해 카운트다운🎉\n\nKBS 특별 생방송 [2027 카운트다운 쇼 LIGHT NOW]\n☑️DATE : 12월 31일 [목] 밤 11:00 KBS 1TV🌟\n2027 LIGHT NOW : Thursday, Dec 31, 2026. 11:00 PM (KST) KBS1\n\n☑️ Artist\nMC : 이찬원, 지예은\n\n: 바다, 이승기, 권은비, SF9, 손태진, 전유진, STAYC, WE DEM BOYZ, KISSOFLIFE, NouerA\n\n========================\n\n#KBSKPOP\nTwitter:       https://twitter.com/StudioK_twt\nInstagram: https://www.instagram.com/kbs_kpop_official/\n\nCopyright ⓒ KBS. All rights reserved. 무단 전재, 재배포 및 이용(AI 학습 포함) 금지"
+        },
+        "defaultAudioLanguage": "ko"
+      },
+      "contentDetails": {
+        "duration": "P0D",
+        "dimension": "2d",
+        "definition": "sd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "status": {
+        "uploadStatus": "uploaded",
+        "privacyStatus": "public",
+        "license": "youtube",
+        "embeddable": true,
+        "publicStatsViewable": true,
+        "madeForKids": false
+      },
+      "liveStreamingDetails": {
+        "actualStartTime": "2026-12-31T13:45:25Z",
+        "scheduledStartTime": "2026-12-31T14:00:00Z",
+        "concurrentViewers": "2683",
+        "activeLiveChatId": "Cg0KCzdTbHlfUlBFSkhVKicKGFVDZUxQbTl5SF9hX1FIOG42NDQ1Ry1PdxILN1NseV9SUEVKSFU"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "8jLt0Fdd5WABIPH_9WB9ktXWMfc",
+      "id": "PmZhYRTurjw",
+      "snippet": {
+        "publishedAt": "2026-12-22T07:28:31Z",
+        "channelId": "UCQrvzGHFkNkVBlqqe46kuYQ",
+        "title": "[LIVE]  Let's Celebrate 2027 Pre-show | New Year  Countdown and Celebrations!",
+        "description": "Kickstart the countdown to 2027 at Siloso Beach, Sentosa with hosts Sonia Chew and Fadli Kamsani! Joining them on stage to warm up the crowd for the biggest new year event of the year is Shaun Jansen, WhyLucas, MICappella, and shazza!\n\n—\n\n👋 Welcome to Mediacorp Entertainment, your favourite channel for the latest and the best of local entertainment series in English, Mandarin, Malay, and Tamil. We're part of Mediacorp, Singapore’s biggest content creator and national media network, bringing you awesome and award-winning TV shows, radio stations, and digital platforms for all your entertainment and news needs. Want more entertainment? Check out even more series for free on mewatch! Download the app or visit today. Happy watching and follow us on social!\n\nInstagram: https://www.instagram.com/mediacorp/\nTikTok: https://www.tiktok.com/@mediacorp\nFacebook:  https://www.facebook.com/mediacorp/",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/PmZhYRTurjw/default.jpg?v=6b362b71",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/PmZhYRTurjw/mqdefault.jpg?v=6b362b71",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/PmZhYRTurjw/hqdefault.jpg?v=6b362b71",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/PmZhYRTurjw/sddefault.jpg?v=6b362b71",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/PmZhYRTurjw/maxresdefault.jpg?v=6b362b71",
+            "width": 1280,
+            "height": 720
+          },
+          "qhd": {
+            "url": "https://i.ytimg.com/vi/PmZhYRTurjw/qhddefault.jpg?v=6b362b71",
+            "width": 2560,
+            "height": 1440
+          }
+        },
+        "channelTitle": "Entertainment - Mediacorp",
+        "tags": [
+          "Toggle",
+          "CatchupTV",
+          "Singapore",
+          "MediaCorp",
+          "MediaCorp Channel 5",
+          "MediaCorp Channel 8",
+          "MediaCorp Suria",
+          "MediaCorp Vasantham",
+          "Channel News Asia",
+          "Online",
+          "Toggle Originals",
+          "Singapore Drama",
+          "SG Drama",
+          "Toggle It First",
+          "channel8",
+          "ch8sg",
+          "channel 8",
+          "channel 5",
+          "channel5",
+          "mewatch",
+          "plist:letscelebrate2027."
+        ],
+        "categoryId": "24",
+        "liveBroadcastContent": "live",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "[LIVE]  Let's Celebrate 2027 Pre-show | New Year  Countdown and Celebrations!",
+          "description": "Kickstart the countdown to 2027 at Siloso Beach, Sentosa with hosts Sonia Chew and Fadli Kamsani! Joining them on stage to warm up the crowd for the biggest new year event of the year is Shaun Jansen, WhyLucas, MICappella, and shazza!\n\n—\n\n👋 Welcome to Mediacorp Entertainment, your favourite channel for the latest and the best of local entertainment series in English, Mandarin, Malay, and Tamil. We're part of Mediacorp, Singapore’s biggest content creator and national media network, bringing you awesome and award-winning TV shows, radio stations, and digital platforms for all your entertainment and news needs. Want more entertainment? Check out even more series for free on mewatch! Download the app or visit today. Happy watching and follow us on social!\n\nInstagram: https://www.instagram.com/mediacorp/\nTikTok: https://www.tiktok.com/@mediacorp\nFacebook:  https://www.facebook.com/mediacorp/"
+        },
+        "defaultAudioLanguage": "en"
+      },
+      "contentDetails": {
+        "duration": "P0D",
+        "dimension": "2d",
+        "definition": "sd",
+        "caption": "false",
+        "licensedContent": true,
+        "regionRestriction": {
+          "allowed": [
+            "SG"
+          ]
+        },
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "status": {
+        "uploadStatus": "uploaded",
+        "privacyStatus": "public",
+        "license": "youtube",
+        "embeddable": true,
+        "publicStatsViewable": true,
+        "madeForKids": false
+      },
+      "liveStreamingDetails": {
+        "actualStartTime": "2026-12-31T13:59:28Z",
+        "scheduledStartTime": "2026-12-31T14:00:00Z",
+        "concurrentViewers": "308",
+        "activeLiveChatId": "Cg0KC1BtWmhZUlR1cmp3KicKGFVDUXJ2ekdIRmtOa1ZCbHFxZTQ2a3VZURILUG1aaFlSVHVyanc"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "ADfbovPxhKTS8o_XBVDyJcCDDz0",
+      "id": "RAgGVDiTqsI",
+      "snippet": {
+        "publishedAt": "2026-12-31T13:33:09Z",
+        "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+        "title": "Saksi Livestream: December 31, 2026",
+        "description": "Saksi is one of GMA Network’s nightly newscasts, anchored by Pia Arcangel. It airs on GMA-7 Mondays to Fridays at 10:20 PM (PHL Time). For more videos from Saksi, visit http://www.gmanews.tv/saksi\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/default.jpg?v=6b365dd4",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/mqdefault.jpg?v=6b365dd4",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/hqdefault.jpg?v=6b365dd4",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/sddefault.jpg?v=6b365dd4",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/maxresdefault.jpg?v=6b365dd4",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "GMA News",
+        "tags": [
+          "Breaking News",
+          "GMA Network",
+          "GMA News",
+          "GMA News today",
+          "GMA Saksi",
+          "GMA Saksi live",
+          "News",
+          "Philippines News",
+          "Saksi live today",
+          "Saksi today",
+          "format: live",
+          "genre: Breaking News",
+          "genre: Newscast",
+          "latest news today",
+          "person: Arnold Clavio",
+          "person: Pia Arcangel",
+          "series: Saksi",
+          "topic: interview",
+          "topic: report",
+          "vertical: news"
+        ],
+        "categoryId": "25",
+        "liveBroadcastContent": "live",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "Saksi Livestream: December 31, 2026",
+          "description": "Saksi is one of GMA Network’s nightly newscasts, anchored by Pia Arcangel. It airs on GMA-7 Mondays to Fridays at 10:20 PM (PHL Time). For more videos from Saksi, visit http://www.gmanews.tv/saksi\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+        },
+        "defaultAudioLanguage": "en-US"
+      },
+      "contentDetails": {
+        "duration": "P0D",
+        "dimension": "2d",
+        "definition": "sd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "status": {
+        "uploadStatus": "uploaded",
+        "privacyStatus": "public",
+        "license": "youtube",
+        "embeddable": true,
+        "publicStatsViewable": false,
+        "madeForKids": false
+      },
+      "liveStreamingDetails": {
+        "actualStartTime": "2026-12-31T13:43:52Z",
+        "scheduledStartTime": "2026-12-31T13:33:08Z",
+        "concurrentViewers": "188",
+        "activeLiveChatId": "Cg0KC1JBZ0dWRGlUcXNJKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILUkFnR1ZEaVRxc0k"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "Qc4_uk4YPWcIcHf4wc05IsKpYCg",
       "id": "24bNReW4WkQ",
       "snippet": {
         "publishedAt": "2026-12-31T12:50:41Z",
@@ -107,80 +428,12 @@
         "scheduledStartTime": "2026-12-31T12:49:27Z",
         "activeLiveChatId": "Cg0KCzI0Yk5SZVc0V2tRKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILMjRiTlJlVzRXa1E"
       }
-    },
-    {
-      "kind": "youtube#video",
-      "etag": "FsHZe3JtNd3GUu2ZiPV9ijgBLl4",
-      "id": "_I3XULNBBdc",
-      "snippet": {
-        "publishedAt": "2026-12-31T11:36:15Z",
-        "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "LIVE: New Year’s Eve Mass (Dec. 31, 2026)",
-        "description": "Sabay-sabay nating salubungin ang Bagong Taon sa panalangin sa New Year’s Eve Mass sa Manila Cathedral ngayong gabi ng Dec. 31, 2026.\n\nCourtesy: Manila Cathedral\n\nBisitahin ang www.gmanetwork.com/news para sa updates.\n\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-        "thumbnails": {
-          "default": {
-            "url": "https://i.ytimg.com/vi/_I3XULNBBdc/default.jpg?v=6b363e2f",
-            "width": 120,
-            "height": 90
-          },
-          "medium": {
-            "url": "https://i.ytimg.com/vi/_I3XULNBBdc/mqdefault.jpg?v=6b363e2f",
-            "width": 320,
-            "height": 180
-          },
-          "high": {
-            "url": "https://i.ytimg.com/vi/_I3XULNBBdc/hqdefault.jpg?v=6b363e2f",
-            "width": 480,
-            "height": 360
-          },
-          "standard": {
-            "url": "https://i.ytimg.com/vi/_I3XULNBBdc/sddefault.jpg?v=6b363e2f",
-            "width": 640,
-            "height": 480
-          },
-          "maxres": {
-            "url": "https://i.ytimg.com/vi/_I3XULNBBdc/maxresdefault.jpg?v=6b363e2f",
-            "width": 1280,
-            "height": 720
-          }
-        },
-        "channelTitle": "GMA News",
-        "categoryId": "25",
-        "liveBroadcastContent": "live",
-        "defaultLanguage": "fil",
-        "localized": {
-          "title": "LIVE: New Year’s Eve Mass (Dec. 31, 2026)",
-          "description": "Sabay-sabay nating salubungin ang Bagong Taon sa panalangin sa New Year’s Eve Mass sa Manila Cathedral ngayong gabi ng Dec. 31, 2026.\n\nCourtesy: Manila Cathedral\n\nBisitahin ang www.gmanetwork.com/news para sa updates.\n\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-        },
-        "defaultAudioLanguage": "fil"
-      },
-      "contentDetails": {
-        "duration": "P0D",
-        "dimension": "2d",
-        "definition": "sd",
-        "caption": "false",
-        "licensedContent": true,
-        "contentRating": {},
-        "projection": "rectangular"
-      },
-      "status": {
-        "uploadStatus": "uploaded",
-        "privacyStatus": "public",
-        "license": "youtube",
-        "embeddable": true,
-        "publicStatsViewable": false,
-        "madeForKids": false
-      },
-      "liveStreamingDetails": {
-        "actualStartTime": "2026-12-31T11:57:27Z",
-        "scheduledStartTime": "2026-12-31T12:00:00Z",
-        "concurrentViewers": "1698",
-        "activeLiveChatId": "Cg0KC19JM1hVTE5CQmRjKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILX0kzWFVMTkJCZGM"
-      }
     }
   ],
   "confirmed": {
-    "24bNReW4WkQ": 1798721760.252347,
-    "_I3XULNBBdc": 1798721760.252347
+    "7Sly_RPEJHU": 1798725651.5715983,
+    "PmZhYRTurjw": 1798725651.5715983,
+    "RAgGVDiTqsI": 1798725651.5715983,
+    "24bNReW4WkQ": 1798725651.5715983
   }
 }
