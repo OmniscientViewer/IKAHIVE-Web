@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-30T23:40:00Z",
-  "checked": 1798674000527,
+  "generated_at": "2026-12-31T00:57:49Z",
+  "checked": 1798678669830,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,204 +9,7 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "g05GpnoAZUgsBQXg2heGO9JC2Wo",
-      "id": "IfnVkwG_pPk",
-      "snippet": {
-        "publishedAt": "2026-12-24T01:49:37Z",
-        "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "Dobol B TV Livestream: December 31, 2026",
-        "description": "#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-        "thumbnails": {
-          "default": {
-            "url": "https://i.ytimg.com/vi/IfnVkwG_pPk/default.jpg?v=6b2c7a31",
-            "width": 120,
-            "height": 90
-          },
-          "medium": {
-            "url": "https://i.ytimg.com/vi/IfnVkwG_pPk/mqdefault.jpg?v=6b2c7a31",
-            "width": 320,
-            "height": 180
-          },
-          "high": {
-            "url": "https://i.ytimg.com/vi/IfnVkwG_pPk/hqdefault.jpg?v=6b2c7a31",
-            "width": 480,
-            "height": 360
-          },
-          "standard": {
-            "url": "https://i.ytimg.com/vi/IfnVkwG_pPk/sddefault.jpg?v=6b2c7a31",
-            "width": 640,
-            "height": 480
-          },
-          "maxres": {
-            "url": "https://i.ytimg.com/vi/IfnVkwG_pPk/maxresdefault.jpg?v=6b2c7a31",
-            "width": 1280,
-            "height": 720
-          }
-        },
-        "channelTitle": "GMA News",
-        "tags": [
-          "LIVE",
-          "News",
-          "Breaking News",
-          "GMA News",
-          "series: Dobol B Livestream",
-          "Dobol B TV live today",
-          "Dobol B TV livestream December 18 2026",
-          "DZBB News TV live today December 182026",
-          "DZBB live today December 18 2026",
-          "GMA News live today",
-          "Sara duterte Impeachment",
-          "gendermale",
-          "dzbb tv live today December 18",
-          "DZBB today",
-          "dobol b tv live",
-          "dzbb live today",
-          "dobol b tv live streaming",
-          "dzbb live",
-          "sara",
-          "PBBM",
-          "sara duterte impeachment",
-          "sara duterte",
-          "duterte",
-          "mugz zubiri",
-          "mark villar vote",
-          "pia cayetano"
-        ],
-        "categoryId": "25",
-        "liveBroadcastContent": "live",
-        "defaultLanguage": "en",
-        "localized": {
-          "title": "Dobol B TV Livestream: December 31, 2026",
-          "description": "#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-        },
-        "defaultAudioLanguage": "en-US"
-      },
-      "contentDetails": {
-        "duration": "P0D",
-        "dimension": "2d",
-        "definition": "sd",
-        "caption": "false",
-        "licensedContent": true,
-        "contentRating": {},
-        "projection": "rectangular"
-      },
-      "status": {
-        "uploadStatus": "uploaded",
-        "privacyStatus": "public",
-        "license": "youtube",
-        "embeddable": true,
-        "publicStatsViewable": false,
-        "madeForKids": false
-      },
-      "liveStreamingDetails": {
-        "actualStartTime": "2026-12-30T21:22:37Z",
-        "scheduledStartTime": "2026-12-30T21:30:00Z",
-        "concurrentViewers": "12030",
-        "activeLiveChatId": "Cg0KC0lmblZrd0dfcFBrKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILSWZuVmt3R19wUGs"
-      }
-    },
-    {
-      "kind": "youtube#video",
-      "etag": "wG--ydOINXaguNCgsk7mE3P5Qy8",
-      "id": "Truy5dTwMkY",
-      "snippet": {
-        "publishedAt": "2026-12-24T01:59:49Z",
-        "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "Unang Hirit Livestream: December 31, 2026",
-        "description": "Good morning, mga Kapuso!\n\nTumutok na sa Unang Hirit para sa mahalagang balita at impormasyon ngayong December 31, 2026.\n\n#GMANews #KapusoStream #BreakingNews #GMANetwork\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-        "thumbnails": {
-          "default": {
-            "url": "https://i.ytimg.com/vi/Truy5dTwMkY/default.jpg?v=6b2c7c95",
-            "width": 120,
-            "height": 90
-          },
-          "medium": {
-            "url": "https://i.ytimg.com/vi/Truy5dTwMkY/mqdefault.jpg?v=6b2c7c95",
-            "width": 320,
-            "height": 180
-          },
-          "high": {
-            "url": "https://i.ytimg.com/vi/Truy5dTwMkY/hqdefault.jpg?v=6b2c7c95",
-            "width": 480,
-            "height": 360
-          },
-          "standard": {
-            "url": "https://i.ytimg.com/vi/Truy5dTwMkY/sddefault.jpg?v=6b2c7c95",
-            "width": 640,
-            "height": 480
-          },
-          "maxres": {
-            "url": "https://i.ytimg.com/vi/Truy5dTwMkY/maxresdefault.jpg?v=6b2c7c95",
-            "width": 1280,
-            "height": 720
-          }
-        },
-        "channelTitle": "GMA News",
-        "tags": [
-          "LIVE",
-          "News",
-          "GMA",
-          "GMA Public Affairs",
-          "Unang Hirit today",
-          "GMA News live today",
-          "Unang hirit",
-          "Unang Balita live today",
-          "unang hirit live",
-          "Unang hirit live today november 20 2026",
-          "genderfemale",
-          "sara duterte impeachment",
-          "breaking news today",
-          "GMA live today november 20 2026",
-          "weather update",
-          "Baus rufo",
-          "Unang hirit live now",
-          "UH live today november 20",
-          "Unang hirit live",
-          "Unang hirit november 20 2026",
-          "UH live",
-          "UH",
-          "joy barcoma",
-          "impeachment",
-          "miriam defensor",
-          "diokno vs vinluan",
-          "apec summit 2026"
-        ],
-        "categoryId": "25",
-        "liveBroadcastContent": "live",
-        "defaultLanguage": "fil",
-        "localized": {
-          "title": "Unang Hirit Livestream: December 31, 2026",
-          "description": "Good morning, mga Kapuso!\n\nTumutok na sa Unang Hirit para sa mahalagang balita at impormasyon ngayong December 31, 2026.\n\n#GMANews #KapusoStream #BreakingNews #GMANetwork\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-        },
-        "defaultAudioLanguage": "en-US"
-      },
-      "contentDetails": {
-        "duration": "P0D",
-        "dimension": "2d",
-        "definition": "sd",
-        "caption": "false",
-        "licensedContent": true,
-        "contentRating": {},
-        "projection": "rectangular"
-      },
-      "status": {
-        "uploadStatus": "uploaded",
-        "privacyStatus": "public",
-        "license": "youtube",
-        "embeddable": true,
-        "publicStatsViewable": false,
-        "madeForKids": false
-      },
-      "liveStreamingDetails": {
-        "actualStartTime": "2026-12-30T21:22:07Z",
-        "scheduledStartTime": "2026-12-30T21:30:00Z",
-        "concurrentViewers": "17251",
-        "activeLiveChatId": "Cg0KC1RydXk1ZFR3TWtZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILVHJ1eTVkVHdNa1k"
-      }
-    },
-    {
-      "kind": "youtube#video",
-      "etag": "f7AuQ8zTejvzbSeQ2RsrAif-Rfs",
+      "etag": "nrXdv_84ju897plZuLAxCu6OHNs",
       "id": "rIhnnZ9XBHI",
       "snippet": {
         "publishedAt": "2026-12-30T01:48:03Z",
@@ -300,14 +103,12 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-30T22:26:11Z",
         "scheduledStartTime": "2026-12-30T22:30:00Z",
-        "concurrentViewers": "10028",
+        "concurrentViewers": "11860",
         "activeLiveChatId": "Cg0KC3JJaG5uWjlYQkhJKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILcklobm5aOVhCSEk"
       }
     }
   ],
   "confirmed": {
-    "IfnVkwG_pPk": 1798674000.5273254,
-    "Truy5dTwMkY": 1798674000.5273254,
-    "rIhnnZ9XBHI": 1798674000.5273254
+    "rIhnnZ9XBHI": 1798678669.8304405
   }
 }
