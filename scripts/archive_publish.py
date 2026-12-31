@@ -132,8 +132,10 @@ def download_patch(run: dict) -> Path | None:
     if not match:
         return None
     request = urllib.request.Request(f"{API}/repos/{repository()}/actions/artifacts/{match['id']}/zip",
-                                     headers={"Authorization": f"Bearer {token()}",
-                                              "User-Agent": "archive-publish"})
+                                     headers={"User-Agent": "archive-publish"})
+    # The zip endpoint answers with a redirect to pre-signed blob storage, which
+    # rejects any Authorization header. Keep the token on the API host only.
+    request.add_unredirected_header("Authorization", f"Bearer {token()}")
     with urllib.request.urlopen(request, timeout=60) as response:
         blob = response.read()
     target = PENDING / str(run["id"])
