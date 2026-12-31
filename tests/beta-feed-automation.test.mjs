@@ -9,8 +9,12 @@ const read = p => readFileSync(path.join(root,p),'utf8');
 test('authenticated event IDs and five-minute recovery both publish without a web build', () => {
   assert.match(read('.github/workflows/auto-sync.yml'), /repository_dispatch:[\s\S]*?youtube-push/);
   assert.match(read('.github/workflows/auto-sync.yml'), /cron: "\*\/5 \* \* \* \*"/);
-  assert.match(read('.github/workflows/auto-sync.yml'), /websub_ingest\.sh[\s\S]*publish_content_feed\.sh/);
-  assert.match(read('minute-sync.sh'), /publish_content_feed\.sh/);
+  // Collectors hand the archive to the single writer; the feed is published
+  // from the committed archive, not from a main that may not contain it yet.
+  assert.match(read('.github/workflows/auto-sync.yml'), /websub_ingest\.sh[\s\S]*upload-artifact/);
+  assert.match(read('minute-sync.sh'), /archive_ops\.py capture/);
+  assert.doesNotMatch(read('minute-sync.sh'), /push origin HEAD:main/);
+  assert.match(read('.github/workflows/archive-publish.yml'), /archive_publish\.py push[\s\S]*publish_content_feed\.sh/);
   assert.match(read('scripts/publish_content_feed.sh'), /refs\/heads\/main/);
   assert.match(read('scripts/publish_content_feed.sh'), /git commit-tree[\s\S]*git push origin/);
   assert.doesNotMatch(read('scripts/publish_content_feed.sh'), /git push[^\n]*--force/);

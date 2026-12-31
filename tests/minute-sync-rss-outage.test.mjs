@@ -62,15 +62,15 @@ function runTick(options) {
   return { ...box, result, calls: read(box.calls), git: read(box.gitCalls), summary: read(box.summary) };
 }
 
-test('an RSS outage keeps the API lanes, the rebuild and the commit in the same tick', () => {
+test('an RSS outage keeps the API lanes, the rebuild and the handoff in the same tick', () => {
   const run = runTick({ watchExit: 1, fallbackExit: 1, rssOk: 21 });
   assert.equal(run.result.status, 0, run.result.stderr);
   assert.match(run.calls, /api_collect\.py --uploads/);
   assert.match(run.calls, /pending_verification\.py --drain/);
   assert.match(run.calls, /rss_fallback\.py --apply/);
   assert.match(run.calls, /rebuild_catalog/);
-  assert.match(run.git, /^commit /m);
-  assert.match(run.git, /^push origin HEAD:main$/m);
+  assert.match(run.calls, /archive_ops\.py capture/);
+  assert.doesNotMatch(run.git, /push origin HEAD:main/);
   assert.match(run.summary, /rss_partial=1 api_covered=21/);
   assert.doesNotMatch(run.result.stdout + run.result.stderr, /::error::RSS fallback/);
 });
@@ -93,12 +93,12 @@ test('a tick the rate-limited API lane is not due for warns instead of failing',
   assert.doesNotMatch(run.result.stdout + run.result.stderr, /::error::RSS fallback/);
   assert.match(run.result.stdout + run.result.stderr, /::warning::RSS unavailable; the API lane is not due yet/);
   assert.match(run.summary, /rss_partial=1 api_covered=0 api_lane=not-due/);
-  assert.match(run.git, /^commit /m);
+  assert.match(run.calls, /archive_ops\.py capture/);
 });
 
 test('healthy feeds record no partial status', () => {
   const run = runTick({ watchExit: 0, fallbackExit: 0, rssOk: 23 });
   assert.equal(run.result.status, 0, run.result.stderr);
-  assert.match(run.git, /^commit /m);
+  assert.match(run.calls, /archive_ops\.py capture/);
   assert.doesNotMatch(run.summary, /rss_partial/);
 });
