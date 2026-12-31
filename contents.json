@@ -1,6 +1,34 @@
 [
   {
     "date": "2026-12-31",
+    "title": "[2026 MBC 가요대제전] KiiiKiii (키키) - What is Love?, MBC 261231 방송",
+    "member": "이솔, 지유, 수이, 하음, 키야",
+    "group": "KiiiKiii",
+    "category": "MBCkpop",
+    "video_id": "ejv9tnSd9UU",
+    "duration": 99,
+    "thumbnail_url": "https://i.ytimg.com/vi/ejv9tnSd9UU/hqdefault.jpg",
+    "description": "#KiiiKiii #키키 #WhatisLove #가요대제전 #MBCKPOP\n\n★★★More clips are available★★★\niMBC\nhttps://program.imbc.com/2026gayo\n\nⓒ MBC&iMBC 무단 전재, 재배포 및 이용(AI학습 포함) 금지",
+    "description_hashtags": [
+      "#KiiiKiii",
+      "#키키",
+      "#WhatisLove",
+      "#가요대제전",
+      "#MBCKPOP"
+    ],
+    "channel": "MBCkpop",
+    "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+    "source_kind": "external",
+    "bucket": "Stage",
+    "published_at": "2026-12-31T12:16:40Z",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=ejv9tnSd9UU",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-31T12:29:19Z"
+  },
+  {
+    "date": "2026-12-31",
     "published_at": "2026-12-31T04:01:46Z",
     "title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
     "member": "가을",
