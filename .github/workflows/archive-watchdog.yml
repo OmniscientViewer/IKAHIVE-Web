@@ -1,0 +1,61 @@
+name: Archive watchdog
+
+# Detects the three ways collection stops silently: a lane that has not run for
+# its stale window, a collected patch nobody applied, and an archive whose newest
+# row is more than a day old. Restarts the missing workflow and records the
+# verdict in data/collection-health.json through the single writer.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only report, never dispatch
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: archive-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check every lane and restart what stopped
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python scripts/archive_watchdog.py ${{ inputs.dry_run && '--dry-run' || '' }}
+          status=$?
+          set -e
+          if [ "$status" -eq 2 ]; then
+            echo "::warning::Collection degraded; recovery dispatched"
+          elif [ "$status" -ne 0 ]; then
+            echo "::error::Watchdog failed with $status"
+            exit "$status"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore

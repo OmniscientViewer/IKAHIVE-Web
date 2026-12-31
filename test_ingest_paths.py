@@ -20,8 +20,13 @@ import unittest
 from unittest.mock import Mock
 from pathlib import Path
 
-import api_collect
-import api_records
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+
+import api_collect  # noqa: E402
+import api_records  # noqa: E402
+import archive_ops  # noqa: E402
 import quota_plan
 import watch_youtube
 import websub
@@ -200,10 +205,12 @@ class FallbackRoutingTest(unittest.TestCase):
         self.assertEqual(rss_fallback.handles_of(payload), ["@SBSKPOP"])
         self.assertEqual(rss_fallback.handles_of({"status": "ok", "channels": []}), [])
 
-    def test_websub_commit_includes_videos_for_berriz_events(self):
+    def test_websub_hands_videos_rows_to_the_publisher(self):
         source = (ROOT / "scripts" / "websub_ingest.sh").read_text(encoding="utf-8")
-        self.assertRegex(source, r"git add contents\.json videos\.json youtube_lives\.json",
-                         "a Berriz WebSub event lands in videos.json and must be committed")
+        self.assertIn("archive_ops.py capture", source,
+                      "a Berriz WebSub event lands in videos.json and must reach the publisher")
+        self.assertTrue(archive_ops.in_scope("videos.json"))
+        self.assertNotIn("git push", source, "collectors must not push main")
 
     def test_fast_upload_lane_covers_the_berriz_operator(self):
         source = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
@@ -265,20 +272,22 @@ class DailyPipelineWiringTest(unittest.TestCase):
         self.daily = (WORKFLOWS / "update-videos.yml").read_text(encoding="utf-8")
         self.auto = (WORKFLOWS / "auto-sync.yml").read_text(encoding="utf-8")
 
-    def test_the_dictionary_is_regenerated_and_committed(self):
+    def test_the_dictionary_is_regenerated_and_shipped(self):
         self.assertIn("keyword_dictionary.py --apply", self.daily)
-        self.assertIn("data/keyword-dictionary.json", self.daily)
+        self.assertIn("archive_ops.py capture", self.daily)
         # The five-minute lane is what adds rows between daily runs.
         minute = (ROOT / "minute-sync.sh").read_text(encoding="utf-8")
         self.assertIn("keyword_dictionary.py --apply", minute)
-        self.assertIn("data/keyword-dictionary.json", minute)
+        self.assertIn("archive_ops.py capture", minute)
+        self.assertTrue(archive_ops.in_scope("data/keyword-dictionary.json"))
 
     def test_the_year_end_shows_are_audited(self):
         self.assertIn("event_audit.py --year-end", self.daily)
 
-    def test_the_shorts_link_map_is_regenerated_and_committed(self):
+    def test_the_shorts_link_map_is_regenerated_and_shipped(self):
         self.assertIn("shorts_original.py --apply", self.daily)
-        self.assertIn("data/shorts-originals.json", self.daily)
+        self.assertIn("archive_ops.py capture", self.daily)
+        self.assertTrue(archive_ops.in_scope("data/shorts-originals.json"))
 
     def test_the_queue_is_drained_on_both_cadences(self):
         self.assertIn("pending_verification.py --drain", self.daily)
@@ -294,3 +303,39 @@ class DailyPipelineWiringTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SingleWriterTest(unittest.TestCase):
+    """Collectors hand over operations; exactly one workflow commits main."""
+
+    def test_no_workflow_outside_the_publisher_pushes_main(self):
+        for path in sorted(WORKFLOWS.glob("*.yml")):
+            if path.name == "archive-publish.yml":
+                continue
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("HEAD:main", text, f"{path.name} still pushes main")
+            self.assertNotIn("git push origin main", text, f"{path.name} still pushes main")
+            self.assertNotRegex(text, r"git push\s*$", f"{path.name} still pushes its checkout")
+
+    def test_the_publisher_is_serialised(self):
+        text = (WORKFLOWS / "archive-publish.yml").read_text(encoding="utf-8")
+        self.assertIn("group: archive-writer", text)
+        self.assertIn("cancel-in-progress: false", text)
+        self.assertIn("scripts/archive_publish.py collect", text)
+        self.assertIn("scripts/archive_publish.py push", text)
+
+    def test_every_collector_uploads_its_operations(self):
+        for name in ("update-videos.yml", "recent-recheck.yml", "audit-rotation.yml", "audit-recovery.yml",
+                     "fan-requeue.yml", "sync-charts.yml", "sync-mv-views.yml", "data-repair.yml",
+                     "repair-dates.yml", "websub-renew.yml", "auto-sync.yml"):
+            text = (WORKFLOWS / name).read_text(encoding="utf-8")
+            self.assertIn("name: archive-ops", text, f"{name} does not upload the operations artifact")
+            # auto-sync packages inside the scripts it runs.
+            helper = "minute-sync.sh" in text or "websub_ingest.sh" in text
+            self.assertTrue("archive_ops.py capture" in text or helper,
+                            f"{name} does not package its changes")
+
+    def test_the_watchdog_restarts_what_stopped(self):
+        text = (WORKFLOWS / "archive-watchdog.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/archive_watchdog.py", text)
+        self.assertIn("actions: write", text)

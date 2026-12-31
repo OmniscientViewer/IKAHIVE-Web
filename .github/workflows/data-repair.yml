@@ -49,19 +49,13 @@ jobs:
           python unified.py
           npm run data:status || true
 
-      - name: Commit the repaired archive
+      - name: Package archive changes for the single writer
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contents.json videos.json youtube_lives.json notices.json catalog.json data/duplicate-report.json
-          if git diff --cached --quiet; then
-            echo "Nothing to repair."
-            exit 0
-          fi
-          git commit -m "Repair missing dates, descriptions, and the hashtag field"
-          for attempt in 1 2 3; do
-            if git push; then exit 0; fi
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          done
-          echo "Push failed after three attempts."
-          exit 1
+          python scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" --message "Repair missing dates, descriptions, and the hashtag field"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore

@@ -43,9 +43,14 @@ jobs:
           WEBSUB_VIDEO_IDS: ${{ toJSON(github.event.client_payload.videos) }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: bash scripts/websub_ingest.sh
-      - name: Publish verified data immediately
-        if: always() && !cancelled()
-        run: bash scripts/publish_content_feed.sh
+      - name: Package the dispatched uploads for the single writer
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore
   watch:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || vars.IKAHIVE_WEBSUB_FAST == 'false')
     timeout-minutes: 20
@@ -79,9 +84,14 @@ jobs:
           RADAR_DETAIL_BUDGET: "10"
           RADAR_QUERIES_PER_RUN: "2"
         run: bash minute-sync.sh archive
-      - name: Recover any missed content publication
-        if: always() && !cancelled()
-        run: bash scripts/publish_content_feed.sh
+      - name: Package the archive changes for the single writer
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore
 
   metrics:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || vars.IKAHIVE_WEBSUB_FAST == 'false')

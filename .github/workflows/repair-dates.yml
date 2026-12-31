@@ -22,9 +22,13 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/repair_dates.py --apply
-      - name: Commit data only
+      - name: Package archive changes for the single writer
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add contents.json catalog.json
-          git diff --cached --quiet || { git commit -m 'Repair verified archive dates'; git push; }
+          python scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" --message "Repair verified archive dates"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore

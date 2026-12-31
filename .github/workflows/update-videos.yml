@@ -114,32 +114,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Commit and push if archive files changed
+      - name: Package archive changes for the single writer
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/refresh_uploader_map.py
-          # Collection above adds rows, so the dictionary has to catch up here.
           python keyword_dictionary.py --apply
-          git add videos.json contents.json youtube_lives.json catalog.json notices.json data/release-notes.json data/youtube-playlists.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/duplicate-report.json data/shorts-originals.json data/keyword-dictionary.json data/on-air.json
-          if git diff --cached --quiet; then
-            echo "No video updates."
-            exit 0
-          fi
-          git commit -m "Update archive videos, external stages, and thumbnails"
-          # Another workflow can land a commit while this job runs; rebase and retry
-          # instead of failing the whole run on a non-fast-forward push.
-          for attempt in 1 2 3; do
-            # A failed rebase leaves the tree mid-rebase; abort it so the next
-            # attempt pulls a fresh main instead of failing on a stale push.
-            git rebase --abort 2>/dev/null || true
-            if git push; then exit 0; fi
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-            sleep $((attempt * 3))
-          done
-          echo "Push failed after three attempts."
-          exit 1
-
-      - name: Publish verified data independently of web build
-        if: github.ref == 'refs/heads/main'
-        run: bash scripts/publish_content_feed.sh
+          python scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" --message "Update archive videos, external stages, and thumbnails"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore

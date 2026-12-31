@@ -4,17 +4,6 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 start=$SECONDS
 failed=0
-push_main() {
-  local attempt
-  for attempt in 1 2 3; do
-    if git push origin HEAD:main; then return 0; fi
-    if ! git pull --rebase --autostash origin main; then
-      git rebase --abort >/dev/null 2>&1 || true
-      return 1
-    fi
-  done
-  return 1
-}
 metrics() {
   local parent= blob tree head
   local -a parents=()
@@ -115,15 +104,13 @@ archive() {
   # new rows have to extend it in the same commit that adds them.
   python3 keyword_dictionary.py --apply > /dev/null || { echo "::warning::Keyword dictionary refresh deferred"; failed=1; }
   python scripts/refresh_uploader_map.py
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/fan-live-block.json data/uploader-map.json data/shorts-originals.json data/on-air.json data/keyword-dictionary.json
-  if ! git diff --cached --quiet; then
-    git commit -m "Add newly detected YouTube videos"
-    if push_main; then
-      bash scripts/publish_content_feed.sh || { echo "::warning::Feed publication deferred to recovery"; failed=1; }
-    else
-      echo "::error::Archive push failed after three attempts; last good data remains published"
-      failed=1
-    fi
+  # The archive is committed by archive-publish.yml, which applies this
+  # operations file on top of the newest main: a second sweep can no longer
+  # reject these rows, and a rejected push no longer discards them.
+  if ! python3 scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" \
+      --message "Add newly detected YouTube videos" > /dev/null; then
+    echo "::error::Could not package the archive change"
+    failed=1
   fi
   grep -E '^(new [0-9]|added [0-9]|radar (candidates|accepted) )' "$log" >> "$GITHUB_STEP_SUMMARY" || true
   if grep -Eq '^(::warning::No search results returned|notices failed:)' "$log"; then

@@ -60,19 +60,13 @@ jobs:
             python3 websub.py --renew --all
           fi
 
-      - name: Record the lease state
+      - name: Package archive changes for the single writer
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/websub-leases.json
-          if git diff --cached --quiet; then
-            echo "Lease state unchanged."
-            exit 0
-          fi
-          git commit -m "Renew WebSub leases"
-          for attempt in 1 2 3; do
-            if git push; then exit 0; fi
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          done
-          echo "Push failed after three attempts."
-          exit 1
+          python scripts/archive_ops.py capture --base "$(git rev-parse HEAD)" --message "Renew WebSub leases"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.archive-ops/patch.json') != ''
+        with:
+          name: archive-ops
+          path: .archive-ops
+          retention-days: 7
+          if-no-files-found: ignore
