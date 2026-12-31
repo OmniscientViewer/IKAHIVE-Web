@@ -1,1205 +1,1205 @@
 {
- "updated_at": "2026-12-30T22:07:07Z",
+ "updated_at": "2026-12-31T03:45:57Z",
  "hub": "https://pubsubhubbub.appspot.com/subscribe",
  "leases": {
   "UC-Fnix71vRP64WXeo0ikd0Q": {
    "handle": "@IVEstarship",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:53Z",
-   "expires_at": "2027-01-04T22:05:53Z",
+   "requested_at": "2026-12-31T03:44:49Z",
+   "expires_at": "2027-01-05T03:44:49Z",
    "lease_seconds": 432000
   },
   "UCaHwGJXFb28TekZMf7iFg5Q": {
    "handle": "@KiiiKiii_starship",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:53Z",
-   "expires_at": "2027-01-04T22:05:53Z",
+   "requested_at": "2026-12-31T03:44:50Z",
+   "expires_at": "2027-01-05T03:44:50Z",
    "lease_seconds": 432000
   },
   "UCmjNKt6kITwaZTqvWuaSPLg": {
    "handle": "@SBSenter.official",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:54Z",
-   "expires_at": "2027-01-04T22:05:54Z",
+   "requested_at": "2026-12-31T03:44:50Z",
+   "expires_at": "2027-01-05T03:44:50Z",
    "lease_seconds": 432000
   },
   "UCS_hnpJLQTvBkqALgapi_4g": {
    "handle": "@SBSKPOP",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:54Z",
-   "expires_at": "2027-01-04T22:05:54Z",
+   "requested_at": "2026-12-31T03:44:51Z",
+   "expires_at": "2027-01-05T03:44:51Z",
    "lease_seconds": 432000
   },
   "UCM3jwNRfl5-W8VzgT6DsaEQ": {
    "handle": "@SBSKPOP_ZOOM",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:55Z",
-   "expires_at": "2027-01-04T22:05:55Z",
+   "requested_at": "2026-12-31T03:44:52Z",
+   "expires_at": "2027-01-05T03:44:52Z",
    "lease_seconds": 432000
   },
   "UCe52oeb7Xv_KaJsEzcKXJJg": {
    "handle": "@MBCkpop",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:55Z",
-   "expires_at": "2027-01-04T22:05:55Z",
+   "requested_at": "2026-12-31T03:44:52Z",
+   "expires_at": "2027-01-05T03:44:52Z",
    "lease_seconds": 432000
   },
   "UCeLPm9yH_a_QH8n6445G-Ow": {
    "handle": "@KBSKpop",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:56Z",
-   "expires_at": "2027-01-04T22:05:56Z",
+   "requested_at": "2026-12-31T03:44:52Z",
+   "expires_at": "2027-01-05T03:44:52Z",
    "lease_seconds": 432000
   },
   "UCbD8EppRX3ZwJSou-TVo90A": {
    "handle": "@Mnet",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:56Z",
-   "expires_at": "2027-01-04T22:05:56Z",
+   "requested_at": "2026-12-31T03:44:53Z",
+   "expires_at": "2027-01-05T03:44:53Z",
    "lease_seconds": 432000
   },
   "UCBU7BwN_dkhCxMtMr47bqVw": {
    "handle": "@MnetMAMA",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:57Z",
-   "expires_at": "2027-01-04T22:05:57Z",
+   "requested_at": "2026-12-31T03:44:53Z",
+   "expires_at": "2027-01-05T03:44:53Z",
    "lease_seconds": 432000
   },
   "UCEIi7zFR_wE23jFncVtd6-A": {
    "handle": "@STUDIOCHOOM",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:58Z",
-   "expires_at": "2027-01-04T22:05:58Z",
+   "requested_at": "2026-12-31T03:44:54Z",
+   "expires_at": "2027-01-05T03:44:54Z",
    "lease_seconds": 432000
   },
   "UCtCiO5t2voB14CmZKTkIzPQ": {
    "handle": "@dingomusic",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:58Z",
-   "expires_at": "2027-01-04T22:05:58Z",
+   "requested_at": "2026-12-31T03:44:54Z",
+   "expires_at": "2027-01-05T03:44:54Z",
    "lease_seconds": 432000
   },
   "UCB9e3pof1o83aa0kkaoeJGA": {
    "handle": "@itsLiveOfficial",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:59Z",
-   "expires_at": "2027-01-04T22:05:59Z",
+   "requested_at": "2026-12-31T03:44:55Z",
+   "expires_at": "2027-01-05T03:44:55Z",
    "lease_seconds": 432000
   },
   "UC9zY_E8mcAo_Oq772LEZq8Q": {
    "handle": "@The_FirstTake",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:05:59Z",
-   "expires_at": "2027-01-04T22:05:59Z",
+   "requested_at": "2026-12-31T03:44:55Z",
+   "expires_at": "2027-01-05T03:44:55Z",
    "lease_seconds": 432000
   },
   "UC3re3ueOE_6VZK85zlEUWFA": {
    "handle": "@SBScatch",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:00Z",
-   "expires_at": "2027-01-04T22:06:00Z",
+   "requested_at": "2026-12-31T03:44:56Z",
+   "expires_at": "2027-01-05T03:44:56Z",
    "lease_seconds": 432000
   },
   "UC5BMQOsAB8hKUyHu9KI6yig": {
    "handle": "@kbsworldtv",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:00Z",
-   "expires_at": "2027-01-04T22:06:00Z",
+   "requested_at": "2026-12-31T03:44:56Z",
+   "expires_at": "2027-01-05T03:44:56Z",
    "lease_seconds": 432000
   },
   "UC-QVOEJcRTmqXTEwUFbPRLA": {
    "handle": "@Lollapalooza",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:01Z",
-   "expires_at": "2027-01-04T22:06:01Z",
+   "requested_at": "2026-12-31T03:44:57Z",
+   "expires_at": "2027-01-05T03:44:57Z",
    "lease_seconds": 432000
   },
   "UCCNtZnq27w0vu9S81SZylFg": {
    "handle": "@SUMMERSONIC",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:02Z",
-   "expires_at": "2027-01-04T22:06:02Z",
+   "requested_at": "2026-12-31T03:44:57Z",
+   "expires_at": "2027-01-05T03:44:57Z",
    "lease_seconds": 432000
   },
   "UC-uIpGINZDL-VIHQQzJW8jw": {
    "handle": "@TEO_universe",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:03Z",
-   "expires_at": "2027-01-04T22:06:03Z",
+   "requested_at": "2026-12-31T03:44:58Z",
+   "expires_at": "2027-01-05T03:44:58Z",
    "lease_seconds": 432000
   },
   "UC64aGo-8uz1dndBAB3VtL2w": {
    "handle": "@ZIP_DS",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:03Z",
-   "expires_at": "2027-01-04T22:06:03Z",
+   "requested_at": "2026-12-31T03:44:58Z",
+   "expires_at": "2027-01-05T03:44:58Z",
    "lease_seconds": 432000
   },
   "UChdqwmHLPoL3UJmm9Fw-LsA": {
    "handle": "@youngji_boxmedia",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:03Z",
-   "expires_at": "2027-01-04T22:06:03Z",
+   "requested_at": "2026-12-31T03:44:58Z",
+   "expires_at": "2027-01-05T03:44:58Z",
    "lease_seconds": 432000
   },
   "UCrc2h8rVQ8reval5l8bYzcw": {
    "handle": "@Omniscient_Viewpoint",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:04Z",
-   "expires_at": "2027-01-04T22:06:04Z",
+   "requested_at": "2026-12-31T03:44:59Z",
+   "expires_at": "2027-01-05T03:44:59Z",
    "lease_seconds": 432000
   },
   "UCEfXdXf6rDt-X59JjrpeenA": {
    "handle": "@gaeul_mood",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:04Z",
-   "expires_at": "2027-01-04T22:06:04Z",
+   "requested_at": "2026-12-31T03:44:59Z",
+   "expires_at": "2027-01-05T03:44:59Z",
    "lease_seconds": 432000
   },
   "UC4ZF3-w9ENwXTczPPZG6fng": {
    "handle": "@Follow_Rei",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:05Z",
-   "expires_at": "2027-01-04T22:06:05Z",
+   "requested_at": "2026-12-31T03:45:00Z",
+   "expires_at": "2027-01-05T03:45:00Z",
    "lease_seconds": 432000
   },
   "UCsVcseUYbYjldc-XgcsiEbg": {
    "handle": "@Billboard",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:05Z",
-   "expires_at": "2027-01-04T22:06:05Z",
+   "requested_at": "2026-12-31T03:45:00Z",
+   "expires_at": "2027-01-05T03:45:00Z",
    "lease_seconds": 432000
   },
   "UCiTFwf4VFGMyfg3cQlXP9JQ": {
    "handle": "@NME",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:06Z",
-   "expires_at": "2027-01-04T22:06:06Z",
+   "requested_at": "2026-12-31T03:45:01Z",
+   "expires_at": "2027-01-05T03:45:01Z",
    "lease_seconds": 432000
   },
   "UCQXGqxhKJM-pHm3HNjDcqfg": {
    "handle": "@BuzzFeedJapan",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:06Z",
-   "expires_at": "2027-01-04T22:06:06Z",
+   "requested_at": "2026-12-31T03:45:01Z",
+   "expires_at": "2027-01-05T03:45:01Z",
    "lease_seconds": 432000
   },
   "UCQrvzGHFkNkVBlqqe46kuYQ": {
    "handle": "@MediacorpEntertainment",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:07Z",
-   "expires_at": "2027-01-04T22:06:07Z",
+   "requested_at": "2026-12-31T03:45:02Z",
+   "expires_at": "2027-01-05T03:45:02Z",
    "lease_seconds": 432000
   },
   "UCqYw-CTd1dU2yGI71sEyqNw": {
    "handle": "@gmanews",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:07Z",
-   "expires_at": "2027-01-04T22:06:07Z",
+   "requested_at": "2026-12-31T03:45:02Z",
+   "expires_at": "2027-01-05T03:45:02Z",
    "lease_seconds": 432000
   },
   "UC3WyfUir0HD8sFI4AVAl6SQ": {
    "handle": "@WorkpointNews23",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:08Z",
-   "expires_at": "2027-01-04T22:06:08Z",
+   "requested_at": "2026-12-31T03:45:02Z",
+   "expires_at": "2027-01-05T03:45:02Z",
    "lease_seconds": 432000
   },
   "UCAG8dN1Azro6xNhc3NbMtmg": {
    "handle": "@music.natalie",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:08Z",
-   "expires_at": "2027-01-04T22:06:08Z",
+   "requested_at": "2026-12-31T03:45:03Z",
+   "expires_at": "2027-01-05T03:45:03Z",
    "lease_seconds": 432000
   },
   "UC3gp1pr5NYX87DU7nPjlmpA": {
    "handle": "@mezamashimedia",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:09Z",
-   "expires_at": "2027-01-04T22:06:09Z",
+   "requested_at": "2026-12-31T03:45:03Z",
+   "expires_at": "2027-01-05T03:45:03Z",
    "lease_seconds": 432000
   },
   "UCMGn0Ns8k-2M-hZDoxlBUCA": {
    "handle": "@ytnstar",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:09Z",
-   "expires_at": "2027-01-04T22:06:09Z",
+   "requested_at": "2026-12-31T03:45:04Z",
+   "expires_at": "2027-01-05T03:45:04Z",
    "lease_seconds": 432000
   },
   "UCHzW_7Mf8G0JxP4b0LoAd7A": {
    "handle": "@K-Culture-NOW",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:10Z",
-   "expires_at": "2027-01-04T22:06:10Z",
+   "requested_at": "2026-12-31T03:45:05Z",
+   "expires_at": "2027-01-05T03:45:05Z",
    "lease_seconds": 432000
   },
   "UCAqlxq4Bs9PjI86M9lM18TA": {
    "handle": "@KOCOWA",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:10Z",
-   "expires_at": "2027-01-04T22:06:10Z",
+   "requested_at": "2026-12-31T03:45:05Z",
+   "expires_at": "2027-01-05T03:45:05Z",
    "lease_seconds": 432000
   },
   "UCphXm7TyJKC1IQWrSed8C2w": {
    "handle": "@vivichannel",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:11Z",
-   "expires_at": "2027-01-04T22:06:11Z",
+   "requested_at": "2026-12-31T03:45:06Z",
+   "expires_at": "2027-01-05T03:45:06Z",
    "lease_seconds": 432000
   },
   "UC4LADtN8xwppFydHUB1s5uA": {
    "handle": "@cosmopolitan",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:11Z",
-   "expires_at": "2027-01-04T22:06:11Z",
+   "requested_at": "2026-12-31T03:45:06Z",
+   "expires_at": "2027-01-05T03:45:06Z",
    "lease_seconds": 432000
   },
   "UC0IXvMUUPeYNVGe88ieMDEg": {
    "handle": "@SeventeenMagazine",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:12Z",
-   "expires_at": "2027-01-04T22:06:12Z",
+   "requested_at": "2026-12-31T03:45:06Z",
+   "expires_at": "2027-01-05T03:45:06Z",
    "lease_seconds": 432000
   },
   "UCBzYJbusdla_D-aLpM1j0Gw": {
    "handle": "@thursdayisland8302",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:12Z",
-   "expires_at": "2027-01-04T22:06:12Z",
+   "requested_at": "2026-12-31T03:45:07Z",
+   "expires_at": "2027-01-05T03:45:07Z",
    "lease_seconds": 432000
   },
   "UCUBfD6QIsXsldxBhkugDRfg": {
    "handle": "@WEGOmovies",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:13Z",
-   "expires_at": "2027-01-04T22:06:13Z",
+   "requested_at": "2026-12-31T03:45:07Z",
+   "expires_at": "2027-01-05T03:45:07Z",
    "lease_seconds": 432000
   },
   "UCKVExhV0R41VJr2q74J8ymw": {
    "handle": "@NATIONALGEOGRAPHIC-APPAREL",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:13Z",
-   "expires_at": "2027-01-04T22:06:13Z",
+   "requested_at": "2026-12-31T03:45:07Z",
+   "expires_at": "2027-01-05T03:45:07Z",
    "lease_seconds": 432000
   },
   "UCcnuX_bIl_3k7mOcYIhScFg": {
    "handle": "@Dralthea",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:14Z",
-   "expires_at": "2027-01-04T22:06:14Z",
+   "requested_at": "2026-12-31T03:45:08Z",
+   "expires_at": "2027-01-05T03:45:08Z",
    "lease_seconds": 432000
   },
   "UC0Ecp-GtoM5xxRC4hvSLirg": {
    "handle": "@coach",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:14Z",
-   "expires_at": "2027-01-04T22:06:14Z",
+   "requested_at": "2026-12-31T03:45:08Z",
+   "expires_at": "2027-01-05T03:45:08Z",
    "lease_seconds": 432000
   },
   "UCorQ2_2ylADiF5IvTt1r6Ng": {
    "handle": "@koreaunivktn",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:15Z",
-   "expires_at": "2027-01-04T22:06:15Z",
+   "requested_at": "2026-12-31T03:45:08Z",
+   "expires_at": "2027-01-05T03:45:08Z",
    "lease_seconds": 432000
   },
   "UChDyxL-ofcSqvBAStmAnNgQ": {
    "handle": "@THESTAR",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:16Z",
-   "expires_at": "2027-01-04T22:06:16Z",
+   "requested_at": "2026-12-31T03:45:09Z",
+   "expires_at": "2027-01-05T03:45:09Z",
    "lease_seconds": 432000
   },
   "UCnvajgaZO1bjqLpQ6l77lcg": {
    "handle": "@SpotifyKR",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:16Z",
-   "expires_at": "2027-01-04T22:06:16Z",
+   "requested_at": "2026-12-31T03:45:10Z",
+   "expires_at": "2027-01-05T03:45:10Z",
    "lease_seconds": 432000
   },
   "UCpBlDSUyOpP1WqWVJxZpGLg": {
    "handle": "@MelonOfficial",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:17Z",
-   "expires_at": "2027-01-04T22:06:17Z",
+   "requested_at": "2026-12-31T03:45:10Z",
+   "expires_at": "2027-01-05T03:45:10Z",
    "lease_seconds": 432000
   },
   "UCweOkPb1wVVH0Q0Tlj4a5Pw": {
    "handle": "@1theK",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:17Z",
-   "expires_at": "2027-01-04T22:06:17Z",
+   "requested_at": "2026-12-31T03:45:11Z",
+   "expires_at": "2027-01-05T03:45:11Z",
    "lease_seconds": 432000
   },
   "UCqq-ovGE01ErlXakPihhKDA": {
    "handle": "@1theKOriginals",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:19Z",
-   "expires_at": "2027-01-04T22:06:19Z",
+   "requested_at": "2026-12-31T03:45:11Z",
+   "expires_at": "2027-01-05T03:45:11Z",
    "lease_seconds": 432000
   },
   "UC_pwIXKXNm5KGhdEVzmY60A": {
    "handle": "@officialstonemusic",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:19Z",
-   "expires_at": "2027-01-04T22:06:19Z",
+   "requested_at": "2026-12-31T03:45:11Z",
+   "expires_at": "2027-01-05T03:45:11Z",
    "lease_seconds": 432000
   },
   "UCME0Hl3TSqu6YjtWiF7mrbA": {
    "handle": "Just another Dive for IVE (@berettafamily)",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:19Z",
-   "expires_at": "2027-01-04T22:06:19Z",
+   "requested_at": "2026-12-31T03:45:12Z",
+   "expires_at": "2027-01-05T03:45:12Z",
    "lease_seconds": 432000
   },
   "UCiKneqJRKYikYIK7tWb-N0w": {
    "handle": "Luz Liz",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:20Z",
-   "expires_at": "2027-01-04T22:06:20Z",
+   "requested_at": "2026-12-31T03:45:12Z",
+   "expires_at": "2027-01-05T03:45:12Z",
    "lease_seconds": 432000
   },
   "UCdGvo6PB2kpBQ8nDHY7Keqw": {
    "handle": "spd studio",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:21Z",
-   "expires_at": "2027-01-04T22:06:21Z",
+   "requested_at": "2026-12-31T03:45:13Z",
+   "expires_at": "2027-01-05T03:45:13Z",
    "lease_seconds": 432000
   },
   "UCRK0B74TSnFtOFN69M4e4Ow": {
    "handle": "idol_cam",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:22Z",
-   "expires_at": "2027-01-04T22:06:22Z",
+   "requested_at": "2026-12-31T03:45:13Z",
+   "expires_at": "2027-01-05T03:45:13Z",
    "lease_seconds": 432000
   },
   "UCwVBHt53SGWokru7Nco_URg": {
    "handle": "kcameracrew",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:22Z",
-   "expires_at": "2027-01-04T22:06:22Z",
+   "requested_at": "2026-12-31T03:45:13Z",
+   "expires_at": "2027-01-05T03:45:13Z",
    "lease_seconds": 432000
   },
   "UCnrK4ZDEmeDkvu9GhnfCPrg": {
    "handle": "Spotted",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:23Z",
-   "expires_at": "2027-01-04T22:06:23Z",
+   "requested_at": "2026-12-31T03:45:14Z",
+   "expires_at": "2027-01-05T03:45:14Z",
    "lease_seconds": 432000
   },
   "UCPf45aZQnEHn1J9C-HPlMSA": {
    "handle": "RARP",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:23Z",
-   "expires_at": "2027-01-04T22:06:23Z",
+   "requested_at": "2026-12-31T03:45:14Z",
+   "expires_at": "2027-01-05T03:45:14Z",
    "lease_seconds": 432000
   },
   "UCrL-50-LPvmWI7_HJpaEkgA": {
    "handle": "Queen of Beach",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:23Z",
-   "expires_at": "2027-01-04T22:06:23Z",
+   "requested_at": "2026-12-31T03:45:15Z",
+   "expires_at": "2027-01-05T03:45:15Z",
    "lease_seconds": 432000
   },
   "UC_9hJLzp9qBdxdrUYcCvlhQ": {
    "handle": "02김가을",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:24Z",
-   "expires_at": "2027-01-04T22:06:24Z",
+   "requested_at": "2026-12-31T03:45:15Z",
+   "expires_at": "2027-01-05T03:45:15Z",
    "lease_seconds": 432000
   },
   "UCK0Cw8r7yodVE5_7exUf14w": {
    "handle": "03안유진",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:24Z",
-   "expires_at": "2027-01-04T22:06:24Z",
+   "requested_at": "2026-12-31T03:45:15Z",
+   "expires_at": "2027-01-05T03:45:15Z",
    "lease_seconds": 432000
   },
   "UCXmknsMXjobvM1FXN_gvR3A": {
    "handle": "04直井 怜(なおい れい)",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:24Z",
-   "expires_at": "2027-01-04T22:06:24Z",
+   "requested_at": "2026-12-31T03:45:15Z",
+   "expires_at": "2027-01-05T03:45:15Z",
    "lease_seconds": 432000
   },
   "UCbL7odc3PaJ8r0vSab4e4IQ": {
    "handle": "7CLOVER",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:25Z",
-   "expires_at": "2027-01-04T22:06:25Z",
+   "requested_at": "2026-12-31T03:45:16Z",
+   "expires_at": "2027-01-05T03:45:16Z",
    "lease_seconds": 432000
   },
   "UCbMFQIyv7U2wIt7NlIil01g": {
    "handle": "A.K-MusicLiveTV",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:25Z",
-   "expires_at": "2027-01-04T22:06:25Z",
+   "requested_at": "2026-12-31T03:45:16Z",
+   "expires_at": "2027-01-05T03:45:16Z",
    "lease_seconds": 432000
   },
   "UCqpJKjsoW7KjO0srb1JXnSA": {
    "handle": "Asia-TV K-POP Live [Vod]",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:26Z",
-   "expires_at": "2027-01-04T22:06:26Z",
+   "requested_at": "2026-12-31T03:45:16Z",
+   "expires_at": "2027-01-05T03:45:16Z",
    "lease_seconds": 432000
   },
   "UC867DLFVkjshrricN8oI1mg": {
    "handle": "Bliss",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:26Z",
-   "expires_at": "2027-01-04T22:06:26Z",
+   "requested_at": "2026-12-31T03:45:17Z",
+   "expires_at": "2027-01-05T03:45:17Z",
    "lease_seconds": 432000
   },
   "UC18Jkl7X_iAscUgVMKMwK2g": {
    "handle": "CegooK",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:27Z",
-   "expires_at": "2027-01-04T22:06:27Z",
+   "requested_at": "2026-12-31T03:45:17Z",
+   "expires_at": "2027-01-05T03:45:17Z",
    "lease_seconds": 432000
   },
   "UCrTCkJ8377E7JhsMeyLXtKA": {
    "handle": "DaftTaengk",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:27Z",
-   "expires_at": "2027-01-04T22:06:27Z",
+   "requested_at": "2026-12-31T03:45:17Z",
+   "expires_at": "2027-01-05T03:45:17Z",
    "lease_seconds": 432000
   },
   "UCx9YjUK09M6nnlv716yBUeA": {
    "handle": "DukCam",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:28Z",
-   "expires_at": "2027-01-04T22:06:28Z",
+   "requested_at": "2026-12-31T03:45:18Z",
+   "expires_at": "2027-01-05T03:45:18Z",
    "lease_seconds": 432000
   },
   "UCichyuwzuEP2zVd7hdBAX9Q": {
    "handle": "Five",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:28Z",
-   "expires_at": "2027-01-04T22:06:28Z",
+   "requested_at": "2026-12-31T03:45:18Z",
+   "expires_at": "2027-01-05T03:45:18Z",
    "lease_seconds": 432000
   },
   "UC9rD60C54R8ivvN0goM7fcQ": {
    "handle": "FMV MAKER",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:29Z",
-   "expires_at": "2027-01-04T22:06:29Z",
+   "requested_at": "2026-12-31T03:45:18Z",
+   "expires_at": "2027-01-05T03:45:18Z",
    "lease_seconds": 432000
   },
   "UC0XslLO7evHgOJZYO5bkqqw": {
    "handle": "Hyperpink Mashups",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:29Z",
-   "expires_at": "2027-01-04T22:06:29Z",
+   "requested_at": "2026-12-31T03:45:19Z",
+   "expires_at": "2027-01-05T03:45:19Z",
    "lease_seconds": 432000
   },
   "UC5ykfhwt5qbjKmoxhv3KJ6A": {
    "handle": "jaden marko",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:30Z",
-   "expires_at": "2027-01-04T22:06:30Z",
+   "requested_at": "2026-12-31T03:45:19Z",
+   "expires_at": "2027-01-05T03:45:19Z",
    "lease_seconds": 432000
   },
   "UCCMsuMtfZ0Fc_z_x0CA931A": {
    "handle": "Jay Chin",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:30Z",
-   "expires_at": "2027-01-04T22:06:30Z",
+   "requested_at": "2026-12-31T03:45:20Z",
+   "expires_at": "2027-01-05T03:45:20Z",
    "lease_seconds": 432000
   },
   "UClBlo5KXSzYCHpQPAPDV35Q": {
    "handle": "K-ENT PAPA",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:31Z",
-   "expires_at": "2027-01-04T22:06:31Z",
+   "requested_at": "2026-12-31T03:45:20Z",
+   "expires_at": "2027-01-05T03:45:20Z",
    "lease_seconds": 432000
   },
   "UCQLfhv_7w8aa7GDigjxOjVw": {
    "handle": "K-EVER KPOP LIVE [VOD]",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:31Z",
-   "expires_at": "2027-01-04T22:06:31Z",
+   "requested_at": "2026-12-31T03:45:20Z",
+   "expires_at": "2027-01-05T03:45:20Z",
    "lease_seconds": 432000
   },
   "UClnLvs0XHzxqhppH0HZ6Ckw": {
    "handle": "K-PLANET",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:31Z",
-   "expires_at": "2027-01-04T22:06:31Z",
+   "requested_at": "2026-12-31T03:45:21Z",
+   "expires_at": "2027-01-05T03:45:21Z",
    "lease_seconds": 432000
   },
   "UCtHVhLbsDpUX28spXcWV6zg": {
    "handle": "K-POP Issue Pick",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:33Z",
-   "expires_at": "2027-01-04T22:06:33Z",
+   "requested_at": "2026-12-31T03:45:21Z",
+   "expires_at": "2027-01-05T03:45:21Z",
    "lease_seconds": 432000
   },
   "UC70Hwe3nc_0I09_hgrYJsSg": {
    "handle": "K-POP 날것이 좋아",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:33Z",
-   "expires_at": "2027-01-04T22:06:33Z",
+   "requested_at": "2026-12-31T03:45:22Z",
+   "expires_at": "2027-01-05T03:45:22Z",
    "lease_seconds": 432000
   },
   "UC-VOcmfX8oz4ZkSQ_fjR4fg": {
    "handle": "K-POP_idol_Shorts",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:33Z",
-   "expires_at": "2027-01-04T22:06:33Z",
+   "requested_at": "2026-12-31T03:45:22Z",
+   "expires_at": "2027-01-05T03:45:22Z",
    "lease_seconds": 432000
   },
   "UCDnPR2-kGb5oborzQ2nhZoQ": {
    "handle": "kingsley",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:33Z",
-   "expires_at": "2027-01-04T22:06:33Z",
+   "requested_at": "2026-12-31T03:45:23Z",
+   "expires_at": "2027-01-05T03:45:23Z",
    "lease_seconds": 432000
   },
   "UCbY3T1RqE5yhuK9DgO3IKiA": {
    "handle": "Kpop Fact",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:34Z",
-   "expires_at": "2027-01-04T22:06:34Z",
+   "requested_at": "2026-12-31T03:45:24Z",
+   "expires_at": "2027-01-05T03:45:24Z",
    "lease_seconds": 432000
   },
   "UCgVi7-jhY-zEd4b2H7W5j9w": {
    "handle": "KPOP NEWS 01",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:34Z",
-   "expires_at": "2027-01-04T22:06:34Z",
+   "requested_at": "2026-12-31T03:45:24Z",
+   "expires_at": "2027-01-05T03:45:24Z",
    "lease_seconds": 432000
   },
   "UCtnz3BPMsg4-NZJyxXq3soQ": {
    "handle": "KPOPきゅんログ",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:35Z",
-   "expires_at": "2027-01-04T22:06:35Z",
+   "requested_at": "2026-12-31T03:45:24Z",
+   "expires_at": "2027-01-05T03:45:24Z",
    "lease_seconds": 432000
   },
   "UCZ5JIegBoPXBZN4QbdDGBxA": {
    "handle": "KURØMEI",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:35Z",
-   "expires_at": "2027-01-04T22:06:35Z",
+   "requested_at": "2026-12-31T03:45:25Z",
+   "expires_at": "2027-01-05T03:45:25Z",
    "lease_seconds": 432000
   },
   "UCNlGlU1P63p7UjikY_-aagg": {
    "handle": "LeeK Shot",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:36Z",
-   "expires_at": "2027-01-04T22:06:36Z",
+   "requested_at": "2026-12-31T03:45:25Z",
+   "expires_at": "2027-01-05T03:45:25Z",
    "lease_seconds": 432000
   },
   "UCyE9ve6Qf9h_nNE4pIX33Dg": {
    "handle": "LOGMAX 로그맥스",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:36Z",
-   "expires_at": "2027-01-04T22:06:36Z",
+   "requested_at": "2026-12-31T03:45:26Z",
+   "expires_at": "2027-01-05T03:45:26Z",
    "lease_seconds": 432000
   },
   "UCHj7F-Humh_jmi-7e6YcXgg": {
    "handle": "Look at me",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:36Z",
-   "expires_at": "2027-01-04T22:06:36Z",
+   "requested_at": "2026-12-31T03:45:26Z",
+   "expires_at": "2027-01-05T03:45:26Z",
    "lease_seconds": 432000
   },
   "UCo2u1jRa0m7MdmZFe1sk2qQ": {
    "handle": "Luckyyy",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:37Z",
-   "expires_at": "2027-01-04T22:06:37Z",
+   "requested_at": "2026-12-31T03:45:27Z",
+   "expires_at": "2027-01-05T03:45:27Z",
    "lease_seconds": 432000
   },
   "UCP4bVVGczRGMIrFbElHX-aw": {
    "handle": "Luv_yuki",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:37Z",
-   "expires_at": "2027-01-04T22:06:37Z",
+   "requested_at": "2026-12-31T03:45:27Z",
+   "expires_at": "2027-01-05T03:45:27Z",
    "lease_seconds": 432000
   },
   "UC07DsvSupvUdGrqi4GnlLYg": {
    "handle": "LuvBe",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:37Z",
-   "expires_at": "2027-01-04T22:06:37Z",
+   "requested_at": "2026-12-31T03:45:28Z",
+   "expires_at": "2027-01-05T03:45:28Z",
    "lease_seconds": 432000
   },
   "UCQ7OXMxshxGvVzfLQMgHi1Q": {
    "handle": "MAO CLUB 🐶💙",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:38Z",
-   "expires_at": "2027-01-04T22:06:38Z",
+   "requested_at": "2026-12-31T03:45:28Z",
+   "expires_at": "2027-01-05T03:45:28Z",
    "lease_seconds": 432000
   },
   "UCnXMu6sXbtgaDbFzrLsHaIQ": {
    "handle": "MotionHive Dance Studio",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:38Z",
-   "expires_at": "2027-01-04T22:06:38Z",
+   "requested_at": "2026-12-31T03:45:29Z",
+   "expires_at": "2027-01-05T03:45:29Z",
    "lease_seconds": 432000
   },
   "UCfH-9wt91R71FxU9NI-iozw": {
    "handle": "Narrative",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:38Z",
-   "expires_at": "2027-01-04T22:06:38Z",
+   "requested_at": "2026-12-31T03:45:29Z",
+   "expires_at": "2027-01-05T03:45:29Z",
    "lease_seconds": 432000
   },
   "UCfRcTobF1gcUNWYQeVkbxkA": {
    "handle": "ppip",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:39Z",
-   "expires_at": "2027-01-04T22:06:39Z",
+   "requested_at": "2026-12-31T03:45:30Z",
+   "expires_at": "2027-01-05T03:45:30Z",
    "lease_seconds": 432000
   },
   "UCrm2OlN-gI10IkVZyiIZ1VA": {
    "handle": "pupbit",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:40Z",
-   "expires_at": "2027-01-04T22:06:40Z",
+   "requested_at": "2026-12-31T03:45:30Z",
+   "expires_at": "2027-01-05T03:45:30Z",
    "lease_seconds": 432000
   },
   "UCI1UuwBA7mzU2uLBga6AwIA": {
    "handle": "ruda",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:40Z",
-   "expires_at": "2027-01-04T22:06:40Z",
+   "requested_at": "2026-12-31T03:45:31Z",
+   "expires_at": "2027-01-05T03:45:31Z",
    "lease_seconds": 432000
   },
   "UC-RiM1oewCrfs3YqQP2mYNQ": {
    "handle": "Seoul Replay",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:40Z",
-   "expires_at": "2027-01-04T22:06:40Z",
+   "requested_at": "2026-12-31T03:45:31Z",
+   "expires_at": "2027-01-05T03:45:31Z",
    "lease_seconds": 432000
   },
   "UCSO0heneohpo8jml9tLu9bA": {
    "handle": "shiru",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:41Z",
-   "expires_at": "2027-01-04T22:06:41Z",
+   "requested_at": "2026-12-31T03:45:32Z",
+   "expires_at": "2027-01-05T03:45:32Z",
    "lease_seconds": 432000
   },
   "UC_KUu9MdvPEFoCeNFE5FhZQ": {
    "handle": "Shutterbugs 케이팝",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:41Z",
-   "expires_at": "2027-01-04T22:06:41Z",
+   "requested_at": "2026-12-31T03:45:32Z",
+   "expires_at": "2027-01-05T03:45:32Z",
    "lease_seconds": 432000
   },
   "UCVX7FWT4wnHVTpiW_EKhnIw": {
    "handle": "shuyeyo",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:41Z",
-   "expires_at": "2027-01-04T22:06:41Z",
+   "requested_at": "2026-12-31T03:45:33Z",
+   "expires_at": "2027-01-05T03:45:33Z",
    "lease_seconds": 432000
   },
   "UCswveoUJm6wTEAgTPH9R1yA": {
    "handle": "souffle",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:42Z",
-   "expires_at": "2027-01-04T22:06:42Z",
+   "requested_at": "2026-12-31T03:45:33Z",
+   "expires_at": "2027-01-05T03:45:33Z",
    "lease_seconds": 432000
   },
   "UCS7W22-coWXOmlyN97S2pvg": {
    "handle": "Spinel CAM",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:43Z",
-   "expires_at": "2027-01-04T22:06:43Z",
+   "requested_at": "2026-12-31T03:45:34Z",
+   "expires_at": "2027-01-05T03:45:34Z",
    "lease_seconds": 432000
   },
   "UClJDg6SIwcgmZYtXPk5czqA": {
    "handle": "style_mong",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:43Z",
-   "expires_at": "2027-01-04T22:06:43Z",
+   "requested_at": "2026-12-31T03:45:35Z",
+   "expires_at": "2027-01-05T03:45:35Z",
    "lease_seconds": 432000
   },
   "UCTZX_oYDCNGV1_6xKwioO8A": {
    "handle": "supergaga",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:43Z",
-   "expires_at": "2027-01-04T22:06:43Z",
+   "requested_at": "2026-12-31T03:45:35Z",
+   "expires_at": "2027-01-05T03:45:35Z",
    "lease_seconds": 432000
   },
   "UC03QfSvEby-JERBBFm62pgA": {
    "handle": "supergaga",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:44Z",
-   "expires_at": "2027-01-04T22:06:44Z",
+   "requested_at": "2026-12-31T03:45:36Z",
+   "expires_at": "2027-01-05T03:45:36Z",
    "lease_seconds": 432000
   },
   "UCvMJY5Qb3qYgu8CvGv6FNCg": {
    "handle": "tanunetoka",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:44Z",
-   "expires_at": "2027-01-04T22:06:44Z",
+   "requested_at": "2026-12-31T03:45:36Z",
+   "expires_at": "2027-01-05T03:45:36Z",
    "lease_seconds": 432000
   },
   "UCBDbcPJ--aO-r4qXcgoxlaw": {
    "handle": "TCKKPOP",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:45Z",
-   "expires_at": "2027-01-04T22:06:45Z",
+   "requested_at": "2026-12-31T03:45:37Z",
+   "expires_at": "2027-01-05T03:45:37Z",
    "lease_seconds": 432000
   },
   "UC9rrq-HDlr2gXXsa5ZTM6Ww": {
    "handle": "tetora",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:45Z",
-   "expires_at": "2027-01-04T22:06:45Z",
+   "requested_at": "2026-12-31T03:45:37Z",
+   "expires_at": "2027-01-05T03:45:37Z",
    "lease_seconds": 432000
   },
   "UCe6CdwJAqg7JqYIpos4ZsiA": {
    "handle": "THE IDOL × Nikon",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:45Z",
-   "expires_at": "2027-01-04T22:06:45Z",
+   "requested_at": "2026-12-31T03:45:38Z",
+   "expires_at": "2027-01-05T03:45:38Z",
    "lease_seconds": 432000
   },
   "UCR7p6WnRbXyTspAnBYs9Pcg": {
    "handle": "TWOBINPAPA",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:46Z",
-   "expires_at": "2027-01-04T22:06:46Z",
+   "requested_at": "2026-12-31T03:45:38Z",
+   "expires_at": "2027-01-05T03:45:38Z",
    "lease_seconds": 432000
   },
   "UCyxBHb85tVar1n3VzHjtJBg": {
    "handle": "VZ FANCAM",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:46Z",
-   "expires_at": "2027-01-04T22:06:46Z",
+   "requested_at": "2026-12-31T03:45:39Z",
+   "expires_at": "2027-01-05T03:45:39Z",
    "lease_seconds": 432000
   },
   "UCIugMQ2P0wNR5T99u1uaM3Q": {
    "handle": "want",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:48Z",
-   "expires_at": "2027-01-04T22:06:48Z",
+   "requested_at": "2026-12-31T03:45:39Z",
+   "expires_at": "2027-01-05T03:45:39Z",
    "lease_seconds": 432000
   },
   "UCyfZ0PkJb_su9qT24ql5y1A": {
    "handle": "WY",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:48Z",
-   "expires_at": "2027-01-04T22:06:48Z",
+   "requested_at": "2026-12-31T03:45:39Z",
+   "expires_at": "2027-01-05T03:45:39Z",
    "lease_seconds": 432000
   },
   "UCIxkoptbMs72N2b6kzzZR9w": {
    "handle": "ZCAM",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:49Z",
-   "expires_at": "2027-01-04T22:06:49Z",
+   "requested_at": "2026-12-31T03:45:40Z",
+   "expires_at": "2027-01-05T03:45:40Z",
    "lease_seconds": 432000
   },
   "UCEtFtVe0tXSAPlEZHWySIWQ": {
    "handle": "​K-FOCUS 케이포커스 | 아이돌 직캠",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:49Z",
-   "expires_at": "2027-01-04T22:06:49Z",
+   "requested_at": "2026-12-31T03:45:40Z",
+   "expires_at": "2027-01-05T03:45:40Z",
    "lease_seconds": 432000
   },
   "UCETm01IW6LGjyAZt02qGG4Q": {
    "handle": "推しカット",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:50Z",
-   "expires_at": "2027-01-04T22:06:50Z",
+   "requested_at": "2026-12-31T03:45:41Z",
+   "expires_at": "2027-01-05T03:45:41Z",
    "lease_seconds": 432000
   },
   "UC5_2fynXBhMjL3IFcierQbQ": {
    "handle": "日テレNEWSカルチャー【公式】",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:50Z",
-   "expires_at": "2027-01-04T22:06:50Z",
+   "requested_at": "2026-12-31T03:45:41Z",
+   "expires_at": "2027-01-05T03:45:41Z",
    "lease_seconds": 432000
   },
   "UCNudC2C7RuymoUJ37fE-pag": {
    "handle": "걸그룹갤러리",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:51Z",
-   "expires_at": "2027-01-04T22:06:51Z",
+   "requested_at": "2026-12-31T03:45:41Z",
+   "expires_at": "2027-01-05T03:45:41Z",
    "lease_seconds": 432000
   },
   "UCIlhESAyTLC7dV7-0qdNr_w": {
    "handle": "길몽 GILMONG",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:51Z",
-   "expires_at": "2027-01-04T22:06:51Z",
+   "requested_at": "2026-12-31T03:45:42Z",
+   "expires_at": "2027-01-05T03:45:42Z",
    "lease_seconds": 432000
   },
   "UC0ArnJjIgp4_zbIR4oBVpZQ": {
    "handle": "달고나CAM",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:52Z",
-   "expires_at": "2027-01-04T22:06:52Z",
+   "requested_at": "2026-12-31T03:45:42Z",
+   "expires_at": "2027-01-05T03:45:42Z",
    "lease_seconds": 432000
   },
   "UCp9rPs8ost-Mlq9s1p-z9cw": {
    "handle": "덕ing",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:52Z",
-   "expires_at": "2027-01-04T22:06:52Z",
+   "requested_at": "2026-12-31T03:45:43Z",
+   "expires_at": "2027-01-05T03:45:43Z",
    "lease_seconds": 432000
   },
   "UCX5EYpJt-cJWTpU2yXbDdAA": {
    "handle": "도리",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:53Z",
-   "expires_at": "2027-01-04T22:06:53Z",
+   "requested_at": "2026-12-31T03:45:43Z",
+   "expires_at": "2027-01-05T03:45:43Z",
    "lease_seconds": 432000
   },
   "UCGzslUFoXuA6DmXznkPX0Tg": {
    "handle": "디테일",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:53Z",
-   "expires_at": "2027-01-04T22:06:53Z",
+   "requested_at": "2026-12-31T03:45:44Z",
+   "expires_at": "2027-01-05T03:45:44Z",
    "lease_seconds": 432000
   },
   "UCquUvk68G-0CZGxvGeOrCDA": {
    "handle": "러브줍",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:54Z",
-   "expires_at": "2027-01-04T22:06:54Z",
+   "requested_at": "2026-12-31T03:45:45Z",
+   "expires_at": "2027-01-05T03:45:45Z",
    "lease_seconds": 432000
   },
   "UCpx3fNVMdhbGzx2IwGNAZfQ": {
    "handle": "럭키원영",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:54Z",
-   "expires_at": "2027-01-04T22:06:54Z",
+   "requested_at": "2026-12-31T03:45:45Z",
+   "expires_at": "2027-01-05T03:45:45Z",
    "lease_seconds": 432000
   },
   "UC7zafKURHcYmMbV77-5Dk-A": {
    "handle": "마이돌",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:56Z",
-   "expires_at": "2027-01-04T22:06:56Z",
+   "requested_at": "2026-12-31T03:45:46Z",
+   "expires_at": "2027-01-05T03:45:46Z",
    "lease_seconds": 432000
   },
   "UCf5WKpIBAdxHYIlwzIKWvUw": {
    "handle": "무슨 말이 필요해",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:56Z",
-   "expires_at": "2027-01-04T22:06:56Z",
+   "requested_at": "2026-12-31T03:45:46Z",
+   "expires_at": "2027-01-05T03:45:46Z",
    "lease_seconds": 432000
   },
   "UCEyoocHIYHyZsR7v8IwSgmg": {
    "handle": "보고놀랩",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:57Z",
-   "expires_at": "2027-01-04T22:06:57Z",
+   "requested_at": "2026-12-31T03:45:46Z",
+   "expires_at": "2027-01-05T03:45:46Z",
    "lease_seconds": 432000
   },
   "UCTORxLkxhENk8fO1izDmpgw": {
    "handle": "비하인드 BEHIND",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:58Z",
-   "expires_at": "2027-01-04T22:06:58Z",
+   "requested_at": "2026-12-31T03:45:47Z",
+   "expires_at": "2027-01-05T03:45:47Z",
    "lease_seconds": 432000
   },
   "UCG_ybyFrrssSL8zDvI0L7MA": {
    "handle": "셀럽모드",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:59Z",
-   "expires_at": "2027-01-04T22:06:59Z",
+   "requested_at": "2026-12-31T03:45:48Z",
+   "expires_at": "2027-01-05T03:45:48Z",
    "lease_seconds": 432000
   },
   "UC8cS_1Z7tpPAqaEl_nxgkEw": {
    "handle": "숏캐리",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:06:59Z",
-   "expires_at": "2027-01-04T22:06:59Z",
+   "requested_at": "2026-12-31T03:45:48Z",
+   "expires_at": "2027-01-05T03:45:48Z",
    "lease_seconds": 432000
   },
   "UCykMY1lRa9UMEc_ZWKFbnZQ": {
    "handle": "스타 브리핑 TV",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:00Z",
-   "expires_at": "2027-01-04T22:07:00Z",
+   "requested_at": "2026-12-31T03:45:49Z",
+   "expires_at": "2027-01-05T03:45:49Z",
    "lease_seconds": 432000
   },
   "UCVZkOLFqz9-dGfJRp-6LWAA": {
    "handle": "아이브리브",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:00Z",
-   "expires_at": "2027-01-04T22:07:00Z",
+   "requested_at": "2026-12-31T03:45:49Z",
+   "expires_at": "2027-01-05T03:45:49Z",
    "lease_seconds": 432000
   },
   "UC0HmHpWW5U16ueQkP5NMewg": {
    "handle": "아이브모음",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:00Z",
-   "expires_at": "2027-01-04T22:07:00Z",
+   "requested_at": "2026-12-31T03:45:49Z",
+   "expires_at": "2027-01-05T03:45:49Z",
    "lease_seconds": 432000
   },
   "UCCt4rfnA8_ilcBvWxJI2J-Q": {
    "handle": "아이브시간 IVETIME",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:01Z",
-   "expires_at": "2027-01-04T22:07:01Z",
+   "requested_at": "2026-12-31T03:45:49Z",
+   "expires_at": "2027-01-05T03:45:49Z",
    "lease_seconds": 432000
   },
   "UC0JA2LOrXdX125N8_v2aACA": {
    "handle": "아이브시절",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:01Z",
-   "expires_at": "2027-01-04T22:07:01Z",
+   "requested_at": "2026-12-31T03:45:50Z",
+   "expires_at": "2027-01-05T03:45:50Z",
    "lease_seconds": 432000
   },
   "UCK0CA_RZ-OyaHr1xxj8s90g": {
    "handle": "아이브아카이브",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:01Z",
-   "expires_at": "2027-01-04T22:07:01Z",
+   "requested_at": "2026-12-31T03:45:50Z",
+   "expires_at": "2027-01-05T03:45:50Z",
    "lease_seconds": 432000
   },
   "UCAbOxNPMRljia_1ZSFeqgxA": {
    "handle": "아이브와덕질",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:02Z",
-   "expires_at": "2027-01-04T22:07:02Z",
+   "requested_at": "2026-12-31T03:45:51Z",
+   "expires_at": "2027-01-05T03:45:51Z",
    "lease_seconds": 432000
   },
   "UCkVpvSYSvf5RO1OtwWFz8XA": {
    "handle": "언제나리즈",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:03Z",
-   "expires_at": "2027-01-04T22:07:03Z",
+   "requested_at": "2026-12-31T03:45:51Z",
+   "expires_at": "2027-01-05T03:45:51Z",
    "lease_seconds": 432000
   },
   "UCbhQRYs39PO_5-xl7meSikg": {
    "handle": "엔믹스기특해",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:03Z",
-   "expires_at": "2027-01-04T22:07:03Z",
+   "requested_at": "2026-12-31T03:45:51Z",
+   "expires_at": "2027-01-05T03:45:51Z",
    "lease_seconds": 432000
   },
   "UCqWODQ1f8fNv8N3ViP3HuaQ": {
    "handle": "이슈[ISSUE]",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:04Z",
-   "expires_at": "2027-01-04T22:07:04Z",
+   "requested_at": "2026-12-31T03:45:52Z",
+   "expires_at": "2027-01-05T03:45:52Z",
    "lease_seconds": 432000
   },
   "UCnM2Lw5lOxiKDBx-kOH8sdQ": {
    "handle": "이슈쟁이쿄쿄",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:04Z",
-   "expires_at": "2027-01-04T22:07:04Z",
+   "requested_at": "2026-12-31T03:45:52Z",
+   "expires_at": "2027-01-05T03:45:52Z",
    "lease_seconds": 432000
   },
   "UCm1_ZM5ktuewSvpG8gy-CLA": {
    "handle": "장면도둑",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:05Z",
-   "expires_at": "2027-01-04T22:07:05Z",
+   "requested_at": "2026-12-31T03:45:53Z",
+   "expires_at": "2027-01-05T03:45:53Z",
    "lease_seconds": 432000
   },
   "UCwkMWZJpL3PRhD2Su1j0aww": {
    "handle": "쭌자카 버스킹 채널",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:05Z",
-   "expires_at": "2027-01-04T22:07:05Z",
+   "requested_at": "2026-12-31T03:45:53Z",
+   "expires_at": "2027-01-05T03:45:53Z",
    "lease_seconds": 432000
   },
   "UCm8IooQv-zQwqDX36xP4g9A": {
    "handle": "최애아카이브",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:06Z",
-   "expires_at": "2027-01-04T22:07:06Z",
+   "requested_at": "2026-12-31T03:45:53Z",
+   "expires_at": "2027-01-05T03:45:53Z",
    "lease_seconds": 432000
   },
   "UCw-X1fJGZbC_YjLwmM9ZYfw": {
    "handle": "치즈냥이리즈시절",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:06Z",
-   "expires_at": "2027-01-04T22:07:06Z",
+   "requested_at": "2026-12-31T03:45:54Z",
+   "expires_at": "2027-01-05T03:45:54Z",
    "lease_seconds": 432000
   },
   "UCIOhii4nM9QNS3PGTYk8u0Q": {
    "handle": "케이돌프리즘 K-idol Prism",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:06Z",
-   "expires_at": "2027-01-04T22:07:06Z",
+   "requested_at": "2026-12-31T03:45:54Z",
+   "expires_at": "2027-01-05T03:45:54Z",
    "lease_seconds": 432000
   },
   "UCX9lWpWQ0I3Gbkk08D4a2qg": {
    "handle": "팝트포밍 poptforming",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:06Z",
-   "expires_at": "2027-01-04T22:07:06Z",
+   "requested_at": "2026-12-31T03:45:55Z",
+   "expires_at": "2027-01-05T03:45:55Z",
    "lease_seconds": 432000
   },
   "UC_tKE9YhSfnZjP8yPIVLF6Q": {
    "handle": "하츄몽",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:07Z",
-   "expires_at": "2027-01-04T22:07:07Z",
+   "requested_at": "2026-12-31T03:45:55Z",
+   "expires_at": "2027-01-05T03:45:55Z",
    "lease_seconds": 432000
   },
   "UCqWE8kQQRTn1fzRqebFxt6w": {
    "handle": "허니라이언",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:07Z",
-   "expires_at": "2027-01-04T22:07:07Z",
+   "requested_at": "2026-12-31T03:45:56Z",
+   "expires_at": "2027-01-05T03:45:56Z",
    "lease_seconds": 432000
   },
   "UC6mx8vHGBawpyPy0t1O79Yw": {
    "handle": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
    "status": "subscribed",
    "mode": "subscribe",
-   "requested_at": "2026-12-30T22:07:07Z",
-   "expires_at": "2027-01-04T22:07:07Z",
+   "requested_at": "2026-12-31T03:45:57Z",
+   "expires_at": "2027-01-05T03:45:57Z",
    "lease_seconds": 432000
   }
  }
