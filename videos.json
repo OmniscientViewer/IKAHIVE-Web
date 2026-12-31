@@ -1,5 +1,31 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "270101 2027💗 || 리즈 Berriz Live",
+    "description": "#ive #아이브 #liz #리즈 #berriz #live \n@IVEstarship",
+    "description_hashtags": [
+      "#ive",
+      "#아이브",
+      "#liz",
+      "#리즈",
+      "#berriz",
+      "#live"
+    ],
+    "member": "리즈",
+    "group": "IVE",
+    "group_live": false,
+    "video_id": "aExoyYrugSk",
+    "duration": 795,
+    "thumbnail_url": "https://i.ytimg.com/vi/aExoyYrugSk/hqdefault.jpg",
+    "channel": "전지적시청자의시점",
+    "channel_id": "UCrc2h8rVQ8reval5l8bYzcw",
+    "source_kind": "official",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
+    "published_at": "2027-01-01"
+  },
+  {
     "date": "2026-12-29",
     "title": "261229 올해도 끝나간당 || 키야 Berriz Live",
     "description": "#kiiikiii #키키 #kya #키야 #berriz #live \n@KiiiKiii_starship",
@@ -22,7 +48,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-29"
   },
   {
@@ -48,7 +74,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-28"
   },
   {
@@ -78,7 +104,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-27"
   },
   {
@@ -106,7 +132,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-26"
   },
   {
@@ -136,7 +162,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-24"
   },
   {
@@ -166,7 +192,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-24"
   },
   {
@@ -196,7 +222,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-24"
   },
   {
@@ -226,7 +252,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-17"
   },
   {
@@ -257,7 +283,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-01"
   },
   {
@@ -284,7 +310,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-24"
   },
   {
@@ -311,7 +337,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-29"
   },
   {
@@ -342,7 +368,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-31"
   },
   {
@@ -369,7 +395,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-27"
   },
   {
@@ -397,7 +423,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-21"
   },
   {
@@ -424,7 +450,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-10"
   },
   {
@@ -451,7 +477,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-19"
   },
   {
@@ -478,7 +504,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-30"
   },
   {
@@ -505,7 +531,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-15"
   },
   {
@@ -532,7 +558,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-01"
   },
   {
@@ -559,7 +585,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-24"
   },
   {
@@ -588,7 +614,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-23"
   },
   {
@@ -615,7 +641,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-23"
   },
   {
@@ -642,7 +668,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-04-01"
   },
   {
@@ -669,7 +695,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-03-16"
   },
   {
@@ -697,7 +723,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-15"
   },
   {
@@ -725,7 +751,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-15"
   },
   {
@@ -752,7 +778,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-27"
   },
   {
@@ -783,7 +809,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-21"
   },
   {
@@ -810,7 +836,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-11"
   },
   {
@@ -837,7 +863,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-06"
   },
   {
@@ -864,7 +890,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-04"
   },
   {
@@ -895,7 +921,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-03"
   },
   {
@@ -922,7 +948,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-01-24"
   },
   {
@@ -949,7 +975,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-31"
   },
   {
@@ -976,7 +1002,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-26"
   },
   {
@@ -1003,7 +1029,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-20"
   },
   {
@@ -1030,7 +1056,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-23"
   },
   {
@@ -1059,7 +1085,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-20"
   },
   {
@@ -1088,7 +1114,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-26"
   },
   {
@@ -1117,7 +1143,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-09"
   },
   {
@@ -1152,7 +1178,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-11"
   },
   {
@@ -1179,7 +1205,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-27"
   },
   {
@@ -1208,7 +1234,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-26"
   },
   {
@@ -1239,7 +1265,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-06"
   },
   {
@@ -1266,7 +1292,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-04"
   },
   {
@@ -1292,7 +1318,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-13"
   },
   {
@@ -1318,7 +1344,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-13"
   },
   {
@@ -1345,7 +1371,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-07-05"
   },
   {
@@ -1386,7 +1412,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-01"
   },
   {
@@ -1413,7 +1439,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-06-28"
   },
   {
@@ -1440,7 +1466,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-11-30"
   },
   {
@@ -1473,7 +1499,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-06-24"
   },
   {
@@ -1500,7 +1526,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-11-11"
   },
   {
@@ -1529,7 +1555,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-06-07"
   },
   {
@@ -1556,7 +1582,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-10-25"
   },
   {
@@ -1583,7 +1609,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-10-11"
   },
   {
@@ -1614,7 +1640,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-29"
   },
   {
@@ -1641,7 +1667,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-10-19"
   },
   {
@@ -1670,7 +1696,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-23"
   },
   {
@@ -1701,7 +1727,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-14"
   },
   {
@@ -1728,7 +1754,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-10-01"
   },
   {
@@ -1757,7 +1783,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-04-12"
   },
   {
@@ -1788,7 +1814,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-05-03"
   },
   {
@@ -1821,7 +1847,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-04-11"
   },
   {
@@ -1848,7 +1874,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-21"
   },
   {
@@ -1875,7 +1901,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-10"
   },
   {
@@ -1902,7 +1928,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-07"
   },
   {
@@ -1933,7 +1959,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-04-10"
   },
   {
@@ -1968,7 +1994,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-04-02"
   },
   {
@@ -1997,7 +2023,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-03-12"
   },
   {
@@ -2024,7 +2050,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-04"
   },
   {
@@ -2053,7 +2079,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-04"
   },
   {
@@ -2090,7 +2116,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-25"
   },
   {
@@ -2132,7 +2158,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-24"
   },
   {
@@ -2161,7 +2187,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-15"
   },
   {
@@ -2188,7 +2214,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-22"
   },
   {
@@ -2215,7 +2241,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-13"
   },
   {
@@ -2242,7 +2268,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-12"
   },
   {
@@ -2277,7 +2303,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-02-07"
   },
   {
@@ -2304,7 +2330,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-12"
   },
   {
@@ -2333,7 +2359,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-27"
   },
   {
@@ -2359,7 +2385,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-08"
   },
   {
@@ -2390,7 +2416,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-18"
   },
   {
@@ -2417,7 +2443,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-29"
   },
   {
@@ -2446,7 +2472,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-12-13"
   },
   {
@@ -2473,7 +2499,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-28"
   },
   {
@@ -2500,7 +2526,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-26"
   },
   {
@@ -2531,7 +2557,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-11-13"
   },
   {
@@ -2560,7 +2586,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-11-12"
   },
   {
@@ -2587,7 +2613,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-21"
   },
   {
@@ -2613,7 +2639,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-09"
   },
   {
@@ -2644,7 +2670,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-10-29"
   },
   {
@@ -2679,7 +2705,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-11-04"
   },
   {
@@ -2710,7 +2736,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-21"
   },
   {
@@ -2737,7 +2763,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-12"
   },
   {
@@ -2763,7 +2789,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-08"
   },
   {
@@ -2791,7 +2817,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-10-09"
   },
   {
@@ -2818,7 +2844,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-11"
   },
   {
@@ -2849,7 +2875,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-17"
   },
   {
@@ -2876,7 +2902,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-08"
   },
   {
@@ -2905,7 +2931,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-05"
   },
   {
@@ -2940,7 +2966,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-09-04"
   },
   {
@@ -2967,7 +2993,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-07-04"
   },
   {
@@ -2994,7 +3020,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-29"
   },
   {
@@ -3023,7 +3049,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-12"
   },
   {
@@ -3050,7 +3076,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-21"
   },
   {
@@ -3085,7 +3111,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-08-05"
   },
   {
@@ -3112,7 +3138,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-20"
   },
   {
@@ -3147,7 +3173,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-04"
   },
   {
@@ -3184,7 +3210,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-16"
   },
   {
@@ -3219,7 +3245,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-01"
   },
   {
@@ -3246,7 +3272,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-14"
   },
   {
@@ -3277,7 +3303,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-05-14"
   },
   {
@@ -3304,7 +3330,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-13"
   },
   {
@@ -3335,7 +3361,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-04-10"
   },
   {
@@ -3362,7 +3388,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-08"
   },
   {
@@ -3389,7 +3415,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-06-04"
   },
   {
@@ -3424,7 +3450,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2025-04-07"
   },
   {
@@ -3450,7 +3476,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-12-03"
   },
   {
@@ -3476,7 +3502,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-30"
   },
   {
@@ -3502,7 +3528,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-29"
   },
   {
@@ -3528,7 +3554,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-29"
   },
   {
@@ -3554,7 +3580,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-29"
   },
   {
@@ -3580,7 +3606,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-28"
   },
   {
@@ -3606,7 +3632,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-26"
   },
   {
@@ -3632,7 +3658,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-24"
   },
   {
@@ -3658,7 +3684,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-24"
   },
   {
@@ -3688,7 +3714,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-21"
   },
   {
@@ -3714,7 +3740,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-17"
   },
   {
@@ -3745,7 +3771,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-15"
   },
   {
@@ -3774,7 +3800,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-14"
   },
   {
@@ -3809,7 +3835,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-08"
   },
   {
@@ -3835,7 +3861,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-05"
   },
   {
@@ -3861,7 +3887,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-02"
   },
   {
@@ -3887,7 +3913,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-02"
   },
   {
@@ -3913,7 +3939,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-11-01"
   },
   {
@@ -3947,7 +3973,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-30"
   },
   {
@@ -3973,7 +3999,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-27"
   },
   {
@@ -4007,7 +4033,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-25"
   },
   {
@@ -4035,7 +4061,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-24"
   },
   {
@@ -4061,7 +4087,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-22"
   },
   {
@@ -4087,7 +4113,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-22"
   },
   {
@@ -4115,7 +4141,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-17"
   },
   {
@@ -4143,7 +4169,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-11"
   },
   {
@@ -4173,7 +4199,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-10"
   },
   {
@@ -4199,7 +4225,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-09"
   },
   {
@@ -4225,7 +4251,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-08"
   },
   {
@@ -4253,7 +4279,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-10-03"
   },
   {
@@ -4279,7 +4305,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-29"
   },
   {
@@ -4307,7 +4333,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-25"
   },
   {
@@ -4333,7 +4359,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-25"
   },
   {
@@ -4359,7 +4385,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-24"
   },
   {
@@ -4387,7 +4413,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-21"
   },
   {
@@ -4413,7 +4439,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-21"
   },
   {
@@ -4439,7 +4465,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-20"
   },
   {
@@ -4467,7 +4493,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-17"
   },
   {
@@ -4493,7 +4519,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-11"
   },
   {
@@ -4519,7 +4545,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-09"
   },
   {
@@ -4553,7 +4579,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-06"
   },
   {
@@ -4581,7 +4607,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-31"
   },
   {
@@ -4607,7 +4633,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-19"
   },
   {
@@ -4633,7 +4659,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-08-17"
   },
   {
@@ -4659,7 +4685,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-02"
   },
   {
@@ -4687,7 +4713,7 @@
     "source_kind": "official",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-29T19:47:48Z",
+    "duration_verified_at": "2026-12-31T17:41:34Z",
     "published_at": "2026-09-05"
   }
 ]
