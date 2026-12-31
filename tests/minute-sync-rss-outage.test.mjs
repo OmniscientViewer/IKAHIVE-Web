@@ -10,7 +10,7 @@ const root = path.resolve(import.meta.dirname, '..');
 // The tick is driven through stand-in commands: `python` answers as the RSS and
 // API lanes do during an outage, `git` records what the tick tried to publish,
 // and `sleep` returns at once so the five ticks do not take five minutes.
-function sandbox({ watchExit, fallbackExit, rssOk }) {
+function sandbox({ watchExit, fallbackExit, rssOk, fallbackSummary }) {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'rss-outage-'));
   const bin = path.join(dir, 'bin');
   mkdirSync(bin);
@@ -22,11 +22,12 @@ function sandbox({ watchExit, fallbackExit, rssOk }) {
   writeFileSync(calls, '');
   writeFileSync(gitCalls, '');
 
+  const summary = fallbackSummary ?? `{"fallback":"${rssOk ? 'covered' : 'partial'}","channels":${rssOk},"rss_ok":${rssOk},"uncovered":${rssOk ? 0 : 2},"units_used":${rssOk},"added":0,"rss_status":"down"}`;
   const python = `#!/usr/bin/env bash
 echo "$*" >> ${calls}
 case "$*" in
   *watch_youtube.py*) echo "rss failed: @IVEstarship HTTP Error 503: Service Unavailable"; exit ${watchExit} ;;
-  *rss_fallback.py*) echo '{"rss_ok": ${rssOk}, "rss_failed": 1, "rss_deferred": 0, "rss_status": "down"}'; exit ${fallbackExit} ;;
+  *rss_fallback.py*) echo '${summary}'; exit ${fallbackExit} ;;
 esac
 exit 0
 `;
@@ -79,6 +80,20 @@ test('a tick the API lane cannot cover still fails and says so', () => {
   assert.notEqual(run.result.status, 0);
   assert.match(run.result.stdout + run.result.stderr, /::error::RSS fallback left channels unmeasured/);
   assert.match(run.summary, /rss_partial=1 api_covered=0/);
+});
+
+test('a tick the rate-limited API lane is not due for warns instead of failing', () => {
+  const run = runTick({
+    watchExit: 1,
+    fallbackExit: 0,
+    rssOk: 0,
+    fallbackSummary: '{"skipped":"interval","rss_status":"down","rss_ok":0}',
+  });
+  assert.equal(run.result.status, 0, run.result.stderr);
+  assert.doesNotMatch(run.result.stdout + run.result.stderr, /::error::RSS fallback/);
+  assert.match(run.result.stdout + run.result.stderr, /::warning::RSS unavailable; the API lane is not due yet/);
+  assert.match(run.summary, /rss_partial=1 api_covered=0 api_lane=not-due/);
+  assert.match(run.git, /^commit /m);
 });
 
 test('healthy feeds record no partial status', () => {

@@ -92,7 +92,7 @@ def run(
     cursor = load_json(cursor_path, {})
     ready, reason = due(state, min_interval, now, cursor.get("rss_fallback_at"))
     if not ready:
-        return 0, {"skipped": reason, "rss_status": state.get("status")}
+        return 0, {"skipped": reason, "rss_status": state.get("status"), "rss_ok": 0}
 
     handles = handles_of(state)
     key = api_key()
@@ -129,6 +129,9 @@ def run(
     summary = {
         "fallback": result["status"],
         "channels": len(covered),
+        # minute-sync.sh reads rss_ok to tell a tick that covered channels from
+        # one that left them unmeasured.
+        "rss_ok": len(covered),
         "uncovered": len(uncovered),
         "units_used": client.used,
         "added": added,
