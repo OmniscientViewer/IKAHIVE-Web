@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-31T14:00:51Z",
-  "checked": 1798725651571,
+  "generated_at": "2026-12-31T14:55:08Z",
+  "checked": 1798728908823,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,7 +9,7 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "Mi6sKgLpVGI8Jzl9UnZEdsJsc_Y",
+      "etag": "1tCszBOXEu2t-Uh-66KTENbacIA",
       "id": "7Sly_RPEJHU",
       "snippet": {
         "publishedAt": "2026-12-29T09:08:58Z",
@@ -129,13 +129,13 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-31T13:45:25Z",
         "scheduledStartTime": "2026-12-31T14:00:00Z",
-        "concurrentViewers": "2683",
+        "concurrentViewers": "20868",
         "activeLiveChatId": "Cg0KCzdTbHlfUlBFSkhVKicKGFVDZUxQbTl5SF9hX1FIOG42NDQ1Ry1PdxILN1NseV9SUEVKSFU"
       }
     },
     {
       "kind": "youtube#video",
-      "etag": "8jLt0Fdd5WABIPH_9WB9ktXWMfc",
+      "etag": "wZfz3pI5C64vONtWHESaXe_fvxg",
       "id": "PmZhYRTurjw",
       "snippet": {
         "publishedAt": "2026-12-22T07:28:31Z",
@@ -232,42 +232,42 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-31T13:59:28Z",
         "scheduledStartTime": "2026-12-31T14:00:00Z",
-        "concurrentViewers": "308",
+        "concurrentViewers": "5134",
         "activeLiveChatId": "Cg0KC1BtWmhZUlR1cmp3KicKGFVDUXJ2ekdIRmtOa1ZCbHFxZTQ2a3VZURILUG1aaFlSVHVyanc"
       }
     },
     {
       "kind": "youtube#video",
-      "etag": "ADfbovPxhKTS8o_XBVDyJcCDDz0",
-      "id": "RAgGVDiTqsI",
+      "etag": "tHon1C5IHooQ5gzaNLptGclzac8",
+      "id": "9X4dq7ReuoI",
       "snippet": {
-        "publishedAt": "2026-12-31T13:33:09Z",
+        "publishedAt": "2026-12-31T14:05:39Z",
         "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "Saksi Livestream: December 31, 2026",
-        "description": "Saksi is one of GMA Network’s nightly newscasts, anchored by Pia Arcangel. It airs on GMA-7 Mondays to Fridays at 10:20 PM (PHL Time). For more videos from Saksi, visit http://www.gmanews.tv/saksi\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+        "title": "State of the Nation Livestream: December 31, 2026",
+        "description": "State of the Nation is a nightly newscast anchored by Atom Araullo. It airs Mondays to Fridays at 11:05 PM (PHL Time) on GTV. For more videos from State of the Nation, visit http://www.gmanews.tv/stateofthenation.\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
         "thumbnails": {
           "default": {
-            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/default.jpg?v=6b365dd4",
+            "url": "https://i.ytimg.com/vi/9X4dq7ReuoI/default.jpg?v=6b366133",
             "width": 120,
             "height": 90
           },
           "medium": {
-            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/mqdefault.jpg?v=6b365dd4",
+            "url": "https://i.ytimg.com/vi/9X4dq7ReuoI/mqdefault.jpg?v=6b366133",
             "width": 320,
             "height": 180
           },
           "high": {
-            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/hqdefault.jpg?v=6b365dd4",
+            "url": "https://i.ytimg.com/vi/9X4dq7ReuoI/hqdefault.jpg?v=6b366133",
             "width": 480,
             "height": 360
           },
           "standard": {
-            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/sddefault.jpg?v=6b365dd4",
+            "url": "https://i.ytimg.com/vi/9X4dq7ReuoI/sddefault.jpg?v=6b366133",
             "width": 640,
             "height": 480
           },
           "maxres": {
-            "url": "https://i.ytimg.com/vi/RAgGVDiTqsI/maxresdefault.jpg?v=6b365dd4",
+            "url": "https://i.ytimg.com/vi/9X4dq7ReuoI/maxresdefault.jpg?v=6b366133",
             "width": 1280,
             "height": 720
           }
@@ -275,32 +275,39 @@
         "channelTitle": "GMA News",
         "tags": [
           "Breaking News",
-          "GMA Network",
           "GMA News",
           "GMA News today",
-          "GMA Saksi",
-          "GMA Saksi live",
+          "GMA SONA",
+          "GMA SONA live",
           "News",
           "Philippines News",
-          "Saksi live today",
-          "Saksi today",
-          "format: live",
+          "SONA live today",
+          "State of the Nation live today",
+          "State of the Nation today",
           "genre: Breaking News",
-          "genre: Newscast",
           "latest news today",
-          "person: Arnold Clavio",
+          "person: Atom Araullo",
           "person: Pia Arcangel",
-          "series: Saksi",
-          "topic: interview",
-          "topic: report",
-          "vertical: news"
+          "series: State of the Nation",
+          "gendermale",
+          "lotto result today",
+          "lotto result",
+          "sara duterte impeachment",
+          "impeachment sara duterte",
+          "trial",
+          "pax silica",
+          "bong revilla",
+          "leandro leviste",
+          "loren legarda",
+          "GMA News live today",
+          "News today"
         ],
         "categoryId": "25",
         "liveBroadcastContent": "live",
         "defaultLanguage": "en",
         "localized": {
-          "title": "Saksi Livestream: December 31, 2026",
-          "description": "Saksi is one of GMA Network’s nightly newscasts, anchored by Pia Arcangel. It airs on GMA-7 Mondays to Fridays at 10:20 PM (PHL Time). For more videos from Saksi, visit http://www.gmanews.tv/saksi\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+          "title": "State of the Nation Livestream: December 31, 2026",
+          "description": "State of the Nation is a nightly newscast anchored by Atom Araullo. It airs Mondays to Fridays at 11:05 PM (PHL Time) on GTV. For more videos from State of the Nation, visit http://www.gmanews.tv/stateofthenation.\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
         },
         "defaultAudioLanguage": "en-US"
       },
@@ -322,101 +329,95 @@
         "madeForKids": false
       },
       "liveStreamingDetails": {
-        "actualStartTime": "2026-12-31T13:43:52Z",
-        "scheduledStartTime": "2026-12-31T13:33:08Z",
-        "concurrentViewers": "188",
-        "activeLiveChatId": "Cg0KC1JBZ0dWRGlUcXNJKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILUkFnR1ZEaVRxc0k"
+        "actualStartTime": "2026-12-31T14:46:35Z",
+        "scheduledStartTime": "2026-12-31T15:05:00Z",
+        "concurrentViewers": "97",
+        "activeLiveChatId": "Cg0KCzlYNGRxN1JldW9JKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILOVg0ZHE3UmV1b0k"
       }
     },
     {
       "kind": "youtube#video",
-      "etag": "Qc4_uk4YPWcIcHf4wc05IsKpYCg",
-      "id": "24bNReW4WkQ",
+      "etag": "XeNvDzy2J56cqrVS7bI7SgSwuzE",
+      "id": "ecTLcDh1Sn4",
       "snippet": {
-        "publishedAt": "2026-12-31T12:50:41Z",
+        "publishedAt": "2026-12-29T00:12:14Z",
         "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-        "title": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on... | The Howie Severino Podcast",
-        "description": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on choosing life\n\n“Bipolar is no longer a curse for me—it’s a gift.” \n\nCan the food on your plate actually help heal your mind? \n\nHowie Severino speaks with artist and chef Jetro Vin Rafael, founder of Quezon City's iconic restaurant, Van Gogh is Bipolar. \n\nJetro opens up about his struggle with clinical depression, his decision to move away from conventional medication, and his exploration of what he calls “mood-healing nutrition.” \n\nHe recounts how his relationship with food, together with his journey alongside his late partner, Robert Alejandro, helped transform personal crisis into a sanctuary of healing for others.\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+        "title": "Kapuso Countdown to 2027",
+        "description": "Welcome the New Year with your favorite Kapuso stars LIVE from SM Mall of Asia; join us for an unforgettable night of talent, excitement, and fireworks! The  GMA Kapuso Countdown to 2027: Pinoy to the World starts NOW! #Kapusocountdownto2027 #KapusoNewYear #GMANetworkNewYearSpecial  #PinoyToTheWorld\n\nConfirmed artists are Alden Richards, Julie Anne San Jose, Rayver Cruz, Christian Bautista, Sofia Pablo, Faith Da Silva, Sugar Mercado, Rocco Nacino, Dasuri Choi, Queendom (Golden Canedo, Hannah Prescillas, Thea Astley, Jessica Villarubin, Arabelle), The Clash standouts Garrett Bolden, Jong Madaliday, John Rex, the cast of Born To Shine (Zephanie, Naya Ambi, Olive May, Mitzi Josh, Gaea Mischa), and more surprise guests.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
         "thumbnails": {
           "default": {
-            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/default.jpg",
+            "url": "https://i.ytimg.com/vi/ecTLcDh1Sn4/default.jpg?v=6b36639e",
             "width": 120,
             "height": 90
           },
           "medium": {
-            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/mqdefault.jpg",
+            "url": "https://i.ytimg.com/vi/ecTLcDh1Sn4/mqdefault.jpg?v=6b36639e",
             "width": 320,
             "height": 180
           },
           "high": {
-            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/hqdefault.jpg",
+            "url": "https://i.ytimg.com/vi/ecTLcDh1Sn4/hqdefault.jpg?v=6b36639e",
             "width": 480,
             "height": 360
           },
           "standard": {
-            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/sddefault.jpg",
+            "url": "https://i.ytimg.com/vi/ecTLcDh1Sn4/sddefault.jpg?v=6b36639e",
             "width": 640,
             "height": 480
           },
           "maxres": {
-            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/maxresdefault.jpg",
+            "url": "https://i.ytimg.com/vi/ecTLcDh1Sn4/maxresdefault.jpg?v=6b36639e",
             "width": 1280,
             "height": 720
           },
           "fhd": {
-            "url": "https://i.ytimg.com/vi/24bNReW4WkQ/fhddefault.jpg",
+            "url": "https://i.ytimg.com/vi/ecTLcDh1Sn4/fhddefault.jpg?v=6b36639e",
             "width": 1920,
             "height": 1080
           }
         },
         "channelTitle": "GMA News",
         "tags": [
-          "News",
-          "GMA News",
-          "GMA News today",
-          "GMA live today",
-          "latest news today",
-          "genre: Newscast",
-          "genre: Breaking News",
-          "series: GMA News",
-          "vertical: news",
-          "format: highlight",
-          "GMA Livestream today",
-          "Latest news today",
-          "Top News today",
-          "gendermale",
-          "impeachment",
-          "duterte",
-          "impeachment sara duterte",
-          "impeachment trial",
-          "sara duterte impeachment trial",
-          "senate of the philippines",
-          "Senate live",
-          "VP Sara ang Hatol",
-          "VP Sara verdict",
-          "Ang Hatol",
-          "VP Sara Duterte ang hatol",
-          "Verdict day sara duterte"
+          "LIVE",
+          "2027 LIVE",
+          "GMA Network",
+          "Kapuso Stream",
+          "Kapuso Countdown 2027",
+          "Kapuso Countdown to 2027",
+          "series:kapuso Stream",
+          "series:yearend",
+          "Kapuso Countdown to 2027 livestream",
+          "New Year Countdown livestream",
+          "New Year countdown GMA livestream",
+          "New Year countdown livestream GMA Network",
+          "Kapuso Stream New Year Countdown",
+          "Kapuso Stream Kapuso Countdown to 2027",
+          "Kapuso Countdown Born To Shine",
+          "Kapuso Countdown December Avenue",
+          "New Year Countdown 2027",
+          "New Year countdown live",
+          "countdown 2027"
         ],
         "categoryId": "25",
         "liveBroadcastContent": "live",
         "defaultLanguage": "en",
         "localized": {
-          "title": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on... | The Howie Severino Podcast",
-          "description": "Food as Medicine — Van Gogh is Bipolar founder Jetro Vin Rafael on choosing life\n\n“Bipolar is no longer a curse for me—it’s a gift.” \n\nCan the food on your plate actually help heal your mind? \n\nHowie Severino speaks with artist and chef Jetro Vin Rafael, founder of Quezon City's iconic restaurant, Van Gogh is Bipolar. \n\nJetro opens up about his struggle with clinical depression, his decision to move away from conventional medication, and his exploration of what he calls “mood-healing nutrition.” \n\nHe recounts how his relationship with food, together with his journey alongside his late partner, Robert Alejandro, helped transform personal crisis into a sanctuary of healing for others.\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+          "title": "Kapuso Countdown to 2027",
+          "description": "Welcome the New Year with your favorite Kapuso stars LIVE from SM Mall of Asia; join us for an unforgettable night of talent, excitement, and fireworks! The  GMA Kapuso Countdown to 2027: Pinoy to the World starts NOW! #Kapusocountdownto2027 #KapusoNewYear #GMANetworkNewYearSpecial  #PinoyToTheWorld\n\nConfirmed artists are Alden Richards, Julie Anne San Jose, Rayver Cruz, Christian Bautista, Sofia Pablo, Faith Da Silva, Sugar Mercado, Rocco Nacino, Dasuri Choi, Queendom (Golden Canedo, Hannah Prescillas, Thea Astley, Jessica Villarubin, Arabelle), The Clash standouts Garrett Bolden, Jong Madaliday, John Rex, the cast of Born To Shine (Zephanie, Naya Ambi, Olive May, Mitzi Josh, Gaea Mischa), and more surprise guests.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
         },
         "defaultAudioLanguage": "fil"
       },
       "contentDetails": {
+        "duration": "P0D",
         "dimension": "2d",
-        "definition": "hd",
+        "definition": "sd",
         "caption": "false",
         "licensedContent": true,
         "contentRating": {},
         "projection": "rectangular"
       },
       "status": {
-        "uploadStatus": "processed",
+        "uploadStatus": "uploaded",
         "privacyStatus": "public",
         "license": "youtube",
         "embeddable": true,
@@ -424,16 +425,17 @@
         "madeForKids": false
       },
       "liveStreamingDetails": {
-        "actualStartTime": "2026-12-31T12:50:41Z",
-        "scheduledStartTime": "2026-12-31T12:49:27Z",
-        "activeLiveChatId": "Cg0KCzI0Yk5SZVc0V2tRKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILMjRiTlJlVzRXa1E"
+        "actualStartTime": "2026-12-31T14:10:26Z",
+        "scheduledStartTime": "2026-12-31T14:30:00Z",
+        "concurrentViewers": "14446",
+        "activeLiveChatId": "Cg0KC2VjVExjRGgxU240KicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILZWNUTGNEaDFTbjQ"
       }
     }
   ],
   "confirmed": {
-    "7Sly_RPEJHU": 1798725651.5715983,
-    "PmZhYRTurjw": 1798725651.5715983,
-    "RAgGVDiTqsI": 1798725651.5715983,
-    "24bNReW4WkQ": 1798725651.5715983
+    "7Sly_RPEJHU": 1798728908.823116,
+    "PmZhYRTurjw": 1798728908.823116,
+    "9X4dq7ReuoI": 1798728908.823116,
+    "ecTLcDh1Sn4": 1798728908.823116
   }
 }
