@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T08:55:01Z",
-  "count": 2724,
+  "updated_at": "2026-12-31T09:32:46Z",
+  "count": 2734,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -9373,15 +9373,6 @@
       "held_at": "2026-12-28T19:39:06Z"
     },
     {
-      "video_id": "obcLJty5hkc",
-      "reason": "미등록 채널",
-      "channel_id": "UCbHRFw_VeRJPp6MU-DmbAKQ",
-      "channel": "zynnk1221",
-      "source": "api",
-      "title": "250531 sound check 完整版（2） KTPOP Taiwan Kaohsiung（高雄） 1080p#IVE #아이브 #안유진 #安俞真 #ユジン #ANYUJIN #yujin",
-      "held_at": "2026-12-28T03:51:31Z"
-    },
-    {
       "video_id": "omngZOOtj34",
       "reason": "미등록 채널",
       "channel_id": "UC1NWJIzH088rniCEr49sLAg",
@@ -10571,15 +10562,6 @@
       "source": "api",
       "title": "안유진 가요대전 생방 중 붉은 점…'레이저 테러' 의혹",
       "held_at": "2026-12-28T19:39:01Z"
-    },
-    {
-      "video_id": "xKTMC_P71d8",
-      "reason": "미등록 채널",
-      "channel_id": "UCAWyjwbARH-3dV9iYvsyEzg",
-      "channel": "Jamie 🐺",
-      "source": "api",
-      "title": "261009 SF9 Group Weverse LIVE  - D-1 리허설!!",
-      "held_at": "2026-12-28T03:51:31Z"
     },
     {
       "video_id": "xKuHiGkc4IA",
@@ -14461,78 +14443,6 @@
       "held_at": "2026-12-29T13:38:15Z"
     },
     {
-      "video_id": "Hqqj-y6aOSg",
-      "reason": "미등록 채널",
-      "channel_id": "UCLXgmjq82tVAQXAF_CQDZwg",
-      "channel": "ᄒHᄋIᄒrᄋI",
-      "source": "api",
-      "title": "[ KiiiKiii ] - UNCUT GEM 비하인드 컷 모음",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "oj1rgT8opLw",
-      "reason": "미등록 채널",
-      "channel_id": "UCcibwjqluf1uM3QS5DzWisw",
-      "channel": "라이크하니 LIKEHANEE",
-      "source": "api",
-      "title": "11살 소미의 KiiiKiii – 404 (New Era) 💗 촬영 현장 비하인드 ✨ #Shorts",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "HWNrdISBUqY",
-      "reason": "미등록 채널",
-      "channel_id": "UCDemB25fWWFo_MeiLD6rYjw",
-      "channel": "율",
-      "source": "api",
-      "title": "#키키#kiiikiii#성신여대#수정대동제 2026년 9월 축제",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "R2CS5NqK6FY",
-      "reason": "미등록 채널",
-      "channel_id": "UCqfHmC-Zzdd-yaamMVUg2Yw",
-      "channel": "STUDIO 596",
-      "source": "api",
-      "title": "#KiiiKiii 키키 어린이집 개원 l 8월 4주 l EP 608",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "tmM9Zw-tf4M",
-      "reason": "미등록 채널",
-      "channel_id": "UCqfHmC-Zzdd-yaamMVUg2Yw",
-      "channel": "STUDIO 596",
-      "source": "api",
-      "title": "#KiiiKiii 초깜찍이 뿌까 Y2K 키키 l 8월 4주 l EP 608",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "Pbj2PlcXLz8",
-      "reason": "미등록 채널",
-      "channel_id": "UCoDmztfkfbB3rtEa62BoUvw",
-      "channel": "No.1 데프댄스스쿨 DEF DANCE SKOOL",
-      "source": "api",
-      "title": "[K-pop] 키키 (KiiiKiii) '404(New Era)' 안무커버팀 리얼 비하인드 올 데프커버댄스ㅣNo.1 댄스학원 데프 아이돌프로젝트 월말평가",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "jGZUqoHwWZs",
-      "reason": "미등록 채널",
-      "channel_id": "UC7zgP72xSKXo7x8pkWf7tlg",
-      "channel": "여돌킬링파트 K-POP Killing Part",
-      "source": "api",
-      "title": "안유진 AN YUJIN 리허설 중인 모습 | IVE",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "azyPu6Cc5Sc",
-      "reason": "미등록 채널",
-      "channel_id": "UCXBYVpcD2L3omsiMNqh_9Mg",
-      "channel": "오늘의 핫토픽",
-      "source": "api",
-      "title": "아이브 레이 마이크, 리허설 때도 그랬다 #아이브 #가요대전",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
       "video_id": "7cmdoHVsidg",
       "reason": "미등록 채널",
       "channel_id": "UCFjrM-mSCTJ-vxnoETrGkww",
@@ -14551,30 +14461,12 @@
       "held_at": "2026-12-29T15:12:49Z"
     },
     {
-      "video_id": "eTlbrMj4Bqg",
-      "reason": "미등록 채널",
-      "channel_id": "UCgJukzygIpxcDAi99MEoR8g",
-      "channel": "입꼬리",
-      "source": "api",
-      "title": "안유진 고음에 이서가 놀랐다고? 몇 초 전을 보니 ㅋㅋ #아이브 #IVE #안유진 #이서",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
       "video_id": "PHA_TFYzUKc",
       "reason": "미등록 채널",
       "channel_id": "UCmLwmHzHLfdsXf92TLQPv8g",
       "channel": "돌아이콘",
       "source": "api",
       "title": "해외에서 난리났다는 제니 리허설영상 #제니 #블랙핑크 #로제 #지수 #리사",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "BHyPRoiDOz8",
-      "reason": "미등록 채널",
-      "channel_id": "UCqIY2YUhSh-fBMYtaJYMKmw",
-      "channel": "슈슈클립",
-      "source": "api",
-      "title": "에이투오 리허설 저 넷은 누굴 보고 추지？ #에이투오 #시리 #NEON",
       "held_at": "2026-12-29T15:12:49Z"
     },
     {
@@ -14587,51 +14479,6 @@
       "held_at": "2026-12-29T15:12:49Z"
     },
     {
-      "video_id": "D1uJh0uriDw",
-      "reason": "미등록 채널",
-      "channel_id": "UC6q6cqEzeJEBBQwpjcPp36Q",
-      "channel": "냥디터TV",
-      "source": "api",
-      "title": "카리나 리허설 텐션… 엄마 얘기엔 진심ㅋㅋ",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "eHS49hX-HyQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCwPcH031wsc4ws6aRBQtCAg",
-      "channel": "괴도키득",
-      "source": "api",
-      "title": "리허설에서 자기 노래가 안 나오자 멈칫한 #카리나",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "CbyZp-h_0Tk",
-      "reason": "미등록 채널",
-      "channel_id": "UCwCvJQWoxA7UzCkEMe9dtXw",
-      "channel": "KPOP인물사전",
-      "source": "api",
-      "title": "MAMA에서 창 들던 IVE, 리허설 영상 열어 보니 손끝에 농구 골대가?",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "GW1SujQT4qU",
-      "reason": "미등록 채널",
-      "channel_id": "UCSQhOZBb_lTAgIyze34xUTQ",
-      "channel": "Voice Of Soniya",
-      "source": "api",
-      "title": "리허설인데 라이브 보컬로 기강잡는 제니",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
-      "video_id": "0Xx9bfQlVSw",
-      "reason": "미등록 채널",
-      "channel_id": "UCP2zmYC_1X8EywO2D8-0AhQ",
-      "channel": "죄와돌",
-      "source": "api",
-      "title": "리허설중 댄서들 밀쳐버리는 트와이스 나연 #idol #아이돌 #kpop #케이팝 #트와이스 #twice #나연 #연예이슈 #연예뉴스 #shorts",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
       "video_id": "kQVYtrQuUYQ",
       "reason": "미등록 채널",
       "channel_id": "UCcsSLmRE23VSq60MFHqIzGw",
@@ -14641,93 +14488,12 @@
       "held_at": "2026-12-29T15:12:49Z"
     },
     {
-      "video_id": "Ap_Z1mOyMbQ",
-      "reason": "미등록 채널",
-      "channel_id": "UCLqdBxD4xn1dvqQ_qwsTB1Q",
-      "channel": "연예다중계",
-      "source": "api",
-      "title": "연예인들은 이거까지 리허설 함",
-      "held_at": "2026-12-29T15:12:49Z"
-    },
-    {
       "video_id": "KiWLx7TX1LY",
       "reason": "미등록 채널",
       "channel_id": "UCcbfX7OjeXvexPA9OlI8ZKA",
       "channel": "TMI원영",
       "source": "api",
       "title": "리즈가 솔로 리허설에서 머리가 하얘진 이유",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "kenzQHXeC5w",
-      "reason": "미등록 채널",
-      "channel_id": "UCl8zbPx0dZN3w__dZgetKug",
-      "channel": "리어카",
-      "source": "api",
-      "title": "취향 갈린다는 본무대 vs 리허설 카리나",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "SrzH0e9Tchc",
-      "reason": "미등록 채널",
-      "channel_id": "UCwAcPvpoN5OFJG5xUKOjhZQ",
-      "channel": "오래오래아이돌",
-      "source": "api",
-      "title": "아이브 2026 MAMA 리허설, 방송이 날려먹은 5초",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "rFikNDNe9-g",
-      "reason": "미등록 채널",
-      "channel_id": "UCrax3I4x5jN4XkW-Qa_kQMg",
-      "channel": "이거핫하다는데?",
-      "source": "api",
-      "title": "리허설인데 왁킹으로 몰아친 안유진 #아이브 #안유진",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "V7zom0jpcmY",
-      "reason": "미등록 채널",
-      "channel_id": "UCpBSZ4PMmfdN4foAjW9g0xQ",
-      "channel": "잠깐만아이돌",
-      "source": "api",
-      "title": "반대로 된 리허설과 본방",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "jPmAkzaBpOY",
-      "reason": "미등록 채널",
-      "channel_id": "UC7S4UJ83yd3jcWLCCXfOcww",
-      "channel": "우끼죵",
-      "source": "api",
-      "title": "MMA 무대 리허설은 이런 곳에서 했던 아이돌",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "zqBocCeIrW8",
-      "reason": "미등록 채널",
-      "channel_id": "UCS4BMcG2qiL-u3PikYt2q0w",
-      "channel": "킵마이리센느",
-      "source": "api",
-      "title": "리허설 두 번 다 없던 엔딩 요정, 공연 당일 갑자기 생겼다 | 리센느 원이 MAMA #엔딩요정 #MAMA #리센느 #shorts",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "TTJqgfLLJ8k",
-      "reason": "미등록 채널",
-      "channel_id": "UCovqdc2ybPHOWbMMypVUB5Q",
-      "channel": "숏마니아",
-      "source": "api",
-      "title": "리허설 3번 내내 꽁꽁 숨긴 비밀 ㄷㄷ",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "-eJVJezL9y8",
-      "reason": "미등록 채널",
-      "channel_id": "UCV_PHyw_V4Cjv0WgsnjW-cQ",
-      "channel": "Style Muse",
-      "source": "api",
-      "title": "뒤에 관객 속상할까봐 리허설에서 정한 것 #리센느 #rescene",
       "held_at": "2026-12-29T15:12:50Z"
     },
     {
@@ -14746,51 +14512,6 @@
       "channel": "시간순삭모음z",
       "source": "api",
       "title": "아이브 장원영 리허설할때만..",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "37SXLU1JtRU",
-      "reason": "미등록 채널",
-      "channel_id": "UC1Dqmywg8aqb61GFZNxOuaw",
-      "channel": "트로트의향연",
-      "source": "api",
-      "title": "출연자 리허설 댄스 울진군 전노 #전국노래자랑 #춤 #댄스",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "c5Hcgnlim_E",
-      "reason": "미등록 채널",
-      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
-      "channel": "어쩐지 아이돌",
-      "source": "api",
-      "title": "베스티 리더가 11년 만에 음악방송 리허설에서 울컥한 이유 #베스티 #강혜연 #shorts",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "ajzPby_ogoY",
-      "reason": "미등록 채널",
-      "channel_id": "UCN5E8r3AttowHT2ysuql2DQ",
-      "channel": "미녀이슈",
-      "source": "api",
-      "title": "리허설에서 살살 춤춰도 시선 잡는 윤아ㄷㄷ #미녀 #이슈",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "V9KxEpbiIw8",
-      "reason": "미등록 채널",
-      "channel_id": "UCgmxSqS6tE3HbjoEiVgt3Xg",
-      "channel": "아이돌핫클립",
-      "source": "api",
-      "title": "장원영 무대 의상보다 미쳤다고 난리 난 리허설 핏 ㄷㄷ #장원영 #아이브 #원영 #아이브장원영 #jangwonyoung #wonyoung #ive #チャンウォンヨン #ウォンヨン",
-      "held_at": "2026-12-29T15:12:50Z"
-    },
-    {
-      "video_id": "3tB6cl9QFE4",
-      "reason": "미등록 채널",
-      "channel_id": "UC_sRTORYCsuDXZfahUYHZ8Q",
-      "channel": "웃짜빔",
-      "source": "api",
-      "title": "리허설에서 딱 걸린 A2O LITE 아이찡의 반전 장꾸미 😜✨",
       "held_at": "2026-12-29T15:12:50Z"
     },
     {
@@ -25619,6 +25340,375 @@
       "source": "api",
       "title": "🫡 #サマソニ DAY1 終了！",
       "held_at": "2026-12-31T08:55:01Z"
+    },
+    {
+      "video_id": "Hqqj-y6aOSg",
+      "reason": "미등록 채널",
+      "channel_id": "UCLXgmjq82tVAQXAF_CQDZwg",
+      "channel": "ᄒHᄋIᄒrᄋI",
+      "source": "api",
+      "title": "[ KiiiKiii ] - UNCUT GEM 비하인드 컷 모음",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "oj1rgT8opLw",
+      "reason": "미등록 채널",
+      "channel_id": "UCcibwjqluf1uM3QS5DzWisw",
+      "channel": "라이크하니 LIKEHANEE",
+      "source": "api",
+      "title": "11살 소미의 KiiiKiii – 404 (New Era) 💗 촬영 현장 비하인드 ✨ #Shorts",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "HWNrdISBUqY",
+      "reason": "미등록 채널",
+      "channel_id": "UCDemB25fWWFo_MeiLD6rYjw",
+      "channel": "율",
+      "source": "api",
+      "title": "#키키#kiiikiii#성신여대#수정대동제 2026년 9월 축제",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "R2CS5NqK6FY",
+      "reason": "미등록 채널",
+      "channel_id": "UCqfHmC-Zzdd-yaamMVUg2Yw",
+      "channel": "STUDIO 596",
+      "source": "api",
+      "title": "#KiiiKiii 키키 어린이집 개원 l 8월 4주 l EP 608",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "tmM9Zw-tf4M",
+      "reason": "미등록 채널",
+      "channel_id": "UCqfHmC-Zzdd-yaamMVUg2Yw",
+      "channel": "STUDIO 596",
+      "source": "api",
+      "title": "#KiiiKiii 초깜찍이 뿌까 Y2K 키키 l 8월 4주 l EP 608",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "Pbj2PlcXLz8",
+      "reason": "미등록 채널",
+      "channel_id": "UCoDmztfkfbB3rtEa62BoUvw",
+      "channel": "No.1 데프댄스스쿨 DEF DANCE SKOOL",
+      "source": "api",
+      "title": "[K-pop] 키키 (KiiiKiii) '404(New Era)' 안무커버팀 리얼 비하인드 올 데프커버댄스ㅣNo.1 댄스학원 데프 아이돌프로젝트 월말평가",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "ESDkSdMRKEI",
+      "reason": "미등록 채널",
+      "channel_id": "UCSwIZJpKy42XIJoDCYcPsIA",
+      "channel": "재이월드",
+      "source": "api",
+      "title": "저희 대결할게요‼️ 와 치열한데 ㅋㅋㅋ 은새 VS 민서 KiiiKiii Pop off pop off",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "I5i4uF57uVc",
+      "reason": "미등록 채널",
+      "channel_id": "UC4J2abEJjtyA-G8Ix_8-24Q",
+      "channel": "이거보세요",
+      "source": "api",
+      "title": "리허설 영상 돌려본 리센느, 본무대 객석 반응ㄷㄷ",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "EFnLtDnV8mo",
+      "reason": "미등록 채널",
+      "channel_id": "UCcC9X45Ap5Wsiezr-EQNDJQ",
+      "channel": "치어누나",
+      "source": "api",
+      "title": "장카설 끝내버린레전드 리허설이라는 설윤",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "xFmfyYFKk74",
+      "reason": "미등록 채널",
+      "channel_id": "UCspeVdGkwN0wYqav4QVCETg",
+      "channel": "하투하투브",
+      "source": "api",
+      "title": "감기 걸린 날 리허설에서 처음 겪은 일에 당황한 하츠투하츠 유하",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "JFVoXEBGIsk",
+      "reason": "미등록 채널",
+      "channel_id": "UCwlZwP8MpMuTQsgLFdBdbYw",
+      "channel": "최고의 1분 TV",
+      "source": "api",
+      "title": "불타는 금요일 김용빈 리허설 99점 자신감, 허찬미 리허설엔 \"경연 보는 듯\"",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "jGZUqoHwWZs",
+      "reason": "미등록 채널",
+      "channel_id": "UC7zgP72xSKXo7x8pkWf7tlg",
+      "channel": "여돌킬링파트 K-POP Killing Part",
+      "source": "api",
+      "title": "안유진 AN YUJIN 리허설 중인 모습 | IVE",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "azyPu6Cc5Sc",
+      "reason": "미등록 채널",
+      "channel_id": "UCXBYVpcD2L3omsiMNqh_9Mg",
+      "channel": "오늘의 핫토픽",
+      "source": "api",
+      "title": "아이브 레이 마이크, 리허설 때도 그랬다 #아이브 #가요대전",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "eTlbrMj4Bqg",
+      "reason": "미등록 채널",
+      "channel_id": "UCgJukzygIpxcDAi99MEoR8g",
+      "channel": "입꼬리",
+      "source": "api",
+      "title": "안유진 고음에 이서가 놀랐다고? 몇 초 전을 보니 ㅋㅋ #아이브 #IVE #안유진 #이서",
+      "held_at": "2026-12-31T09:32:45Z"
+    },
+    {
+      "video_id": "BHyPRoiDOz8",
+      "reason": "미등록 채널",
+      "channel_id": "UCqIY2YUhSh-fBMYtaJYMKmw",
+      "channel": "슈슈클립",
+      "source": "api",
+      "title": "에이투오 리허설 저 넷은 누굴 보고 추지？ #에이투오 #시리 #NEON",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "D1uJh0uriDw",
+      "reason": "미등록 채널",
+      "channel_id": "UC6q6cqEzeJEBBQwpjcPp36Q",
+      "channel": "냥디터TV",
+      "source": "api",
+      "title": "카리나 리허설 텐션… 엄마 얘기엔 진심ㅋㅋ",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "eHS49hX-HyQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCwPcH031wsc4ws6aRBQtCAg",
+      "channel": "괴도키득",
+      "source": "api",
+      "title": "리허설에서 자기 노래가 안 나오자 멈칫한 #카리나",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "CbyZp-h_0Tk",
+      "reason": "미등록 채널",
+      "channel_id": "UCwCvJQWoxA7UzCkEMe9dtXw",
+      "channel": "KPOP인물사전",
+      "source": "api",
+      "title": "MAMA에서 창 들던 IVE, 리허설 영상 열어 보니 손끝에 농구 골대가?",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "GW1SujQT4qU",
+      "reason": "미등록 채널",
+      "channel_id": "UCSQhOZBb_lTAgIyze34xUTQ",
+      "channel": "Voice Of Soniya",
+      "source": "api",
+      "title": "리허설인데 라이브 보컬로 기강잡는 제니",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "0Xx9bfQlVSw",
+      "reason": "미등록 채널",
+      "channel_id": "UCP2zmYC_1X8EywO2D8-0AhQ",
+      "channel": "죄와돌",
+      "source": "api",
+      "title": "리허설중 댄서들 밀쳐버리는 트와이스 나연 #idol #아이돌 #kpop #케이팝 #트와이스 #twice #나연 #연예이슈 #연예뉴스 #shorts",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "Ap_Z1mOyMbQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCLqdBxD4xn1dvqQ_qwsTB1Q",
+      "channel": "연예다중계",
+      "source": "api",
+      "title": "연예인들은 이거까지 리허설 함",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "kenzQHXeC5w",
+      "reason": "미등록 채널",
+      "channel_id": "UCl8zbPx0dZN3w__dZgetKug",
+      "channel": "리어카",
+      "source": "api",
+      "title": "취향 갈린다는 본무대 vs 리허설 카리나",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "E7Oke_A5kB0",
+      "reason": "미등록 채널",
+      "channel_id": "UCiXwFxHqsjjHzGbN6b0c5UQ",
+      "channel": "아이브 매거진",
+      "source": "api",
+      "title": "[아이브] 오드 가을이 부활한 마마 리허설",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "SrzH0e9Tchc",
+      "reason": "미등록 채널",
+      "channel_id": "UCwAcPvpoN5OFJG5xUKOjhZQ",
+      "channel": "오래오래아이돌",
+      "source": "api",
+      "title": "아이브 2026 MAMA 리허설, 방송이 날려먹은 5초",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "rFikNDNe9-g",
+      "reason": "미등록 채널",
+      "channel_id": "UCrax3I4x5jN4XkW-Qa_kQMg",
+      "channel": "이거핫하다는데?",
+      "source": "api",
+      "title": "리허설인데 왁킹으로 몰아친 안유진 #아이브 #안유진",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "V7zom0jpcmY",
+      "reason": "미등록 채널",
+      "channel_id": "UCpBSZ4PMmfdN4foAjW9g0xQ",
+      "channel": "잠깐만아이돌",
+      "source": "api",
+      "title": "반대로 된 리허설과 본방",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "jPmAkzaBpOY",
+      "reason": "미등록 채널",
+      "channel_id": "UC7S4UJ83yd3jcWLCCXfOcww",
+      "channel": "우끼죵",
+      "source": "api",
+      "title": "MMA 무대 리허설은 이런 곳에서 했던 아이돌",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "zqBocCeIrW8",
+      "reason": "미등록 채널",
+      "channel_id": "UCS4BMcG2qiL-u3PikYt2q0w",
+      "channel": "킵마이리센느",
+      "source": "api",
+      "title": "리허설 두 번 다 없던 엔딩 요정, 공연 당일 갑자기 생겼다 | 리센느 원이 MAMA #엔딩요정 #MAMA #리센느 #shorts",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "TTJqgfLLJ8k",
+      "reason": "미등록 채널",
+      "channel_id": "UCovqdc2ybPHOWbMMypVUB5Q",
+      "channel": "숏마니아",
+      "source": "api",
+      "title": "리허설 3번 내내 꽁꽁 숨긴 비밀 ㄷㄷ",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "obcLJty5hkc",
+      "reason": "미등록 채널",
+      "channel_id": "UCbHRFw_VeRJPp6MU-DmbAKQ",
+      "channel": "zynnk1221",
+      "source": "api",
+      "title": "250531 sound check 完整版（2） KTPOP Taiwan Kaohsiung（高雄） 1080p#IVE #아이브 #안유진 #安俞真 #ユジン #ANYUJIN #yujin",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "-eJVJezL9y8",
+      "reason": "미등록 채널",
+      "channel_id": "UCV_PHyw_V4Cjv0WgsnjW-cQ",
+      "channel": "Style Muse",
+      "source": "api",
+      "title": "뒤에 관객 속상할까봐 리허설에서 정한 것 #리센느 #rescene",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "37SXLU1JtRU",
+      "reason": "미등록 채널",
+      "channel_id": "UC1Dqmywg8aqb61GFZNxOuaw",
+      "channel": "트로트의향연",
+      "source": "api",
+      "title": "출연자 리허설 댄스 울진군 전노 #전국노래자랑 #춤 #댄스",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "c5Hcgnlim_E",
+      "reason": "미등록 채널",
+      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+      "channel": "어쩐지 아이돌",
+      "source": "api",
+      "title": "베스티 리더가 11년 만에 음악방송 리허설에서 울컥한 이유 #베스티 #강혜연 #shorts",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "ajzPby_ogoY",
+      "reason": "미등록 채널",
+      "channel_id": "UCN5E8r3AttowHT2ysuql2DQ",
+      "channel": "미녀이슈",
+      "source": "api",
+      "title": "리허설에서 살살 춤춰도 시선 잡는 윤아ㄷㄷ #미녀 #이슈",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "V9KxEpbiIw8",
+      "reason": "미등록 채널",
+      "channel_id": "UCgmxSqS6tE3HbjoEiVgt3Xg",
+      "channel": "아이돌핫클립",
+      "source": "api",
+      "title": "장원영 무대 의상보다 미쳤다고 난리 난 리허설 핏 ㄷㄷ #장원영 #아이브 #원영 #아이브장원영 #jangwonyoung #wonyoung #ive #チャンウォンヨン #ウォンヨン",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "3tB6cl9QFE4",
+      "reason": "미등록 채널",
+      "channel_id": "UC_sRTORYCsuDXZfahUYHZ8Q",
+      "channel": "웃짜빔",
+      "source": "api",
+      "title": "리허설에서 딱 걸린 A2O LITE 아이찡의 반전 장꾸미 😜✨",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "xKTMC_P71d8",
+      "reason": "미등록 채널",
+      "channel_id": "UCAWyjwbARH-3dV9iYvsyEzg",
+      "channel": "Jamie 🐺",
+      "source": "api",
+      "title": "261009 SF9 Group Weverse LIVE  - D-1 리허설!!",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "ZolcNTD1C8c",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "#리센느 같은날 리허설 본무대  원이 리브 메이 제나 미나미",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "msa0B07nbd0",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+      "channel": "DukCam",
+      "source": "api",
+      "title": "리허설에서도 라이브에 진심 #리센느 미나미 원이 리브 메이 제나",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "Z7YRgVuofLc",
+      "reason": "미등록 채널",
+      "channel_id": "UCXZLBlDMCY0MNFdQcziCuWQ",
+      "channel": "これ見て",
+      "source": "api",
+      "title": "리허설이라 편한 차림인데 노래는 본무대임",
+      "held_at": "2026-12-31T09:32:46Z"
+    },
+    {
+      "video_id": "1wj2Ly_CQ0o",
+      "reason": "미등록 채널",
+      "channel_id": "UCtzs4vnGwTehkxhpt6dfZLQ",
+      "channel": "K-soo",
+      "source": "api",
+      "title": "리센느 해피투게더 리허설 마치고 260911",
+      "held_at": "2026-12-31T09:32:46Z"
     }
   ]
 }
