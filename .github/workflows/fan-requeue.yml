@@ -1,7 +1,7 @@
 name: Fan requeue
 
 # One-off, manual. When a fan crew is registered, the uploads a collector already
-# met are held in data/quarantine.json because nobody knew the channel. Reading
+# met are held in data/quarantine.json data/fan-live-block.json because nobody knew the channel. Reading
 # their details costs one unit per fifty ids, so the whole backlog settles for a
 # dozen units - inside the 700 unit margin the daily plan keeps free - instead of
 # waiting for the rotation to come round. Nothing here runs on a schedule.
@@ -69,7 +69,7 @@ jobs:
 
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add contents.json videos.json youtube_lives.json catalog.json notices.json data/quarantine.json data/identity-review.json data/uploader-map.json data/collector-cursor.json data/on-air.json
+            git add contents.json videos.json youtube_lives.json catalog.json notices.json data/quarantine.json data/fan-live-block.json data/identity-review.json data/uploader-map.json data/collector-cursor.json data/on-air.json
             if git diff --cached --quiet; then
               echo "No released holds."
               exit 0

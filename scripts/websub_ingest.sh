@@ -47,7 +47,7 @@ if ! git diff --quiet -- contents.json videos.json youtube_lives.json catalog.js
   python scripts/refresh_uploader_map.py
 fi
 # Include held/review changes as well as validated additions.
-git add contents.json videos.json youtube_lives.json catalog.json shorts_ids.json data/shorts-originals.json data/identity-review.json data/quarantine.json data/uploader-map.json
+git add contents.json videos.json youtube_lives.json catalog.json shorts_ids.json data/shorts-originals.json data/identity-review.json data/quarantine.json data/fan-live-block.json data/uploader-map.json
 if ! git diff --cached --quiet; then
   git commit -m 'Collect verified WebSub upload IDs'
   # Never overwrite a concurrently collected archive. Retry a bounded number of
