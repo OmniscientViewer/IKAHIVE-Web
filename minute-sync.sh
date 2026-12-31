@@ -61,6 +61,13 @@ archive() {
       --budget 3 --min-interval 175 || echo "::warning::Fan upload check deferred"
   fi
 
+  # Every crew's feed is read each tick, for free, so a new fancam joins the
+  # verification queue the moment it appears instead of waiting days for its
+  # rotation turn. The drain below still applies the fan policy before anything
+  # is published, and a fan live is still blocked forever.
+  timeout 120 python scripts/fan_feed_sweep.py --limit 400 2>&1 | tail -1 >> "$GITHUB_STEP_SUMMARY" \
+    || echo "::warning::Fan feed sweep deferred"
+
   # Authoritative durations (Data API); a failed lookup keeps the last verified value.
   timeout 120 python youtube_duration.py --apply || echo "::warning::Duration verification deferred; last verified values preserved"
   # A broadcast upload held by a blocked watch page is settled here, at most
@@ -105,7 +112,7 @@ archive() {
   python3 -c 'from unified import rebuild_catalog; rebuild_catalog()'
   python3 shorts_original.py --apply > /dev/null || echo "::warning::Shorts original links deferred"
   python scripts/refresh_uploader_map.py
-  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/uploader-map.json data/shorts-originals.json data/on-air.json
+  git add contents.json videos.json youtube_lives.json notices.json catalog.json shorts_ids.json data/release-notes.json data/collector-cursor.json data/youtube-channels.json data/pending-verification.json data/identity-review.json data/quarantine.json data/fan-live-block.json data/uploader-map.json data/shorts-originals.json data/on-air.json
   if ! git diff --cached --quiet; then
     git commit -m "Add newly detected YouTube videos"
     if push_main; then
