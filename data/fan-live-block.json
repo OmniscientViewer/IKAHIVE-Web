@@ -1,5 +1,5 @@
 {
-  "count": 9,
+  "count": 12,
   "items": [
     {
       "video_id": "5ApgtonQtXc",
@@ -72,6 +72,30 @@
       "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
       "channel": "FMV MAKER",
       "title": "IVE 아이브 'MET MY MATCH' M/V TEASER"
+    },
+    {
+      "video_id": "g99CkLZiDNg",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T15:11:43Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "SBS Gayo Daejeon 2026 Day 2 Ending BABYMONSTER, StrayKids, TREASURE, ALD1, ATEEZ, MEOVV, Evan & More"
+    },
+    {
+      "video_id": "gw8VFQefJZU",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T15:11:43Z",
+      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+      "channel": "KPOP NEWS 01",
+      "title": "2026 SBS Gayo Daejeon Idol reaction to CL, JISOO, TWS, TUIDE, ALLDAY PROJECT, MEOVV, Woonhak, Shinyu"
+    },
+    {
+      "video_id": "hVokwbuQ5Lw",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T15:11:43Z",
+      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+      "channel": "Luckyyy",
+      "title": "[4K]20261224-아이브 리즈 (IVE LIZ fancam) -2026SBS GAYO DAEJEON-Girls Girls Girls"
     }
   ]
 }
