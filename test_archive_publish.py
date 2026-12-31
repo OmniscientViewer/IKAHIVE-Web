@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import importlib
+import io
 import json
 import os
 import subprocess
 import tempfile
 import sys
+import threading
 import unittest
+import zipfile
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
@@ -46,6 +50,54 @@ class PublisherTest(unittest.TestCase):
         index = {"patches": [{"run": run_id, "workflow": workflow, "created_at": "2027-01-01T00:00:00Z",
                               "path": str(pending / "patch.json")}]}
         (self.root / ".pending-patches" / "index.json").write_text(json.dumps(index), encoding="utf-8")
+
+    def test_artifact_download_keeps_the_token_off_the_redirect(self):
+        seen = {}
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.path == "/repos/o/r/actions/runs/42/artifacts":
+                    body = json.dumps({"artifacts": [{"id": 7, "name": "archive-ops", "expired": False}]}).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                if self.path == "/repos/o/r/actions/artifacts/7/zip":
+                    seen["api_auth"] = self.headers.get("Authorization")
+                    self.send_response(302)
+                    self.send_header("Location", "/blob/zip")
+                    self.end_headers()
+                    return
+                assert self.path == "/blob/zip", self.path
+                seen["blob_auth"] = self.headers.get("Authorization")
+                buffer = io.BytesIO()
+                with zipfile.ZipFile(buffer, "w") as bundle:
+                    bundle.writestr("patch.json", json.dumps({"schema": 1, "message": "m", "files": []}))
+                blob = buffer.getvalue()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(blob)))
+                self.end_headers()
+                self.wfile.write(blob)
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        os.environ["GITHUB_REPOSITORY"] = "o/r"
+        os.environ["GITHUB_TOKEN"] = "secret-token"
+        self.addCleanup(os.environ.pop, "GITHUB_REPOSITORY", None)
+        self.addCleanup(os.environ.pop, "GITHUB_TOKEN", None)
+        self.publisher.API = f"http://127.0.0.1:{server.server_address[1]}"
+
+        path = self.publisher.download_patch({"id": 42})
+
+        self.assertIsNotNone(path)
+        self.assertEqual(seen["api_auth"], "Bearer secret-token")
+        self.assertIsNone(seen["blob_auth"])
 
     def test_applies_queued_patch_and_commits(self):
         self._queue(1, {"contents.json": {"mode": "rows", "key": "video_id",
