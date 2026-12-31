@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T17:46:22Z",
-  "count": 3331,
+  "updated_at": "2026-12-31T18:41:17Z",
+  "count": 3349,
   "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
   "items": [
     {
@@ -17224,93 +17224,12 @@
       "held_at": "2026-12-30T00:23:11Z"
     },
     {
-      "video_id": "FOie_3RlnaE",
-      "reason": "미등록 채널",
-      "channel_id": "UCtJld3hYVf6m7rbzFmM98nQ",
-      "channel": "K-POP瞬間劇場",
-      "source": "api",
-      "title": "圧倒的爆ビジュKiiiKiii、ピンク背景で全員発光",
-      "held_at": "2026-12-30T00:23:11Z"
-    },
-    {
-      "video_id": "QBLyDrEHa3M",
-      "reason": "미등록 채널",
-      "channel_id": "UC9275QtPrAUWXsPj8bU5Ppg",
-      "channel": "SKY的追星世界",
-      "source": "api",
-      "title": "[4K]261225 KiiiKiii Sweet Sour + 404(New Era) Haum Fancam | SBS 가요대전",
-      "held_at": "2026-12-30T00:23:11Z"
-    },
-    {
-      "video_id": "NTa5vgcn0_8",
-      "reason": "미등록 채널",
-      "channel_id": "UCTUuANBKyHK9E3hdt9v9RlA",
-      "channel": "지니",
-      "source": "api",
-      "title": "261225 SBS가요대전  KiiiKiii",
-      "held_at": "2026-12-30T00:23:11Z"
-    },
-    {
-      "video_id": "jDh-aSlQksY",
-      "reason": "미등록 채널",
-      "channel_id": "UCze6Dh3DghIBkWsHk5yC1Iw",
-      "channel": "입덕톡",
-      "source": "api",
-      "title": "생방 몇 초 전 옆 MC한테 몰래 보낸 신호가 터진 이유ㅋㅋ (안유진·연준·성찬)",
-      "held_at": "2026-12-30T01:30:34Z"
-    },
-    {
-      "video_id": "6-Z9msc2ik4",
-      "reason": "미등록 채널",
-      "channel_id": "UCFMmRLPTPBCtgdmfbRyikNA",
-      "channel": "돌기록",
-      "source": "api",
-      "title": "꿍싯꿍싯 원픽은?",
-      "held_at": "2026-12-30T01:30:34Z"
-    },
-    {
-      "video_id": "IdXUQefhWA4",
-      "reason": "미등록 채널",
-      "channel_id": "UCRY1FL7BrMR5ZJi0OSiD1tQ",
-      "channel": "Kawaiian",
-      "source": "api",
-      "title": "261224 SBS YUJIN focus (안유진)  - ‘Looks Can Kill’",
-      "held_at": "2026-12-30T01:30:34Z"
-    },
-    {
-      "video_id": "d1wF2Cy4qtY",
-      "reason": "미등록 채널",
-      "channel_id": "UC_cRXjjJEmkw8ipdqug3XrQ",
-      "channel": "썰제작소",
-      "source": "api",
-      "title": "가요대전 난리 난 무대 레전드 TOP6 #리센느 #미나미 #가요대전",
-      "held_at": "2026-12-30T01:30:34Z"
-    },
-    {
-      "video_id": "1RI5UwQDzNA",
-      "reason": "미등록 채널",
-      "channel_id": "UCBViv92_Ngdc7046Q948GFw",
-      "channel": "뇌이징",
-      "source": "api",
-      "title": "눈가에 붉은 점 찍힌 순간 안유진이 한 행동",
-      "held_at": "2026-12-30T01:30:34Z"
-    },
-    {
       "video_id": "-FkQXWRoQ1I",
       "reason": "미등록 채널",
       "channel_id": "UC4lcho6qbP4b2YIVdMnmeSQ",
       "channel": "아이돌 찐모먼트",
       "source": "api",
       "title": "생방 몇 초 전 연준에게 신호 보낸 안유진 ㄷㄷ (옆에서 성찬 반응 ㅋㅋ) #유진 #연준 #성찬 #shorts",
-      "held_at": "2026-12-30T01:30:34Z"
-    },
-    {
-      "video_id": "bWrfJhJDwsI",
-      "reason": "미등록 채널",
-      "channel_id": "UCxIn4kmlcbGPbvlojg9KT6g",
-      "channel": "머니맨",
-      "source": "api",
-      "title": "가요대전 MC 보다가 마차 타고 나와 핑클 화이트 부른 안유진",
       "held_at": "2026-12-30T01:30:34Z"
     },
     {
@@ -17419,24 +17338,6 @@
       "channel": "MOACUT",
       "source": "api",
       "title": "아이브 안유진 버건디 홀터넥 vs 화이트 퍼 — 같은 멤버 다른 분위기 #아이브 #안유진",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
-      "video_id": "Dn3pkeH3RUw",
-      "reason": "미등록 채널",
-      "channel_id": "UCrgv3NRZbMvkCoV5PmlLH3A",
-      "channel": "EON NEWS | 이온뉴스",
-      "source": "api",
-      "title": "생방송 중 안유진 눈 겨냥한 붉은 레이저… 2026 SBS 가요대전 충격 보안 참사",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
-      "video_id": "rqCYLyhJ1WU",
-      "reason": "미등록 채널",
-      "channel_id": "UCzf4p3IMNla3SCl_hZk8KPg",
-      "channel": "Bamgun",
-      "source": "api",
-      "title": "[4K] 261224 가요대전 아이브 안유진 (IVE ANYUJIN) - ‘Girls Girls Girls+Looks Can Kill’",
       "held_at": "2026-12-30T01:30:35Z"
     },
     {
@@ -17575,57 +17476,12 @@
       "held_at": "2026-12-30T01:30:35Z"
     },
     {
-      "video_id": "BYJ88hXB-b4",
-      "reason": "fan-title-unproven",
-      "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
-      "channel": "pupbit",
-      "source": "api",
-      "title": "sweet sour",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
-      "video_id": "qvVvTadxuf0",
-      "reason": "미등록 채널",
-      "channel_id": "UCAfWfBJ_JIJHFvhW3BD6YHw",
-      "channel": "신유나",
-      "source": "api",
-      "title": "키키 하음 ‘404 (New Era)’ 직캠 믹스｜블랙 vs 핑크, 2026 SBS 가요대전 × 음악중심 [4K]",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
-      "video_id": "FcKbOAs3qxc",
-      "reason": "미등록 채널",
-      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
-      "channel": "Rock Music",
-      "source": "api",
-      "title": "KiiiKiii 키키 2026 SBS 가요대전 'SWEET SOUR + 404 (New Era)'",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
-      "video_id": "uIOdK4l8Jns",
-      "reason": "미등록 채널",
-      "channel_id": "UC2Ijww7lh-B0fsDMFYF_Vhg",
-      "channel": "ODS",
-      "source": "api",
-      "title": "261225 키키(KiiiKiii) 가요대전",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
       "video_id": "DVlmReSxtLg",
       "reason": "미등록 채널",
       "channel_id": "UCsL1ayrCa4EnJDg3ZmW4sPw",
       "channel": "여친사랑해",
       "source": "api",
       "title": "261225 키키 KiiKii 404 (New Era) 직캠 fancam- 2026 SBS 가요대전",
-      "held_at": "2026-12-30T01:30:35Z"
-    },
-    {
-      "video_id": "K5_NO8Pg18o",
-      "reason": "미등록 채널",
-      "channel_id": "UCCdK9PO828ZQQMK1FiLn5hw",
-      "channel": "Lee.",
-      "source": "api",
-      "title": "[4K] 261225 GAYO DAEJEON 30TH \"Sweet Sour x 404 (New Era)\" 키키 이솔 KiiiKiii LEESOL FOCUS FANCAM",
       "held_at": "2026-12-30T01:30:35Z"
     },
     {
@@ -17959,15 +17815,6 @@
       "channel": "Gangnam Brief",
       "source": "api",
       "title": "IVE Liz 'Looks Can Kill' From 4 Angles: Watch Her Reach High, Then Lean",
-      "held_at": "2026-12-30T03:12:24Z"
-    },
-    {
-      "video_id": "VPyL9Huol8c",
-      "reason": "미등록 채널",
-      "channel_id": "UCQTSijq3mLqodNBHTJQOdZw",
-      "channel": "CUEcam",
-      "source": "api",
-      "title": "아이브 안유진 가요대전 MC 직캠 | 261213",
       "held_at": "2026-12-30T03:12:24Z"
     },
     {
@@ -21184,96 +21031,6 @@
       "held_at": "2026-12-30T21:03:55Z"
     },
     {
-      "video_id": "EZ0Tr7aN_g8",
-      "reason": "미등록 채널",
-      "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
-      "channel": "덕질포착",
-      "source": "api",
-      "title": "키키 지유 SWEET SOUR 직캠, 프릴 원피스에 리본 부츠 미쳤다 #KiiiKiii #키키 #지유 #JIYU #SBS가요대전 #직캠 #shorts",
-      "held_at": "2026-12-30T21:03:55Z"
-    },
-    {
-      "video_id": "IV_gZF1ensU",
-      "reason": "미등록 채널",
-      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
-      "channel": "Solberry",
-      "source": "api",
-      "title": "[4K] 261225 KiiiKiii LEESOL 키키 이솔 SBS GAYO DAEJEON 가요대전 fancam 직캠",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "fF_gjbeaHLY",
-      "reason": "미등록 채널",
-      "channel_id": "UC3H_hrDOV0G5FnyLdTfbz6g",
-      "channel": "Salvia🌿",
-      "source": "api",
-      "title": "[4K][FANCAM] 261225 KiiiKiii KYA 키키 키야 ‘SWEET SOUR + 404 (New Era)’ 직캠 | 2026 SBS 가요대전",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "ffO6kzz2aDo",
-      "reason": "미등록 채널",
-      "channel_id": "UCga5RIhal8spvNRYWLwx31A",
-      "channel": "𝗹𝗼𝘃𝗲 𝘀𝘄𝗲𝗲𝘁 𝗯𝗶𝘁𝘁𝗲𝗿",
-      "source": "api",
-      "title": "261225 KiiiKiii SUI 키키 수이 SBS 가요대전 ‘SWEET SOUR’ 직캠 fancam (4K)",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "jA07QEWSgcE",
-      "reason": "미등록 채널",
-      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
-      "channel": "진아",
-      "source": "api",
-      "title": "261225 키키 (KiiiKiii) 키야 (KYA) - SWEET SOUR 직캠 | 가요대전 (Fancam)",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "Ds7PKodBbJo",
-      "reason": "미등록 채널",
-      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
-      "channel": "진아",
-      "source": "api",
-      "title": "261225 키키 (KiiiKiii) 수이 (SUI) - 404(New Era) 직캠 | 2026 SBS 가요대전 (Fancam)",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "O-FGzkVjKJI",
-      "reason": "미등록 채널",
-      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
-      "channel": "myo",
-      "source": "api",
-      "title": "[4K] 261225 'SWEET SOUR + 404 (New Era)' KiiiKiii HAUM FOCUS FANCAM | 2026 SBS GAYODAEJEON 30TH",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "EO6_ADP6VUk",
-      "reason": "미등록 채널",
-      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
-      "channel": "saleidem",
-      "source": "api",
-      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "xXW0UQ_FxtU",
-      "reason": "미등록 채널",
-      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
-      "channel": "saleidem",
-      "source": "api",
-      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
-      "video_id": "96x0xtfnH3c",
-      "reason": "미등록 채널",
-      "channel_id": "UCQy43u8jHqBOhTpG09CU0qg",
-      "channel": "Feles_LEESOL",
-      "source": "api",
-      "title": "[4K] 261225 키키 이솔 KiiiKiii LEESOL 'Sweet Sour + 404 (New Era)' [2026 SBS 가요대전 30th] 직캠",
-      "held_at": "2026-12-30T21:03:56Z"
-    },
-    {
       "video_id": "ONACAmE5J-8",
       "reason": "미등록 채널",
       "channel_id": "UCAUs9Y65LCFuP_xcdzGmIUg",
@@ -21812,15 +21569,6 @@
       "source": "api",
       "title": "혼자만 드레스 입었다는 아이브 안유진 레드카펫",
       "held_at": "2026-12-31T01:41:44Z"
-    },
-    {
-      "video_id": "qpcxrBztvRg",
-      "reason": "미등록 채널",
-      "channel_id": "UCMgpmKFwmsuvHZpaVlG7guQ",
-      "channel": "스냅",
-      "source": "api",
-      "title": "가요대전 DAY2 여돌 레드카펫 모음 (지수·베이비몬스터·있지·미야오·키키) #가요대전 #레드카펫",
-      "held_at": "2026-12-31T04:16:07Z"
     },
     {
       "video_id": "NCzkrNi6hAQ",
@@ -28105,15 +27853,6 @@
       "held_at": "2026-12-31T17:34:21Z"
     },
     {
-      "video_id": "SSVrYwviuiA",
-      "reason": "미등록 채널",
-      "channel_id": "UCUXXeeFSAAFW-v17Zo_w1tw",
-      "channel": "1분 핫이슈",
-      "source": "api",
-      "title": "안유진 옆에 우찬이 선다…오늘 밤 합동 무대, 곡은 아직 비밀 #Shorts",
-      "held_at": "2026-12-31T17:34:21Z"
-    },
-    {
       "video_id": "sHImv6jOYr8",
       "reason": "미등록 채널",
       "channel_id": "UC8x94u9zMUxaDoy52ILZlMA",
@@ -28600,24 +28339,6 @@
       "held_at": "2026-12-31T17:34:22Z"
     },
     {
-      "video_id": "utTbsqSHUks",
-      "reason": "미등록 채널",
-      "channel_id": "UC02GPot0wVcYw8dXtjQQOuQ",
-      "channel": "애니 한입",
-      "source": "api",
-      "title": "'이 세 명이 같은 사람?' 아이브 안유진 무대 옷 #shorts",
-      "held_at": "2026-12-31T17:34:22Z"
-    },
-    {
-      "video_id": "7dQxc34vRM4",
-      "reason": "미등록 채널",
-      "channel_id": "UCWVJlBMwYzRtir8xmREZIIA",
-      "channel": "KKPulse | 경경티비tv",
-      "source": "api",
-      "title": "SBS 가요대전 논란, 일주일 뒤…사과도 해명도 없었다 🔴 #SBS가요대전 #안유진 #리센느 #shorts",
-      "held_at": "2026-12-31T17:34:23Z"
-    },
-    {
       "video_id": "RRDm0twcaI8",
       "reason": "미등록 채널",
       "channel_id": "UC7s6apg1fdGAeV6YSbNllVw",
@@ -28663,15 +28384,6 @@
       "held_at": "2026-12-31T17:34:23Z"
     },
     {
-      "video_id": "vGIs_sjN8Uw",
-      "reason": "미등록 채널",
-      "channel_id": "UCo341VUNmvdmOxhtW0QNpxw",
-      "channel": "핑이슈",
-      "source": "api",
-      "title": "2026 가요대전 아이브 'Looks Can Kill'",
-      "held_at": "2026-12-31T17:34:23Z"
-    },
-    {
       "video_id": "ZMePzGtFYvc",
       "reason": "미등록 채널",
       "channel_id": "UCGP2H7aPmEGgSxL57XcZg2w",
@@ -28687,33 +28399,6 @@
       "channel": "𝕷𝖎𝖟𝖟𝖎𝖊𝕷𝖎𝖟💖",
       "source": "api",
       "title": "IVE LIZ (리즈) FACECAM | SBS 가요대전 2026 – Girls Girls Girls + Dance Break + Looks Can Kill ✨",
-      "held_at": "2026-12-31T17:34:23Z"
-    },
-    {
-      "video_id": "S7MG7oOoeYI",
-      "reason": "미등록 채널",
-      "channel_id": "UC5x_5JdNuhUnZF39IR-aj2A",
-      "channel": "tarrget",
-      "source": "api",
-      "title": "261224 가요대전 아이브 유진 MC 안유진 #IVE #YUJIN #유진",
-      "held_at": "2026-12-31T17:34:23Z"
-    },
-    {
-      "video_id": "b0tYrYINjDo",
-      "reason": "미등록 채널",
-      "channel_id": "UCFMmRLPTPBCtgdmfbRyikNA",
-      "channel": "돌기록",
-      "source": "api",
-      "title": "아이브 꿍싯꿍싯 직캠 4K 3분할 | 2026 SBS 가요대전 Looks Can Kill",
-      "held_at": "2026-12-31T17:34:23Z"
-    },
-    {
-      "video_id": "Vh8ZgqAizW8",
-      "reason": "미등록 채널",
-      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
-      "channel": "어쩐지 아이돌",
-      "source": "api",
-      "title": "가요대전에서 헷갈려하는 연준을 안유진이 챙기는 방법 #안유진 #아이브 #연준 #투모로우바이투게더 #가요대전",
       "held_at": "2026-12-31T17:34:23Z"
     },
     {
@@ -31082,6 +30767,483 @@
       "source": "api",
       "title": "261227 Sweet Sour💕",
       "held_at": "2026-12-31T17:46:22Z"
+    },
+    {
+      "video_id": "Knjev_2iNX8",
+      "reason": "미등록 채널",
+      "channel_id": "UCIcA63-xlG-KHEpevc429CQ",
+      "channel": "히",
+      "source": "api",
+      "title": "가요대전에서 후배들이랑 챌린지 찍어온 티아라",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "EZ0Tr7aN_g8",
+      "reason": "미등록 채널",
+      "channel_id": "UCB2P6PF9rlN6mYJitjXHyJw",
+      "channel": "덕질포착",
+      "source": "api",
+      "title": "키키 지유 SWEET SOUR 직캠, 프릴 원피스에 리본 부츠 미쳤다 #KiiiKiii #키키 #지유 #JIYU #SBS가요대전 #직캠 #shorts",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "BYJ88hXB-b4",
+      "reason": "fan-title-unproven",
+      "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+      "channel": "pupbit",
+      "source": "api",
+      "title": "sweet sour",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "qvVvTadxuf0",
+      "reason": "미등록 채널",
+      "channel_id": "UCAfWfBJ_JIJHFvhW3BD6YHw",
+      "channel": "신유나",
+      "source": "api",
+      "title": "키키 하음 ‘404 (New Era)’ 직캠 믹스｜블랙 vs 핑크, 2026 SBS 가요대전 × 음악중심 [4K]",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "IV_gZF1ensU",
+      "reason": "미등록 채널",
+      "channel_id": "UCTjmGQEJtS53u0PZaaCd5ew",
+      "channel": "Solberry",
+      "source": "api",
+      "title": "[4K] 261225 KiiiKiii LEESOL 키키 이솔 SBS GAYO DAEJEON 가요대전 fancam 직캠",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "fF_gjbeaHLY",
+      "reason": "미등록 채널",
+      "channel_id": "UC3H_hrDOV0G5FnyLdTfbz6g",
+      "channel": "Salvia🌿",
+      "source": "api",
+      "title": "[4K][FANCAM] 261225 KiiiKiii KYA 키키 키야 ‘SWEET SOUR + 404 (New Era)’ 직캠 | 2026 SBS 가요대전",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "ffO6kzz2aDo",
+      "reason": "미등록 채널",
+      "channel_id": "UCga5RIhal8spvNRYWLwx31A",
+      "channel": "𝗹𝗼𝘃𝗲 𝘀𝘄𝗲𝗲𝘁 𝗯𝗶𝘁𝘁𝗲𝗿",
+      "source": "api",
+      "title": "261225 KiiiKiii SUI 키키 수이 SBS 가요대전 ‘SWEET SOUR’ 직캠 fancam (4K)",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "FcKbOAs3qxc",
+      "reason": "미등록 채널",
+      "channel_id": "UC8yPhlmo-4MY5ZfF-cw3JRg",
+      "channel": "Rock Music",
+      "source": "api",
+      "title": "KiiiKiii 키키 2026 SBS 가요대전 'SWEET SOUR + 404 (New Era)'",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "jA07QEWSgcE",
+      "reason": "미등록 채널",
+      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
+      "channel": "진아",
+      "source": "api",
+      "title": "261225 키키 (KiiiKiii) 키야 (KYA) - SWEET SOUR 직캠 | 가요대전 (Fancam)",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "Ds7PKodBbJo",
+      "reason": "미등록 채널",
+      "channel_id": "UC4NPN3lghr33ilAZbV7NpRg",
+      "channel": "진아",
+      "source": "api",
+      "title": "261225 키키 (KiiiKiii) 수이 (SUI) - 404(New Era) 직캠 | 2026 SBS 가요대전 (Fancam)",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "FOie_3RlnaE",
+      "reason": "미등록 채널",
+      "channel_id": "UCtJld3hYVf6m7rbzFmM98nQ",
+      "channel": "K-POP瞬間劇場",
+      "source": "api",
+      "title": "圧倒的爆ビジュKiiiKiii、ピンク背景で全員発光",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "QBLyDrEHa3M",
+      "reason": "미등록 채널",
+      "channel_id": "UC9275QtPrAUWXsPj8bU5Ppg",
+      "channel": "SKY的追星世界",
+      "source": "api",
+      "title": "[4K]261225 KiiiKiii Sweet Sour + 404(New Era) Haum Fancam | SBS 가요대전",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "uIOdK4l8Jns",
+      "reason": "미등록 채널",
+      "channel_id": "UC2Ijww7lh-B0fsDMFYF_Vhg",
+      "channel": "ODS",
+      "source": "api",
+      "title": "261225 키키(KiiiKiii) 가요대전",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "EO6_ADP6VUk",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "xXW0UQ_FxtU",
+      "reason": "미등록 채널",
+      "channel_id": "UCASoSKDrfdkL4uipbv5mghw",
+      "channel": "saleidem",
+      "source": "api",
+      "title": "261225 가요대전 KiiiKiii - “404(New Era)”직캠fancam #KiiiKiii #키키",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "96x0xtfnH3c",
+      "reason": "미등록 채널",
+      "channel_id": "UCQy43u8jHqBOhTpG09CU0qg",
+      "channel": "Feles_LEESOL",
+      "source": "api",
+      "title": "[4K] 261225 키키 이솔 KiiiKiii LEESOL 'Sweet Sour + 404 (New Era)' [2026 SBS 가요대전 30th] 직캠",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "O-FGzkVjKJI",
+      "reason": "미등록 채널",
+      "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
+      "channel": "myo",
+      "source": "api",
+      "title": "[4K] 261225 'SWEET SOUR + 404 (New Era)' KiiiKiii HAUM FOCUS FANCAM | 2026 SBS GAYODAEJEON 30TH",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "qpcxrBztvRg",
+      "reason": "미등록 채널",
+      "channel_id": "UCMgpmKFwmsuvHZpaVlG7guQ",
+      "channel": "스냅",
+      "source": "api",
+      "title": "가요대전 DAY2 여돌 레드카펫 모음 (지수·베이비몬스터·있지·미야오·키키) #가요대전 #레드카펫",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "NTa5vgcn0_8",
+      "reason": "미등록 채널",
+      "channel_id": "UCTUuANBKyHK9E3hdt9v9RlA",
+      "channel": "지니",
+      "source": "api",
+      "title": "261225 SBS가요대전  KiiiKiii",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "K5_NO8Pg18o",
+      "reason": "미등록 채널",
+      "channel_id": "UCCdK9PO828ZQQMK1FiLn5hw",
+      "channel": "Lee.",
+      "source": "api",
+      "title": "[4K] 261225 GAYO DAEJEON 30TH \"Sweet Sour x 404 (New Era)\" 키키 이솔 KiiiKiii LEESOL FOCUS FANCAM",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "n7UwTMLIvg8",
+      "reason": "미등록 채널",
+      "channel_id": "UCPHKHPHNtTMKn0ZWNvjLoHg",
+      "channel": "김이슈",
+      "source": "api",
+      "title": "가요대전 MC가 오프닝까지(?) 안유진 '화이트'·아이브 6인 6색",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "-suwJ2dnSUQ",
+      "reason": "미등록 채널",
+      "channel_id": "UCsDtub8DXDmZZli1w-HXNqA",
+      "channel": "랭킹스타",
+      "source": "api",
+      "title": "생방송 중 안유진 얼굴에 이게 뭐야.. #가요대전 #안유진 #shorts",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "qRtHQzHH6v8",
+      "reason": "미등록 채널",
+      "channel_id": "UCRYswtNTx7v62VtChlGWiUg",
+      "channel": "뽀짝덕",
+      "source": "api",
+      "title": "오늘 밤 8시 50분 난리 납니다… 2026 MBC 가요대제전 미친 콜라보 11개 핵심 정리",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "utTbsqSHUks",
+      "reason": "미등록 채널",
+      "channel_id": "UC02GPot0wVcYw8dXtjQQOuQ",
+      "channel": "애니 한입",
+      "source": "api",
+      "title": "'이 세 명이 같은 사람?' 아이브 안유진 무대 옷 #shorts",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "7dQxc34vRM4",
+      "reason": "미등록 채널",
+      "channel_id": "UCWVJlBMwYzRtir8xmREZIIA",
+      "channel": "KKPulse | 경경티비tv",
+      "source": "api",
+      "title": "SBS 가요대전 논란, 일주일 뒤…사과도 해명도 없었다 🔴 #SBS가요대전 #안유진 #리센느 #shorts",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "dP-6l1R70KA",
+      "reason": "미등록 채널",
+      "channel_id": "UCWVJlBMwYzRtir8xmREZIIA",
+      "channel": "KKPulse | 경경티비tv",
+      "source": "api",
+      "title": "SBS 가요대전 30주년 논란 총정리…안유진 레이저 의혹부터 3초 블랙아웃, 사과 없는 일주일 | KKPulse",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "uzWQcma-EYU",
+      "reason": "미등록 채널",
+      "channel_id": "UCK5GzY2wInfS_2ocXIuOsFQ",
+      "channel": "ReelFY",
+      "source": "api",
+      "title": "2026 안녕즈 결산, 안유진 MC 화이트 무대 #안유진 #가요대전",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "gP-VAQlqNvo",
+      "reason": "미등록 채널",
+      "channel_id": "UCK5GzY2wInfS_2ocXIuOsFQ",
+      "channel": "ReelFY",
+      "source": "api",
+      "title": "눈빛 한 번에 감다살 착장, IVE #아이브 #가요대전",
+      "held_at": "2026-12-31T18:41:16Z"
+    },
+    {
+      "video_id": "vGIs_sjN8Uw",
+      "reason": "미등록 채널",
+      "channel_id": "UCo341VUNmvdmOxhtW0QNpxw",
+      "channel": "핑이슈",
+      "source": "api",
+      "title": "2026 가요대전 아이브 'Looks Can Kill'",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "-LPT4OYJY9U",
+      "reason": "미등록 채널",
+      "channel_id": "UCB9b7_5GFLB21uaboAdlpsw",
+      "channel": "아이돌마켓팅",
+      "source": "api",
+      "title": "안유진 얼굴에 붉은 불빛이… 가요대전 레이저 논란, 어디까지 막아야 할까",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "SSVrYwviuiA",
+      "reason": "미등록 채널",
+      "channel_id": "UCUXXeeFSAAFW-v17Zo_w1tw",
+      "channel": "1분 핫이슈",
+      "source": "api",
+      "title": "안유진 옆에 우찬이 선다…오늘 밤 합동 무대, 곡은 아직 비밀 #Shorts",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "S7MG7oOoeYI",
+      "reason": "미등록 채널",
+      "channel_id": "UC5x_5JdNuhUnZF39IR-aj2A",
+      "channel": "tarrget",
+      "source": "api",
+      "title": "261224 가요대전 아이브 유진 MC 안유진 #IVE #YUJIN #유진",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "fWsirIUN0TU",
+      "reason": "미등록 채널",
+      "channel_id": "UCBzcmdW303MG1qwCC-Yscow",
+      "channel": "Star Pick 스타픽",
+      "source": "api",
+      "title": "핑클 화이트 부르던 안유진, 마지막 엔딩 표정에 다들 멈춤ㄷㄷ #안유진 #아이브 #가요대전",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "b0tYrYINjDo",
+      "reason": "미등록 채널",
+      "channel_id": "UCFMmRLPTPBCtgdmfbRyikNA",
+      "channel": "돌기록",
+      "source": "api",
+      "title": "아이브 꿍싯꿍싯 직캠 4K 3분할 | 2026 SBS 가요대전 Looks Can Kill",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "ESgFC6IcxK4",
+      "reason": "미등록 채널",
+      "channel_id": "UCkWJfwKswNEtSB5or3sElMw",
+      "channel": "고래뿜",
+      "source": "api",
+      "title": "안유진 가요대전 클로징, 눈가에 포착된 붉은 점과 마지막 인사",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "hHQCpSejlVg",
+      "reason": "미등록 채널",
+      "channel_id": "UCoy02-iLVVujQCPP9KtsF5Q",
+      "channel": "설렘갤러리",
+      "source": "api",
+      "title": "지수랑 안유진 한 화면에 잡힌 순간",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "Vh8ZgqAizW8",
+      "reason": "미등록 채널",
+      "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+      "channel": "어쩐지 아이돌",
+      "source": "api",
+      "title": "가요대전에서 헷갈려하는 연준을 안유진이 챙기는 방법 #안유진 #아이브 #연준 #투모로우바이투게더 #가요대전",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "ru6umUfUQB0",
+      "reason": "미등록 채널",
+      "channel_id": "UCB6C_N_A2DcUgR4F_ScxH2Q",
+      "channel": "안녕즈로그",
+      "source": "api",
+      "title": "261224 Looks Can Kill 안유진 #안유진 #아이브 #shorts",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "O9HtXI4XNFc",
+      "reason": "미등록 채널",
+      "channel_id": "UC6NpLySS-TqMYvXrg6rmJBQ",
+      "channel": "한국이 좋은 로사",
+      "source": "api",
+      "title": "MBC 가요대제전 첫 MC 카리나 vs SBS 가요대전 MC 안유진·지수, 연말 MC 비주얼 1위는?",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "OC-cwxsA3t4",
+      "reason": "미등록 채널",
+      "channel_id": "UCjm8dFaSh3AFaqOLXCG8O1A",
+      "channel": "덕질배달",
+      "source": "api",
+      "title": "다시는 못 볼 아이돌 조합 TOP5 ㄷㄷ",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "QM0M3cvQRZE",
+      "reason": "미등록 채널",
+      "channel_id": "UCm6HvOHuWX-yH_n8UN5f22Q",
+      "channel": "조선야화당",
+      "source": "api",
+      "title": "눈 내리는 마차 위 겨울 공주 안유진",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "Dn3pkeH3RUw",
+      "reason": "미등록 채널",
+      "channel_id": "UCrgv3NRZbMvkCoV5PmlLH3A",
+      "channel": "EON NEWS | 이온뉴스",
+      "source": "api",
+      "title": "생방송 중 안유진 눈 겨냥한 붉은 레이저… 2026 SBS 가요대전 충격 보안 참사",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "rqCYLyhJ1WU",
+      "reason": "미등록 채널",
+      "channel_id": "UCzf4p3IMNla3SCl_hZk8KPg",
+      "channel": "Bamgun",
+      "source": "api",
+      "title": "[4K] 261224 가요대전 아이브 안유진 (IVE ANYUJIN) - ‘Girls Girls Girls+Looks Can Kill’",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "h03JjfWpz2Q",
+      "reason": "미등록 채널",
+      "channel_id": "UC5IbeEH_EE8jv5LR9IkkBng",
+      "channel": "어떤가요",
+      "source": "api",
+      "title": "핑클과 안유진 ‘화이트’ 첫 박에 사라진 두 글자는?",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "jDh-aSlQksY",
+      "reason": "미등록 채널",
+      "channel_id": "UCze6Dh3DghIBkWsHk5yC1Iw",
+      "channel": "입덕톡",
+      "source": "api",
+      "title": "생방 몇 초 전 옆 MC한테 몰래 보낸 신호가 터진 이유ㅋㅋ (안유진·연준·성찬)",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "VPyL9Huol8c",
+      "reason": "미등록 채널",
+      "channel_id": "UCQTSijq3mLqodNBHTJQOdZw",
+      "channel": "CUEcam",
+      "source": "api",
+      "title": "아이브 안유진 가요대전 MC 직캠 | 261213",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "6-Z9msc2ik4",
+      "reason": "미등록 채널",
+      "channel_id": "UCFMmRLPTPBCtgdmfbRyikNA",
+      "channel": "돌기록",
+      "source": "api",
+      "title": "꿍싯꿍싯 원픽은?",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "ii6HwbMgNiE",
+      "reason": "미등록 채널",
+      "channel_id": "UCh3KRye5SFjGF2n5NcZTEfQ",
+      "channel": "82보자요",
+      "source": "api",
+      "title": "아이브 가요대전 모아보기 GIRLS GIRLS GIRLS + LOOKS CAN KILL",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "MltGTxzOb5o",
+      "reason": "미등록 채널",
+      "channel_id": "UCXv7U5a5g8K0YgK-sOjq2ZQ",
+      "channel": "대한수호",
+      "source": "api",
+      "title": "몸매 미쳤다고 난리난 아이브 안유진 가요대전 무대",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "IdXUQefhWA4",
+      "reason": "미등록 채널",
+      "channel_id": "UCRY1FL7BrMR5ZJi0OSiD1tQ",
+      "channel": "Kawaiian",
+      "source": "api",
+      "title": "261224 SBS YUJIN focus (안유진)  - ‘Looks Can Kill’",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "d1wF2Cy4qtY",
+      "reason": "미등록 채널",
+      "channel_id": "UC_cRXjjJEmkw8ipdqug3XrQ",
+      "channel": "썰제작소",
+      "source": "api",
+      "title": "가요대전 난리 난 무대 레전드 TOP6 #리센느 #미나미 #가요대전",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "1RI5UwQDzNA",
+      "reason": "미등록 채널",
+      "channel_id": "UCBViv92_Ngdc7046Q948GFw",
+      "channel": "뇌이징",
+      "source": "api",
+      "title": "눈가에 붉은 점 찍힌 순간 안유진이 한 행동",
+      "held_at": "2026-12-31T18:41:17Z"
+    },
+    {
+      "video_id": "bWrfJhJDwsI",
+      "reason": "미등록 채널",
+      "channel_id": "UCxIn4kmlcbGPbvlojg9KT6g",
+      "channel": "머니맨",
+      "source": "api",
+      "title": "가요대전 MC 보다가 마차 타고 나와 핑클 화이트 부른 안유진",
+      "held_at": "2026-12-31T18:41:17Z"
     }
   ]
 }
