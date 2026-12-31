@@ -71,7 +71,7 @@
     "updated_at": "2026-12-29T19:41:43Z"
   },
   "radar_index": 8,
-  "radar_at": "2026-12-31T09:32:45Z",
+  "radar_at": "2026-12-31T11:52:59Z",
   "query_last_run": {
     "IVE": 1798180164.7359672,
     "아이브": 1798180164.7359672,
@@ -140,8 +140,8 @@
     "IVE 비하인드": 1798700030.0256455,
     "KiiiKiii 비하인드": 1798709564.8539681,
     "IVE 리허설": 1798709564.8539681,
-    "KiiiKiii 리허설": 1798562358.543953,
-    "IVE 티저": 1798562358.543953,
+    "KiiiKiii 리허설": 1798717978.5834248,
+    "IVE 티저": 1798717978.5834248,
     "KiiiKiii 티저": 1798573131.7304304,
     "IVE 쇼츠": 1798573131.7304304,
     "KiiiKiii 쇼츠": 1798573286.9868343,
@@ -260,7 +260,7 @@
   ],
   "rss_fallback_at": "2026-12-31T06:59:27Z",
   "fan_index": 2,
-  "fan_at": "2026-12-31T08:18:20Z",
+  "fan_at": "2026-12-31T11:53:02Z",
   "fan_total": 101,
   "fan_history_at": {
     "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z",
@@ -277,7 +277,8 @@
     "UC6mx8vHGBawpyPy0t1O79Yw": "2026-12-30T22:20:34Z",
     "UC70Hwe3nc_0I09_hgrYJsSg": "2026-12-31T01:41:47Z",
     "UC7zafKURHcYmMbV77-5Dk-A": "2026-12-31T05:10:24Z",
-    "UC867DLFVkjshrricN8oI1mg": "2026-12-31T08:18:20Z"
+    "UC867DLFVkjshrricN8oI1mg": "2026-12-31T08:18:20Z",
+    "UC8cS_1Z7tpPAqaEl_nxgkEw": "2026-12-31T11:53:02Z"
   },
   "fan_history": {
     "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw",
@@ -294,7 +295,8 @@
     "UC6mx8vHGBawpyPy0t1O79Yw": "EAAaHlBUOkNESWlFRE5EUmtRMU5qRXlOamMwTVVFMk56SQ",
     "UC70Hwe3nc_0I09_hgrYJsSg": "EAAaHlBUOkNESWlFRFpCTlRaRVF6TkRSVUZFTXpaRk9VVQ",
     "UC7zafKURHcYmMbV77-5Dk-A": "EAAaHlBUOkNESWlFRFl3UTBWR05UTTJSVVV3TURjNVF6RQ",
-    "UC867DLFVkjshrricN8oI1mg": "EAAaHlBUOkNESWlFREZETkRWRE1Ea3lNVUUyUXpKR05UYw"
+    "UC867DLFVkjshrricN8oI1mg": "EAAaHlBUOkNESWlFREZETkRWRE1Ea3lNVUUyUXpKR05UYw",
+    "UC8cS_1Z7tpPAqaEl_nxgkEw": "EAAaHlBUOkNESWlFREV4TURsQk9UUkZOVUl6TVVWRE5rWQ"
   },
   "fan_checked": {
     "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T08:37:21Z",
@@ -326,11 +328,13 @@
     "UCG_ybyFrrssSL8zDvI0L7MA": "2026-12-31T05:10:24Z",
     "UCHj7F-Humh_jmi-7e6YcXgg": "2026-12-31T05:10:24Z",
     "UCGzslUFoXuA6DmXznkPX0Tg": "2026-12-31T08:18:20Z",
-    "UCIlhESAyTLC7dV7-0qdNr_w": "2026-12-31T08:18:20Z"
+    "UCIlhESAyTLC7dV7-0qdNr_w": "2026-12-31T08:18:20Z",
+    "UCI1UuwBA7mzU2uLBga6AwIA": "2026-12-31T11:53:02Z",
+    "UCIxkoptbMs72N2b6kzzZR9w": "2026-12-31T11:53:02Z"
   },
   "fan_recent_groups": [
     "IVE",
-    "IVE",
+    "KiiiKiii",
     "IVE",
     "KiiiKiii",
     "IVE",

@@ -1,5 +1,21 @@
 {
-  "note": "Fan live broadcasts, their re-uploads and every edit cut from one are out of scope forever. fan_lane.py writes an id here once; no collector may publish it, and the catalog and the app snapshot drop it.",
-  "count": 0,
-  "items": []
+  "count": 2,
+  "items": [
+    {
+      "video_id": "O7pCTbDrM5Q",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T11:52:59Z",
+      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+      "channel": "쭌자카 버스킹 채널",
+      "title": "미주 [ KiiiKiii (키키) '404' + 리허설 ] (20260222) 리바이브엑스 𝐑𝐄𝐕𝐈𝐕𝐄𝐗 KPOP IN PUBLIC 홍대 쭌자카"
+    },
+    {
+      "video_id": "TmQnQO6XisQ",
+      "reason": "fan-live",
+      "blocked_at": "2026-12-31T11:52:59Z",
+      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+      "channel": "FMV MAKER",
+      "title": "IVE 아이브 'MET MY MATCH' M/V TEASER"
+    }
+  ]
 }
