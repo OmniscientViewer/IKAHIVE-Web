@@ -1,7 +1,7 @@
 {
   "note": "Live state of the group channels, written by the collector sweep.",
-  "generated_at": "2026-12-31T08:55:01Z",
-  "checked": 1798707301068,
+  "generated_at": "2026-12-31T09:53:09Z",
+  "checked": 1798710789189,
   "channels": [
     "UC-Fnix71vRP64WXeo0ikd0Q",
     "UCaHwGJXFb28TekZMf7iFg5Q"
@@ -9,7 +9,103 @@
   "items": [
     {
       "kind": "youtube#video",
-      "etag": "IkweCGPyIMZHVDsXEDn5QrKtArQ",
+      "etag": "i5qIw7g5plABk0RM2_UOHltUVdE",
+      "id": "iI4Q5iw7LGE",
+      "snippet": {
+        "publishedAt": "2026-12-31T06:39:19Z",
+        "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+        "title": "Usap-Usapan: What We Know So Far (December 31, 2026) | Livestream",
+        "description": "Watch the latest episode of 'What We Know So Far' today, (December 31, 2026). \n\n'What We Know So Far' is GMA News’ latest newscast anchored on verification journalism, helping viewers make sense of trending stories, claims, rumors, and viral posts.\n\nIt looks into what’s true, what’s false, and what’s still unclear, while keeping you updated as the facts develop.\n\nCatch 'What We Know So Far' Mondays to Fridays, 6:00 PM to 6:30 PM on GTV.\n#WhatWeKnowSoFar #GMANews #SerbisyongTotoo #BreakingNews\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/iI4Q5iw7LGE/default.jpg?v=6b35f89c",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/iI4Q5iw7LGE/mqdefault.jpg?v=6b35f89c",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/iI4Q5iw7LGE/hqdefault.jpg?v=6b35f89c",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/iI4Q5iw7LGE/sddefault.jpg?v=6b35f89c",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/iI4Q5iw7LGE/maxresdefault.jpg?v=6b35f89c",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/iI4Q5iw7LGE/fhddefault.jpg?v=6b35f89c",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "GMA News",
+        "tags": [
+          "LIVE",
+          "News",
+          "Breaking News",
+          "GMA News",
+          "series: What We Know So Far",
+          "series:wwksf",
+          "What We Know So Far full episode",
+          "What We Know So Far livestream",
+          "GMA News What We Know So Far",
+          "GTV What We Know So Far",
+          "What We Know So Far December 31 2026",
+          "gendermale",
+          "impeachment livestream",
+          "topic: weather",
+          "format: live",
+          "viral videos philippines",
+          "breaking news",
+          "live streaming Dec 31",
+          "lotto results"
+        ],
+        "categoryId": "25",
+        "liveBroadcastContent": "live",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "Usap-Usapan: What We Know So Far (December 31, 2026) | Livestream",
+          "description": "Watch the latest episode of 'What We Know So Far' today, (December 31, 2026). \n\n'What We Know So Far' is GMA News’ latest newscast anchored on verification journalism, helping viewers make sense of trending stories, claims, rumors, and viral posts.\n\nIt looks into what’s true, what’s false, and what’s still unclear, while keeping you updated as the facts develop.\n\nCatch 'What We Know So Far' Mondays to Fridays, 6:00 PM to 6:30 PM on GTV.\n#WhatWeKnowSoFar #GMANews #SerbisyongTotoo #BreakingNews\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+        },
+        "defaultAudioLanguage": "fil"
+      },
+      "contentDetails": {
+        "duration": "P0D",
+        "dimension": "2d",
+        "definition": "sd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "status": {
+        "uploadStatus": "uploaded",
+        "privacyStatus": "public",
+        "license": "youtube",
+        "embeddable": true,
+        "publicStatsViewable": false,
+        "madeForKids": false
+      },
+      "liveStreamingDetails": {
+        "actualStartTime": "2026-12-31T09:44:33Z",
+        "scheduledStartTime": "2026-12-31T06:40:00Z",
+        "concurrentViewers": "70",
+        "activeLiveChatId": "Cg0KC2lJNFE1aXc3TEdFKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILaUk0UTVpdzdMR0U"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "Ixd08z2OaMfVDaW_3Kg_sQSBv1Y",
       "id": "TGZQmthP4c0",
       "snippet": {
         "publishedAt": "2026-12-30T23:16:09Z",
@@ -101,12 +197,110 @@
       "liveStreamingDetails": {
         "actualStartTime": "2026-12-31T07:22:54Z",
         "scheduledStartTime": "2026-12-31T08:00:00Z",
-        "concurrentViewers": "72",
+        "concurrentViewers": "229",
         "activeLiveChatId": "Cg0KC1RHWlFtdGhQNGMwKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILVEdaUW10aFA0YzA"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "3vgdua21PiFMv9b-MiifQBw7BiM",
+      "id": "byPc0IR9i2A",
+      "snippet": {
+        "publishedAt": "2026-12-31T01:40:20Z",
+        "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
+        "title": "🔴 Live ชงข่าวเขย่าจอ | คุมตัว “เมียจิมมี่” สอบปากคำ เค้นถาม “จิมมี่” อยู่ไหน? | 31 ธ.ค.69",
+        "description": "- ตีกันกลางงานผ้าป่า พ่อเข้าห้ามถูกตีหัวแตก\n- คนร้ายซุ่มยิง “อดีต สจ.” เจ็บบนเวทีปีใหม่ม้ง\n- ก๊งเหล้ากันข้ามคืน เช้ามาคว้ามีดแทงกันเจ็บ\n- ชาวบ้านผวา! พบลูกระเบิดซุกริมคลองประปา\n.\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/byPc0IR9i2A/default.jpg?v=6b3615b0",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/byPc0IR9i2A/mqdefault.jpg?v=6b3615b0",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/byPc0IR9i2A/hqdefault.jpg?v=6b3615b0",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/byPc0IR9i2A/sddefault.jpg?v=6b3615b0",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/byPc0IR9i2A/maxresdefault.jpg?v=6b3615b0",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/byPc0IR9i2A/fhddefault.jpg?v=6b3615b0",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "ข่าวเวิร์คพอยท์ 23",
+        "tags": [
+          "ข่าวเวิร์คพอยท์23",
+          "ข่าวเวิร์คพอยท์23ออนไลน์",
+          "ข่าวล่าสุดวันนี้",
+          "ข่าวออนไลน์",
+          "Workpoint News",
+          "WorkpointNews",
+          "Workpoint",
+          "ข่าววันนี้",
+          "ข่าวทั่วไป",
+          "ข่าวย้อนหลัง",
+          "ข่าวเด่น",
+          "เกาะกระแส",
+          "ดูข่าวย้อนหลัง",
+          "news",
+          "onlinenews",
+          "workpointentertainment",
+          "ข่าวดัง",
+          "ข่าวการเมือง",
+          "ข่าวสด"
+        ],
+        "categoryId": "25",
+        "liveBroadcastContent": "live",
+        "defaultLanguage": "th",
+        "localized": {
+          "title": "🔴 Live ชงข่าวเขย่าจอ | คุมตัว “เมียจิมมี่” สอบปากคำ เค้นถาม “จิมมี่” อยู่ไหน? | 31 ธ.ค.69",
+          "description": "- ตีกันกลางงานผ้าป่า พ่อเข้าห้ามถูกตีหัวแตก\n- คนร้ายซุ่มยิง “อดีต สจ.” เจ็บบนเวทีปีใหม่ม้ง\n- ก๊งเหล้ากันข้ามคืน เช้ามาคว้ามีดแทงกันเจ็บ\n- ชาวบ้านผวา! พบลูกระเบิดซุกริมคลองประปา\n.\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+        },
+        "defaultAudioLanguage": "th"
+      },
+      "contentDetails": {
+        "duration": "P0D",
+        "dimension": "2d",
+        "definition": "sd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "status": {
+        "uploadStatus": "uploaded",
+        "privacyStatus": "public",
+        "license": "youtube",
+        "embeddable": true,
+        "publicStatsViewable": true,
+        "madeForKids": false
+      },
+      "liveStreamingDetails": {
+        "actualStartTime": "2026-12-31T08:58:00Z",
+        "scheduledStartTime": "2026-12-31T09:00:00Z",
+        "concurrentViewers": "1379",
+        "activeLiveChatId": "Cg0KC2J5UGMwSVI5aTJBKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILYnlQYzBJUjlpMkE"
       }
     }
   ],
   "confirmed": {
-    "TGZQmthP4c0": 1798707301.0684068
+    "iI4Q5iw7LGE": 1798710789.18903,
+    "TGZQmthP4c0": 1798710789.18903,
+    "byPc0IR9i2A": 1798710789.18903
   }
 }
