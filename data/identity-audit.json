@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-30T21:24:13Z",
+  "generated_at": "2026-12-31T20:57:22Z",
   "totals": {
-    "scanned": 19057,
-    "verified": 19056,
-    "verified_strong": 19056,
+    "scanned": 19349,
+    "verified": 19349,
+    "verified_strong": 19349,
     "verified_by_name": 0,
-    "member_tags_corrected": 275,
+    "member_tags_corrected": 281,
     "categories_corrected": 0,
     "pending": 0,
-    "rejected": 1
+    "rejected": 0
   },
   "by_source": {
     "contents": {
-      "verified": 18787,
+      "verified": 19079,
       "pending": 0,
-      "rejected": 1
+      "rejected": 0
     },
     "berriz": {
-      "verified": 164,
+      "verified": 165,
       "pending": 0,
       "rejected": 0
     },
@@ -28,102 +28,46 @@
     }
   },
   "by_group": {
-    "IVE": 15505,
-    "KiiiKiii": 3351,
-    "KiiiKiii, IVE": 97,
-    "IVE, KiiiKiii": 104
+    "IVE": 15727,
+    "KiiiKiii": 3419,
+    "KiiiKiii, IVE": 98,
+    "IVE, KiiiKiii": 105
   },
   "by_member": {
     "가을": {
-      "VERIFIED": 4650
+      "VERIFIED": 4716
     },
     "레이": {
-      "VERIFIED": 5258
+      "VERIFIED": 5324
     },
     "리즈": {
-      "VERIFIED": 5261
+      "VERIFIED": 5327
     },
     "수이": {
-      "VERIFIED": 1440
+      "VERIFIED": 1455
     },
     "안유진": {
-      "VERIFIED": 5897
+      "VERIFIED": 5978
     },
     "이서": {
-      "VERIFIED": 4401,
-      "REJECTED": 1
+      "VERIFIED": 4467
     },
     "이솔": {
-      "VERIFIED": 1400
+      "VERIFIED": 1416
     },
     "장원영": {
-      "VERIFIED": 5876
+      "VERIFIED": 5948
     },
     "지유": {
-      "VERIFIED": 1479
+      "VERIFIED": 1500
     },
     "키야": {
-      "VERIFIED": 1467
+      "VERIFIED": 1487
     },
     "하음": {
-      "VERIFIED": 1434
+      "VERIFIED": 1450
     }
   },
-  "rejected": [
-    {
-      "video_id": "_Ro5CH3cdGM",
-      "source": "contents",
-      "status": "REJECTED",
-      "reason": "다른 인물·단어로 판독(이서진, 이서진이)",
-      "stored_group": "IVE",
-      "stored_member": "이서",
-      "channel": "PICKCON / 픽콘",
-      "date": "2026-11-26",
-      "title": "이서진 한지민, 20년 찐친의 티격태격｜'그냥 사람 친구' 제작발표회 Lee Seo-jin Han Ji-min",
-      "signals": {
-        "title_groups": [],
-        "tag_groups": [],
-        "description_groups": [],
-        "channel_group": null,
-        "channel_member": null,
-        "broadcaster": true,
-        "hashtags": [],
-        "member_mentions": [],
-        "dual_script": [],
-        "strong_members": [],
-        "blocked_readings": [
-          "이서진",
-          "이서진이"
-        ]
-      },
-      "decided_at": "2026-12-30T21:24:11Z",
-      "note": "IVE·KiiiKiii 관련 근거가 확인되지 않아 공개 목록에서 제외. 영상 ID와 판정 근거는 data/identity-excluded.json 에 보존.",
-      "record": {
-        "date": "2026-11-26",
-        "published_at": "2026-11-26T07:55:14Z",
-        "title": "이서진 한지민, 20년 찐친의 티격태격｜'그냥 사람 친구' 제작발표회 Lee Seo-jin Han Ji-min",
-        "member": "이서",
-        "group": "IVE",
-        "category": "PICKCON / 픽콘",
-        "channel": "PICKCON / 픽콘",
-        "video_id": "_Ro5CH3cdGM",
-        "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
-        "source_kind": "external",
-        "duration": 501,
-        "thumbnail_url": "https://i.ytimg.com/vi/_Ro5CH3cdGM/hqdefault.jpg",
-        "description": "00:00 오프닝\n00:09 14년 차 짐꾼, 드디어 해방\n01:00 팀장 한지민 vs '나 때는' 이서진\n02:21 밤티가 무슨 뜻?\n03:26 이서진이 본 한지민\n05:06 한지민이 본 이서진\n07:10 마지막 인사",
-        "description_state": "verified",
-        "description_source": "youtube-data-api",
-        "description_hashtags": [],
-        "playable": true,
-        "duration_state": "verified",
-        "duration_source": "youtube-data-api",
-        "duration_verified_at": "2026-12-30T20:02:42Z",
-        "bucket": "Variety",
-        "shorts": false,
-        "url": "https://www.youtube.com/watch?v=_Ro5CH3cdGM"
-      }
-    }
-  ],
+  "rejected": [],
   "pending": []
 }
