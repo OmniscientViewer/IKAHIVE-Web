@@ -1,6 +1,6 @@
 {
  "updated_at": "2027-01-01T12:09:16Z",
- "count": 4496,
+ "count": 4492,
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -2617,37 +2617,6 @@
    "held_at": "2026-12-27T20:34:10Z"
   },
   {
-   "video_id": "D6Twkw83HQs",
-   "reason": "팬 직캠 (@berettafamily)",
-   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-   "channel": "Just another Dive for IVE",
-   "source": "contents.json",
-   "title": "IVE 아이브 Lollapalooza Paris 2025 LOVE DIVE barricade fancam 20250720",
-   "held_at": "2026-12-29T03:06:09Z",
-   "row": {
-    "date": "2025-07-21",
-    "published_at": "2025-07-21T09:33:47Z",
-    "title": "IVE 아이브 Lollapalooza Paris 2025 LOVE DIVE barricade fancam 20250720",
-    "member": null,
-    "group": "IVE",
-    "category": "Just another Dive for IVE",
-    "channel": "Just another Dive for IVE",
-    "video_id": "D6Twkw83HQs",
-    "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-    "duration": 182,
-    "thumbnail_url": "https://i.ytimg.com/vi/D6Twkw83HQs/hqdefault.jpg",
-    "description": "Excuse the loud fan chants / sing-along and screams- it’s a music festival after all!\n\nShot on Samsung S24 Ultra \n\nFourth row from stage\n\nDo not repost without permission- please respect the efforts put into this \n\nMore fancams from this performance coming soon",
-    "description_hashtags": [],
-    "playable": true,
-    "duration_state": "verified",
-    "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:43:01Z",
-    "bucket": "Stage",
-    "shorts": false,
-    "url": "https://www.youtube.com/watch?v=D6Twkw83HQs"
-   }
-  },
-  {
    "video_id": "D6U4GdClYCk",
    "reason": "미등록 채널",
    "channel_id": "UCqUnzFlt5HjatxgMhgXuROA",
@@ -2893,37 +2862,6 @@
    "held_at": "2026-12-29T12:05:15Z"
   },
   {
-   "video_id": "EWSU81X0YTs",
-   "reason": "팬 직캠 (@berettafamily)",
-   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-   "channel": "Just another Dive for IVE",
-   "source": "contents.json",
-   "title": "IVE Fan Concert the Prom Queens in Taipei 20230625 Royal",
-   "held_at": "2026-12-29T03:06:09Z",
-   "row": {
-    "date": "2023-06-27",
-    "published_at": "2023-06-27T14:09:33Z",
-    "title": "IVE Fan Concert the Prom Queens in Taipei 20230625 Royal",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
-    "group": "IVE",
-    "category": "Just another Dive for IVE",
-    "channel": "Just another Dive for IVE",
-    "video_id": "EWSU81X0YTs",
-    "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-    "duration": 189,
-    "thumbnail_url": "https://i.ytimg.com/vi/EWSU81X0YTs/hqdefault.jpg",
-    "description": "IVE Fan Concert the Prom Queens in Taipei 20230625 Royal",
-    "description_hashtags": [],
-    "playable": true,
-    "duration_state": "verified",
-    "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:43:02Z",
-    "bucket": "Stage",
-    "shorts": false,
-    "url": "https://www.youtube.com/watch?v=EWSU81X0YTs"
-   }
-  },
-  {
    "video_id": "Egle4GFRZa4",
    "reason": "미등록 채널",
    "channel_id": "UC1ifSsWUG241rRfK0ezYCgA",
@@ -2985,37 +2923,6 @@
    "source": "api",
    "title": "생방송 중 안유진 눈가에 빨간 점이… 5년 차 MC의 소름 돋는 대처 #안유진 #아이브\r#가요대전",
    "held_at": "2026-12-28T19:39:01Z"
-  },
-  {
-   "video_id": "FIDtRsNzBMg",
-   "reason": "팬 직캠 (@berettafamily)",
-   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-   "channel": "Just another Dive for IVE",
-   "source": "contents.json",
-   "title": "IVE Fan Concert the Prom Queens in Taipei 20230624 Kitsch",
-   "held_at": "2026-12-29T03:06:09Z",
-   "row": {
-    "date": "2023-06-25",
-    "published_at": "2023-06-25T02:03:12Z",
-    "title": "IVE Fan Concert the Prom Queens in Taipei 20230624 Kitsch",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
-    "group": "IVE",
-    "category": "Just another Dive for IVE",
-    "channel": "Just another Dive for IVE",
-    "video_id": "FIDtRsNzBMg",
-    "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-    "duration": 195,
-    "thumbnail_url": "https://i.ytimg.com/vi/FIDtRsNzBMg/hqdefault.jpg",
-    "description": "IVE Fan Concert the Prom Queens in Taipei 20230624 Kitsch",
-    "description_hashtags": [],
-    "playable": true,
-    "duration_state": "verified",
-    "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:43:02Z",
-    "bucket": "Stage",
-    "shorts": false,
-    "url": "https://www.youtube.com/watch?v=FIDtRsNzBMg"
-   }
   },
   {
    "video_id": "FNg3nY4E9ag",
@@ -6966,37 +6873,6 @@
     "bucket": "Variety",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=baEGDt9p5ew"
-   }
-  },
-  {
-   "video_id": "bf3c60ihPbA",
-   "reason": "팬 직캠 (@berettafamily)",
-   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-   "channel": "Just another Dive for IVE",
-   "source": "contents.json",
-   "title": "IVE 아이브 Lollapalooza Berlin 2025 LOVE DIVE barricade fancam 20250712",
-   "held_at": "2026-12-29T03:06:09Z",
-   "row": {
-    "date": "2025-07-13",
-    "published_at": "2025-07-13T10:20:16Z",
-    "title": "IVE 아이브 Lollapalooza Berlin 2025 LOVE DIVE barricade fancam 20250712",
-    "member": null,
-    "group": "IVE",
-    "category": "Just another Dive for IVE",
-    "channel": "Just another Dive for IVE",
-    "video_id": "bf3c60ihPbA",
-    "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
-    "duration": 183,
-    "thumbnail_url": "https://i.ytimg.com/vi/bf3c60ihPbA/hqdefault.jpg",
-    "description": "Excuse the loud fan chants and screams- it’s a music festival after all!\n\nShot on iPhone 15 Pro Max \n\nSecond row from stage\n\nDo not repost without permission- please respect the efforts put into this \n\nMore fancams from this performance coming soon",
-    "description_hashtags": [],
-    "playable": true,
-    "duration_state": "verified",
-    "duration_source": "youtube-data-api",
-    "duration_verified_at": "2026-12-25T19:43:15Z",
-    "bucket": "Stage",
-    "shorts": false,
-    "url": "https://www.youtube.com/watch?v=bf3c60ihPbA"
    }
   },
   {
