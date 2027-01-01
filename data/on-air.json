@@ -1,15 +1,14 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T05:33:35Z",
- "checked": 1798781615102,
+ "generated_at": "2027-01-01T05:58:54Z",
+ "checked": 1798783134581,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "I0CdBA67_FY": 1798779629.890691,
-  "yovrXkNt50Y": 1798779629.890691,
-  "8oaU3R0zkFM": 1798781615.1021953
+  "8oaU3R0zkFM": 1798783134.5815125,
+  "lXCzZkumFhA": 1798783134.5815125
  },
  "items": [
   {
@@ -98,148 +97,53 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "ZBMedK1zXkHRUP9ntpQgH-VH7fo",
-   "id": "I0CdBA67_FY",
+   "etag": "ybayQb5nn7s8f3M05to4yG2wwbw",
+   "id": "lXCzZkumFhA",
    "snippet": {
-    "publishedAt": "2026-12-31T23:01:27Z",
-    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "LIVE - First Friday of the Year Mass (Jan. 1, 2027) | GMA News",
-    "description": "Sabay-sabay tayong dumulog sa Panginoon sa ikalawang araw ng Misa-Nobenaryo sa Karangalan ng Mahal na Poong Jesus Nazareno ngayong unang Biyernes ng taon, Jan. 1, 2027.\n\nCourtesy: Minor Basilica and National Shrine of Jesus Nazareno\n\nBisitahin ang www.gmanetwork.com/news para sa updates\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/I0CdBA67_FY/default.jpg?v=6b36dec9",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/I0CdBA67_FY/mqdefault.jpg?v=6b36dec9",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/I0CdBA67_FY/hqdefault.jpg?v=6b36dec9",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/I0CdBA67_FY/sddefault.jpg?v=6b36dec9",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/I0CdBA67_FY/maxresdefault.jpg?v=6b36dec9",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    "channelTitle": "GMA News",
-    "tags": [
-     "News",
-     "GMA News",
-     "GMA News today",
-     "GMA live today",
-     "latest news today",
-     "genre: Newscast",
-     "genre: Breaking News",
-     "series: GMA News",
-     "vertical: news",
-     "format: highlight",
-     "GMA Livestream today",
-     "Latest news today",
-     "Top News today",
-     "gendermale",
-     "impeachment",
-     "duterte",
-     "impeachment sara duterte",
-     "impeachment trial",
-     "sara duterte impeachment trial",
-     "senate of the philippines",
-     "Senate live",
-     "VP Sara ang Hatol",
-     "VP Sara verdict",
-     "Ang Hatol",
-     "VP Sara Duterte ang hatol",
-     "Verdict day sara duterte"
-    ],
-    "categoryId": "25",
-    "liveBroadcastContent": "live",
-    "defaultLanguage": "fil",
-    "localized": {
-     "title": "LIVE - First Friday of the Year Mass (Jan. 1, 2027) | GMA News",
-     "description": "Sabay-sabay tayong dumulog sa Panginoon sa ikalawang araw ng Misa-Nobenaryo sa Karangalan ng Mahal na Poong Jesus Nazareno ngayong unang Biyernes ng taon, Jan. 1, 2027.\n\nCourtesy: Minor Basilica and National Shrine of Jesus Nazareno\n\nBisitahin ang www.gmanetwork.com/news para sa updates\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-    },
-    "defaultAudioLanguage": "fil"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": false,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T04:16:32Z",
-    "scheduledStartTime": "2027-01-01T04:15:00Z",
-    "concurrentViewers": "137",
-    "activeLiveChatId": "Cg0KC0kwQ2RCQTY3X0ZZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILSTBDZEJBNjdfRlk"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "pBU1fcJVVhnbtI8DV63RiQpGrZg",
-   "id": "yovrXkNt50Y",
-   "snippet": {
-    "publishedAt": "2027-01-01T03:22:32Z",
+    "publishedAt": "2027-01-01T03:20:49Z",
     "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
-    "title": "🔴Live | Outlook Report | ปีใหม่ แต่ศึกยังไม่จบ เปิดสาร “สี–ปูติน–เซเลนสกี” | 1 ม.ค.70",
-    "description": "#ปีใหม่\n#แต่ศึกยังไม่จบ\n#เปิดสารสีปูตินเซเลนสกี\n#ข่าวเวิร์พอยท์ \n#OUTLOOKREPORT\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
+    "title": "🔴Live ข่าวเที่ยงเวิร์คพอยท์ | ปีใหม่กับหนี้ก้อนเดิม ทำงานเพื่อใช้ชีวิตหรือใช้หนี้? | 1 ม.ค.70",
+    "description": "- นายกฯ สวัสดีปีใหม่ ขอบคุณไทยฝ่าวิกฤตปี 69\n- รับศักราชใหม่! นทท. แห่ชม “แสงแรก”  ปี 2570\n- ทำบุญรับปีใหม่ ร่วมตักบาตรพระสงฆ์ 574 รูป\n- ปีใหม่สยอง! พลุระเบิดคร่าชีวิตหนุ่มหัวขาด\n\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
     "thumbnails": {
      "default": {
-      "url": "https://i.ytimg.com/vi/yovrXkNt50Y/default.jpg?v=6b37219c",
+      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/default.jpg?v=6b3730cb",
       "width": 120,
       "height": 90
      },
      "medium": {
-      "url": "https://i.ytimg.com/vi/yovrXkNt50Y/mqdefault.jpg?v=6b37219c",
+      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/mqdefault.jpg?v=6b3730cb",
       "width": 320,
       "height": 180
      },
      "high": {
-      "url": "https://i.ytimg.com/vi/yovrXkNt50Y/hqdefault.jpg?v=6b37219c",
+      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/hqdefault.jpg?v=6b3730cb",
       "width": 480,
       "height": 360
      },
      "standard": {
-      "url": "https://i.ytimg.com/vi/yovrXkNt50Y/sddefault.jpg?v=6b37219c",
+      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/sddefault.jpg?v=6b3730cb",
       "width": 640,
       "height": 480
      },
      "maxres": {
-      "url": "https://i.ytimg.com/vi/yovrXkNt50Y/maxresdefault.jpg?v=6b37219c",
+      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/maxresdefault.jpg?v=6b3730cb",
       "width": 1280,
       "height": 720
      },
      "fhd": {
-      "url": "https://i.ytimg.com/vi/yovrXkNt50Y/fhddefault.jpg?v=6b37219c",
+      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/fhddefault.jpg?v=6b3730cb",
       "width": 1920,
       "height": 1080
      }
     },
     "channelTitle": "ข่าวเวิร์คพอยท์ 23",
     "tags": [
+     "เบนซ์ กิตติกรณ์ ศิลปดนตรี",
+     "หยก รินรดา รวีเลิศ",
      "ข่าวเช้าเวิร์คพอยท์",
-     "ข่าวเวิร์คพอยท์",
-     "ข่าวเวิร์คพอยท์ออนไลน์",
+     "ข่าวเช้าสุดสัปดาห์",
+     "ข่าวเวิร์คพอยท์23",
+     "ข่าวเวิร์คพอยท์23ออนไลน์",
      "ข่าวล่าสุดวันนี้",
      "ข่าวออนไลน์",
      "Workpoint News",
@@ -254,14 +158,16 @@
      "news",
      "onlinenews",
      "workpointentertainment",
-     "ข่าวการเมือง"
+     "ข่าวดัง",
+     "ข่าวการเมือง",
+     "ข่าวสด"
     ],
     "categoryId": "25",
     "liveBroadcastContent": "live",
     "defaultLanguage": "th",
     "localized": {
-     "title": "🔴Live | Outlook Report | ปีใหม่ แต่ศึกยังไม่จบ เปิดสาร “สี–ปูติน–เซเลนสกี” | 1 ม.ค.70",
-     "description": "#ปีใหม่\n#แต่ศึกยังไม่จบ\n#เปิดสารสีปูตินเซเลนสกี\n#ข่าวเวิร์พอยท์ \n#OUTLOOKREPORT\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+     "title": "🔴Live ข่าวเที่ยงเวิร์คพอยท์ | ปีใหม่กับหนี้ก้อนเดิม ทำงานเพื่อใช้ชีวิตหรือใช้หนี้? | 1 ม.ค.70",
+     "description": "- นายกฯ สวัสดีปีใหม่ ขอบคุณไทยฝ่าวิกฤตปี 69\n- รับศักราชใหม่! นทท. แห่ชม “แสงแรก”  ปี 2570\n- ทำบุญรับปีใหม่ ร่วมตักบาตรพระสงฆ์ 574 รูป\n- ปีใหม่สยอง! พลุระเบิดคร่าชีวิตหนุ่มหัวขาด\n\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
     },
     "defaultAudioLanguage": "th"
    },
@@ -283,12 +189,12 @@
     "madeForKids": false
    },
    "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T04:58:26Z",
-    "scheduledStartTime": "2027-01-01T05:00:00Z",
-    "concurrentViewers": "30",
-    "activeLiveChatId": "Cg0KC3lvdnJYa050NTBZKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILeW92clhrTnQ1MFk"
+    "actualStartTime": "2027-01-01T05:18:05Z",
+    "scheduledStartTime": "2027-01-01T05:20:00Z",
+    "concurrentViewers": "290",
+    "activeLiveChatId": "Cg0KC2xYQ3paa3VtRmhBKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILbFhDelprdW1GaEE"
    }
   }
  ],
- "count": 3
+ "count": 2
 }

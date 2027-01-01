@@ -637043,5 +637043,35 @@
     "bucket": "Cover",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=oCeFyNq-nps"
+  },
+  {
+    "date": "2027-01-01",
+    "published_at": "2027-01-01T05:14:39Z",
+    "title": "#IVE 는 행운 배달 중...🍀 행운 가득 안고 1월 7일, 엠카에서 만나요! ♡ #MCOUNTDOWN #엠카운트다운",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "group": "IVE",
+    "category": "Mnet K-POP",
+    "channel": "Mnet K-POP",
+    "video_id": "PapCJ_LCJiY",
+    "channel_id": "UCbD8EppRX3ZwJSou-TVo90A",
+    "source_kind": "external",
+    "duration": 28,
+    "thumbnail_url": "https://i.ytimg.com/vi/PapCJ_LCJiY/hqdefault.jpg",
+    "description": "",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_hashtags": [
+      "#IVE",
+      "#MCOUNTDOWN",
+      "#엠카운트다운"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-01T05:58:54Z",
+    "bucket": "Stage",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/PapCJ_LCJiY",
+    "shorts_bucket": "Stage"
   }
 ]
