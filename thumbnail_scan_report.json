@@ -4,24 +4,24 @@
   {
    "file": "catalog.json",
    "exists": true,
-   "total": 19403,
+   "total": 19407,
    "empty": 0,
    "invalid": 0,
-   "expired": 1,
+   "expired": 0,
    "dummy": 0,
-   "ok": 19402,
-   "repaired": 1,
+   "ok": 19407,
+   "repaired": 0,
    "notice_fallback": 0
   },
   {
    "file": "contents.json",
    "exists": true,
-   "total": 19113,
+   "total": 19117,
    "empty": 0,
    "invalid": 0,
    "expired": 0,
    "dummy": 0,
-   "ok": 19113,
+   "ok": 19117,
    "repaired": 0,
    "notice_fallback": 0
   },
@@ -75,13 +75,13 @@
   }
  ],
  "totals": {
-  "total": 38806,
+  "total": 38814,
   "empty": 0,
   "invalid": 0,
-  "expired": 1,
+  "expired": 0,
   "dummy": 0,
-  "ok": 38805,
-  "repaired": 1,
+  "ok": 38814,
+  "repaired": 0,
   "notice_fallback": 0
  }
 }
