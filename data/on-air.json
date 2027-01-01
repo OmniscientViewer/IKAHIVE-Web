@@ -1,14 +1,15 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T05:58:54Z",
- "checked": 1798783134581,
+ "generated_at": "2027-01-01T07:13:11Z",
+ "checked": 1798787591066,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798783134.5815125,
-  "lXCzZkumFhA": 1798783134.5815125
+  "8oaU3R0zkFM": 1798787591.0665882,
+  "VmO--PONdwg": 1798787591.0665882,
+  "zg1VpkggAU0": 1798787591.0665882
  },
  "items": [
   {
@@ -97,79 +98,77 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "ybayQb5nn7s8f3M05to4yG2wwbw",
-   "id": "lXCzZkumFhA",
+   "etag": "EONxCqhBESV3GtWqDNmXcngozwY",
+   "id": "VmO--PONdwg",
    "snippet": {
-    "publishedAt": "2027-01-01T03:20:49Z",
-    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
-    "title": "🔴Live ข่าวเที่ยงเวิร์คพอยท์ | ปีใหม่กับหนี้ก้อนเดิม ทำงานเพื่อใช้ชีวิตหรือใช้หนี้? | 1 ม.ค.70",
-    "description": "- นายกฯ สวัสดีปีใหม่ ขอบคุณไทยฝ่าวิกฤตปี 69\n- รับศักราชใหม่! นทท. แห่ชม “แสงแรก”  ปี 2570\n- ทำบุญรับปีใหม่ ร่วมตักบาตรพระสงฆ์ 574 รูป\n- ปีใหม่สยอง! พลุระเบิดคร่าชีวิตหนุ่มหัวขาด\n\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
+    "publishedAt": "2026-12-31T22:59:26Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "LIVE - Traffic situation in Metro Manila (Jan. 1, 2027) | GMA News",
+    "description": "Live traffic updates in Metro Manila on Friday, Jan. 1 2027, New Year's Day.\n\n #GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
     "thumbnails": {
      "default": {
-      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/default.jpg?v=6b3730cb",
+      "url": "https://i.ytimg.com/vi/VmO--PONdwg/default.jpg?v=6b36de4e",
       "width": 120,
       "height": 90
      },
      "medium": {
-      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/mqdefault.jpg?v=6b3730cb",
+      "url": "https://i.ytimg.com/vi/VmO--PONdwg/mqdefault.jpg?v=6b36de4e",
       "width": 320,
       "height": 180
      },
      "high": {
-      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/hqdefault.jpg?v=6b3730cb",
+      "url": "https://i.ytimg.com/vi/VmO--PONdwg/hqdefault.jpg?v=6b36de4e",
       "width": 480,
       "height": 360
      },
      "standard": {
-      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/sddefault.jpg?v=6b3730cb",
+      "url": "https://i.ytimg.com/vi/VmO--PONdwg/sddefault.jpg?v=6b36de4e",
       "width": 640,
       "height": 480
      },
      "maxres": {
-      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/maxresdefault.jpg?v=6b3730cb",
+      "url": "https://i.ytimg.com/vi/VmO--PONdwg/maxresdefault.jpg?v=6b36de4e",
       "width": 1280,
       "height": 720
-     },
-     "fhd": {
-      "url": "https://i.ytimg.com/vi/lXCzZkumFhA/fhddefault.jpg?v=6b3730cb",
-      "width": 1920,
-      "height": 1080
      }
     },
-    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
+    "channelTitle": "GMA News",
     "tags": [
-     "เบนซ์ กิตติกรณ์ ศิลปดนตรี",
-     "หยก รินรดา รวีเลิศ",
-     "ข่าวเช้าเวิร์คพอยท์",
-     "ข่าวเช้าสุดสัปดาห์",
-     "ข่าวเวิร์คพอยท์23",
-     "ข่าวเวิร์คพอยท์23ออนไลน์",
-     "ข่าวล่าสุดวันนี้",
-     "ข่าวออนไลน์",
-     "Workpoint News",
-     "WorkpointNews",
-     "Workpoint",
-     "ข่าววันนี้",
-     "ข่าวทั่วไป",
-     "ข่าวย้อนหลัง",
-     "ข่าวเด่น",
-     "เกาะกระแส",
-     "ดูข่าวย้อนหลัง",
-     "news",
-     "onlinenews",
-     "workpointentertainment",
-     "ข่าวดัง",
-     "ข่าวการเมือง",
-     "ข่าวสด"
+     "News",
+     "GMA News",
+     "GMA News today",
+     "GMA live today",
+     "latest news today",
+     "genre: Newscast",
+     "genre: Breaking News",
+     "series: GMA News",
+     "vertical: news",
+     "format: highlight",
+     "GMA Livestream today",
+     "Latest news today",
+     "Top News today",
+     "gendermale",
+     "impeachment",
+     "duterte",
+     "impeachment sara duterte",
+     "impeachment trial",
+     "sara duterte impeachment trial",
+     "senate of the philippines",
+     "Senate live",
+     "VP Sara ang Hatol",
+     "VP Sara verdict",
+     "Ang Hatol",
+     "VP Sara Duterte ang hatol",
+     "Verdict day sara duterte"
     ],
     "categoryId": "25",
     "liveBroadcastContent": "live",
-    "defaultLanguage": "th",
+    "defaultLanguage": "en",
     "localized": {
-     "title": "🔴Live ข่าวเที่ยงเวิร์คพอยท์ | ปีใหม่กับหนี้ก้อนเดิม ทำงานเพื่อใช้ชีวิตหรือใช้หนี้? | 1 ม.ค.70",
-     "description": "- นายกฯ สวัสดีปีใหม่ ขอบคุณไทยฝ่าวิกฤตปี 69\n- รับศักราชใหม่! นทท. แห่ชม “แสงแรก”  ปี 2570\n- ทำบุญรับปีใหม่ ร่วมตักบาตรพระสงฆ์ 574 รูป\n- ปีใหม่สยอง! พลุระเบิดคร่าชีวิตหนุ่มหัวขาด\n\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+     "title": "LIVE - Traffic situation in Metro Manila (Jan. 1, 2027) | GMA News",
+     "description": "Live traffic updates in Metro Manila on Friday, Jan. 1 2027, New Year's Day.\n\n #GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
     },
-    "defaultAudioLanguage": "th"
+    "defaultAudioLanguage": "fil"
    },
    "contentDetails": {
     "duration": "P0D",
@@ -185,16 +184,106 @@
     "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
+    "publicStatsViewable": false,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2027-01-01T06:55:52Z",
+    "scheduledStartTime": "2027-01-01T06:30:00Z",
+    "concurrentViewers": "14"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "sAeY0w1-M2-6OHxLOUT3ePh6oco",
+   "id": "zg1VpkggAU0",
+   "snippet": {
+    "publishedAt": "2027-01-01T06:30:07Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "Balitanghali Express: January 1, 2027",
+    "description": "Narito ang maiinit na balita ngayong January 1, 2027\n\n\n\n\n- Pasig Mega Market, nasunog; Mga nagtitinda, problemado kung paano makakabangon sa pagkalugi\n\n\n- 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan / Mag-ina, sugatan sa sunog sa residential area sa Brgy. Pinyahan\n\n\n- DOH: Fireworks-related injuries, umakyat sa 306 (As of 2:59 am, January 1)\n\n\n- 11 anyos na lalaki, naputulan ng 3 daliri matapos masabugan ng paputok/ Tricycle driver, sugatan matapos masabugan ng illegal na paputok/\nMga nabiktima ng paputok sa East Avenue Medical Center simula Dec. 21, umabot na sa 16 / Bagong renovate ng close monitoring unit ng EAMC, nagamit na\nngayong bagong taon\n\n\n- Ilang lugar, nabalot ng smog matapos ang pagsalubong sa Bagong Taon\n\n\n-Makukulay na fireworks display nagliwanag sa iba't ibang bahagi ng Q.C. sa pagsalubong sa Bagong Taon/ Ilang residente, nagpaputok at nagsindi ng mga pailaw/ Ilang residente, nagpaingay ng motorsiklo, nag-inuman sa kalye at nagsayawan sa Salubong\n\n\n- PBBM sa pagsalubong sa 2027: \"Baunin natin ang aral ng nakaraan at pag-asa ng mas magandang kinabukasan / VP Tito Sotto sa pagsalubong sa 2027: \"I hope 2027 will be kinder to our people\"\n\n\n-World-class performance, tampok sa GMA Kapuso Countdown to 2027: Pinoy to the World / Ilang Kapuso stars, ibinahagi ang New Year's Resolution/ Ilang nakisaya sa GMA Kapuso Countdown, masayang Nakita ang Kapuso idols\n\n\n- Babaeng hinahanap ang kaniyang nobyo, nagwala sa harap ng isang bahay\n\n\n- 7 pamilya, apektado ng landslide sa Brgy. Tadiangan\n\n\n-Mga bata at nakatatanda sa Brgy. 155, nagpasiklaban sa kani-kanilang costume / Ilang taga-Brgy. 231, nagpa-dance party sa halip na magpaputok / Salubong 2027 sa ilang lugar sa Manila, nagging maingay dahil sa mga paputok at pailaw\n\n\n-4 na sanggol, isinilang sa Dr. Jose Fabella Memorial Hospital sa mga unang oras ng Bagong Taon\n\n\n- 11 sugatan matapos mahulog sa bangin ang jeep na nasagi ng truck\n\n\n- 108 pamilya sa Brgy. Población, nasunugan sa bisperas ng Bagong Taon / 25 pamilya sa Brgy. Leon Garcia, nasunugan; Napabayaang kandila, hinihinalang sanhi\n\n\n- Mga pamilyang turista sa Boracay, balik-pamasyal matapos salubungin ang Bagong Taon\n\n\n- First \"Amir\" screening with exclusive talkback sa isang mall sa Quezon City, dinaluhan ng moviegoers\n\n\n- Libo-libo ang nakisaya sa New Year countdown sa Melvin Jones Grandstand / Baguio LGU, may naitalang 1 firecracker-related injury Kahit bawal ang mga paputok sa lungsod / Mga turistang namasyal sa Baguio at La Trinidad ngayong Unang Umaga ng 2027, hindi pa dagsa\n\n\n- \"iBilib Gen G,\" mapapanood na simula Jan. 10, 9:35am; Chris Tiu, makakasama sina Ashley Sarmiento, Sean Lucas at Haley Dizon sa new segments\n\n\n-35 na ang mga nabiktima ng paputok sa East Ave. Medical Center ngayong Salubong 2027, as of Jan. 1, 10am\n\n\n-5 magkakaanak, naospital matapos kumain ng nakakalasong bunga ng Tuba-Tuba\n\n\n-Pagsabog umano sa isang Bahay, iniimbestigahan kung sanhi ng apoy sa sunog sa Brgy. Ususan kanina / 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan\n\n\n- #AnsabeMo na New Year's Resolution ngayong 2027?\n\n\n-Ilang Kapuso stars, sweetness ang hatid online sa kanilang pagsalubong sa Bagong Taon\n\n\n- Ilang deboto, panata ang pagdarasal sa Quiapo church tuwing unang araw ng taon / Ilang nagtitinda sa paligid ng Quiapo church , hindi pa raw naabisuhan kung kalian bawal magtinda para sa Nazareno 2027\n\n\n\n\nFor Kapuso abroad, subscribe to GMA Pinoy TV (http://www.gmapinoytv.com/) for GMA programs, including the full version of Balitanghali.\n\nBalitanghali is the daily noontime newscast of GTV anchored by Raffy Tima and Connie Sison. It airs Mondays to Fridays at 11:00 AM (PHL Time).\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanew\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/fhddefault.jpg",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "GMA News",
+    "tags": [
+     "Balitanghali live",
+     "Balitanghali live today",
+     "Balitanghali today",
+     "Breaking News",
+     "GMA News",
+     "GMA News today",
+     "GMA Regional TV news",
+     "format: highlight",
+     "gendermale",
+     "genre: Breaking News",
+     "genre: Newscast",
+     "person: Connie Sison",
+     "person: Raffy Tima",
+     "series: Balitanghali",
+     "topic: interview",
+     "vertical: news"
+    ],
+    "categoryId": "25",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "fil",
+    "localized": {
+     "title": "Balitanghali Express: January 1, 2027",
+     "description": "Narito ang maiinit na balita ngayong January 1, 2027\n\n\n\n\n- Pasig Mega Market, nasunog; Mga nagtitinda, problemado kung paano makakabangon sa pagkalugi\n\n\n- 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan / Mag-ina, sugatan sa sunog sa residential area sa Brgy. Pinyahan\n\n\n- DOH: Fireworks-related injuries, umakyat sa 306 (As of 2:59 am, January 1)\n\n\n- 11 anyos na lalaki, naputulan ng 3 daliri matapos masabugan ng paputok/ Tricycle driver, sugatan matapos masabugan ng illegal na paputok/\nMga nabiktima ng paputok sa East Avenue Medical Center simula Dec. 21, umabot na sa 16 / Bagong renovate ng close monitoring unit ng EAMC, nagamit na\nngayong bagong taon\n\n\n- Ilang lugar, nabalot ng smog matapos ang pagsalubong sa Bagong Taon\n\n\n-Makukulay na fireworks display nagliwanag sa iba't ibang bahagi ng Q.C. sa pagsalubong sa Bagong Taon/ Ilang residente, nagpaputok at nagsindi ng mga pailaw/ Ilang residente, nagpaingay ng motorsiklo, nag-inuman sa kalye at nagsayawan sa Salubong\n\n\n- PBBM sa pagsalubong sa 2027: \"Baunin natin ang aral ng nakaraan at pag-asa ng mas magandang kinabukasan / VP Tito Sotto sa pagsalubong sa 2027: \"I hope 2027 will be kinder to our people\"\n\n\n-World-class performance, tampok sa GMA Kapuso Countdown to 2027: Pinoy to the World / Ilang Kapuso stars, ibinahagi ang New Year's Resolution/ Ilang nakisaya sa GMA Kapuso Countdown, masayang Nakita ang Kapuso idols\n\n\n- Babaeng hinahanap ang kaniyang nobyo, nagwala sa harap ng isang bahay\n\n\n- 7 pamilya, apektado ng landslide sa Brgy. Tadiangan\n\n\n-Mga bata at nakatatanda sa Brgy. 155, nagpasiklaban sa kani-kanilang costume / Ilang taga-Brgy. 231, nagpa-dance party sa halip na magpaputok / Salubong 2027 sa ilang lugar sa Manila, nagging maingay dahil sa mga paputok at pailaw\n\n\n-4 na sanggol, isinilang sa Dr. Jose Fabella Memorial Hospital sa mga unang oras ng Bagong Taon\n\n\n- 11 sugatan matapos mahulog sa bangin ang jeep na nasagi ng truck\n\n\n- 108 pamilya sa Brgy. Población, nasunugan sa bisperas ng Bagong Taon / 25 pamilya sa Brgy. Leon Garcia, nasunugan; Napabayaang kandila, hinihinalang sanhi\n\n\n- Mga pamilyang turista sa Boracay, balik-pamasyal matapos salubungin ang Bagong Taon\n\n\n- First \"Amir\" screening with exclusive talkback sa isang mall sa Quezon City, dinaluhan ng moviegoers\n\n\n- Libo-libo ang nakisaya sa New Year countdown sa Melvin Jones Grandstand / Baguio LGU, may naitalang 1 firecracker-related injury Kahit bawal ang mga paputok sa lungsod / Mga turistang namasyal sa Baguio at La Trinidad ngayong Unang Umaga ng 2027, hindi pa dagsa\n\n\n- \"iBilib Gen G,\" mapapanood na simula Jan. 10, 9:35am; Chris Tiu, makakasama sina Ashley Sarmiento, Sean Lucas at Haley Dizon sa new segments\n\n\n-35 na ang mga nabiktima ng paputok sa East Ave. Medical Center ngayong Salubong 2027, as of Jan. 1, 10am\n\n\n-5 magkakaanak, naospital matapos kumain ng nakakalasong bunga ng Tuba-Tuba\n\n\n-Pagsabog umano sa isang Bahay, iniimbestigahan kung sanhi ng apoy sa sunog sa Brgy. Ususan kanina / 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan\n\n\n- #AnsabeMo na New Year's Resolution ngayong 2027?\n\n\n-Ilang Kapuso stars, sweetness ang hatid online sa kanilang pagsalubong sa Bagong Taon\n\n\n- Ilang deboto, panata ang pagdarasal sa Quiapo church tuwing unang araw ng taon / Ilang nagtitinda sa paligid ng Quiapo church , hindi pa raw naabisuhan kung kalian bawal magtinda para sa Nazareno 2027\n\n\n\n\nFor Kapuso abroad, subscribe to GMA Pinoy TV (http://www.gmapinoytv.com/) for GMA programs, including the full version of Balitanghali.\n\nBalitanghali is the daily noontime newscast of GTV anchored by Raffy Tima and Connie Sison. It airs Mondays to Fridays at 11:00 AM (PHL Time).\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanew\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+    },
+    "defaultAudioLanguage": "und"
+   },
+   "contentDetails": {
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
     "publicStatsViewable": true,
     "madeForKids": false
    },
    "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T05:18:05Z",
-    "scheduledStartTime": "2027-01-01T05:20:00Z",
-    "concurrentViewers": "290",
-    "activeLiveChatId": "Cg0KC2xYQ3paa3VtRmhBKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILbFhDelprdW1GaEE"
+    "actualStartTime": "2027-01-01T06:30:07Z",
+    "scheduledStartTime": "2027-01-01T06:30:00Z",
+    "activeLiveChatId": "Cg0KC3pnMVZwa2dnQVUwKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILemcxVnBrZ2dBVTA"
    }
   }
  ],
- "count": 2
+ "count": 3
 }
