@@ -62,6 +62,17 @@ class PublisherTest(unittest.TestCase):
         self.addCleanup(os.environ.pop, "GITHUB_TOKEN", None)
         self.publisher.API = f"http://127.0.0.1:{server.server_address[1]}"
 
+    def test_tracked_names_match_the_real_workflow_names(self):
+        repo = Path(__file__).resolve().parent
+        rotation = (repo / ".github/workflows/audit-rotation.yml").read_text(encoding="utf-8")
+        rotation_name = next(line.split(":", 1)[1].strip() for line in rotation.splitlines()
+                             if line.startswith("name:"))
+        self.assertIn(rotation_name, self.publisher.TRACKED)
+
+        publisher = (repo / ".github/workflows/archive-publish.yml").read_text(encoding="utf-8")
+        for name in self.publisher.TRACKED:
+            self.assertIn(f"      - {name}", publisher)
+
     def test_prune_deletes_applied_patch_artifacts_and_keeps_the_rest(self):
         deleted = []
         listing = {"artifacts": [
