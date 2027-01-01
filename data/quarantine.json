@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T15:50:38Z",
+ "updated_at": "2027-01-01T16:12:25Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -40861,7 +40861,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "WJSN's 'As You Wish' Opens 2027 at No. 1 on Bugs for 7th Straight Year #Shorts",
-   "held_at": "2027-01-01T14:54:32Z"
+   "held_at": "2027-01-01T16:12:25Z"
   },
   {
    "video_id": "IY6OGx72UEg",
@@ -40987,7 +40987,7 @@
    "channel": "Bliss",
    "source": "api",
    "title": "261231 2026 마지막 포오포🎸",
-   "held_at": "2027-01-01T14:54:32Z"
+   "held_at": "2027-01-01T16:12:25Z"
   },
   {
    "video_id": "sajYk_fnU_0",
@@ -41275,7 +41275,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "BTS Top January Advertisement Model Brand Reputation Rankings #Shorts",
-   "held_at": "2027-01-01T14:54:32Z"
+   "held_at": "2027-01-01T16:12:25Z"
   },
   {
    "video_id": "rv-X7i4IOGU",
@@ -43634,7 +43634,115 @@
    "source": "api",
    "title": "수상 소감에서 모카를 불렀는데, 뒤에서 몰래 듣고 있었다 #아일릿 #ILLIT",
    "held_at": "2027-01-01T14:44:43Z"
+  },
+  {
+   "video_id": "7-RTo-BUk6A",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "i-dle's Yuqi Opens Up About Life at 27 in Four-Part Documentary 'To You at 27' #Shorts",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "CXKs8C-hro4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "Stray Kids' Bang Chan Seeks Google and Comcast Records to Unmask Deepfake Posters #Shorts",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "NIQj7zM7j2E",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCdGvo6PB2kpBQ8nDHY7Keqw",
+   "channel": "spd studio",
+   "source": "api",
+   "title": "261212 에스파 카리나 직캠 (AESPA KARINA FANCAM) Music Bank #에스파 #aespa #카리나 #karina #kissntell #shorts",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "q3qhIbyI9vA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+   "channel": "Kpop Fact",
+   "source": "api",
+   "title": "She Had Zero Clue!! Ryujin Looks So Shocked When ITZY Members Walk Into Her First Movie Screening",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "NpRZJMNWeBI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "Apink's Jung Eun Ji Wraps Asia Tour With First Dance Set at Solo Concert #Shorts",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "OX8jZ6PUlP4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "BOYNEXTDOOR's Sungho Covers SHINee's 'Sherlock' as Group Sets First Stadium Shows #Shorts",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "TDFSn3TAOXo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+   "channel": "Kpop Fact",
+   "source": "api",
+   "title": "Did They Not Know Her?! MEOVV Gawon Stands Behind Ella as Fans Only Ask Ella for Autographs",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "tanvEdPY2GQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+   "channel": "MAO CLUB 🐶💙",
+   "source": "api",
+   "title": "น้องรดา อวยพรปีใหม่เป็นภาษาไทย! 🇹🇭💗 ขอให้ปี 2027 สดใสและเต็มไปด้วยรอยยิ้ม A2O LITE #shorts",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "z19Px_rnqDE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCrL-50-LPvmWI7_HJpaEkgA",
+   "channel": "Queen of Beach",
+   "source": "api",
+   "title": "261231 있지 유나 \"Tell Me\" 직캠",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "4N2uAdF4PtU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5ykfhwt5qbjKmoxhv3KJ6A",
+   "channel": "jaden marko",
+   "source": "api",
+   "title": "270101 aespa CNN Live Performance",
+   "held_at": "2027-01-01T16:12:24Z"
+  },
+  {
+   "video_id": "D9j1P0xgZok",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+   "channel": "KURØMEI",
+   "source": "api",
+   "title": "밀리터리 한발 장전! AK-47의 두 얼굴",
+   "held_at": "2027-01-01T16:12:25Z"
+  },
+  {
+   "video_id": "dTLyhFmtJRQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCrL-50-LPvmWI7_HJpaEkgA",
+   "channel": "Queen of Beach",
+   "source": "api",
+   "title": "살랑살랑 꼬리 흔드는 예지 #itzy #yeji / 261231",
+   "held_at": "2027-01-01T16:12:25Z"
   }
  ],
- "count": 4738
+ "count": 4750
 }
