@@ -53,14 +53,76 @@ test("current catalog hides the three verified Topic duplicates and keeps the of
   for (const id of ["SQuE2yGUI3g", "mMzpqqCBon0", "2toVl9RIaFE"]) assert.equal(ids.has(id), true, id);
 });
 
-test("the 358 duplicate_of candidates are not used as a blanket hide list", () => {
+function isTopicChannel(channel) {
+  return /(?:^|\s)-\s*Topic$/i.test(channel ?? "");
+}
+
+function titleKey(title) {
+  return title.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function groupKey(group) {
+  return (group ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .sort()
+    .join(",");
+}
+
+function contentKey(row) {
+  return [groupKey(row.group), titleKey(row.title), row.duration ?? ""].join("\u0000");
+}
+
+test("duplicate references are valid and visibility follows the Topic policy, not a fixed count", () => {
   const contents = JSON.parse(readFileSync(new URL("../contents.json", import.meta.url), "utf8"));
   const review = JSON.parse(readFileSync(new URL("../data/identity-review.json", import.meta.url), "utf8"));
   const reviewIds = new Set((review.items || []).map((row) => row.video_id));
+  const byId = new Map(contents.map((row) => [row.video_id, row]));
   const candidates = contents.filter((row) => row.duplicate_of);
   const catalog = new Set(loadCatalog().map((row) => row.id));
+
+  assert.ok(candidates.length > 0, "the catalog must contain duplicate candidates");
+
+  for (const row of candidates) {
+    assert.equal(typeof row.duplicate_of, "string", row.video_id);
+    assert.ok(row.duplicate_of, row.video_id);
+    assert.notEqual(row.duplicate_of, row.video_id, `self-reference: ${row.video_id}`);
+    const target = byId.get(row.duplicate_of);
+    assert.ok(target, `${row.video_id} points to missing ${row.duplicate_of}`);
+    assert.equal(target.duplicate_of, undefined, `chained duplicate_of: ${row.video_id}`);
+  }
+
+  const officialKeys = new Set(
+    contents
+      .filter((row) => row.source_kind === "official" && !isTopicChannel(row.channel))
+      .map(contentKey),
+  );
+  const topicRows = contents.filter((row) => isTopicChannel(row.channel));
+  const expectedHidden = new Set(
+    topicRows.filter((row) => officialKeys.has(contentKey(row))).map((row) => row.video_id),
+  );
+
+  assert.ok(topicRows.length > 0, "the catalog must contain Topic rows");
+  assert.ok(expectedHidden.size > 0, "the policy must have at least one real Topic duplicate");
+
+  for (const row of topicRows) {
+    assert.equal(
+      catalog.has(row.video_id),
+      !expectedHidden.has(row.video_id),
+      `Topic visibility mismatch: ${row.video_id}`,
+    );
+  }
+
+  for (const row of candidates) {
+    if (!isTopicChannel(row.channel) || !officialKeys.has(contentKey(row))) {
+      assert.ok(catalog.has(row.video_id), `duplicate candidate was blanket-hidden: ${row.video_id}`);
+    }
+  }
+
   const hidden = contents.filter((row) => !catalog.has(row.video_id));
-  assert.equal(candidates.length, 358);
-  assert.equal(candidates.filter((row) => !catalog.has(row.video_id)).length, 1);
-  assert.equal(hidden.filter((row) => !reviewIds.has(row.video_id)).length, 3);
+  const unexplained = hidden.filter(
+    (row) => !reviewIds.has(row.video_id) && !expectedHidden.has(row.video_id),
+  );
+  assert.deepEqual(unexplained.map((row) => row.video_id), [], "normal content was hidden without review or policy");
 });
