@@ -1,19 +1,19 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T22:39:37Z",
- "checked": 1798843177371,
+ "generated_at": "2027-01-01T23:37:27Z",
+ "checked": 1798846647571,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "LrdZPB7cwUA": 1798843177.3717663,
-  "uhdJF396M8w": 1798843177.3717663
+  "LrdZPB7cwUA": 1798846647.5714808,
+  "uhdJF396M8w": 1798846647.5714808
  },
  "items": [
   {
    "kind": "youtube#video",
-   "etag": "kBT4bnVZjf1SsL_8V9G-6BZ_1vs",
+   "etag": "mNCXZ7Gd_fN5SZLXfw4CNmUJmjk",
    "id": "LrdZPB7cwUA",
    "snippet": {
     "publishedAt": "2026-12-24T01:51:20Z",
@@ -105,13 +105,13 @@
    "liveStreamingDetails": {
     "actualStartTime": "2027-01-01T21:24:20Z",
     "scheduledStartTime": "2027-01-01T21:30:00Z",
-    "concurrentViewers": "9094",
+    "concurrentViewers": "16450",
     "activeLiveChatId": "Cg0KC0xyZFpQQjdjd1VBKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILTHJkWlBCN2N3VUE"
    }
   },
   {
    "kind": "youtube#video",
-   "etag": "naFW5a-sNiBq7V9W6dHEmMeiZV0",
+   "etag": "el_46RsLuK0V1vlNBygPYi9uXCA",
    "id": "uhdJF396M8w",
    "snippet": {
     "publishedAt": "2027-01-01T03:25:27Z",
@@ -206,7 +206,7 @@
    "liveStreamingDetails": {
     "actualStartTime": "2027-01-01T22:26:38Z",
     "scheduledStartTime": "2027-01-01T22:30:00Z",
-    "concurrentViewers": "3373",
+    "concurrentViewers": "13586",
     "activeLiveChatId": "Cg0KC3VoZEpGMzk2TTh3KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILdWhkSkYzOTZNOHc"
    }
   }
