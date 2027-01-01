@@ -7,10 +7,10 @@
    "total": 19502,
    "empty": 0,
    "invalid": 0,
-   "expired": 26,
+   "expired": 3,
    "dummy": 0,
-   "ok": 19476,
-   "repaired": 26,
+   "ok": 19499,
+   "repaired": 3,
    "notice_fallback": 0
   },
   {
@@ -31,10 +31,10 @@
    "total": 165,
    "empty": 0,
    "invalid": 0,
-   "expired": 23,
+   "expired": 0,
    "dummy": 0,
-   "ok": 142,
-   "repaired": 23,
+   "ok": 165,
+   "repaired": 0,
    "notice_fallback": 0
   },
   {
@@ -78,10 +78,10 @@
   "total": 39029,
   "empty": 0,
   "invalid": 0,
-  "expired": 52,
+  "expired": 6,
   "dummy": 0,
-  "ok": 38977,
-  "repaired": 52,
+  "ok": 39023,
+  "repaired": 6,
   "notice_fallback": 0
  }
 }
