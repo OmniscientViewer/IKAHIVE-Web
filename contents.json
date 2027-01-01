@@ -638520,5 +638520,32 @@
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
     "duration_verified_at": "2027-01-01T09:21:06Z"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "What is ❤️? #KiiiKiii #키키",
+    "member": null,
+    "group": "KiiiKiii",
+    "category": "KK PRESENT",
+    "video_id": "qCga8RSp-qQ",
+    "duration": 29,
+    "thumbnail_url": "https://i.ytimg.com/vi/qCga8RSp-qQ/hqdefault.jpg",
+    "description": "#shorts",
+    "description_hashtags": [
+      "#KiiiKiii",
+      "#키키",
+      "#shorts"
+    ],
+    "channel": "KiiiKiii",
+    "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+    "source_kind": "official",
+    "bucket": "Original Contents",
+    "published_at": "2027-01-01T10:00:07Z",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/qCga8RSp-qQ",
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-01T10:08:50Z"
   }
 ]
