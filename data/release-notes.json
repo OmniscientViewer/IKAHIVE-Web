@@ -1434,6 +1434,24 @@
     "원본 publisher가 끝난 뒤 Collab에 알리는 방식을 적용할 예정입니다.",
     "이벤트가 없을 때는 기존 정기 확인을 그대로 사용합니다."
    ]
+  },
+  {
+   "title": "Collab Android 1.0.1 QA 재생 화면 검수",
+   "status": "verifying",
+   "items": [
+    "콜라보 QA APK는 1.0.1-qa.4로 동결되어 있고, 재생 화면은 기존 IKAHIVE 플레이어의 레이아웃과 설정을 기준으로 대조합니다.",
+    "실기기에서 IVE·KiiiKiii·USPEER의 Contents·Shorts·Live·Fan Contents 재생, 화면 회전, 전체 화면, 뒤로 가기를 확인해야 합니다.",
+    "검수와 승인 전에는 정식 APK 교체·main 병합·운영 배포를 하지 않습니다."
+   ]
+  },
+  {
+   "title": "세 플랫폼 운영 UI 검증",
+   "status": "verifying",
+   "items": [
+    "IKAHIVE Web·TIME FOR US Web·Collab Web의 모바일 가로 스와이프와 정보 카드 배치를 미리보기에서 확인합니다.",
+    "Collab Android 스와이프 개선과 TIME FOR US Chart & Awards 순서 변경은 테스트 브랜치에만 있으며 운영 반영 전입니다.",
+    "Vercel Preview와 실기기 검수가 끝난 뒤에만 정식 업데이트 이력에 적습니다."
+   ]
   }
  ]
 }
