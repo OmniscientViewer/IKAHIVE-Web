@@ -1,16 +1,15 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T09:51:49Z",
- "checked": 1798797109237,
+ "generated_at": "2027-01-01T10:50:30Z",
+ "checked": 1798800630912,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798797109.2377114,
-  "AA5Tyb2tK0M": 1798797109.2377114,
-  "VmO--PONdwg": 1798797109.2377114,
-  "38L-sastnS8": 1798797109.2377114
+  "8oaU3R0zkFM": 1798800630.9122336,
+  "DO7YY9HpDGA": 1798800630.9122336,
+  "38L-sastnS8": 1798800630.9122336
  },
  "items": [
   {
@@ -99,201 +98,7 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "bUmjxoglZu0xRrTkUOO1jkNxtxE",
-   "id": "VmO--PONdwg",
-   "snippet": {
-    "publishedAt": "2026-12-31T22:59:26Z",
-    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "LIVE - Traffic situation in Metro Manila (Jan. 1, 2027) | GMA News",
-    "description": "Live traffic updates in Metro Manila on Friday, Jan. 1 2027, New Year's Day.\n\n #GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/VmO--PONdwg/default.jpg?v=6b36de4e",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/VmO--PONdwg/mqdefault.jpg?v=6b36de4e",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/VmO--PONdwg/hqdefault.jpg?v=6b36de4e",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/VmO--PONdwg/sddefault.jpg?v=6b36de4e",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/VmO--PONdwg/maxresdefault.jpg?v=6b36de4e",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    "channelTitle": "GMA News",
-    "tags": [
-     "News",
-     "GMA News",
-     "GMA News today",
-     "GMA live today",
-     "latest news today",
-     "genre: Newscast",
-     "genre: Breaking News",
-     "series: GMA News",
-     "vertical: news",
-     "format: highlight",
-     "GMA Livestream today",
-     "Latest news today",
-     "Top News today",
-     "gendermale",
-     "impeachment",
-     "duterte",
-     "impeachment sara duterte",
-     "impeachment trial",
-     "sara duterte impeachment trial",
-     "senate of the philippines",
-     "Senate live",
-     "VP Sara ang Hatol",
-     "VP Sara verdict",
-     "Ang Hatol",
-     "VP Sara Duterte ang hatol",
-     "Verdict day sara duterte"
-    ],
-    "categoryId": "25",
-    "liveBroadcastContent": "live",
-    "defaultLanguage": "en",
-    "localized": {
-     "title": "LIVE - Traffic situation in Metro Manila (Jan. 1, 2027) | GMA News",
-     "description": "Live traffic updates in Metro Manila on Friday, Jan. 1 2027, New Year's Day.\n\n #GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-    },
-    "defaultAudioLanguage": "fil"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": false,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T06:55:52Z",
-    "scheduledStartTime": "2027-01-01T06:30:00Z",
-    "concurrentViewers": "182"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "zI6Upydl_Gv-5a3LfeHpVMRLc_c",
-   "id": "AA5Tyb2tK0M",
-   "snippet": {
-    "publishedAt": "2027-01-01T08:10:39Z",
-    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "Usap-Usapan: What We Know So Far (January 1, 2027) | Livestream",
-    "description": "Watch the latest episode of 'What We Know So Far' today, (January 1, 2027). \n\n'What We Know So Far' is GMA News’ latest newscast anchored on verification journalism, helping viewers make sense of trending stories, claims, rumors, and viral posts.\n\nIt looks into what’s true, what’s false, and what’s still unclear, while keeping you updated as the facts develop.\n\nCatch 'What We Know So Far' Mondays to Fridays, 6:00 PM to 6:30 PM on GTV.\n#WhatWeKnowSoFar #GMANews #SerbisyongTotoo #BreakingNews\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/AA5Tyb2tK0M/default.jpg?v=6b375f81",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/AA5Tyb2tK0M/mqdefault.jpg?v=6b375f81",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/AA5Tyb2tK0M/hqdefault.jpg?v=6b375f81",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/AA5Tyb2tK0M/sddefault.jpg?v=6b375f81",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/AA5Tyb2tK0M/maxresdefault.jpg?v=6b375f81",
-      "width": 1280,
-      "height": 720
-     },
-     "fhd": {
-      "url": "https://i.ytimg.com/vi/AA5Tyb2tK0M/fhddefault.jpg?v=6b375f81",
-      "width": 1920,
-      "height": 1080
-     }
-    },
-    "channelTitle": "GMA News",
-    "tags": [
-     "LIVE",
-     "News",
-     "Breaking News",
-     "GMA News",
-     "series: What We Know So Far",
-     "series:wwksf",
-     "What We Know So Far full episode",
-     "What We Know So Far livestream",
-     "GMA News What We Know So Far",
-     "GTV What We Know So Far",
-     "What We Know So Far January 1",
-     "2027",
-     "gendermale",
-     "impeachment livestream",
-     "topic: weather",
-     "format: live",
-     "viral videos philippines",
-     "breaking news",
-     "live streaming Jan 1",
-     "lotto results"
-    ],
-    "categoryId": "25",
-    "liveBroadcastContent": "live",
-    "defaultLanguage": "en",
-    "localized": {
-     "title": "Usap-Usapan: What We Know So Far (January 1, 2027) | Livestream",
-     "description": "Watch the latest episode of 'What We Know So Far' today, (January 1, 2027). \n\n'What We Know So Far' is GMA News’ latest newscast anchored on verification journalism, helping viewers make sense of trending stories, claims, rumors, and viral posts.\n\nIt looks into what’s true, what’s false, and what’s still unclear, while keeping you updated as the facts develop.\n\nCatch 'What We Know So Far' Mondays to Fridays, 6:00 PM to 6:30 PM on GTV.\n#WhatWeKnowSoFar #GMANews #SerbisyongTotoo #BreakingNews\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-    },
-    "defaultAudioLanguage": "fil"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": false,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T09:45:53Z",
-    "scheduledStartTime": "2027-01-01T08:10:38Z",
-    "concurrentViewers": "71",
-    "activeLiveChatId": "Cg0KC0FBNVR5YjJ0SzBNKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILQUE1VHliMnRLME0"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "S3mC9V3RVQclbEQlWy8JXiksl5s",
+   "etag": "zxvdou5NJneJAI_57bFF2NHbKRo",
    "id": "38L-sastnS8",
    "snippet": {
     "publishedAt": "2027-01-01T01:59:40Z",
@@ -383,10 +188,108 @@
    "liveStreamingDetails": {
     "actualStartTime": "2027-01-01T08:57:35Z",
     "scheduledStartTime": "2027-01-01T09:00:00Z",
-    "concurrentViewers": "1206",
+    "concurrentViewers": "2218",
     "activeLiveChatId": "Cg0KCzM4TC1zYXN0blM4KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILMzhMLXNhc3RuUzg"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "gSMSNmz6G2xKT0B2URpopPO0VoE",
+   "id": "DO7YY9HpDGA",
+   "snippet": {
+    "publishedAt": "2027-01-01T09:38:09Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "24 Oras Livestream: January 1, 2027",
+    "description": "24 Oras is GMA Network’s flagship newscast, anchored by Pia Arcangel, Vicky Morales and Emil Sumangil. It airs on GMA-7 Mondays to Fridays at 6:30 PM (PHL Time) and on weekends at 5:30 PM. For more videos from 24 Oras, visit http://www.gmanews.tv/24oras.\n\n#GMANews #SerbisyongTotoo #BreakingNews\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews2026\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/DO7YY9HpDGA/default.jpg?v=6b377ed8",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/DO7YY9HpDGA/mqdefault.jpg?v=6b377ed8",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/DO7YY9HpDGA/hqdefault.jpg?v=6b377ed8",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/DO7YY9HpDGA/sddefault.jpg?v=6b377ed8",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/DO7YY9HpDGA/maxresdefault.jpg?v=6b377ed8",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "GMA News",
+    "tags": [
+     "24 Oras live today",
+     "24 Oras today",
+     "Breaking News",
+     "GMA 24 Oras live",
+     "GMA Integrated News",
+     "GMA Network",
+     "GMA News",
+     "GMA News today",
+     "News",
+     "Philippines News",
+     "format: live",
+     "genre: Breaking News",
+     "genre: Newscast",
+     "latest news today",
+     "person: Mel Tiangco",
+     "person: Vicky Morales",
+     "series: 24 Oras",
+     "topic: interview",
+     "topic: report",
+     "topic: talk",
+     "vertical: news",
+     "24 oras january 1 2027",
+     "news january 1 2027",
+     "baluta 24 oras today live jan 1 2027",
+     "biktima ng paputok",
+     "lagay trapiko"
+    ],
+    "categoryId": "25",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "24 Oras Livestream: January 1, 2027",
+     "description": "24 Oras is GMA Network’s flagship newscast, anchored by Pia Arcangel, Vicky Morales and Emil Sumangil. It airs on GMA-7 Mondays to Fridays at 6:30 PM (PHL Time) and on weekends at 5:30 PM. For more videos from 24 Oras, visit http://www.gmanews.tv/24oras.\n\n#GMANews #SerbisyongTotoo #BreakingNews\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews2026\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+    },
+    "defaultAudioLanguage": "en-US"
+   },
+   "contentDetails": {
+    "duration": "P0D",
+    "dimension": "2d",
+    "definition": "sd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2027-01-01T10:04:09Z",
+    "scheduledStartTime": "2027-01-01T09:38:08Z",
+    "concurrentViewers": "42505",
+    "activeLiveChatId": "Cg0KC0RPN1lZOUhwREdBKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILRE83WVk5SHBER0E"
    }
   }
  ],
- "count": 4
+ "count": 3
 }
