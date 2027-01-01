@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T05:00:30Z",
- "count": 290,
+ "updated_at": "2027-01-01T05:33:35Z",
+ "count": 291,
  "items": [
   {
    "video_id": "-k5bjuczAak",
@@ -2910,7 +2910,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-31T11:46:23Z",
-   "last_seen": "2027-01-01T05:00:29Z"
+   "last_seen": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "HcwB-HJ-hrM",
@@ -11013,6 +11013,19 @@
    "source": "api",
    "first_seen": "2027-01-01T04:31:30Z",
    "last_seen": "2027-01-01T04:31:30Z"
+  },
+  {
+   "video_id": "yYWUlAtZJbg",
+   "title": "#wonyoung #bvlgari 🖤🌟",
+   "channel": "WY",
+   "description": "#wonyoung #bvlgari 🖤🌟",
+   "members": [
+    "장원영"
+   ],
+   "reason": "이름 단독 언급, 그룹 근거 없음",
+   "source": "api",
+   "first_seen": "2027-01-01T05:33:18Z",
+   "last_seen": "2027-01-01T05:33:18Z"
   }
  ]
 }

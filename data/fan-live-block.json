@@ -1,5 +1,5 @@
 {
- "count": 16,
+ "count": 17,
  "items": [
   {
    "video_id": "5ApgtonQtXc",
@@ -125,6 +125,14 @@
    "video_id": "aHFcUWOydOY",
    "reason": "fan-live",
    "blocked_at": "2027-01-01T04:31:29Z",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "title": "🔴 BTS vs SKZ TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE"
+  },
+  {
+   "video_id": "nGeVbIkMQLA",
+   "reason": "fan-live",
+   "blocked_at": "2027-01-01T05:33:17Z",
    "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
    "channel": "Seoul Replay",
    "title": "🔴 BTS vs SKZ TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE"

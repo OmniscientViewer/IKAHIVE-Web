@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T05:00:30Z",
- "count": 4008,
+ "updated_at": "2027-01-01T05:33:35Z",
+ "count": 4101,
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -33570,7 +33570,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza 2021",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "hx7gf_iUf2c",
@@ -33579,7 +33579,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - Perry Farrell",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "o4LaXRzjq8o",
@@ -33588,7 +33588,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - PineappleCITI",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "LVQA4QT-cYg",
@@ -33597,7 +33597,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - Marc Rebillet",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "CPqGkxxoXpY",
@@ -33606,7 +33606,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - Louis the Child",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "k3xS6y6zoZA",
@@ -33615,7 +33615,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 After Movie 公開🎬",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "B4SK5qllBp8",
@@ -33624,7 +33624,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "vLjcGfbgrdE",
@@ -33633,7 +33633,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "AGp9_BfRJbI",
@@ -33642,7 +33642,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "🌈 #サマソニ DAY2 終了！",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "MqvWSF3Nt6o",
@@ -33651,7 +33651,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "🫡 #サマソニ DAY1 終了！",
-   "held_at": "2027-01-01T05:00:30Z"
+   "held_at": "2027-01-01T05:33:35Z"
   },
   {
    "video_id": "i5hr1fQjmCs",
@@ -37153,6 +37153,843 @@
    "source": "api",
    "title": "Hearts2Hearts CARMEN 하츠투하츠 카르멘 ‘으르렁 (Growl)’ (EXO Cover) 🖤",
    "held_at": "2027-01-01T04:31:30Z"
+  },
+  {
+   "video_id": "n1IffyaNkVU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 아현 가요대전 춤 CHOOM 무대. 첫 소절부터 왜 멈추게 될까? #아현 #AHYEON #베이비몬스터 #BABYMONSTER",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "nGeVbIkMQLA",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "🔴 BTS vs SKZ TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "nat25GNlIUs",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "양지은 올가을엔 사랑할거야, 37만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "oD6OPGx9pxc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+   "channel": "pupbit",
+   "source": "api",
+   "title": "왓이즈럽💙",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "oTrITXDh4gM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
+   "channel": "TCKKPOP",
+   "source": "api",
+   "title": "261224 하츠투하츠 주은 JUUN - RUDE!  | SBS 가요대전",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "plf2Wv03Buk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
+   "channel": "TCKKPOP",
+   "source": "api",
+   "title": "261227 QWER 시연 Siyeon - 소년만화(Dreamer) 직캠 | K-WONDER BAND STAGE IN TAIPEI",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "rOElTiKStlQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Why TWICE Runway Energy Surged on Victoria Secret",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "ri4vLbNZCcg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Why JENNIE 2027 Concert Searches Are Surging Fast",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "rjt9_rEIO_8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "꽁주 CHAERYEONG채령 'Lovesick' 쇼츠2 (20261227) #치로미스식스 @신촌 #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "rt9w6RXGylA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCvMJY5Qb3qYgu8CvGv6FNCg",
+   "channel": "tanunetoka",
+   "source": "api",
+   "title": "LE SSERAFIM 르세라핌   soundcheck CRAZY   261005 PUREFLOW WORLD TOUR   DC fancam4",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "sOsQoyviyDw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "꽁주 송지은 '예쁜 나이 25살' NG컷 (20261227) #치로미스식스 @신촌 #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "sz1bweOp1Oc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+   "channel": "pupbit",
+   "source": "api",
+   "title": "개안이란 이런것이다",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "t4Gdm32a020",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "이찬원 시절 인연, 147만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "t9n6c7F4MLo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCp9rPs8ost-Mlq9s1p-z9cw",
+   "channel": "덕ing",
+   "source": "api",
+   "title": "하츠투하츠 이안을 보고 동공지진난 SM대선배 은혁ㅋㅋ #하츠투하츠 #이안 #하투하 #hearts2hearts",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "tFDidf_YYrE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "인트로 끝나고 눈빛 바뀐 순간, 에스파 LEMONADE",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "tuNMi_kNFts",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "설윤 × 배이, 둘이서 무대를 꽉 채운 순간 🔥 엔믹스 NMIXX ‘Hot ’n Unbothered’ 4K 3분할 직캠",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "uUm5zSBmhrU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【ディズニー】2つの新アトラクション誕生へ　『トゥモローランド』開発担当を取材　スピーカー搭載の宇宙旅＆シュガー・ラッシュの仕掛け",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "u_NizfGUlgg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "기안84랑 소연이 같이 부른 퇴사할게여 반응",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "uefdL4h1A40",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "장민호·영탁·이찬원 나는 너 좋아, 42만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "umeu0GKAQzI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 쯔위 연말 무대 ONE SPARK 얼빡직캠. 눈빛 마주치는 순간 봤어? #쯔위 #TZUYU #트와이스 #TWICE",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "v-Czq4YyZO0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
+   "channel": "TCKKPOP",
+   "source": "api",
+   "title": "261227 엔믹스 규진 Kyujin - Love Me Like This 직캠 | K-WONDER BAND STAGE IN TAIPEI",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "wnxQUSw7GYI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "진해성 동전인생, 118만 트롯매직유랑단 무대 #shorts",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "wpkYxcqFG0A",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "무대 위에서 춤출 때 힘 조절한 에투라 아이찡? #A2O #A2OLITE #시리 #아이찡 #NEON #동선이동 #보라 #디테일",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "x70JnIrAHPk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 나띠 Who is she K-Fancam 무대. 라인 잡히는 순간 왜 다들 멈출까? #나띠 #NATTY #키스오브라이프 #KISSOFLIFE",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "x8rEaQ1W90w",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "Hearts2Hearts STELLA 하츠투하츠 스텔라 ‘으르렁 (Growl)’ (EXO Cover) 🖤",
+   "held_at": "2027-01-01T05:33:17Z"
+  },
+  {
+   "video_id": "yMwsuLuArIc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "261230第68回 輝く！日本レコード大賞 ILLIT 아일릿 ‘It’s Me’ 🤍",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "ymWZiSQgiK0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "혜림 [ BESTie (베스티) 'Love Options' (연애의 조건) ] (20261228) #솔라마일드 #SOLARMILD [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "yw9G6lSFxsQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Japan Record Awards Honors ILLIT & CORTIS + BOYNEXTDOOR",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "zJBW5gTZqEo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCvMJY5Qb3qYgu8CvGv6FNCg",
+   "channel": "tanunetoka",
+   "source": "api",
+   "title": "LE SSERAFIM 르세라핌   Crazy   261005 PUREFLOW WORLD TOUR   DC fancam8",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "zdEZOgeMqD8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCvMJY5Qb3qYgu8CvGv6FNCg",
+   "channel": "tanunetoka",
+   "source": "api",
+   "title": "LE SSERAFIM 르세라핌   Irony   261005 PUREFLOW WORLD TOUR   DC fancam1",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "08emWQhTs5o",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "에이티즈 직캠, 다음 날 1위와 2위가 8,751회 차이? | ATEEZ Ice On My Teeth – San vs. Yunho",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "18vWkjZDpLI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "[4K60P] 261225 유스피어(USPEER) - 'So Fine + WICKED GAME' 로아 직캠 | 2026 기안가요제",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "1O_iqQkeneI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "[4K60P] 261227 우아(WOOAH) - 'STRANGE' 나나 직캠 | 2026 H:ONE CONCERT",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "29i4MS4SQvg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "베이비몬스터 직캠, 인기가요 1위 아사와 2위 루카의 일주일 뒤 순위 | BABYMONSTER SHEESH – Asa vs. Ruka",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "46EEYv_Y81o",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "09년생이 고3이 됩니다 #힛지스 #혜린",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "4X2QvYeUJak",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "엔딩(ending) @뮤직뱅크 글로벌 페스티벌 music bank global festival in japan 261229",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "5LCBegTzv40",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "재롱떠는 뷔를 바라보는 😁형들ㅋㅋㅋ💚BTS",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "62JsesI0Wa4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "[4K60P] 261227 우아(WOOAH) - 'Purple' 나나 직캠 | 2026 H:ONE CONCERT",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "6QxsH5bY-o4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "4세대 중소의 기적 #우아 #나나",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "7IGKaiUGfOY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "한불 수교 140주년 빛낸 문화행사 120건 총정리",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "7LPXrP6hXiI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "엔시티 위시 직캠, 다음 날 1위와 2위가 19,294회 차이? | NCT WISH poppop – Yushi vs. Riku",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "87CVAfMU-O0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "[4K60P] 261226 클라씨(CLASSy) - 'Bo Peep Bo Peep' 리원 직캠 | 2026 CLICK! CLIKEy",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "9KaR56KerVU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "스트레이 키즈, 美 CNN 새해 특집 장식 후 고척돔 공연 포문",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "A5KZKQa6eLY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "말도 안나오게 만드는 미야오 안나 비주얼 #ANNA #MEOVV",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "A9bGywZeu5s",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "이하이, 새해 첫날 도끼와 투샷 공개",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "BqAebPrhvtc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "엔딩(ending) @뮤직뱅크 글로벌 페스티벌 music bank global festival in japan 261230",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "BszSV9VjSQk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "엔하이픈 직캠, 음중 2위 희승의 다음 날 순위는? | ENHYPEN Still Monster – Jungwon vs. Heeseung",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "CUhh7KtFiWQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "레드벨벳 직캠, 음중 2위 조이의 8일 뒤 순위는? | Red Velvet Queendom – Yeri vs. Joy",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "D8qWZDlLWfM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "[4K60P] 261227 우아(WOOAH) - 'Rollercoaster' 나나 직캠 | 2026 H:ONE CONCERT",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "EExQHZhWBps",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "생방송 투데이 리센느(,rescene) cut 261230",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "EIdV6QIMKG8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "[4K/Z70] DIVA-X(디바엑스) 소은(Soeun) 「Magical Christmas」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼)",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "E_snMw5xl9o",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "2026 SBS 연기대상 여배우 드레스 레드카펫 직캠｜김지원 장나라 임지연 김혜윤 손나은 정은채 서수민 채서안 이세희 채원빈 유나 김헤은 이진희",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "EiSp9ROZD-8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "탕탕 🎯🔫 #최유정 #기안가요제",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "FcA_auFveWU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "우영 지려따,,,😍 🎵'flashes Mona Lisa' 💛ATEEZ",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "FhkufCOsmnU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "AM8IC(엠빅) 루(ROUX) 「Colliding」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼)261229",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "I9lvU6_lV-4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "어벤져스: 둠스데이 개봉 17일 만에 500만명 돌파",
+   "held_at": "2027-01-01T05:33:18Z"
+  },
+  {
+   "video_id": "IIVCLJnViEk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "귀엽다.. #유스피어 #로아 #기안가요제",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "IdVv__TEdvc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "AM8IC(엠빅) 청이(CHUNGYI) 「Colliding」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼)261229",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "JYACXLD9iRk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "훈고딩 이안 으르렁 직캠 #IAN #Hearts2Hearts",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "L2F4d-45ZPw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "더 힙해진 여상이의 🎵'UP'💛ATEEZ",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "L5yt-dTeeP4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "[4K60P] 261225 유스피어(USPEER) - '사랑타령' 로아 직캠 | 2026 기안가요제",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "LBvLJvYw2fk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "방탄소년단은 💑뷔국 브로맨스?!  VJUNGKOOK 💚BTS",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "LiTP5Mkz-X0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "너무 귀여운거 아닌가 #클라씨 #리원",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "Llgyxfv9LEc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "'드립' 윤호 CAM💛ATEEZ",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "Lo_ZaN3YMFs",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "복근이 돋보이는 루카 #RUKA #BABYMONSTER",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "MDskcooScH4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "김지민, 만삭에도 차린 정성 가득 아침 밥상",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "MRNKORH6jiY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "에이티즈 SAN이 추는 🎵'CATCH CATCH'  😍난리남ㅋㅋㅋ 💛ATEEZ",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "MvnKDsPj3pw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "[4K] 따따블(DDB) 「UNSUNG HERO」 가로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261229",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "N5TNhU4Ecpk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "튜이드(tuide) red carpet 레드카펫 @sbs gayodaejeon 가요대전 30th 261225",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "NGVKhgtFibc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "아일릿 직캠, 엠카 3위 민주의 2일 뒤 순위는? | ILLIT Do the Dance – Moka vs. Minju",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "P4cXAJJYVC8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "임지연 (Lim Ji-yeon) 2026 SBS 연기대상 레드카펫 직캠｜2026 SBS Drama Awards Red Carpet",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "PTeMzxS5TA4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "변함없는 장나라 2026 SBS연기대상 레드카펫",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "Q5IezhsGoag",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "미연x민니(miyeon x minnie) 아이들(idle) 레드카펫 red carpet @30th sbs gayodaejeon 가요대전 261224",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "RXTHmBV7t_0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "세븐틴 직캠, 엠카 1위 호시와 2위 원우의 2일 뒤 순위 | SEVENTEEN LOVE MONEY FAME – Hoshi vs. Wonwoo",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "RtbUXYV_P_k",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "이서진 한지민 앞에서 무릎 꿇은 이유, 그냥사람친구 5회",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "SRunCPDissI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "예지 유혹하는 유나😝🩷ITZY",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "UM8KZCEN4Xs",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "AM8IC(엠빅) 첸(CHEN) 「Colliding」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼)261229",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "UmpJI69zG9g",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCf5WKpIBAdxHYIlwzIKWvUw",
+   "channel": "무슨 말이 필요해",
+   "source": "api",
+   "title": "체포하겠어 👮 #클라씨 #리원 #팬미팅",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "VgbKw7wmoVk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "운학(woonhak) boynextdoor x 지수(jisoo) x 신유(shinyu) tws mc 1부 cut @sbs gayodaejeon 가요대전 30th 261225",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "WeDwBPv9Slg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "소지섭, 데뷔 30년 만에 첫 SBS 연기대상…김부장 8관왕",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "WgbCeGu8mKo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "김지원 (Kim Jiwon) 2026 SBS 연기대상 레드카펫 직캠｜2026 SBS Drama Awards Red Carpet",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "Wl83OLh97dU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "우산즈 케미💑WOOYOUNG X SAN 💛ATEEZ",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "YGF9yJouEP0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "르세라핌 직캠, 13일 뒤 1위와 2위가 12,156회 차이? | LE SSERAFIM CRAZY – KimChaewon vs. Sakura",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "YLcWJqQh-bc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "방탄소년단, 완전체 새해 인사…2월 10일 투어 재개",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "_GjYM_MlQ2k",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "[4K] 김혜림(Kim Hyerim) 「꿈의 낙원」 가로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261229",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "_UB2rJxuwWw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "[4K/Z70] 유미(Youme) 「사랑은,,,죽었다」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261229",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "_YFYOIpbwrU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "[4K] UDTT:L(우당탕탕 소녀단:L) 「겨울이야기」 가로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261229",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "_tMyf1LJOjQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWODQ1f8fNv8N3ViP3HuaQ",
+   "channel": "이슈[ISSUE]",
+   "source": "api",
+   "title": "SAN X LEEJUNG  Collaboration 🎵'BAD'💛ATEEZ",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "a9nwHqJkjWw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "MC몽 결혼식 하루 앞두고…취소 글에 해킹 해명까지",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "aJ9LE7FrFlM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_tKE9YhSfnZjP8yPIVLF6Q",
+   "channel": "하츄몽",
+   "source": "api",
+   "title": "보이넥스트도어 직캠, 엠카 1위 리우와 4위 성호의 10일 뒤 순위 | BOYNEXTDOOR Nice Guy – Riwoo vs. Sungho",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "afD8QyYkU2s",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCI1UuwBA7mzU2uLBga6AwIA",
+   "channel": "ruda",
+   "source": "api",
+   "title": "올데이프로젝트(allday project) red carpet 레드카펫 @sbs gayodaejeon 가요대전 30th 261225",
+   "held_at": "2027-01-01T05:33:19Z"
+  },
+  {
+   "video_id": "agWfCrzoqHg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "[4K/Z70] 김혜림(Kim Hyerim) 「꿈의 낙원」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261229",
+   "held_at": "2027-01-01T05:33:20Z"
+  },
+  {
+   "video_id": "ahSEovbatfY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCykMY1lRa9UMEc_ZWKFbnZQ",
+   "channel": "스타 브리핑 TV",
+   "source": "api",
+   "title": "김우빈 새해 첫날 1억원 기부…14년째 이어진 나눔",
+   "held_at": "2027-01-01T05:33:20Z"
   }
  ]
 }
