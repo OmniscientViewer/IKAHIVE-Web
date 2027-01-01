@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T08:10:56Z",
+ "updated_at": "2027-01-01T08:20:52Z",
  "count": 305,
  "items": [
   {
@@ -2910,7 +2910,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-31T11:46:23Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T08:20:52Z"
   },
   {
    "video_id": "HcwB-HJ-hrM",
@@ -2977,7 +2977,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:50Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T08:20:52Z"
   },
   {
    "video_id": "I5RYXxGtRbg",
@@ -7952,7 +7952,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:50Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T08:20:52Z"
   },
   {
    "video_id": "hwrmEznScCo",
