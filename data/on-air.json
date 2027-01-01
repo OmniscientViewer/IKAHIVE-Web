@@ -1,15 +1,15 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T07:39:08Z",
- "checked": 1798789148460,
+ "generated_at": "2027-01-01T07:57:00Z",
+ "checked": 1798790220042,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "VmO--PONdwg": 1798787591.0665882,
-  "zg1VpkggAU0": 1798787591.0665882,
-  "8oaU3R0zkFM": 1798789148.460521
+  "8oaU3R0zkFM": 1798790160.1598647,
+  "tiUV1HNDKrc": 1798790186.2563589,
+  "VmO--PONdwg": 1798790186.2563589
  },
  "items": [
   {
@@ -98,7 +98,7 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "EONxCqhBESV3GtWqDNmXcngozwY",
+   "etag": "KMgbNFeYAmEhJ2ngIhFHlHfwlaA",
    "id": "VmO--PONdwg",
    "snippet": {
     "publishedAt": "2026-12-31T22:59:26Z",
@@ -190,88 +190,93 @@
    "liveStreamingDetails": {
     "actualStartTime": "2027-01-01T06:55:52Z",
     "scheduledStartTime": "2027-01-01T06:30:00Z",
-    "concurrentViewers": "14"
+    "concurrentViewers": "20"
    }
   },
   {
    "kind": "youtube#video",
-   "etag": "sAeY0w1-M2-6OHxLOUT3ePh6oco",
-   "id": "zg1VpkggAU0",
+   "etag": "-sVv2VwODtOZCpQcR69HMDZH3bE",
+   "id": "tiUV1HNDKrc",
    "snippet": {
-    "publishedAt": "2027-01-01T06:30:07Z",
-    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "Balitanghali Express: January 1, 2027",
-    "description": "Narito ang maiinit na balita ngayong January 1, 2027\n\n\n\n\n- Pasig Mega Market, nasunog; Mga nagtitinda, problemado kung paano makakabangon sa pagkalugi\n\n\n- 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan / Mag-ina, sugatan sa sunog sa residential area sa Brgy. Pinyahan\n\n\n- DOH: Fireworks-related injuries, umakyat sa 306 (As of 2:59 am, January 1)\n\n\n- 11 anyos na lalaki, naputulan ng 3 daliri matapos masabugan ng paputok/ Tricycle driver, sugatan matapos masabugan ng illegal na paputok/\nMga nabiktima ng paputok sa East Avenue Medical Center simula Dec. 21, umabot na sa 16 / Bagong renovate ng close monitoring unit ng EAMC, nagamit na\nngayong bagong taon\n\n\n- Ilang lugar, nabalot ng smog matapos ang pagsalubong sa Bagong Taon\n\n\n-Makukulay na fireworks display nagliwanag sa iba't ibang bahagi ng Q.C. sa pagsalubong sa Bagong Taon/ Ilang residente, nagpaputok at nagsindi ng mga pailaw/ Ilang residente, nagpaingay ng motorsiklo, nag-inuman sa kalye at nagsayawan sa Salubong\n\n\n- PBBM sa pagsalubong sa 2027: \"Baunin natin ang aral ng nakaraan at pag-asa ng mas magandang kinabukasan / VP Tito Sotto sa pagsalubong sa 2027: \"I hope 2027 will be kinder to our people\"\n\n\n-World-class performance, tampok sa GMA Kapuso Countdown to 2027: Pinoy to the World / Ilang Kapuso stars, ibinahagi ang New Year's Resolution/ Ilang nakisaya sa GMA Kapuso Countdown, masayang Nakita ang Kapuso idols\n\n\n- Babaeng hinahanap ang kaniyang nobyo, nagwala sa harap ng isang bahay\n\n\n- 7 pamilya, apektado ng landslide sa Brgy. Tadiangan\n\n\n-Mga bata at nakatatanda sa Brgy. 155, nagpasiklaban sa kani-kanilang costume / Ilang taga-Brgy. 231, nagpa-dance party sa halip na magpaputok / Salubong 2027 sa ilang lugar sa Manila, nagging maingay dahil sa mga paputok at pailaw\n\n\n-4 na sanggol, isinilang sa Dr. Jose Fabella Memorial Hospital sa mga unang oras ng Bagong Taon\n\n\n- 11 sugatan matapos mahulog sa bangin ang jeep na nasagi ng truck\n\n\n- 108 pamilya sa Brgy. Población, nasunugan sa bisperas ng Bagong Taon / 25 pamilya sa Brgy. Leon Garcia, nasunugan; Napabayaang kandila, hinihinalang sanhi\n\n\n- Mga pamilyang turista sa Boracay, balik-pamasyal matapos salubungin ang Bagong Taon\n\n\n- First \"Amir\" screening with exclusive talkback sa isang mall sa Quezon City, dinaluhan ng moviegoers\n\n\n- Libo-libo ang nakisaya sa New Year countdown sa Melvin Jones Grandstand / Baguio LGU, may naitalang 1 firecracker-related injury Kahit bawal ang mga paputok sa lungsod / Mga turistang namasyal sa Baguio at La Trinidad ngayong Unang Umaga ng 2027, hindi pa dagsa\n\n\n- \"iBilib Gen G,\" mapapanood na simula Jan. 10, 9:35am; Chris Tiu, makakasama sina Ashley Sarmiento, Sean Lucas at Haley Dizon sa new segments\n\n\n-35 na ang mga nabiktima ng paputok sa East Ave. Medical Center ngayong Salubong 2027, as of Jan. 1, 10am\n\n\n-5 magkakaanak, naospital matapos kumain ng nakakalasong bunga ng Tuba-Tuba\n\n\n-Pagsabog umano sa isang Bahay, iniimbestigahan kung sanhi ng apoy sa sunog sa Brgy. Ususan kanina / 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan\n\n\n- #AnsabeMo na New Year's Resolution ngayong 2027?\n\n\n-Ilang Kapuso stars, sweetness ang hatid online sa kanilang pagsalubong sa Bagong Taon\n\n\n- Ilang deboto, panata ang pagdarasal sa Quiapo church tuwing unang araw ng taon / Ilang nagtitinda sa paligid ng Quiapo church , hindi pa raw naabisuhan kung kalian bawal magtinda para sa Nazareno 2027\n\n\n\n\nFor Kapuso abroad, subscribe to GMA Pinoy TV (http://www.gmapinoytv.com/) for GMA programs, including the full version of Balitanghali.\n\nBalitanghali is the daily noontime newscast of GTV anchored by Raffy Tima and Connie Sison. It airs Mondays to Fridays at 11:00 AM (PHL Time).\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanew\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "publishedAt": "2026-12-19T13:21:53Z",
+    "channelId": "UCsVcseUYbYjldc-XgcsiEbg",
+    "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
+    "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn",
     "thumbnails": {
      "default": {
-      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/default.jpg",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/default.jpg?v=6b2684fa",
       "width": 120,
       "height": 90
      },
      "medium": {
-      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/mqdefault.jpg",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/mqdefault.jpg?v=6b2684fa",
       "width": 320,
       "height": 180
      },
      "high": {
-      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/hqdefault.jpg",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/hqdefault.jpg?v=6b2684fa",
       "width": 480,
       "height": 360
      },
      "standard": {
-      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/sddefault.jpg",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/sddefault.jpg?v=6b2684fa",
       "width": 640,
       "height": 480
      },
      "maxres": {
-      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/maxresdefault.jpg",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/maxresdefault.jpg?v=6b2684fa",
       "width": 1280,
       "height": 720
      },
      "fhd": {
-      "url": "https://i.ytimg.com/vi/zg1VpkggAU0/fhddefault.jpg",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/fhddefault.jpg?v=6b2684fa",
       "width": 1920,
       "height": 1080
      }
     },
-    "channelTitle": "GMA News",
+    "channelTitle": "Billboard",
     "tags": [
-     "Balitanghali live",
-     "Balitanghali live today",
-     "Balitanghali today",
-     "Breaking News",
-     "GMA News",
-     "GMA News today",
-     "GMA Regional TV news",
-     "format: highlight",
-     "gendermale",
-     "genre: Breaking News",
-     "genre: Newscast",
-     "person: Connie Sison",
-     "person: Raffy Tima",
-     "series: Balitanghali",
-     "topic: interview",
-     "vertical: news"
+     "billboard",
+     "billboard channel",
+     "official",
+     "billboard magazine",
+     "music",
+     "official billboard channel",
+     "2026",
+     "justin bieber",
+     "justin bieber billboard interview",
+     "selena gomez",
+     "selena gomez billboard",
+     "ariana grande",
+     "ariana grande billboard interview",
+     "taylor swift",
+     "taylor swift billboard speech",
+     "taylor swift billboard interview",
+     "fifth harmony",
+     "fifth harmony billboard",
+     "mariah carey",
+     "mariah carey billboard interview"
     ],
-    "categoryId": "25",
+    "categoryId": "24",
     "liveBroadcastContent": "live",
-    "defaultLanguage": "fil",
+    "defaultLanguage": "en-US",
     "localized": {
-     "title": "Balitanghali Express: January 1, 2027",
-     "description": "Narito ang maiinit na balita ngayong January 1, 2027\n\n\n\n\n- Pasig Mega Market, nasunog; Mga nagtitinda, problemado kung paano makakabangon sa pagkalugi\n\n\n- 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan / Mag-ina, sugatan sa sunog sa residential area sa Brgy. Pinyahan\n\n\n- DOH: Fireworks-related injuries, umakyat sa 306 (As of 2:59 am, January 1)\n\n\n- 11 anyos na lalaki, naputulan ng 3 daliri matapos masabugan ng paputok/ Tricycle driver, sugatan matapos masabugan ng illegal na paputok/\nMga nabiktima ng paputok sa East Avenue Medical Center simula Dec. 21, umabot na sa 16 / Bagong renovate ng close monitoring unit ng EAMC, nagamit na\nngayong bagong taon\n\n\n- Ilang lugar, nabalot ng smog matapos ang pagsalubong sa Bagong Taon\n\n\n-Makukulay na fireworks display nagliwanag sa iba't ibang bahagi ng Q.C. sa pagsalubong sa Bagong Taon/ Ilang residente, nagpaputok at nagsindi ng mga pailaw/ Ilang residente, nagpaingay ng motorsiklo, nag-inuman sa kalye at nagsayawan sa Salubong\n\n\n- PBBM sa pagsalubong sa 2027: \"Baunin natin ang aral ng nakaraan at pag-asa ng mas magandang kinabukasan / VP Tito Sotto sa pagsalubong sa 2027: \"I hope 2027 will be kinder to our people\"\n\n\n-World-class performance, tampok sa GMA Kapuso Countdown to 2027: Pinoy to the World / Ilang Kapuso stars, ibinahagi ang New Year's Resolution/ Ilang nakisaya sa GMA Kapuso Countdown, masayang Nakita ang Kapuso idols\n\n\n- Babaeng hinahanap ang kaniyang nobyo, nagwala sa harap ng isang bahay\n\n\n- 7 pamilya, apektado ng landslide sa Brgy. Tadiangan\n\n\n-Mga bata at nakatatanda sa Brgy. 155, nagpasiklaban sa kani-kanilang costume / Ilang taga-Brgy. 231, nagpa-dance party sa halip na magpaputok / Salubong 2027 sa ilang lugar sa Manila, nagging maingay dahil sa mga paputok at pailaw\n\n\n-4 na sanggol, isinilang sa Dr. Jose Fabella Memorial Hospital sa mga unang oras ng Bagong Taon\n\n\n- 11 sugatan matapos mahulog sa bangin ang jeep na nasagi ng truck\n\n\n- 108 pamilya sa Brgy. Población, nasunugan sa bisperas ng Bagong Taon / 25 pamilya sa Brgy. Leon Garcia, nasunugan; Napabayaang kandila, hinihinalang sanhi\n\n\n- Mga pamilyang turista sa Boracay, balik-pamasyal matapos salubungin ang Bagong Taon\n\n\n- First \"Amir\" screening with exclusive talkback sa isang mall sa Quezon City, dinaluhan ng moviegoers\n\n\n- Libo-libo ang nakisaya sa New Year countdown sa Melvin Jones Grandstand / Baguio LGU, may naitalang 1 firecracker-related injury Kahit bawal ang mga paputok sa lungsod / Mga turistang namasyal sa Baguio at La Trinidad ngayong Unang Umaga ng 2027, hindi pa dagsa\n\n\n- \"iBilib Gen G,\" mapapanood na simula Jan. 10, 9:35am; Chris Tiu, makakasama sina Ashley Sarmiento, Sean Lucas at Haley Dizon sa new segments\n\n\n-35 na ang mga nabiktima ng paputok sa East Ave. Medical Center ngayong Salubong 2027, as of Jan. 1, 10am\n\n\n-5 magkakaanak, naospital matapos kumain ng nakakalasong bunga ng Tuba-Tuba\n\n\n-Pagsabog umano sa isang Bahay, iniimbestigahan kung sanhi ng apoy sa sunog sa Brgy. Ususan kanina / 1, nasawi sa sunog sa Brgy. Ususan; 6 na iba pa, sugatan\n\n\n- #AnsabeMo na New Year's Resolution ngayong 2027?\n\n\n-Ilang Kapuso stars, sweetness ang hatid online sa kanilang pagsalubong sa Bagong Taon\n\n\n- Ilang deboto, panata ang pagdarasal sa Quiapo church tuwing unang araw ng taon / Ilang nagtitinda sa paligid ng Quiapo church , hindi pa raw naabisuhan kung kalian bawal magtinda para sa Nazareno 2027\n\n\n\n\nFor Kapuso abroad, subscribe to GMA Pinoy TV (http://www.gmapinoytv.com/) for GMA programs, including the full version of Balitanghali.\n\nBalitanghali is the daily noontime newscast of GTV anchored by Raffy Tima and Connie Sison. It airs Mondays to Fridays at 11:00 AM (PHL Time).\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanew\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+     "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
+     "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn"
     },
-    "defaultAudioLanguage": "und"
+    "defaultAudioLanguage": "en"
    },
    "contentDetails": {
+    "duration": "P0D",
     "dimension": "2d",
-    "definition": "hd",
+    "definition": "sd",
     "caption": "false",
-    "licensedContent": false,
+    "licensedContent": true,
     "contentRating": {},
     "projection": "rectangular"
    },
    "status": {
-    "uploadStatus": "processed",
+    "uploadStatus": "uploaded",
     "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
@@ -279,9 +284,10 @@
     "madeForKids": false
    },
    "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T06:30:07Z",
-    "scheduledStartTime": "2027-01-01T06:30:00Z",
-    "activeLiveChatId": "Cg0KC3pnMVZwa2dnQVUwKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILemcxVnBrZ2dBVTA"
+    "actualStartTime": "2026-12-19T13:59:50Z",
+    "scheduledStartTime": "2026-12-19T14:00:00Z",
+    "concurrentViewers": "2",
+    "activeLiveChatId": "Cg0KC3RpVVYxSE5ES3JjKicKGFVDc1Zjc2VVWWJZamxkYy1YZ2NzaUViZxILdGlVVjFITkRLcmM"
    }
   }
  ],
