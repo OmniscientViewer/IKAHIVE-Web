@@ -941,6 +941,22 @@
    "canonical": "Q_WFBhbCPcQ"
   },
   {
+   "channel": "1thek originals - 원더케이 오리지널",
+   "title": "우연처럼 똑같은 𝑫𝒂𝒏𝒄𝒆 𝑴𝒐𝒗𝒆, 𝒀𝒆𝒂𝒉💃🏻🕺🏻키키 멤버들의 우정 테스트 결과는?💞#KiiiKiii #키키 #DANCING_ALONE ​⁠‪@KiiiKiii_starship‬",
+   "duration": 18,
+   "ids": [
+    "BKTe0ptUsiw",
+    "q4weuHMrtmk",
+    "FnYKMyzG6xI"
+   ],
+   "dates": [
+    "2025-08-09",
+    "2025-08-09",
+    "2025-08-10"
+   ],
+   "canonical": "BKTe0ptUsiw"
+  },
+  {
    "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
    "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #wonyoung #liz #yujin #ive #leeseo #rei",
    "duration": 34,
@@ -1243,6 +1259,48 @@
     "2023-10-27"
    ],
    "canonical": "aGYLkmzd-Wg"
+  },
+  {
+   "channel": "kbs world tv",
+   "title": "I DO ME - KiiiKiii キキ 키키 #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 20,
+   "ids": [
+    "2C-VBtGu_cs",
+    "vw4GQeWd1HE"
+   ],
+   "dates": [
+    "2025-03-07",
+    "2025-03-07"
+   ],
+   "canonical": "2C-VBtGu_cs"
+  },
+  {
+   "channel": "kbs world tv",
+   "title": "[HOT DEBUT] I DO ME - KiiiKiii #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 15,
+   "ids": [
+    "3Ie9rL48M5Y",
+    "EKXX2W3dKsM"
+   ],
+   "dates": [
+    "2025-02-28",
+    "2025-02-28"
+   ],
+   "canonical": "3Ie9rL48M5Y"
+  },
+  {
+   "channel": "kbs world tv",
+   "title": "BTG - KiiiKiii #BTG #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 25,
+   "ids": [
+    "TA_-0Q3edBo",
+    "dwsRrtBJC8E"
+   ],
+   "dates": [
+    "2025-04-06",
+    "2025-04-06"
+   ],
+   "canonical": "TA_-0Q3edBo"
   },
   {
    "channel": "1thek originals - 원더케이 오리지널",
@@ -2813,8 +2871,8 @@
    "canonical": "Is5aaVlva94"
   }
  ],
- "strict_group_count": 175,
- "loose_group_count": 205,
+ "strict_group_count": 179,
+ "loose_group_count": 209,
  "loose_groups": [
   {
    "title": "IZ*ONE (아이즈원) Concept Trailer B cut #KIMMINJU",
@@ -3669,6 +3727,20 @@
    ]
   },
   {
+   "title": "우연처럼 똑같은 𝑫𝒂𝒏𝒄𝒆 𝑴𝒐𝒗𝒆, 𝒀𝒆𝒂𝒉💃🏻🕺🏻키키 멤버들의 우정 테스트 결과는?💞#KiiiKiii #키키 #DANCING_ALONE ​⁠‪@KiiiKiii_starship‬",
+   "duration": 18,
+   "ids": [
+    "q4weuHMrtmk",
+    "BKTe0ptUsiw",
+    "FnYKMyzG6xI"
+   ],
+   "channels": [
+    "1theK Originals - 원더케이 오리지널",
+    "1theK Originals - 원더케이 오리지널",
+    "1theK Originals - 원더케이 오리지널"
+   ]
+  },
+  {
    "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #wonyoung #liz #leeseo #ive #yujin #rei #dive #اكسبلور",
    "duration": 34,
    "ids": [
@@ -3737,22 +3809,8 @@
     "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
     "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎."
    ]
-  },
-  {
-   "title": "⊹دايـفـوء⊹||🦄حــســابــنــا لــك 🪽 #gaeul #rei #liz #ive #fyp #explore #kpop",
-   "duration": 25,
-   "ids": [
-    "iO7bux735oc",
-    "__wtzE65h9c",
-    "B3pCX1XXRZc"
-   ],
-   "channels": [
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎."
-   ]
   }
  ],
- "annotated": 0,
+ "annotated": 5,
  "deleted": 0
 }

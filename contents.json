@@ -123,7 +123,8 @@
     "bucket": "Stage",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/EKXX2W3dKsM",
-    "shorts_bucket": "Stage"
+    "shorts_bucket": "Stage",
+    "duplicate_of": "3Ie9rL48M5Y"
   },
   {
     "date": "2025-02-28",
@@ -392,7 +393,8 @@
     "bucket": "Variety",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/q4weuHMrtmk",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duplicate_of": "BKTe0ptUsiw"
   },
   {
     "date": "2024-12-11",
@@ -489,7 +491,8 @@
     "bucket": "Stage",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/vw4GQeWd1HE",
-    "shorts_bucket": "Stage"
+    "shorts_bucket": "Stage",
+    "duplicate_of": "2C-VBtGu_cs"
   },
   {
     "date": "2026-06-05",
@@ -863,7 +866,8 @@
     "bucket": "Variety",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/FnYKMyzG6xI",
-    "shorts_bucket": "Official / Challenge"
+    "shorts_bucket": "Official / Challenge",
+    "duplicate_of": "BKTe0ptUsiw"
   },
   {
     "date": "2024-11-30",
@@ -511118,7 +511122,8 @@
       "#音乐银行"
     ],
     "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
-    "source_kind": "external"
+    "source_kind": "external",
+    "duplicate_of": "TA_-0Q3edBo"
   },
   {
     "date": "2026-02-13",
