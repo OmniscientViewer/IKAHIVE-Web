@@ -299,9 +299,9 @@ def mentions_kiki(text: str) -> bool:
     return identity.KIIIKIII in identity.group_evidence(text)
 
 
-def detection(title: str, description: str, channel: str) -> identity.Verdict:
+def detection(title: str, description: str, channel: str, channel_id: str = "") -> identity.Verdict:
     """The shared identification layer: group, members, and the reason."""
-    return identity.verify(title, description, channel)
+    return identity.verify(title, description, channel, channel_id=channel_id)
 
 
 OFFICIAL_CHANNEL_EXACT = {
@@ -394,9 +394,9 @@ def official_channel(channel: str) -> bool:
     return any(token in lowered for token in OFFICIAL_CHANNEL_TOKENS if token != "m2")
 
 
-def detect_group(title: str, description: str, channel: str) -> str | None:
+def detect_group(title: str, description: str, channel: str, channel_id: str = "") -> str | None:
     """Group for a candidate, only when the identification is verified."""
-    verdict = detection(title, description, channel)
+    verdict = detection(title, description, channel, channel_id)
     return verdict.group if verdict.ok else None
 
 
@@ -416,7 +416,7 @@ def passes_filter(title: str, description: str, channel: str, channel_id: str = 
         return False
     if FAN_CREATIVE_TITLE.search(title) and not channel_registry.is_fan(channel_id):
         return False
-    verdict = detection(title, description, channel)
+    verdict = detection(title, description, channel, channel_id)
     if not verdict.ok:
         return False
     if channel_id:
@@ -581,7 +581,7 @@ def build_record(candidate: dict, player: dict | None) -> dict | None:
         or candidate.get("channel_id")
         or ""
     ).strip()
-    verdict = detection(title, description, channel)
+    verdict = detection(title, description, channel, channel_id)
     if not passes_filter(title, description, channel, channel_id):
         if verdict.status == identity.PENDING:
             identity.note_pending(candidate["video_id"], title, channel,

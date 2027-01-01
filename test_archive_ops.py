@@ -23,16 +23,16 @@ class RowMergeTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         (self.root / "contents.json").write_text(json.dumps([row("a"), row("b")]), encoding="utf-8")
-
-    def test_capture_and_apply_add_update_remove(self):
-        base = subprocess.run(["git", "init", "-q", str(self.root)], check=True)
-        self.assertIsNotNone(base)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@t",
                         "add", "-A"], check=True)
         subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@t",
                         "commit", "-qm", "base"], check=True)
-        sha = subprocess.run(["git", "-C", str(self.root), "rev-parse", "HEAD"],
-                             capture_output=True, text=True).stdout.strip()
+        self.base = subprocess.run(["git", "-C", str(self.root), "rev-parse", "HEAD"],
+                                   capture_output=True, text=True).stdout.strip()
+
+    def test_capture_and_apply_add_update_remove(self):
+        sha = self.base
         # collector adds c, edits a, drops b
         (self.root / "contents.json").write_text(
             json.dumps([row("a", "edited"), row("c")]), encoding="utf-8")
@@ -50,7 +50,7 @@ class RowMergeTest(unittest.TestCase):
         self.assertEqual(rows["a"]["title"], "edited")
 
     def test_apply_is_idempotent(self):
-        patch = {"files": {"contents.json": {"mode": "rows", "key": "video_id",
+        patch = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
                                              "add": [row("c")], "update": [], "remove": []}}}
         archive_ops.apply_patch(self.root, patch)
         archive_ops.apply_patch(self.root, patch)
@@ -58,31 +58,65 @@ class RowMergeTest(unittest.TestCase):
         self.assertEqual(ids, ["a", "b", "c"])
 
     def test_two_patches_on_different_rows_both_land(self):
-        one = {"files": {"contents.json": {"mode": "rows", "key": "video_id",
+        one = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
                                            "add": [row("x")], "update": [], "remove": []}}}
-        two = {"files": {"contents.json": {"mode": "rows", "key": "video_id",
+        two = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
                                            "add": [row("y")], "update": [], "remove": []}}}
         archive_ops.apply_patch(self.root, one)
         archive_ops.apply_patch(self.root, two)
         ids = [r["video_id"] for r in json.loads((self.root / "contents.json").read_text())]
         self.assertEqual(ids, ["a", "b", "x", "y"])
 
-    def test_same_row_last_writer_wins(self):
-        one = {"files": {"contents.json": {"mode": "rows", "key": "video_id",
+    def test_conflicting_same_row_update_keeps_current(self):
+        one = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
                                            "add": [], "update": [row("a", "first")], "remove": []}}}
-        two = {"files": {"contents.json": {"mode": "rows", "key": "video_id",
+        two = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
                                            "add": [], "update": [row("a", "second")], "remove": []}}}
-        archive_ops.apply_patch(self.root, one)
-        archive_ops.apply_patch(self.root, two)
+        first = archive_ops.apply_patch(self.root, one)
+        second = archive_ops.apply_patch(self.root, two)
         rows = {r["video_id"]: r for r in json.loads((self.root / "contents.json").read_text())}
-        self.assertEqual(rows["a"]["title"], "second")
+        self.assertEqual(rows["a"]["title"], "first")
+        self.assertEqual(first["conflicts"], [])
+        self.assertTrue(second["conflicts"])
+        self.assertEqual(second["conflicts"][0]["field"], "title")
 
-    def test_add_never_overwrites_an_existing_row(self):
+    def test_stale_group_update_keeps_current_classification(self):
+        (self.root / "contents.json").write_text(
+            json.dumps([row("a", "t", group="KiiiKiii"), row("b")]), encoding="utf-8")
+        patch = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
+                                             "add": [], "update": [row("a", "edited", group="IVE")],
+                                             "remove": []}}}
+        result = archive_ops.apply_patch(self.root, patch)
+        rows = {r["video_id"]: r for r in json.loads((self.root / "contents.json").read_text())}
+        self.assertEqual(rows["a"]["title"], "edited")
+        self.assertEqual(rows["a"]["group"], "KiiiKiii")
+        self.assertEqual(result["conflicts"][0]["field"], "group")
+
+    def test_stale_remove_does_not_drop_changed_row(self):
+        (self.root / "contents.json").write_text(
+            json.dumps([row("a", "newer"), row("b")]), encoding="utf-8")
+        patch = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
+                                             "add": [], "update": [], "remove": ["a"]}}}
+        result = archive_ops.apply_patch(self.root, patch)
+        ids = [r["video_id"] for r in json.loads((self.root / "contents.json").read_text())]
+        self.assertIn("a", ids)
+        self.assertEqual(result["conflicts"][0]["reason"], "current-changed")
+
+    def test_update_without_a_base_is_not_written(self):
         patch = {"files": {"contents.json": {"mode": "rows", "key": "video_id",
-                                             "add": [row("a", "stale")], "update": [], "remove": []}}}
-        archive_ops.apply_patch(self.root, patch)
+                                             "add": [], "update": [row("a", "stale")], "remove": []}}}
+        result = archive_ops.apply_patch(self.root, patch)
         rows = {r["video_id"]: r for r in json.loads((self.root / "contents.json").read_text())}
         self.assertEqual(rows["a"]["title"], "t")
+        self.assertEqual(result["conflicts"][0]["reason"], "base-unavailable")
+
+    def test_add_never_overwrites_an_existing_row(self):
+        patch = {"base": self.base, "files": {"contents.json": {"mode": "rows", "key": "video_id",
+                                             "add": [row("a", "stale")], "update": [], "remove": []}}}
+        result = archive_ops.apply_patch(self.root, patch)
+        rows = {r["video_id"]: r for r in json.loads((self.root / "contents.json").read_text())}
+        self.assertEqual(rows["a"]["title"], "t")
+        self.assertTrue(result["conflicts"])
 
 
 class ContainerTest(unittest.TestCase):
@@ -91,7 +125,14 @@ class ContainerTest(unittest.TestCase):
         (root / "data").mkdir()
         (root / "data" / "queue.json").write_text(json.dumps(
             {"updated_at": "2026-12-31T00:00:00Z", "count": 1, "items": [row("a")]}), encoding="utf-8")
-        patch = {"files": {"data/queue.json": {"mode": "rows", "key": "video_id", "add": [row("b")],
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "commit", "-qm", "base"], check=True)
+        base = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        patch = {"base": base, "files": {"data/queue.json": {"mode": "rows", "key": "video_id", "add": [row("b")],
                                                "update": [], "remove": [],
                                                "meta": {"updated_at": "2027-01-01T00:00:00Z"}}}}
         archive_ops.apply_patch(root, patch)
@@ -104,7 +145,14 @@ class ContainerTest(unittest.TestCase):
         root = Path(tempfile.mkdtemp())
         (root / "data").mkdir()
         (root / "data" / "chart-rankings.json").write_text(json.dumps({"a": 1}), encoding="utf-8")
-        patch = {"files": {"data/chart-rankings.json": {"mode": "replace", "content": {"a": 2}}}}
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "commit", "-qm", "base"], check=True)
+        base = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        patch = {"base": base, "files": {"data/chart-rankings.json": {"mode": "replace", "content": {"a": 2}}}}
         archive_ops.apply_patch(root, patch)
         self.assertEqual(json.loads((root / "data" / "chart-rankings.json").read_text()), {"a": 2})
 

@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCHEMA = 1
+UNSET = object()
 ROW_KEYS = ("video_id", "id", "post_id", "channel_id")
 # A whole-file replacement above this size would not fit the artifact budget.
 MAX_REPLACE_BYTES = 2_000_000
@@ -82,6 +83,28 @@ def base_content(root: Path, base: str, rel: str):
         return json.loads(done.stdout)
     except json.JSONDecodeError:
         return None
+
+
+def base_snapshot(root: Path, base: str, rel: str) -> tuple[bool, object]:
+    """Return ``(base_is_known, payload)`` for a patch's base commit.
+
+    ``base_content`` cannot distinguish a missing file from an unavailable
+    commit. The merge must not treat an unavailable base as an empty one: that
+    would make every field look newly added and let a stale patch overwrite
+    current data.
+    """
+    if not base:
+        return False, None
+    commit = git(root, "rev-parse", "--verify", f"{base}^{{commit}}")
+    if commit.returncode != 0:
+        return False, None
+    done = git(root, "show", f"{base}:{rel}")
+    if done.returncode != 0:
+        return True, None
+    try:
+        return True, json.loads(done.stdout)
+    except json.JSONDecodeError:
+        return False, None
 
 
 def row_key(rows) -> str | None:
@@ -181,15 +204,73 @@ def changed_paths(root: Path) -> list[str]:
     return paths
 
 
-def apply_file(root: Path, rel: str, ops: dict) -> dict:
+def _same(left, right) -> bool:
+    return left is right if left is UNSET or right is UNSET else left == right
+
+
+def _merge_object(base: dict, current: dict, incoming: dict, *, file: str, ident: str,
+                  action: str) -> tuple[dict, list[dict]]:
+    """Three-way merge one object, field by field.
+
+    A field the incoming patch did not change is left alone. A field both sides
+    changed is a conflict: current wins and the caller records the reason. The
+    base is a real commit snapshot, not the current file, so a delayed patch
+    cannot make its old value look like a new addition.
+    """
+    merged = dict(current)
+    conflicts: list[dict] = []
+    fields = set(base) | set(current) | set(incoming)
+    for field in fields:
+        base_value = base.get(field, UNSET)
+        current_value = current.get(field, UNSET)
+        incoming_value = incoming.get(field, UNSET)
+        if _same(current_value, incoming_value):
+            continue
+        if _same(base_value, current_value):
+            if incoming_value is UNSET:
+                merged.pop(field, None)
+            else:
+                merged[field] = incoming_value
+            continue
+        if _same(base_value, incoming_value):
+            # The incoming patch has no opinion about this field.
+            continue
+        conflicts.append({
+            "file": file,
+            "key": ident,
+            "action": action,
+            "field": field,
+            "base": None if base_value is UNSET else base_value,
+            "current": None if current_value is UNSET else current_value,
+            "incoming": None if incoming_value is UNSET else incoming_value,
+        })
+    return merged, conflicts
+
+
+def _merge_row(base: dict | None, current: dict | None, incoming: dict, *, file: str,
+               ident: str, action: str) -> tuple[dict, list[dict]]:
+    return _merge_object(base or {}, current or {}, incoming, file=file, ident=ident, action=action)
+
+
+def apply_file(root: Path, rel: str, ops: dict, base=None, base_known: bool = False) -> dict:
     path = root / rel
-    stats = {"added": 0, "updated": 0, "removed": 0, "replaced": False}
+    stats = {"added": 0, "updated": 0, "removed": 0, "replaced": False, "conflicts": []}
     if ops["mode"] == "replace":
         current = read_json(path)
-        if current != ops["content"]:
-            write_json(path, ops["content"])
+        incoming = ops["content"]
+        if current == incoming:
+            return stats
+        if base_known and current == base:
+            write_json(path, incoming)
             stats["replaced"] = True
+            return stats
+        stats["conflicts"].append({
+            "file": rel, "key": None, "action": "replace", "field": None,
+            "base": base, "current": current, "incoming": incoming,
+            "reason": "current-changed" if base_known else "base-unavailable",
+        })
         return stats
+
     payload = read_json(path)
     if payload is None:
         payload = [] if not ops.get("meta") else {"items": []}
@@ -197,37 +278,114 @@ def apply_file(root: Path, rel: str, ops: dict) -> dict:
     if kind == "opaque":
         payload, rows, kind = [], [], "list"
     key = ops["key"]
-    index = {row[key]: i for i, row in enumerate(rows) if isinstance(row, dict) and row.get(key)}
-    for ident in ops.get("remove", []):
-        if ident in index:
-            rows[index[ident]] = None
-            stats["removed"] += 1
-    rows = [row for row in rows if row is not None]
-    index = {row[key]: i for i, row in enumerate(rows) if isinstance(row, dict) and row.get(key)}
-    for row in ops.get("add", []):
-        ident = row.get(key)
+    base_rows: dict[str, dict] = {}
+    base_meta: dict = {}
+    if base_known:
+        base_kind, base_list, base_meta = container(base) if base is not None else ("list", [], {})
+        del base_kind
+        if base_list:
+            base_rows = {row[key]: row for row in base_list
+                         if isinstance(row, dict) and row.get(key)}
+    current_rows = {row[key]: row for row in rows if isinstance(row, dict) and row.get(key)}
+    for row in ops.get("add", []) or []:
+        ident = row.get(key) if isinstance(row, dict) else None
         if not ident:
             continue
-        if ident in index:
+        if ident in current_rows:
+            merged, conflicts = _merge_row(None, current_rows[ident], row, file=rel,
+                                           ident=ident, action="add")
+            stats["conflicts"].extend(conflicts)
+            if merged != current_rows[ident]:
+                current_rows[ident] = merged
+                stats["updated"] += 1
             continue
         rows.append(row)
-        index[ident] = len(rows) - 1
+        current_rows[ident] = row
         stats["added"] += 1
-    for row in ops.get("update", []):
-        ident = row.get(key)
+    for row in ops.get("update", []) or []:
+        ident = row.get(key) if isinstance(row, dict) else None
         if not ident:
             continue
-        if ident in index:
-            if rows[index[ident]] != row:
-                rows[index[ident]] = row
-                stats["updated"] += 1
-        else:
+        current_row = current_rows.get(ident)
+        base_row = base_rows.get(ident, UNSET)
+        if current_row is None:
+            if base_row is not UNSET:
+                stats["conflicts"].append({
+                    "file": rel, "key": ident, "action": "update", "field": None,
+                    "base": base_row, "current": None, "incoming": row,
+                    "reason": "deleted-current",
+                })
+                continue
+            if not base_known:
+                stats["conflicts"].append({
+                    "file": rel, "key": ident, "action": "update", "field": None,
+                    "base": None, "current": None, "incoming": row,
+                    "reason": "base-unavailable",
+                })
+                continue
+            # A patch may legitimately describe an insertion as an update when
+            # the writer did not have the row in its base map.
             rows.append(row)
-            index[ident] = len(rows) - 1
+            current_rows[ident] = row
             stats["added"] += 1
+            continue
+        if base_row is UNSET:
+            base_row = None
+        if not base_known:
+            stats["conflicts"].append({
+                "file": rel, "key": ident, "action": "update", "field": None,
+                "base": None, "current": current_row, "incoming": row,
+                "reason": "base-unavailable",
+            })
+            continue
+        merged, conflicts = _merge_row(base_row, current_row, row, file=rel,
+                                       ident=ident, action="update")
+        stats["conflicts"].extend(conflicts)
+        if merged != current_row:
+            current_rows[ident] = merged
+            stats["updated"] += 1
+    for ident in ops.get("remove", []) or []:
+        current_row = current_rows.get(ident)
+        if current_row is None:
+            continue
+        base_row = base_rows.get(ident, UNSET)
+        if not base_known or base_row is UNSET:
+            stats["conflicts"].append({
+                "file": rel, "key": ident, "action": "remove", "field": None,
+                "base": None if base_row is UNSET else base_row,
+                "current": current_row, "incoming": None,
+                "reason": "base-unavailable" if not base_known else "missing-base-row",
+            })
+            continue
+        if current_row != base_row:
+            stats["conflicts"].append({
+                "file": rel, "key": ident, "action": "remove", "field": None,
+                "base": base_row, "current": current_row, "incoming": None,
+                "reason": "current-changed",
+            })
+            continue
+        del current_rows[ident]
+        stats["removed"] += 1
+
+    rows = [current_rows[row[key]] for row in rows
+            if isinstance(row, dict) and row.get(key) in current_rows]
+    if ops.get("meta") is not None:
+        current_meta = {k: v for k, v in meta.items() if k != "count"}
+        incoming_meta = {k: v for k, v in (ops.get("meta") or {}).items() if k != "count"}
+        base_meta = {k: v for k, v in (base_meta or {}).items() if k != "count"}
+        if not base_known:
+            stats["conflicts"].append({
+                "file": rel, "key": None, "action": "meta", "field": None,
+                "base": None, "current": current_meta, "incoming": incoming_meta,
+                "reason": "base-unavailable",
+            })
+        else:
+            merged_meta, meta_conflicts = _merge_object(base_meta, current_meta, incoming_meta,
+                                                        file=rel, ident="", action="meta")
+            stats["conflicts"].extend(meta_conflicts)
+            meta = merged_meta
     if kind == "items":
-        merged = dict(ops.get("meta") or meta)
-        merged.pop("items", None)
+        merged = {k: v for k, v in meta.items() if k != "items"}
         merged["items"] = rows
         merged["count"] = len(rows)
         payload = merged
@@ -238,9 +396,13 @@ def apply_file(root: Path, rel: str, ops: dict) -> dict:
 
 
 def apply_patch(root: Path, patch: dict) -> dict:
-    result = {"files": {}, "message": patch.get("message", "")}
+    result = {"files": {}, "message": patch.get("message", ""), "conflicts": []}
+    patch_base = patch.get("base") or ""
     for rel, ops in (patch.get("files") or {}).items():
-        result["files"][rel] = apply_file(root, rel, ops)
+        known, base = base_snapshot(root, patch_base, rel)
+        stat = apply_file(root, rel, ops, base=base, base_known=known)
+        result["files"][rel] = stat
+        result["conflicts"].extend(stat.get("conflicts") or [])
     return result
 
 

@@ -211,7 +211,7 @@ def pending_index() -> dict:
 
 def apply_all(dry_run: bool = False) -> dict:
     index = pending_index()
-    report = {"applied": [], "failed": [], "rows": 0}
+    report = {"applied": [], "failed": [], "rows": 0, "conflicts": 0}
     for entry in index.get("patches", []):
         patch = read(Path(entry["path"]), None)
         if not patch:
@@ -228,9 +228,12 @@ def apply_all(dry_run: bool = False) -> dict:
             continue
         rows = sum(stat.get("added", 0) + stat.get("updated", 0) + stat.get("removed", 0)
                    for stat in result["files"].values())
+        conflicts = result.get("conflicts") or []
         report["rows"] += rows
+        report["conflicts"] += len(conflicts)
         report["applied"].append({"run": entry["run"], "workflow": entry["workflow"],
                                   "message": patch.get("message", ""), "rows": rows,
+                                  "conflicts": conflicts,
                                   "files": sorted(result["files"])})
     return report
 
@@ -305,27 +308,32 @@ def publish_local(patch_path: Path, message: str, attempts: int = 3) -> dict:
     # The direct collector has already rebuilt catalog.json from the same
     # rows. Avoid a second full rebuild on the common no-race path; a retry
     # against newer main must regenerate it.
-    apply(regenerate_derived=False)
-    result = commit(message)
-    if not result.get("committed"):
-        if result.get("reason") == "nothing-to-commit":
-            return {"ok": True, **result}
-        return {"ok": False, **result}
+    result = apply(regenerate_derived=False)
+    conflicts = result.get("conflicts") or []
+    committed = commit(message)
+    if not committed.get("committed"):
+        if committed.get("reason") == "nothing-to-commit":
+            return {"ok": True, "conflicts": conflicts, **committed}
+        return {"ok": False, "conflicts": conflicts, **committed}
 
     for attempt in range(1, attempts + 1):
         pushed = subprocess.run(["git", "-C", str(ROOT), "push", "origin", "HEAD:main"],
                                 capture_output=True, text=True)
         if pushed.returncode == 0:
-            return {"ok": True, "committed": True, "pushed": True, "attempt": attempt}
+            return {"ok": True, "committed": True, "pushed": True, "attempt": attempt,
+                    "conflicts": conflicts}
         subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], check=False)
         subprocess.run(["git", "-C", str(ROOT), "reset", "-q", "--hard", "FETCH_HEAD"], check=False)
-        apply(regenerate_derived=True)
+        retried = apply(regenerate_derived=True)
+        conflicts = retried.get("conflicts") or []
         result = commit(message)
         if not result.get("committed"):
             if result.get("reason") == "nothing-to-commit":
                 return {"ok": True, "committed": False, "pushed": False,
-                        "attempt": attempt, "reason": "already-applied"}
-            return {"ok": False, "pushed": False, "attempt": attempt, **result}
+                        "attempt": attempt, "reason": "already-applied",
+                        "conflicts": conflicts}
+            return {"ok": False, "pushed": False, "attempt": attempt,
+                    "conflicts": conflicts, **result}
     return {"ok": False, "committed": True, "pushed": False, "attempt": attempts}
 
 

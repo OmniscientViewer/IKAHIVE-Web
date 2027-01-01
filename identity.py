@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+import channel_registry
 import member_detect
 from member_detect import (
     ENGLISH_ALIASES,
@@ -248,8 +249,30 @@ def broadcaster(channel: str) -> bool:
     return any(token in lowered for token in BROADCASTER_TOKENS)
 
 
-def channel_identity(channel: str) -> tuple[str | None, str | None]:
-    """(group, member) when the channel itself identifies them, else (None, None)."""
+def channel_identity(channel: str, channel_id: str = "") -> tuple[str | None, str | None]:
+    """(group, member) when the channel itself identifies them, else (None, None).
+
+    A registry id outranks the display name. A fan channel can be named ``IVE
+    PHILIPPINES`` without being the group's channel, while the id is the one
+    thing YouTube does not localise or reuse.
+    """
+    channel_id = (channel_id or "").strip()
+    if channel_id:
+        kind = channel_registry.classify(channel_id)
+        if kind != channel_registry.OFFICIAL:
+            return None, None
+        entry = channel_registry.OFFICIAL_CHANNELS.get(channel_id) or {}
+        group = entry.get("group")
+        member = None
+        # Personal member channels are official ids too; their display name is
+        # still useful for the member, never for a *different* group.
+        lowered = re.sub(r"\s+", " ", (channel or "").strip().lower())
+        for token, name in CHANNEL_MEMBER_TOKENS.items():
+            if token in lowered:
+                member = name
+                break
+        return (str(group) if group else None), member
+
     lowered = re.sub(r"\s+", " ", (channel or "").strip().lower())
     if not lowered:
         return None, None
@@ -306,12 +329,15 @@ def verify(
     group_hint: str | None = None,
     hashtags: str = "",
     trusted_group: str | None = None,
+    channel_id: str = "",
 ) -> Verdict:
     """The one gate every ingest path uses.
 
     ``group_hint`` is context the caller already knows from the source (a
     playlist belonging to IVE, a Berriz row). ``trusted_group`` is the same thing
-    after the caller has verified it; it is treated as group evidence.
+    after the caller has verified it; it is treated as group evidence. When the
+    registry id is present it decides the channel's status before the display
+    name is considered.
     """
     title = title or ""
     description = description or ""
@@ -321,7 +347,9 @@ def verify(
     group_hint = (group_hint or "").strip() or None
     trusted = (trusted_group or "").strip() or None
 
-    channel_group, channel_member = channel_identity(channel)
+    channel_kind = channel_registry.classify(channel_id) if (channel_id or "").strip() else None
+    channel_group, channel_member = channel_identity(channel, channel_id)
+    channel_official = channel_kind == channel_registry.OFFICIAL
 
     title_groups = group_evidence(title)
     tag_groups = group_evidence(tags)
@@ -352,6 +380,8 @@ def verify(
         "description_groups": list(desc_groups),
         "channel_group": channel_group,
         "channel_member": channel_member,
+        "channel_kind": channel_kind,
+        "channel_official": channel_official,
         "broadcaster": broadcaster(channel),
         "hashtags": tags.split()[:12],
     }
@@ -410,7 +440,7 @@ def verify(
             reasons.append("그룹 표기 확인")
         if trusted:
             reasons.append("출처가 그룹 채널")
-        if channel_group:
+        if channel_official:
             reasons.append("공식 채널")
         if izone_evidence(f"{title}\n{description}") and set(members) & {"안유진", "장원영"}:
             reasons.append("IZ*ONE 활동")
@@ -497,6 +527,7 @@ def verify_record(record: dict, *, trusted_group: str | None = None) -> Verdict:
         group_hint=str(record.get("group") or "") or None,
         hashtags=tag_text,
         trusted_group=trusted_group,
+        channel_id=str(record.get("channel_id") or ""),
     )
 
 

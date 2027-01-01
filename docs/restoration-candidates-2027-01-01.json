@@ -1,0 +1,1481 @@
+{
+ "schema": 1,
+ "kind": "restoration-candidates",
+ "generated_at": "2027-01-01T11:05:52Z",
+ "reviewed_total": 305,
+ "source": "collect_external identity-review",
+ "policy": {
+  "channel_id_first": "channel_registry.classify(channel_id) decides official/external/fan/quarantine; display name is not evidence when an id is present",
+  "actual_relevance": "title or timestamped chapter must name the group; a description-only group mention is not enough",
+  "live_derived": "fan-lane content must pass fan_lane.inspect; fan live-derived clips remain blocked",
+  "registration": "candidates only; no rows written until owner-approved publication"
+ },
+ "counts": {
+  "candidates": 72,
+  "fan_lane_candidates": 4,
+  "no_subject": 8,
+  "quarantine": 12,
+  "unresolved": 0,
+  "contents_review_held": 168,
+  "api_review_held_or_rejected": 41
+ },
+ "candidates": [
+  {
+   "video_id": "-kNO6AIJNgk",
+   "title": "#옾더레 귓속말 장면 비하인드 썰 공개♥️ 풀버전은 멜론에서 확인해 보세요🎀 #멜론스포트라이트 #IVE",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "-wpMJcSmpRs",
+   "title": "[직캠] IVE(아이브) 시구·시타 행사, 투수 장원영 VS 타자 이서 | KBO 리그 두산 vs KT전 20220619",
+   "channel": "PICKCON / 픽콘",
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel_kind": "external",
+   "channel_label": "PICKCON / 픽콘",
+   "group": "IVE",
+   "members": [
+    "장원영",
+    "이서"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "1HhqRUqlLMI",
+   "title": "IVE [I'VE MINE] Release Commemorative Q&A Revealed🎀 #IVE #MelonSpotlight #Melon",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "2C-VBtGu_cs",
+   "title": "I DO ME - KiiiKiii キキ 키키 #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "2jDNkzwILgM",
+   "title": "[#놀라운토요일] (100분) 'I AM'으로 갓벽하게 컴백한 아이브 안유진의 천재적인 예능감❤ 도대체 부족한 게 뭐야..?",
+   "channel": "디글 :Diggle",
+   "channel_id": "UCWYzc_p0GgfCepIWDHGFmEg",
+   "channel_kind": "external",
+   "channel_label": "디글 :Diggle",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "3Ie9rL48M5Y",
+   "title": "[HOT DEBUT] I DO ME - KiiiKiii #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "48z2MLTbWBM",
+   "title": "이서표 띄어쓰기의 중요성으로 다이브를 휘리휘리 Catch ya💫 #IVE 와 함께한 영상 통화 현장을 확인해 보세요🩷 #멜론스포트라이트 #아이브",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "64P2jFY8FDw",
+   "title": "楽音 - mosi mosi? LEESOL (KiiiKiii) Remix / THE FIRST TAKE",
+   "channel": "THE FIRST TAKE",
+   "channel_id": "UC9zY_E8mcAo_Oq772LEZq8Q",
+   "channel_kind": "external",
+   "channel_label": "THE FIRST TAKE",
+   "group": "KiiiKiii",
+   "members": [
+    "이솔"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "6tX2EPBd6ic",
+   "title": "[뮤뱅출근길] IVE 장원영(Jang Won-young), 아무리 봐도 비현실적인 예쁨 | On the way to Musicbank 220902",
+   "channel": "PICKCON / 픽콘",
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel_kind": "external",
+   "channel_label": "PICKCON / 픽콘",
+   "group": "IVE",
+   "members": [
+    "장원영"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "7d_3zEZvWGs",
+   "title": "LOVE - WonYoung 원영 ウォニョン (IVE 아이브 アイヴ) [2022 KBS Song Festival] | KBS WORLD TV 221216",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [
+    "가을",
+    "안유진",
+    "장원영",
+    "레이",
+    "리즈"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "7fXAa9m8shM",
+   "title": "[SHAKE-FREE] I DO ME - KiiiKiii キキ 키키 [Music Bank] | KBS WORLD TV 250228",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "9DqMw6UMPds",
+   "title": "[EVENT] 아이브랑 챌린지 만들고 놀 사람🙋 #챌린지메이커_해야 #ChallengeMaker_HEYA #아이브 #IVE #アイヴ | 장원영 리즈",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [
+    "장원영",
+    "리즈"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "9UWvrhWJVuo",
+   "title": "아이브 (IVE) 출연 [레디액션! 테이크X] 공식 예고편 | Official Trailer",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "BAf1J36mslM",
+   "title": "[#최애ZIP캠📂] IVE 안유진 최애직캠 모음집 | LOVE DIVE부터 BLACKHOLE까지 | 쇼! 음악중심",
+   "channel": "MBCkpop",
+   "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+   "channel_kind": "external",
+   "channel_label": "MBCkpop",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "BKTe0ptUsiw",
+   "title": "우연처럼 똑같은 𝑫𝒂𝒏𝒄𝒆 𝑴𝒐𝒗𝒆, 𝒀𝒆𝒂𝒉💃🏻🕺🏻키키 멤버들의 우정 테스트 결과는?💞#KiiiKiii #키키 #DANCING_ALONE ​⁠‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "CIV6GKlRR5s",
+   "title": "2002년생 아이브가 지긋지긋하게 듣는 말 #shorts",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "ClAjiIcg2e4",
+   "title": "풀네임 안유진 언니 아이브 카리스마 리더의 다채로움｜아이브 다채로운지 챌린지｜IVE COLORFUL Challenge｜#아이브 #유진 #IVE #YUJIN #shorts",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "Dwf53bhSTYg",
+   "title": "[#우주떡집] 바빠 죽겠는데 요리까지 시키냐💦 권성준 가게 가서 제작진 뒷얘기한 이영지 X 안유진🤣",
+   "channel": "tvN D ENT",
+   "channel_id": "UCsRIHt5FkbGc6cQtCxt-ufA",
+   "channel_kind": "external",
+   "channel_label": "tvN D ENT",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "정식 활동명 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "EKXX2W3dKsM",
+   "title": "[HOT DEBUT] I DO ME - KiiiKiii #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "Fl631IZJ6HE",
+   "title": "[HOT DEBUT] I DO ME - KiiiKiii #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "FnYKMyzG6xI",
+   "title": "우연처럼 똑같은 𝑫𝒂𝒏𝒄𝒆 𝑴𝒐𝒗𝒆, 𝒀𝒆𝒂𝒉💃🏻🕺🏻키키 멤버들의 우정 테스트 결과는?💞#KiiiKiii #키키 #DANCING_ALONE ​⁠‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "HKAxiq_Yses",
+   "title": "#IVE vibes to \"Whiplash\" by aespa 😎",
+   "channel": "Spotify Korea",
+   "channel_id": "UCnvajgaZO1bjqLpQ6l77lcg",
+   "channel_kind": "external",
+   "channel_label": "Spotify Korea",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "I5RYXxGtRbg",
+   "title": "레드카펫 대기하는 아이브 IVE | MMA REDCARPET",
+   "channel": "PICKCON / 픽콘",
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel_kind": "external",
+   "channel_label": "PICKCON / 픽콘",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "I6bqvA83Zew",
+   "title": "[#놀라운토요일] 아이브 레이가 제대로 말아주는 초깜찍 〈POPPY〉💘 이렇게 귀엽기 있’기니’?🐷",
+   "channel": "샾잉 #ing",
+   "channel_id": "UCwNVDlUgdBlmVWRPy4Nk0Dw",
+   "channel_kind": "external",
+   "channel_label": "샾잉 #ing",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "IQ5wmaK21Nw",
+   "title": "[#놀라운토요일] 🎉놀토 5주년에 5로라빛 다채로운 아이브 완전체의 등장이라,,🎉 이거 꽤 재밌겠는데? 너네 T야? 큐티 프리티 뷰티 아이브의 놀토 방문기💕",
+   "channel": "디글 :Diggle",
+   "channel_id": "UCWYzc_p0GgfCepIWDHGFmEg",
+   "channel_kind": "external",
+   "channel_label": "디글 :Diggle",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "J2SzUvBE6pE",
+   "title": "(ENG SUB)[MusicBank Interview Cam] 아이브 (IVE Interview)l @MusicBank KBS 220429",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "channel_kind": "external",
+   "channel_label": "KBS Kpop",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "KFgpVx5zfrk",
+   "title": "[3M VIEWS Hit 🎉 | Special Cut] KiiiKiii 키키 '404 (New Era)' 지금 바로 liKe KiiiKiii Performance에서 만나보세요!",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "KGvOcEmbudg",
+   "title": "느낌 좋은 아이브 댄브 | STUDIO CHOOM ORIGINAL #shorts",
+   "channel": "STUDIO CHOOM [스튜디오 춤]",
+   "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
+   "channel_kind": "external",
+   "channel_label": "STUDIO CHOOM",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "KbO5fLureP8",
+   "title": "[풀영상] IVE 아이브 미니팬미팅, \"안유진 놀리기에 진심인 아이브\" 안유진, 장원영, 가을, 리즈, 이서 | 'MusicBank Mini Fan Meeting'",
+   "channel": "PICKCON / 픽콘",
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel_kind": "external",
+   "channel_label": "PICKCON / 픽콘",
+   "group": "IVE",
+   "members": [
+    "가을",
+    "안유진",
+    "장원영",
+    "리즈",
+    "이서"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "Kj5saP-4xhE",
+   "title": "[아이브] LOVE DIVE 같은 파트 다른 느낌 #shorts",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "MrAOXkB0oPw",
+   "title": "언제 어디서든 아센디오를 외쳐! #원더킬포챌린지 #IVE #아이브 #리즈 #이서 #Accendio #1theKILLPOchallenge",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [
+    "리즈",
+    "이서"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "MsicEDjS5Ro",
+   "title": "(ENG)[MusicBank Interview Cam] 아이브 (IVE  Interview)l@MusicBank KBS 231013",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "channel_kind": "external",
+   "channel_label": "KBS Kpop",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "MutoZWicHtI",
+   "title": "근데 라잌키키가 뭐에요? #liKe_KiiiKiii #라잌키키 #KiiiKiii #키키 #KYA #키야 @KiiiKiii_starship",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "KiiiKiii",
+   "members": [
+    "키야"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "PW-LoT-ly9A",
+   "title": "[#MMA2024] IVE (아이브) - 글로벌 아티스트 수상소감 | #IVE #아이브 #MMA2024 #MMA",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "PZCNNYrYnCc",
+   "title": "KiiiKiii KiiiKiii FesTiiival First Fan Concert News",
+   "channel": "스타뉴스 STARPLUS",
+   "channel_id": "UCQyxOz9CAWelhRbXYdKaWqA",
+   "channel_kind": "external",
+   "channel_label": "스타뉴스 STARPLUS",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "QtpEaCK6GSk",
+   "title": "[충격] 아이브 일본인 멤버 레이 한국어 실력 #shorts",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "RAud1zIkL4c",
+   "title": "#IVE wants you get hyped up #IVEMINE #IVE_Eitherway #IVE_OffTheRecord #IVE_Baddie",
+   "channel": "Spotify Korea",
+   "channel_id": "UCnvajgaZO1bjqLpQ6l77lcg",
+   "channel_kind": "external",
+   "channel_label": "Spotify Korea",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "RvZtgwh9JNE",
+   "title": "[📺Split Bank] KiiiKiii (키키) - I DO ME | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "TA_-0Q3edBo",
+   "title": "BTG - KiiiKiii #BTG #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "TIstdhxV0nw",
+   "title": "IVE - BLACKHOLE #IVE #アイヴ #아이브 #BLACKHOLE #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "TsQmAruqXtI",
+   "title": "IVE overflows with love in different languages #IVE #IVE_Eitherway #IVE_OffTheRecord #IVE_Baddie",
+   "channel": "Spotify Korea",
+   "channel_id": "UCnvajgaZO1bjqLpQ6l77lcg",
+   "channel_kind": "external",
+   "channel_label": "Spotify Korea",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "Ulb4p3uW1Rk",
+   "title": "[2023 BEST PERFORMANCE TOP3] IVE 'I AM'",
+   "channel": "STUDIO CHOOM [스튜디오 춤]",
+   "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
+   "channel_kind": "external",
+   "channel_label": "STUDIO CHOOM",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "VyZYRF8cAGg",
+   "title": "REI is the hope of  DIVE's life #IVE #아이브",
+   "channel": "Spotify Korea",
+   "channel_id": "UCnvajgaZO1bjqLpQ6l77lcg",
+   "channel_kind": "external",
+   "channel_label": "Spotify Korea",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "WhwpNC3wMsY",
+   "title": "I DO ME - KiiiKiii キキ 키키 #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "XdSARSVzVks",
+   "title": "아이브만의 ATTITUDE를 한눈에💖 데뷔곡 'ELEVEN'부터 'REBEL HEART'까지 아이브 무대 몰아보기 | IVE Stage Compilation",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "channel_kind": "external",
+   "channel_label": "KBS Kpop",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "ank57U7443M",
+   "title": "아이브 리즈(Liz) 숨 막히게 아름다운 바람의 여신 | Breathtaking Liz, the Goddess of the Wind. (",
+   "channel": "PICKCON / 픽콘",
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel_kind": "external",
+   "channel_label": "PICKCON / 픽콘",
+   "group": "IVE",
+   "members": [
+    "리즈"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "dWpkU6dr2Ps",
+   "title": "아이브 레이 말랑콩떡찹쌀떡 증거 영상｜아이브 다채로운지 챌린지｜IVE COLORFUL Challenge｜#아이브 #레이 #IVE #REI #shorts",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "eBSHbfo_Hu8",
+   "title": "아이브, \"마마🏆를 접수하러 6공주님들💗 출격!⭐️\"ㅣIVE, \"6 Princesses💗 heading for MAMA Awards⭐️\" [현장]",
+   "channel": "디스패치 / Dispatch",
+   "channel_id": "UC1reoal0esOCQkomB97e9wQ",
+   "channel_kind": "external",
+   "channel_label": "디스패치 / Dispatch",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "eQSfJ-vkDpU",
+   "title": "BTG - KiiiKiii #BTG #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "gJEDas3CpKA",
+   "title": "영상이 안 멈추는 주문 걸어 Accendio🪽🩷 #MMA2024 #IVE #아이브",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "hxsJlFTzJQc",
+   "title": "IVE アイヴ 아이브 - XOXZ [Music Bank] | KBS WORLD TV 250905",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "iGCakivHg1s",
+   "title": "[HOT DEBUT] I DO ME - KiiiKiii #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "ipzSC5rRSZU",
+   "title": "IVE Writes History💃 [Krazy Rich Korean Ep10-5] | KBS WORLD TV 260623",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "lbPR-BFCBmE",
+   "title": "#IVE #아이브 #MMA2026 퍼포먼스 하이라이트 #2 💚",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "mBl8-rvVQeg",
+   "title": "IVE - XOXZ #IVE #アイヴ #아이브 #XOXZ #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "mHqP8V_27xk",
+   "title": "[ENG/IND] IVE TALK & STAGE (The Seasons) | KBS WORLD TV 250221",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "mazgvfFV-iQ",
+   "title": "Will you hold \"O\" for ANYUJIN's question? #IVE #아이브",
+   "channel": "Spotify Korea",
+   "channel_id": "UCnvajgaZO1bjqLpQ6l77lcg",
+   "channel_kind": "external",
+   "channel_label": "Spotify Korea",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "mvzhF_uD9p8",
+   "title": "KiiiKiii - DANCING ALONE #KiiiKiii #キキ #키키 #DANCING_ALONE #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "nOKrD2RwFww",
+   "title": "[HOT] IVE - ELEVEN, 아이브 - 일레븐 Show Music core 20220108",
+   "channel": "MBCkpop",
+   "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+   "channel_kind": "external",
+   "channel_label": "MBCkpop",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "ou7OZcYrFaU",
+   "title": "[#MMA2024]  IVE (아이브) - 밀리언스 TOP10 수상소감 | #IVE #아이브 #MMA2024 #MMA",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "q4weuHMrtmk",
+   "title": "우연처럼 똑같은 𝑫𝒂𝒏𝒄𝒆 𝑴𝒐𝒗𝒆, 𝒀𝒆𝒂𝒉💃🏻🕺🏻키키 멤버들의 우정 테스트 결과는?💞#KiiiKiii #키키 #DANCING_ALONE ​⁠‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "channel_id": "UCqq-ovGE01ErlXakPihhKDA",
+   "channel_kind": "external",
+   "channel_label": "1theK Originals",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "rwRbDVkM8Gc",
+   "title": "INTRO + ELEVEN - IVE [뮤직뱅크/Music Bank] | KBS 211203 방송",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "channel_kind": "external",
+   "channel_label": "KBS Kpop",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "ssFWEe0RMfI",
+   "title": "[#뿅뿅지구오락실] 놀랍게도 알코올 농도 0% 텐션입니다...^^ 곧 죽어도 엔딩 요정은 해야 하는 유진이의 🌟아이돌 자아🌟",
+   "channel": "샾잉 #ing",
+   "channel_id": "UCwNVDlUgdBlmVWRPy4Nk0Dw",
+   "channel_kind": "external",
+   "channel_label": "샾잉 #ing",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "정식 활동명 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "tj1PWoTrXmQ",
+   "title": "50초로 보는 아이브 장원영의 성장😎| STUDIO CHOOM ORIGINAL #shorts",
+   "channel": "STUDIO CHOOM [스튜디오 춤]",
+   "channel_id": "UCEIi7zFR_wE23jFncVtd6-A",
+   "channel_kind": "external",
+   "channel_label": "STUDIO CHOOM",
+   "group": "IVE",
+   "members": [
+    "장원영"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "uuAkJUYN4KE",
+   "title": "IVE - BANG BANG #IVE #アイヴ #아이브 #BANG_BANG #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "vCPI0OlxZnk",
+   "title": "[#뿅뿅지구오락실2] 토롱이 너, 거기 있었구나?👀 토롱이 발견하자 전력질주하는 맑눈광 안유진ㅋㅋ",
+   "channel": "디글 :Diggle",
+   "channel_id": "UCWYzc_p0GgfCepIWDHGFmEg",
+   "channel_kind": "external",
+   "channel_label": "디글 :Diggle",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "정식 활동명 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "vw4GQeWd1HE",
+   "title": "I DO ME - KiiiKiii キキ 키키 #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "weSVVyu0EA4",
+   "title": "[펩시 X 아이브] NEW PEPSI 엑스트라 피즈 !_6s",
+   "channel": "STARSHIP",
+   "channel_id": "UCYDmx2Sfpnaxg488yBpZIGg",
+   "channel_kind": "official",
+   "channel_label": "STARSHIP",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인",
+    "공식 채널"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "xItMLdv5ioc",
+   "title": "[🔊8D Bank] KiiiKiii (키키) - DANCING ALONE | KBS WORLD TV 250822",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "ybaoMgfdDHs",
+   "title": "KiiiKiii - DANCING ALONE #KiiiKiii #キキ #키키 #DANCING_ALONE #Shorts #MusicBank | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "zXYkLhr19Gc",
+   "title": "[📺Split Bank] KiiiKiii (키키) - I DO ME | KBS WORLD TV",
+   "channel": "KBS WORLD TV",
+   "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "channel_kind": "external",
+   "channel_label": "KBS WORLD TV",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  },
+  {
+   "video_id": "zgNYuf5e80U",
+   "title": "아이브(ive) 싱그럽고 상큼한 리즈X이서, 포토월서 러블리 매력 발산",
+   "channel": "PICKCON / 픽콘",
+   "channel_id": "UChDyxL-ofcSqvBAStmAnNgQ",
+   "channel_kind": "external",
+   "channel_label": "PICKCON / 픽콘",
+   "group": "IVE",
+   "members": [
+    "리즈",
+    "이서"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true
+  }
+ ],
+ "fan_lane_candidates": [
+  {
+   "video_id": "D6Twkw83HQs",
+   "title": "IVE 아이브 Lollapalooza Paris 2025 LOVE DIVE barricade fancam 20250720",
+   "channel": "Just another Dive for IVE",
+   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
+   "channel_kind": "fan",
+   "channel_label": "Just another Dive for IVE (@berettafamily)",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "fan_lane": "approved"
+  },
+  {
+   "video_id": "EWSU81X0YTs",
+   "title": "IVE Fan Concert the Prom Queens in Taipei 20230625 Royal",
+   "channel": "Just another Dive for IVE",
+   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
+   "channel_kind": "fan",
+   "channel_label": "Just another Dive for IVE (@berettafamily)",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "fan_lane": "approved"
+  },
+  {
+   "video_id": "FIDtRsNzBMg",
+   "title": "IVE Fan Concert the Prom Queens in Taipei 20230624 Kitsch",
+   "channel": "Just another Dive for IVE",
+   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
+   "channel_kind": "fan",
+   "channel_label": "Just another Dive for IVE (@berettafamily)",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "fan_lane": "approved"
+  },
+  {
+   "video_id": "bf3c60ihPbA",
+   "title": "IVE 아이브 Lollapalooza Berlin 2025 LOVE DIVE barricade fancam 20250712",
+   "channel": "Just another Dive for IVE",
+   "channel_id": "UCME0Hl3TSqu6YjtWiF7mrbA",
+   "channel_kind": "fan",
+   "channel_label": "Just another Dive for IVE (@berettafamily)",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "fan_lane": "approved"
+  }
+ ],
+ "excluded_no_subject": [
+  {
+   "video_id": "3LT1HlA8a44",
+   "title": "1초 챌린지인데 1시간 동안 보고 있어요 ♡(˃͈ દ ˂͈  ) | #오늘말랑해",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "KiiiKiii",
+   "members": [
+    "이솔",
+    "지유"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "Dk7UNt5VA08",
+   "title": "#MMA2026 [올해의 앨범] 후보 공개💿🏆 여러분의 최애 앨범에 투표해 주세요🗳",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "JHBbrJjHC5Q",
+   "title": "[M COUNTDOWN] Special MCs JiU X Isola X KiiKii, March 1st Week MC Cut Compilation❣️ | M COUNTDOWN...",
+   "channel": "Mnet K-POP",
+   "channel_id": "UCbD8EppRX3ZwJSou-TVo90A",
+   "channel_kind": "external",
+   "channel_label": "Mnet K-POP",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "QAbenjE57F4",
+   "title": "[#뿅뿅지구오락실2] 아바타 4번 본 자칭 전문가 (?) 미미의 \"또루뀨막또\" 그 나라 행성 말에 초토화된 현장 ㅋㅋㅋㅋ 정작 자기는 왜 웃는지 모르는 게 킬포 🤣",
+   "channel": "샾잉 #ing",
+   "channel_id": "UCwNVDlUgdBlmVWRPy4Nk0Dw",
+   "channel_kind": "external",
+   "channel_label": "샾잉 #ing",
+   "group": "IVE",
+   "members": [
+    "안유진"
+   ],
+   "reasons": [
+    "정식 활동명 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "eS1xdluJDw8",
+   "title": "[#2026MAMA] 갑자기💿",
+   "channel": "Mnet K-POP",
+   "channel_id": "UCbD8EppRX3ZwJSou-TVo90A",
+   "channel_kind": "external",
+   "channel_label": "Mnet K-POP",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "oVvCEYRrHA8",
+   "title": "#MMA2025 [올해의 신인] 후보 공개🌟🏆 올해의 신인에게 투표해 주세요🗳",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "stJ9xzWz_Vw",
+   "title": "#MMA2026 [Best Song of the Year] Nominees Revealed🎶🏆 Please vote for your favorite song🗳",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE, KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  },
+  {
+   "video_id": "uXzOZQL9-v4",
+   "title": "#MMA2026 [올해의 아티스트] 후보 공개🎤🏆 여러분의 최애 아티스트에게 투표해 주세요🗳",
+   "channel": "멜론 Melon",
+   "channel_id": "UCpBlDSUyOpP1WqWVJxZpGLg",
+   "channel_kind": "external",
+   "channel_label": "멜론 Melon",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": false,
+   "reason": "no-title-or-chapter-subject"
+  }
+ ],
+ "quarantine": [
+  {
+   "video_id": "6SCj9jYjWMg",
+   "title": "KiiiKiii Debut Showcase 무대 모음 Stages Compilation - I DO ME, BTG, 한 개뿐인 (ONE OFF) | [UNCUT GEM]",
+   "channel": "키키보드 KiiiKiiiBoard",
+   "channel_id": "UCJEOUKIj_yXYnFnMcax9yOA",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 편집 (@kiiiboard)"
+  },
+  {
+   "video_id": "Dw096sWxfrw",
+   "title": "[아이브] 유진이가 리더라 왠지모르게 서운했던 원영이",
+   "channel": "아이브 큐 [IVE Q]",
+   "channel_id": "UC_25P_cVckNiZ-CtoWVjuMQ",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [
+    "안유진",
+    "장원영"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 편집 (@iveq)"
+  },
+  {
+   "video_id": "OKH-67bqJ7A",
+   "title": "[230618] IVE Philippines | IVE The Prom Queens in Manila Fan Video",
+   "channel": "IVE PHILIPPINES",
+   "channel_id": "UCCGtjymK-PSGYPi3wmqRyhw",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 채널 (@ivephilippines)"
+  },
+  {
+   "video_id": "RfARu_tXK5U",
+   "title": "KiiiKiii (키키) '404 (New Era)'｜주말 키즈 케이팝 KIDS KPOP｜이지댄스잠실 [잠실댄스학원]",
+   "channel": "이지댄스 아카데미[Official]",
+   "channel_id": "UCzd95ubjsLjmp6j-l0WbZeA",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "댄스 커버 (@ezdance-official)"
+  },
+  {
+   "video_id": "SLSgeQoqYU0",
+   "title": "KiiiKiii (키키) - Pop Off Pop Off｜평일 키즈댄스 KIDS KPOP｜이지댄스외대 [외대댄스학원]",
+   "channel": "이지댄스 아카데미[Official]",
+   "channel_id": "UCzd95ubjsLjmp6j-l0WbZeA",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "KiiiKiii",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "댄스 커버 (@ezdance-official)"
+  },
+  {
+   "video_id": "X_6Ifp5Ur1g",
+   "title": "[아이브] ‘박박’을 이상하게 써버린 레이 ㅋㅋㅋㅋㅋㅋ",
+   "channel": "아이브 큐 [IVE Q]",
+   "channel_id": "UC_25P_cVckNiZ-CtoWVjuMQ",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 편집 (@iveq)"
+  },
+  {
+   "video_id": "Xk3oD2JeuiQ",
+   "title": "[Leemujin Service] IVE - LOVE DIVE",
+   "channel": "DIVE INTO IVE",
+   "channel_id": "UCe1QDL9sF49ODDOaF_EvrJQ",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 재업로드 (@diveintoive7307)"
+  },
+  {
+   "video_id": "Yci4X0VTDY8",
+   "title": "[아이브] 런닝맨에 간접출연한 원영이 ㅋㅋㅋㅋㅋ",
+   "channel": "아이브 큐 [IVE Q]",
+   "channel_id": "UC_25P_cVckNiZ-CtoWVjuMQ",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [
+    "장원영"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 편집 (@iveq)"
+  },
+  {
+   "video_id": "_AWCBZ9n_qI",
+   "title": "IVE 'SHOW WHAT I AM' NEWARK [4K 60]",
+   "channel": "AsianMarketMan",
+   "channel_id": "UCuAg830IsXqoRMWS0QZeobg",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [
+    "가을",
+    "안유진",
+    "장원영",
+    "레이",
+    "리즈",
+    "이서"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "미등록 채널"
+  },
+  {
+   "video_id": "_Du5YAw6Hlg",
+   "title": "다음주 할명수 예고 💗 #할명수 #IVE #아이브 #アイヴ  #2ndEP #IVE_SWITCH #해야 #HEYA #Accendio #아센디오",
+   "channel": "blink into ive 🚀",
+   "channel_id": "UCjAPVUk5HtpKNy-Gjbt9FZw",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "미등록 채널"
+  },
+  {
+   "video_id": "gtzsbmnzLB8",
+   "title": "[아이브] 아픈 걸 참고 연습하는 레이 ㅠㅠ",
+   "channel": "아이브 큐 [IVE Q]",
+   "channel_id": "UC_25P_cVckNiZ-CtoWVjuMQ",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "IVE",
+   "members": [
+    "레이"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 편집 (@iveq)"
+  },
+  {
+   "video_id": "xlHHsi13c7c",
+   "title": "키키 하움이의 장난꾸러기 모먼트 (해피 하움데이 모음집)",
+   "channel": "KiiiKiiiTV",
+   "channel_id": "UCoQwComGNm85CwLINsX40hQ",
+   "channel_kind": "quarantine",
+   "channel_label": "",
+   "group": "KiiiKiii",
+   "members": [
+    "하음"
+   ],
+   "reasons": [
+    "그룹 표기 확인"
+   ],
+   "subject_evidence": true,
+   "reason": "팬 채널 (@kiiikiiitv)"
+  }
+ ],
+ "unresolved": []
+}

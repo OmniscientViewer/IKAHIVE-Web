@@ -99,9 +99,9 @@ with tempfile.TemporaryDirectory(prefix="ikahive-publisher-race-") as temp:
     assert {direct_id, legacy_id} <= final_ids, "a concurrent patch was lost"
     assert len(final_ids) == len(rows), "duplicate row IDs were introduced"
 
-    # Two writers update the same existing row. Whichever lands last wins for
-    # that row, but the row must exist once and every unrelated latest-main row
-    # must survive.
+    # Two writers update the same existing row from the same base. The later
+    # writer must see a field conflict and keep the current row, not overwrite
+    # it; the row must exist once and every unrelated latest-main row survives.
     rows_now = json.loads(git("--git-dir", bare, "show", "main:contents.json"))
     target = next(row for row in rows_now if row["video_id"] == next(iter(base_ids)))
     target_id = target["video_id"]
@@ -140,4 +140,4 @@ with tempfile.TemporaryDirectory(prefix="ikahive-publisher-race-") as temp:
     assert matches[0]["title"] in {"direct same-row value", "legacy same-row value"}
     assert base_ids <= {row["video_id"] for row in rows}, "latest main data was lost on same-row collision"
     print("PASS: concurrent direct-worker writes serialized; both patches and all latest-main rows preserved.")
-    print("PASS: same-row collision kept one row and last-writer-wins; unrelated latest rows preserved.")
+    print("PASS: same-row collision kept one row and preserved the current field; unrelated latest rows preserved.")
