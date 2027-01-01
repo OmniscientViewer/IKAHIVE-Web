@@ -1,117 +1,125 @@
 {
-  "count": 14,
-  "items": [
-    {
-      "video_id": "5ApgtonQtXc",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T12:08:32Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "Stray Kids reaction to ATEEZ - 'BAD' at 2026 SBS Gayo Daejeon Day 2"
-    },
-    {
-      "video_id": "A_PpmV5BO8c",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T12:08:33Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "Idols reaction to T-ARA performing “roly poly” at SBS Gayo Daejeon 2026; Jisoo, Woonhak, Shinyu"
-    },
-    {
-      "video_id": "DWP0G-twBLA",
-      "reason": "fan-live-clip",
-      "blocked_at": "2026-12-31T12:08:34Z",
-      "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
-      "channel": "KURØMEI",
-      "title": "야식 시키기 전 이 대화 꼭 나옴"
-    },
-    {
-      "video_id": "IT3qulidPCk",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T18:46:44Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "2026 MBC Gayo Daejejeon Ending NMIXX, ENHYPEN, ATEEZ, ALLDAY PROJECT, NEXZ, AESPA, ITZY, RIIZE &More"
-    },
-    {
-      "video_id": "L5MbcuXKT60",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T13:30:35Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "SBS Gayo Daejeon 2026 Day 2 Ending SHINee, ‎​T-ARA, ATEEZ, BABYMONSTER, CORTIS, JISOO, TREASURE&More"
-    },
-    {
-      "video_id": "O7pCTbDrM5Q",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T11:52:59Z",
-      "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
-      "channel": "쭌자카 버스킹 채널",
-      "title": "미주 [ KiiiKiii (키키) '404' + 리허설 ] (20260222) 리바이브엑스 𝐑𝐄𝐕𝐈𝐕𝐄𝐗 KPOP IN PUBLIC 홍대 쭌자카"
-    },
-    {
-      "video_id": "RIxk_t0feGk",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T13:30:36Z",
-      "channel_id": "UC0XslLO7evHgOJZYO5bkqqw",
-      "channel": "Hyperpink Mashups",
-      "title": "2026 K-POP END OF YEAR MEGAMIX"
-    },
-    {
-      "video_id": "T68KrIUA-uM",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T13:30:36Z",
-      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
-      "channel": "FMV MAKER",
-      "title": "IVE 아이브 'MET MY MATCH' M/V"
-    },
-    {
-      "video_id": "TRsgjvOp8ig",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T13:30:36Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "Idols reaction to TREASURE at 2026 SBS Gayo Daejeon Day 2; BLACKPINK Jisoo, Woonhak BOYNEXTDOOR"
-    },
-    {
-      "video_id": "TmQnQO6XisQ",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T11:52:59Z",
-      "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
-      "channel": "FMV MAKER",
-      "title": "IVE 아이브 'MET MY MATCH' M/V TEASER"
-    },
-    {
-      "video_id": "g99CkLZiDNg",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T15:11:43Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "SBS Gayo Daejeon 2026 Day 2 Ending BABYMONSTER, StrayKids, TREASURE, ALD1, ATEEZ, MEOVV, Evan & More"
-    },
-    {
-      "video_id": "gw8VFQefJZU",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T15:11:43Z",
-      "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
-      "channel": "KPOP NEWS 01",
-      "title": "2026 SBS Gayo Daejeon Idol reaction to CL, JISOO, TWS, TUIDE, ALLDAY PROJECT, MEOVV, Woonhak, Shinyu"
-    },
-    {
-      "video_id": "hVokwbuQ5Lw",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T15:11:43Z",
-      "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
-      "channel": "Luckyyy",
-      "title": "[4K]20261224-아이브 리즈 (IVE LIZ fancam) -2026SBS GAYO DAEJEON-Girls Girls Girls"
-    },
-    {
-      "video_id": "sGb6rY_YVyg",
-      "reason": "fan-live",
-      "blocked_at": "2026-12-31T16:36:20Z",
-      "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
-      "channel": "Luv_yuki",
-      "title": "Birthday Wish (Japanese Version) — NMIXX MV Revamp/remake"
-    }
-  ]
+ "count": 15,
+ "items": [
+  {
+   "video_id": "5ApgtonQtXc",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T12:08:32Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "Stray Kids reaction to ATEEZ - 'BAD' at 2026 SBS Gayo Daejeon Day 2"
+  },
+  {
+   "video_id": "A_PpmV5BO8c",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T12:08:33Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "Idols reaction to T-ARA performing “roly poly” at SBS Gayo Daejeon 2026; Jisoo, Woonhak, Shinyu"
+  },
+  {
+   "video_id": "DWP0G-twBLA",
+   "reason": "fan-live-clip",
+   "blocked_at": "2026-12-31T12:08:34Z",
+   "channel_id": "UCZ5JIegBoPXBZN4QbdDGBxA",
+   "channel": "KURØMEI",
+   "title": "야식 시키기 전 이 대화 꼭 나옴"
+  },
+  {
+   "video_id": "IT3qulidPCk",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T18:46:44Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "2026 MBC Gayo Daejejeon Ending NMIXX, ENHYPEN, ATEEZ, ALLDAY PROJECT, NEXZ, AESPA, ITZY, RIIZE &More"
+  },
+  {
+   "video_id": "L5MbcuXKT60",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T13:30:35Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "SBS Gayo Daejeon 2026 Day 2 Ending SHINee, ‎​T-ARA, ATEEZ, BABYMONSTER, CORTIS, JISOO, TREASURE&More"
+  },
+  {
+   "video_id": "O7pCTbDrM5Q",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T11:52:59Z",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "title": "미주 [ KiiiKiii (키키) '404' + 리허설 ] (20260222) 리바이브엑스 𝐑𝐄𝐕𝐈𝐕𝐄𝐗 KPOP IN PUBLIC 홍대 쭌자카"
+  },
+  {
+   "video_id": "RIxk_t0feGk",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T13:30:36Z",
+   "channel_id": "UC0XslLO7evHgOJZYO5bkqqw",
+   "channel": "Hyperpink Mashups",
+   "title": "2026 K-POP END OF YEAR MEGAMIX"
+  },
+  {
+   "video_id": "T68KrIUA-uM",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T13:30:36Z",
+   "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+   "channel": "FMV MAKER",
+   "title": "IVE 아이브 'MET MY MATCH' M/V"
+  },
+  {
+   "video_id": "TRsgjvOp8ig",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T13:30:36Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "Idols reaction to TREASURE at 2026 SBS Gayo Daejeon Day 2; BLACKPINK Jisoo, Woonhak BOYNEXTDOOR"
+  },
+  {
+   "video_id": "TmQnQO6XisQ",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T11:52:59Z",
+   "channel_id": "UC9rD60C54R8ivvN0goM7fcQ",
+   "channel": "FMV MAKER",
+   "title": "IVE 아이브 'MET MY MATCH' M/V TEASER"
+  },
+  {
+   "video_id": "g99CkLZiDNg",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T15:11:43Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "SBS Gayo Daejeon 2026 Day 2 Ending BABYMONSTER, StrayKids, TREASURE, ALD1, ATEEZ, MEOVV, Evan & More"
+  },
+  {
+   "video_id": "gw8VFQefJZU",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T15:11:43Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "2026 SBS Gayo Daejeon Idol reaction to CL, JISOO, TWS, TUIDE, ALLDAY PROJECT, MEOVV, Woonhak, Shinyu"
+  },
+  {
+   "video_id": "hVokwbuQ5Lw",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T15:11:43Z",
+   "channel_id": "UCo2u1jRa0m7MdmZFe1sk2qQ",
+   "channel": "Luckyyy",
+   "title": "[4K]20261224-아이브 리즈 (IVE LIZ fancam) -2026SBS GAYO DAEJEON-Girls Girls Girls"
+  },
+  {
+   "video_id": "sGb6rY_YVyg",
+   "reason": "fan-live",
+   "blocked_at": "2026-12-31T16:36:20Z",
+   "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+   "channel": "Luv_yuki",
+   "title": "Birthday Wish (Japanese Version) — NMIXX MV Revamp/remake"
+  },
+  {
+   "video_id": "--fIzllVjdA",
+   "reason": "fan-live",
+   "blocked_at": "2027-01-01T03:30:56Z",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "title": "🔴 BTS vs STRAY KIDS TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE"
+  }
+ ]
 }

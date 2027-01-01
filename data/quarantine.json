@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T02:10:34Z",
- "count": 3855,
+ "updated_at": "2027-01-01T03:31:11Z",
+ "count": 3914,
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -13203,7 +13203,7 @@
    "channel": "pupbit",
    "source": "api",
    "title": "레드의 앙마",
-   "held_at": "2026-12-29T12:37:18Z"
+   "held_at": "2027-01-01T03:30:57Z"
   },
   {
    "video_id": "YCqqnHTPgYs",
@@ -30537,7 +30537,7 @@
    "channel": "pupbit",
    "source": "api",
    "title": "keep on surfing",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-01T03:30:57Z"
   },
   {
    "video_id": "9iSECr_6mkY",
@@ -33525,7 +33525,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "BIG BANG Performances FULL @MAMA 2013 131122",
-   "held_at": "2027-01-01T02:10:33Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "tKwB0QzqwO4",
@@ -33534,7 +33534,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "EXO Performances FULL @MAMA 2013 131122",
-   "held_at": "2027-01-01T02:10:33Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "HEggT45E1J4",
@@ -33543,7 +33543,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "RAIN Back 20140106 @MAMA 2013 131122",
-   "held_at": "2027-01-01T02:10:33Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "TrMDF4LthFU",
@@ -33552,7 +33552,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "SNSD WIN Best Female Group  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T02:10:33Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "Vx0GLP-4hjo",
@@ -33561,7 +33561,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "INFINITE WIN Best Male Group  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T02:10:33Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "Q1owK3naceg",
@@ -33615,7 +33615,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 After Movie 公開🎬",
-   "held_at": "2027-01-01T02:10:34Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "B4SK5qllBp8",
@@ -33624,7 +33624,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
-   "held_at": "2027-01-01T02:10:34Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "vLjcGfbgrdE",
@@ -33633,7 +33633,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
-   "held_at": "2027-01-01T02:10:34Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "AGp9_BfRJbI",
@@ -33642,7 +33642,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "🌈 #サマソニ DAY2 終了！",
-   "held_at": "2027-01-01T02:10:34Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "MqvWSF3Nt6o",
@@ -33651,7 +33651,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "🫡 #サマソニ DAY1 終了！",
-   "held_at": "2027-01-01T02:10:34Z"
+   "held_at": "2027-01-01T03:31:11Z"
   },
   {
    "video_id": "i5hr1fQjmCs",
@@ -35776,6 +35776,537 @@
    "source": "api",
    "title": "MMA 객석까지 난리 난 여자 아이돌 무대 TOP5ㅋㅋ #shorts",
    "held_at": "2027-01-01T01:52:53Z"
+  },
+  {
+   "video_id": "9s_1P0eqPW0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+   "channel": "MAO CLUB 🐶💙",
+   "source": "api",
+   "title": "รดาฝากคำนี้ไว้ ก่อนข้ามปี 2026 🥹💗 A2O LITE #shorts",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "VfH4l5uLBS0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+   "channel": "K-ENT PAPA",
+   "source": "api",
+   "title": "효연 소감이 길어지자 '빨리빨리' 재촉한 유리 #효연 #유리",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "ipr9urPy15s",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "NEWBEAT Wrap First European Tour 'BREAK THE SOUND' With 9-City Run #Shorts",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "zgcGbOVLN7w",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "idntt's Cho Eunchan Accepted to Sogang University After 10 Rejections #Shorts",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "--fIzllVjdA",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "🔴 BTS vs STRAY KIDS TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "-1cNok-dgZw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "무대 위 이즈나 의자 안무의 비밀? #이즈나 #izna",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "-BLMAk_U19Q",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
+   "channel": "pupbit",
+   "source": "api",
+   "title": "라비앙로즈",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "1HaMHn3gz9s",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 하지원 치어리더 응원 댄스 직캠 무대. 돌아보는 순간 라인이 왜 다를까? #하지원 #치어리더 #원주DB #Shorts",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "1ms1cgUqhfk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "앤팀(&TEAM)이 커버한 빅뱅 ‘뱅뱅뱅’ 🔥 BANG BANG BANG | 4K 3분할 직캠",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "2-LtoitzMN4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
+   "channel": "TCKKPOP",
+   "source": "api",
+   "title": "261227 QWER 쵸단 Chodan - 내 이름 맑은 직캠 | K-WONDER BAND STAGE IN TAIPEI",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "2p2PYVnKtEc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCvMJY5Qb3qYgu8CvGv6FNCg",
+   "channel": "tanunetoka",
+   "source": "api",
+   "title": "LE SSERAFIM 르세라핌   Easy   261005 PUREFLOW WORLD TOUR   DC fancam4",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "2qIHJpeW7h0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "코르티스가 방탄소년단 ‘상남자’를 커버하면? 🔥 CORTIS – Boy In Luv | 4K 3분할 직캠",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "3Pc4URz3o0A",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "1年でドラマ8本に出演、21歳・矢野ななか「性格悪いというか、とがった役が多い」",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "4E5T-xP-mSU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "유이 YENA 최예나 '캐치 캐치' 쇼츠 (20261221) #원샷크루 #ONESHOTcrew #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "4G98ftKpSro",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "리센느 공항, 혼자만 콘서트 중ㅋㅋ #리센느 #쇼츠",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "4q3UefpKYA0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "IShowSpeed랑 롱샷이 같은 무대? 오늘 밤 가요대제전 조합 4개",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "4u7lthRL_IQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCIOhii4nM9QNS3PGTYk8u0Q",
+   "channel": "케이돌프리즘 K-idol Prism",
+   "source": "api",
+   "title": "이제야 크리스마스 같다는 말 나온 유진 화이트 #ive",
+   "held_at": "2027-01-01T03:30:56Z"
+  },
+  {
+   "video_id": "53UHE2YhiQo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 청하 연말 무대 México 직캠. 허리 라인 꺾는 순간 봤어? #청하 #CHUNGHA #México",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "53cHqMLlDuY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "꽁주 CHAERYEONG채령 'Lovesick' 쇼츠 (20261227) #치로미스식스 @신촌 #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "5EP_VDiTzqI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Why Taeyang Eyes Nose Lips Is Korea Ultimate Ballad",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "5kxmLvFcFSI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "검은 패딩 9벌 중 내 패딩은 몇 번? ㅋㅋ",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "5mEqEO5JTEc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "안무 연습하는 르세라핌 카즈하의 춤선 #카즈하 #르세라핌 #LE_SSERAFIM",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "5mchUOJYiPM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "송가인·진해성 이별의 부산 정거장, 32만 트롯매직유랑단 무대 #shorts",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "6KMWO-74ocI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "분위기 바뀐 무대, 막내 치키타는 표정으로 소화",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "6LBZ__BPV54",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "프로미스나인이 추는 카라 ‘미스터’ 💗 파트마다 바뀌는 센터 | fromis_9 4K 3분할 직캠",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "6QB-jKpalPY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+   "channel": "WY",
+   "source": "api",
+   "title": "ความสวยน้องวอนยองสร้างเรื่องมาก สวยจนคุณ mc ต้องแวะชมว่าสวยมากแถมบอกว...",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "6mu1Byh19SY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "빅뱅 셋이 모이면 왜 이래ㅋㅋ 1위는 신랑도 모르는 결혼식장 예약 TOP5 #빅뱅 #지드래곤 #태양 #대성 #집대성",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "6xv59vRnPiU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "투어스 신유 응원 ARS ㅋㅋ 번호로 골라 #TWS",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "7C2r0dNSxOQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "랩 시작하자마자 표정 돌변한 아사?",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "7u-02yPa1QY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "보신각 제야의 종 첫 타종 순간, 2027 새해 시작 #shorts",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "86OQNKUXeeY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "노란불엔? “가끔은 된다”ㅋㅋ 개그맨도 말문 막힌 리센느 원이 운전 연수 TOP5 #리센느 #원이 #이선민 #유영우 #운전연수",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "8QFj0cZLfvE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "가사마다 연예인 비춘 SBS 카메라, 베스티 연애의 조건 3인 리액션",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "8Vob6FYLCtA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "유선 aespa 에스파 'Kiss n tell' 쇼츠 (20261221) #원샷크루 #ONESHOTcrew #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "9CaCieLgEDE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "【🔥紅白歌合戦2026🔥】 261231 第77回NHK紅白歌合戦 ILLIT アイリット 아일릿 ‘It’s Me’ 🤍",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "AB8n1bUsP8E",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "무대 위 베스티 유지의 다른 컨셉트 다른 춤선 #베스티 #BESTie #다혜 #유지 #디테일",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "Abew1KpDB2Y",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "연습실 안무와 무대 위 춤선이 달라진 다혜 #베스티 #BESTie #다혜 #유지 #디테일",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "ApZpDA7hmhE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "CRAVITY All 9 Renew Contracts + KBS 40th Daesang & RESCENE",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "BFUgkxSKrYg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "임영웅 미운사랑, 1113만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "C4n1XUinkWU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "정동원·장민호 파트너, 60만 불후의 명곡 듀엣 #shorts",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "CRBB5jxqLK0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【モナキ】4人で歩んだ奇跡の軌跡　デビュー曲は人生を変えるための“金色のチケット”　飛躍した2026年を振り返る",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "CUBo9S69W4c",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "베스티의 안무, 춤선을 완성한 무대 뒤 노력 #베스티 #BESTie #다혜 #유지 #디테일",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "ClBx3OqCMfM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "지하철 두고 내린 1위는? 폰은 4위ㅋㅋ #쇼츠",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "Czd8dvtxm2Q",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【中島歩】2026年を漢字一文字で表すと？",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "D2we7Jitt94",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "Hearts2Hearts STELLA 하츠투하츠 스텔라 ‘으르렁 (Growl)’ (EXO Cover) 🖤",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "D7QECGCM0PY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "이찬원 가지마, 240만 진성빅쇼 무대 #shorts",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "DiyiT0e6M-0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCvMJY5Qb3qYgu8CvGv6FNCg",
+   "channel": "tanunetoka",
+   "source": "api",
+   "title": "LE SSERAFIM 르세라핌   Crazy   261005 PUREFLOW WORLD TOUR   DC fancam1",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "DkDv68lDKQk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm1_ZM5ktuewSvpG8gy-CLA",
+   "channel": "장면도둑",
+   "source": "api",
+   "title": "소리 안 지르기 미션인데 오아는 몇 초 참았을까? A2O LITE",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "ECY8bsER2gc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "불 끄고 본 리센느 오케스트라 무대ㅋㅋ #리센느 #쇼츠",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "EbY-O39d4aQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 민니 연말 무대 MY BAG 대학축제 직캠. 돌아서는 순간 왜 시선이 갈까? #민니 #MINNIE #아이들",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "F0gcwsFxaA0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "261230第68回 輝く！日本レコード大賞 ILLIT 아일릿 ‘It’s Me’ 🤍",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "FDsASModb3c",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+   "channel": "WY",
+   "source": "api",
+   "title": "น้องวอนยอง bang bang พาร์ทนี้คือที่สุด ไอเลิฟมาก เก่งมากๆๆ  👏🏻 [ #won...",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "FOkUXlIHMTA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "Hearts2Hearts JIWOO 하츠투하츠 지우 ‘으르렁 (Growl)’ (EXO Cover) 🖤",
+   "held_at": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "Fe3K7SUvkRw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "마이진 밤 열차, 254만 트롯전국체전 무대 #shorts",
+   "held_at": "2027-01-01T03:30:58Z"
+  },
+  {
+   "video_id": "FwLXzAntKtI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "플러팅하러 나왔냐고ㅋㅋ 장도연 고장 낸 태연 TOP5 #태연 #장도연 #살롱드립 #소녀시대 #마이돌",
+   "held_at": "2027-01-01T03:30:58Z"
+  },
+  {
+   "video_id": "FxzEceAmzuM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "TWICE 지효 CRY FOR ME 울 사람은?",
+   "held_at": "2027-01-01T03:30:58Z"
+  },
+  {
+   "video_id": "G19hNuZ-iL8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCGzslUFoXuA6DmXznkPX0Tg",
+   "channel": "디테일",
+   "source": "api",
+   "title": "무대 위에서 춤추던 베스티가 갑자기 달라진 이유?#베스티 #BESTie #다혜 #유지 #디테일",
+   "held_at": "2027-01-01T03:30:58Z"
+  },
+  {
+   "video_id": "G3tonRM65Vg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "NCT WISH 리쿠 유죄 손짓 확정! Sticky",
+   "held_at": "2027-01-01T03:30:58Z"
+  },
+  {
+   "video_id": "G6kRaQaf40s",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCvMJY5Qb3qYgu8CvGv6FNCg",
+   "channel": "tanunetoka",
+   "source": "api",
+   "title": "LE SSERAFIM 르세라핌   soundcheck CRAZY   261005 PUREFLOW WORLD TOUR   DC fancam1",
+   "held_at": "2027-01-01T03:30:58Z"
+  },
+  {
+   "video_id": "GIdQmu17SEk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "명연 [ BESTie (베스티) 'Love Options' (연애의 조건) ] (20261228) #솔라마일드 #SOLARMILD [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-01T03:30:58Z"
   }
  ]
 }

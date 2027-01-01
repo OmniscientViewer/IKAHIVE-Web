@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T02:10:34Z",
- "count": 283,
+ "updated_at": "2027-01-01T03:30:58Z",
+ "count": 286,
  "items": [
   {
    "video_id": "-k5bjuczAak",
@@ -10922,6 +10922,45 @@
    "source": "collect_external",
    "first_seen": "2027-01-01T01:49:13Z",
    "last_seen": "2027-01-01T01:49:13Z"
+  },
+  {
+   "video_id": "8CyuyEg9ps0",
+   "title": "cutie princess 🧁🫖❤️❄️ [ #wonyoung #for_everyoung10 ]",
+   "channel": "WY",
+   "description": "cutie princess 🧁🫖❤️❄️ [ #wonyoung #for_everyoung10 ]",
+   "members": [
+    "장원영"
+   ],
+   "reason": "이름 단독 언급, 그룹 근거 없음",
+   "source": "api",
+   "first_seen": "2027-01-01T03:30:57Z",
+   "last_seen": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "BSBFo0UWsGs",
+   "title": "#liz #iveon 🤎",
+   "channel": "WY",
+   "description": "#liz #iveon 🤎",
+   "members": [
+    "리즈"
+   ],
+   "reason": "이름 단독 언급, 그룹 근거 없음",
+   "source": "api",
+   "first_seen": "2027-01-01T03:30:57Z",
+   "last_seen": "2027-01-01T03:30:57Z"
+  },
+  {
+   "video_id": "G9sDPUrOUco",
+   "title": "mma ending 🪽 [ #wonyoung #IVEatMMA2026 ]",
+   "channel": "WY",
+   "description": "mma ending 🪽 [ #wonyoung #IVEatMMA2026 ]",
+   "members": [
+    "장원영"
+   ],
+   "reason": "이름 단독 언급, 그룹 근거 없음",
+   "source": "api",
+   "first_seen": "2027-01-01T03:30:58Z",
+   "last_seen": "2027-01-01T03:30:58Z"
   }
  ]
 }
