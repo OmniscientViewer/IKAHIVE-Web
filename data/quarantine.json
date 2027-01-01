@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T16:53:42Z",
+ "updated_at": "2027-01-01T17:28:15Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -41275,7 +41275,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "BTS Top January Advertisement Model Brand Reputation Rankings #Shorts",
-   "held_at": "2027-01-01T16:12:25Z"
+   "held_at": "2027-01-01T17:28:15Z"
   },
   {
    "video_id": "rv-X7i4IOGU",
@@ -43787,7 +43787,43 @@
    "source": "api",
    "title": "*hearts2hearts* 😎☠️⚓⛓️ #shorts #kpop #heart2heart #meovv #babymonster #tuide #itzy #funny #fyp",
    "held_at": "2027-01-01T16:53:41Z"
+  },
+  {
+   "video_id": "ZTmuYAd0hxs",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "Stray Kids' Hyunjin and RIIZE's Shotaro Face Off in 'SMACK TALK' Dance Stage #Shorts",
+   "held_at": "2027-01-01T17:28:15Z"
+  },
+  {
+   "video_id": "aD4fDbm1w28",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "RESCENE Take On Four Stages at MBC Gayo With Jungkook, Red Velvet and f(x) Covers #Shorts",
+   "held_at": "2027-01-01T17:28:15Z"
+  },
+  {
+   "video_id": "Iznc0EyubZ0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "Stray Kids, TXT and Taeyeon Top Hanteo's US, Japan and China Charts #Shorts",
+   "held_at": "2027-01-01T17:28:15Z"
+  },
+  {
+   "video_id": "V6DSMFwuwuM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "LE SSERAFIM's 'BOOMPALA' Performance Film Hits 100 Million YouTube Views #Shorts",
+   "held_at": "2027-01-01T17:28:15Z"
   }
  ],
- "count": 4755
+ "count": 4759
 }
