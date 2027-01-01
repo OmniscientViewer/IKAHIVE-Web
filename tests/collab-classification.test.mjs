@@ -47,6 +47,25 @@ test("vC527sstWuw stays IVE-only despite the event lineup", () => {
   assert.deepEqual(row.members, ["리즈"]);
 });
 
+test("a description mention does not create a second group", () => {
+  for (const [id, group] of [
+    ["wJXlhjrz52g", "KiiiKiii"],
+    ["frdrzjUPHAM", "KiiiKiii"],
+    ["bqyipuSEN9k", "KiiiKiii"],
+    ["gvNQVbvh7oc", "KiiiKiii"],
+    ["bt-Mj-U9rgg", "IVE"],
+  ]) {
+    assert.equal(catalog.get(id).group, group, id);
+    assert.deepEqual(catalog.get(id).members, [], id);
+  }
+});
+
+test("mixed groups use one canonical order", () => {
+  for (const row of catalog.values()) {
+    if (row.group.includes(",")) assert.equal(row.group, "IVE, KiiiKiii", row.id);
+  }
+});
+
 test("member-level evidence replaces a secondary group mention", () => {
   assert.deepEqual([catalog.get("pUo50062X2M").group, catalog.get("pUo50062X2M").members], ["KiiiKiii", ["이솔"]]);
   assert.deepEqual([catalog.get("qmz4goIuDlk").group, catalog.get("qmz4goIuDlk").members], ["KiiiKiii", ["수이"]]);

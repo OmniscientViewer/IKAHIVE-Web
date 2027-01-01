@@ -162,6 +162,12 @@ class VerdictTest(unittest.TestCase):
             verdict = identity.verify("EP.5", "", channel)
             self.assertTrue(verdict.ok, channel)
 
+    def test_fan_channel_with_a_group_word_is_not_official(self):
+        for channel in ("Just another Dive for IVE", "IVE PHILIPPINES", "DIVE INTO IVE",
+                        "아이브 큐 [IVE Q]", "키키보드 KiiiKiiiBoard", "KiiiKiiiTV"):
+            verdict = identity.verify("daily vlog", "", channel)
+            self.assertNotIn("공식 채널", verdict.reasons, channel)
+
     def test_member_channel_is_evidence(self):
         verdict = identity.verify("겨울 산책", "", "가을의 온도")
         self.assertEqual(verdict.status, identity.VERIFIED)

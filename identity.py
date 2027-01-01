@@ -99,9 +99,13 @@ AMBIGUOUS_FOLLOWERS = {
 # clips were archived that way. ``키키`` is an everyday word as well, and a channel
 # called 키키 is not the KiiiKiii channel, which is how an ENHYPEN live was filed
 # under the group. For both spellings the row's own text has to carry the proof.
+CHANNEL_GROUP_EXACT = {
+    IVE: ("ive", "아이브"),
+    KIIIKIII: ("kiiikiii", "kiii kiii"),
+}
 CHANNEL_GROUP_TOKENS = {
-    IVE: ("ive", "아이브", "ivestarship", "ive official", "ive - topic", "starship and ive"),
-    KIIIKIII: ("kiiikiii", "kiii kiii", "kiiikiii - topic"),
+    IVE: ("ivestarship", "ive official", "ive - topic", "starship and ive"),
+    KIIIKIII: ("kiiikiii - topic",),
 }
 
 # IZ*ONE uploads carry two of the IVE members; the archive keeps them as
@@ -259,6 +263,9 @@ def channel_identity(channel: str) -> tuple[str | None, str | None]:
         if any((" " + token + " ") in (" " + lowered + " ") or lowered == token for token in tokens):
             matched.append(group)
         elif any(token in lowered for token in tokens if len(token) > 6):
+            matched.append(group)
+    for group, tokens in CHANNEL_GROUP_EXACT.items():
+        if lowered in tokens and group not in matched:
             matched.append(group)
     if len(matched) == 2:
         return ", ".join(GROUPS), None

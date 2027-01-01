@@ -28,7 +28,8 @@ def git(*args, cwd=root):
     return subprocess.check_output(["git", *map(str, args)], cwd=cwd, env=env, text=True).strip()
 
 
-def patch(path: pathlib.Path, video_id: str, title: str) -> None:
+def patch(path: pathlib.Path, video_id: str, title: str, *, update: bool = False) -> None:
+    row = {"video_id": video_id, "title": title, "duration": 1}
     path.write_text(json.dumps({
         "schema": 1,
         "kind": "archive-ops",
@@ -38,8 +39,8 @@ def patch(path: pathlib.Path, video_id: str, title: str) -> None:
             "contents.json": {
                 "mode": "rows",
                 "key": "video_id",
-                "add": [{"video_id": video_id, "title": title, "duration": 1}],
-                "update": [],
+                "add": [] if update else [row],
+                "update": [row] if update else [],
                 "remove": [],
             }
         },
@@ -97,4 +98,46 @@ with tempfile.TemporaryDirectory(prefix="ikahive-publisher-race-") as temp:
     assert base_ids <= final_ids, "latest main data was lost"
     assert {direct_id, legacy_id} <= final_ids, "a concurrent patch was lost"
     assert len(final_ids) == len(rows), "duplicate row IDs were introduced"
+
+    # Two writers update the same existing row. Whichever lands last wins for
+    # that row, but the row must exist once and every unrelated latest-main row
+    # must survive.
+    rows_now = json.loads(git("--git-dir", bare, "show", "main:contents.json"))
+    target = next(row for row in rows_now if row["video_id"] == next(iter(base_ids)))
+    target_id = target["video_id"]
+    left2, right2 = tmp / "left2", tmp / "right2"
+    for clone in (left2, right2):
+        git("clone", "--branch", "main", "--single-branch", bare, clone)
+    direct2 = left2 / ".direct-same-row.json"
+    patch(direct2, target_id, "direct same-row value", update=True)
+    legacy2 = right2 / ".pending-patches"
+    legacy2.mkdir()
+    legacy2_patch = legacy2 / "patch.json"
+    patch(legacy2_patch, target_id, "legacy same-row value", update=True)
+    (legacy2 / "index.json").write_text(json.dumps({
+        "patches": [{"run": "same-row", "workflow": "same-row", "path": str(legacy2_patch)}]
+    }), encoding="utf-8")
+    subprocess.run(
+        [sys.executable, "scripts/archive_publish.py", "apply"],
+        cwd=right2, env=env, check=True, text=True, stdout=subprocess.DEVNULL,
+    )
+    processes = [
+        subprocess.Popen(
+            [sys.executable, "scripts/archive_publish.py", "publish-local", "--patch", str(direct2)],
+            cwd=left2, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        ),
+        subprocess.Popen(
+            [sys.executable, "scripts/archive_publish.py", "push", "--message", "synthetic same-row publish"],
+            cwd=right2, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        ),
+    ]
+    outputs = [process.communicate(timeout=180)[0] for process in processes]
+    for process, output in zip(processes, outputs):
+        assert process.returncode == 0, output
+    rows = json.loads(git("--git-dir", bare, "show", "main:contents.json"))
+    matches = [row for row in rows if row["video_id"] == target_id]
+    assert len(matches) == 1, "same-row collision duplicated the row"
+    assert matches[0]["title"] in {"direct same-row value", "legacy same-row value"}
+    assert base_ids <= {row["video_id"] for row in rows}, "latest main data was lost on same-row collision"
     print("PASS: concurrent direct-worker writes serialized; both patches and all latest-main rows preserved.")
+    print("PASS: same-row collision kept one row and last-writer-wins; unrelated latest rows preserved.")

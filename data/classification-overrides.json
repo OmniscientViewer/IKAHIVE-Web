@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Review-locked group/member classifications. Applied after every publisher regeneration so collector patches cannot regress them.",
+  "note": "Review-locked group/member classifications. Applied after every publisher regeneration so collector patches cannot regress them. 2027-01-01: removed second-group tags from 33 single-group uploads whose descriptions only mentioned the other group.",
   "source_commit": "b167030",
   "rows": {
     "-BYafRMnGXY": {
@@ -29,6 +29,16 @@
         "리즈"
       ]
     },
+    "1TXqW-vyF3w": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "21eWQCKhUHA": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "2HRNIHerDjA": {
       "group": "IVE",
       "member": "",
@@ -54,6 +64,11 @@
       ]
     },
     "2x-wiNKdGtA": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "36wBbBFa7w0": {
       "group": "KiiiKiii",
       "member": "",
       "members": []
@@ -90,6 +105,11 @@
       "member": "",
       "members": []
     },
+    "5cu1oc6wMF8": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "5kk2J5cs11A": {
       "group": "KiiiKiii",
       "member": "",
@@ -117,6 +137,11 @@
     },
     "6wEINo3dZvk": {
       "group": "IVE",
+      "member": "",
+      "members": []
+    },
+    "6zW72pOSqjE": {
+      "group": "KiiiKiii",
       "member": "",
       "members": []
     },
@@ -152,6 +177,11 @@
         "이솔"
       ]
     },
+    "8u7u7S2tyHU": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "94o1SlJ0270": {
       "group": "IVE, KiiiKiii",
       "member": "레이, 이솔",
@@ -167,6 +197,11 @@
     },
     "9rjx0cTzjls": {
       "group": "IVE",
+      "member": "",
+      "members": []
+    },
+    "9urFR2wb80E": {
+      "group": "KiiiKiii",
       "member": "",
       "members": []
     },
@@ -227,6 +262,11 @@
         "이솔"
       ]
     },
+    "DBoGN_ZzpkY": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "Dr9gLeMFuHM": {
       "group": "IVE",
       "member": "",
@@ -263,8 +303,18 @@
         "지유"
       ]
     },
+    "FV6-ATLkyGk": {
+      "group": "IVE",
+      "member": "",
+      "members": []
+    },
     "Fc8GlvEPaJQ": {
       "group": "IVE",
+      "member": "",
+      "members": []
+    },
+    "GO6cOInT2h4": {
+      "group": "KiiiKiii",
       "member": "",
       "members": []
     },
@@ -274,6 +324,11 @@
       "members": [
         "하음"
       ]
+    },
+    "GzuA5MyEng8": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
     },
     "HhrLvaGMGF0": {
       "group": "IVE, KiiiKiii",
@@ -301,6 +356,16 @@
       "members": [
         "이서"
       ]
+    },
+    "IpzgBsdOInw": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "JFyj4XUeBbo": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
     },
     "KMTv1qwENxs": {
       "group": "KiiiKiii",
@@ -383,6 +448,11 @@
       "member": "",
       "members": []
     },
+    "MtIXSNWOzwI": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "MzeETaXXn3M": {
       "group": "KiiiKiii",
       "member": "",
@@ -415,6 +485,16 @@
       "member": "",
       "members": []
     },
+    "OTZpAkGGay4": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "PCHobxoH75o": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "P_3id7Vukx8": {
       "group": "KiiiKiii",
       "member": "",
@@ -425,12 +505,22 @@
       "member": "",
       "members": []
     },
+    "R1-a_x0AzM0": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "R7Zylrdcjf8": {
       "group": "KiiiKiii",
       "member": "하음",
       "members": [
         "하음"
       ]
+    },
+    "SFAsTUl-8Z4": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
     },
     "T1OCg_mEX7M": {
       "group": "KiiiKiii",
@@ -468,6 +558,11 @@
         "레이",
         "하음"
       ]
+    },
+    "VmvwgKtW5fs": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
     },
     "W78DPC-uwG8": {
       "group": "IVE, KiiiKiii",
@@ -527,6 +622,11 @@
       "member": "",
       "members": []
     },
+    "XtX_xzh1Lkk": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "Y2Acs-_uKo8": {
       "group": "IVE",
       "member": "",
@@ -566,6 +666,11 @@
       "member": "",
       "members": []
     },
+    "_xYmLU82C0U": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "aWkEJ5_EhtI": {
       "group": "IVE, KiiiKiii",
       "member": "가을, 수이",
@@ -590,8 +695,28 @@
         "이솔"
       ]
     },
+    "bgryPrKh2_w": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "bhL48hSseQ8": {
       "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "bqyipuSEN9k": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "bt-Mj-U9rgg": {
+      "group": "IVE",
+      "member": "",
+      "members": []
+    },
+    "c6BuajceHgE": {
+      "group": "IVE",
       "member": "",
       "members": []
     },
@@ -629,7 +754,17 @@
         "키야"
       ]
     },
+    "eqEcbKDI4T8": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "fLZQJGeZIFE": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "frdrzjUPHAM": {
       "group": "KiiiKiii",
       "member": "",
       "members": []
@@ -642,6 +777,11 @@
       ]
     },
     "ga_mOFdWIPo": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "gvNQVbvh7oc": {
       "group": "KiiiKiii",
       "member": "",
       "members": []
@@ -722,6 +862,11 @@
       "members": [
         "이솔"
       ]
+    },
+    "mBpqXHEJuE0": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
     },
     "mZ4xk1MO89Y": {
       "group": "KiiiKiii",
@@ -840,6 +985,11 @@
       "member": "",
       "members": []
     },
+    "rY8868urTwQ": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "sSuQNnzKXq0": {
       "group": "IVE",
       "member": "",
@@ -856,6 +1006,11 @@
       "members": []
     },
     "sehHYetJu6k": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "tVIQ7JvxzQI": {
       "group": "KiiiKiii",
       "member": "",
       "members": []
@@ -893,6 +1048,11 @@
         "키야"
       ]
     },
+    "wJXlhjrz52g": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
     "wYT-LDTnJ1w": {
       "group": "IVE, KiiiKiii",
       "member": "안유진, 지유",
@@ -907,6 +1067,11 @@
       "members": []
     },
     "xFGnCtNWvp0": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "xUSl3v3haqM": {
       "group": "KiiiKiii",
       "member": "",
       "members": []
@@ -939,6 +1104,11 @@
         "레이",
         "하음"
       ]
+    },
+    "zZzjnSExUZI": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
     },
     "zzP-DRkEOio": {
       "group": "IVE",
