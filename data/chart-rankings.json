@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T05:43:45+09:00",
+ "updated_at": "2027-01-02T06:40:37+09:00",
  "fallback": false,
  "charts": [
   {
    "id": "melon",
    "name": "Melon",
    "source": "https://www.melon.com/chart/index.htm",
-   "updated_at": "2027-01-02T04:48:01+09:00",
+   "updated_at": "2027-01-02T06:40:33+09:00",
    "entries": [
     {
      "rank": 19,
@@ -72,7 +72,7 @@
    "id": "flo",
    "name": "FLO",
    "source": "https://www.music-flo.com/browse",
-   "updated_at": "2027-01-02T04:48:02+09:00",
+   "updated_at": "2027-01-02T06:40:34+09:00",
    "entries": [
     {
      "rank": 47,
@@ -89,31 +89,32 @@
      ]
     },
     {
-     "rank": 72,
-     "change": "up",
+     "rank": 73,
+     "change": "down",
      "delta": 1,
      "title": "BANG BANG",
      "artist": "IVE",
      "group": "IVE",
      "artist_verified": true,
-     "previous_rank": 73,
+     "previous_rank": 72,
      "history": [
       73,
       73,
       72,
       73,
-      72
+      72,
+      73
      ]
     },
     {
      "rank": 78,
-     "change": "same",
-     "delta": 0,
+     "change": "down",
+     "delta": 1,
      "title": "404 (New Era)",
      "artist": "KiiiKiii",
      "group": "KiiiKiii",
      "artist_verified": true,
-     "previous_rank": 78,
+     "previous_rank": 77,
      "history": [
       76,
       76,
@@ -143,12 +144,38 @@
    "id": "spotify",
    "name": "Spotify",
    "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-   "updated_at": "2027-01-02T04:48:03+09:00",
+   "updated_at": "2027-01-02T06:40:35+09:00",
    "entries": [
     {
-     "rank": 24,
-     "change": "same",
-     "delta": 0,
+     "rank": 32,
+     "change": "up",
+     "delta": 3,
+     "title": "404 (New Era)",
+     "artist": "KiiiKiii",
+     "group": "KiiiKiii",
+     "artist_verified": true,
+     "previous_rank": 35,
+     "history": [
+      39,
+      39,
+      45,
+      47,
+      48,
+      42,
+      52,
+      67,
+      48,
+      45,
+      37,
+      38,
+      35,
+      32
+     ]
+    },
+    {
+     "rank": 33,
+     "change": "down",
+     "delta": 9,
      "title": "Looks Can Kill",
      "artist": "IVE",
      "group": "IVE",
@@ -163,50 +190,22 @@
       32,
       28,
       25,
-      24
+      24,
+      33
      ]
     },
     {
-     "rank": 35,
-     "change": "up",
-     "delta": 3,
-     "title": "404 (New Era)",
-     "artist": "KiiiKiii",
-     "group": "KiiiKiii",
+     "rank": 58,
+     "change": "new",
+     "delta": 0,
+     "title": "BLACKHOLE",
+     "artist": "IVE",
+     "group": "IVE",
      "artist_verified": true,
-     "previous_rank": 38,
+     "previous_rank": 58,
      "history": [
-      39,
-      39,
-      45,
-      47,
-      48,
-      42,
-      52,
-      67,
-      48,
-      45,
-      37,
-      38,
-      35
-     ]
-    },
-    {
-     "rank": 71,
-     "change": "up",
-     "delta": 1,
-     "title": "Pop Off Pop Off",
-     "artist": "KiiiKiii",
-     "group": "KiiiKiii",
-     "artist_verified": true,
-     "previous_rank": 72,
-     "history": [
-      79,
-      79,
-      74,
-      70,
-      72,
-      71
+      58,
+      58
      ]
     }
    ]
@@ -215,7 +214,7 @@
    "id": "youtube",
    "name": "YouTube Music",
    "source": "https://charts.youtube.com/charts/TopSongs/kr",
-   "updated_at": "2027-01-02T05:43:43+09:00",
+   "updated_at": "2027-01-02T06:40:36+09:00",
    "entries": [
     {
      "rank": 20,
@@ -267,7 +266,7 @@
    "id": "bugs",
    "name": "Bugs",
    "source": "https://music.bugs.co.kr/chart",
-   "updated_at": "2027-01-02T05:43:45+09:00",
+   "updated_at": "2027-01-02T06:40:37+09:00",
    "entries": [
     {
      "rank": 15,
