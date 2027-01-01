@@ -343,8 +343,12 @@
   "53168409463": {
    "workflow": "Recent 24h recheck",
    "at": "2027-01-01T16:50:47Z"
+  },
+  "53168612835": {
+   "workflow": "Sync charts",
+   "at": "2027-01-01T16:52:24Z"
   }
  },
- "last_publish_at": "2027-01-01T16:50:47Z",
- "updated_at": "2027-01-01T16:50:47Z"
+ "last_publish_at": "2027-01-01T16:52:24Z",
+ "updated_at": "2027-01-01T16:52:24Z"
 }
