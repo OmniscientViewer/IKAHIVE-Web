@@ -638160,5 +638160,35 @@
     "bucket": "Variety",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=mFYLBKLuKVk"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "𝑂𝑛𝑙𝑦 𝑂𝑛𝑒 •¨•.¸¸♪ #IVE #아이브 #ANYUJIN #안유진 #Shorts",
+    "member": "안유진",
+    "group": "IVE",
+    "category": "IVE'S WEEK",
+    "video_id": "lEq6pw1FzMI",
+    "duration": 29,
+    "thumbnail_url": "https://i.ytimg.com/vi/lEq6pw1FzMI/hqdefault.jpg",
+    "description": "STARSHIP SQUARE (Domestic) : https://www.starship-square.com\nSTARSHIP SQUARE (Global) : https://bit.ly/4i5Dl1g\nIVE US EXCLUSIVE STORE : https://shop.ive-starship.com\n\nIVE X (Twitter)\n: https://twitter.com/IVEstarship\n: https://twitter.com/IVE_twt\n: https://twitter.com/IVEstarship_JP\nIVE Instagram : https://instagram.com/IVEstarship\nIVE Berriz: https://berriz.in/ko/IVE\nIVE TikTok: https://www.tiktok.com/@ive.official\nIVE Weibo: https://weibo.com/ivestarship\nIVE Discord: https://discord.com/invite/ivestarship\n\n#IVE #아이브 #アイヴ",
+    "description_hashtags": [
+      "#IVE",
+      "#아이브",
+      "#ANYUJIN",
+      "#안유진",
+      "#Shorts",
+      "#アイヴ"
+    ],
+    "channel": "IVE",
+    "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+    "source_kind": "official",
+    "bucket": "Stage",
+    "published_at": "2027-01-01T08:00:14Z",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/lEq6pw1FzMI",
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-01T08:31:56Z"
   }
 ]
