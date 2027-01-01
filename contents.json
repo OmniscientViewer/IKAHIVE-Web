@@ -635969,5 +635969,39 @@
     "bucket": "Stage",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=7m8da7lsJKk"
+  },
+  {
+    "date": "2027-01-01",
+    "published_at": "2026-12-31T23:40:20Z",
+    "title": "270101 가요대제전 새해인사 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
+    "member": "안유진",
+    "group": "IVE",
+    "category": "03안유진",
+    "channel": "03안유진",
+    "video_id": "_TaPgoJFMP8",
+    "channel_id": "UCK0Cw8r7yodVE5_7exUf14w",
+    "source_kind": "fan",
+    "duration": 17,
+    "thumbnail_url": "https://i.ytimg.com/vi/_TaPgoJFMP8/hqdefault.jpg",
+    "description": "",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_hashtags": [
+      "#IVE",
+      "#ANYUJIN",
+      "#アイヴ",
+      "#ユジン",
+      "#안유진",
+      "#아이브",
+      "#SHORTS"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-01T00:00:01Z",
+    "fan_kind": "other",
+    "bucket": "Stage",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=_TaPgoJFMP8"
   }
 ]
