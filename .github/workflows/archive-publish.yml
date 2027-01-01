@@ -30,7 +30,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 # One writer. Never cancel a publisher that is mid-push.
 concurrency:
