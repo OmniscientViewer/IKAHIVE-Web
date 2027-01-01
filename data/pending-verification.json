@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T19:28:41Z",
- "last_drain_at": "2027-01-01T18:36:06Z",
+ "updated_at": "2027-01-01T19:46:12Z",
+ "last_drain_at": "2027-01-01T19:46:12Z",
  "items": [
   {
    "video_id": "WK2zXhyFK3E",
@@ -22199,7 +22199,7 @@
    "channel": "SBS Entertainment",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22212,7 +22212,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22225,7 +22225,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22238,7 +22238,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22251,7 +22251,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22264,7 +22264,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22277,7 +22277,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22290,7 +22290,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22303,7 +22303,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22316,7 +22316,7 @@
    "channel": "SBS Entertainment",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22329,7 +22329,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22342,7 +22342,7 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22355,7 +22355,7 @@
    "channel": "SBS Entertainment",
    "description": "",
    "first_seen": "2027-01-01T07:57:06Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
@@ -22368,7 +22368,7 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:07Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
@@ -22381,7 +22381,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22394,7 +22394,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22407,7 +22407,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22420,7 +22420,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22433,7 +22433,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22459,7 +22459,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22472,7 +22472,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22485,7 +22485,7 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T07:57:08Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
@@ -22504,18 +22504,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:09Z"
-  },
-  {
-   "video_id": "0IsNPiG4oJ0",
-   "title": "261206 키키 지유 직캠 (KiiiKiii JIYU FanCam) 'Pop Off Pop Off ' 직캠",
-   "channel": "idol_cam",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "1a6-LifG1nQ",
@@ -22557,18 +22545,6 @@
    "checked_at": "2027-01-01T09:21:09Z"
   },
   {
-   "video_id": "8TsUF2Uc9oA",
-   "title": "261224 아이브 장원영 \"Looks Can Kill\" 직캠",
-   "channel": "Queen of Beach",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "BI4xqTduy7I",
    "title": "혜리 귀에 문신 있는 줄 알았던 신민아, 다 듣고 \"어디예요?\" #혜리 #신민아",
    "channel": "K-ENT PAPA",
@@ -22580,18 +22556,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:09Z"
-  },
-  {
-   "video_id": "BRaSkaL796k",
-   "title": "Bang Bang 💥💥#아이브 #IVE  #Bangbang #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "G5wj_1nAIqQ",
@@ -22607,30 +22571,6 @@
    "checked_at": "2027-01-01T16:12:25Z"
   },
   {
-   "video_id": "Hd0fLkkvvWo",
-   "title": "Bang Bang 💥💥#아이브 #IVE  #Bangbang #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "ICV9JjGquVI",
-   "title": "261231 가요대제전 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "IY6OGx72UEg",
    "title": "[Girls Hip-Hop] 로꼬 - 감아",
    "channel": "MotionHive Dance Studio",
@@ -22644,30 +22584,6 @@
    "checked_at": "2027-01-01T09:21:09Z"
   },
   {
-   "video_id": "KBGgKYq4SPo",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "KNja0I4xxvI",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "Mg_597FmneU",
    "title": "RIIZE's Shotaro, Sungchan, Wonbin and Anton Open Personal Instagram Accounts #Shorts",
    "channel": "K-POP Issue Pick",
@@ -22679,30 +22595,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:09Z"
-  },
-  {
-   "video_id": "MtH3Tl6AZw0",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "OlBmTOrFkfE",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "TJSlaeU9WBQ",
@@ -22731,30 +22623,6 @@
    "checked_at": "2027-01-01T09:21:09Z"
   },
   {
-   "video_id": "URoFDSZQIcQ",
-   "title": "261231 가요대제전 아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "WZfq1cr-v9E",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "WZwMARJIO6U",
    "title": "aespa's Winter Marks Her Birthday With 200 Million Won Donation for Soldiers and Patients #Shorts",
    "channel": "K-POP Issue Pick",
@@ -22766,18 +22634,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:09Z"
-  },
-  {
-   "video_id": "X8SNePpPFPU",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "a56ReWxJzF0",
@@ -22804,18 +22660,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:10Z"
-  },
-  {
-   "video_id": "ckSa-QIAM8Q",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "ehD2m9mo0Tw",
@@ -22857,42 +22701,6 @@
    "checked_at": "2027-01-01T09:21:10Z"
   },
   {
-   "video_id": "ezbbo7kEwrI",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "fooDz4hbJZ4",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "fuB12sB3t0U",
-   "title": "Bang Bang 💥💥#아이브 #IVE  #Bangbang #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "gW42dENdbm4",
    "title": "Stray Kids Announce Three Albums for 2027, Including a Mystery Unit Album #Shorts",
    "channel": "K-POP Issue Pick",
@@ -22906,42 +22714,6 @@
    "checked_at": "2027-01-01T09:21:10Z"
   },
   {
-   "video_id": "hpeIKhyTUS4",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "itqKRfjw4iA",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "lQKDWl0bolM",
-   "title": "261206 키키 이솔 직캠 (KiiiKiii Leesol FanCam) 'Pop Off Pop Off ' 직캠",
-   "channel": "idol_cam",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "lehZA5OpgTM",
    "title": "MEPC's First Unit MEPZ Debut With 'We go' at Midnight on New Year's Day #Shorts",
    "channel": "K-POP Issue Pick",
@@ -22953,42 +22725,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:10Z"
-  },
-  {
-   "video_id": "nAFXNQUDuDg",
-   "title": "Out Now! #blackpink #kiiikiii #h2h  #lesserafim #popoffpopoff #mademynight #lemontang #kissandmakeup",
-   "channel": "Hyperpink Mashups",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "onkYBAqbj_U",
-   "title": "261231 가요대제전 아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "pRsWvtb-xaA",
-   "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "qdIyIEk9oGk",
@@ -23043,18 +22779,6 @@
    "checked_at": "2027-01-01T09:21:10Z"
   },
   {
-   "video_id": "t0S3_35YO7c",
-   "title": "#IVE #아이브 #アイヴ",
-   "channel": "jaden marko",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "tCARmGSk-Xs",
    "title": "แค่ดูเฉย ๆ รู้ตัวอีกทีปักเมน 100%! 10 จังหวะของรดา A2O LITEน",
    "channel": "MAO CLUB 🐶💙",
@@ -23107,30 +22831,6 @@
    "checked_at": "2027-01-01T09:21:10Z"
   },
   {
-   "video_id": "wBNLHr-QBts",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "x0Q9VrGPabY",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "yBMLISXbP7w",
    "title": "지석진이 고기로 놀리자 달려든 원희 #원희 #지석진",
    "channel": "K-ENT PAPA",
@@ -23142,18 +22842,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:10Z"
-  },
-  {
-   "video_id": "zJHB1bJJ5G4",
-   "title": "261231 가요대제전 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "YaOe0nNEopg",
@@ -23193,18 +22881,6 @@
    "source": "fan-rss",
    "reason": "off-topic",
    "checked_at": "2027-01-01T09:21:10Z"
-  },
-  {
-   "video_id": "J9j0f-NA8Qk",
-   "title": "261231 아이브 이서 카우걸 직캠 BANG BANG (IVE LEESEO COWGIRL FANCAM) 2026 MBC 가요대제전 #shorts",
-   "channel": "spd studio",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
   },
   {
    "video_id": "2o379AKW2ro",
@@ -23571,18 +23247,6 @@
    "checked_at": "2027-01-01T13:49:44Z"
   },
   {
-   "video_id": "sSwEBTQczaA",
-   "title": "Bang Bang 💥💥#아이브 #IVE  #Bangbang #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
-   "channel": "CegooK",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "7-RTo-BUk6A",
    "title": "i-dle's Yuqi Opens Up About Life at 27 in Four-Part Documentary 'To You at 27' #Shorts",
    "channel": "K-POP Issue Pick",
@@ -23628,11 +23292,11 @@
    "description": "",
    "first_seen": "2027-01-01T14:36:59Z",
    "last_seen": "2027-01-01T14:42:09Z",
-   "attempts": 3,
+   "attempts": 4,
    "state": "pending",
    "source": "fan-rss",
    "reason": "no-details",
-   "checked_at": "2027-01-01T18:36:06Z"
+   "checked_at": "2027-01-01T19:46:12Z"
   },
   {
    "video_id": "q3qhIbyI9vA",
@@ -23653,11 +23317,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23666,11 +23330,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23679,11 +23343,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23692,11 +23356,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23705,11 +23369,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23718,11 +23382,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23731,11 +23395,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23744,11 +23408,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23757,11 +23421,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23770,11 +23434,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23783,11 +23447,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23796,11 +23460,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23809,11 +23473,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23822,11 +23486,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23835,11 +23499,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23848,11 +23512,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23861,11 +23525,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23874,11 +23538,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:31Z"
   },
   {
@@ -23887,11 +23551,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23900,11 +23564,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23913,11 +23577,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23926,11 +23590,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23939,11 +23603,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23952,11 +23616,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23965,11 +23629,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23978,11 +23642,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -23991,11 +23655,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24004,11 +23668,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24017,11 +23681,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24030,11 +23694,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24043,11 +23707,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24056,11 +23720,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24069,11 +23733,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24082,11 +23746,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24095,11 +23759,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24108,11 +23772,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24121,11 +23785,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24134,11 +23798,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24147,11 +23811,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24160,11 +23824,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24173,11 +23837,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24186,11 +23850,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24199,11 +23863,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24212,11 +23876,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24225,11 +23889,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24238,11 +23902,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24251,11 +23915,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24264,11 +23928,11 @@
    "channel": "KBS Kpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:39Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:KBS 가요대축제",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24277,11 +23941,11 @@
    "channel": "SBSKPOP ZOOM",
    "description": "",
    "first_seen": "2027-01-01T14:44:45Z",
-   "last_seen": "2027-01-01T14:44:45Z",
+   "last_seen": "2027-01-01T19:36:38Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:SBS 가요대전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24290,11 +23954,11 @@
    "channel": "MBCkpop",
    "description": "",
    "first_seen": "2027-01-01T14:44:46Z",
-   "last_seen": "2027-01-01T14:44:46Z",
+   "last_seen": "2027-01-01T19:36:43Z",
    "attempts": 1,
    "state": "rejected",
    "source": "event-audit:MBC 가요대제전",
-   "reason": "off-topic",
+   "reason": "event-gap",
    "checked_at": "2027-01-01T14:54:32Z"
   },
   {
@@ -24532,28 +24196,17 @@
    "checked_at": "2027-01-01T18:36:06Z"
   },
   {
-   "video_id": "aKPGUnoQqHM",
-   "title": "아이브 이서가 말아주는 Looks Can Kill 스파이더 레드 직캠 (IVE LEESEO SPIDER RED FANCAM) #lookscankill #lck #shorts",
-   "channel": "spd studio",
-   "description": "",
-   "first_seen": "2027-01-01T18:37:01Z",
-   "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "9UVMyqlTWAc",
    "title": "IShowSpeed Joins LNGSHOT for 'Moonwalkin'' at the 2026 MBC Gayo Daejejeon #Shorts",
    "channel": "K-POP Issue Pick",
    "description": "",
    "first_seen": "2027-01-01T19:23:20Z",
    "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
   },
   {
    "video_id": "uZcx6l25v7Q",
@@ -24562,11 +24215,285 @@
    "description": "",
    "first_seen": "2027-01-01T19:23:20Z",
    "last_seen": "2027-01-01T19:28:41Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "1OH8YT2gaU0",
+   "title": "임영웅 (Lim Young Woong) - 어느 60대 노부부 이야기 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "2mjO7bc5HhQ",
+   "title": "[세로] 임영웅 (Lim Young Woong) - 부디 행복해질 것 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "3c7mUuvUZm8",
+   "title": "[세로] 현봉식 - 거리에서 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "5255xmgAJqQ",
+   "title": "[세로] 임영웅 (Lim Young Woong) - 모이세 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "53YER3124ac",
+   "title": "[세로] 이원석 (데이브레이크) X 페퍼톤스 (PEPPERTONES) - 행운을 빌어요 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "Axt511cbF6c",
+   "title": "[세로] 스텔라장 (Stella Jang) - Winter Dream [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "KZ3ZOq-fpoU",
+   "title": "[세로] 임영웅 (Lim Young Woong) - ULSSIGU [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "KwfUUKPkW3o",
+   "title": "[가로] 임영웅 (Lim Young Woong) - ULSSIGU [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "Pw6PvWIlHwQ",
+   "title": "임영웅 (Lim Young Woong) - 부디 행복해질 것 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "TRRw-ycmxoQ",
+   "title": "[세로] 임영웅 (Lim Young Woong) - 너, 너 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "XbgxvEBXy-M",
+   "title": "[세로] 성시경 - 설날 (Piano VER.) [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "Xl1KomDQRAo",
+   "title": "[세로] 임영웅 (Lim Young Woong) - 또또 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "YYshHC4wn64",
+   "title": "[가로] 이원석 (데이브레이크) X 페퍼톤스 (PEPPERTONES) - 꽃길만 걷게 해줄게 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "bwzhg1_rMUw",
+   "title": "[가로] 스텔라장 (Stella Jang) - 다시 시작해도 될까요 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "d4YhoDmgEWA",
+   "title": "[세로] 임영웅X성시경 - 슬픈 인연 (015B VER.) (임영웅 CAM) [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "elkzmlE4WKE",
+   "title": "[세로] 이원석 (데이브레이크) X 페퍼톤스 (PEPPERTONES) - 꽃길만 걷게 해줄게 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "eojpO4AR9ww",
+   "title": "[세로] 임영웅 (Lim Young Woong) - 이제 나만 믿어요 + 사랑은 늘 도망가 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "jBtvX18T_5Q",
+   "title": "[세로] 임영웅X성시경 - 슬픈 인연 (015B VER.) (성시경 CAM) [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "jKzNAaHuZZo",
+   "title": "[세로] 스텔라장 (Stella Jang) - L’Amour, Les Baguettes, Paris [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "t0NaHonbLRE",
+   "title": "[세로] 스텔라장 (Stella Jang) - 다시 시작해도 될까요 [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "uIkpt0pRwBg",
+   "title": "[가로] 임영웅X성시경 - 슬픈 인연 (015B VER.) [더 시즌즈-성시경의 고막남친] | KBS 270101 방송",
+   "channel": "KBS Kpop",
+   "description": "",
+   "first_seen": "2027-01-01T19:36:39Z",
+   "last_seen": "2027-01-01T19:36:39Z",
+   "attempts": 1,
+   "state": "rejected",
+   "source": "event-audit:KBS 가요대축제",
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T19:46:12Z"
   }
  ],
- "count": 1892
+ "count": 1884
 }

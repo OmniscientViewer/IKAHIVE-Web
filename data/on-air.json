@@ -1,11 +1,111 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T18:49:21Z",
- "checked": 1798829361664,
+ "generated_at": "2027-01-01T19:36:31Z",
+ "checked": 1798832191658,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
- "items": [],
- "confirmed": {}
+ "confirmed": {
+  "tiUV1HNDKrc": 1798832163.5272496
+ },
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "XdgC4CdQDv3qYQTjuQmEbgT2E5A",
+   "id": "tiUV1HNDKrc",
+   "snippet": {
+    "publishedAt": "2026-12-19T13:21:53Z",
+    "channelId": "UCsVcseUYbYjldc-XgcsiEbg",
+    "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
+    "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/default.jpg?v=6b2684fa",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/mqdefault.jpg?v=6b2684fa",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/hqdefault.jpg?v=6b2684fa",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/sddefault.jpg?v=6b2684fa",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/maxresdefault.jpg?v=6b2684fa",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/fhddefault.jpg?v=6b2684fa",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "Billboard",
+    "tags": [
+     "billboard",
+     "billboard channel",
+     "official",
+     "billboard magazine",
+     "music",
+     "official billboard channel",
+     "2026",
+     "justin bieber",
+     "justin bieber billboard interview",
+     "selena gomez",
+     "selena gomez billboard",
+     "ariana grande",
+     "ariana grande billboard interview",
+     "taylor swift",
+     "taylor swift billboard speech",
+     "taylor swift billboard interview",
+     "fifth harmony",
+     "fifth harmony billboard",
+     "mariah carey",
+     "mariah carey billboard interview"
+    ],
+    "categoryId": "24",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "en-US",
+    "localized": {
+     "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
+     "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn"
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "P0D",
+    "dimension": "2d",
+    "definition": "sd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-12-19T13:59:50Z",
+    "scheduledStartTime": "2026-12-19T14:00:00Z",
+    "activeLiveChatId": "Cg0KC3RpVVYxSE5ES3JjKicKGFVDc1Zjc2VVWWJZamxkYy1YZ2NzaUViZxILdGlVVjFITkRLcmM"
+   }
+  }
+ ],
+ "count": 1
 }
