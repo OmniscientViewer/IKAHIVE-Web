@@ -1,5 +1,5 @@
 {
- "count": 17,
+ "count": 18,
  "items": [
   {
    "video_id": "5ApgtonQtXc",
@@ -136,6 +136,14 @@
    "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
    "channel": "Seoul Replay",
    "title": "🔴 BTS vs SKZ TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE"
+  },
+  {
+   "video_id": "YaOe0nNEopg",
+   "reason": "fan-live",
+   "blocked_at": "2027-01-01T09:21:10Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "Idol reaction to Stray Kids at 2026 MBC Gayo Daejejeon; Cortis, Rescene, RIIZE, TXT, ADP, IVE & More"
   }
  ]
 }
