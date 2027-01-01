@@ -1,15 +1,14 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T10:50:30Z",
- "checked": 1798800630912,
+ "generated_at": "2027-01-01T11:44:52Z",
+ "checked": 1798803892427,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798800630.9122336,
-  "DO7YY9HpDGA": 1798800630.9122336,
-  "38L-sastnS8": 1798800630.9122336
+  "8oaU3R0zkFM": 1798803892.4279704,
+  "DO7YY9HpDGA": 1798803892.4279704
  },
  "items": [
   {
@@ -98,103 +97,7 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "zxvdou5NJneJAI_57bFF2NHbKRo",
-   "id": "38L-sastnS8",
-   "snippet": {
-    "publishedAt": "2027-01-01T01:59:40Z",
-    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
-    "title": "🔴 Live ชงข่าวเขย่าจอ | ปีใหม่สยอง! พลุระเบิดอัดหน้า หนุ่มหัวขาดดับคาที่ | 1 ม.ค.70",
-    "description": "- พลุปีใหม่พุ่งตกใส่กระต๊อบ ไฟลามวอด 14 หลัง\n- “ส.ต.อ.” ใช้รถราชการ เฉี่ยวรถชาวบ้าน 2 จุด\n- เอกชนไม่สน! แอบปล่อยโคมลอยเคานต์ดาวน์\n- มือบอนเหิม! ปาประทัดใส่รถ รพ. รับส่งผู้ป่วย\n.\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/38L-sastnS8/default.jpg?v=6b37665b",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/38L-sastnS8/mqdefault.jpg?v=6b37665b",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/38L-sastnS8/hqdefault.jpg?v=6b37665b",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/38L-sastnS8/sddefault.jpg?v=6b37665b",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/38L-sastnS8/maxresdefault.jpg?v=6b37665b",
-      "width": 1280,
-      "height": 720
-     },
-     "fhd": {
-      "url": "https://i.ytimg.com/vi/38L-sastnS8/fhddefault.jpg?v=6b37665b",
-      "width": 1920,
-      "height": 1080
-     }
-    },
-    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
-    "tags": [
-     "ข่าวเวิร์คพอยท์23",
-     "ข่าวเวิร์คพอยท์23ออนไลน์",
-     "ข่าวล่าสุดวันนี้",
-     "ข่าวออนไลน์",
-     "Workpoint News",
-     "WorkpointNews",
-     "Workpoint",
-     "ข่าววันนี้",
-     "ข่าวทั่วไป",
-     "ข่าวย้อนหลัง",
-     "ข่าวเด่น",
-     "เกาะกระแส",
-     "ดูข่าวย้อนหลัง",
-     "news",
-     "onlinenews",
-     "workpointentertainment",
-     "ข่าวดัง",
-     "ข่าวการเมือง",
-     "ข่าวสด"
-    ],
-    "categoryId": "25",
-    "liveBroadcastContent": "live",
-    "defaultLanguage": "th",
-    "localized": {
-     "title": "🔴 Live ชงข่าวเขย่าจอ | ปีใหม่สยอง! พลุระเบิดอัดหน้า หนุ่มหัวขาดดับคาที่ | 1 ม.ค.70",
-     "description": "- พลุปีใหม่พุ่งตกใส่กระต๊อบ ไฟลามวอด 14 หลัง\n- “ส.ต.อ.” ใช้รถราชการ เฉี่ยวรถชาวบ้าน 2 จุด\n- เอกชนไม่สน! แอบปล่อยโคมลอยเคานต์ดาวน์\n- มือบอนเหิม! ปาประทัดใส่รถ รพ. รับส่งผู้ป่วย\n.\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
-    },
-    "defaultAudioLanguage": "th"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T08:57:35Z",
-    "scheduledStartTime": "2027-01-01T09:00:00Z",
-    "concurrentViewers": "2218",
-    "activeLiveChatId": "Cg0KCzM4TC1zYXN0blM4KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILMzhMLXNhc3RuUzg"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "gSMSNmz6G2xKT0B2URpopPO0VoE",
+   "etag": "iejq_eoaigR3Yl-ah9FBfkQdSmk",
    "id": "DO7YY9HpDGA",
    "snippet": {
     "publishedAt": "2027-01-01T09:38:09Z",
@@ -286,10 +189,10 @@
    "liveStreamingDetails": {
     "actualStartTime": "2027-01-01T10:04:09Z",
     "scheduledStartTime": "2027-01-01T09:38:08Z",
-    "concurrentViewers": "42505",
+    "concurrentViewers": "64992",
     "activeLiveChatId": "Cg0KC0RPN1lZOUhwREdBKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILRE83WVk5SHBER0E"
    }
   }
  ],
- "count": 3
+ "count": 2
 }
