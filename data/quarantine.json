@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T21:38:42Z",
+ "updated_at": "2027-01-01T21:42:46Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -4402,7 +4402,7 @@
    "channel": "sunset",
    "source": "api",
    "title": "261211 IVE GAEUL ' Renegade' PUBG UNITED 2026 Grand Finals Opening Ceremony FANCAM 아이브 가을 PUBG 직캠",
-   "held_at": "2026-12-28T22:36:05Z"
+   "held_at": "2027-01-01T21:42:46Z"
   },
   {
    "video_id": "OiHe70IjG9U",
@@ -38719,7 +38719,7 @@
    "channel": "94La",
    "source": "api",
    "title": "Looks can kill 2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN #IVE #shorts #wonyoung #leeseo #rei #gaeul #liz #yujin",
-   "held_at": "2027-01-01T07:56:31Z"
+   "held_at": "2027-01-01T21:42:45Z"
   },
   {
    "video_id": "6NL4r0T8dzs",
@@ -41104,7 +41104,7 @@
    "channel": "CUEcam",
    "source": "api",
    "title": "아이브 안유진 'BANG BANG' 직캠 | 261231",
-   "held_at": "2027-01-01T10:08:44Z"
+   "held_at": "2027-01-01T21:42:45Z"
   },
   {
    "video_id": "9AFPsQKLYEw",
@@ -41113,7 +41113,7 @@
    "channel": "luvidol",
    "source": "api",
    "title": "261231 IVE YUJIN 'Only One' Fancam",
-   "held_at": "2027-01-01T14:44:11Z"
+   "held_at": "2027-01-01T21:42:45Z"
   },
   {
    "video_id": "e-l42Y-qiZ8",
@@ -41644,7 +41644,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "봐도봐도 너무 신기한 리즈의 노 룩 탁자 행진 #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2027-01-01T19:36:08Z"
+   "held_at": "2027-01-01T21:42:45Z"
   },
   {
    "video_id": "0Hy3gs6-e_s",
@@ -41707,7 +41707,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "[아이브] 조명 꺼지자 분위기 확 바뀐 가요대제전 아이브 카우걸 뱅뱅 #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2027-01-01T14:44:11Z"
+   "held_at": "2027-01-01T21:42:45Z"
   },
   {
    "video_id": "d5HwzhqNUZQ",
@@ -43912,7 +43912,7 @@
    "channel": "영미새",
    "source": "api",
    "title": "아이브에게 물어본 새해 첫 곡!",
-   "held_at": "2027-01-01T19:23:12Z"
+   "held_at": "2027-01-01T21:42:46Z"
   },
   {
    "video_id": "a5QUYyMqSCw",
@@ -44326,7 +44326,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "261231 아이브 안유진 카우걸 직캠 BANG BANG (IVE AN YUJIN COWGIRL FANCAM) 2026 MBC 가요대제전 #shorts",
-   "held_at": "2027-01-01T19:36:12Z"
+   "held_at": "2027-01-01T21:42:44Z"
   },
   {
    "video_id": "mcHyVoeTuqk",
@@ -44561,7 +44561,358 @@
    "source": "api",
    "title": "IDID Close 2026 With 7 Trophies and Stages at All Three Year-End Music Shows #Shorts",
    "held_at": "2027-01-01T21:11:58Z"
+  },
+  {
+   "video_id": "yOFHkKkbxFA",
+   "reason": "미등록 채널",
+   "channel_id": "UCc_gDK9-QPDRvVB8ZJ_pV3A",
+   "channel": "IVE Memes",
+   "source": "api",
+   "title": "Yujin, the method actress #IVE #YUJIN #viralvideo",
+   "held_at": "2027-01-01T21:42:43Z"
+  },
+  {
+   "video_id": "Oxo2DPIRGIE",
+   "reason": "미등록 채널",
+   "channel_id": "UCXUj2xtNf9WnDHC-F3-8ULA",
+   "channel": "luisa 🤍🍂",
+   "source": "api",
+   "title": "it’s SOOOO addictive! #ive #lookscankill #lethal #yujin",
+   "held_at": "2027-01-01T21:42:43Z"
+  },
+  {
+   "video_id": "VfeFCF1fWgE",
+   "reason": "미등록 채널",
+   "channel_id": "UC3fL8EJvwdBd-pv6Hk6KFxw",
+   "channel": "XCrystalPuffX",
+   "source": "api",
+   "title": "Making cute pfp of Yujin #kpop #yujin #ive #goviral #viral #fyp #pfp #makemefamous",
+   "held_at": "2027-01-01T21:42:43Z"
+  },
+  {
+   "video_id": "HG0Wq4sdsTQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCOjc8i7XmcJcdXBnaiT6GMA",
+   "channel": "Ive Zone",
+   "source": "api",
+   "title": "good chemistry 🔥 #yujin #ive  #woochan",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "pfpMZ2QM4aw",
+   "reason": "미등록 채널",
+   "channel_id": "UC_NpM0Ti8DPj8FUHZ5wna3A",
+   "channel": "𝙄𝙫𝙚𝙛𝙞𝙡𝙚𝙨",
+   "source": "api",
+   "title": "IVE QUEENS 👑✨ #ive #gaeul #yujin #rei #wonyoung #liz #leeseo #kpop #bangbang #mbcgayodaejejeon #fypシ",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "ExfjvqPzAkg",
+   "reason": "미등록 채널",
+   "channel_id": "UCNq_xAhLjJn35Gv4_hIVDDA",
+   "channel": "Ashmithen S 🐞",
+   "source": "api",
+   "title": "HAPPY NEW YEAR 2027",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "tJzIzT8g10Q",
+   "reason": "미등록 채널",
+   "channel_id": "UC5TG_q1oyvs-sBIF2YFZluA",
+   "channel": "𝗆𝗂𝗅𝖺 ౨ৎ",
+   "source": "api",
+   "title": "😮😮 #ive #adp #kpop #fyp #foryou #viral #blowup #watch #yujin #woochan",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "-8oN5_3pitk",
+   "reason": "미등록 채널",
+   "channel_id": "UCtoAka4ESCjWq9vmFplol7g",
+   "channel": "Aevrix editz",
+   "source": "api",
+   "title": "HAPPY NEW YEAR 🎉✨(\"FADED REMIX\" IVE YUJIN)#ive#yujin#happynewyear",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "Kw2h9zOxZOk",
+   "reason": "미등록 채널",
+   "channel_id": "UCzzaVPo4S6idX5HoOhqEuAA",
+   "channel": "IVEにダイブ",
+   "source": "api",
+   "title": "西部劇の主人公にしか見えないユジン【IVE】 #ive #ユジン",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "8d_UWP0TUGY",
+   "reason": "미등록 채널",
+   "channel_id": "UCyu1Vvt4DUmwlFctmYuYpEg",
+   "channel": "Simulation Unnie",
+   "source": "api",
+   "title": "Recreating IVE Yujin's Facial Features #simulation",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "ZNcRGdN00TE",
+   "reason": "미등록 채널",
+   "channel_id": "UCa6rmtMMxWax_AOVQ57PUig",
+   "channel": "아이브홀릭",
+   "source": "api",
+   "title": "무대 위 돌발 상황 아이브 대처 TOP 5",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "K9iWLtGSWus",
+   "reason": "미등록 채널",
+   "channel_id": "UCpBJwVvF4L5hRev4bXTiHEg",
+   "channel": "Popdae",
+   "source": "api",
+   "title": "YUJIN tops IVE 'I AM' at 94.5% sync",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "rpTnVmceWFo",
+   "reason": "미등록 채널",
+   "channel_id": "UC_NpM0Ti8DPj8FUHZ5wna3A",
+   "channel": "𝙄𝙫𝙚𝙛𝙞𝙡𝙚𝙨",
+   "source": "api",
+   "title": "Happy new year y'all 🥂✨ #ive #gaeul #yujin #rei #wonyoung #liz #leeseo #kpop #aesthetic #ytshorts",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "zRq2ZNz90oU",
+   "reason": "미등록 채널",
+   "channel_id": "UC8K9_srHSHnbL5R2qrwVdtg",
+   "channel": "스타한줌",
+   "source": "api",
+   "title": "우찬 유진 콜라보 안무연습 영상까지?",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "6SxBI8YkqJI",
+   "reason": "미등록 채널",
+   "channel_id": "UCgskY5QDiOtbZZ_esbhgSHA",
+   "channel": "goddes_an",
+   "source": "api",
+   "title": "YUJIN & WOOCHAN REHEARSAL VS FINAL PERFORMANCE 🔥",
+   "held_at": "2027-01-01T21:42:44Z"
+  },
+  {
+   "video_id": "Ax-c5Xbkx_Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCu3jdZ71m0QHZvIbOX64z4w",
+   "channel": "연예썰방",
+   "source": "api",
+   "title": "안유진 옆에 선 남자, 아무도 상상 못 했다… 무대 끝나고 주고받은 손편지",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "TEEaW4FFtew",
+   "reason": "미등록 채널",
+   "channel_id": "UCix9sVTqwQGlSYBOwyX0rdg",
+   "channel": "iheartz_iroha.ৎ",
+   "source": "api",
+   "title": "??? #kpop #viral #shorts #ive #lessarafim #yunjin #yujin",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "02Fnhp5LQHU",
+   "reason": "미등록 채널",
+   "channel_id": "UC8ULb7Aep1-iF-Tcecs7xSA",
+   "channel": "RE:FRAME",
+   "source": "api",
+   "title": "눈 내리는 무대, 목소리가 다 했다 IVE 안유진 'White' 가요대전 #Shorts #IVE #YUJIN #White #가요대전 #Kpop",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "kYOdr5f2Y9E",
+   "reason": "미등록 채널",
+   "channel_id": "UC4bSeWP13WqNtCFuKijfebg",
+   "channel": "Nick",
+   "source": "api",
+   "title": "2026.12.31 MBC歌謠大祭典 Only One - Yujin & Woochan合作舞台",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "MNrjmUPtGLw",
+   "reason": "미등록 채널",
+   "channel_id": "UCiTElx4BagGAAIfjIWw8qGg",
+   "channel": "sxrendipity",
+   "source": "api",
+   "title": "Woochan (adp) x Yujin (ive) Collab stage @ MBC daedjejeon",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "ulczceEIpSA",
+   "reason": "미등록 채널",
+   "channel_id": "UC_uZyLGaKKvhZtaGkJ64bVQ",
+   "channel": "まーくん IVE🐥ニュジ🐰チャンネル",
+   "source": "api",
+   "title": "新年からIVEたちもリーダー🐶も最高‼️",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "tRdtdgHxbEI",
+   "reason": "미등록 채널",
+   "channel_id": "UCE0fOfpDiRcge5j5EBIfH1Q",
+   "channel": "K-vibe Archive",
+   "source": "api",
+   "title": "261231 Yujin #아이브 #IVE #안유진 #AnYujin #유진 #Yujin",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "nVpBOXWJgfw",
+   "reason": "미등록 채널",
+   "channel_id": "UCxDe27hsAxa_RWNrf7EqY0Q",
+   "channel": "𝐃𝖾𝗌𝗂 ᑯ𝗂𝗏𝖾. ݁𝜗𝜚. ݁₊",
+   "source": "api",
+   "title": "this hug 😭🫶🏻 #ive #yujin #wonyoung #rei #gaeul #leeseo #liz #kpop #shorts #viral #fyp #trending",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "MmoHJRlNWz0",
+   "reason": "미등록 채널",
+   "channel_id": "UChk_jkFjdcW-GYpsxiDtE0A",
+   "channel": "HowMuchK",
+   "source": "api",
+   "title": "IVE Looks Can Kill | Wonyoung, Gaeul & Yujin in Winter Denim",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "rI87PoDzQdo",
+   "reason": "미등록 채널",
+   "channel_id": "UCa6rmtMMxWax_AOVQ57PUig",
+   "channel": "아이브홀릭",
+   "source": "api",
+   "title": "안유진 동공이 흔들린 순간 TOP 5",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "v122pw1jKfY",
+   "reason": "미등록 채널",
+   "channel_id": "UCxz-nnbs387J3ySaVqZAmTA",
+   "channel": "1201 아이브",
+   "source": "api",
+   "title": "상상도 못 한 조합이었던 가요대제전 안유진 X 우찬 Only One #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "MDP-lCorZSU",
+   "reason": "미등록 채널",
+   "channel_id": "UCNDEKZ4-81flTmhtKRkCiCQ",
+   "channel": "KNH8110",
+   "source": "api",
+   "title": "#아이브#ive#LookCanKill#안유진#장원영#이서#리즈#레이#가을",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "-kn8vAQSFO4",
+   "reason": "미등록 채널",
+   "channel_id": "UCzzaVPo4S6idX5HoOhqEuAA",
+   "channel": "IVEにダイブ",
+   "source": "api",
+   "title": "センターのガウルがかっこよすぎて目が離せない【IVE】 #ive #ガウル",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "Yj5c3wSGHoU",
+   "reason": "미등록 채널",
+   "channel_id": "UCTF12rbfbpPLpTT09_1fv2w",
+   "channel": "채리밍ღ",
+   "source": "api",
+   "title": "2027 원하면 뭐든 이뤄지리라~🍀⭐️#구독과좋아요#눌러주세용#댓글#조회수#아이브#ive#안유진#레이#리즈#장원영#가을#이서#2027#새해 #추천추천추천추천추천추천추천추천추천추천",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "NPeaQ5q8FPM",
+   "reason": "미등록 채널",
+   "channel_id": "UCiXwFxHqsjjHzGbN6b0c5UQ",
+   "channel": "IM",
+   "source": "api",
+   "title": "2026년? = 아이브",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "CkL9fUHXCeM",
+   "reason": "미등록 채널",
+   "channel_id": "UCmLwmHzHLfdsXf92TLQPv8g",
+   "channel": "돌아이콘",
+   "source": "api",
+   "title": "제주출신리즈가 전한 새해소식  #안유진 #장원영#아이브#리즈 #가을",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "uvzjnyNVu2k",
+   "reason": "미등록 채널",
+   "channel_id": "UCijMFPOf39WzABuHBsQHh3A",
+   "channel": "sunset",
+   "source": "api",
+   "title": "2027년 올해 잘 될 사람 ???? 🫵🏻🫵🏻🫵🏻 #가을",
+   "held_at": "2027-01-01T21:42:45Z"
+  },
+  {
+   "video_id": "nR7j_3Qor7Q",
+   "reason": "미등록 채널",
+   "channel_id": "UC-CP6i4o_Lhwlt3e7q0TsEQ",
+   "channel": "반들별빛",
+   "source": "api",
+   "title": "아이브 전원 통과시킨 장원영의 기발한 꼼수",
+   "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "LqJMVP3F60U",
+   "reason": "미등록 채널",
+   "channel_id": "UCN55k8ShMFSMtPl2LhAeSzQ",
+   "channel": "떡밥햄찌",
+   "source": "api",
+   "title": "아이브 유진 예능 추천에 레이가 정색한 이유",
+   "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "OxW5xOLdgr4",
+   "reason": "미등록 채널",
+   "channel_id": "UCpGXmU7pQMWnF-0H9msFp0w",
+   "channel": "이뻐잇뽀",
+   "source": "api",
+   "title": "멤버 역할 바꿨더니 본인이 제일 크게 웃은 아이브ㅋㅋ 서로 따라 하다 터진 순간 TOP3 #아이브 #안유진 #웃긴영상",
+   "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "HFuQGJMOuDE",
+   "reason": "미등록 채널",
+   "channel_id": "UCijMFPOf39WzABuHBsQHh3A",
+   "channel": "sunset",
+   "source": "api",
+   "title": "261115 MMA 멜론뮤직어워드 아이브 가을 Dear. Cupid + BANG BANG 직캠 ive gaeul 4k fancam",
+   "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "CGhWpi-Yymc",
+   "reason": "미등록 채널",
+   "channel_id": "UCmLwmHzHLfdsXf92TLQPv8g",
+   "channel": "돌아이콘",
+   "source": "api",
+   "title": "뷔 장원영이 연애설이 난이유? #안유진 #장원영#아이브#리즈 #가을 #뷔",
+   "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "iGlAfK4eD80",
+   "reason": "미등록 채널",
+   "channel_id": "UCLsHXlkz5VamYoSdlddveqQ",
+   "channel": "123-zip",
+   "source": "api",
+   "title": "다시 도쿄돔에서 #아이브 #가을 #IVE #GAEUL",
+   "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "ZopgvRas0QY",
+   "reason": "미등록 채널",
+   "channel_id": "UCoGv3DYsUjkjivbJBs2MA4g",
+   "channel": "(주)덕질연구소",
+   "source": "api",
+   "title": "리즈가 연습 도중 멘붕이 온 이유",
+   "held_at": "2027-01-01T21:42:46Z"
   }
  ],
- "count": 4841
+ "count": 4880
 }
