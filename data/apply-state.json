@@ -427,8 +427,12 @@
   "53196936672": {
    "workflow": "Sync charts",
    "at": "2027-01-01T20:45:24Z"
+  },
+  "53199047285": {
+   "workflow": "Sync MV views",
+   "at": "2027-01-01T21:02:30Z"
   }
  },
- "last_publish_at": "2027-01-01T20:45:24Z",
- "updated_at": "2027-01-01T20:45:24Z"
+ "last_publish_at": "2027-01-01T21:02:30Z",
+ "updated_at": "2027-01-01T21:02:30Z"
 }
