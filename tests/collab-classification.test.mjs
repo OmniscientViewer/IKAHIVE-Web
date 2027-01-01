@@ -28,3 +28,27 @@ test("vCGuEikDgf4 includes Rei and all five KiiiKiii members", () => {
   assert.deepEqual(groups(row), ["IVE", "KiiiKiii"]);
   assert.deepEqual(row.members, ["레이", "지유", "이솔", "수이", "하음", "키야"]);
 });
+
+test("a mixed group never carries only one group's members", () => {
+  const ive = new Set(["가을", "안유진", "장원영", "레이", "리즈", "이서"]);
+  for (const row of catalog.values()) {
+    if (groups(row).length < 2) continue;
+    if (!row.members?.length) continue;
+    assert.ok(row.members.some((member) => !ive.has(member)), row.id);
+    assert.ok(row.members.some((member) => ive.has(member)), row.id);
+  }
+});
+
+test("member-level evidence replaces a secondary group mention", () => {
+  assert.deepEqual([catalog.get("pUo50062X2M").group, catalog.get("pUo50062X2M").members], ["KiiiKiii", ["이솔"]]);
+  assert.deepEqual([catalog.get("qmz4goIuDlk").group, catalog.get("qmz4goIuDlk").members], ["KiiiKiii", ["수이"]]);
+  assert.deepEqual([catalog.get("VOjRJdiwJi4").group, catalog.get("VOjRJdiwJi4").members], ["IVE", ["안유진"]]);
+  assert.deepEqual([catalog.get("kY_dHHHdsp0").group, catalog.get("kY_dHHHdsp0").members], ["IVE, KiiiKiii", ["가을", "이솔"]]);
+  assert.deepEqual([catalog.get("KOc-7BTOdL0").group, catalog.get("KOc-7BTOdL0").members], ["IVE, KiiiKiii", ["가을", "이솔"]]);
+});
+
+test("a group-only mention leaves the member list unresolved", () => {
+  const row = catalog.get("bhL48hSseQ8");
+  assert.equal(row.group, "KiiiKiii");
+  assert.deepEqual(row.members, []);
+});

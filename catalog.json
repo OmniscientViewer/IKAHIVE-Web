@@ -6603,15 +6603,8 @@
   {
     "id": "bhL48hSseQ8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Stage",
     "published_at": "2026-12-31T15:21:24Z",
@@ -6621,7 +6614,7 @@
     "url": "https://www.youtube.com/watch?v=bhL48hSseQ8",
     "video_id": "bhL48hSseQ8",
     "date": "2027-01-01",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 8,
     "thumbnail_url": "https://i.ytimg.com/vi/bhL48hSseQ8/hqdefault.jpg",
     "group_live": null,
@@ -8339,7 +8332,7 @@
   {
     "id": "VOjRJdiwJi4",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "안유진"
     ],
@@ -18584,9 +18577,10 @@
   {
     "id": "wYT-LDTnJ1w",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "안유진"
+      "안유진",
+      "지유"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -18597,7 +18591,7 @@
     "url": "https://www.youtube.com/watch?v=wYT-LDTnJ1w",
     "video_id": "wYT-LDTnJ1w",
     "date": "2026-11-29",
-    "member": "안유진",
+    "member": "안유진, 지유",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/wYT-LDTnJ1w/hqdefault.jpg",
     "group_live": null,
@@ -20525,15 +20519,8 @@
   {
     "id": "x-EaUbJevtI",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Stage",
     "published_at": "2026-11-09T12:00:18Z",
@@ -20543,7 +20530,7 @@
     "url": "https://www.youtube.com/watch?v=x-EaUbJevtI",
     "video_id": "x-EaUbJevtI",
     "date": "2026-11-09",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 29,
     "thumbnail_url": "https://i.ytimg.com/vi/x-EaUbJevtI/hqdefault.jpg",
     "group_live": null,
@@ -21865,10 +21852,8 @@
   {
     "id": "xFGnCtNWvp0",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-21T13:04:51Z",
@@ -21878,7 +21863,7 @@
     "url": "https://www.youtube.com/watch?v=xFGnCtNWvp0",
     "video_id": "xFGnCtNWvp0",
     "date": "2026-11-21",
-    "member": "장원영",
+    "member": "",
     "duration": 32,
     "thumbnail_url": "https://i.ytimg.com/vi/xFGnCtNWvp0/hqdefault.jpg",
     "group_live": null,
@@ -23711,14 +23696,9 @@
   {
     "id": "xUpTQaj184I",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "키야"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -23729,7 +23709,7 @@
     "url": "https://www.youtube.com/watch?v=xUpTQaj184I",
     "video_id": "xUpTQaj184I",
     "date": "2026-10-01",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "키야",
     "duration": 13,
     "thumbnail_url": "https://i.ytimg.com/vi/xUpTQaj184I/hqdefault.jpg",
     "group_live": null,
@@ -25114,14 +25094,9 @@
   {
     "id": "xjRHV1O-1ik",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "이솔"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -25132,7 +25107,7 @@
     "url": "https://www.youtube.com/watch?v=xjRHV1O-1ik",
     "video_id": "xjRHV1O-1ik",
     "date": "2026-09-09",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "이솔",
     "duration": 22,
     "thumbnail_url": "https://i.ytimg.com/vi/xjRHV1O-1ik/hqdefault.jpg",
     "group_live": null,
@@ -40773,7 +40748,7 @@
   {
     "id": "nT2sKZUuJxU",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "이서"
     ],
@@ -40933,13 +40908,8 @@
   {
     "id": "nWINYgEVohg",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "장원영",
-      "레이",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "케이돌프리즘 K-idol Prism",
     "bucket": "Variety",
     "published_at": "2026-03-04T04:27:58Z",
@@ -40949,7 +40919,7 @@
     "url": "https://www.youtube.com/watch?v=nWINYgEVohg",
     "video_id": "nWINYgEVohg",
     "date": "2026-03-04",
-    "member": "가을, 장원영, 레이, 이서",
+    "member": "",
     "duration": 19,
     "thumbnail_url": "https://i.ytimg.com/vi/nWINYgEVohg/hqdefault.jpg",
     "group_live": null,
@@ -45943,7 +45913,7 @@
   {
     "id": "oSxgaLikqw8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -46561,9 +46531,10 @@
   {
     "id": "o_Caa6UjNzI",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "이솔",
+      "수이"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -46574,7 +46545,7 @@
     "url": "https://www.youtube.com/watch?v=o_Caa6UjNzI",
     "video_id": "o_Caa6UjNzI",
     "date": "2026-10-26",
-    "member": "장원영",
+    "member": "이솔, 수이",
     "duration": 23,
     "thumbnail_url": "https://i.ytimg.com/vi/o_Caa6UjNzI/hqdefault.jpg",
     "group_live": null,
@@ -46831,7 +46802,7 @@
   {
     "id": "o_wZ_e4AN-o",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE",
     "members": [
       "장원영"
     ],
@@ -52457,14 +52428,9 @@
   {
     "id": "pUo50062X2M",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "이솔"
     ],
     "category": "걸그룹갤러리",
     "bucket": "Stage",
@@ -52475,7 +52441,7 @@
     "url": "https://www.youtube.com/watch?v=pUo50062X2M",
     "video_id": "pUo50062X2M",
     "date": "2026-05-25",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "이솔",
     "duration": 55,
     "thumbnail_url": "https://i.ytimg.com/vi/pUo50062X2M/hqdefault.jpg",
     "group_live": null,
@@ -55327,10 +55293,8 @@
   {
     "id": "pu_WjoyjPF8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-06T11:45:38Z",
@@ -55340,7 +55304,7 @@
     "url": "https://www.youtube.com/watch?v=pu_WjoyjPF8",
     "video_id": "pu_WjoyjPF8",
     "date": "2026-12-06",
-    "member": "장원영",
+    "member": "",
     "duration": 9,
     "thumbnail_url": "https://i.ytimg.com/vi/pu_WjoyjPF8/hqdefault.jpg",
     "group_live": null,
@@ -56150,10 +56114,8 @@
   {
     "id": "q16w4qKn9UY",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-09-01T12:15:10Z",
@@ -56163,7 +56125,7 @@
     "url": "https://www.youtube.com/watch?v=q16w4qKn9UY",
     "video_id": "q16w4qKn9UY",
     "date": "2026-09-01",
-    "member": "장원영",
+    "member": "",
     "duration": 24,
     "thumbnail_url": "https://i.ytimg.com/vi/q16w4qKn9UY/hqdefault.jpg",
     "group_live": null,
@@ -59781,15 +59743,8 @@
   {
     "id": "qlzARizrhOI",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Luv_yuki",
     "bucket": "MV",
     "published_at": "2026-11-12T08:16:30Z",
@@ -59799,7 +59754,7 @@
     "url": "https://www.youtube.com/watch?v=qlzARizrhOI",
     "video_id": "qlzARizrhOI",
     "date": "2026-11-12",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 49,
     "thumbnail_url": "https://i.ytimg.com/vi/qlzARizrhOI/hqdefault.jpg",
     "group_live": null,
@@ -59915,14 +59870,9 @@
   {
     "id": "qmz4goIuDlk",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "수이"
     ],
     "category": "LuvBe",
     "bucket": "Stage",
@@ -59933,7 +59883,7 @@
     "url": "https://www.youtube.com/watch?v=qmz4goIuDlk",
     "video_id": "qmz4goIuDlk",
     "date": "2026-06-29",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "수이",
     "duration": 59,
     "thumbnail_url": "https://i.ytimg.com/vi/qmz4goIuDlk/hqdefault.jpg",
     "group_live": null,
@@ -60969,15 +60919,8 @@
   {
     "id": "qzm7EU-GgQ0",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-10-15T12:15:20Z",
@@ -60987,7 +60930,7 @@
     "url": "https://www.youtube.com/watch?v=qzm7EU-GgQ0",
     "video_id": "qzm7EU-GgQ0",
     "date": "2026-10-15",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/qzm7EU-GgQ0/hqdefault.jpg",
     "group_live": null,
@@ -68726,15 +68669,8 @@
   {
     "id": "sSuQNnzKXq0",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "7CLOVER",
     "bucket": "Stage",
     "published_at": "2026-11-10T09:16:52Z",
@@ -68744,7 +68680,7 @@
     "url": "https://www.youtube.com/watch?v=sSuQNnzKXq0",
     "video_id": "sSuQNnzKXq0",
     "date": "2026-11-10",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 345,
     "thumbnail_url": "https://i.ytimg.com/vi/sSuQNnzKXq0/hqdefault.jpg",
     "group_live": null,
@@ -68970,10 +68906,8 @@
   {
     "id": "sV_YsI1wxxQ",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-10-19T12:15:36Z",
@@ -68983,7 +68917,7 @@
     "url": "https://www.youtube.com/watch?v=sV_YsI1wxxQ",
     "video_id": "sV_YsI1wxxQ",
     "date": "2026-10-19",
-    "member": "장원영",
+    "member": "",
     "duration": 16,
     "thumbnail_url": "https://i.ytimg.com/vi/sV_YsI1wxxQ/hqdefault.jpg",
     "group_live": null,
@@ -69861,10 +69795,8 @@
   {
     "id": "sehHYetJu6k",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-21T13:19:51Z",
@@ -69874,7 +69806,7 @@
     "url": "https://www.youtube.com/watch?v=sehHYetJu6k",
     "video_id": "sehHYetJu6k",
     "date": "2026-12-21",
-    "member": "장원영",
+    "member": "",
     "duration": 23,
     "thumbnail_url": "https://i.ytimg.com/vi/sehHYetJu6k/hqdefault.jpg",
     "group_live": null,
@@ -75576,9 +75508,9 @@
   {
     "id": "tdqdrG_Zu4A",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "이솔"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -75589,7 +75521,7 @@
     "url": "https://www.youtube.com/watch?v=tdqdrG_Zu4A",
     "video_id": "tdqdrG_Zu4A",
     "date": "2026-11-22",
-    "member": "장원영",
+    "member": "이솔",
     "duration": 12,
     "thumbnail_url": "https://i.ytimg.com/vi/tdqdrG_Zu4A/hqdefault.jpg",
     "group_live": null,
@@ -79159,9 +79091,9 @@
   {
     "id": "uD-xZrcp48M",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "키야"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -79172,7 +79104,7 @@
     "url": "https://www.youtube.com/watch?v=uD-xZrcp48M",
     "video_id": "uD-xZrcp48M",
     "date": "2026-10-30",
-    "member": "장원영",
+    "member": "키야",
     "duration": 10,
     "thumbnail_url": "https://i.ytimg.com/vi/uD-xZrcp48M/hqdefault.jpg",
     "group_live": null,
@@ -86080,15 +86012,8 @@
   {
     "id": "el3SIMqYZG0",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Stage",
     "published_at": "2026-11-15T12:35:19Z",
@@ -86098,7 +86023,7 @@
     "url": "https://www.youtube.com/watch?v=el3SIMqYZG0",
     "video_id": "el3SIMqYZG0",
     "date": "2026-11-15",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 39,
     "thumbnail_url": "https://i.ytimg.com/vi/el3SIMqYZG0/hqdefault.jpg",
     "group_live": null,
@@ -86479,9 +86404,9 @@
   {
     "id": "ensH6NewyY8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "키야"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -86492,7 +86417,7 @@
     "url": "https://www.youtube.com/watch?v=ensH6NewyY8",
     "video_id": "ensH6NewyY8",
     "date": "2026-12-09",
-    "member": "장원영",
+    "member": "키야",
     "duration": 27,
     "thumbnail_url": "https://i.ytimg.com/vi/ensH6NewyY8/hqdefault.jpg",
     "group_live": null,
@@ -89852,10 +89777,8 @@
   {
     "id": "fLZQJGeZIFE",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-29T14:57:00Z",
@@ -89865,7 +89788,7 @@
     "url": "https://www.youtube.com/watch?v=fLZQJGeZIFE",
     "video_id": "fLZQJGeZIFE",
     "date": "2026-12-29",
-    "member": "장원영",
+    "member": "",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/fLZQJGeZIFE/hqdefault.jpg",
     "group_live": null,
@@ -97237,15 +97160,8 @@
   {
     "id": "ga_mOFdWIPo",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-09-26T11:15:21Z",
@@ -97255,7 +97171,7 @@
     "url": "https://www.youtube.com/watch?v=ga_mOFdWIPo",
     "video_id": "ga_mOFdWIPo",
     "date": "2026-09-26",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 39,
     "thumbnail_url": "https://i.ytimg.com/vi/ga_mOFdWIPo/hqdefault.jpg",
     "group_live": null,
@@ -102563,14 +102479,11 @@
   {
     "id": "h_OLTuJFLkE",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "지유",
+      "수이",
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -102581,7 +102494,7 @@
     "url": "https://www.youtube.com/watch?v=h_OLTuJFLkE",
     "video_id": "h_OLTuJFLkE",
     "date": "2026-09-22",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "지유, 수이, 하음",
     "duration": 16,
     "thumbnail_url": "https://i.ytimg.com/vi/h_OLTuJFLkE/hqdefault.jpg",
     "group_live": null,
@@ -103817,15 +103730,8 @@
   {
     "id": "hlNDlALmKqg",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-09-13T11:33:28Z",
@@ -103835,7 +103741,7 @@
     "url": "https://www.youtube.com/watch?v=hlNDlALmKqg",
     "video_id": "hlNDlALmKqg",
     "date": "2026-09-13",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 45,
     "thumbnail_url": "https://i.ytimg.com/vi/hlNDlALmKqg/hqdefault.jpg",
     "group_live": null,
@@ -110581,15 +110487,8 @@
   {
     "id": "j-no0FG3pfU",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-10-03T14:30:06Z",
@@ -110599,7 +110498,7 @@
     "url": "https://www.youtube.com/watch?v=j-no0FG3pfU",
     "video_id": "j-no0FG3pfU",
     "date": "2026-10-03",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 45,
     "thumbnail_url": "https://i.ytimg.com/vi/j-no0FG3pfU/hqdefault.jpg",
     "group_live": null,
@@ -111918,14 +111817,9 @@
   {
     "id": "jGxRS05qJLA",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "키야"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -111936,7 +111830,7 @@
     "url": "https://www.youtube.com/watch?v=jGxRS05qJLA",
     "video_id": "jGxRS05qJLA",
     "date": "2026-09-08",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "키야",
     "duration": 11,
     "thumbnail_url": "https://i.ytimg.com/vi/jGxRS05qJLA/hqdefault.jpg",
     "group_live": null,
@@ -119672,7 +119566,8 @@
     "type": "contents",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "이솔"
     ],
     "category": "아이브모음",
     "bucket": "Variety",
@@ -119683,7 +119578,7 @@
     "url": "https://www.youtube.com/watch?v=kY_dHHHdsp0",
     "video_id": "kY_dHHHdsp0",
     "date": "2026-05-23",
-    "member": "가을",
+    "member": "가을, 이솔",
     "duration": 40,
     "thumbnail_url": "https://i.ytimg.com/vi/kY_dHHHdsp0/hqdefault.jpg",
     "group_live": null,
@@ -123244,14 +123139,9 @@
   {
     "id": "l5SB7CoxS5A",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -123262,7 +123152,7 @@
     "url": "https://www.youtube.com/watch?v=l5SB7CoxS5A",
     "video_id": "l5SB7CoxS5A",
     "date": "2026-09-10",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "하음",
     "duration": 33,
     "thumbnail_url": "https://i.ytimg.com/vi/l5SB7CoxS5A/hqdefault.jpg",
     "group_live": null,
@@ -126591,10 +126481,8 @@
   {
     "id": "leQrK_QogZA",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-30T14:53:54Z",
@@ -126604,7 +126492,7 @@
     "url": "https://www.youtube.com/watch?v=leQrK_QogZA",
     "video_id": "leQrK_QogZA",
     "date": "2026-12-30",
-    "member": "장원영",
+    "member": "",
     "duration": 12,
     "thumbnail_url": "https://i.ytimg.com/vi/leQrK_QogZA/hqdefault.jpg",
     "group_live": null,
@@ -131470,14 +131358,9 @@
   {
     "id": "mZ4xk1MO89Y",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "수이"
     ],
     "category": "shiru",
     "bucket": "Stage",
@@ -131488,7 +131371,7 @@
     "url": "https://www.youtube.com/watch?v=mZ4xk1MO89Y",
     "video_id": "mZ4xk1MO89Y",
     "date": "2026-09-24",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "수이",
     "duration": 9,
     "thumbnail_url": "https://i.ytimg.com/vi/mZ4xk1MO89Y/hqdefault.jpg",
     "group_live": null,
@@ -132964,7 +132847,7 @@
   {
     "id": "msDPj0LCTTU",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE",
     "members": [
       "장원영"
     ],
@@ -133433,15 +133316,8 @@
   {
     "id": "WnHqhKJSL3A",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "FMV MAKER",
     "bucket": "MV",
     "published_at": "2026-10-29T14:00:26Z",
@@ -133451,7 +133327,7 @@
     "url": "https://www.youtube.com/watch?v=WnHqhKJSL3A",
     "video_id": "WnHqhKJSL3A",
     "date": "2026-10-29",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 24,
     "thumbnail_url": "https://i.ytimg.com/vi/WnHqhKJSL3A/hqdefault.jpg",
     "group_live": null,
@@ -138171,15 +138047,8 @@
   {
     "id": "Xijhm_ZtWwk",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-09-07T11:45:20Z",
@@ -138189,7 +138058,7 @@
     "url": "https://www.youtube.com/watch?v=Xijhm_ZtWwk",
     "video_id": "Xijhm_ZtWwk",
     "date": "2026-09-07",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 46,
     "thumbnail_url": "https://i.ytimg.com/vi/Xijhm_ZtWwk/hqdefault.jpg",
     "group_live": null,
@@ -151699,10 +151568,8 @@
   {
     "id": "_5yWjZrcZcI",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-22T14:40:38Z",
@@ -151712,7 +151579,7 @@
     "url": "https://www.youtube.com/watch?v=_5yWjZrcZcI",
     "video_id": "_5yWjZrcZcI",
     "date": "2026-12-22",
-    "member": "장원영",
+    "member": "",
     "duration": 23,
     "thumbnail_url": "https://i.ytimg.com/vi/_5yWjZrcZcI/hqdefault.jpg",
     "group_live": null,
@@ -153542,14 +153409,9 @@
   {
     "id": "_NEd77QWGcE",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -153560,7 +153422,7 @@
     "url": "https://www.youtube.com/watch?v=_NEd77QWGcE",
     "video_id": "_NEd77QWGcE",
     "date": "2026-09-25",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "하음",
     "duration": 32,
     "thumbnail_url": "https://i.ytimg.com/vi/_NEd77QWGcE/hqdefault.jpg",
     "group_live": null,
@@ -155610,7 +155472,7 @@
   {
     "id": "_f6-hnZ4CIg",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -156070,15 +155932,8 @@
   {
     "id": "_lgWMGcRVX4",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-09-19T10:18:15Z",
@@ -156088,7 +155943,7 @@
     "url": "https://www.youtube.com/watch?v=_lgWMGcRVX4",
     "video_id": "_lgWMGcRVX4",
     "date": "2026-09-19",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 20,
     "thumbnail_url": "https://i.ytimg.com/vi/_lgWMGcRVX4/hqdefault.jpg",
     "group_live": null,
@@ -165340,7 +165195,8 @@
     "type": "contents",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "이솔"
     ],
     "category": "아이브아카이브",
     "bucket": "Variety",
@@ -165351,7 +165207,7 @@
     "url": "https://www.youtube.com/watch?v=bOpcxI9FCxk",
     "video_id": "bOpcxI9FCxk",
     "date": "2026-08-12",
-    "member": "가을",
+    "member": "가을, 이솔",
     "duration": 25,
     "thumbnail_url": "https://i.ytimg.com/vi/bOpcxI9FCxk/hqdefault.jpg",
     "group_live": null,
@@ -169310,11 +169166,8 @@
   {
     "id": "cFbCOTht_QY",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "레이"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "아이브리브",
     "bucket": "Variety",
     "published_at": "2026-11-12T04:00:38Z",
@@ -169324,7 +169177,7 @@
     "url": "https://www.youtube.com/watch?v=cFbCOTht_QY",
     "video_id": "cFbCOTht_QY",
     "date": "2026-11-12",
-    "member": "가을, 레이",
+    "member": "",
     "duration": 38,
     "thumbnail_url": "https://i.ytimg.com/vi/cFbCOTht_QY/hqdefault.jpg",
     "group_live": null,
@@ -169966,10 +169819,8 @@
   {
     "id": "cNuBE9TJfJM",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-05-16T15:45:04Z",
@@ -169979,7 +169830,7 @@
     "url": "https://www.youtube.com/watch?v=cNuBE9TJfJM",
     "video_id": "cNuBE9TJfJM",
     "date": "2026-05-17",
-    "member": "장원영",
+    "member": "",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/cNuBE9TJfJM/hqdefault.jpg",
     "group_live": null,
@@ -176998,7 +176849,7 @@
   {
     "id": "dl4tEx7_t-8",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -179461,15 +179312,8 @@
   {
     "id": "eGkZ2Xtu2nw",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "ZCAM",
     "bucket": "Stage",
     "published_at": "2025-12-20T14:40:40Z",
@@ -179479,7 +179323,7 @@
     "url": "https://www.youtube.com/watch?v=eGkZ2Xtu2nw",
     "video_id": "eGkZ2Xtu2nw",
     "date": "2025-12-20",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 371,
     "thumbnail_url": "https://i.ytimg.com/vi/eGkZ2Xtu2nw/hqdefault.jpg",
     "group_live": null,
@@ -186532,15 +186376,8 @@
   {
     "id": "P_3id7Vukx8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-10-07T12:15:16Z",
@@ -186550,7 +186387,7 @@
     "url": "https://www.youtube.com/watch?v=P_3id7Vukx8",
     "video_id": "P_3id7Vukx8",
     "date": "2026-10-07",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/P_3id7Vukx8/hqdefault.jpg",
     "group_live": null,
@@ -187258,15 +187095,8 @@
   {
     "id": "PgETPDFTJq0",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "길몽 GILMONG",
     "bucket": "Stage",
     "published_at": "2026-12-17T09:49:17Z",
@@ -187276,7 +187106,7 @@
     "url": "https://www.youtube.com/watch?v=PgETPDFTJq0",
     "video_id": "PgETPDFTJq0",
     "date": "2026-12-17",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 48,
     "thumbnail_url": "https://i.ytimg.com/vi/PgETPDFTJq0/hqdefault.jpg",
     "group_live": null,
@@ -195275,9 +195105,9 @@
   {
     "id": "R7Zylrdcjf8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -195288,7 +195118,7 @@
     "url": "https://www.youtube.com/watch?v=R7Zylrdcjf8",
     "video_id": "R7Zylrdcjf8",
     "date": "2026-10-22",
-    "member": "장원영",
+    "member": "하음",
     "duration": 17,
     "thumbnail_url": "https://i.ytimg.com/vi/R7Zylrdcjf8/hqdefault.jpg",
     "group_live": null,
@@ -206094,9 +205924,9 @@
   {
     "id": "T1OCg_mEX7M",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "이솔"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -206107,7 +205937,7 @@
     "url": "https://www.youtube.com/watch?v=T1OCg_mEX7M",
     "video_id": "T1OCg_mEX7M",
     "date": "2026-12-19",
-    "member": "장원영",
+    "member": "이솔",
     "duration": 24,
     "thumbnail_url": "https://i.ytimg.com/vi/T1OCg_mEX7M/hqdefault.jpg",
     "group_live": null,
@@ -207960,10 +207790,8 @@
   {
     "id": "TPVNyJ7kM2g",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-03T12:00:14Z",
@@ -207973,7 +207801,7 @@
     "url": "https://www.youtube.com/watch?v=TPVNyJ7kM2g",
     "video_id": "TPVNyJ7kM2g",
     "date": "2026-11-03",
-    "member": "장원영",
+    "member": "",
     "duration": 35,
     "thumbnail_url": "https://i.ytimg.com/vi/TPVNyJ7kM2g/hqdefault.jpg",
     "group_live": null,
@@ -209291,10 +209119,8 @@
   {
     "id": "TeI5a8EeQqY",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-10T12:00:37Z",
@@ -209304,7 +209130,7 @@
     "url": "https://www.youtube.com/watch?v=TeI5a8EeQqY",
     "video_id": "TeI5a8EeQqY",
     "date": "2026-11-10",
-    "member": "장원영",
+    "member": "",
     "duration": 31,
     "thumbnail_url": "https://i.ytimg.com/vi/TeI5a8EeQqY/hqdefault.jpg",
     "group_live": null,
@@ -225180,14 +225006,9 @@
   {
     "id": "WFFQK2mf8rI",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "키야"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -225198,7 +225019,7 @@
     "url": "https://www.youtube.com/watch?v=WFFQK2mf8rI",
     "video_id": "WFFQK2mf8rI",
     "date": "2026-09-15",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "키야",
     "duration": 10,
     "thumbnail_url": "https://i.ytimg.com/vi/WFFQK2mf8rI/hqdefault.jpg",
     "group_live": null,
@@ -225626,15 +225447,8 @@
   {
     "id": "WH6xtpcMErs",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Asia-TV K-POP Live [Vod]",
     "bucket": "Stage",
     "published_at": "2026-02-13T16:43:46Z",
@@ -225644,7 +225458,7 @@
     "url": "https://www.youtube.com/watch?v=WH6xtpcMErs",
     "video_id": "WH6xtpcMErs",
     "date": "2026-02-14",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/WH6xtpcMErs/hqdefault.jpg",
     "group_live": null,
@@ -226095,10 +225909,8 @@
   {
     "id": "WLd0xHD9KQE",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-11T12:00:32Z",
@@ -226108,7 +225920,7 @@
     "url": "https://www.youtube.com/watch?v=WLd0xHD9KQE",
     "video_id": "WLd0xHD9KQE",
     "date": "2026-11-11",
-    "member": "장원영",
+    "member": "",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/WLd0xHD9KQE/hqdefault.jpg",
     "group_live": null,
@@ -227678,15 +227490,8 @@
   {
     "id": "W_W0Ub4KXQE",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "길몽 GILMONG",
     "bucket": "Stage",
     "published_at": "2026-11-15T17:25:32Z",
@@ -227696,7 +227501,7 @@
     "url": "https://www.youtube.com/watch?v=W_W0Ub4KXQE",
     "video_id": "W_W0Ub4KXQE",
     "date": "2026-11-16",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 806,
     "thumbnail_url": "https://i.ytimg.com/vi/W_W0Ub4KXQE/hqdefault.jpg",
     "group_live": null,
@@ -235079,9 +234884,9 @@
   {
     "id": "GsWIVTZ9v9s",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -235092,7 +234897,7 @@
     "url": "https://www.youtube.com/watch?v=GsWIVTZ9v9s",
     "video_id": "GsWIVTZ9v9s",
     "date": "2026-11-14",
-    "member": "장원영",
+    "member": "하음",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/GsWIVTZ9v9s/hqdefault.jpg",
     "group_live": null,
@@ -243473,7 +243278,7 @@
   {
     "id": "IDyMNeiSX-E",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -245189,10 +244994,8 @@
   {
     "id": "IWXbMQiaNnE",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-21T12:00:32Z",
@@ -245202,7 +245005,7 @@
     "url": "https://www.youtube.com/watch?v=IWXbMQiaNnE",
     "video_id": "IWXbMQiaNnE",
     "date": "2026-11-21",
-    "member": "장원영",
+    "member": "",
     "duration": 8,
     "thumbnail_url": "https://i.ytimg.com/vi/IWXbMQiaNnE/hqdefault.jpg",
     "group_live": null,
@@ -254997,9 +254800,9 @@
   {
     "id": "KMTv1qwENxs",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "이솔"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -255010,7 +254813,7 @@
     "url": "https://www.youtube.com/watch?v=KMTv1qwENxs",
     "video_id": "KMTv1qwENxs",
     "date": "2026-12-16",
-    "member": "장원영",
+    "member": "이솔",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/KMTv1qwENxs/hqdefault.jpg",
     "group_live": null,
@@ -260756,7 +260559,8 @@
     "type": "contents",
     "group": "IVE, KiiiKiii",
     "members": [
-      "장원영"
+      "장원영",
+      "이솔"
     ],
     "category": "K-POP 날것이 좋아",
     "bucket": "Stage",
@@ -260767,7 +260571,7 @@
     "url": "https://www.youtube.com/watch?v=LQUx75Vha4g",
     "video_id": "LQUx75Vha4g",
     "date": "2026-11-18",
-    "member": "장원영",
+    "member": "장원영, 이솔",
     "duration": 17,
     "thumbnail_url": "https://i.ytimg.com/vi/LQUx75Vha4g/hqdefault.jpg",
     "group_live": null,
@@ -260887,15 +260691,8 @@
   {
     "id": "LQxhEsT0KXE",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "길몽 GILMONG",
     "bucket": "Stage",
     "published_at": "2026-11-21T09:36:51Z",
@@ -260905,7 +260702,7 @@
     "url": "https://www.youtube.com/watch?v=LQxhEsT0KXE",
     "video_id": "LQxhEsT0KXE",
     "date": "2026-11-21",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 44,
     "thumbnail_url": "https://i.ytimg.com/vi/LQxhEsT0KXE/hqdefault.jpg",
     "group_live": null,
@@ -262043,7 +261840,7 @@
   {
     "id": "LcUn2w3611E",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -266602,15 +266399,8 @@
   {
     "id": "MR6QMRPBCgY",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "팝트포밍 poptforming",
     "bucket": "Stage",
     "published_at": "2026-11-17T14:30:34Z",
@@ -266620,7 +266410,7 @@
     "url": "https://www.youtube.com/watch?v=MR6QMRPBCgY",
     "video_id": "MR6QMRPBCgY",
     "date": "2026-11-17",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 182,
     "thumbnail_url": "https://i.ytimg.com/vi/MR6QMRPBCgY/hqdefault.jpg",
     "group_live": null,
@@ -269959,10 +269749,8 @@
   {
     "id": "MzeETaXXn3M",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-07-15T08:17:53Z",
@@ -269972,7 +269760,7 @@
     "url": "https://www.youtube.com/watch?v=MzeETaXXn3M",
     "video_id": "MzeETaXXn3M",
     "date": "2026-07-15",
-    "member": "장원영",
+    "member": "",
     "duration": 10,
     "thumbnail_url": "https://i.ytimg.com/vi/MzeETaXXn3M/hqdefault.jpg",
     "group_live": null,
@@ -270950,14 +270738,9 @@
   {
     "id": "NB43dnq-L0g",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "수이"
     ],
     "category": "LuvBe",
     "bucket": "Stage",
@@ -270968,7 +270751,7 @@
     "url": "https://www.youtube.com/watch?v=NB43dnq-L0g",
     "video_id": "NB43dnq-L0g",
     "date": "2026-05-17",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "수이",
     "duration": 396,
     "thumbnail_url": "https://i.ytimg.com/vi/NB43dnq-L0g/hqdefault.jpg",
     "group_live": null,
@@ -276216,7 +275999,7 @@
   {
     "id": "ODeu0d_KAdI",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "장원영"
     ],
@@ -276278,15 +276061,8 @@
   {
     "id": "OE8-PP0T9mc",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "길몽 GILMONG",
     "bucket": "Stage",
     "published_at": "2026-11-15T16:03:40Z",
@@ -276296,7 +276072,7 @@
     "url": "https://www.youtube.com/watch?v=OE8-PP0T9mc",
     "video_id": "OE8-PP0T9mc",
     "date": "2026-11-16",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 323,
     "thumbnail_url": "https://i.ytimg.com/vi/OE8-PP0T9mc/hqdefault.jpg",
     "group_live": null,
@@ -280281,14 +280057,9 @@
   {
     "id": "7pRS4hvFdro",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -280299,7 +280070,7 @@
     "url": "https://www.youtube.com/watch?v=7pRS4hvFdro",
     "video_id": "7pRS4hvFdro",
     "date": "2026-09-12",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "하음",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/7pRS4hvFdro/hqdefault.jpg",
     "group_live": null,
@@ -291784,10 +291555,8 @@
   {
     "id": "9ncaPK_Kq6w",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-17T12:00:27Z",
@@ -291797,7 +291566,7 @@
     "url": "https://www.youtube.com/watch?v=9ncaPK_Kq6w",
     "video_id": "9ncaPK_Kq6w",
     "date": "2026-11-17",
-    "member": "장원영",
+    "member": "",
     "duration": 44,
     "thumbnail_url": "https://i.ytimg.com/vi/9ncaPK_Kq6w/hqdefault.jpg",
     "group_live": null,
@@ -292384,15 +292153,8 @@
   {
     "id": "9rjx0cTzjls",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Luv_yuki",
     "bucket": "MV",
     "published_at": "2026-11-02T19:10:15Z",
@@ -292402,7 +292164,7 @@
     "url": "https://www.youtube.com/watch?v=9rjx0cTzjls",
     "video_id": "9rjx0cTzjls",
     "date": "2026-11-03",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 52,
     "thumbnail_url": "https://i.ytimg.com/vi/9rjx0cTzjls/hqdefault.jpg",
     "group_live": null,
@@ -302469,7 +302231,7 @@
   {
     "id": "Bbx56kxMquI",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "장원영"
     ],
@@ -303334,9 +303096,11 @@
   {
     "id": "BnEnnmx6Tbw",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "장원영"
+      "장원영",
+      "수이",
+      "하음"
     ],
     "category": "아이브시절",
     "bucket": "Variety",
@@ -303347,7 +303111,7 @@
     "url": "https://www.youtube.com/watch?v=BnEnnmx6Tbw",
     "video_id": "BnEnnmx6Tbw",
     "date": "2025-11-20",
-    "member": "장원영",
+    "member": "장원영, 수이, 하음",
     "duration": 23,
     "thumbnail_url": "https://i.ytimg.com/vi/BnEnnmx6Tbw/hqdefault.jpg",
     "group_live": null,
@@ -305165,15 +304929,8 @@
   {
     "id": "C7dHlaiNKOQ",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "길몽 GILMONG",
     "bucket": "Stage",
     "published_at": "2026-11-16T02:46:24Z",
@@ -305183,7 +304940,7 @@
     "url": "https://www.youtube.com/watch?v=C7dHlaiNKOQ",
     "video_id": "C7dHlaiNKOQ",
     "date": "2026-11-16",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 991,
     "thumbnail_url": "https://i.ytimg.com/vi/C7dHlaiNKOQ/hqdefault.jpg",
     "group_live": null,
@@ -310875,14 +310632,9 @@
   {
     "id": "D9nSk0Z8eKc",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "이솔"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -310893,7 +310645,7 @@
     "url": "https://www.youtube.com/watch?v=D9nSk0Z8eKc",
     "video_id": "D9nSk0Z8eKc",
     "date": "2026-09-18",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "이솔",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/D9nSk0Z8eKc/hqdefault.jpg",
     "group_live": null,
@@ -314360,15 +314112,8 @@
   {
     "id": "Dr9gLeMFuHM",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "ZCAM",
     "bucket": "Stage",
     "published_at": "2026-05-16T14:57:49Z",
@@ -314378,7 +314123,7 @@
     "url": "https://www.youtube.com/watch?v=Dr9gLeMFuHM",
     "video_id": "Dr9gLeMFuHM",
     "date": "2026-05-16",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 197,
     "thumbnail_url": "https://i.ytimg.com/vi/Dr9gLeMFuHM/hqdefault.jpg",
     "group_live": null,
@@ -314570,9 +314315,10 @@
   {
     "id": "DuW_lq9FTqs",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "장원영"
+      "장원영",
+      "하음"
     ],
     "category": "아이브시절",
     "bucket": "Variety",
@@ -314583,7 +314329,7 @@
     "url": "https://www.youtube.com/watch?v=DuW_lq9FTqs",
     "video_id": "DuW_lq9FTqs",
     "date": "2025-11-20",
-    "member": "장원영",
+    "member": "장원영, 하음",
     "duration": 7,
     "thumbnail_url": "https://i.ytimg.com/vi/DuW_lq9FTqs/hqdefault.jpg",
     "group_live": null,
@@ -319815,15 +319561,8 @@
   {
     "id": "EmRMpRsC2D8",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "언제나리즈",
     "bucket": "Variety",
     "published_at": "2026-03-15T11:00:32Z",
@@ -319833,7 +319572,7 @@
     "url": "https://www.youtube.com/watch?v=EmRMpRsC2D8",
     "video_id": "EmRMpRsC2D8",
     "date": "2026-03-15",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 17,
     "thumbnail_url": "https://i.ytimg.com/vi/EmRMpRsC2D8/hqdefault.jpg",
     "group_live": null,
@@ -319891,10 +319630,8 @@
   {
     "id": "EnTt3eslBtI",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-01T12:15:00Z",
@@ -319904,7 +319641,7 @@
     "url": "https://www.youtube.com/watch?v=EnTt3eslBtI",
     "video_id": "EnTt3eslBtI",
     "date": "2026-11-01",
-    "member": "장원영",
+    "member": "",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/EnTt3eslBtI/hqdefault.jpg",
     "group_live": null,
@@ -321683,9 +321420,10 @@
   {
     "id": "F33eHi-r4fI",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "리즈"
+      "리즈",
+      "지유"
     ],
     "category": "케이돌프리즘 K-idol Prism",
     "bucket": "Variety",
@@ -321696,7 +321434,7 @@
     "url": "https://www.youtube.com/watch?v=F33eHi-r4fI",
     "video_id": "F33eHi-r4fI",
     "date": "2026-09-26",
-    "member": "리즈",
+    "member": "리즈, 지유",
     "duration": 21,
     "thumbnail_url": "https://i.ytimg.com/vi/F33eHi-r4fI/hqdefault.jpg",
     "group_live": null,
@@ -326535,15 +326273,8 @@
   {
     "id": "-BYafRMnGXY",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "달고나CAM",
     "bucket": "Stage",
     "published_at": "2025-12-20T17:26:32Z",
@@ -326553,7 +326284,7 @@
     "url": "https://www.youtube.com/watch?v=-BYafRMnGXY",
     "video_id": "-BYafRMnGXY",
     "date": "2025-12-21",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 388,
     "thumbnail_url": "https://i.ytimg.com/vi/-BYafRMnGXY/hqdefault.jpg",
     "group_live": null,
@@ -331362,14 +331093,9 @@
   {
     "id": "0-BmXi__mrw",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "키야"
     ],
     "category": "shiru",
     "bucket": "Original Contents",
@@ -331380,7 +331106,7 @@
     "url": "https://www.youtube.com/watch?v=0-BmXi__mrw",
     "video_id": "0-BmXi__mrw",
     "date": "2026-10-04",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "키야",
     "duration": 10,
     "thumbnail_url": "https://i.ytimg.com/vi/0-BmXi__mrw/hqdefault.jpg",
     "group_live": null,
@@ -332825,7 +332551,7 @@
   {
     "id": "09w-jxloBk4",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -334222,7 +333948,7 @@
   {
     "id": "0QFgS1fAzM0",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -344901,15 +344627,8 @@
   {
     "id": "2KvHbCSIB4c",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "ZCAM",
     "bucket": "Stage",
     "published_at": "2026-11-15T13:49:15Z",
@@ -344919,7 +344638,7 @@
     "url": "https://www.youtube.com/watch?v=2KvHbCSIB4c",
     "video_id": "2KvHbCSIB4c",
     "date": "2026-11-15",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 432,
     "thumbnail_url": "https://i.ytimg.com/vi/2KvHbCSIB4c/hqdefault.jpg",
     "group_live": null,
@@ -347423,9 +347142,9 @@
   {
     "id": "2maO3oYl-7c",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "장원영"
+      "수이"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -347436,7 +347155,7 @@
     "url": "https://www.youtube.com/watch?v=2maO3oYl-7c",
     "video_id": "2maO3oYl-7c",
     "date": "2026-11-19",
-    "member": "장원영",
+    "member": "수이",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/2maO3oYl-7c/hqdefault.jpg",
     "group_live": null,
@@ -348649,10 +348368,8 @@
   {
     "id": "2x-wiNKdGtA",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-01T12:00:18Z",
@@ -348662,7 +348379,7 @@
     "url": "https://www.youtube.com/watch?v=2x-wiNKdGtA",
     "video_id": "2x-wiNKdGtA",
     "date": "2026-12-01",
-    "member": "장원영",
+    "member": "",
     "duration": 54,
     "thumbnail_url": "https://i.ytimg.com/vi/2x-wiNKdGtA/hqdefault.jpg",
     "group_live": null,
@@ -360885,14 +360602,10 @@
   {
     "id": "50k69oVcHlk",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "지유",
+      "하음"
     ],
     "category": "shiru",
     "bucket": "Variety",
@@ -360903,7 +360616,7 @@
     "url": "https://www.youtube.com/watch?v=50k69oVcHlk",
     "video_id": "50k69oVcHlk",
     "date": "2026-09-27",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "지유, 하음",
     "duration": 20,
     "thumbnail_url": "https://i.ytimg.com/vi/50k69oVcHlk/hqdefault.jpg",
     "group_live": null,
@@ -361281,7 +360994,7 @@
   {
     "id": "51yLld1ywqQ",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -361735,14 +361448,9 @@
   {
     "id": "57kUQvapKI4",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
+      "하음"
     ],
     "category": "ZCAM",
     "bucket": "Stage",
@@ -361753,7 +361461,7 @@
     "url": "https://www.youtube.com/watch?v=57kUQvapKI4",
     "video_id": "57kUQvapKI4",
     "date": "2026-05-17",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "하음",
     "duration": 22,
     "thumbnail_url": "https://i.ytimg.com/vi/57kUQvapKI4/hqdefault.jpg",
     "group_live": null,
@@ -362340,10 +362048,8 @@
   {
     "id": "5DlIxsey8G8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-07-21T11:37:49Z",
@@ -362353,7 +362059,7 @@
     "url": "https://www.youtube.com/watch?v=5DlIxsey8G8",
     "video_id": "5DlIxsey8G8",
     "date": "2026-07-21",
-    "member": "장원영",
+    "member": "",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/5DlIxsey8G8/hqdefault.jpg",
     "group_live": null,
@@ -362962,10 +362668,8 @@
   {
     "id": "5HdajEjcD9Q",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-11-05T12:00:25Z",
@@ -362975,7 +362679,7 @@
     "url": "https://www.youtube.com/watch?v=5HdajEjcD9Q",
     "video_id": "5HdajEjcD9Q",
     "date": "2026-11-05",
-    "member": "장원영",
+    "member": "",
     "duration": 19,
     "thumbnail_url": "https://i.ytimg.com/vi/5HdajEjcD9Q/hqdefault.jpg",
     "group_live": null,
@@ -366183,10 +365887,8 @@
   {
     "id": "5kk2J5cs11A",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-11T14:23:18Z",
@@ -366196,7 +365898,7 @@
     "url": "https://www.youtube.com/watch?v=5kk2J5cs11A",
     "video_id": "5kk2J5cs11A",
     "date": "2026-12-11",
-    "member": "장원영",
+    "member": "",
     "duration": 43,
     "thumbnail_url": "https://i.ytimg.com/vi/5kk2J5cs11A/hqdefault.jpg",
     "group_live": null,
@@ -371581,7 +371283,7 @@
   {
     "id": "6gUsktMV3ow",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "리즈"
     ],
@@ -371658,15 +371360,8 @@
   {
     "id": "6hOErFpZFQs",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-10-10T12:15:26Z",
@@ -371676,7 +371371,7 @@
     "url": "https://www.youtube.com/watch?v=6hOErFpZFQs",
     "video_id": "6hOErFpZFQs",
     "date": "2026-10-10",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 43,
     "thumbnail_url": "https://i.ytimg.com/vi/6hOErFpZFQs/hqdefault.jpg",
     "group_live": null,
@@ -373200,15 +372895,8 @@
   {
     "id": "6wEINo3dZvk",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "ZCAM",
     "bucket": "Stage",
     "published_at": "2026-11-21T11:37:31Z",
@@ -373218,7 +372906,7 @@
     "url": "https://www.youtube.com/watch?v=6wEINo3dZvk",
     "video_id": "6wEINo3dZvk",
     "date": "2026-11-21",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 32,
     "thumbnail_url": "https://i.ytimg.com/vi/6wEINo3dZvk/hqdefault.jpg",
     "group_live": null,
@@ -373971,10 +373659,8 @@
   {
     "id": "73SNRMzGr68",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-07T14:34:10Z",
@@ -373984,7 +373670,7 @@
     "url": "https://www.youtube.com/watch?v=73SNRMzGr68",
     "video_id": "73SNRMzGr68",
     "date": "2026-12-07",
-    "member": "장원영",
+    "member": "",
     "duration": 12,
     "thumbnail_url": "https://i.ytimg.com/vi/73SNRMzGr68/hqdefault.jpg",
     "group_live": null,
@@ -385453,7 +385139,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "하음"
     ],
     "category": "KiiiKiiiD",
     "bucket": "Variety",
@@ -385464,7 +385151,7 @@
     "url": "https://www.youtube.com/shorts/zV7U397Zr7Y",
     "video_id": "zV7U397Zr7Y",
     "date": "2026-09-17",
-    "member": "레이",
+    "member": "레이, 하음",
     "duration": 19,
     "thumbnail_url": "https://i.ytimg.com/vi/zV7U397Zr7Y/hqdefault.jpg",
     "group_live": null,
@@ -386867,7 +386554,7 @@
   {
     "id": "gNqmBM5GpU4",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "레이"
     ],
@@ -396100,7 +395787,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "수이"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -396111,7 +395799,7 @@
     "url": "https://www.youtube.com/shorts/l1_DESGvnS8",
     "video_id": "l1_DESGvnS8",
     "date": "2026-03-10",
-    "member": "가을",
+    "member": "가을, 수이",
     "duration": 23,
     "thumbnail_url": "https://i.ytimg.com/vi/l1_DESGvnS8/hqdefault.jpg",
     "group_live": null,
@@ -396664,7 +396352,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "하음"
     ],
     "category": "따라해볼레이",
     "bucket": "Original Contents",
@@ -396675,7 +396364,7 @@
     "url": "https://www.youtube.com/shorts/lHh_WwSgEF0",
     "video_id": "lHh_WwSgEF0",
     "date": "2025-10-31",
-    "member": "레이",
+    "member": "레이, 하음",
     "duration": 50,
     "thumbnail_url": "https://i.ytimg.com/vi/lHh_WwSgEF0/hqdefault.jpg",
     "group_live": null,
@@ -396907,7 +396596,10 @@
     "id": "lPy9VvBRmzI",
     "type": "shorts",
     "group": "IVE, KiiiKiii",
-    "members": [],
+    "members": [
+      "가을",
+      "이솔"
+    ],
     "category": "가을의 온도",
     "bucket": "Original Contents",
     "published_at": "2026-05-20T08:00:16Z",
@@ -396917,7 +396609,7 @@
     "url": "https://www.youtube.com/shorts/lPy9VvBRmzI",
     "video_id": "lPy9VvBRmzI",
     "date": "2026-05-20",
-    "member": null,
+    "member": "가을, 이솔",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/lPy9VvBRmzI/hqdefault.jpg",
     "group_live": null,
@@ -397803,10 +397495,9 @@
   {
     "id": "lopYcvUEGS4",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
+    "group": "KiiiKiii",
     "members": [
-      "가을",
-      "레이"
+      "이솔"
     ],
     "category": "VOGUE KOREA",
     "bucket": "Variety",
@@ -397817,7 +397508,7 @@
     "url": "https://www.youtube.com/watch?v=lopYcvUEGS4",
     "video_id": "lopYcvUEGS4",
     "date": "2026-04-21",
-    "member": "가을, 레이",
+    "member": "이솔",
     "duration": 628,
     "thumbnail_url": "https://i.ytimg.com/vi/lopYcvUEGS4/hqdefault.jpg",
     "group_live": null,
@@ -400838,9 +400529,11 @@
   {
     "id": "nEfhpVqS3EQ",
     "type": "shorts",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "지유",
+      "하음"
     ],
     "category": "KiiiKiiiD",
     "bucket": "Variety",
@@ -400851,7 +400544,7 @@
     "url": "https://www.youtube.com/shorts/nEfhpVqS3EQ",
     "video_id": "nEfhpVqS3EQ",
     "date": "2026-08-28",
-    "member": "레이",
+    "member": "레이, 지유, 하음",
     "duration": 20,
     "thumbnail_url": "https://i.ytimg.com/vi/nEfhpVqS3EQ/hqdefault.jpg",
     "group_live": null,
@@ -406223,7 +405916,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "이서"
+      "이서",
+      "지유"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -406234,7 +405928,7 @@
     "url": "https://www.youtube.com/shorts/pitlbafGdvU",
     "video_id": "pitlbafGdvU",
     "date": "2026-01-22",
-    "member": "이서",
+    "member": "이서, 지유",
     "duration": 20,
     "thumbnail_url": "https://i.ytimg.com/vi/pitlbafGdvU/hqdefault.jpg",
     "group_live": null,
@@ -406409,7 +406103,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "이솔"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -406420,7 +406115,7 @@
     "url": "https://www.youtube.com/shorts/poTf0eVGeXE",
     "video_id": "poTf0eVGeXE",
     "date": "2026-03-09",
-    "member": "레이",
+    "member": "레이, 이솔",
     "duration": 21,
     "thumbnail_url": "https://i.ytimg.com/vi/poTf0eVGeXE/hqdefault.jpg",
     "group_live": null,
@@ -412817,15 +412512,8 @@
   {
     "id": "sb9FAG-DMLQ",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Golden Disc",
     "bucket": "Stage",
     "published_at": "2025-12-24T09:05:14Z",
@@ -412835,7 +412523,7 @@
     "url": "https://www.youtube.com/watch?v=sb9FAG-DMLQ",
     "video_id": "sb9FAG-DMLQ",
     "date": "2025-12-24",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 52,
     "thumbnail_url": "https://i.ytimg.com/vi/sb9FAG-DMLQ/hqdefault.jpg",
     "group_live": null,
@@ -424527,9 +424215,10 @@
   {
     "id": "ViDa4HcdOi0",
     "type": "shorts",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "하음"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -424540,7 +424229,7 @@
     "url": "https://www.youtube.com/shorts/ViDa4HcdOi0",
     "video_id": "ViDa4HcdOi0",
     "date": "2025-03-18",
-    "member": "레이",
+    "member": "레이, 하음",
     "duration": 33,
     "thumbnail_url": "https://i.ytimg.com/vi/ViDa4HcdOi0/hqdefault.jpg",
     "group_live": null,
@@ -425439,7 +425128,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "안유진"
+      "안유진",
+      "키야"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -425450,7 +425140,7 @@
     "url": "https://www.youtube.com/shorts/W78DPC-uwG8",
     "video_id": "W78DPC-uwG8",
     "date": "2026-02-15",
-    "member": "안유진",
+    "member": "안유진, 키야",
     "duration": 17,
     "thumbnail_url": "https://i.ytimg.com/vi/W78DPC-uwG8/hqdefault.jpg",
     "group_live": null,
@@ -429428,15 +429118,8 @@
   {
     "id": "Y2Acs-_uKo8",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
     "published_at": "2025-08-31T03:00:38Z",
@@ -429446,7 +429129,7 @@
     "url": "https://www.youtube.com/shorts/Y2Acs-_uKo8",
     "video_id": "Y2Acs-_uKo8",
     "date": "2025-08-31",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 58,
     "thumbnail_url": "https://i.ytimg.com/vi/Y2Acs-_uKo8/hqdefault.jpg",
     "group_live": null,
@@ -437061,7 +436744,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "수이"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -437072,7 +436756,7 @@
     "url": "https://www.youtube.com/shorts/aWkEJ5_EhtI",
     "video_id": "aWkEJ5_EhtI",
     "date": "2026-03-10",
-    "member": "가을",
+    "member": "가을, 수이",
     "duration": 40,
     "thumbnail_url": "https://i.ytimg.com/vi/aWkEJ5_EhtI/hqdefault.jpg",
     "group_live": null,
@@ -458907,7 +458591,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "하음"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -458918,7 +458603,7 @@
     "url": "https://www.youtube.com/shorts/HhrLvaGMGF0",
     "video_id": "HhrLvaGMGF0",
     "date": "2026-02-28",
-    "member": "레이",
+    "member": "레이, 하음",
     "duration": 21,
     "thumbnail_url": "https://i.ytimg.com/vi/HhrLvaGMGF0/hqdefault.jpg",
     "group_live": null,
@@ -460750,7 +460435,7 @@
   {
     "id": "IhYo5PC9ocw",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "이서"
     ],
@@ -463678,7 +463363,8 @@
     "type": "contents",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "이솔"
     ],
     "category": "가을의 온도",
     "bucket": "Original Contents",
@@ -463689,7 +463375,7 @@
     "url": "https://www.youtube.com/watch?v=KOc-7BTOdL0",
     "video_id": "KOc-7BTOdL0",
     "date": "2026-05-20",
-    "member": "가을",
+    "member": "가을, 이솔",
     "duration": 1947,
     "thumbnail_url": "https://i.ytimg.com/vi/KOc-7BTOdL0/hqdefault.jpg",
     "group_live": null,
@@ -464386,9 +464072,11 @@
   {
     "id": "Kma_-Lhp6E8",
     "type": "shorts",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE, KiiiKiii",
     "members": [
-      "이서"
+      "이서",
+      "수이",
+      "키야"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -464399,7 +464087,7 @@
     "url": "https://www.youtube.com/shorts/Kma_-Lhp6E8",
     "video_id": "Kma_-Lhp6E8",
     "date": "2025-03-02",
-    "member": "이서",
+    "member": "이서, 수이, 키야",
     "duration": 33,
     "thumbnail_url": "https://i.ytimg.com/vi/Kma_-Lhp6E8/hqdefault.jpg",
     "group_live": null,
@@ -464514,7 +464202,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "이솔"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -464525,7 +464214,7 @@
     "url": "https://www.youtube.com/shorts/KpcvJ0dpwmw",
     "video_id": "KpcvJ0dpwmw",
     "date": "2025-08-27",
-    "member": "가을",
+    "member": "가을, 이솔",
     "duration": 32,
     "thumbnail_url": "https://i.ytimg.com/vi/KpcvJ0dpwmw/hqdefault.jpg",
     "group_live": null,
@@ -464860,7 +464549,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "이서"
+      "이서",
+      "지유"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -464871,7 +464561,7 @@
     "url": "https://www.youtube.com/shorts/L6QjlfpJ5_c",
     "video_id": "L6QjlfpJ5_c",
     "date": "2025-03-02",
-    "member": "이서",
+    "member": "이서, 지유",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/L6QjlfpJ5_c/hqdefault.jpg",
     "group_live": null,
@@ -466508,7 +466198,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "이서"
+      "이서",
+      "지유"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -466519,7 +466210,7 @@
     "url": "https://www.youtube.com/shorts/Ll6h8vP8NNM",
     "video_id": "Ll6h8vP8NNM",
     "date": "2026-02-16",
-    "member": "이서",
+    "member": "이서, 지유",
     "duration": 30,
     "thumbnail_url": "https://i.ytimg.com/vi/Ll6h8vP8NNM/hqdefault.jpg",
     "group_live": null,
@@ -467085,7 +466776,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "이솔"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -467096,7 +466788,7 @@
     "url": "https://www.youtube.com/shorts/M-y1EBNnk-4",
     "video_id": "M-y1EBNnk-4",
     "date": "2025-09-22",
-    "member": "레이",
+    "member": "레이, 이솔",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/M-y1EBNnk-4/hqdefault.jpg",
     "group_live": null,
@@ -470034,7 +469726,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "지유"
     ],
     "category": "따라해볼레이",
     "bucket": "Original Contents",
@@ -470045,7 +469738,7 @@
     "url": "https://www.youtube.com/shorts/NPIE-x6lcHk",
     "video_id": "NPIE-x6lcHk",
     "date": "2025-05-17",
-    "member": "레이",
+    "member": "레이, 지유",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/NPIE-x6lcHk/hqdefault.jpg",
     "group_live": null,
@@ -488354,7 +488047,7 @@
   {
     "id": "2SHBgu5UJYY",
     "type": "shorts",
-    "group": "KiiiKiii, IVE",
+    "group": "IVE",
     "members": [
       "이서"
     ],
@@ -497602,7 +497295,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "하음"
     ],
     "category": "따라해볼레이",
     "bucket": "Original Contents",
@@ -497613,7 +497307,7 @@
     "url": "https://www.youtube.com/shorts/6v-0YGkYCmk",
     "video_id": "6v-0YGkYCmk",
     "date": "2025-10-30",
-    "member": "레이",
+    "member": "레이, 하음",
     "duration": 14,
     "thumbnail_url": "https://i.ytimg.com/vi/6v-0YGkYCmk/hqdefault.jpg",
     "group_live": null,
@@ -501256,7 +500950,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "가을"
+      "가을",
+      "이솔"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -501267,7 +500962,7 @@
     "url": "https://www.youtube.com/shorts/8Qdl54SgEvo",
     "video_id": "8Qdl54SgEvo",
     "date": "2025-08-23",
-    "member": "가을",
+    "member": "가을, 이솔",
     "duration": 29,
     "thumbnail_url": "https://i.ytimg.com/vi/8Qdl54SgEvo/hqdefault.jpg",
     "group_live": null,
@@ -502936,7 +502631,10 @@
     "id": "94o1SlJ0270",
     "type": "shorts",
     "group": "IVE, KiiiKiii",
-    "members": [],
+    "members": [
+      "레이",
+      "이솔"
+    ],
     "category": "따라해볼레이",
     "bucket": "Original Contents",
     "published_at": "2025-05-18T02:00:06Z",
@@ -502946,7 +502644,7 @@
     "url": "https://www.youtube.com/shorts/94o1SlJ0270",
     "video_id": "94o1SlJ0270",
     "date": "2025-05-18",
-    "member": null,
+    "member": "레이, 이솔",
     "duration": 42,
     "thumbnail_url": "https://i.ytimg.com/vi/94o1SlJ0270/hqdefault.jpg",
     "group_live": null,
@@ -506221,7 +505919,10 @@
     "id": "AQj4BkcvmXY",
     "type": "shorts",
     "group": "IVE, KiiiKiii",
-    "members": [],
+    "members": [
+      "레이",
+      "하음"
+    ],
     "category": "따라해볼레이",
     "bucket": "Original Contents",
     "published_at": "2025-10-31T06:00:09Z",
@@ -506231,7 +505932,7 @@
     "url": "https://www.youtube.com/shorts/AQj4BkcvmXY",
     "video_id": "AQj4BkcvmXY",
     "date": "2025-10-31",
-    "member": null,
+    "member": "레이, 하음",
     "duration": 32,
     "thumbnail_url": "https://i.ytimg.com/vi/AQj4BkcvmXY/hqdefault.jpg",
     "group_live": null,
@@ -510975,7 +510676,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "레이"
+      "레이",
+      "이솔"
     ],
     "category": "IVE",
     "bucket": "Original Contents",
@@ -510986,7 +510688,7 @@
     "url": "https://www.youtube.com/shorts/CiTiNeTdyKQ",
     "video_id": "CiTiNeTdyKQ",
     "date": "2026-03-09",
-    "member": "레이",
+    "member": "레이, 이솔",
     "duration": 32,
     "thumbnail_url": "https://i.ytimg.com/vi/CiTiNeTdyKQ/hqdefault.jpg",
     "group_live": null,
@@ -511196,7 +510898,8 @@
     "type": "shorts",
     "group": "IVE, KiiiKiii",
     "members": [
-      "안유진"
+      "안유진",
+      "키야"
     ],
     "category": "KiiiKiii",
     "bucket": "Original Contents",
@@ -511207,7 +510910,7 @@
     "url": "https://www.youtube.com/shorts/Cq0CgbRojAU",
     "video_id": "Cq0CgbRojAU",
     "date": "2026-02-15",
-    "member": "안유진",
+    "member": "안유진, 키야",
     "duration": 26,
     "thumbnail_url": "https://i.ytimg.com/vi/Cq0CgbRojAU/hqdefault.jpg",
     "group_live": null,
@@ -521451,15 +521154,8 @@
   {
     "id": "Fc8GlvEPaJQ",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "ZCAM",
     "bucket": "Stage",
     "published_at": "2026-11-15T16:00:02Z",
@@ -521469,7 +521165,7 @@
     "url": "https://www.youtube.com/watch?v=Fc8GlvEPaJQ",
     "video_id": "Fc8GlvEPaJQ",
     "date": "2026-11-16",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 421,
     "thumbnail_url": "https://i.ytimg.com/vi/Fc8GlvEPaJQ/hqdefault.jpg",
     "group_live": null,
@@ -524500,10 +524196,8 @@
   {
     "id": "C9GTA79PHDw",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-27T12:46:57Z",
@@ -524513,7 +524207,7 @@
     "url": "https://www.youtube.com/watch?v=C9GTA79PHDw",
     "video_id": "C9GTA79PHDw",
     "date": "2026-12-27",
-    "member": "장원영",
+    "member": "",
     "duration": 6,
     "thumbnail_url": "https://i.ytimg.com/vi/C9GTA79PHDw/hqdefault.jpg",
     "group_live": null,
@@ -524817,10 +524511,8 @@
   {
     "id": "YyiNUQnA2rg",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-26T12:40:44Z",
@@ -524830,7 +524522,7 @@
     "url": "https://www.youtube.com/watch?v=YyiNUQnA2rg",
     "video_id": "YyiNUQnA2rg",
     "date": "2026-12-26",
-    "member": "장원영",
+    "member": "",
     "duration": 24,
     "thumbnail_url": "https://i.ytimg.com/vi/YyiNUQnA2rg/hqdefault.jpg",
     "group_live": null,
@@ -525059,15 +524751,8 @@
   {
     "id": "WG3INAQlqYo",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Stage",
     "published_at": "2026-12-25T14:57:23Z",
@@ -525077,7 +524762,7 @@
     "url": "https://www.youtube.com/watch?v=WG3INAQlqYo",
     "video_id": "WG3INAQlqYo",
     "date": "2026-12-25",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 35,
     "thumbnail_url": "https://i.ytimg.com/vi/WG3INAQlqYo/hqdefault.jpg",
     "group_live": null,
@@ -525342,10 +525027,8 @@
   {
     "id": "UM2fRa8qEP8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2026-12-24T14:59:41Z",
@@ -525355,7 +525038,7 @@
     "url": "https://www.youtube.com/watch?v=UM2fRa8qEP8",
     "video_id": "UM2fRa8qEP8",
     "date": "2026-12-24",
-    "member": "장원영",
+    "member": "",
     "duration": 11,
     "thumbnail_url": "https://i.ytimg.com/vi/UM2fRa8qEP8/hqdefault.jpg",
     "group_live": null,
@@ -530065,15 +529748,8 @@
   {
     "id": "2HRNIHerDjA",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "K-POP Issue Pick",
     "bucket": "Stage",
     "published_at": "2026-12-12T21:22:55Z",
@@ -530083,7 +529759,7 @@
     "url": "https://www.youtube.com/watch?v=2HRNIHerDjA",
     "video_id": "2HRNIHerDjA",
     "date": "2026-12-13",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 18,
     "thumbnail_url": "https://i.ytimg.com/vi/2HRNIHerDjA/hqdefault.jpg",
     "group_live": null,
@@ -535527,7 +535203,7 @@
   {
     "id": "WNCCC51-lLk",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "안유진",
       "장원영"
@@ -535649,15 +535325,8 @@
   {
     "id": "Xm6iN-RO9uE",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "DukCam",
     "bucket": "Stage",
     "published_at": "2026-11-28T05:00:05Z",
@@ -535667,7 +535336,7 @@
     "url": "https://www.youtube.com/watch?v=Xm6iN-RO9uE",
     "video_id": "Xm6iN-RO9uE",
     "date": "2026-11-28",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 11,
     "thumbnail_url": "https://i.ytimg.com/vi/Xm6iN-RO9uE/hqdefault.jpg",
     "group_live": null,
@@ -536164,7 +535833,7 @@
   {
     "id": "7Cx9HhOpUrA",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "장원영"
     ],
@@ -541536,15 +541205,8 @@
   {
     "id": "r5YmxfVTsZQ",
     "type": "shorts",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "스타뉴스 STARNEWS",
     "bucket": "Stage",
     "published_at": "2026-12-24T22:00:18Z",
@@ -541554,7 +541216,7 @@
     "url": "https://www.youtube.com/shorts/r5YmxfVTsZQ",
     "video_id": "r5YmxfVTsZQ",
     "date": "2026-12-25",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 31,
     "thumbnail_url": "https://i.ytimg.com/vi/r5YmxfVTsZQ/hqdefault.jpg",
     "group_live": null,
@@ -544876,15 +544538,8 @@
   {
     "id": "nmBr3iS-QDA",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "멜론 Melon",
     "bucket": "Stage",
     "published_at": "2026-11-26T02:00:44Z",
@@ -544894,7 +544549,7 @@
     "url": "https://www.youtube.com/watch?v=nmBr3iS-QDA",
     "video_id": "nmBr3iS-QDA",
     "date": "2026-11-26",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 7376,
     "thumbnail_url": "https://i.ytimg.com/vi/nmBr3iS-QDA/hqdefault.jpg",
     "group_live": null,
@@ -544994,15 +544649,8 @@
   {
     "id": "7v98yFzKldE",
     "type": "shorts",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Golden Disc",
     "bucket": "Stage",
     "published_at": "2026-11-25T06:41:04Z",
@@ -545012,7 +544660,7 @@
     "url": "https://www.youtube.com/shorts/7v98yFzKldE",
     "video_id": "7v98yFzKldE",
     "date": "2026-11-25",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 6,
     "thumbnail_url": "https://i.ytimg.com/vi/7v98yFzKldE/hqdefault.jpg",
     "group_live": null,
@@ -548871,15 +548519,8 @@
   {
     "id": "zzP-DRkEOio",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "MBCkpop",
     "bucket": "Stage",
     "published_at": "2026-12-16T08:30:31Z",
@@ -548889,7 +548530,7 @@
     "url": "https://www.youtube.com/watch?v=zzP-DRkEOio",
     "video_id": "zzP-DRkEOio",
     "date": "2026-12-16",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 6816,
     "thumbnail_url": "https://i.ytimg.com/vi/zzP-DRkEOio/hqdefault.jpg",
     "group_live": null,
@@ -550734,15 +550375,8 @@
   {
     "id": "EKwnvAWWYeI",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Golden Disc",
     "bucket": "Stage",
     "published_at": "2026-12-23",
@@ -550752,7 +550386,7 @@
     "url": "https://www.youtube.com/watch?v=EKwnvAWWYeI",
     "video_id": "EKwnvAWWYeI",
     "date": "2026-12-23",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 52,
     "thumbnail_url": "https://i.ytimg.com/vi/EKwnvAWWYeI/hqdefault.jpg",
     "group_live": null,
@@ -573123,7 +572757,7 @@
   {
     "id": "y5RaFWNWIF0",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
+    "group": "IVE",
     "members": [
       "안유진"
     ],
@@ -584965,15 +584599,8 @@
   {
     "id": "YxxfUimUdoU",
     "type": "contents",
-    "group": "IVE, KiiiKiii",
-    "members": [
-      "가을",
-      "안유진",
-      "장원영",
-      "레이",
-      "리즈",
-      "이서"
-    ],
+    "group": "IVE",
+    "members": [],
     "category": "Mnet K-POP",
     "bucket": "Original Contents",
     "published_at": "2026-12-03T01:00:01-08:00",
@@ -584983,7 +584610,7 @@
     "url": "https://www.youtube.com/watch?v=YxxfUimUdoU",
     "video_id": "YxxfUimUdoU",
     "date": "2026-12-03",
-    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "member": "",
     "duration": 378,
     "thumbnail_url": "https://i.ytimg.com/vi/YxxfUimUdoU/hqdefault.jpg",
     "group_live": null,
