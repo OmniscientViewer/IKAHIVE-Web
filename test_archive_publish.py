@@ -73,6 +73,27 @@ class PublisherTest(unittest.TestCase):
         for name in self.publisher.TRACKED:
             self.assertIn(f"      - {name}", publisher)
 
+    def test_regeneration_reapplies_reviewed_classifications(self):
+        repo = Path(__file__).resolve().parent
+        self.assertIn(["python", "scripts/apply_classification_overrides.py"],
+                      self.publisher.REGENERATE)
+        (self.root / "catalog.json").write_text(json.dumps(
+            [{"id": "a", "group": "IVE", "member": "가을", "members": ["가을"]}]),
+            encoding="utf-8")
+        (self.root / "data" / "classification-overrides.json").write_text(json.dumps({
+            "schema": 1,
+            "rows": {"a": {"group": "KiiiKiii", "member": "이솔", "members": ["이솔"]}},
+        }), encoding="utf-8")
+        subprocess.run([sys.executable, str(repo / "scripts/apply_classification_overrides.py")],
+                       check=True, env={**os.environ, "ARCHIVE_ROOT": str(self.root)},
+                       capture_output=True, text=True)
+        contents = json.loads((self.root / "contents.json").read_text(encoding="utf-8"))
+        catalog = json.loads((self.root / "catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(contents[0]["group"], "KiiiKiii")
+        self.assertEqual(contents[0]["member"], "이솔")
+        self.assertEqual(catalog[0]["members"], ["이솔"])
+
+
     def test_prune_deletes_applied_patch_artifacts_and_keeps_the_rest(self):
         deleted = []
         listing = {"artifacts": [

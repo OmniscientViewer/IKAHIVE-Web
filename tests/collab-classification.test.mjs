@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 
 const hook = registerHooks({
@@ -12,6 +13,7 @@ const { loadCatalog } = await import("../app/catalog.ts");
 hook.deregister();
 
 const catalog = new Map(loadCatalog().map((row) => [row.id, row]));
+const overrides = JSON.parse(readFileSync(new URL("../data/classification-overrides.json", import.meta.url)));
 
 function groups(row) {
   return (row.group ?? "").split(",").map((part) => part.trim()).sort();
@@ -51,4 +53,14 @@ test("a group-only mention leaves the member list unresolved", () => {
   const row = catalog.get("bhL48hSseQ8");
   assert.equal(row.group, "KiiiKiii");
   assert.deepEqual(row.members, []);
+});
+
+test("reviewed classifications survive collector regeneration", () => {
+  assert.ok(Object.keys(overrides.rows).length >= 146);
+  for (const [id, expected] of Object.entries(overrides.rows)) {
+    const row = catalog.get(id);
+    assert.ok(row, id);
+    assert.equal(row.group, expected.group, id);
+    assert.deepEqual(row.members, expected.members, id);
+  }
 });

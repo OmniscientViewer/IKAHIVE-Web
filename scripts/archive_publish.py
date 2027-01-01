@@ -57,7 +57,7 @@ TRACKED = [
     "Berriz audit",
 ]
 # Rebuilt from the applied source rows, never shipped by a collector.
-REGENERATE = [["python", "unified.py"]]
+REGENERATE = [["python", "unified.py"], ["python", "scripts/apply_classification_overrides.py"]]
 
 
 def read(path: Path, default):
