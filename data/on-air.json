@@ -1,15 +1,16 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T01:44:17Z",
- "checked": 1798767857102,
+ "generated_at": "2027-01-01T02:10:32Z",
+ "checked": 1798769432310,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798767789.6130543,
   "tiUV1HNDKrc": 1798767819.8045545,
-  "t4zxdWWEbEw": 1798767819.8045545
+  "8oaU3R0zkFM": 1798769432.3106618,
+  "38L-sastnS8": 1798769432.3106618,
+  "t4zxdWWEbEw": 1798769432.3106618
  },
  "items": [
   {
@@ -98,7 +99,7 @@
   },
   {
    "kind": "youtube#video",
-   "etag": "rzF54baaEYjkE1ul9VBLZdv1VFY",
+   "etag": "an9sxCHHv8W3wjW6qC3CRcE3NtY",
    "id": "t4zxdWWEbEw",
    "snippet": {
     "publishedAt": "2026-12-31T01:59:15Z",
@@ -192,7 +193,7 @@
    "liveStreamingDetails": {
     "actualStartTime": "2026-12-31T22:26:06Z",
     "scheduledStartTime": "2026-12-31T22:30:00Z",
-    "concurrentViewers": "10190",
+    "concurrentViewers": "2973",
     "activeLiveChatId": "Cg0KC3Q0enhkV1dFYkV3KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILdDR6eGRXV0ViRXc"
    }
   },
@@ -292,7 +293,101 @@
     "concurrentViewers": "1",
     "activeLiveChatId": "Cg0KC3RpVVYxSE5ES3JjKicKGFVDc1Zjc2VVWWJZamxkYy1YZ2NzaUViZxILdGlVVjFITkRLcmM"
    }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "N35o-DTO3mNZBP_L5amLaBz54iA",
+   "id": "38L-sastnS8",
+   "snippet": {
+    "publishedAt": "2027-01-01T01:59:40Z",
+    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
+    "title": "🔴 Live ชงข่าวเขย่าจอ | | 1 ม.ค.70",
+    "description": ".\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/38L-sastnS8/default.jpg?v=6b37088f",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/38L-sastnS8/mqdefault.jpg?v=6b37088f",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/38L-sastnS8/hqdefault.jpg?v=6b37088f",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/38L-sastnS8/sddefault.jpg?v=6b37088f",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/38L-sastnS8/maxresdefault.jpg?v=6b37088f",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/38L-sastnS8/fhddefault.jpg?v=6b37088f",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
+    "tags": [
+     "ข่าวเวิร์คพอยท์23",
+     "ข่าวเวิร์คพอยท์23ออนไลน์",
+     "ข่าวล่าสุดวันนี้",
+     "ข่าวออนไลน์",
+     "Workpoint News",
+     "WorkpointNews",
+     "Workpoint",
+     "ข่าววันนี้",
+     "ข่าวทั่วไป",
+     "ข่าวย้อนหลัง",
+     "ข่าวเด่น",
+     "เกาะกระแส",
+     "ดูข่าวย้อนหลัง",
+     "news",
+     "onlinenews",
+     "workpointentertainment",
+     "ข่าวดัง",
+     "ข่าวการเมือง",
+     "ข่าวสด"
+    ],
+    "categoryId": "25",
+    "liveBroadcastContent": "upcoming",
+    "defaultLanguage": "th",
+    "localized": {
+     "title": "🔴 Live ชงข่าวเขย่าจอ | | 1 ม.ค.70",
+     "description": ".\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+    },
+    "defaultAudioLanguage": "th"
+   },
+   "contentDetails": {
+    "duration": "P0D",
+    "dimension": "2d",
+    "definition": "sd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "scheduledStartTime": "2027-01-01T09:00:00Z",
+    "activeLiveChatId": "Cg0KCzM4TC1zYXN0blM4KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILMzhMLXNhc3RuUzg"
+   }
   }
  ],
- "count": 3
+ "count": 4
 }
