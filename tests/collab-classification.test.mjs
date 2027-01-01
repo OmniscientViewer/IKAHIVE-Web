@@ -41,6 +41,12 @@ test("a mixed group never carries only one group's members", () => {
   }
 });
 
+test("vC527sstWuw stays IVE-only despite the event lineup", () => {
+  const row = catalog.get("vC527sstWuw");
+  assert.equal(row.group, "IVE");
+  assert.deepEqual(row.members, ["리즈"]);
+});
+
 test("member-level evidence replaces a secondary group mention", () => {
   assert.deepEqual([catalog.get("pUo50062X2M").group, catalog.get("pUo50062X2M").members], ["KiiiKiii", ["이솔"]]);
   assert.deepEqual([catalog.get("qmz4goIuDlk").group, catalog.get("qmz4goIuDlk").members], ["KiiiKiii", ["수이"]]);
