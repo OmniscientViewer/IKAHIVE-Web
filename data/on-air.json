@@ -1,11 +1,191 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T03:31:11Z",
- "checked": 1798774271784,
+ "generated_at": "2027-01-01T03:56:42Z",
+ "checked": 1798775802336,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
- "items": [],
- "confirmed": {}
+ "confirmed": {
+  "8oaU3R0zkFM": 1798775802.336854,
+  "5fo9g7yVUo0": 1798775802.336854
+ },
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "Z2WxIfuBGN7mbCjl1ArQoXN_vok",
+   "id": "8oaU3R0zkFM",
+   "snippet": {
+    "publishedAt": "2026-12-29T06:53:57Z",
+    "channelId": "UC9zY_E8mcAo_Oq772LEZq8Q",
+    "title": "Vaundy - しわあわせ / THE FIRST TAKE",
+    "description": "「THE FIRST TAKE」は、一発撮りのパフォーマンスを鮮明に切り取るYouTubeチャンネル。\n\n2027年元日に公開となる「THE FIRST TAKE」にマルチアーティストのVaundyが初登場。\n\n作詞作曲をはじめ、デザインや映像ディレクションなど多岐に渡るマルチな才能を持ち、ジャンルに囚われない幅広い楽曲と音楽表現で日本の音楽シーンを牽引し続けているVaundy。\n\nそんな彼が今回披露するのは、2021年4月のリリースから5年の時を経て\n映画『ママがもうこの世界にいなくても　私の命の日記』の主題歌に起用された「しわあわせ」。 \n\nVaundyの歌声に宿る強く熱い想いと、バンドメンバーの生命力溢れるサウンドが重なり合う本パフォーマンス。 \n溢れる感情を壮大かつダイナミックな音楽表現で魅せる「THE FIRST TAKE」だけの特別な一発撮りを披露。\n\nDrums: BOBO\nBass: ICHIRO YOSHIDA\nGuitar: Duran, Katsushiro Sato (BREIMEN)\n\nSTREAMING & DOWNLOAD: https://lnk.to/Shiwaawase_DG\n\n\n■Vaundy OFFICIAL\nOfficial HP: https://vaundy.jp/\nYouTube: https://www.youtube.com/@Vaundy\nInstagram: https://www.instagram.com/vaundy_engawa/\nX: https://x.com/vaundy_engawa\nTikTok: https://www.tiktok.com/@vaundy_artworkstudio\nVaundy ART Work Studio Membersサイト: https://member.vaundy.jp/feature/entry\n\n■「THE FIRST TAKE」OFFICIAL\nOfficial HP: https://www.thefirsttake.jp/\nInstagram: https://www.instagram.com/the_firsttake/\nX: https://twitter.com/The_FirstTake\nTikTok: https://www.tiktok.com/@the_first_take\nTHE FIRST TIMES: https://www.thefirsttimes.jp/\n\n■RULES\n白いスタジオに置かれた一本のマイク。 \nここでのルールはただ一つ。\n一発撮りのパフォーマンスをすること。 \n\nA microphone and a white studio.\nAnd 1 rule.\nYou’ve got 1 TAKE.\n\n■STATEMENT\n一発撮りで切りとる。\n今という時間と、\n今しか出せない音を。\n\nTHE FIRST TAKE\nこの瞬間は、二度とない。\n\nCAPTURE THE TAKE.\nTHIS MOMENT.\nTHIS SOUND.\n\nTHE FIRST TAKE\nIT ONLY HAPPENS ONCE.\n\n\nOn New Year’s Day 2027, multi-talented artist Vaundy marks his first appearance on THE FIRST TAKE.\nWith talents spanning songwriting, design, and visual direction, Vaundy has been leading the Japanese music scene with a broad range of musical styles and expression that transcends genres.\nHe will perform \"Shiwaawase,\" which was selected as the theme song for the film All Our Tomorrows, five years after its April 2021 release.\nIn this performance, Vaundy’s passionate, intense vocals blend with the band’s vibrant sound.\nEnjoy this special one-shot performance, exclusive to THE FIRST TAKE, as they showcase an outpouring of Vaundy’s emotions through epic and dynamic musical expression.\n\n\nCREDITS\n―     \nDirector/Creative Director: Keisuke Shimizu\nArt Director: Yo Kimura\nCopywriter: Hiroshi Yamazaki\nDirector of Photography: Kazuki Nagayama\nDIT: Koichi Yuri (Spice)\nCamera Assistant: Hisanori Watariguchi (Spice), Takaya Yamaguchi (Spice), Ryo Kawasaki (Spice)\nLighting Director: Kazuhide Toya\nChief Lighting Assistant: Tomohisa Nishimura\nLighting Assistant: Kouichi Itou, Takahiro Shiba, Hiroki Oba, Aoi Komatsu, Shunsuke Kikuchi\nArt Designer: Naoto Kashiwagi (studio noll)\nArt Assistant: Taku Yoshikawa (studio noll), Shuhei Yano (studio noll)\nOffline Editor: Masato Kudo (FAB)\nColorist/Online Editor: Toyokatsu Tanno (Imagica EMS)\nProduction Assistant: Kai Takaha, Nagisa Taki, Kazuki Hirayama, Kaoru Shirasuna, Yuto Tanaka\nMovie Producer: Masato Kudo (FAB)\nSound Engineer: Hirotake Ohnishi (SCOOP Music)、Rui Ogihara\nSound Director:  Norikatsu Teruuchi\nStylist: Hayato Takada\nHair & Makeup: Ayako Higashikawa\n\n#THEFIRSTTAKE #Vaundy #しわあわせ",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "uhd": {
+      "url": "https://i.ytimg.com/vi/8oaU3R0zkFM/uhddefault.jpg",
+      "width": 3840,
+      "height": 2160
+     }
+    },
+    "channelTitle": "THE FIRST TAKE",
+    "tags": [
+     "the first take",
+     "firsttake",
+     "ファーストテイク",
+     "ふぁーすとていく",
+     "一発撮り",
+     "TFT",
+     "音楽",
+     "音楽番組",
+     "Vaundy",
+     "しわあわせ"
+    ],
+    "categoryId": "10",
+    "liveBroadcastContent": "upcoming",
+    "defaultLanguage": "ja",
+    "localized": {
+     "title": "Vaundy - しわあわせ / THE FIRST TAKE",
+     "description": "「THE FIRST TAKE」は、一発撮りのパフォーマンスを鮮明に切り取るYouTubeチャンネル。\n\n2027年元日に公開となる「THE FIRST TAKE」にマルチアーティストのVaundyが初登場。\n\n作詞作曲をはじめ、デザインや映像ディレクションなど多岐に渡るマルチな才能を持ち、ジャンルに囚われない幅広い楽曲と音楽表現で日本の音楽シーンを牽引し続けているVaundy。\n\nそんな彼が今回披露するのは、2021年4月のリリースから5年の時を経て\n映画『ママがもうこの世界にいなくても　私の命の日記』の主題歌に起用された「しわあわせ」。 \n\nVaundyの歌声に宿る強く熱い想いと、バンドメンバーの生命力溢れるサウンドが重なり合う本パフォーマンス。 \n溢れる感情を壮大かつダイナミックな音楽表現で魅せる「THE FIRST TAKE」だけの特別な一発撮りを披露。\n\nDrums: BOBO\nBass: ICHIRO YOSHIDA\nGuitar: Duran, Katsushiro Sato (BREIMEN)\n\nSTREAMING & DOWNLOAD: https://lnk.to/Shiwaawase_DG\n\n\n■Vaundy OFFICIAL\nOfficial HP: https://vaundy.jp/\nYouTube: https://www.youtube.com/@Vaundy\nInstagram: https://www.instagram.com/vaundy_engawa/\nX: https://x.com/vaundy_engawa\nTikTok: https://www.tiktok.com/@vaundy_artworkstudio\nVaundy ART Work Studio Membersサイト: https://member.vaundy.jp/feature/entry\n\n■「THE FIRST TAKE」OFFICIAL\nOfficial HP: https://www.thefirsttake.jp/\nInstagram: https://www.instagram.com/the_firsttake/\nX: https://twitter.com/The_FirstTake\nTikTok: https://www.tiktok.com/@the_first_take\nTHE FIRST TIMES: https://www.thefirsttimes.jp/\n\n■RULES\n白いスタジオに置かれた一本のマイク。 \nここでのルールはただ一つ。\n一発撮りのパフォーマンスをすること。 \n\nA microphone and a white studio.\nAnd 1 rule.\nYou’ve got 1 TAKE.\n\n■STATEMENT\n一発撮りで切りとる。\n今という時間と、\n今しか出せない音を。\n\nTHE FIRST TAKE\nこの瞬間は、二度とない。\n\nCAPTURE THE TAKE.\nTHIS MOMENT.\nTHIS SOUND.\n\nTHE FIRST TAKE\nIT ONLY HAPPENS ONCE.\n\n\nOn New Year’s Day 2027, multi-talented artist Vaundy marks his first appearance on THE FIRST TAKE.\nWith talents spanning songwriting, design, and visual direction, Vaundy has been leading the Japanese music scene with a broad range of musical styles and expression that transcends genres.\nHe will perform \"Shiwaawase,\" which was selected as the theme song for the film All Our Tomorrows, five years after its April 2021 release.\nIn this performance, Vaundy’s passionate, intense vocals blend with the band’s vibrant sound.\nEnjoy this special one-shot performance, exclusive to THE FIRST TAKE, as they showcase an outpouring of Vaundy’s emotions through epic and dynamic musical expression.\n\n\nCREDITS\n―     \nDirector/Creative Director: Keisuke Shimizu\nArt Director: Yo Kimura\nCopywriter: Hiroshi Yamazaki\nDirector of Photography: Kazuki Nagayama\nDIT: Koichi Yuri (Spice)\nCamera Assistant: Hisanori Watariguchi (Spice), Takaya Yamaguchi (Spice), Ryo Kawasaki (Spice)\nLighting Director: Kazuhide Toya\nChief Lighting Assistant: Tomohisa Nishimura\nLighting Assistant: Kouichi Itou, Takahiro Shiba, Hiroki Oba, Aoi Komatsu, Shunsuke Kikuchi\nArt Designer: Naoto Kashiwagi (studio noll)\nArt Assistant: Taku Yoshikawa (studio noll), Shuhei Yano (studio noll)\nOffline Editor: Masato Kudo (FAB)\nColorist/Online Editor: Toyokatsu Tanno (Imagica EMS)\nProduction Assistant: Kai Takaha, Nagisa Taki, Kazuki Hirayama, Kaoru Shirasuna, Yuto Tanaka\nMovie Producer: Masato Kudo (FAB)\nSound Engineer: Hirotake Ohnishi (SCOOP Music)、Rui Ogihara\nSound Director:  Norikatsu Teruuchi\nStylist: Hayato Takada\nHair & Makeup: Ayako Higashikawa\n\n#THEFIRSTTAKE #Vaundy #しわあわせ"
+    },
+    "defaultAudioLanguage": "ja"
+   },
+   "contentDetails": {
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "scheduledStartTime": "2027-01-01T13:00:00Z",
+    "activeLiveChatId": "Cg0KCzhvYVUzUjB6a0ZNKicKGFVDOXpZX0U4bWNBb19PcTc3MkxFWnE4URILOG9hVTNSMHprRk0"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "2wptosuLcGmIz4dF4pjyR0WKfoc",
+   "id": "5fo9g7yVUo0",
+   "snippet": {
+    "publishedAt": "2026-12-28T00:16:16Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "Balitanghali Livestream: January 1, 2027",
+    "description": "Tumutok sa aming livestream ng Balitanghali ngayong January 1, 2027.\n\nBalitanghali is a noontime GMA Network newscast, anchored by Raffy Tima and Connie Sison. It airs on GTV Mondays to Fridays at 11:00 AM (PHL Time). For more videos from Balitanghali, visit http://www.gmanews.tv/balitanghali\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/5fo9g7yVUo0/default.jpg?v=6b31aa50",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/5fo9g7yVUo0/mqdefault.jpg?v=6b31aa50",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/5fo9g7yVUo0/hqdefault.jpg?v=6b31aa50",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/5fo9g7yVUo0/sddefault.jpg?v=6b31aa50",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/5fo9g7yVUo0/maxresdefault.jpg?v=6b31aa50",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/5fo9g7yVUo0/fhddefault.jpg?v=6b31aa50",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "GMA News",
+    "tags": [
+     "Balitanghali live now January 1",
+     "Breaking News",
+     "GMA News today",
+     "format: live",
+     "genre: Breaking News",
+     "genre: Newscast",
+     "series: Balitanghali",
+     "gendermale",
+     "Balitanghali livestream today",
+     "BT livestream today",
+     "Balitanghali live now",
+     "balitanghali today January 1 2027",
+     "GMA news live today January 1 2027",
+     "lotto result January 1 2027"
+    ],
+    "categoryId": "25",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "fil",
+    "localized": {
+     "title": "Balitanghali Livestream: January 1, 2027",
+     "description": "Tumutok sa aming livestream ng Balitanghali ngayong January 1, 2027.\n\nBalitanghali is a noontime GMA Network newscast, anchored by Raffy Tima and Connie Sison. It airs on GTV Mondays to Fridays at 11:00 AM (PHL Time). For more videos from Balitanghali, visit http://www.gmanews.tv/balitanghali\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+    },
+    "defaultAudioLanguage": "zxx"
+   },
+   "contentDetails": {
+    "duration": "P0D",
+    "dimension": "2d",
+    "definition": "sd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2027-01-01T02:27:34Z",
+    "scheduledStartTime": "2027-01-01T03:00:00Z",
+    "concurrentViewers": "16815",
+    "activeLiveChatId": "Cg0KCzVmbzlnN3lWVW8wKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILNWZvOWc3eVZVbzA"
+   }
+  }
+ ],
+ "count": 2
 }
