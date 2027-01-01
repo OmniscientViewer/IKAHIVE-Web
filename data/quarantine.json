@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T20:41:34Z",
+ "updated_at": "2027-01-01T21:11:58Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -44543,7 +44543,25 @@
    "source": "api",
    "title": "fromis_9's Song Ha Young Plays Guitar for DAY6's 'HAPPY' With NMIXX and Hearts2Hearts #Shorts",
    "held_at": "2027-01-01T19:46:12Z"
+  },
+  {
+   "video_id": "ENxtyinCg2w",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "ONF to Release 10th Mini Album 'NOCTURNE' on January 11 #Shorts",
+   "held_at": "2027-01-01T21:11:58Z"
+  },
+  {
+   "video_id": "tFmhgzAfGPE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "IDID Close 2026 With 7 Trophies and Stages at All Three Year-End Music Shows #Shorts",
+   "held_at": "2027-01-01T21:11:58Z"
   }
  ],
- "count": 4839
+ "count": 4841
 }
