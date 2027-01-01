@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T22:39:38Z",
+ "updated_at": "2027-01-01T23:18:18Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -44947,7 +44947,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "Golden Disc Awards 2027 Move to Hanoi With 22 Acts Over Two Nights #Shorts",
-   "held_at": "2027-01-01T22:17:26Z"
+   "held_at": "2027-01-01T23:18:18Z"
   },
   {
    "video_id": "gLuEDINbj2U",
@@ -44957,7 +44957,52 @@
    "source": "api",
    "title": "anixety GLMV",
    "held_at": "2027-01-01T22:17:26Z"
+  },
+  {
+   "video_id": "oTyd6peTFDQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+   "channel": "CegooK",
+   "source": "api",
+   "title": "261213 #Hitomi  #saymyname  #shalala #히토미  #세이마이네임 SAY MY ACADEMY IN TAIPEI  #shorts 4K",
+   "held_at": "2027-01-01T23:18:18Z"
+  },
+  {
+   "video_id": "ujMx9ZfYr4c",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+   "channel": "CegooK",
+   "source": "api",
+   "title": "261213 #Hitomi  #saymyname  #addicted #히토미  #세이마이네임 SAY MY ACADEMY IN TAIPEI  #shorts 4K",
+   "held_at": "2027-01-01T23:18:18Z"
+  },
+  {
+   "video_id": "AAVKDGBINlU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "SM Ends Contracts for EXO-CBX's Chen, Baekhyun and Xiumin on Jan 7 #Shorts",
+   "held_at": "2027-01-01T23:18:18Z"
+  },
+  {
+   "video_id": "i8sw-yPVGLA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+   "channel": "K-ENT PAPA",
+   "source": "api",
+   "title": "베스티 해령, 이력서엔 '고졸' 한 줄… 막내는 어떻게 사라진 팀을 다시 불렀나",
+   "held_at": "2027-01-01T23:18:18Z"
+  },
+  {
+   "video_id": "ikaGSGquIEo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "BTS Greet 2027 as Seven and Resume ARIRANG Tour on Feb 10 in Melbourne #Shorts",
+   "held_at": "2027-01-01T23:18:18Z"
   }
  ],
- "count": 4885
+ "count": 4890
 }
