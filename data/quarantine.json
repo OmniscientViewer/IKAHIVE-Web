@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T21:42:46Z",
+ "updated_at": "2027-01-01T22:17:26Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -44912,7 +44912,52 @@
    "source": "api",
    "title": "리즈가 연습 도중 멘붕이 온 이유",
    "held_at": "2027-01-01T21:42:46Z"
+  },
+  {
+   "video_id": "bLRyVGaC9bc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "SF9 Open 2027 With First 'Awesome Stage' Concerts Before Chani Enlists #Shorts",
+   "held_at": "2027-01-01T22:17:26Z"
+  },
+  {
+   "video_id": "qUxf_TKd74U",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "WONDER ATTACK Debut With 'DEAR TOMORROW' on January 4 #Shorts",
+   "held_at": "2027-01-01T22:17:26Z"
+  },
+  {
+   "video_id": "1pxXvzXXlSI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "ASTRO's Yoon San-ha to Remake Rain's 2002 Song on Special Single 'SUN & GLOVES' #Shorts",
+   "held_at": "2027-01-01T22:17:26Z"
+  },
+  {
+   "video_id": "YJeTdgnB1r0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "Golden Disc Awards 2027 Move to Hanoi With 22 Acts Over Two Nights #Shorts",
+   "held_at": "2027-01-01T22:17:26Z"
+  },
+  {
+   "video_id": "gLuEDINbj2U",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCP4bVVGczRGMIrFbElHX-aw",
+   "channel": "Luv_yuki",
+   "source": "api",
+   "title": "anixety GLMV",
+   "held_at": "2027-01-01T22:17:26Z"
   }
  ],
- "count": 4880
+ "count": 4885
 }
