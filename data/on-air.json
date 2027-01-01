@@ -1,14 +1,14 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-01T03:56:42Z",
- "checked": 1798775802336,
+ "generated_at": "2027-01-01T04:31:50Z",
+ "checked": 1798777910509,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "8oaU3R0zkFM": 1798775802.336854,
-  "5fo9g7yVUo0": 1798775802.336854
+  "5fo9g7yVUo0": 1798775802.336854,
+  "8oaU3R0zkFM": 1798777910.509412
  },
  "items": [
   {
