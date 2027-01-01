@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T15:21:41+09:00",
+ "updated_at": "2027-01-01T16:42:51+09:00",
  "source": "youtube-data-api",
  "fallback": false,
  "tracks": [
@@ -10,12 +10,11 @@
    "album": "Looks Can Kill",
    "released": "2026-10-19",
    "video_id": "rsNhWkC4neE",
-   "view_count": 38536669,
-   "previous_view_count": 38524531,
-   "delta": 12138,
+   "view_count": 38555893,
+   "previous_view_count": 38536669,
+   "delta": 19224,
    "query": "Looks Can Kill",
    "history": [
-    38342358,
     38355220,
     38370238,
     38388643,
@@ -26,7 +25,8 @@
     38493554,
     38507840,
     38524531,
-    38536669
+    38536669,
+    38555893
    ]
   },
   {
@@ -36,12 +36,11 @@
    "album": "WhyKiiiKiii",
    "released": "2026-08-10",
    "video_id": "UsbRoaH6y-Q",
-   "view_count": 18079264,
-   "previous_view_count": 18077019,
-   "delta": 2245,
+   "view_count": 18082337,
+   "previous_view_count": 18079264,
+   "delta": 3073,
    "query": "Pop Off Pop Off",
    "history": [
-    18048771,
     18051070,
     18053554,
     18056485,
@@ -52,7 +51,8 @@
     18071883,
     18074327,
     18077019,
-    18079264
+    18079264,
+    18082337
    ]
   },
   {
@@ -62,12 +62,11 @@
    "album": "REVIVE+",
    "released": "2026-02-23",
    "video_id": "1Lmy7qwmSMc",
-   "view_count": 33334832,
-   "previous_view_count": 33331450,
-   "delta": 3382,
+   "view_count": 33339469,
+   "previous_view_count": 33334832,
+   "delta": 4637,
    "query": "BLACKHOLE",
    "history": [
-    33277955,
     33294916,
     33299802,
     33304046,
@@ -78,7 +77,8 @@
     33324228,
     33327657,
     33331450,
-    33334832
+    33334832,
+    33339469
    ]
   },
   {
@@ -88,12 +88,11 @@
    "album": "REVIVE+",
    "released": "2026-02-09",
    "video_id": "9qkpcLK422o",
-   "view_count": 80463079,
-   "previous_view_count": 80451940,
-   "delta": 11139,
+   "view_count": 80487397,
+   "previous_view_count": 80463079,
+   "delta": 24318,
    "query": "BANG BANG",
    "history": [
-    80301933,
     80310526,
     80324802,
     80342118,
@@ -104,7 +103,8 @@
     80423945,
     80435951,
     80451940,
-    80463079
+    80463079,
+    80487397
    ]
   },
   {
@@ -114,12 +114,11 @@
    "album": "Delulu Pack",
    "released": "2026-01-26",
    "video_id": "zhHB4dZTChw",
-   "view_count": 31889878,
-   "previous_view_count": 31884221,
-   "delta": 5657,
+   "view_count": 31899254,
+   "previous_view_count": 31889878,
+   "delta": 9376,
    "query": "404 (New Era)",
    "history": [
-    31799459,
     31805864,
     31813757,
     31821446,
@@ -130,7 +129,8 @@
     31869575,
     31876329,
     31884221,
-    31889878
+    31889878,
+    31899254
    ]
   },
   {
@@ -140,12 +140,11 @@
    "album": "IVE SECRET",
    "released": "2025-08-25",
    "video_id": "B1ShLiq3EVc",
-   "view_count": 49886605,
-   "previous_view_count": 49885162,
-   "delta": 1443,
+   "view_count": 49888703,
+   "previous_view_count": 49886605,
+   "delta": 2098,
    "query": "XOXZ",
    "history": [
-    49868329,
     49869819,
     49871357,
     49873050,
@@ -156,7 +155,8 @@
     49881968,
     49883490,
     49885162,
-    49886605
+    49886605,
+    49888703
    ]
   },
   {
@@ -166,12 +166,11 @@
    "album": "DANCING ALONE",
    "released": "2025-08-06",
    "video_id": "u5wMLWs6LSs",
-   "view_count": 15616359,
-   "previous_view_count": 15615954,
-   "delta": 405,
+   "view_count": 15617011,
+   "previous_view_count": 15616359,
+   "delta": 652,
    "query": "DANCING ALONE",
    "history": [
-    15611117,
     15611556,
     15612105,
     15612576,
@@ -182,7 +181,8 @@
     15615103,
     15615498,
     15615954,
-    15616359
+    15616359,
+    15617011
    ]
   },
   {
@@ -192,12 +192,11 @@
    "album": "UNCUT GEM",
    "released": "2025-03-24",
    "video_id": "hnCd1RyTaOA",
-   "view_count": 4828725,
-   "previous_view_count": 4828620,
-   "delta": 105,
+   "view_count": 4828844,
+   "previous_view_count": 4828725,
+   "delta": 119,
    "query": "BTG",
    "history": [
-    4827169,
     4827274,
     4827406,
     4827561,
@@ -208,7 +207,8 @@
     4828404,
     4828511,
     4828620,
-    4828725
+    4828725,
+    4828844
    ]
   },
   {
@@ -218,12 +218,11 @@
    "album": "UNCUT GEM",
    "released": "2025-02-16",
    "video_id": "hAEfi_SKTEU",
-   "view_count": 22717525,
-   "previous_view_count": 22716884,
-   "delta": 641,
+   "view_count": 22718511,
+   "previous_view_count": 22717525,
+   "delta": 986,
    "query": "I DO ME",
    "history": [
-    22709456,
     22710615,
     22711331,
     22712096,
@@ -234,7 +233,8 @@
     22715511,
     22716136,
     22716884,
-    22717525
+    22717525,
+    22718511
    ]
   },
   {
@@ -244,12 +244,11 @@
    "album": "IVE EMPATHY",
    "released": "2025-02-03",
    "video_id": "38xYeot-ciM",
-   "view_count": 74218304,
-   "previous_view_count": 74216008,
-   "delta": 2296,
+   "view_count": 74221838,
+   "previous_view_count": 74218304,
+   "delta": 3534,
    "query": "ATTITUDE",
    "history": [
-    74186188,
     74189653,
     74192560,
     74195123,
@@ -260,7 +259,8 @@
     74210705,
     74213185,
     74216008,
-    74218304
+    74218304,
+    74221838
    ]
   },
   {
@@ -270,12 +270,11 @@
    "album": "IVE EMPATHY",
    "released": "2025-01-13",
    "video_id": "g36q0ZLvygQ",
-   "view_count": 78684617,
-   "previous_view_count": 78682352,
-   "delta": 2265,
+   "view_count": 78688090,
+   "previous_view_count": 78684617,
+   "delta": 3473,
    "query": "REBEL HEART",
    "history": [
-    78652450,
     78657890,
     78661204,
     78663659,
@@ -286,7 +285,8 @@
     78677003,
     78679579,
     78682352,
-    78684617
+    78684617,
+    78688090
    ]
   },
   {
@@ -296,12 +296,11 @@
    "album": "IVE SWITCH",
    "released": "2024-05-15",
    "video_id": "PGLx4V680J8",
-   "view_count": 59237117,
-   "previous_view_count": 59236439,
-   "delta": 678,
+   "view_count": 59238207,
+   "previous_view_count": 59237117,
+   "delta": 1090,
    "query": "Accendio",
    "history": [
-    59228366,
     59229036,
     59229793,
     59230525,
@@ -312,7 +311,8 @@
     59234907,
     59235679,
     59236439,
-    59237117
+    59237117,
+    59238207
    ]
   },
   {
@@ -322,12 +322,11 @@
    "album": "IVE SWITCH",
    "released": "2024-04-29",
    "video_id": "07EzMbVH3QE",
-   "view_count": 108424118,
-   "previous_view_count": 108423255,
-   "delta": 863,
+   "view_count": 108425358,
+   "previous_view_count": 108424118,
+   "delta": 1240,
    "query": "HEYA",
    "history": [
-    108412394,
     108413409,
     108414450,
     108415632,
@@ -338,7 +337,8 @@
     108421280,
     108422150,
     108423255,
-    108424118
+    108424118,
+    108425358
    ]
   },
   {
@@ -348,12 +348,11 @@
    "album": "I'VE MINE",
    "released": "2023-10-13",
    "video_id": "Da4P2uT4mVc",
-   "view_count": 70573956,
-   "previous_view_count": 70573594,
-   "delta": 362,
+   "view_count": 70574470,
+   "previous_view_count": 70573956,
+   "delta": 514,
    "query": "Baddie",
    "history": [
-    70568681,
     70569005,
     70569449,
     70569986,
@@ -364,7 +363,8 @@
     70572740,
     70573146,
     70573594,
-    70573956
+    70573956,
+    70574470
    ]
   },
   {
@@ -374,12 +374,11 @@
    "album": "I've IVE",
    "released": "2023-04-10",
    "video_id": "6ZUIwj3FgUY",
-   "view_count": 418319555,
-   "previous_view_count": 418313481,
-   "delta": 6074,
+   "view_count": 418328664,
+   "previous_view_count": 418319555,
+   "delta": 9109,
    "query": "I AM",
    "history": [
-    418237574,
     418244713,
     418252419,
     418259151,
@@ -390,7 +389,8 @@
     418298983,
     418305770,
     418313481,
-    418319555
+    418319555,
+    418328664
    ]
   },
   {
@@ -400,12 +400,11 @@
    "album": "I've IVE",
    "released": "2023-03-27",
    "video_id": "pG6iaOMV46I",
-   "view_count": 158213364,
-   "previous_view_count": 158212631,
-   "delta": 733,
+   "view_count": 158214510,
+   "previous_view_count": 158213364,
+   "delta": 1146,
    "query": "Kitsch",
    "history": [
-    158204119,
     158204898,
     158205833,
     158206625,
@@ -416,7 +415,8 @@
     158210936,
     158211700,
     158212631,
-    158213364
+    158213364,
+    158214510
    ]
   },
   {
@@ -426,12 +426,11 @@
    "album": "After LIKE",
    "released": "2022-08-22",
    "video_id": "F0B7HDiY-10",
-   "view_count": 378971646,
-   "previous_view_count": 378960976,
-   "delta": 10670,
+   "view_count": 378987119,
+   "previous_view_count": 378971646,
+   "delta": 15473,
    "query": "After LIKE",
    "history": [
-    378836500,
     378843152,
     378855651,
     378867901,
@@ -442,7 +441,8 @@
     378929281,
     378940459,
     378960976,
-    378971646
+    378971646,
+    378987119
    ]
   },
   {
@@ -452,12 +452,11 @@
    "album": "LOVE DIVE",
    "released": "2022-04-05",
    "video_id": "Y8JFxS1HlDo",
-   "view_count": 345988183,
-   "previous_view_count": 345985466,
-   "delta": 2717,
+   "view_count": 345992200,
+   "previous_view_count": 345988183,
+   "delta": 4017,
    "query": "LOVE DIVE",
    "history": [
-    345950119,
     345952629,
     345956729,
     345960019,
@@ -468,7 +467,8 @@
     345978747,
     345981881,
     345985466,
-    345988183
+    345988183,
+    345992200
    ]
   },
   {
@@ -478,12 +478,11 @@
    "album": "ELEVEN",
    "released": "2021-12-01",
    "video_id": "--FmExEAsM8",
-   "view_count": 270099134,
-   "previous_view_count": 270097841,
-   "delta": 1293,
+   "view_count": 270101211,
+   "previous_view_count": 270099134,
+   "delta": 2077,
    "query": "ELEVEN",
    "history": [
-    270078715,
     270080214,
     270082407,
     270084247,
@@ -494,7 +493,8 @@
     270094245,
     270095805,
     270097841,
-    270099134
+    270099134,
+    270101211
    ]
   }
  ]
