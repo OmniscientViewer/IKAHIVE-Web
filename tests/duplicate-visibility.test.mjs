@@ -55,9 +55,12 @@ test("current catalog hides the three verified Topic duplicates and keeps the of
 
 test("the 358 duplicate_of candidates are not used as a blanket hide list", () => {
   const contents = JSON.parse(readFileSync(new URL("../contents.json", import.meta.url), "utf8"));
+  const review = JSON.parse(readFileSync(new URL("../data/identity-review.json", import.meta.url), "utf8"));
+  const reviewIds = new Set((review.items || []).map((row) => row.video_id));
   const candidates = contents.filter((row) => row.duplicate_of);
   const catalog = new Set(loadCatalog().map((row) => row.id));
+  const hidden = contents.filter((row) => !catalog.has(row.video_id));
   assert.equal(candidates.length, 358);
   assert.equal(candidates.filter((row) => !catalog.has(row.video_id)).length, 1);
-  assert.equal(contents.filter((row) => !catalog.has(row.video_id)).length, 3);
+  assert.equal(hidden.filter((row) => !reviewIds.has(row.video_id)).length, 3);
 });

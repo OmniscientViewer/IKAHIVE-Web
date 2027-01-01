@@ -29,6 +29,7 @@ def write_json_atomic(path: Path, payload) -> None:
 ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = ROOT / "catalog.json"
 EXCLUDED_PATH = ROOT / "data" / "identity-excluded.json"
+REVIEW_PATH = ROOT / "data" / "identity-review.json"
 CONTENTS_PATH = ROOT / "contents.json"
 VIDEOS_PATH = ROOT / "videos.json"
 YOUTUBE_LIVES_PATH = ROOT / "youtube_lives.json"
@@ -137,14 +138,18 @@ def excluded_ids() -> set[str]:
 
     A fan live, a re-upload of one and any edit cut from one are out of scope
     forever, so the catalog drops them the same way it drops a rejected row.
+    Rows still waiting for human review are held for the same reason: a stale
+    collector patch must not publish a row the review queue has not cleared.
     """
-    try:
-        payload = json.loads(EXCLUDED_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        payload = {}
-    items = payload.get("items") if isinstance(payload, dict) else payload
-    ids = {str(item.get("video_id")) for item in (items or [])
-           if isinstance(item, dict) and item.get("video_id")}
+    ids: set[str] = set()
+    for path in (EXCLUDED_PATH, REVIEW_PATH):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            payload = {}
+        items = payload.get("items") if isinstance(payload, dict) else payload
+        ids |= {str(item.get("video_id")) for item in (items or [])
+                if isinstance(item, dict) and item.get("video_id")}
     return ids | fan_lane.blocked_ids()
 
 

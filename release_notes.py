@@ -175,7 +175,7 @@ def sync_release_notes(archive_count: int | None = None) -> dict:
         notes["disclaimer_ko"] = DISCLAIMER_KO
         notes["disclaimer"] = DISCLAIMER
         NOTES_PATH.parent.mkdir(parents=True, exist_ok=True)
-        NOTES_PATH.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        NOTES_PATH.write_text(json.dumps(notes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"release-notes {count}")
     return notes
 

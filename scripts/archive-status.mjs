@@ -6,7 +6,8 @@ import path from "node:path";
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const FILES = [
   "contents.json", "videos.json", "youtube_lives.json", "notices.json",
-  "catalog.json", "shorts_ids.json", "data/music-archive.json",
+  "catalog.json", "shorts_ids.json", "data/identity-review.json", "data/quarantine.json",
+  "data/music-archive.json",
   "data/awards-archive.json", "data/chart-rankings.json", "data/mv-views.json",
   "data/release-notes.json",
 ];
@@ -72,10 +73,17 @@ export function auditArchive(files) {
       } else catalogVideoIds.add(row.video_id);
     } else errors.push("catalog.json[" + index + "]: unexpected item type");
   }
-  for (const id of allVideos) if (!catalogVideoIds.has(id)) errors.push("catalog missing video " + id);
+  const heldVideos = new Set();
+  for (const file of ["data/identity-review.json", "data/quarantine.json"]) {
+    const payload = files[file];
+    const items = Array.isArray(payload) ? payload : payload?.items || [];
+    for (const row of items) if (nonempty(row?.video_id)) heldVideos.add(row.video_id);
+  }
+  for (const id of allVideos) if (!heldVideos.has(id) && !catalogVideoIds.has(id)) errors.push("catalog missing video " + id);
   for (const id of allNotices) if (!catalogNoticeIds.has(id)) errors.push("catalog missing notice " + id);
   for (const id of catalogVideoIds) if (!allVideos.has(id)) errors.push("catalog orphan video " + id);
   for (const id of catalogNoticeIds) if (!allNotices.has(id)) errors.push("catalog orphan notice " + id);
+  const publishedVideos = [...allVideos].filter(id => !heldVideos.has(id));
 
   const hubShapes = {
     "data/music-archive.json": ["albums", "photos"],
@@ -112,7 +120,8 @@ export function auditArchive(files) {
   }
   return {
     ok: errors.length === 0,
-    counts, uniqueVideos: allVideos.size, uniqueNotices: allNotices.size,
+    counts, uniqueVideos: publishedVideos.length, uniqueNotices: allNotices.size,
+    heldVideos: heldVideos.size,
     catalogUniqueVideos: catalogVideoIds.size,
     metadata: {
       releaseNotesUpdatedAt: timestamp(notes?.updated_at),
