@@ -21,7 +21,7 @@ from pathlib import Path
 
 MAX_BODY = 4096
 MAX_IDS = 20
-DEADLINE_SECONDS = 24
+DEADLINE_SECONDS = 35
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 ALLOWED_REMOTES = {
     "https://github.com/OmniscientViewer/IKAHIVE-Web.git",
@@ -109,17 +109,21 @@ class Worker:
             })
             try:
                 collect_ok = self.run(self.root, "scripts/websub_ingest.sh", env, deadline)
-                # A failed collector can still have committed some verified
-                # data. The normal recovery workflow will publish that data.
-                publish_ok = collect_ok and self.run(
+                # The collector now hands its rows to the single writer as a
+                # local patch. Publish that patch before building the feed.
+                archive_ok = collect_ok and self.run(
+                    self.root, "scripts/publish_websub_patch.sh", env, deadline
+                )
+                feed_ok = archive_ok and self.run(
                     self.root, "scripts/publish_content_feed.sh", env, deadline
                 )
                 print(json.dumps({
                     "event": "direct-websub", "ids": len(ids),
-                    "collect_ok": collect_ok, "publish_ok": publish_ok,
+                    "collect_ok": collect_ok, "archive_ok": archive_ok,
+                    "feed_ok": feed_ok,
                     "elapsed_ms": round((time.monotonic() - start) * 1000),
                 }), flush=True)
-                return bool(publish_ok)
+                return bool(feed_ok)
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
