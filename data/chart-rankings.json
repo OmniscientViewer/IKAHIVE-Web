@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T02:40:11+09:00",
+ "updated_at": "2027-01-02T03:51:55+09:00",
  "fallback": false,
  "charts": [
   {
@@ -218,7 +218,7 @@
    "id": "youtube",
    "name": "YouTube Music",
    "source": "https://charts.youtube.com/charts/TopSongs/kr",
-   "updated_at": "2027-01-02T02:40:10+09:00",
+   "updated_at": "2027-01-02T03:51:53+09:00",
    "entries": [
     {
      "rank": 20,
@@ -270,7 +270,7 @@
    "id": "bugs",
    "name": "Bugs",
    "source": "https://music.bugs.co.kr/chart",
-   "updated_at": "2027-01-02T02:40:11+09:00",
+   "updated_at": "2027-01-02T03:51:55+09:00",
    "entries": [
     {
      "rank": 15,
