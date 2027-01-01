@@ -36,8 +36,13 @@ class DirectWorkerTest(unittest.TestCase):
                 return True
             with patch.dict(os.environ, {"WEBSUB_DIRECT_TOKEN": TOKEN}):
                 self.assertTrue(Worker(root, run).ingest([VIDEO]))
-            self.assertEqual([c[0] for c in calls], ["scripts/websub_ingest.sh", "scripts/publish_content_feed.sh"])
+            self.assertEqual([c[0] for c in calls], [
+                "scripts/websub_ingest.sh",
+                "scripts/publish_websub_patch.sh",
+                "scripts/publish_content_feed.sh",
+            ])
             self.assertEqual(calls[0][2], calls[1][2])
+            self.assertEqual(calls[1][2], calls[2][2])
             self.assertEqual(json.loads(calls[0][1]["WEBSUB_VIDEO_IDS"]), [VIDEO])
             self.assertEqual(calls[0][1]["GITHUB_REF"], "refs/heads/main")
             self.assertNotIn("WEBSUB_DIRECT_TOKEN", calls[0][1])
@@ -52,6 +57,12 @@ class DirectWorkerTest(unittest.TestCase):
                 return False
             self.assertFalse(Worker(root, fail_collect).ingest([VIDEO]))
             self.assertEqual(calls, ["scripts/websub_ingest.sh"])
+            archive_calls = []
+            def fail_archive(root, script, env, deadline):
+                archive_calls.append(script)
+                return not script.endswith("publish_websub_patch.sh")
+            self.assertFalse(Worker(root, fail_archive).ingest([VIDEO]))
+            self.assertEqual(archive_calls, ["scripts/websub_ingest.sh", "scripts/publish_websub_patch.sh"])
             self.assertFalse(Worker(root, lambda r,s,e,d: s.endswith("websub_ingest.sh")).ingest([VIDEO]))
 
     def test_locked_checkout_does_not_start_another_pipeline(self):

@@ -61,10 +61,10 @@ def rejection_reason(item: dict) -> str | None:
         return "private"
     if live.get("scheduledStartTime") and not live.get("actualStartTime"):
         return "upcoming"
-    if not passes_filter(title, description, channel, channel_id) or not detect_group(title, description, channel):
+    if not passes_filter(title, description, channel, channel_id) or not detect_group(title, description, channel, channel_id):
         # A short member name with no group evidence is not a rejection; it is a
         # question for review (see ``identity.PENDING``).
-        return "needs-review" if identity.verify(title, description, channel).status == identity.PENDING else "off-topic"
+        return "needs-review" if identity.verify(title, description, channel, channel_id=channel_id).status == identity.PENDING else "off-topic"
     if not published_date(snippet.get("publishedAt")):
         return "no-date"
     if not parse_duration(details.get("duration")):
@@ -110,7 +110,7 @@ def build_api_record(item: dict) -> dict | None:
                 fan_lane.block(video_id, decision.reason, channel_id=channel_id, channel=channel,
                                title=title)
             return None
-    verdict = identity.verify(title, description, channel)
+    verdict = identity.verify(title, description, channel, channel_id=channel_id)
     if not passes_filter(title, description, channel, channel_id):
         if verdict.status == identity.PENDING:
             identity.note_pending(video_id, title, channel, description=description,
@@ -229,7 +229,7 @@ def build_berriz_record(item: dict) -> dict | None:
         if group not in groups:
             groups.append(group)
     if not groups:
-        verdict = identity.verify(title, description, channel)
+        verdict = identity.verify(title, description, channel, channel_id=channel_id)
         if verdict.group:
             groups.extend(part.strip() for part in verdict.group.split(",") if part.strip())
     if not groups:

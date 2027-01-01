@@ -10,7 +10,7 @@ const NO_STORE = { "Cache-Control": "no-store" };
 // the existing repository_dispatch path.
 const DIRECT_URL = process.env.WEBSUB_DIRECT_URL || "";
 const DIRECT_TOKEN = process.env.WEBSUB_DIRECT_TOKEN || "";
-const DIRECT_TIMEOUT_MS = 27_000;
+const DIRECT_TIMEOUT_MS = 40_000;
 export const maxDuration = 45;
 
 async function tryDirect(videos: string[]): Promise<boolean> {

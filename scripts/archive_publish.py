@@ -211,7 +211,7 @@ def pending_index() -> dict:
 
 def apply_all(dry_run: bool = False) -> dict:
     index = pending_index()
-    report = {"applied": [], "failed": [], "rows": 0}
+    report = {"applied": [], "failed": [], "rows": 0, "conflicts": 0}
     for entry in index.get("patches", []):
         patch = read(Path(entry["path"]), None)
         if not patch:
@@ -228,9 +228,12 @@ def apply_all(dry_run: bool = False) -> dict:
             continue
         rows = sum(stat.get("added", 0) + stat.get("updated", 0) + stat.get("removed", 0)
                    for stat in result["files"].values())
+        conflicts = result.get("conflicts") or []
         report["rows"] += rows
+        report["conflicts"] += len(conflicts)
         report["applied"].append({"run": entry["run"], "workflow": entry["workflow"],
                                   "message": patch.get("message", ""), "rows": rows,
+                                  "conflicts": conflicts,
                                   "files": sorted(result["files"])})
     return report
 
@@ -282,6 +285,58 @@ def push(attempts: int = 3) -> dict:
     return {"pushed": False, "attempt": attempts}
 
 
+def publish_local(patch_path: Path, message: str, attempts: int = 3) -> dict:
+    """Apply one local collector patch and push it through the same writer path.
+
+    The WebSub direct worker produces ``.archive-ops/patch.json`` but does not
+    upload a GitHub artifact. Reuse the publisher's validation and retry rules
+    so that a direct-worker event is visible on main before the feed is built.
+    """
+    patch = read(patch_path, None)
+    if not patch:
+        return {"ok": False, "reason": "unreadable-patch"}
+
+    if not (patch.get("files") or {}):
+        return {"ok": True, "committed": False, "reason": "nothing-to-commit"}
+
+    def apply(regenerate_derived: bool) -> dict:
+        result = archive_ops.apply_patch(ROOT, patch)
+        if regenerate_derived:
+            regenerate()
+        return result
+
+    # The direct collector has already rebuilt catalog.json from the same
+    # rows. Avoid a second full rebuild on the common no-race path; a retry
+    # against newer main must regenerate it.
+    result = apply(regenerate_derived=False)
+    conflicts = result.get("conflicts") or []
+    committed = commit(message)
+    if not committed.get("committed"):
+        if committed.get("reason") == "nothing-to-commit":
+            return {"ok": True, "conflicts": conflicts, **committed}
+        return {"ok": False, "conflicts": conflicts, **committed}
+
+    for attempt in range(1, attempts + 1):
+        pushed = subprocess.run(["git", "-C", str(ROOT), "push", "origin", "HEAD:main"],
+                                capture_output=True, text=True)
+        if pushed.returncode == 0:
+            return {"ok": True, "committed": True, "pushed": True, "attempt": attempt,
+                    "conflicts": conflicts}
+        subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], check=False)
+        subprocess.run(["git", "-C", str(ROOT), "reset", "-q", "--hard", "FETCH_HEAD"], check=False)
+        retried = apply(regenerate_derived=True)
+        conflicts = retried.get("conflicts") or []
+        result = commit(message)
+        if not result.get("committed"):
+            if result.get("reason") == "nothing-to-commit":
+                return {"ok": True, "committed": False, "pushed": False,
+                        "attempt": attempt, "reason": "already-applied",
+                        "conflicts": conflicts}
+            return {"ok": False, "pushed": False, "attempt": attempt,
+                    "conflicts": conflicts, **result}
+    return {"ok": False, "committed": True, "pushed": False, "attempt": attempts}
+
+
 def summary_message() -> str:
     index = pending_index()
     lines = ["Publish collected archive changes", ""]
@@ -325,6 +380,10 @@ def main(argv=None) -> int:
     push_cmd = sub.add_parser("push")
     push_cmd.add_argument("--message", default="")
     push_cmd.add_argument("--attempts", type=int, default=3)
+    local_cmd = sub.add_parser("publish-local")
+    local_cmd.add_argument("--patch", type=Path, default=Path(".archive-ops/patch.json"))
+    local_cmd.add_argument("--message", default="Publish verified WebSub upload IDs")
+    local_cmd.add_argument("--attempts", type=int, default=3)
     prune_cmd = sub.add_parser("prune")
     prune_cmd.add_argument("--keep-hours", type=int, default=48)
     args = parser.parse_args(argv)
@@ -335,6 +394,10 @@ def main(argv=None) -> int:
     if args.command == "prune":
         print(json.dumps(prune(args.keep_hours), ensure_ascii=False))
         return 0
+    if args.command == "publish-local":
+        report = publish_local(args.patch, args.message, args.attempts)
+        print(json.dumps(report, ensure_ascii=False))
+        return 0 if report.get("ok") else 1
     if args.command == "apply":
         report = apply_all(args.dry_run)
         if not args.dry_run and report["applied"]:

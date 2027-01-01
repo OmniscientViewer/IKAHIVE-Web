@@ -407,7 +407,8 @@ class Collector:
             if not channel_registry.is_publishable(channel_id):
                 continue
             if reason == "fan-title-unproven" and not identity.verify(
-                str(item.get("title") or ""), "", str(item.get("channel") or "")
+                str(item.get("title") or ""), "", str(item.get("channel") or ""),
+                channel_id=channel_id,
             ).ok:
                 # Still somebody else's clip: it stays held instead of spending a unit.
                 continue

@@ -65,9 +65,9 @@ existing data preservation, and the matching snapshot/manifest pairs.
    redeploying the callback if direct processing fails. Stop the worker. The
    old callback and recovery workflows resume without a database migration.
 
-The worker bounds the combined ingest/publish process group to 24 seconds,
+The worker bounds the combined ingest/publish process group to 35 seconds,
 uses a non-blocking checkout lock, and returns 503 on contention, error or
-timeout. The webhook waits at most 27 seconds before existing dispatch fallback.
+timeout. The webhook waits at most 40 seconds before existing dispatch fallback.
 A timed-out worker can have already reserved an API unit or committed validated
 data; recovery reads latest main, and reservations/IDs remain deduplicated at
 the existing Git-backed gates. External Shorts format checks are also kept intact rather than guessing the
