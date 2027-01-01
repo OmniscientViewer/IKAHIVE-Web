@@ -7,10 +7,10 @@
    "total": 19484,
    "empty": 0,
    "invalid": 0,
-   "expired": 1,
+   "expired": 0,
    "dummy": 0,
-   "ok": 19483,
-   "repaired": 1,
+   "ok": 19484,
+   "repaired": 0,
    "notice_fallback": 0
   },
   {
@@ -78,10 +78,10 @@
   "total": 38993,
   "empty": 0,
   "invalid": 0,
-  "expired": 1,
+  "expired": 0,
   "dummy": 0,
-  "ok": 38992,
-  "repaired": 1,
+  "ok": 38993,
+  "repaired": 0,
   "notice_fallback": 0
  }
 }
