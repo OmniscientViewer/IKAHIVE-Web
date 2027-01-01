@@ -250,7 +250,10 @@ def commit(message: str) -> dict:
     problems = archive_ops.problems(ROOT)
     if problems:
         return {"committed": False, "problems": problems}
-    staged = [rel for rel in archive_ops.changed_paths(ROOT) if archive_ops.in_scope(rel)]
+    # apply-state.json is deliberately excluded from collector patches, but the
+    # publisher must commit it so the next checkout knows which runs landed.
+    staged = [rel for rel in archive_ops.changed_paths(ROOT)
+              if archive_ops.in_scope(rel) or rel == "data/apply-state.json"]
     if not staged:
         return {"committed": False, "reason": "nothing-to-commit"}
     subprocess.run(["git", "-C", str(ROOT), "add", "-A", "--", *staged], check=True)
@@ -272,8 +275,9 @@ def push(attempts: int = 3) -> dict:
             return {"pushed": True, "attempt": attempt}
         subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], check=False)
         subprocess.run(["git", "-C", str(ROOT), "reset", "-q", "--hard", "FETCH_HEAD"], check=False)
-        apply_all()
+        report = apply_all()
         regenerate()
+        mark_applied({str(item["run"]) for item in report.get("failed", [])})
         commit(summary_message())
     return {"pushed": False, "attempt": attempts}
 
@@ -286,17 +290,28 @@ def summary_message() -> str:
     return "\n".join(lines)
 
 
-def mark_applied(failed: set[str] | None = None) -> None:
+def mark_applied(failed: set[str] | None = None) -> bool:
     payload = state()
     index = pending_index()
     failed = failed or set()
+    changed = False
     for entry in index.get("patches", []):
-        if str(entry["run"]) in failed:
+        run = str(entry["run"])
+        if run in failed or run in payload["applied"]:
             continue
-        payload["applied"][str(entry["run"])] = {"workflow": entry.get("workflow"),
-                                                 "at": archive_ops.utcnow()}
+        payload["applied"][run] = {"workflow": entry.get("workflow"),
+                                   "at": archive_ops.utcnow()}
+        changed = True
+    if not changed:
+        return False
+    # Artifacts expire after a week; keeping a few thousand run ids is enough
+    # to stop replay without growing this committed file forever.
+    if len(payload["applied"]) > 5000:
+        newest = sorted(payload["applied"].items(), key=lambda item: item[1].get("at") or "")[-5000:]
+        payload["applied"] = dict(newest)
     payload["last_publish_at"] = archive_ops.utcnow()
     save_state(payload)
+    return True
 
 
 def main(argv=None) -> int:
@@ -327,19 +342,13 @@ def main(argv=None) -> int:
         write(PENDING / "report.json", report)
         print(json.dumps(report, ensure_ascii=False))
         return 0 if not report["failed"] else 1
+    report = read(PENDING / "report.json", {})
+    mark_applied({str(item["run"]) for item in report.get("failed", [])})
     result = commit(args.message or summary_message())
     if not result.get("committed"):
-        # A no-op patch is still applied. Mark it before the workflow's prune
-        # step so its artifact is released instead of being replayed forever.
-        if result.get("reason") == "nothing-to-commit":
-            report = read(PENDING / "report.json", {})
-            mark_applied({str(item["run"]) for item in report.get("failed", [])})
         print(json.dumps(result, ensure_ascii=False))
         return 0 if result.get("reason") == "nothing-to-commit" else 1
     pushed = push(args.attempts)
-    if pushed["pushed"]:
-        report = read(PENDING / "report.json", {})
-        mark_applied({str(item["run"]) for item in report.get("failed", [])})
     print(json.dumps({**result, **pushed}, ensure_ascii=False))
     return 0 if pushed["pushed"] else 1
 

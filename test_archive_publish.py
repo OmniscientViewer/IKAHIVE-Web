@@ -175,6 +175,18 @@ class PublisherTest(unittest.TestCase):
         self.assertIn("2", applied)
         self.assertNotIn("3", applied)
 
+    def test_applied_state_is_committed_with_the_publish(self):
+        self._queue(7, {})
+        self.publisher.apply_all()
+        self.assertTrue(self.publisher.mark_applied())
+        result = self.publisher.commit("Publish")
+        self.assertTrue(result["committed"])
+        committed = subprocess.run(
+            ["git", "-C", str(self.root), "show", "HEAD:data/apply-state.json"],
+            capture_output=True, text=True, check=True).stdout
+        self.assertIn('"7"', committed)
+        self.assertFalse(self.publisher.mark_applied())
+
     def test_invalid_archive_is_not_committed(self):
         (self.root / "contents.json").write_text(json.dumps([row("a"), row("a")]), encoding="utf-8")
         result = self.publisher.commit("Publish")
