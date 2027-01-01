@@ -1,5 +1,4 @@
 {
- "count": 18,
  "items": [
   {
    "video_id": "5ApgtonQtXc",
@@ -144,6 +143,15 @@
    "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
    "channel": "KPOP NEWS 01",
    "title": "Idol reaction to Stray Kids at 2026 MBC Gayo Daejejeon; Cortis, Rescene, RIIZE, TXT, ADP, IVE & More"
+  },
+  {
+   "video_id": "kzMFxJzcbTA",
+   "reason": "fan-live",
+   "blocked_at": "2027-01-01T13:49:44Z",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "title": "Idols reaction to ENHYPEN at 2026 MBC Gayo Daejejeon; ATEEZ, IVE, LNGSHOT, Hearts2Hearts, TXT & More"
   }
- ]
+ ],
+ "count": 19
 }
