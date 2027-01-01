@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T17:38:50Z",
+ "updated_at": "2027-01-01T18:36:06Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -43823,7 +43823,61 @@
    "source": "api",
    "title": "LE SSERAFIM's 'BOOMPALA' Performance Film Hits 100 Million YouTube Views #Shorts",
    "held_at": "2027-01-01T17:28:15Z"
+  },
+  {
+   "video_id": "3whjBHAXIYE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+   "channel": "MotionHive Dance Studio",
+   "source": "api",
+   "title": "[Kids K-POP] RESCENE - With",
+   "held_at": "2027-01-01T18:36:06Z"
+  },
+  {
+   "video_id": "Uj_PfUXyR60",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+   "channel": "MotionHive Dance Studio",
+   "source": "api",
+   "title": "[Hip-Hop] 01sail - With My Heart  #motionhive #dance",
+   "held_at": "2027-01-01T18:36:06Z"
+  },
+  {
+   "video_id": "eorwcOk4yBU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCnXMu6sXbtgaDbFzrLsHaIQ",
+   "channel": "MotionHive Dance Studio",
+   "source": "api",
+   "title": "[Waakcing] fkj - tui",
+   "held_at": "2027-01-01T18:36:06Z"
+  },
+  {
+   "video_id": "gxjo2Ac3III",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCNlGlU1P63p7UjikY_-aagg",
+   "channel": "LeeK Shot",
+   "source": "api",
+   "title": "[4K | Kpop in PUBLIC] Kacey @KILLERCREWHK  focus, ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Cover",
+   "held_at": "2027-01-01T18:36:06Z"
+  },
+  {
+   "video_id": "vepFA6Z9P4Y",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "SHINee's Onew Closes Taiwan New Year's Eve Concert as the Only K-Pop Act #Shorts",
+   "held_at": "2027-01-01T18:36:06Z"
+  },
+  {
+   "video_id": "x2zVcaEVcL4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCtHVhLbsDpUX28spXcWV6zg",
+   "channel": "K-POP Issue Pick",
+   "source": "api",
+   "title": "Girls' Generation, KARA Turn 20 in 2027 as Fin.K.L Prepare a Comeback #Shorts",
+   "held_at": "2027-01-01T18:36:06Z"
   }
  ],
- "count": 4759
+ "count": 4765
 }
