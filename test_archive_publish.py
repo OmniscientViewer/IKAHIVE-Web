@@ -51,6 +51,54 @@ class PublisherTest(unittest.TestCase):
                               "path": str(pending / "patch.json")}]}
         (self.root / ".pending-patches" / "index.json").write_text(json.dumps(index), encoding="utf-8")
 
+    def _api(self, handler):
+        server = HTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        os.environ["GITHUB_REPOSITORY"] = "o/r"
+        os.environ["GITHUB_TOKEN"] = "secret-token"
+        self.addCleanup(os.environ.pop, "GITHUB_REPOSITORY", None)
+        self.addCleanup(os.environ.pop, "GITHUB_TOKEN", None)
+        self.publisher.API = f"http://127.0.0.1:{server.server_address[1]}"
+
+    def test_prune_deletes_applied_patch_artifacts_and_keeps_the_rest(self):
+        deleted = []
+        listing = {"artifacts": [
+            {"id": 101, "name": "archive-ops", "created_at": "2027-01-01T00:00:00Z",
+             "workflow_run": {"id": 11}},
+            {"id": 102, "name": "archive-ops", "created_at": "2027-01-01T00:00:00Z",
+             "workflow_run": {"id": 12}},
+            {"id": 103, "name": "screenshots", "created_at": "2027-01-01T00:00:00Z",
+             "workflow_run": {"id": 13}},
+            {"id": 104, "name": "archive-ops", "created_at": "2020-01-01T00:00:00Z",
+             "workflow_run": {"id": 14}},
+        ]}
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = json.dumps(listing).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_DELETE(self):
+                deleted.append(int(self.path.rsplit("/", 1)[-1]))
+                self.send_response(204)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        (self.root / "data" / "apply-state.json").write_text(
+            json.dumps({"applied": {"11": {"workflow": "Auto sync"}}}), encoding="utf-8")
+        self._api(Handler)
+
+        self.assertEqual(self.publisher.prune(keep_hours=48), {"deleted": 1})
+        self.assertEqual(deleted, [101])
+        self.assertNotIn(104, deleted)
+
     def test_artifact_download_keeps_the_token_off_the_redirect(self):
         seen = {}
 
@@ -84,14 +132,7 @@ class PublisherTest(unittest.TestCase):
             def log_message(self, *args):
                 pass
 
-        server = HTTPServer(("127.0.0.1", 0), Handler)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        self.addCleanup(server.shutdown)
-        os.environ["GITHUB_REPOSITORY"] = "o/r"
-        os.environ["GITHUB_TOKEN"] = "secret-token"
-        self.addCleanup(os.environ.pop, "GITHUB_REPOSITORY", None)
-        self.addCleanup(os.environ.pop, "GITHUB_TOKEN", None)
-        self.publisher.API = f"http://127.0.0.1:{server.server_address[1]}"
+        self._api(Handler)
 
         path = self.publisher.download_patch({"id": 42})
 
@@ -133,6 +174,18 @@ class PublisherTest(unittest.TestCase):
         applied = json.loads((self.root / "data" / "apply-state.json").read_text())["applied"]
         self.assertIn("2", applied)
         self.assertNotIn("3", applied)
+
+    def test_applied_state_is_committed_with_the_publish(self):
+        self._queue(7, {})
+        self.publisher.apply_all()
+        self.assertTrue(self.publisher.mark_applied())
+        result = self.publisher.commit("Publish")
+        self.assertTrue(result["committed"])
+        committed = subprocess.run(
+            ["git", "-C", str(self.root), "show", "HEAD:data/apply-state.json"],
+            capture_output=True, text=True, check=True).stdout
+        self.assertIn('"7"', committed)
+        self.assertFalse(self.publisher.mark_applied())
 
     def test_invalid_archive_is_not_committed(self):
         (self.root / "contents.json").write_text(json.dumps([row("a"), row("a")]), encoding="utf-8")

@@ -169,7 +169,7 @@ def capture(root: Path, base: str, message: str, out: Path, paths=None, run=None
 
 
 def changed_paths(root: Path) -> list[str]:
-    done = git(root, "status", "--porcelain")
+    done = git(root, "status", "--porcelain", "--untracked-files=all")
     paths = []
     for line in done.stdout.splitlines():
         if len(line) < 4:

@@ -148,6 +148,43 @@ def download_patch(run: dict) -> Path | None:
     return None
 
 
+def delete_artifact(artifact_id: int) -> None:
+    request = urllib.request.Request(
+        f"{API}/repos/{repository()}/actions/artifacts/{artifact_id}",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "archive-publish"},
+        method="DELETE",
+    )
+    request.add_unredirected_header("Authorization", f"Bearer {token()}")
+    with urllib.request.urlopen(request, timeout=30):
+        pass
+
+
+def prune(keep_hours: int = 48) -> dict:
+    """Delete patch artifacts whose run is already applied.
+
+    Never delete an unapplied patch: a failed validation or push must leave the
+    collector handoff retryable. ``keep_hours`` is accepted for CLI
+    compatibility; GitHub's own artifact expiry handles abandoned runs.
+    """
+    applied = state()["applied"]
+    deleted, page = [], 1
+    while page <= 10:
+        items = api(f"/repos/{repository()}/actions/artifacts?per_page=100&page={page}").get("artifacts") or []
+        if not items:
+            break
+        for artifact in items:
+            if artifact.get("name") != ARTIFACT:
+                continue
+            run_id = str((artifact.get("workflow_run") or {}).get("id") or "")
+            if run_id in applied:
+                delete_artifact(artifact["id"])
+                deleted.append(artifact["id"])
+        if len(items) < 100:
+            break
+        page += 1
+    return {"deleted": len(deleted)}
+
+
 def collect(since_hours: int, only_run: str = "") -> dict:
     applied = state()["applied"]
     PENDING.mkdir(parents=True, exist_ok=True)
@@ -213,7 +250,10 @@ def commit(message: str) -> dict:
     problems = archive_ops.problems(ROOT)
     if problems:
         return {"committed": False, "problems": problems}
-    staged = [rel for rel in archive_ops.changed_paths(ROOT) if archive_ops.in_scope(rel)]
+    # apply-state.json is deliberately excluded from collector patches, but the
+    # publisher must commit it so the next checkout knows which runs landed.
+    staged = [rel for rel in archive_ops.changed_paths(ROOT)
+              if archive_ops.in_scope(rel) or rel == "data/apply-state.json"]
     if not staged:
         return {"committed": False, "reason": "nothing-to-commit"}
     subprocess.run(["git", "-C", str(ROOT), "add", "-A", "--", *staged], check=True)
@@ -235,8 +275,9 @@ def push(attempts: int = 3) -> dict:
             return {"pushed": True, "attempt": attempt}
         subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], check=False)
         subprocess.run(["git", "-C", str(ROOT), "reset", "-q", "--hard", "FETCH_HEAD"], check=False)
-        apply_all()
+        report = apply_all()
         regenerate()
+        mark_applied({str(item["run"]) for item in report.get("failed", [])})
         commit(summary_message())
     return {"pushed": False, "attempt": attempts}
 
@@ -249,17 +290,28 @@ def summary_message() -> str:
     return "\n".join(lines)
 
 
-def mark_applied(failed: set[str] | None = None) -> None:
+def mark_applied(failed: set[str] | None = None) -> bool:
     payload = state()
     index = pending_index()
     failed = failed or set()
+    changed = False
     for entry in index.get("patches", []):
-        if str(entry["run"]) in failed:
+        run = str(entry["run"])
+        if run in failed or run in payload["applied"]:
             continue
-        payload["applied"][str(entry["run"])] = {"workflow": entry.get("workflow"),
-                                                 "at": archive_ops.utcnow()}
+        payload["applied"][run] = {"workflow": entry.get("workflow"),
+                                   "at": archive_ops.utcnow()}
+        changed = True
+    if not changed:
+        return False
+    # Artifacts expire after a week; keeping a few thousand run ids is enough
+    # to stop replay without growing this committed file forever.
+    if len(payload["applied"]) > 5000:
+        newest = sorted(payload["applied"].items(), key=lambda item: item[1].get("at") or "")[-5000:]
+        payload["applied"] = dict(newest)
     payload["last_publish_at"] = archive_ops.utcnow()
     save_state(payload)
+    return True
 
 
 def main(argv=None) -> int:
@@ -273,10 +325,15 @@ def main(argv=None) -> int:
     push_cmd = sub.add_parser("push")
     push_cmd.add_argument("--message", default="")
     push_cmd.add_argument("--attempts", type=int, default=3)
+    prune_cmd = sub.add_parser("prune")
+    prune_cmd.add_argument("--keep-hours", type=int, default=48)
     args = parser.parse_args(argv)
 
     if args.command == "collect":
         print(json.dumps(collect(args.since_hours, args.run_id), ensure_ascii=False))
+        return 0
+    if args.command == "prune":
+        print(json.dumps(prune(args.keep_hours), ensure_ascii=False))
         return 0
     if args.command == "apply":
         report = apply_all(args.dry_run)
@@ -285,14 +342,13 @@ def main(argv=None) -> int:
         write(PENDING / "report.json", report)
         print(json.dumps(report, ensure_ascii=False))
         return 0 if not report["failed"] else 1
+    report = read(PENDING / "report.json", {})
+    mark_applied({str(item["run"]) for item in report.get("failed", [])})
     result = commit(args.message or summary_message())
     if not result.get("committed"):
         print(json.dumps(result, ensure_ascii=False))
         return 0 if result.get("reason") == "nothing-to-commit" else 1
     pushed = push(args.attempts)
-    if pushed["pushed"]:
-        report = read(PENDING / "report.json", {})
-        mark_applied({str(item["run"]) for item in report.get("failed", [])})
     print(json.dumps({**result, **pushed}, ensure_ascii=False))
     return 0 if pushed["pushed"] else 1
 

@@ -30,7 +30,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 # One writer. Never cancel a publisher that is mid-push.
 concurrency:
@@ -72,6 +72,13 @@ jobs:
       - name: Publish the verified feed
         if: always() && !cancelled()
         run: bash scripts/publish_content_feed.sh
+
+      - name: Delete patch artifacts that are applied
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+        run: python scripts/archive_publish.py prune --keep-hours 48
 
       - name: Report what was applied
         if: always()
