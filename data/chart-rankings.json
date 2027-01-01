@@ -1,12 +1,12 @@
 {
- "updated_at": "2027-01-02T03:51:55+09:00",
+ "updated_at": "2027-01-02T04:48:05+09:00",
  "fallback": false,
  "charts": [
   {
    "id": "melon",
    "name": "Melon",
    "source": "https://www.melon.com/chart/index.htm",
-   "updated_at": "2027-01-02T02:40:08+09:00",
+   "updated_at": "2027-01-02T04:48:01+09:00",
    "entries": [
     {
      "rank": 19,
@@ -72,51 +72,48 @@
    "id": "flo",
    "name": "FLO",
    "source": "https://www.music-flo.com/browse",
-   "updated_at": "2027-01-02T02:40:08+09:00",
+   "updated_at": "2027-01-02T04:48:02+09:00",
    "entries": [
     {
-     "rank": 39,
+     "rank": 47,
      "change": "same",
      "delta": 0,
      "title": "Looks Can Kill",
      "artist": "IVE",
      "group": "IVE",
      "artist_verified": true,
-     "previous_rank": 39,
+     "previous_rank": 47,
      "history": [
-      30,
-      27,
-      26,
-      28,
-      36,
-      39
+      47,
+      47
      ]
     },
     {
-     "rank": 73,
-     "change": "down",
+     "rank": 72,
+     "change": "up",
      "delta": 1,
      "title": "BANG BANG",
      "artist": "IVE",
      "group": "IVE",
      "artist_verified": true,
-     "previous_rank": 72,
+     "previous_rank": 73,
      "history": [
       73,
       73,
       72,
-      73
+      73,
+      72
      ]
     },
     {
      "rank": 78,
-     "change": "down",
-     "delta": 1,
+     "change": "same",
+     "delta": 0,
      "title": "404 (New Era)",
      "artist": "KiiiKiii",
      "group": "KiiiKiii",
      "artist_verified": true,
-     "previous_rank": 77,
+     "previous_rank": 78,
      "history": [
       76,
       76,
@@ -126,13 +123,13 @@
     },
     {
      "rank": 95,
-     "change": "down",
-     "delta": 1,
+     "change": "same",
+     "delta": 0,
      "title": "Pop Off Pop Off",
      "artist": "KiiiKiii",
      "group": "KiiiKiii",
      "artist_verified": true,
-     "previous_rank": 94,
+     "previous_rank": 95,
      "history": [
       95,
       95,
@@ -146,7 +143,7 @@
    "id": "spotify",
    "name": "Spotify",
    "source": "https://charts.spotify.com/charts/view/regional-kr-daily/latest",
-   "updated_at": "2027-01-02T02:40:09+09:00",
+   "updated_at": "2027-01-02T04:48:03+09:00",
    "entries": [
     {
      "rank": 24,
@@ -218,7 +215,7 @@
    "id": "youtube",
    "name": "YouTube Music",
    "source": "https://charts.youtube.com/charts/TopSongs/kr",
-   "updated_at": "2027-01-02T03:51:53+09:00",
+   "updated_at": "2027-01-02T04:48:04+09:00",
    "entries": [
     {
      "rank": 20,
@@ -270,7 +267,7 @@
    "id": "bugs",
    "name": "Bugs",
    "source": "https://music.bugs.co.kr/chart",
-   "updated_at": "2027-01-02T03:51:55+09:00",
+   "updated_at": "2027-01-02T04:48:05+09:00",
    "entries": [
     {
      "rank": 15,
