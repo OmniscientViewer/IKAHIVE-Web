@@ -8,6 +8,7 @@ import { loadArchiveNotices } from "./notices";
 import { loadYoutubeLives } from "./youtube-sync";
 import { loadYoutubePlaylists } from "./youtube-playlists";
 import { loadSummaries } from "./summaries";
+import { withoutTopicAudioDuplicates } from "./duplicate-visibility";
 
 export type CatalogItem = {
   id: string;
@@ -179,11 +180,15 @@ export function loadCatalog(): CatalogItem[] {
   const filePath = path.join(process.cwd(), "catalog.json");
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CatalogItem[];
-    if (Array.isArray(parsed) && parsed.length > 0) return withPersonalContents(parsed.filter(item => item.type === "notice" || !isBlockedBerrizRow(item)));
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return withoutTopicAudioDuplicates(
+        withPersonalContents(parsed.filter(item => item.type === "notice" || !isBlockedBerrizRow(item))),
+      );
+    }
   } catch {
     /* fall back to the preserved archive files */
   }
-  return withPersonalContents(mapLegacyCatalog());
+  return withoutTopicAudioDuplicates(withPersonalContents(mapLegacyCatalog()));
 }
 
 function playlistTagsFor(index: ReturnType<typeof loadYoutubePlaylists>, videoId: string, shorts: boolean) {

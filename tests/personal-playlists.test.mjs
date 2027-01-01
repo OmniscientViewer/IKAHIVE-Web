@@ -8,6 +8,7 @@ const hook = registerHooks({resolve(s,c,n) {
 }});
 const { quickPlaylists, quickPlaylistOwner, matchesQuickPlaylist } = await import("../app/personal-playlists.ts");
 const { loadCatalog, catalogContents } = await import("../app/catalog.ts");
+const { withoutTopicAudioDuplicates } = await import("../app/duplicate-visibility.ts");
 const { isBlockedBerrizRow, BLOCKED_COMMUNITY_LIVE_IDS } = await import("../app/berriz-source.ts");
 hook.deregister();
 const { matchesVideoQuery } = await import("../app/search.ts");
@@ -53,9 +54,13 @@ test("catalog merges the verified snapshot by video ID and retains legacy guest 
   const base=JSON.parse(readFileSync(new URL("../catalog.json",import.meta.url)));
   const combined=loadCatalog();
   const ids=new Set(combined.map(item=>item.id));
+  const visibleIds=new Set(withoutTopicAudioDuplicates(base).map(item=>item.id));
   assert.equal(ids.size,combined.length);
   for (const item of base) {
-    if (item.type !== "notice" && isBlockedBerrizRow(item)) {
+    if (!visibleIds.has(item.id)) {
+      assert.match(item.channel, / - Topic$/, `Only verified Topic audio may be hidden: ${item.id}`);
+      assert.ok(!ids.has(item.id), `Topic audio duplicate retained: ${item.id}`);
+    } else if (item.type !== "notice" && isBlockedBerrizRow(item)) {
       assert.ok(!ids.has(item.id), `Blocked community live retained: ${item.id}`);
     } else {
       assert.ok(ids.has(item.id), `Allowed archive item lost: ${item.id}`);

@@ -751937,8 +751937,9 @@
   {
     "id": "anHTENI5YSE",
     "type": "contents",
-    "group": "KiiiKiii",
+    "group": "IVE, KiiiKiii",
     "members": [
+      "레이",
       "하음"
     ],
     "category": "KiiiDEO",
@@ -751950,7 +751951,7 @@
     "url": "https://www.youtube.com/watch?v=anHTENI5YSE",
     "video_id": "anHTENI5YSE",
     "date": "2025-10-30",
-    "member": "하음",
+    "member": "레이, 하음",
     "duration": 1586,
     "thumbnail_url": "https://i.ytimg.com/vi/anHTENI5YSE/maxresdefault.jpg",
     "group_live": null,
@@ -752588,8 +752589,15 @@
   {
     "id": "vCGuEikDgf4",
     "type": "contents",
-    "group": "KiiiKiii",
-    "members": [],
+    "group": "IVE, KiiiKiii",
+    "members": [
+      "레이",
+      "지유",
+      "이솔",
+      "수이",
+      "하음",
+      "키야"
+    ],
     "category": "KiiiDEO",
     "bucket": "Original Contents",
     "published_at": "2025-05-15T03:01:37-07:00",
@@ -752599,7 +752607,7 @@
     "url": "https://www.youtube.com/watch?v=vCGuEikDgf4",
     "video_id": "vCGuEikDgf4",
     "date": "2025-05-15",
-    "member": null,
+    "member": "레이, 지유, 이솔, 수이, 하음, 키야",
     "duration": 2224,
     "thumbnail_url": "https://i.ytimg.com/vi/vCGuEikDgf4/maxresdefault.jpg",
     "group_live": null,
