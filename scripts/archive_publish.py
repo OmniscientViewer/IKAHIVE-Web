@@ -160,15 +160,13 @@ def delete_artifact(artifact_id: int) -> None:
 
 
 def prune(keep_hours: int = 48) -> dict:
-    """Delete patch artifacts that are applied or older than keep_hours.
+    """Delete patch artifacts whose run is already applied.
 
-    Artifact storage is a hard ceiling on the free plan: when it fills, every
-    collector upload fails and the handoff stops, so it must not accumulate.
+    Never delete an unapplied patch: a failed validation or push must leave the
+    collector handoff retryable. ``keep_hours`` is accepted for CLI
+    compatibility; GitHub's own artifact expiry handles abandoned runs.
     """
-    from datetime import datetime, timedelta, timezone
-
     applied = state()["applied"]
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=keep_hours)
     deleted, page = [], 1
     while page <= 10:
         items = api(f"/repos/{repository()}/actions/artifacts?per_page=100&page={page}").get("artifacts") or []
@@ -177,9 +175,8 @@ def prune(keep_hours: int = 48) -> dict:
         for artifact in items:
             if artifact.get("name") != ARTIFACT:
                 continue
-            created = datetime.fromisoformat(artifact["created_at"].replace("Z", "+00:00"))
             run_id = str((artifact.get("workflow_run") or {}).get("id") or "")
-            if run_id in applied or created < cutoff:
+            if run_id in applied:
                 delete_artifact(artifact["id"])
                 deleted.append(artifact["id"])
         if len(items) < 100:
@@ -332,6 +329,11 @@ def main(argv=None) -> int:
         return 0 if not report["failed"] else 1
     result = commit(args.message or summary_message())
     if not result.get("committed"):
+        # A no-op patch is still applied. Mark it before the workflow's prune
+        # step so its artifact is released instead of being replayed forever.
+        if result.get("reason") == "nothing-to-commit":
+            report = read(PENDING / "report.json", {})
+            mark_applied({str(item["run"]) for item in report.get("failed", [])})
         print(json.dumps(result, ensure_ascii=False))
         return 0 if result.get("reason") == "nothing-to-commit" else 1
     pushed = push(args.attempts)

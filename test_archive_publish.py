@@ -54,6 +54,7 @@ class PublisherTest(unittest.TestCase):
     def _api(self, handler):
         server = HTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
         os.environ["GITHUB_REPOSITORY"] = "o/r"
         os.environ["GITHUB_TOKEN"] = "secret-token"
@@ -70,6 +71,8 @@ class PublisherTest(unittest.TestCase):
              "workflow_run": {"id": 12}},
             {"id": 103, "name": "screenshots", "created_at": "2027-01-01T00:00:00Z",
              "workflow_run": {"id": 13}},
+            {"id": 104, "name": "archive-ops", "created_at": "2020-01-01T00:00:00Z",
+             "workflow_run": {"id": 14}},
         ]}
 
         class Handler(BaseHTTPRequestHandler):
@@ -94,6 +97,7 @@ class PublisherTest(unittest.TestCase):
 
         self.assertEqual(self.publisher.prune(keep_hours=48), {"deleted": 1})
         self.assertEqual(deleted, [101])
+        self.assertNotIn(104, deleted)
 
     def test_artifact_download_keeps_the_token_off_the_redirect(self):
         seen = {}
