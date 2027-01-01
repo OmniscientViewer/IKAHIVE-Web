@@ -770509,6 +770509,45 @@
     "playlists": null
   },
   {
+    "id": "8pV_aLR_1j0",
+    "type": "contents",
+    "group": "IVE",
+    "members": [
+      "장원영"
+    ],
+    "category": "아이브시절",
+    "bucket": "Stage",
+    "published_at": "2026-12-06T08:28:19Z",
+    "thumbnail": "https://i.ytimg.com/vi/8pV_aLR_1j0/hqdefault.jpg",
+    "title": "261206 2026 아시아 아티스트 어워즈 장원영  RED CARPET",
+    "content": "#IVE #아이브\n#장원영 #원영 #JANGWONYOUNG #AAA #AAA2026",
+    "url": "https://www.youtube.com/watch?v=8pV_aLR_1j0",
+    "video_id": "8pV_aLR_1j0",
+    "date": "2026-12-06",
+    "member": "장원영",
+    "duration": 117,
+    "thumbnail_url": "https://i.ytimg.com/vi/8pV_aLR_1j0/hqdefault.jpg",
+    "group_live": null,
+    "description": "#IVE #아이브\n#장원영 #원영 #JANGWONYOUNG #AAA #AAA2026",
+    "description_hashtags": [
+      "#IVE",
+      "#아이브",
+      "#장원영",
+      "#원영",
+      "#JANGWONYOUNG",
+      "#AAA",
+      "#AAA2026"
+    ],
+    "shorts": false,
+    "shorts_bucket": null,
+    "channel": "아이브시절",
+    "channel_id": "UC0JA2LOrXdX125N8_v2aACA",
+    "source_kind": "fan",
+    "fan_kind": "other",
+    "era_tags": null,
+    "playlists": null
+  },
+  {
     "id": "CIaPDnvqao0",
     "type": "youtube_live",
     "group": "IVE",

@@ -71,7 +71,7 @@
   "updated_at": "2026-12-31T19:35:47Z"
  },
  "radar_index": 8,
- "radar_at": "2027-01-01T04:29:23Z",
+ "radar_at": "2027-01-01T07:38:42Z",
  "query_last_run": {
   "IVE": 1798180164.7359672,
   "아이브": 1798180164.7359672,
@@ -118,8 +118,8 @@
   "MMA KiiiKiii": 1798768371.8903327,
   "AAA IVE": 1798777763.0622215,
   "TMA KiiiKiii": 1798777763.0622215,
-  "KGMA IVE": 1798638336.404067,
-  "인기가요 IVE": 1798638336.404067,
+  "KGMA IVE": 1798789121.5141563,
+  "인기가요 IVE": 1798789121.5141563,
   "인기가요 KiiiKiii": 1798644194.070328,
   "음악중심 IVE": 1798644194.070328,
   "음악중심 KiiiKiii": 1798649622.7442627,
@@ -292,9 +292,9 @@
    "units": 1
   }
  ],
- "rss_fallback_at": "2027-01-01T05:33:35Z",
+ "rss_fallback_at": "2027-01-01T07:39:08Z",
  "fan_index": 2,
- "fan_at": "2027-01-01T04:29:40Z",
+ "fan_at": "2027-01-01T07:38:46Z",
  "fan_total": 101,
  "fan_history_at": {
   "UC03QfSvEby-JERBBFm62pgA": "2026-12-29T08:37:21Z",
@@ -317,7 +317,8 @@
   "UC9rrq-HDlr2gXXsa5ZTM6Ww": "2026-12-31T18:41:20Z",
   "UCAbOxNPMRljia_1ZSFeqgxA": "2026-12-31T21:51:37Z",
   "UCBDbcPJ--aO-r4qXcgoxlaw": "2027-01-01T00:48:11Z",
-  "UCCMsuMtfZ0Fc_z_x0CA931A": "2027-01-01T04:29:40Z"
+  "UCCMsuMtfZ0Fc_z_x0CA931A": "2027-01-01T04:29:40Z",
+  "UCCt4rfnA8_ilcBvWxJI2J-Q": "2027-01-01T07:38:46Z"
  },
  "fan_history": {
   "UC03QfSvEby-JERBBFm62pgA": "EAAaHlBUOkNESWlFRFpFUkRrMlJUWkNPVFZFT0RKRVJUaw",
@@ -340,7 +341,8 @@
   "UC9rrq-HDlr2gXXsa5ZTM6Ww": "EAAaHlBUOkNESWlFRFl4TmtFek56UTJNa1EyUVRVNE9FWQ",
   "UCAbOxNPMRljia_1ZSFeqgxA": "EAAaHlBUOkNESWlFRE5FUmpOQk1qTkNPVGMxTkVRd09UUQ",
   "UCBDbcPJ--aO-r4qXcgoxlaw": "EAAaHlBUOkNESWlFREJFTWpjMk5UazNOalF3UXpnNU5EVQ",
-  "UCCMsuMtfZ0Fc_z_x0CA931A": "EAAaHlBUOkNESWlFREF4UXpreVJqTTRNemt4UWpFMU9Eaw"
+  "UCCMsuMtfZ0Fc_z_x0CA931A": "EAAaHlBUOkNESWlFREF4UXpreVJqTTRNemt4UWpFMU9Eaw",
+  "UCCt4rfnA8_ilcBvWxJI2J-Q": "EAAaHlBUOkNESWlFRFF6UWtGQ016aEJSVVF5UkRWQk16TQ"
  },
  "fan_checked": {
   "UC-RiM1oewCrfs3YqQP2mYNQ": "2026-12-29T08:37:21Z",
@@ -384,14 +386,16 @@
   "UCME0Hl3TSqu6YjtWiF7mrbA": "2027-01-01T00:48:11Z",
   "UCPf45aZQnEHn1J9C-HPlMSA": "2027-01-01T00:48:11Z",
   "UCNudC2C7RuymoUJ37fE-pag": "2027-01-01T04:29:40Z",
-  "UCQ7OXMxshxGvVzfLQMgHi1Q": "2027-01-01T04:29:40Z"
+  "UCQ7OXMxshxGvVzfLQMgHi1Q": "2027-01-01T04:29:40Z",
+  "UCQLfhv_7w8aa7GDigjxOjVw": "2027-01-01T07:38:46Z",
+  "UCRK0B74TSnFtOFN69M4e4Ow": "2027-01-01T07:38:46Z"
  },
  "fan_recent_groups": [
   "IVE",
-  "KiiiKiii",
-  "IVE",
   "",
   "IVE",
-  "KiiiKiii"
+  "KiiiKiii",
+  "KiiiKiii",
+  ""
  ]
 }

@@ -1,7 +1,7 @@
 {
- "updated_at": "2027-01-01T06:25:51Z",
- "count": 1741,
- "last_drain_at": "2027-01-01T05:33:29Z",
+ "updated_at": "2027-01-01T07:44:17Z",
+ "count": 1727,
+ "last_drain_at": "2027-01-01T07:39:01Z",
  "items": [
   {
    "video_id": "WK2zXhyFK3E",
@@ -18366,10 +18366,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "dWWnBRtKRYU",
@@ -18378,10 +18379,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "doDJkub0RPw",
@@ -18390,10 +18392,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "ecemI5znI40",
@@ -18402,10 +18405,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "f2e2Hz_jxpk",
@@ -18414,10 +18418,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "fElfSsm2aEQ",
@@ -18426,10 +18431,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "gKQS-_riIaI",
@@ -18438,10 +18444,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "gN4ma5sHlrg",
@@ -18450,10 +18457,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "gVjXkXsxjZs",
@@ -18462,10 +18470,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T05:28:56Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "jpiDthJROt4",
@@ -18474,10 +18483,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:50Z"
   },
   {
    "video_id": "kQG99jpiC2M",
@@ -18486,10 +18496,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "koWq4MNxysM",
@@ -18498,10 +18509,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "l0WoUMrnetk",
@@ -18510,10 +18522,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T05:28:56Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "l9-Q4iKPKGc",
@@ -18522,10 +18535,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:31:58Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "lEp1v-ef6wU",
@@ -18534,10 +18548,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "lQA8ZHWkuls",
@@ -18546,10 +18561,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T05:28:56Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "nFukLZWwokc",
@@ -18558,10 +18574,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "pp4yFalo3xE",
@@ -18570,10 +18587,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "puVJtBCCk0A",
@@ -18582,10 +18600,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:31:58Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "qa2SJQ2cfkQ",
@@ -18594,10 +18613,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "si-ldJ7uMGk",
@@ -18606,10 +18626,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "th6WANe0hG0",
@@ -18618,10 +18639,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "uOtZ-R4q7_E",
@@ -18630,10 +18652,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "uuAZrkMTeLY",
@@ -18642,10 +18665,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "uzVqbAMa3iA",
@@ -18654,10 +18678,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "v1MQWwiM1CM",
@@ -18666,10 +18691,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:31:58Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "v3TcOgab5Hc",
@@ -18678,10 +18704,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T05:28:56Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "vNicxxGposE",
@@ -18690,10 +18717,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "vjopYhabzNk",
@@ -18702,10 +18730,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "vr5fCoqvrms",
@@ -18714,10 +18743,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:31:58Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "wodXdmVziyM",
@@ -18726,10 +18756,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:31:58Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "xz3iR8dq50Y",
@@ -18738,10 +18769,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "yM8DSh4__ec",
@@ -18750,10 +18782,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:31:58Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "-Ngsvp-iIAU",
@@ -18762,10 +18795,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
+   "attempts": 1,
    "state": "pending",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "needs-review",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "0P2br066Nzc",
@@ -18774,10 +18808,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "0iJ3lV6l4G8",
@@ -18786,10 +18821,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "1I_wzwDrfEA",
@@ -18798,10 +18834,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "1IfU5FfgwLk",
@@ -18810,10 +18847,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "1X5qRWtt3zQ",
@@ -18822,10 +18860,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "1_qGy4gbdao",
@@ -18834,10 +18873,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "1cEetSP802w",
@@ -18846,10 +18886,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:30:06Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "1oMGiwc7ABw",
@@ -18858,10 +18899,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "2a8i6t85vEs",
@@ -18870,10 +18912,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "2pbEH4SiOeo",
@@ -18882,10 +18925,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "30bW7v2AXHI",
@@ -18894,10 +18938,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "33qoTlj77Yw",
@@ -18906,10 +18951,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:51Z"
   },
   {
    "video_id": "38zAWC4rvY0",
@@ -18918,10 +18964,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "3RD1xhJwdYU",
@@ -18930,10 +18977,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "3f6v52lt14I",
@@ -18942,10 +18990,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "3h6uj3QFKEo",
@@ -18954,10 +19003,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "3lRzy2MWVzk",
@@ -18966,10 +19016,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "4tpC8RzRktg",
@@ -18978,10 +19029,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "5Se6UKXYDTg",
@@ -18990,10 +19042,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "5gOKUg996vM",
@@ -19002,10 +19055,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
+   "attempts": 1,
    "state": "pending",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "filtered",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "5nlsHa20Yu8",
@@ -19014,10 +19068,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "5oiHjJ-2YfI",
@@ -19026,10 +19081,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
+   "attempts": 1,
    "state": "pending",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "filtered",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "5qExHnLNhmQ",
@@ -19038,10 +19094,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "6u3SZxVfeTs",
@@ -19050,10 +19107,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "6yV30xfQvhU",
@@ -19062,10 +19120,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "7bvOGb-rK8Q",
@@ -19074,10 +19133,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
+   "attempts": 1,
    "state": "pending",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "filtered",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "7ko3QgYYrbM",
@@ -19086,10 +19146,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "8XSOMJU6qwk",
@@ -19098,22 +19159,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "8pV_aLR_1j0",
-   "title": "261206 2026 아시아 아티스트 어워즈 장원영  RED CARPET",
-   "channel": "아이브시절",
-   "description": "",
-   "first_seen": "2027-01-01T03:32:49Z",
-   "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "9IjaJ6nwxGw",
@@ -19122,10 +19172,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "9RIXiNO9mdg",
@@ -19134,10 +19185,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "9mz7imjflRE",
@@ -19146,10 +19198,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:30:06Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "B9U5lWPh2QY",
@@ -19158,10 +19211,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "BIVnrFWjVpg",
@@ -19170,10 +19224,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:30:06Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "EdFTjCIuO68",
@@ -19182,10 +19237,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "EzvuDlKgkSg",
@@ -19194,10 +19250,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "HcETrUxx8ng",
@@ -19206,10 +19263,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "HvauteV-Hdw",
@@ -19218,10 +19276,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "IBIbxLNyixU",
@@ -19230,10 +19289,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "ICelXAMdTRA",
@@ -19242,10 +19302,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "IqEDLFvvu0g",
@@ -19254,10 +19315,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "JmzXtJbUc34",
@@ -19266,10 +19328,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "JsI-Z0gHVYY",
@@ -19278,10 +19341,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "KInO1DBK9j4",
@@ -19290,10 +19354,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "KTARwbhWrkU",
@@ -19302,10 +19367,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "MF0kIT59Qgw",
@@ -19314,10 +19380,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "MTF5iJInRzA",
@@ -19326,10 +19393,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T05:30:06Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "MdQp9ZY0D0I",
@@ -19338,10 +19406,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "N5xS7kzVjMo",
@@ -19350,10 +19419,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
+   "attempts": 1,
    "state": "pending",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "needs-review",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "NIbieKDfDE0",
@@ -19362,10 +19432,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "NoOEJbwAqlg",
@@ -19374,10 +19445,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:52Z"
   },
   {
    "video_id": "Nxl0QLpO19o",
@@ -19386,10 +19458,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T06:22:50Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:53Z"
   },
   {
    "video_id": "OUq9EujWD2k",
@@ -19398,10 +19471,11 @@
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
+   "attempts": 1,
+   "state": "rejected",
    "source": "fan-rss",
-   "reason": ""
+   "reason": "off-topic",
+   "checked_at": "2027-01-01T07:38:53Z"
   },
   {
    "video_id": "P7mLCaiotJc",
@@ -22020,54 +22094,6 @@
    "reason": ""
   },
   {
-   "video_id": "0IsNPiG4oJ0",
-   "title": "261206 키키 지유 직캠 (KiiiKiii JIYU FanCam) 'Pop Off Pop Off ' 직캠",
-   "channel": "idol_cam",
-   "description": "",
-   "first_seen": "2027-01-01T03:32:49Z",
-   "last_seen": "2027-01-01T06:21:47Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "KBGgKYq4SPo",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T03:32:49Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "KNja0I4xxvI",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T03:32:49Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "OlBmTOrFkfE",
-   "title": "🐿💚 이스탄불 Istanbul PUBG  아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
-   "channel": "02김가을",
-   "description": "",
-   "first_seen": "2027-01-01T03:32:49Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "URoFDSZQIcQ",
    "title": "261231 가요대제전 아이브 가을 IVE GAEUL #IVE #GAEUL #アイヴ #ガウル #가을 #아이브 #SHORTS",
    "channel": "02김가을",
@@ -22116,42 +22142,6 @@
    "reason": ""
   },
   {
-   "video_id": "fooDz4hbJZ4",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "hpeIKhyTUS4",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "itqKRfjw4iA",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "lQKDWl0bolM",
    "title": "261206 키키 이솔 직캠 (KiiiKiii Leesol FanCam) 'Pop Off Pop Off ' 직캠",
    "channel": "idol_cam",
@@ -22164,84 +22154,12 @@
    "reason": ""
   },
   {
-   "video_id": "nAFXNQUDuDg",
-   "title": "Out Now! #blackpink #kiiikiii #h2h  #lesserafim #popoffpopoff #mademynight #lemontang #kissandmakeup",
-   "channel": "Hyperpink Mashups",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T05:33:15Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "onkYBAqbj_U",
-   "title": "261231 가요대제전 아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
    "video_id": "pRsWvtb-xaA",
    "title": "Looks can kill #아이브 #IVE  #Lookscankill #shorts 4K  #wonyoung  #leeseo #rei #gaeul  #liz  #yujin",
    "channel": "CegooK",
    "description": "",
    "first_seen": "2027-01-01T03:32:49Z",
    "last_seen": "2027-01-01T03:32:49Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "t0S3_35YO7c",
-   "title": "#IVE #아이브 #アイヴ",
-   "channel": "jaden marko",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:33:43Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "wBNLHr-QBts",
-   "title": "🐶💜 이스탄불 Istanbul PUBG  아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "x0Q9VrGPabY",
-   "title": "🐹💛 이스탄불 Istanbul PUBG  아이브 레이 IVE REI #IVE #REI #アイヴ #レイ #아이브 #레이 #SHORTS",
-   "channel": "04直井 怜(なおい れい)",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
-   "attempts": 0,
-   "state": "pending",
-   "source": "fan-rss",
-   "reason": ""
-  },
-  {
-   "video_id": "zJHB1bJJ5G4",
-   "title": "261231 가요대제전 아이브 안유진 IVE ANYUJIN #IVE #ANYUJIN #アイヴ #ユジン #안유진 #아이브 #SHORTS",
-   "channel": "03안유진",
-   "description": "",
-   "first_seen": "2027-01-01T03:31:58Z",
-   "last_seen": "2027-01-01T03:36:14Z",
    "attempts": 0,
    "state": "pending",
    "source": "fan-rss",
