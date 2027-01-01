@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T13:57:55Z",
+ "updated_at": "2027-01-01T14:54:32Z",
  "items": [
   {
    "video_id": "-k5bjuczAak",
@@ -190,7 +190,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:37Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "14C4mU2KLIQ",
@@ -255,7 +255,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-28T19:38:41Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T14:43:36Z"
   },
   {
    "video_id": "230Vws2rO0k",
@@ -495,7 +495,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-29T19:47:01Z",
-   "last_seen": "2027-01-01T08:04:51Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "3gyhMwl1b38",
@@ -508,7 +508,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-28T19:38:41Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T14:43:37Z"
   },
   {
    "video_id": "3ix2ASs95To",
@@ -838,7 +838,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-28T19:38:41Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T14:43:37Z"
   },
   {
    "video_id": "5ya_bQHNtHE",
@@ -927,7 +927,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-31T17:33:43Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T14:43:37Z"
   },
   {
    "video_id": "6EUFJwHP5EU",
@@ -2249,7 +2249,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-29T19:47:01Z",
-   "last_seen": "2027-01-01T08:04:51Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "Dw096sWxfrw",
@@ -2715,7 +2715,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-31T11:46:23Z",
-   "last_seen": "2027-01-01T08:26:00Z"
+   "last_seen": "2027-01-01T14:43:36Z"
   },
   {
    "video_id": "HcwB-HJ-hrM",
@@ -2782,7 +2782,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:50Z",
-   "last_seen": "2027-01-01T08:26:01Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "IuAYy20oGk4",
@@ -3491,7 +3491,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:45Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "NxVhTmY1QlI",
@@ -3840,7 +3840,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:45Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "Qb1NvqKFxwY",
@@ -4061,7 +4061,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2027-01-01T08:04:51Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "S7vfZoMIr94",
@@ -4133,7 +4133,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-28T19:38:41Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T14:43:36Z"
   },
   {
    "video_id": "SLSgeQoqYU0",
@@ -4144,7 +4144,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-28T19:45:20Z",
-   "last_seen": "2027-01-01T08:04:51Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "SQ1d28Sjsxs",
@@ -4464,7 +4464,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:45Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "TfOQGAuXyWI",
@@ -4544,7 +4544,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-28T19:38:41Z",
-   "last_seen": "2027-01-01T07:56:00Z"
+   "last_seen": "2027-01-01T14:43:36Z"
   },
   {
    "video_id": "TrLJxu3taYo",
@@ -4557,7 +4557,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T19:41:21Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:06Z"
   },
   {
    "video_id": "TtZRJscotCo",
@@ -5960,7 +5960,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-29T12:08:51Z",
-   "last_seen": "2026-12-29T12:41:23Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "_Du5YAw6Hlg",
@@ -6376,7 +6376,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-31T11:46:23Z",
-   "last_seen": "2027-01-01T13:57:55Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "bGd339e822w",
@@ -7430,7 +7430,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:50Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "hPB8i2znwTg",
@@ -7585,7 +7585,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:50Z",
-   "last_seen": "2027-01-01T08:26:01Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "hwrmEznScCo",
@@ -8605,7 +8605,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-29T19:47:01Z",
-   "last_seen": "2027-01-01T08:04:51Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "o_L1csP4EJA",
@@ -8782,7 +8782,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-29T12:04:45Z",
-   "last_seen": "2027-01-01T07:56:26Z"
+   "last_seen": "2027-01-01T14:44:05Z"
   },
   {
    "video_id": "prKl-7iGmSA",
@@ -9508,7 +9508,7 @@
    "reason": "그룹 표기 확인",
    "source": "collect_external",
    "first_seen": "2026-12-29T19:47:01Z",
-   "last_seen": "2027-01-01T08:04:51Z"
+   "last_seen": "2027-01-01T14:48:58Z"
   },
   {
    "video_id": "vqgWyr6OAhs",
@@ -10380,7 +10380,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2027-01-01T04:31:30Z",
-   "last_seen": "2027-01-01T13:49:44Z"
+   "last_seen": "2027-01-01T14:54:32Z"
   },
   {
    "video_id": "yYWUlAtZJbg",
@@ -10393,7 +10393,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2027-01-01T05:33:18Z",
-   "last_seen": "2027-01-01T13:49:45Z"
+   "last_seen": "2027-01-01T14:54:32Z"
   },
   {
    "video_id": "-Ngsvp-iIAU",
@@ -10406,7 +10406,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2027-01-01T07:38:51Z",
-   "last_seen": "2027-01-01T13:49:45Z"
+   "last_seen": "2027-01-01T14:54:32Z"
   },
   {
    "video_id": "N5xS7kzVjMo",
@@ -10419,7 +10419,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2027-01-01T07:38:52Z",
-   "last_seen": "2027-01-01T13:49:45Z"
+   "last_seen": "2027-01-01T14:54:32Z"
   },
   {
    "video_id": "Ulb4p3uW1Rk",
@@ -10551,7 +10551,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2027-01-01T08:10:28Z",
-   "last_seen": "2027-01-01T13:49:45Z"
+   "last_seen": "2027-01-01T14:54:32Z"
   },
   {
    "video_id": "x3Oo16TmK_M",
@@ -10564,8 +10564,135 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2027-01-01T08:10:30Z",
-   "last_seen": "2027-01-01T13:49:45Z"
+   "last_seen": "2027-01-01T14:54:32Z"
+  },
+  {
+   "video_id": "azySb9EA7ZA",
+   "title": "[COMEBACK🎉] IVE アイヴ 아이브 - XOXZ [Music Bank] | KBS WORLD TV 250829",
+   "channel": "KBS WORLD TV",
+   "description": "#IVE #アイヴ #아이브 #XOXZ\n#MusicBank #뮤직뱅크 #ミュージックバンク #音乐银行\n\nFri 17:05 | Re-run : Sun 04:35, 12:45 (Seoul, UTC+9)\nKBS WORLD TV YouTube LIVE : 5:05PM...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "hlEUApzeHSY",
+   "title": "1초마다 짱이브 큐피드의 미모 저격 =͟͟͞͞➳❥ | #오늘말랑해",
+   "channel": "멜론 Melon",
+   "description": "ㄴ 이런 화살이라면 매일 맞을래요 (ˆ.⸝⸝⸝. ˆ) ໒꒱\n\n#IVE 가 1초 만에 추천받은 노래와\nDIVE에게 보내는 음악 편지까지!\n지금 #오늘말랑해 에서...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "cz205fdSIVE",
+   "title": "𝗣𝗢𝗩: Me & my friends listening to #404_NewEra ‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "𝗣𝗢𝗩: Me & my friends listening to #404_NewEra\n\n#POV #키키노래를들은나\n#KiiiKiii #키키 #404_NewEra\n@KiiiKiii_starship \n\n#New1theKOriginal#1theK#원더케이#원더케이오리지...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "1MoN9YsOwNM",
+   "title": "축제 무대를 가득 채운 키키의 New Era ✨#KiiiKiii #키키 #404_NewEra #404_뉴에라 #온더스팟 #OntheSpot #원더케이 #1theK",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "축제 무대를 가득 채운 키키의 New Era ✨\n\n#KiiiKiii #키키 #404_NewEra #404_뉴에라 #온더스팟 #OntheSpot  #New1theKOriginal#1theK#원더케이#원더케이오리지널\n\nK-POP...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "sSUs9kksn4Q",
+   "title": "[On the Spot Teaser] #키키 가 있다면 난 외롭지 않아 ꕤ₊˚⊹💃🪩#온더스팟 #KiiiKiii #키키 #DANCING_ALONE",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "[On the Spot Teaser] #키키 가 있다면 난 외롭지 않아 ꕤ₊˚⊹💃🪩#온더스팟 #KiiiKiii #키키 #DANCING_ALONE\n\n#New1theKOriginal#1theK#원더케이#원더케이오리지널...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "ACYL2YUBopI",
+   "title": "쌍쌍바 반띵 톡 아무 고민 없이 더 큰 쪽이 니꺼🧊이게 키키식 사랑법이야🧑‍🤝‍🧑🩵#키키 #댄싱얼론 #KiiiKiii #DANCING_ALONE",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "쌍쌍바 반띵 톡 아무 고민 없이 더 큰 쪽이 니꺼🧊이게 키키식 사랑법이야🧑‍🤝‍🧑🩵#키키 #댄싱얼론 #KiiiKiii #DANCING_ALONE #KiiiKiii_DANCINGALONE...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "XiLUlpGV0sg",
+   "title": "키미클에서 수이만 🌸샤- 폰트🌸인거 너무 웃김 #KiiiKiii_Mystery_Club #키키미스터리클럽 #키미클 #KiiiKiii #키키 ‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "키미클에서 수이만 🌸샤- 폰트🌸인거 너무 웃김\n\n#KiiiKiii_Mystery_Club #키키미스터리클럽 #키미클\n#KiiiKiii #키키\n@KiiiKiii_starship \n\n#New1theKOriginal#1theK#원더...",
+   "members": [
+    "수이"
+   ],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "Cf47t8AmkqM",
+   "title": "수이는 진짜 얼굴도 얼굴인데 얼굴도 얼굴임..#KiiiKiii #키키 #PopOffPopOff #온더스팟 #OntheSpot #원더케이 #1theK",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "수이는 진짜 얼굴도 얼굴인데 얼굴도 얼굴임..\n#KiiiKiii #키키 #PopOffPopOff #온더스팟 #OntheSpot \n#New1theKOriginal#1theK#원더케이#원더케이오리지널\n\nK-POP...",
+   "members": [
+    "수이"
+   ],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "eZQlTEBB9G0",
+   "title": "키미클에서『당 충전 매니저』를 맡고 있습니다! #KiiiKiii_Mystery_Club #키키미스터리클럽 #키미클#KiiiKiii #키키 ‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "키미클에서『당 충전 매니저』를 맡고 있습니다!\n\n#KiiiKiii_Mystery_Club #키키미스터리클럽 #키미클\n#KiiiKiii #키키\n@KiiiKiii_starship \n\n#New1theKOriginal#1theK#원더...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "nXR_YV-l4i8",
+   "title": "키키 트렌드의 중심 아니냐며..❤️‍🔥케이팝의 미래가 밝다🌟#liKe_KiiiKiii #라잌키키#KiiiKiii #키키 ‪@KiiiKiii_starship‬",
+   "channel": "1theK Originals - 원더케이 오리지널",
+   "description": "키키 트렌드의 중심 아니냐며..❤️‍🔥케이팝의 미래가 밝다🌟#liKe_KiiiKiii #라잌키키#KiiiKiii #키키  ⁨@KiiiKiii_starship \n\n#New1theKOriginal#1theK#원더케이#...",
+   "members": [],
+   "reason": "그룹 표기 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
+  },
+  {
+   "video_id": "ML1t0Igvth8",
+   "title": "[#뿅뿅지구오락실3] 미미의 입을 스쳐간 '그' 단어👄 방송엔 못 나가지만 아무튼 웃긴 미미의 오답ㅋㅋㅋ",
+   "channel": "샾잉 #ing",
+   "description": "티빙에서 스트리밍 : https://tving.onelink.me/xHqC/1spmh2b7 #뿅뿅지구오락실3 #이은지 #미미 #이영지 #안유진 we're :DIGGLE ...",
+   "members": [
+    "안유진"
+   ],
+   "reason": "정식 활동명 확인",
+   "source": "collect_external",
+   "first_seen": "2027-01-01T14:48:58Z",
+   "last_seen": "2027-01-01T14:48:58Z"
   }
  ],
- "count": 251
+ "count": 262
 }

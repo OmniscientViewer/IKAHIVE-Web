@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-01T08:06:14Z",
+ "generated_at": "2027-01-01T14:50:36Z",
  "provider": "youtube-data-api",
- "records": 19391,
+ "records": 19492,
  "channels": 259,
  "playlists": [
   {
@@ -102,6 +102,7 @@
     "FnbWLv5_1_E",
     "H7Fdj6oWEUI",
     "ICI6NutuZIY",
+    "J2SzUvBE6pE",
     "JU0k2WdTmSE",
     "MyFPgkab6f4",
     "Oy9eK7WXTDc",
@@ -830,6 +831,47 @@
    ]
   },
   {
+   "id": "PLK8rVA0_KzOcyTHIEc3dmP9NgQEyLHQeo",
+   "title": "뮤직뱅크 대기실 [Music Bank Interview Room]",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "item_count": 1181,
+   "videos": [
+    "yTCanO8NU6I",
+    "-acMSDXR6fU",
+    "Qh17ven4BWw",
+    "yd0MNhpRx5I",
+    "aBMc5v5V2D0",
+    "SDiD-Q2LKXQ",
+    "BAswPSjhfr8",
+    "rQm_d8puYcQ",
+    "oDtniOEQOX4",
+    "y-9dTFgl2iU",
+    "BKtA_fh9t-0",
+    "x6WKUk8ihaU",
+    "X-JkZPLrJdk",
+    "7OjIuHIRbU0",
+    "_4fJzue7vGY",
+    "rup2RX06A9c",
+    "uKuIljKxudA",
+    "oK6eNCVhgYU",
+    "ycev_4_UfUU",
+    "5-qA-_YMWX0",
+    "c4R2PqQzS08",
+    "H5HH7xRxZig",
+    "XV9FdN8va_Y",
+    "nj_5ohE5Olw",
+    "pu967gSBCh8",
+    "y2U-BdliMrM",
+    "MsicEDjS5Ro",
+    "mmLNmuqtG6Y",
+    "AQIcb6P0KBk",
+    "3VQvetqhPn0",
+    "0L-rH3ajWCA",
+    "YmlytawRT_0"
+   ]
+  },
+  {
    "id": "PLK8rVA0_KzOchyp93Pty4dpIed-713OOa",
    "title": "2025 뮤직뱅크 글로벌 페스티벌 in JAPAN",
    "channel": "KBS Kpop",
@@ -867,46 +909,6 @@
     "m5TMsa1HCNc",
     "QsyK33WNh3A",
     "HXBX87KuYRM"
-   ]
-  },
-  {
-   "id": "PLK8rVA0_KzOcyTHIEc3dmP9NgQEyLHQeo",
-   "title": "뮤직뱅크 대기실 [Music Bank Interview Room]",
-   "channel": "KBS Kpop",
-   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-   "item_count": 1181,
-   "videos": [
-    "yTCanO8NU6I",
-    "-acMSDXR6fU",
-    "Qh17ven4BWw",
-    "yd0MNhpRx5I",
-    "aBMc5v5V2D0",
-    "SDiD-Q2LKXQ",
-    "BAswPSjhfr8",
-    "rQm_d8puYcQ",
-    "oDtniOEQOX4",
-    "y-9dTFgl2iU",
-    "BKtA_fh9t-0",
-    "x6WKUk8ihaU",
-    "X-JkZPLrJdk",
-    "7OjIuHIRbU0",
-    "_4fJzue7vGY",
-    "rup2RX06A9c",
-    "uKuIljKxudA",
-    "oK6eNCVhgYU",
-    "ycev_4_UfUU",
-    "5-qA-_YMWX0",
-    "c4R2PqQzS08",
-    "H5HH7xRxZig",
-    "XV9FdN8va_Y",
-    "nj_5ohE5Olw",
-    "pu967gSBCh8",
-    "y2U-BdliMrM",
-    "mmLNmuqtG6Y",
-    "AQIcb6P0KBk",
-    "3VQvetqhPn0",
-    "0L-rH3ajWCA",
-    "YmlytawRT_0"
    ]
   },
   {
@@ -1164,6 +1166,30 @@
    ]
   },
   {
+   "id": "PLK8rVA0_KzOfIkB7BQ8Wfw7O8Z1J53BwU",
+   "title": "This Week : MUST SEE",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "item_count": 344,
+   "videos": [
+    "UcZ0u99HVB0",
+    "6l-fkL_5PCE",
+    "CIaPDnvqao0",
+    "3XP9DyK70Tk",
+    "d7s-2eLvT8Q",
+    "zMt2IggWazI",
+    "QUJaRLG4z6g",
+    "YCvS7cRlRpU",
+    "7yMisDZugYQ",
+    "ThViJ6Xh5OE",
+    "IrRh1rY5SVQ",
+    "BQg3n9F7SQc",
+    "CKsuPRFpC2s",
+    "o4uCQoG-2vE",
+    "wZh4sZ-QjHc"
+   ]
+  },
+  {
    "id": "PLK8rVA0_KzOd_wN_krkzcomekKNIVHqvY",
    "title": "MusicBank 원테이크 4K [ONETAKE CAM]",
    "channel": "KBS Kpop",
@@ -1181,29 +1207,6 @@
     "BQg3n9F7SQc",
     "Yy5W59zJn_A",
     "onmmF5fcxDI",
-    "CKsuPRFpC2s",
-    "o4uCQoG-2vE",
-    "wZh4sZ-QjHc"
-   ]
-  },
-  {
-   "id": "PLK8rVA0_KzOfIkB7BQ8Wfw7O8Z1J53BwU",
-   "title": "This Week : MUST SEE",
-   "channel": "KBS Kpop",
-   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-   "item_count": 331,
-   "videos": [
-    "6l-fkL_5PCE",
-    "CIaPDnvqao0",
-    "3XP9DyK70Tk",
-    "d7s-2eLvT8Q",
-    "zMt2IggWazI",
-    "QUJaRLG4z6g",
-    "YCvS7cRlRpU",
-    "7yMisDZugYQ",
-    "ThViJ6Xh5OE",
-    "IrRh1rY5SVQ",
-    "BQg3n9F7SQc",
     "CKsuPRFpC2s",
     "o4uCQoG-2vE",
     "wZh4sZ-QjHc"
@@ -1539,7 +1542,7 @@
    "title": "더 시즌즈 - 성시경의 고막남친",
    "channel": "KBS Kpop",
    "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-   "item_count": 3249,
+   "item_count": 3270,
    "videos": [
     "QUJaRLG4z6g",
     "_98af6oFf_c",
@@ -1556,6 +1559,18 @@
     "_lNL1wT51oo",
     "uxrCKbvobZY",
     "86vdqw42n_Y"
+   ]
+  },
+  {
+   "id": "PLK8rVA0_KzOdSQTm7lP1VrHriUcNevDGo",
+   "title": "🎬 뮤직뱅크 무대 몰아보기 [Music Bank Stage Compilation]",
+   "channel": "KBS Kpop",
+   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
+   "item_count": 263,
+   "videos": [
+    "CIaPDnvqao0",
+    "AW7LIScyOUM",
+    "XdSARSVzVks"
    ]
   },
   {
@@ -1622,17 +1637,6 @@
    "videos": [
     "uqfEnipPawI",
     "K1er1NOmdD8"
-   ]
-  },
-  {
-   "id": "PLK8rVA0_KzOdSQTm7lP1VrHriUcNevDGo",
-   "title": "🎬 뮤직뱅크 무대 몰아보기 [Music Bank Stage Compilation]",
-   "channel": "KBS Kpop",
-   "channel_id": "UCeLPm9yH_a_QH8n6445G-Ow",
-   "item_count": 263,
-   "videos": [
-    "CIaPDnvqao0",
-    "AW7LIScyOUM"
    ]
   }
  ]
