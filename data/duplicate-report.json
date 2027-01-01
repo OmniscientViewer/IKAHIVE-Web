@@ -1263,7 +1263,7 @@
   {
    "channel": "kbs world tv",
    "title": "I DO ME - KiiiKiii キキ 키키 #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
-   "duration": 20,
+   "duration": 21,
    "ids": [
     "2C-VBtGu_cs",
     "vw4GQeWd1HE"
@@ -1290,17 +1290,45 @@
   },
   {
    "channel": "kbs world tv",
+   "title": "[HOT DEBUT] I DO ME - KiiiKiii #I_DO_ME #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
+   "duration": 12,
+   "ids": [
+    "Fl631IZJ6HE",
+    "iGCakivHg1s"
+   ],
+   "dates": [
+    "2025-02-28",
+    "2025-02-28"
+   ],
+   "canonical": "Fl631IZJ6HE"
+  },
+  {
+   "channel": "kbs world tv",
    "title": "BTG - KiiiKiii #BTG #KiiiKiii #キキ #키키 #Shorts #MusicBank | KBS WORLD TV",
-   "duration": 25,
+   "duration": 26,
    "ids": [
     "TA_-0Q3edBo",
-    "dwsRrtBJC8E"
+    "WN7ipv9gA74"
    ],
    "dates": [
     "2025-04-06",
-    "2025-04-06"
+    "2025-04-12"
    ],
    "canonical": "TA_-0Q3edBo"
+  },
+  {
+   "channel": "starship",
+   "title": "[펩시 X 아이브] NEW PEPSI 엑스트라 피즈 !_6s",
+   "duration": 7,
+   "ids": [
+    "sJcY0bB4wbk",
+    "weSVVyu0EA4"
+   ],
+   "dates": [
+    "2026-06-05",
+    "2026-06-05"
+   ],
+   "canonical": "sJcY0bB4wbk"
   },
   {
    "channel": "1thek originals - 원더케이 오리지널",
@@ -2871,8 +2899,8 @@
    "canonical": "Is5aaVlva94"
   }
  ],
- "strict_group_count": 179,
- "loose_group_count": 209,
+ "strict_group_count": 181,
+ "loose_group_count": 211,
  "loose_groups": [
   {
    "title": "IZ*ONE (아이즈원) Concept Trailer B cut #KIMMINJU",
@@ -3811,6 +3839,6 @@
    ]
   }
  ],
- "annotated": 5,
+ "annotated": 3,
  "deleted": 0
 }

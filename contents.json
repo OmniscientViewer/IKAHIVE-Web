@@ -294,7 +294,8 @@
     "bucket": "Stage",
     "shorts": true,
     "url": "https://www.youtube.com/shorts/iGCakivHg1s",
-    "shorts_bucket": "Stage"
+    "shorts_bucket": "Stage",
+    "duplicate_of": "Fl631IZJ6HE"
   },
   {
     "date": "2026-11-15",
@@ -524,7 +525,8 @@
     "duration_verified_at": "2027-01-01T12:56:59Z",
     "bucket": "Original Contents",
     "shorts": false,
-    "url": "https://www.youtube.com/watch?v=weSVVyu0EA4"
+    "url": "https://www.youtube.com/watch?v=weSVVyu0EA4",
+    "duplicate_of": "sJcY0bB4wbk"
   },
   {
     "date": "2025-08-08",
@@ -510993,7 +510995,8 @@
       "#音乐银行"
     ],
     "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
-    "source_kind": "external"
+    "source_kind": "external",
+    "duplicate_of": "TA_-0Q3edBo"
   },
   {
     "date": "2025-03-10",
