@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "kind": "restoration-candidates",
- "generated_at": "2027-01-01T11:05:52Z",
+ "generated_at": "2027-01-01T11:13:21Z",
  "reviewed_total": 305,
  "source": "collect_external identity-review",
  "policy": {
