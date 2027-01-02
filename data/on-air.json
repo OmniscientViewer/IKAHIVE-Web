@@ -1,11 +1,112 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-02T12:02:56Z",
- "checked": 1798891376769,
+ "generated_at": "2027-01-02T12:49:48Z",
+ "checked": 1798894188659,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
- "items": [],
- "confirmed": {}
+ "confirmed": {
+  "WgapDpoAE3Y": 1798894188.659354
+ },
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "buApt4kF6UO6kouk7hQ4CIuAOLQ",
+   "id": "WgapDpoAE3Y",
+   "snippet": {
+    "publishedAt": "2027-01-02T12:36:58Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "24 Oras Express Weekend: January 2, 2027 [HD]",
+    "description": "Narito ang mga balitang ating tinutukan ngayong Sabado, January 2, 2027:\n\n“Mother of all bombs,” pinasabog ng Amerika sa Farsi Island sa Iran\n\nOfficial replica ng Poong Nazareno, inikot sa mga barangay sa Quiapo\n\nSunog sa pagpasok ng Bagong Taon, naitala sa ilang lugar\n\nMahigit 700,000 eco-friendly balloons na pinakawalan sa UAE, inalmahan\n\nMga turista sa Baguio, sinulit ang natitirang araw ng bakasyon\n\nMga turistang nag-Bagong Taon sa Boracay, sinusulit ang bakasyon\n\nAmihan at easterlies, magpapaulan sa ilang bahagi ng bansa bukas\n\nRider patay, isa pa nasa ICU sa salpukan ng 2 motorsiklo sa Zamboanga City\n\nIlang airlines, nagkansela ng flights sa Middle East\n\nMalawakang baha, naranasan sa southern California\n\nMga Pinoy sa Middle East, pinag-iingat dahil sa hidwaan ng US-Israel at Iran\n\nGood Vibes – Bata binato ang mga itlog ng kanilang prosperity bowl\n\nLalaki patay sa pananaga ng sariling ama; kanyang asawa at ina sugatan\n\nBabae sa Davao City, nabiktima umano ng ligaw na bala\n\nMga naputukan sa Salubong 2027 umakyat sa 802—DOH\n\nMariz Umali, makakasama na ni Ivan Mayrina sa 24 Oras Weekend\n\n\n\n\n\n24 Oras Weekend is GMA Network’s flagship newscast, anchored by Ivan Mayrina and Pia Arcangel. It airs on GMA-7, Saturdays and Sundays at 5:30 PM (PHL Time). For more videos from 24 Oras Weekend, visit  http://www.gmanews.tv/24orasweekend.\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews2026\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/WgapDpoAE3Y/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/WgapDpoAE3Y/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/WgapDpoAE3Y/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/WgapDpoAE3Y/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/WgapDpoAE3Y/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/WgapDpoAE3Y/fhddefault.jpg",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "GMA News",
+    "tags": [
+     "24 Oras Weekend live today",
+     "24 Oras Weekend today",
+     "24 Oras livestream today",
+     "24 Oras weekend",
+     "24 oras today",
+     "24 oras weekend live",
+     "24 oras weekend live today",
+     "Breaking News",
+     "GMA 24 Oras Weekend live",
+     "GMA Network",
+     "GMA News",
+     "GMA News today",
+     "News",
+     "format: highlight",
+     "fulleps",
+     "gendermale",
+     "genre: Breaking News",
+     "genre: Newscast",
+     "person: Pia Arcangel",
+     "series: 24 Oras Weekend",
+     "topic: report",
+     "vertical: news"
+    ],
+    "categoryId": "25",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "fil",
+    "localized": {
+     "title": "24 Oras Express Weekend: January 2, 2027 [HD]",
+     "description": "Narito ang mga balitang ating tinutukan ngayong Sabado, January 2, 2027:\n\n“Mother of all bombs,” pinasabog ng Amerika sa Farsi Island sa Iran\n\nOfficial replica ng Poong Nazareno, inikot sa mga barangay sa Quiapo\n\nSunog sa pagpasok ng Bagong Taon, naitala sa ilang lugar\n\nMahigit 700,000 eco-friendly balloons na pinakawalan sa UAE, inalmahan\n\nMga turista sa Baguio, sinulit ang natitirang araw ng bakasyon\n\nMga turistang nag-Bagong Taon sa Boracay, sinusulit ang bakasyon\n\nAmihan at easterlies, magpapaulan sa ilang bahagi ng bansa bukas\n\nRider patay, isa pa nasa ICU sa salpukan ng 2 motorsiklo sa Zamboanga City\n\nIlang airlines, nagkansela ng flights sa Middle East\n\nMalawakang baha, naranasan sa southern California\n\nMga Pinoy sa Middle East, pinag-iingat dahil sa hidwaan ng US-Israel at Iran\n\nGood Vibes – Bata binato ang mga itlog ng kanilang prosperity bowl\n\nLalaki patay sa pananaga ng sariling ama; kanyang asawa at ina sugatan\n\nBabae sa Davao City, nabiktima umano ng ligaw na bala\n\nMga naputukan sa Salubong 2027 umakyat sa 802—DOH\n\nMariz Umali, makakasama na ni Ivan Mayrina sa 24 Oras Weekend\n\n\n\n\n\n24 Oras Weekend is GMA Network’s flagship newscast, anchored by Ivan Mayrina and Pia Arcangel. It airs on GMA-7, Saturdays and Sundays at 5:30 PM (PHL Time). For more videos from 24 Oras Weekend, visit  http://www.gmanews.tv/24orasweekend.\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews2026\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+    },
+    "defaultAudioLanguage": "und"
+   },
+   "contentDetails": {
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2027-01-02T12:36:58Z",
+    "scheduledStartTime": "2027-01-02T12:36:45Z",
+    "activeLiveChatId": "Cg0KC1dnYXBEcG9BRTNZKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILV2dhcERwb0FFM1k"
+   }
+  }
+ ],
+ "count": 1
 }
