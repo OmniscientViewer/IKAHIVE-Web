@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T04:49:31Z",
+ "updated_at": "2027-01-02T05:07:31Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -50465,7 +50465,547 @@
    "source": "api",
    "title": "【中島歩】インタビュー前のおちゃめな一面",
    "held_at": "2027-01-02T03:33:34Z"
+  },
+  {
+   "video_id": "TRfk1hQyB6o",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【本田望結 22歳】芸能生活20年目に感謝　妹との二人暮らしは“紗来ファースト”",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "cW9HeHLn6kQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【髙石あかり】俳優としての2027年の目標は？",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "hOsVVl50Ggg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbhQRYs39PO_5-xl7meSikg",
+   "channel": "엔믹스기특해",
+   "source": "api",
+   "title": "🩵엔믹스(NMIXX)🩵진솔이는 민트색도 노란색도 둘 다 너무 잘 어울려🩵 #릴리 #해원 #설윤 #배이 #지우 #규진 #엔믹스 #엔믹스기특해 #엔써",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "kjR8Jo5Y90A",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【本田望結】2026年は妹・紗来であふれた1年",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "li1mFKtJTss",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_KUu9MdvPEFoCeNFE5FhZQ",
+   "channel": "Shutterbugs 케이팝",
+   "source": "api",
+   "title": "261224 가요대전 엔믹스 해원 지우 설윤 배이 직캠",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "mLjkg6YPtvM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【本田紗来 19歳】大学生になって印象的だったこと",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "vpLr_B_sia4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC_KUu9MdvPEFoCeNFE5FhZQ",
+   "channel": "Shutterbugs 케이팝",
+   "source": "api",
+   "title": "261231 가요대제전 옆에서 찍은 이안 지우 카르멘 예온",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "-7_25RdpwhA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "지영 RESCENE 리센느 'Deja Vu' 쇼츠 (20261219) #솔라마일드 #SOLARMILD [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:28Z"
+  },
+  {
+   "video_id": "-uMmJJrgHpE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "원샷크루 비쥬얼 여신 해로님은 버스킹 준비 중!! 쇼츠 (20261221) #원샷크루 #ONESHOTcrew #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "0_tByIMHT48",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "엔믹스 오해원, 곡 끝나자 첫 행동은?",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "5ir0xkAxOjk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "세븐틴 도겸 LALALI, 원래 누구 곡?",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "72xyKUQyai4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "ARTMS 날개 아래 두 명은 뭘 할까?",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "7PQZ2-BpiOs",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "민서율 [ aespa (에스파) 'Kiss n tell' ] (20261226) #플러티 #FLIRTY [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "AhctEd1nYnc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "구두 신고 날아오른 설윤 #SULLYOON #설윤 #NMIXX #엔믹스",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "GHudkqibgZI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCBDbcPJ--aO-r4qXcgoxlaw",
+   "channel": "TCKKPOP",
+   "source": "api",
+   "title": "261231 ITZY Yuna 있지 유나 | MBC가요대제전 MBC Gayo Daejejeon",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "HSVoXMztzzg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm8IooQv-zQwqDX36xP4g9A",
+   "channel": "최애아카이브",
+   "source": "api",
+   "title": "미국에서 정체숨긴 카리나 #카리나 #닝닝 #지젤 #윈터 #에스파",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "LdoQqm5y7Zc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "아워웨이 비쥬얼 여신 은서님은 촬영 준비중!! 쇼츠 (20261219) #아워웨이 #OURWAY [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "Lv_NDWxsSvY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "젠키 aespa 에스파 'Kiss n tell' 쇼츠 (20261230) #메모리즈크루 #memoriescrew [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "Mtz6DgJXgWc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "하츠투하츠 첫 라디오 출근길, 데뷔 며칠 뒤?",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "QQGrVZp50p8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "유진냥 [ aespa (에스파) 'Kiss n tell' ] (20261226) #플러티 #FLIRTY [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "T87_ifo27F8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCqWE8kQQRTn1fzRqebFxt6w",
+   "channel": "허니라이언",
+   "source": "api",
+   "title": "손예진·현빈, 레드카펫 손인사도 똑같을까?",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "VZrrqQR2CKw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "SIDE SHOT CAM TWICE 트와이스 'KNOCK KNOCK' 쇼츠 (20261224) #스파키 #SPARKY #홍대버스킹 @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "aaKzUXO_A5I",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "징 [ aespa (에스파) 'LEMONADE' ] (20261205) #SEASON #시즌 @실내버스킹 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "chpZ9i8Dn7M",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCS7W22-coWXOmlyN97S2pvg",
+   "channel": "Spinel CAM",
+   "source": "api",
+   "title": "촛불 끄는 해원 #HAEWON #해원 #NMIXX #엔믹스",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "cwyfUFZTtmQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "미주 [ RESCENE (리센느) 'Pinball' ] (20261230) #리바이브엑스 #𝐑𝐄𝐕𝐈𝐕𝐄𝐗 [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "fUN90zVNfF4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwVBHt53SGWokru7Nco_URg",
+   "channel": "kcameracrew",
+   "source": "api",
+   "title": "261231 안나 미나미 방지민 영서 쥬얼즈 Bad Boy 직캠",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "hgqFaV4MBCA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCX9lWpWQ0I3Gbkk08D4a2qg",
+   "channel": "팝트포밍 poptforming",
+   "source": "api",
+   "title": "미나미 MINAMI 'with' sbs 261224 RESCENE #미나미 #minami  #伊藤南美 #리센느",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "ls4lt7VXN5Q",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCm8IooQv-zQwqDX36xP4g9A",
+   "channel": "최애아카이브",
+   "source": "api",
+   "title": "친근해서 몰랐지만 어마무시한 에스파 체급 #카리나 #닝닝 #지젤 #윈터 #에스파",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "n9fKloVWyPE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCX9lWpWQ0I3Gbkk08D4a2qg",
+   "channel": "팝트포밍 poptforming",
+   "source": "api",
+   "title": "유하 YUHA 'Rude!' sbs 261224 #유하  #yuha  #hearts2hearts",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "qJBjstT0YvI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "지애 aespa 에스파 'Kiss n tell' 쇼츠 (20261230) #메모리즈크루 #memoriescrew [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "snkY9JYn89A",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "세림 fromis 9 프로미스나인 '하얀 그리움' 쇼츠' (20261221) #원샷크루 #ONESHOTcrew #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-02T05:07:29Z"
+  },
+  {
+   "video_id": "vgmQVsPQM2w",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "해로 aespa 에스파 'Kiss n tell' 왼쪽 쇼츠 (20261221) #원샷크루 #ONESHOTcrew #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "wE5EK-OgkNQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "해로 aespa 에스파 'Kiss n tell' 가운데 쇼츠 (20261221) #원샷크루 #ONESHOTcrew #신촌버스킹 #쭌자카",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "wSp60AQ9sGU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "아령 RESCENE 리센느 ‘LOVE ATTACK’ 쇼츠 (20261223) #스파키 #SPARKY #홍대버스킹 @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "xYTsEdIac2E",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "매지은 TWICE트와이스 'Heart Shaker' 쇼츠 (20261220)#엑스포위크루 #X4!WE Crew [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "6TrpVMaMnr0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCrTCkJ8377E7JhsMeyLXtKA",
+   "channel": "DaftTaengk",
+   "source": "api",
+   "title": "안광이 없어도 커여운 체포하겠어 민주 #민주 #MINJU #아일릿 #ILLIT #체포하겠어",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "GFryJLbJCh4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 영서 새해 첫 가요대제전 Bad Boy 합동 영서 FAMOUS 무대. 비주얼 조합 왜 화제일까? #영서 #YOUNGSEO #올데이프로젝트 #Shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "KH5nc1yDqAU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 민한나 레이싱모델 새해 포즈 직캠 무대. 허리 라인 잡히는 각도가 왜 다를까? #민한나 #레이싱모델 #모델",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "QL2UqQZwul0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCHj7F-Humh_jmi-7e6YcXgg",
+   "channel": "Look at me",
+   "source": "api",
+   "title": "WA DA DA Teaser #kep1er #wadada #debut #fanmade #shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "T8B2mTBtMug",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCwkMWZJpL3PRhD2Su1j0aww",
+   "channel": "쭌자카 버스킹 채널",
+   "source": "api",
+   "title": "채은 aespa 에스파 'Kiss n tell' 쇼츠 (20261230) #메모리즈크루 #memoriescrew [KPOP IN PUBLIC] @홍대 #쭌자카",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "Tn-0z7V0Dpg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 김진아 치어리더 마라탕후루 응원 무대. 돌아보는 순간 왜 멈추게 될까? #김진아 #치어리더 #KT위즈 #Shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "d-mZw0-Vi7I",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 홍은채 HOT 얼빡 무대. 표정 하나로 왜 멈추게 될까? #홍은채 #르세라핌 #LESSERAFIM #HOT",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "jgxBpWYoKeM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 채령 새해 첫 가요대제전 있지 Motto 무대. 춤선 꺾는 순간 봤어? #채령 #CHAERYEONG #있지 #ITZY #Shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "k9oTLoVys04",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 슈화 대학축제 Tomboy 세로직캠 무대. 돌아서는 순간 왜 시선이 갈까? #슈화 #SHUHUA #아이들 #Shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "lZzhufvN7Fo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 효민 가요대전 티아라 롤리폴리 무대. 후렴 손동작 순간 왜 다들 멈출까? #효민 #HYOMIN #티아라 #TARA #Shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "nv7DeFV-9KE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 지젤 새해 첫 가요대제전 에스파 LEMONADE 얼빡 무대. 표정 바뀌는 순간 왜 멈추게 될까? #지젤 #GISELLE #에스파 #aespa #Shorts",
+   "held_at": "2027-01-02T05:07:30Z"
+  },
+  {
+   "video_id": "pVE8hAm-gUM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 천소윤 치어리더 응원 직캠 무대. 후렴 안무 순간 왜 시선이 갈까? #천소윤 #치어리더 #응원 #Shorts",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "t2rZzQjJGfE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "270101 2026 MBC 가요대제전 Hearts2Hearts STELLA 하츠투하츠 스텔라 ハーツトゥハーツ ステラ ‘HAPPY’ 🤍",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "uSoig3plMnA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 문수아 가요대제전 빌리 ZAP 얼빡 무대. 표정 바뀌는 순간 봤어? #문수아 #MOONSUA #빌리 #Billlie #Shorts",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "vAWGrSgYDN8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 설윤 새해 첫 가요대제전 엔믹스 긴 소원 Birthday Wish 무대. 어느 순간이 제일 셀까? #설윤 #SULLYOON #엔믹스 #NMIXX #Shorts",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "vrXsvhoRApk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 우기 가요대제전 아이들 퀸카 페이스캠 무대. 첫 소절부터 왜 멈추게 될까? #우기 #YUQI #아이들 #Queencard",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "wMfNp4uI3Dc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+   "channel": "DukCam",
+   "source": "api",
+   "title": "올해의 앨범 VCR 보는 에스파  aespa I.O.I MMA Reaction cam 리액션캠 카리나 윈터 지젤 닝닝",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "yZmButzKOoA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 은정 가요대전 티아라 너 때문에 미쳐 무대. 등장 순간 왜 다들 멈출까? #은정 #EUNJUNG #티아라 #TARA",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "zyq5G04sDE4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC8cS_1Z7tpPAqaEl_nxgkEw",
+   "channel": "숏캐리",
+   "source": "api",
+   "title": "직캠 지우 가요대제전 엔믹스 Heavy Serenade 얼빡 무대. 눈빛 마주치는 순간 봤어? #지우 #JIWOO #엔믹스 #NMIXX",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "FtLSg9nlIag",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+   "channel": "K-ENT PAPA",
+   "source": "api",
+   "title": "추성훈 로우킥이 소원이던 지코의 최후 #추성훈 #지코 #상남자의여행법 #shorts",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "Pt1MKqZlvcQ",
+   "reason": "fan-live",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "source": "api",
+   "title": "Idols reaction to Aespa at 2026 MBC Gayo Daejejeon; Cortis, LNGSHOT, Hearts2Hearts, NCT WISH &More",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "cROnooDQY7o",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC70Hwe3nc_0I09_hgrYJsSg",
+   "channel": "K-POP 날것이 좋아",
+   "source": "api",
+   "title": "엔믹스 @261224 SBS 가요대전 ♬ 긴소원 (Birthday Wish) ♬ Heavy Serenade #NMIXX #헤비세레나데",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "ckCLeU1ZGEc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCRK0B74TSnFtOFN69M4e4Ow",
+   "channel": "idol_cam",
+   "source": "api",
+   "title": "231225 lesserafim 르세라핌 은채  - Perfect night 직캠",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "dGXsNUYno20",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+   "channel": "LuvBe",
+   "source": "api",
+   "title": "김부장딸 서수민 SBS 연기대상 레드카펫 입장.  드라마 김부장 에서  \"김민지\" 역할로 신인상 수상한 배우 서수민 /26.12.31/",
+   "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "u1u8s-6Eq_w",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+   "channel": "K-ENT PAPA",
+   "source": "api",
+   "title": "청포도 흘린 성훈, 뒤로 넘어간 정원 #성훈 #정원",
+   "held_at": "2027-01-02T05:07:31Z"
   }
  ],
- "count": 5497
+ "count": 5557
 }
