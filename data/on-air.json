@@ -1,11 +1,210 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-02T04:49:31Z",
- "checked": 1798865371144,
+ "generated_at": "2027-01-02T05:44:15Z",
+ "checked": 1798868655507,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
- "items": [],
- "confirmed": {}
+ "confirmed": {
+  "wQDHtYpaUxg": 1798868655.507858,
+  "J7IKJzqOSyg": 1798868655.507858
+ },
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "3CMdRXHIQpaFMTuvIngTNyNmZaU",
+   "id": "wQDHtYpaUxg",
+   "snippet": {
+    "publishedAt": "2027-01-02T05:01:37Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "RECAP - World stocks under pressure, dollar gains after US strike on Cuba | GMA News",
+    "description": "Global stocks were down on Monday, as US attacks on Cuba fueled investor caution and sentiment around the AI trade was fragile.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     }
+    },
+    "channelTitle": "GMA News",
+    "tags": [
+     "News",
+     "GMA News",
+     "GMA News today",
+     "GMA live today",
+     "latest news today",
+     "genre: Newscast",
+     "genre: Breaking News",
+     "series: GMA News",
+     "vertical: news",
+     "format: highlight",
+     "GMA Livestream today",
+     "livestream today Philippines",
+     "Latest news today",
+     "Top News today",
+     "gendermale",
+     "philippines breaking news",
+     "USA",
+     "trump",
+     "donald trump",
+     "america",
+     "dollar exchange",
+     "donald",
+     "cuba",
+     "cuba strike",
+     "cuban attack",
+     "cuba bombing",
+     "cuba news",
+     "cuba news today",
+     "donald trump philippines",
+     "trump latest news",
+     "gma news",
+     "news",
+     "gma"
+    ],
+    "categoryId": "24",
+    "liveBroadcastContent": "upcoming",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "RECAP - World stocks under pressure, dollar gains after US strike on Cuba | GMA News",
+     "description": "Global stocks were down on Monday, as US attacks on Cuba fueled investor caution and sentiment around the AI trade was fragile.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "scheduledStartTime": "2027-01-02T08:30:00Z",
+    "activeLiveChatId": "Cg0KC3dRREh0WXBhVXhnKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILd1FESHRZcGFVeGc"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "OLnv4UbYe7zAa_29d_gofjdyoMM",
+   "id": "J7IKJzqOSyg",
+   "snippet": {
+    "publishedAt": "2027-01-02T04:50:02Z",
+    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
+    "title": "RECAP - US takes heat at UN Security Council over strikes on Cuba | GMA News",
+    "description": "UNITED NATIONS - The United States faced broad criticism Tuesday at an emergency UN Security Council meeting, with both Russia and China denouncing Washington's Cuba strikes while the US envoy defended the bombing.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/J7IKJzqOSyg/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/J7IKJzqOSyg/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/J7IKJzqOSyg/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/J7IKJzqOSyg/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     }
+    },
+    "channelTitle": "GMA News",
+    "tags": [
+     "News",
+     "GMA News",
+     "GMA News today",
+     "GMA live today",
+     "latest news today",
+     "genre: Newscast",
+     "genre: Breaking News",
+     "series: GMA News",
+     "vertical: news",
+     "format: highlight",
+     "GMA Livestream today",
+     "livestream today Philippines",
+     "Latest news today",
+     "Top News today",
+     "gendermale",
+     "philippines breaking news",
+     "USA",
+     "trump",
+     "donald trump",
+     "america",
+     "dollar exchange",
+     "donald",
+     "cuba",
+     "cuba strike",
+     "cuban attack",
+     "cuba bombing",
+     "cuba news",
+     "cuba news today",
+     "donald trump philippines",
+     "trump latest news",
+     "gma news",
+     "news",
+     "gma"
+    ],
+    "categoryId": "24",
+    "liveBroadcastContent": "upcoming",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "RECAP - US takes heat at UN Security Council over strikes on Cuba | GMA News",
+     "description": "UNITED NATIONS - The United States faced broad criticism Tuesday at an emergency UN Security Council meeting, with both Russia and China denouncing Washington's Cuba strikes while the US envoy defended the bombing.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": true,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false
+   },
+   "liveStreamingDetails": {
+    "scheduledStartTime": "2027-01-02T06:30:00Z",
+    "activeLiveChatId": "Cg0KC0o3SUtKenFPU3lnKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILSjdJS0p6cU9TeWc"
+   }
+  }
+ ],
+ "count": 2
 }
