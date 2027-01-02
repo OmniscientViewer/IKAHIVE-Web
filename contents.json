@@ -643896,7 +643896,10 @@
     "url": "https://www.youtube.com/watch?v=WFBzS33Xlmc",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2027-01-02T14:30:47Z"
+    "duration_verified_at": "2027-01-02T14:30:47Z",
+    "description_source": "youtube-data-api",
+    "description_state": "verified",
+    "playable": true
   },
   {
     "date": "2027-01-02",
