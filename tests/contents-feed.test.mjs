@@ -45,7 +45,7 @@ test("the document ships only the newest rows, not the whole shelf", () => {
   const page = readFileSync(path.join(root, "app/page.tsx"), "utf8");
   assert.ok(!/contentsTransport/.test(page), "the page must not inline the packed shelf");
   assert.match(page, /contentsSeed=\{seedContents\(contents\)\}/);
-  assert.match(page, /url: "\/api\/archive\/contents"/);
+  assert.match(page, /`\/archive-contents\.\$\{bundledVersion\.version\}\.json`/, "the shelf is a versioned static file");
   const seed = Number(page.match(/const SEED_ROWS = (\d+);/)?.[1]);
   assert.ok(seed > 0 && seed <= 100, `seed rows must stay small: ${seed}`);
 });
@@ -55,4 +55,16 @@ test("the loader merges the shelf into the live feed instead of replacing it", (
   assert.match(loader, /replaceContents\(rows\)/);
   const hook = readFileSync(path.join(root, "app/use-live-content.ts"), "utf8");
   assert.match(hook, /current\.current = \{ \.\.\.current\.current, contents \}/, "a feed update must survive the shelf load");
+});
+
+test("the shelf is published as a versioned static file, not a function response", async () => {
+  // A platform function response cannot carry 8 MB, so the payload ships as a
+  // file whose name changes with the archive version and never goes stale.
+  const { contentsPayloadName } = await import("../scripts/build_app_snapshot.mjs");
+  assert.equal(contentsPayloadName("abc123"), "archive-contents.abc123.json");
+  const config = JSON.parse(readFileSync(path.join(root, "vercel.json"), "utf8"));
+  const rule = config.headers.find((entry) => entry.source.includes("archive-contents"));
+  assert.ok(rule, "the shelf file needs a cache rule");
+  assert.equal(rule.headers[0].value, "public, max-age=31536000, immutable");
+  assert.ok(!/archive-contents/.test(config.ignoreCommand ?? ""), "the shelf file is content, not a build input");
 });

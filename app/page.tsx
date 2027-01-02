@@ -177,7 +177,11 @@ export default async function HomePage({
         bundledVersion={bundledVersion}
         videos={videos}
         contentsSeed={seedContents(contents)}
-        contentsFeed={{ url: "/api/archive/contents", version: bundledVersion?.version ?? "" }}
+        contentsFeed={
+          bundledVersion
+            ? { url: `/archive-contents.${bundledVersion.version}.json`, version: bundledVersion.version }
+            : { url: "/api/archive/contents", version: "" }
+        }
         youtubeLives={youtubeLives}
         notices={notices}
         archiveCount={catalog.length}

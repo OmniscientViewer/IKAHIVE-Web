@@ -27,11 +27,12 @@ export function GalleryLoader({ contentsSeed, contentsFeed, bundledVersion, ...p
   const [fullArchive, setFullArchive] = useState(false);
 
   useEffect(() => {
-    if (!contentsFeed.version) return;
+    if (!contentsFeed.url) return;
     let stopped = false;
     const controller = new AbortController();
     void (async () => {
-      const response = await fetch(`${contentsFeed.url}?v=${contentsFeed.version}`, {
+      const url = contentsFeed.version ? `${contentsFeed.url}?v=${contentsFeed.version}` : contentsFeed.url;
+      const response = await fetch(url, {
         cache: "force-cache",
         credentials: "omit",
         signal: controller.signal,
