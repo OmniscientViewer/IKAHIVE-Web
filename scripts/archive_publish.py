@@ -57,7 +57,12 @@ TRACKED = [
     "Berriz audit",
 ]
 # Rebuilt from the applied source rows, never shipped by a collector.
-REGENERATE = [["python", "unified.py"], ["python", "scripts/apply_classification_overrides.py"]]
+REGENERATE = [
+    ["python", "unified.py"],
+    ["python", "scripts/apply_classification_overrides.py"],
+    # Rows that break the classification rules are held here, not at build time.
+    ["node", "scripts/quarantine_misclassified.mjs"],
+]
 
 
 def read(path: Path, default):
