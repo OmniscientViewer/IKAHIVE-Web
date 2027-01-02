@@ -775224,6 +775224,43 @@
     "playlists": null
   },
   {
+    "id": "8dai0D64GCI",
+    "type": "shorts",
+    "group": "KiiiKiii",
+    "members": [
+      "수이"
+    ],
+    "category": "KK PRESENT",
+    "bucket": "Original Contents",
+    "published_at": "2027-01-02T04:00:37Z",
+    "thumbnail": "https://i.ytimg.com/vi/8dai0D64GCI/hqdefault.jpg",
+    "title": "공주 등장 .✦ ݁˖ #KiiiKiii #키키 #SUI #수이",
+    "content": "#shorts",
+    "url": "https://www.youtube.com/shorts/8dai0D64GCI",
+    "video_id": "8dai0D64GCI",
+    "date": "2027-01-02",
+    "member": "수이",
+    "duration": 8,
+    "thumbnail_url": "https://i.ytimg.com/vi/8dai0D64GCI/hqdefault.jpg",
+    "group_live": null,
+    "description": "#shorts",
+    "description_hashtags": [
+      "#KiiiKiii",
+      "#키키",
+      "#SUI",
+      "#수이",
+      "#shorts"
+    ],
+    "shorts": true,
+    "shorts_bucket": "Official / Challenge",
+    "channel": "KiiiKiii",
+    "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+    "source_kind": "official",
+    "fan_kind": null,
+    "era_tags": null,
+    "playlists": null
+  },
+  {
     "id": "CIaPDnvqao0",
     "type": "youtube_live",
     "group": "IVE",

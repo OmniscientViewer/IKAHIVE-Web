@@ -642018,5 +642018,34 @@
     "bucket": "Variety",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=cxjIbwTHCec"
+  },
+  {
+    "date": "2027-01-02",
+    "title": "공주 등장 .✦ ݁˖ #KiiiKiii #키키 #SUI #수이",
+    "member": "수이",
+    "group": "KiiiKiii",
+    "category": "KK PRESENT",
+    "video_id": "8dai0D64GCI",
+    "duration": 8,
+    "thumbnail_url": "https://i.ytimg.com/vi/8dai0D64GCI/hqdefault.jpg",
+    "description": "#shorts",
+    "description_hashtags": [
+      "#KiiiKiii",
+      "#키키",
+      "#SUI",
+      "#수이",
+      "#shorts"
+    ],
+    "channel": "KiiiKiii",
+    "channel_id": "UCaHwGJXFb28TekZMf7iFg5Q",
+    "source_kind": "official",
+    "bucket": "Original Contents",
+    "published_at": "2027-01-02T04:00:37Z",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/8dai0D64GCI",
+    "shorts_bucket": "Official / Challenge",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-02T04:21:58Z"
   }
 ]
