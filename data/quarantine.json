@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T09:40:46Z",
+ "updated_at": "2027-01-02T09:59:26Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -50644,7 +50644,7 @@
    "channel": "쭌자카 버스킹 채널",
    "source": "api",
    "title": "유진냥 [ aespa (에스파) 'Kiss n tell' ] (20261226) #플러티 #FLIRTY [KPOP IN PUBLIC] @홍대 #쭌자카",
-   "held_at": "2027-01-02T08:39:04Z"
+   "held_at": "2027-01-02T09:59:26Z"
   },
   {
    "video_id": "T87_ifo27F8",
@@ -55343,7 +55343,25 @@
    "source": "api",
    "title": "16 Days to #1: How KiiiKiii Turned a \"404 Error\" Into a Grammy-Nominated K-Pop Phenomenon #KiiiKiii",
    "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "wRpmNu0owO0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbL7odc3PaJ8r0vSab4e4IQ",
+   "channel": "7CLOVER",
+   "source": "api",
+   "title": "H1-KEY 하이키  | 리이나 직캠 | Good for U | 2026 전국우수시장박람회 | 261010 | 4K60P",
+   "held_at": "2027-01-02T09:59:26Z"
+  },
+  {
+   "video_id": "ZIwWdBbIpYI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+   "channel": "RARP",
+   "source": "api",
+   "title": "베레모 공주 이안 ❄️ | 261231",
+   "held_at": "2027-01-02T09:59:26Z"
   }
  ],
- "count": 6039
+ "count": 6041
 }

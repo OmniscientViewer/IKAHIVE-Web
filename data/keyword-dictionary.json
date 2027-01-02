@@ -672,7 +672,7 @@
    "added": "2027-01-02"
   },
   {
-   "query": "인기가요 IVE",
+   "query": "AAA IVE",
    "kind": "event",
    "source": "title-scan",
    "added": "2027-01-02"
@@ -702,7 +702,7 @@
    "added": "2027-01-02"
   },
   {
-   "query": "인기가요 KiiiKiii",
+   "query": "AAA KiiiKiii",
    "kind": "event",
    "source": "title-scan",
    "added": "2027-01-02"
@@ -732,7 +732,7 @@
    "added": "2027-01-02"
   },
   {
-   "query": "AAA IVE",
+   "query": "인기가요 IVE",
    "kind": "event",
    "source": "title-scan",
    "added": "2027-01-02"
@@ -762,7 +762,7 @@
    "added": "2027-01-02"
   },
   {
-   "query": "AAA KiiiKiii",
+   "query": "인기가요 KiiiKiii",
    "kind": "event",
    "source": "title-scan",
    "added": "2027-01-02"
