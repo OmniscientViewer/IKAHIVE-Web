@@ -773913,10 +773913,8 @@
   {
     "id": "JslqRRNOMY8",
     "type": "contents",
-    "group": "KiiiKiii, IVE",
-    "members": [
-      "장원영"
-    ],
+    "group": "KiiiKiii",
+    "members": [],
     "category": "shiru",
     "bucket": "Variety",
     "published_at": "2027-01-01T15:06:07Z",
@@ -773926,7 +773924,7 @@
     "url": "https://www.youtube.com/watch?v=JslqRRNOMY8",
     "video_id": "JslqRRNOMY8",
     "date": "2027-01-02",
-    "member": "장원영",
+    "member": "",
     "duration": 27,
     "thumbnail_url": "https://i.ytimg.com/vi/JslqRRNOMY8/hqdefault.jpg",
     "group_live": null,
