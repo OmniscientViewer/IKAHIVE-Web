@@ -656,24 +656,6 @@
   },
   {
    "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-   "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #wonyoung #liz #yujin #rei #leeseo #ive #dive",
-   "duration": 11,
-   "ids": [
-    "5VvejJScnEs",
-    "q03-Wma0-1o",
-    "K0uqCzCI_Ts",
-    "Ix3kWa3Qi80"
-   ],
-   "dates": [
-    "2026-11-04",
-    "2026-11-10",
-    "2026-12-23",
-    "2027-01-02"
-   ],
-   "canonical": "5VvejJScnEs"
-  },
-  {
-   "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
    "title": "⊹دايــفــوء⊹||🐼حــســابــنــا لــك #kpop #gaeul #twice #النظافه #النظافه #twice #blackpin #liz",
    "duration": 12,
    "ids": [
@@ -707,6 +689,24 @@
     "2026-12-19"
    ],
    "canonical": "h7x4WuX_8P4"
+  },
+  {
+   "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+   "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #wonyoung #liz #yujin #rei #leeseo #ive #dive",
+   "duration": 11,
+   "ids": [
+    "5VvejJScnEs",
+    "q03-Wma0-1o",
+    "K0uqCzCI_Ts",
+    "Ix3kWa3Qi80"
+   ],
+   "dates": [
+    "2026-11-04",
+    "2026-11-10",
+    "2026-12-23",
+    "2027-01-02"
+   ],
+   "canonical": "5VvejJScnEs"
   },
   {
    "channel": "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
@@ -3185,15 +3185,15 @@
    ]
   },
   {
-   "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #liz #wonyoung #yujin #ive #rei #dive #اكسبلور #leeseo",
+   "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #wonyoung #liz #leeseo #yujin #rei",
    "duration": 14,
    "ids": [
-    "RMfivu27NKA",
     "wQcbaiXH8fw",
     "yjAOF5uICww",
     "gfSQBPkpgKE",
     "jkwRhU6pMEA",
-    "m7GqWz62NtA"
+    "m7GqWz62NtA",
+    "RMfivu27NKA"
    ],
    "channels": [
     "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
@@ -3505,22 +3505,6 @@
    ]
   },
   {
-   "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #liz #wonyoung #yujin #leeseo #ive #rei #dive #اكسبلور",
-   "duration": 11,
-   "ids": [
-    "Ix3kWa3Qi80",
-    "q03-Wma0-1o",
-    "K0uqCzCI_Ts",
-    "5VvejJScnEs"
-   ],
-   "channels": [
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
-    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎."
-   ]
-  },
-  {
    "title": "⊹دايــفــوء⊹||🐼حــســابــنــا لــك #blackpink #gaeul #liz #kpop #kpop #اكسبلور",
    "duration": 12,
    "ids": [
@@ -3544,6 +3528,22 @@
     "qaXGe0M2Ai0",
     "h7x4WuX_8P4",
     "jCs0eqCWwxc"
+   ],
+   "channels": [
+    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
+    "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎."
+   ]
+  },
+  {
+   "title": "⊹دايـفـوء⊹||🐰حــســابــنــا لــك 🪽 #gaeul #wonyoung #ive #liz #leeseo #rei #ive #dive",
+   "duration": 11,
+   "ids": [
+    "q03-Wma0-1o",
+    "K0uqCzCI_Ts",
+    "5VvejJScnEs",
+    "Ix3kWa3Qi80"
    ],
    "channels": [
     "𝙄⃪𝙑𝙀⃟𝙌𝙐𝙀⃬𝙀𝙉𝙎.",
@@ -3847,6 +3847,6 @@
    ]
   }
  ],
- "annotated": 2,
+ "annotated": 0,
  "deleted": 0
 }
