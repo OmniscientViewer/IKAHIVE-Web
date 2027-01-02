@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T08:39:04Z",
+ "updated_at": "2027-01-02T08:49:25Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -17416,7 +17416,7 @@
    "channel": "ZIP",
    "source": "api",
    "title": "[4K] 261218 2026 가요대축제 에이투오 라이트 NEON(2026 KBS Song Festival A20 LITE NEON)",
-   "held_at": "2026-12-30T04:51:06Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "zoiLXYnmOeg",
@@ -17479,7 +17479,7 @@
    "channel": "연예데스크",
    "source": "api",
    "title": "키키 가요대축제 Y2K 무대, 손에 든 건 뭘까 #키키 #KiiiKiii #가요대축제",
-   "held_at": "2026-12-30T04:51:06Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "uWYTdc0Etng",
@@ -17488,7 +17488,7 @@
    "channel": "salt.",
    "source": "api",
    "title": "261218 KBS 가요대축제 글로벌 페스티벌 ‘ Pop Off Pop Off (Y2K Ver.) ’ -키키 키야 직캠(KiiiKiii KYA fancam)",
-   "held_at": "2026-12-30T04:51:06Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "bPiNlIZkrEU",
@@ -27154,7 +27154,7 @@
    "channel": "라미",
    "source": "api",
    "title": "아이브 장원영 'Looks Can Kill' 직캠 (IVE WONYOUNG FanCam) 261224 가요대전",
-   "held_at": "2026-12-31T17:34:37Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "FeTf_udO4ss",
@@ -30250,7 +30250,7 @@
    "channel": "뮤픽",
    "source": "api",
    "title": "장카설의 '장', 31일이 기대되는 이유",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "_gf2c9_C3Vw",
@@ -30259,7 +30259,7 @@
    "channel": "K여돌연구소",
    "source": "api",
    "title": "에투오 NEON에 오케스트라를 붙이면 #A2O #에투오",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "STMAUIbmhvw",
@@ -30268,7 +30268,7 @@
    "channel": "최케팝",
    "source": "api",
    "title": "마마무 넷이 다시 연말무대에? 2026 KBS 가요대축제 4년 만의 완전체, 4 Flowers에 별이 빛나는 밤까지 #마마무 #MAMAMOO #가요대축제 #별이빛나는밤",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "b5-ziI9xKl8",
@@ -30286,7 +30286,7 @@
    "channel": "K-Hype",
    "source": "api",
    "title": "A2O LITE 'NEON' 60초 무대 | 2026 KBS 가요대축제 #shorts",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "uhMZ19T545k",
@@ -30295,16 +30295,16 @@
    "channel": "눈호강센터",
    "source": "api",
    "title": "2026 연말 가요대전 & 가요대축제 여돌 엔딩요정 레전드 TOP 5",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "54Kpo11JQ_M",
    "reason": "미등록 채널",
    "channel_id": "UCLM1OU3W2il7XOCBdAAeG_w",
-   "channel": "이슈레이더",
+   "channel": "난리zip",
    "source": "api",
    "title": "2026 SBS 가요대전 난리 난 무대 TOP5 #티아라",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "exq9VBc36lk",
@@ -30322,7 +30322,7 @@
    "channel": "입덕카드",
    "source": "api",
    "title": "시리가 빠진 도입부, 누가 채웠을까?",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "Cuo4PtTWPoQ",
@@ -30331,7 +30331,7 @@
    "channel": "1분레코드",
    "source": "api",
    "title": "옆모습 압도적… 조회수 52만 터진 KBS 가요대축제 아이찡 & 시리 레전드 팬캠",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "C9ywovFS7Yo",
@@ -30340,7 +30340,7 @@
    "channel": "kpopliveclips",
    "source": "api",
    "title": "KiiiKiii 키키 - Pop Off Pop Off 팝옵팝옵 | KBS Song Festival 261218",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "exFOOxOsX30",
@@ -30367,7 +30367,7 @@
    "channel": "ZIP",
    "source": "api",
    "title": "[4K] 261218 2026 가요대축제 키키 - 404(New Era) + Pop Off Pop Off (2026 KBS Song Festival KiiiKiii)",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "AY1smMZS5TU",
@@ -30376,7 +30376,7 @@
    "channel": "THE K-POP LIVE",
    "source": "api",
    "title": "키키 KiiiKiii - Pop Off Pop Off (Y2K Ver.) @ 2026 KBS 가요대축제 2026 KBS Gayo Daechukje",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:24Z"
   },
   {
    "video_id": "o2iLH2hkXRs",
@@ -30385,7 +30385,7 @@
    "channel": "THE K-POP LIVE",
    "source": "api",
    "title": "키키 KiiiKiii - 404 New Era (Y2K Ver.) @ 2026 KBS 가요대축제 2026 KBS Gayo Daechukje",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "FhRYOLi1GUw",
@@ -30394,7 +30394,7 @@
    "channel": "0CCE",
    "source": "api",
    "title": "2026 1218 KBS가요대축제 KiiiKiii 404+Pop Off Pop Off",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "S_Ml6XhfEBs",
@@ -30403,7 +30403,7 @@
    "channel": "이슈TV",
    "source": "api",
    "title": "2026 KBS 가요대축제 무대·곡 총정리 (마마무·김재중·키키·베스티)",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "771snsHWljA",
@@ -30412,7 +30412,7 @@
    "channel": "pupbit",
    "source": "api",
    "title": "keep on surfing",
-   "held_at": "2027-01-01T13:49:45Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "9iSECr_6mkY",
@@ -30421,7 +30421,7 @@
    "channel": "조쉬킴 JoshKim",
    "source": "api",
    "title": "전 JYP 트레이너의 KBS 가요대축제 리액션! (엔믹스, 투바투, A2O LITE, 키키, 올데프, 롱샷, 미야오)",
-   "held_at": "2026-12-31T19:35:32Z"
+   "held_at": "2027-01-02T08:49:25Z"
   },
   {
    "video_id": "n7cwLVGJ61s",
@@ -55280,7 +55280,70 @@
    "source": "api",
    "title": "굿파트너2 (엄마와 딸) 장나라 유나 SBS 연기대상 레드카펫 입장모습 /26.12.31/",
    "held_at": "2027-01-02T08:39:04Z"
+  },
+  {
+   "video_id": "xoqjm0NWPD4",
+   "reason": "미등록 채널",
+   "channel_id": "UCQgEHIS4CHbIV_R8PbuPOGg",
+   "channel": "요정다이어리",
+   "source": "api",
+   "title": "가요대축제 무대 중 갑자기 드러누운 '전소연'의 이유ㅋㅋ",
+   "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "KRW9L2qif5I",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+   "channel": "VZ FANCAM",
+   "source": "api",
+   "title": "NMIXX JIWOO “Heavy Serenade (Eve Ver.)” 261224 SEL #NMIXX #엔믹스 #SBS가요대전 #JIWOO",
+   "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "KMg4RlRmyMk",
+   "reason": "미등록 채널",
+   "channel_id": "UCJoEusBE2fPtLgpnJTOJ88Q",
+   "channel": "알고리즘이온통리센느",
+   "source": "api",
+   "title": "리센느 무대에 KBS 연예대상 객석 반응ㅋㅋ #리센느",
+   "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "OvV28JZRCpw",
+   "reason": "미등록 채널",
+   "channel_id": "UCCcKpQTqozuTJ-ZVzFb4X0w",
+   "channel": "너이알",
+   "source": "api",
+   "title": "'30주년에 또 사고' SBS 가요대전",
+   "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "tVcLZ9ArzE8",
+   "reason": "미등록 채널",
+   "channel_id": "UCmZ19AIj_wcpwRcqG7p9L8g",
+   "channel": "Again 가요톱10 : KBS KPOP Classic",
+   "source": "api",
+   "title": "[#again_playlist] 케이팝 황금기의 연말 ❄️ 2007-2013년도 가요대축제 무대 모음 💿🎶 | KBS 방송",
+   "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "fA9NKGtiLIM",
+   "reason": "미등록 채널",
+   "channel_id": "UCMpIpstQVXRWGJ9x6ijHskg",
+   "channel": "무대밑줄",
+   "source": "api",
+   "title": "키키 ‘404 (New Era)’ 수이가 든 하얀 막대, 불이 꺼지면?",
+   "held_at": "2027-01-02T08:49:24Z"
+  },
+  {
+   "video_id": "NDTvlUJZhzE",
+   "reason": "미등록 채널",
+   "channel_id": "UC3gpMwCtTQDXHLiqUhxmPEw",
+   "channel": "K-Wave Daily",
+   "source": "api",
+   "title": "16 Days to #1: How KiiiKiii Turned a \"404 Error\" Into a Grammy-Nominated K-Pop Phenomenon #KiiiKiii",
+   "held_at": "2027-01-02T08:49:24Z"
   }
  ],
- "count": 6032
+ "count": 6039
 }
