@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T00:58:04Z",
+ "updated_at": "2027-01-02T01:25:42Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -44947,7 +44947,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "Golden Disc Awards 2027 Move to Hanoi With 22 Acts Over Two Nights #Shorts",
-   "held_at": "2027-01-02T00:20:34Z"
+   "held_at": "2027-01-02T01:25:42Z"
   },
   {
    "video_id": "gLuEDINbj2U",
@@ -45074,7 +45074,16 @@
    "source": "api",
    "title": "QWER 쵸단 비키니",
    "held_at": "2027-01-02T00:20:34Z"
+  },
+  {
+   "video_id": "ncFFYKLXXvQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+   "channel": "K-ENT PAPA",
+   "source": "api",
+   "title": "출연료 깎인 권은비, 하하 경고에도 또 온다 #권은비 #하하",
+   "held_at": "2027-01-02T01:25:42Z"
   }
  ],
- "count": 4898
+ "count": 4899
 }
