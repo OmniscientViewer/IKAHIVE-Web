@@ -108,6 +108,41 @@ export function auditArchive(files) {
     } else counts["shorts_ids.json:" + channel] = ids.length;
   }
 
+  // The backlog is a queue, not a count: an id held for a channel that has
+  // since been registered is still excluded, and a `count` field that drifts
+  // from its items hides that. Report both instead of one number.
+  const backlog = Object.fromEntries(["data/quarantine.json", "data/identity-review.json"].map((file) => {
+    const payload = files[file];
+    const items = Array.isArray(payload) ? payload : payload?.items || [];
+    const ids = items.map((row) => row.video_id).filter(nonempty);
+    const reasons = {};
+    const sources = {};
+    for (const row of items) {
+      const reason = nonempty(row?.reason) ? row.reason.split(/[:：]/)[0].trim() : "unknown";
+      reasons[reason] = (reasons[reason] || 0) + 1;
+      const source = nonempty(row?.source) ? row.source : "unknown";
+      sources[source] = (sources[source] || 0) + 1;
+    }
+    const unique = new Set(ids);
+    const unreachable = ids.filter((id) => !allVideos.has(id) && !catalogVideoIds.has(id));
+    const declared = object(payload) && Number.isInteger(payload.count) ? payload.count : null;
+    if (declared !== null && declared !== items.length) {
+      warnings.push(file + ": count field " + declared + " differs from " + items.length + " items");
+    }
+    if (unique.size !== ids.length) warnings.push(file + ": " + (ids.length - unique.size) + " duplicate ids");
+    return [file, {
+      items: items.length,
+      uniqueIds: unique.size,
+      declaredCount: declared,
+      // Held before the archive ever saw it: the queue, not an exclusion.
+      queued: unreachable.length,
+      // Ids that are actually being kept out of the published archive.
+      excluded: ids.length - unreachable.length,
+      sources,
+      reasons: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1]).slice(0, 8)),
+    }];
+  }));
+
   const notes = files["data/release-notes.json"]?.status;
   if (!object(notes)) errors.push("data/release-notes.json: invalid status");
   else if (notes.archive_count !== catalog.length) warnings.push("release-note archive_count differs from catalog");
@@ -122,6 +157,7 @@ export function auditArchive(files) {
     ok: errors.length === 0,
     counts, uniqueVideos: publishedVideos.length, uniqueNotices: allNotices.size,
     heldVideos: heldVideos.size,
+    backlog,
     catalogUniqueVideos: catalogVideoIds.size,
     metadata: {
       releaseNotesUpdatedAt: timestamp(notes?.updated_at),

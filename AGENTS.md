@@ -18,6 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Working notes
 
+- `npm run data:status`(=`scripts/archive-status.mjs`)는 격리 목록을 `items`·`queued`(아카이브에 들어온 적 없는 수집 거절)·`excluded`(실제로 사이트에서 가려진 행)로 나눠 보고한다. 격리 항목은 증거이므로 지우지 않고, `count` 필드가 항목 수와 다르거나 중복 id가 있으면 경고한다(`tests/archive-status-backlog.test.mjs`).
 - `npm run check` = `tsc --noEmit` + 135 node tests; `npm run test:e2e` needs `CHROME_NO_SANDBOX=1` in this container (Chromium cannot use its sandbox here).
 - TS modules under `app/` are tested from `tests/*.test.mjs` with `registerHooks` (see `tests/personal-playlists.test.mjs`), so `app/*.ts` stays import-safe in Node.
 - Archive data is refreshed by `.github/workflows/update-videos.yml`. Discovery is **YouTube Data API first** (`youtube_api.py` + `api_collect.py`): official channel uploads playlists, the shared group/member/event query matrix (`collector_queries.py`), and a resumable historical backfill (`data/collector-cursor.json`). yt-dlp scraping stays only as a local fallback because hosted runners hit `Sign in to confirm you're not a bot`.
