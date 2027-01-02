@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T03:24:02Z",
+ "updated_at": "2027-01-02T03:33:33Z",
  "items": [
   {
    "video_id": "-k5bjuczAak",
@@ -10842,7 +10842,20 @@
    "source": "collect_external",
    "first_seen": "2027-01-02T01:54:34Z",
    "last_seen": "2027-01-02T01:54:34Z"
+  },
+  {
+   "video_id": "W1By4eTReiQ",
+   "title": "wonyoung for red carpet 🖤 [ #wonyoung #IVEatMMA2026 ]",
+   "channel": "WY",
+   "description": "wonyoung for red carpet 🖤 [ #wonyoung #IVEatMMA2026 ]",
+   "members": [
+    "장원영"
+   ],
+   "reason": "이름 단독 언급, 그룹 근거 없음",
+   "source": "api",
+   "first_seen": "2027-01-02T03:33:33Z",
+   "last_seen": "2027-01-02T03:33:33Z"
   }
  ],
- "count": 274
+ "count": 275
 }
