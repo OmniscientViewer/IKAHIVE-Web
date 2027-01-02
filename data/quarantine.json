@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T05:44:16Z",
+ "updated_at": "2027-01-02T06:22:04Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -7133,7 +7133,7 @@
    "channel": "kpopliveclips",
    "source": "api",
    "title": "IVE 아이브 - 화이트 (White) (Fin.K.L cover) | Yujin 안유진 SBS Gayo Daejeon 261224",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "dSlXan5tTbM",
@@ -16363,7 +16363,7 @@
    "channel": "IveCzechDive",
    "source": "api",
    "title": "261224 IVE LEESEO × NMIXX KYUJIN × RESCENE MINAMI – MIROTIC (TVXQ! Cover) | 2026 SBS Gayo Daejeon",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "9BTfYdih0h0",
@@ -16417,7 +16417,7 @@
    "channel": "connect",
    "source": "api",
    "title": "아이브(IVE) 원영 리즈 이서 (막내즈) :: Levitating(Dua Lipa) :: IVE SCOUT(아이브 팬콘서트) 250405 fancam",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "PiPPDBD_2io",
@@ -16426,7 +16426,7 @@
    "channel": "아이원츄",
    "source": "api",
    "title": "🖤 아이브 레전드 커버 무대 ✨️ : 𝐋𝐢𝐭𝐭𝐥𝐞 𝐌𝐢𝐱 - 𝐖𝐨𝐦𝐚𝐧 𝐥𝐢𝐤𝐞 𝐦𝐞 (cover by 𝐈𝐕𝐄 안유진 & 이서) : [가사/해석/번역/lyrics]",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "aSOY14DFJZM",
@@ -16444,7 +16444,7 @@
    "channel": "최케팝",
    "source": "api",
    "title": "태연 원곡 vs 리즈 INVU 커버 😳 #태연 #TAEYEON #리즈 #LIZ #아이브 #IVE #INVU #KGMA #커버무대 #원곡vs커버 #무대비교 #kpop #shorts",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "YZHt4hh5zOY",
@@ -16453,7 +16453,7 @@
    "channel": "케이팝 치와와",
    "source": "api",
    "title": "유명한 태연 성덕 아이브 리즈가 직접 부른 INVU",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "AlUKt8ya_II",
@@ -16471,7 +16471,7 @@
    "channel": "ARTBEAT",
    "source": "api",
    "title": "#백서윤 #오디션중 'KiiiKiii - Pop Off Pop Off' Dance Cover #SeoYoon",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "BXfZg-nYSZ4",
@@ -16480,7 +16480,7 @@
    "channel": "트레저필름",
    "source": "api",
    "title": "2026 TMA 더팩트 뮤직 어워즈 collab stage  |  kiiikiii 지유 + treasure 지훈  |  혜성(by 윤하)",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "y-Z2EB3Hx1g",
@@ -16489,7 +16489,7 @@
    "channel": "케미새",
    "source": "api",
    "title": "직관 분위기 너무 좋았다는 KiiiKiii의 LCK 결승 무대",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "wMcjA4-nmzU",
@@ -16498,7 +16498,7 @@
    "channel": "ㅎㅎㅈㅇ",
    "source": "api",
    "title": "[2K] 키키 (KiiiKiii) - Pop Off Pop Off 무대 믹스 (STAGE MIX)(It's Live Audio🎧)☀️🩵",
-   "held_at": "2026-12-29T22:15:36Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "7Ih0jx3D75c",
@@ -25768,7 +25768,7 @@
    "channel": "오프 영상업로드YCH",
    "source": "api",
    "title": "혜성(원곡 : 윤하) 듀엣 스페셜 무대 - 키키(KiiiKiii) 지유, 트레저(TREASURE) 지훈 2026 더팩트 뮤직 어워즈(2026 TMA) [260919]",
-   "held_at": "2027-01-02T04:21:53Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "PuXFOu9v9Dg",
@@ -25804,7 +25804,7 @@
    "channel": "9STHAR",
    "source": "api",
    "title": "(Full Video) Click here 👇 | IVE (아이브) 'ATTITUDE' KPOP Dance Cover",
-   "held_at": "2026-12-31T17:34:21Z"
+   "held_at": "2027-01-02T06:22:02Z"
   },
   {
    "video_id": "EhT96beBYz4",
@@ -25813,7 +25813,7 @@
    "channel": "아쿵지식",
    "source": "api",
    "title": "2026 아이돌 커버 무대 10곡",
-   "held_at": "2026-12-31T17:34:21Z"
+   "held_at": "2027-01-02T06:22:02Z"
   },
   {
    "video_id": "Fi4GSkknmeE",
@@ -25822,7 +25822,7 @@
    "channel": "볼만나",
    "source": "api",
    "title": "2026 SBS 가요대전 커버 무대 7팀｜안유진·코르티스·하츠투하츠부터 리센느 Perfect Man까지",
-   "held_at": "2026-12-31T17:34:21Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "UcpqzqCPl28",
@@ -25840,7 +25840,7 @@
    "channel": "발칙한연예",
    "source": "api",
    "title": "동방신기 '주문'을 가져가버린 밤 | IVE 이서·NMIXX 규진·RESCENE 미나미",
-   "held_at": "2026-12-31T17:34:21Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "7CPpQE3qd1w",
@@ -25849,7 +25849,7 @@
    "channel": "요망한연예",
    "source": "api",
    "title": "고음부터 엔딩까지 '주문' | IVE 이서·NMIXX 규진·RESCENE 미나미",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "P07dB25lPRY",
@@ -25858,7 +25858,7 @@
    "channel": "Global K-Stage",
    "source": "api",
    "title": "2026 SBS 가요대전 DAY 1: IVE '주문' vs Hearts2Hearts '으르렁' — 1 or 2? #SBS가요대전 #KPOP #Shorts",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "R96VnW41KNE",
@@ -25867,7 +25867,7 @@
    "channel": "MUSIKTOWN ♪",
    "source": "api",
    "title": "안유진 (IVE) - 화이트 (White) 1시간 반복 / 1 HOUR LOOP [가사/Lyrics] | 2026 SBS 가요대전 커버",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "R37t__5AHDs",
@@ -25903,7 +25903,7 @@
    "channel": "별별소문",
    "source": "api",
    "title": "아이돌 무대에선 못 듣던 긁는 소리에 존박도 웃음 터짐ㅋㅋ | 아이브 안유진",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "bVoPx1itI-4",
@@ -25912,7 +25912,7 @@
    "channel": "Coer_Family",
    "source": "api",
    "title": "Cortis Reaction Ive - Bang Bang  #cortis #코르티스 #mma2026 #ive #bangbang",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "nwciWfArAw8",
@@ -25921,7 +25921,7 @@
    "channel": "ARTBEAT",
    "source": "api",
    "title": "[여기서요?] 아이브 IVE - Looks Can Kill | 커버댄스 Dance Cover @홍대",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "6CBvjpeOIi8",
@@ -25930,7 +25930,7 @@
    "channel": "Kpopvirals",
    "source": "api",
    "title": "KiiiKiii (키키) – What Is Love? 💗 | TWICE Cover @ 2026 MBC Gayo Daejejeon Clip#Shorts #kiiikiii",
-   "held_at": "2027-01-02T01:49:32Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "6br2RugDY2w",
@@ -25948,7 +25948,7 @@
    "channel": "케이와글",
    "source": "api",
    "title": "노래까지 이러면 반칙 아니냐고ㅠㅠ 키키 지유 '아틀란티스 소녀' 커버 KiiiKiii JIYU 보컬 #shorts",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "bShuvPgunBw",
@@ -25957,7 +25957,7 @@
    "channel": "에이비AB",
    "source": "api",
    "title": "260321 ONEUS Welcome to US’s ISLAND-404 cover (원곡: KiiiKiii)",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "38bkwh29kgQ",
@@ -25966,7 +25966,7 @@
    "channel": "플로잉 아카데미  Flowing Academy",
    "source": "api",
    "title": "Vocal Performance | KiiiKiii – ‘I DO ME’ | 첫 소절부터 고막 정화되는 청량 음색 🫧 기분 좋은 에너지로 꽉 채운 보컬 무대 | 플로잉 아카데미",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "R3vi95K8LSw",
@@ -25975,7 +25975,7 @@
    "channel": "이유is아",
    "source": "api",
    "title": "데님 장미 벨트 포인트 무대 | 키키 KiiiKiii 4 Walls 커버 #Shorts",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "Cs-x0agqPNk",
@@ -25984,7 +25984,7 @@
    "channel": "RED STAGE",
    "source": "api",
    "title": "[RED STAGE] 오디션 종합반 | kiiikiii - POP OFF POP OFF (cover.)",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "qx1hIOVOx2E",
@@ -25993,7 +25993,7 @@
    "channel": "K랭킹",
    "source": "api",
    "title": "izna·KiiiKiii·I.O.I MAMA, 의상과 곡 분위기가 확 바뀐 합동 무대 | izna X KiiiKiii X I.O.I #Shorts",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "DP8_n5F1iKo",
@@ -26002,7 +26002,7 @@
    "channel": "민트초코⭐️",
    "source": "api",
    "title": "2026 Gayo Daejeon ⭐️ Rough #Rescene #Meovv #Hearts2Hearts #KiiiKiii #kpop #shorts",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "y4gYo-vHAL4",
@@ -26011,7 +26011,7 @@
    "channel": "수니그룹 [FULL VER]",
    "source": "api",
    "title": "KiiiKiii (키키)  'Pop Off Pop Off' (4K) | SOONIGROUP l cover",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "GNx6K3M1xz0",
@@ -26020,7 +26020,7 @@
    "channel": "딩가딩가 스튜디오 DGDG Studio",
    "source": "api",
    "title": "KiiiKiii(키키) 'Pop Off Pop Off'🔥 딩가딩가 KPOP Random Dance Cover @DDP 엔터테크",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "tpj2w9sRYjQ",
@@ -26029,7 +26029,7 @@
    "channel": "curryriceカレー",
    "source": "api",
    "title": "261025 Genie cover by KiiiKiii Jiyu #kiiikiii #jiyu",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "OBcvfQ8kyzo",
@@ -26038,7 +26038,7 @@
    "channel": "LeeSu_USM",
    "source": "api",
    "title": "[4K FANCAM]이현 - KiiiKiii(키키) - Pop Off Pop Off 댄스커버 Dance Cover 261020 SPARKY 버스킹 @신촌",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "Lk2aASK3lms",
@@ -26047,7 +26047,7 @@
    "channel": "다인찡",
    "source": "api",
    "title": "kpop커버 KiiiKiii 404 성남 야외공연장 1",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "drpPY4h5a-0",
@@ -26821,7 +26821,7 @@
    "channel": "이랑이",
    "source": "api",
    "title": "[4K] 261224 아이브 이서 (IVE LEESEO) - MIROTIC (IVE LEESEO Fancam) | [SBS 가요대전]",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "Ak3mtOG-KT8",
@@ -27010,7 +27010,7 @@
    "channel": "멜로핀",
    "source": "api",
    "title": "IVE 'BANG BANG' 교차편집 | 한 곡을 세 개의 무대로 (M COUNTDOWN·PLAY FESTA·2026 MAMA)",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "wsczHlvD8Hc",
@@ -41950,7 +41950,7 @@
    "channel": "연예썰방",
    "source": "api",
    "title": "연말 무대에 공주 5명이 왜 나와?… 마지막에 뜬 손편지의 주인공",
-   "held_at": "2027-01-01T19:36:10Z"
+   "held_at": "2027-01-02T06:22:04Z"
   },
   {
    "video_id": "WfBzdR8gnbY",
@@ -43498,7 +43498,7 @@
    "channel": "NGPLAYLIST",
    "source": "api",
    "title": "Leeseo(이서) IVE(아이브) Closed Stage \"Mirotic\"at SBS Gayo daejeon 2026 she is pretty! 🥺💗",
-   "held_at": "2027-01-01T19:36:36Z"
+   "held_at": "2027-01-02T06:22:03Z"
   },
   {
    "video_id": "4hwMEV1oKAI",
@@ -51005,7 +51005,709 @@
    "source": "api",
    "title": "청포도 흘린 성훈, 뒤로 넘어간 정원 #성훈 #정원",
    "held_at": "2027-01-02T05:07:31Z"
+  },
+  {
+   "video_id": "3ydxQu8jKwU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCETm01IW6LGjyAZt02qGG4Q",
+   "channel": "推しカット",
+   "source": "api",
+   "title": "ジウが歌の途中で突然叫んだ一言w #h2h #hearts2hearts #ハトゥハ #ジウ #ユハ",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "6DaMmRHV79o",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCETm01IW6LGjyAZt02qGG4Q",
+   "channel": "推しカット",
+   "source": "api",
+   "title": "子犬になっちゃったカルメンとジウ #h2h #hearts2hearts #ハトゥハ #カルメン #ジウ",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "G7-PK7pNCVI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC7zafKURHcYmMbV77-5Dk-A",
+   "channel": "마이돌",
+   "source": "api",
+   "title": "얼굴만 AI고 하는 짓은 동네 바보인 카리나 TOP5ㅋㅋ 1위는 세모에 쏙🐱 #카리나 #에스파 #이영지 #차쥐뿔 #마이돌",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "fajHUlwFKWI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCETm01IW6LGjyAZt02qGG4Q",
+   "channel": "推しカット",
+   "source": "api",
+   "title": "ステラの一言で全員が凍りついた理由w #h2h #hearts2hearts #ハトゥハ #ステラ #エイナ",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "jYVMEdHY1UM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC03QfSvEby-JERBBFm62pgA",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261227 [4K] NMIXX HAEWON Focus @ K-WONDER BAND STAGE IN TAIPEI (NTSU Arena)",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "twdynvebcEw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "1월 월급명세서 보고 놀라기 전에 꼭 보세요! 2027년 4대보험 매달 11,320원 더 떼갑니다 (식대 25만·소득세 팩트체크) #shorts",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "vn8brJ-yvMM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCETm01IW6LGjyAZt02qGG4Q",
+   "channel": "推しカット",
+   "source": "api",
+   "title": "末っ子を見たステラ急に席を立った理由w #h2h #hearts2hearts #ハトゥハ #ステラ #イェオン",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "3t9NfqqQNQc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Kim Young-hee & Park Seo-jin Join KBS Daesang Race",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "41bKVkZajZU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261227 [4K] ILLIT MOKA 'PRESS START♥︎' ENCORE IN JAPAN Focus @ LaLa arena TOKYO-BAY",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "6pXEWcjOEbY",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "🔴 BTS vs STRAY KIDS TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "9fu37THq8pk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "TWICE Nayeon KBS History + Ko Woo-rim & Jung Ji-so",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "C9U5zgm8Ujk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261017 ILLIT Focus (Encore / Ment) @ INSPIRE Arena (ILLIT LIVE 'PRESS START♥︎' ENCORE in KOREA)",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "CTruz5RFsy8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261231 [4K] aespa KARINA 'MC Cut' Focus @ 2026 MBC Gayo Daejejeon (Ilsan MBC Dream Center)",
+   "held_at": "2027-01-02T06:21:17Z"
+  },
+  {
+   "video_id": "FD-7oC4Vueo",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "[LIVE] BTS vs STRAY KIDS TUG OF WAR! Comment a Member Name to Pull! | 300 Rounds",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "FQ2LRaPEkTU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Lee Chan-won & Oh My Girl Hyojung Host KBS Tonight",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "FmoNxe155xk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "RESCENE Woni & Minami Join Yoo Jae-suk at KBS Awards",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "HioG76P9EwE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "How Kim Shin-young & DAWN Sparked Peak MBC Ratings",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "JpeRn0GOV9U",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "260524 [4K] Red Velvet IRENE 'Best Believe' Focus @ 2026 IRENE ASIA TOUR [I-WILL] in SEOUL",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "NchwHLRJiWc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261009 [4K] aespa WINTER 'SHAKIN'' Focus @ Climate Pledge Arena",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "P21YmGwPSzc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "270101 [4K] ILLIT WONHEE & MOKA Airport Arrival @ Gimpo International Airport",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "Qcs7kdRcStc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "Singer Sungri Joins KBS Awards Trot Stage & Doc Debut",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "aZGmwyRm9wA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261229 [4K] BABYMONSTER AHYEON Zootopia Parade Focus @ Shanghai Disneyland",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "dB8weBJrLAc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "AND2BLE Carol Version of French Kissing at SBS Gayo",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "de06bhqq8-A",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "🔴 BTS vs SKZ TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "hzLi6oT5bqI",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "[LIVE GAME] RED LIGHT, GREEN LIGHT! COMMENT YOUR BIAS TO RUN 💜 BTS vs SKZ | ONLY 3 SURVIVE",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "iXMpxyZxbaU",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "🔴 BTS vs SKZ TUG OF WAR! Comment to PULL! 💜❤️ WHO WINS? 300 Rounds LIVE",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "joXBQ1_C-lI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261224 [4K] Hearts2Hearts YE-ON 'Growl' Focus @ 2026 SBS Gayo Daejeon (KINTEX)",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "pbzK2IFnIA0",
+   "reason": "fan-live",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "[LIVE GAME] WHO WINS?! COMMENT YOUR BTS BIAS TO RUN! 💜 BT21 200 Rounds Race",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "yLBKahM54rQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261129 [4K] aespa KARINA 'Talk & Roulette Game' Focus @ Korea University Hwajeong Tiger Dome",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "ynLwB_tAA4M",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC-RiM1oewCrfs3YqQP2mYNQ",
+   "channel": "Seoul Replay",
+   "source": "api",
+   "title": "BABYMONSTER 1.48M SBS Views + CORTIS Juhoon Teasing",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "lK7NLubkXyY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClJDg6SIwcgmZYtXPk5czqA",
+   "channel": "style_mong",
+   "source": "api",
+   "title": "르세라핌 김채원 비즈 세트 약 95만 원? 'Made My Night' 스튜디오춤 260915 착장｜LE SSERAFIM CHAEWON Outfits #kpopfashion",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "2gVE8YSpDac",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "하노이 미쉐린 4년 연속 선정 맛집 '콴안응온' 본점 👍 너무 맛있습니다 261214",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "4PSSyi1AbJA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 윤서연, 엔딩요정",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "5yJjZwaldaA",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "우리의 영원한 '사직 할아버지' 故 케리 마허 교수님의 4기 장학금 전달식 260930",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "7u-pFKyWYFU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 박시온, 엔딩요정",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "8xVPMJuhZek",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCyfZ0PkJb_su9qT24ql5y1A",
+   "channel": "WY",
+   "source": "api",
+   "title": "ive ending 👋🏻 [ #ive #musicbankglobalfestival2026 ]",
+   "held_at": "2027-01-02T06:21:18Z"
+  },
+  {
+   "video_id": "9W7KB0_7klE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "1월 1일 김해 봉하마을 해돋이 다녀왔습니다 270101",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "DJZ6HedQrF0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 주빈, 엔딩요정",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "DYppKU9_vVs",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura, 발라드 유닛의 Dream Drip #트리플에스 #triples",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "E2WB9KxzZcw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5_2fynXBhMjL3IFcierQbQ",
+   "channel": "日テレNEWSカルチャー【公式】",
+   "source": "api",
+   "title": "【満里奈 21歳】晴れ着姿で“両手けん玉”披露　心に残っているおば・石川さゆりからの教え「自分自身の軸を…」",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "HTEpBbXvvd4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEtFtVe0tXSAPlEZHWySIWQ",
+   "channel": "​K-FOCUS 케이포커스 | 아이돌 직캠",
+   "source": "api",
+   "title": "270102 에스파 윈터 직캠 aespa WINTER Fancam",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "Jxk7lv6dlJc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEtFtVe0tXSAPlEZHWySIWQ",
+   "channel": "​K-FOCUS 케이포커스 | 아이돌 직캠",
+   "source": "api",
+   "title": "270102 에스파 카리나 직캠 aespa KARINA Fancam",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "MV9XTbi9tqE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEtFtVe0tXSAPlEZHWySIWQ",
+   "channel": "​K-FOCUS 케이포커스 | 아이돌 직캠",
+   "source": "api",
+   "title": "270101 리센느 원이 미나미 직캠 RESCENE WONI MINAMI Fancam",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "Mqr_WOTG9dc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 박시온, Dream Drip",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "Q3UScAuvF78",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 서아, Dream Drip",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "Ri1wRIlWZ-I",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "롯데자이언츠 안방마님 손성빈선수 응원가 261009",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "RpAvPXHbgsk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEtFtVe0tXSAPlEZHWySIWQ",
+   "channel": "​K-FOCUS 케이포커스 | 아이돌 직캠",
+   "source": "api",
+   "title": "270101 르세라핌 카즈하 직캠 LE SSERAFIM KAZUHA Fancam",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "ZXhwA-uYKyM",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEtFtVe0tXSAPlEZHWySIWQ",
+   "channel": "​K-FOCUS 케이포커스 | 아이돌 직캠",
+   "source": "api",
+   "title": "270101 프로미스나인 송하영 직캠 fromis_9 SONG HAYOUNG Fancam",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "_qc2tUdQFw0",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "부산bnk썸 리카 👍👍👍 261230",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "hGMhR6rsY2g",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "26년 마지막 홈경기 승리 ❤️ 부산bnk썸 👍👍👍 261230",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "lCq_7vId1CI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 주빈, Dream Drip",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "qhR0hLoppyY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "롯데자이언츠 치어리더 야외공연 250517",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "sEIKMkBmfKQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 윤서연, Dream Drip",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "tvIZgBEJ0e4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "부산BNK썸 썸걸즈 스페셜 무대 261227",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "uI3gPecx5ao",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCR7p6WnRbXyTspAnBYs9Pcg",
+   "channel": "TWOBINPAPA",
+   "source": "api",
+   "title": "부산BNK썸 치어리더 스페셜 응원타임 261227",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "xgjm2uhCoAo",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCe6CdwJAqg7JqYIpos4ZsiA",
+   "channel": "THE IDOL × Nikon",
+   "source": "api",
+   "title": "tripleS Aura 서아, 엔딩요정",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "gYPlXfqPbpE",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
+   "channel": "걸그룹갤러리",
+   "source": "api",
+   "title": "새해숨많이 #김수민 #tripleS #2027",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "nYYOO55OEpw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCNudC2C7RuymoUJ37fE-pag",
+   "channel": "걸그룹갤러리",
+   "source": "api",
+   "title": "독기있는여자 #미나미 #RESCENE #MINAMI #리센느",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "wFeZ2uqK0BY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCyxBHb85tVar1n3VzHjtJBg",
+   "channel": "VZ FANCAM",
+   "source": "api",
+   "title": "ITZY “Motto” 261225 SEL #ITZY #있지 #SBS가요대전 #YEJI #LIA #RYUJIN #CHAERYEONG #YUNA",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "AZzEWX9brss",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTZX_oYDCNGV1_6xKwioO8A",
+   "channel": "supergaga",
+   "source": "api",
+   "title": "261231 [4K] NMIXX Focus (Finale / Stage Walk) @ Ilsan MBC Dream Center",
+   "held_at": "2027-01-02T06:21:19Z"
+  },
+  {
+   "video_id": "0SRwVcezpk8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "진해성 미운 사랑, 78만 트롯매직유랑단 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "BbA8DCcQhBY",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "송가인 트로트가 나는 좋아요, 45만 트롯전국체전 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "C09SktvLtOU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "김다현 아버지, 18만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "IDD6cJt0Xe4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "영탁 니가 왜 거기서 나와, 37만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "OH9Ns3q-nTU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "진해성 사랑, 가요무대 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "UFgA0rsHyBQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "이찬원·황윤성 정말 좋았네, 176만 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "bKNUQs2zo-U",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCTORxLkxhENk8fO1izDmpgw",
+   "channel": "비하인드 BEHIND",
+   "source": "api",
+   "title": "윤유선 화사한 드레스 우아한 미소 20261231 [비하인드][4K] #윤유선 #YunYuSun #사랑이온다 #KBS연기대상 #레드카펫 #BEHIND",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "bKsnynoalWI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "장민호 7번 국도, 30만 가요무대 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "hCni1dbv5Lw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCEyoocHIYHyZsR7v8IwSgmg",
+   "channel": "보고놀랩",
+   "source": "api",
+   "title": "차지연·김다현 오나라+하망연, 불후의 명곡 무대 #shorts",
+   "held_at": "2027-01-02T06:21:20Z"
+  },
+  {
+   "video_id": "gMFPdF5SDdA",
+   "reason": "미등록 채널",
+   "channel_id": "UCi37D3WrbXtHsoUOfOgbtyA",
+   "channel": "Young Games",
+   "source": "api",
+   "title": "..Leeseo.. 🐯👑✨ | IVE MIROTIC ft. Kyujin & Minami (NMIXX & RESCENE) FANCAM SBS Gayo Daejeon 261224",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "RrhK1xKr5kk",
+   "reason": "미등록 채널",
+   "channel_id": "UCfsD7nCPkoQ-6TNjSj4ir-Q",
+   "channel": "AI돌 분석가",
+   "source": "api",
+   "title": "아이브 소원을 말해봐 칼군무 일치율 분석",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "jyMdIMZqHv4",
+   "reason": "미등록 채널",
+   "channel_id": "UC7z6rhZylpt8pgasFLnbvYg",
+   "channel": "아이브집[ive.zip]",
+   "source": "api",
+   "title": "남의 노래도 찰떡, 아이브 커버 TOP 4 #Shorts",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "RlXL4kduyi4",
+   "reason": "미등록 채널",
+   "channel_id": "UCLf4PX1chtkwbWVBNKtA5yA",
+   "channel": "소울플리",
+   "source": "api",
+   "title": "스물셋 커버를 뮤비 퀄리티로 생일날에 말아주는 여돌 [스물셋 - 리즈 (원곡: 아이유)]",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "iF-H1rXhoMM",
+   "reason": "미등록 채널",
+   "channel_id": "UCtU92qi0ivnd7ssbl7cO0cw",
+   "channel": "카리나짱",
+   "source": "api",
+   "title": "원곡과 또 다른 맛, 아이브 커버 TOP5",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "TXjSjwthrAc",
+   "reason": "미등록 채널",
+   "channel_id": "UCUiKIbn96VYZ7nWB18DY6VQ",
+   "channel": "숭PD",
+   "source": "api",
+   "title": "아이브 리즈 커버무대의 비밀 #아이브 #ive #리즈 #kpop #shorts",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "Pna-dABI1rw",
+   "reason": "미등록 채널",
+   "channel_id": "UCXRvtnwMIcXfhn_4mzgxzIw",
+   "channel": "dramadol",
+   "source": "api",
+   "title": "키키 what is love KiiiKiii What is Love cover #키키 #KiiiKiii #WhatisLove #가요대제전",
+   "held_at": "2027-01-02T06:22:03Z"
+  },
+  {
+   "video_id": "N1HhSaWkf8Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCnjYvI_SZL8YcH4xfuqLxeg",
+   "channel": "피클쥬스",
+   "source": "api",
+   "title": "2026 MBC 가요대제전 선배 곡 레전드 커버 무대 TOP 5",
+   "held_at": "2027-01-02T06:22:04Z"
+  },
+  {
+   "video_id": "vyWTgDX1kXk",
+   "reason": "미등록 채널",
+   "channel_id": "UCRYKTCSf9Bma899A8i6v04w",
+   "channel": "최애 저장소 · Bias Archive",
+   "source": "api",
+   "title": "키키 What is Love? (TWICE 커버) 💗 MBC 가요대제전 오프닝 | KiiiKiii #Shorts",
+   "held_at": "2027-01-02T06:22:04Z"
   }
  ],
- "count": 5557
+ "count": 5635
 }
