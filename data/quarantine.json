@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T13:47:33Z",
+ "updated_at": "2027-01-02T14:30:50Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -55675,7 +55675,7 @@
    "channel": "K-ENT PAPA",
    "source": "api",
    "title": "리센느 미나미, 연말 무대 몇 개 했길래… 댓글창이 헤르미온느냐고 물었다",
-   "held_at": "2027-01-02T13:24:16Z"
+   "held_at": "2027-01-02T14:30:50Z"
   },
   {
    "video_id": "BZk0RKL-VfE",
@@ -55847,7 +55847,34 @@
    "source": "api",
    "title": "Dohoon TWS reaction to TXT - 'Angel Bite' at 2026 MBC Gayo Daejejeon",
    "held_at": "2027-01-02T13:24:16Z"
+  },
+  {
+   "video_id": "rwOhHWT-Lmc",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+   "channel": "Kpop Fact",
+   "source": "api",
+   "title": "Competing to Be Skinniest? ILLIT Members Draw Harsh Comments Over Their Thin Legs Performing Onstage",
+   "held_at": "2027-01-02T14:30:50Z"
+  },
+  {
+   "video_id": "rdG7iniCUyQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+   "channel": "Kpop Fact",
+   "source": "api",
+   "title": "Someone Tell Him Now! Netizens Criticize BTS Jimin Visual & Saying Long Blonde Hair Doesn't Suit Him",
+   "held_at": "2027-01-02T14:30:50Z"
+  },
+  {
+   "video_id": "ANi2CCyMYjQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCbY3T1RqE5yhuK9DgO3IKiA",
+   "channel": "Kpop Fact",
+   "source": "api",
+   "title": "Fighting for Her Life!! BABYMONSTER Asa Struggles Swinging a Giant Jump Rope in Baemon House",
+   "held_at": "2027-01-02T14:30:50Z"
   }
  ],
- "count": 6095
+ "count": 6098
 }
