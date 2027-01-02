@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T11:36:44Z",
+ "updated_at": "2027-01-02T12:00:31Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -50644,7 +50644,7 @@
    "channel": "쭌자카 버스킹 채널",
    "source": "api",
    "title": "유진냥 [ aespa (에스파) 'Kiss n tell' ] (20261226) #플러티 #FLIRTY [KPOP IN PUBLIC] @홍대 #쭌자카",
-   "held_at": "2027-01-02T11:00:08Z"
+   "held_at": "2027-01-02T12:00:31Z"
   },
   {
    "video_id": "T87_ifo27F8",
@@ -55675,7 +55675,7 @@
    "channel": "K-ENT PAPA",
    "source": "api",
    "title": "리센느 미나미, 연말 무대 몇 개 했길래… 댓글창이 헤르미온느냐고 물었다",
-   "held_at": "2027-01-02T11:00:08Z"
+   "held_at": "2027-01-02T12:00:31Z"
   },
   {
    "video_id": "BZk0RKL-VfE",
@@ -55703,7 +55703,34 @@
    "source": "api",
    "title": "น้องออมกลัวดราม่า เลยนอนทั้งวัน จนเป็นตำนาน 😭 #CORTIS #Shorts",
    "held_at": "2027-01-02T11:00:08Z"
+  },
+  {
+   "video_id": "MeOxDJopW2k",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+   "channel": "MAO CLUB 🐶💙",
+   "source": "api",
+   "title": "น้องอ้ายจิง เต้นเปิดเพลง ID; Peace B ของโบอา! 💃🔥 ลิตเติลโบอาบนเวที MBC กาโยแดจอจอน 2026 A2O LITE",
+   "held_at": "2027-01-02T12:00:31Z"
+  },
+  {
+   "video_id": "9fGectOFSa8",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+   "channel": "LuvBe",
+   "source": "api",
+   "title": "스텔라 to 예온 (모자 순간이동) 하츠투하츠 \"으르렁\" SBS 가요대전 Hearts2Hearts STELLA YE-ON",
+   "held_at": "2027-01-02T12:00:31Z"
+  },
+  {
+   "video_id": "0RWk-zFSIc4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC07DsvSupvUdGrqi4GnlLYg",
+   "channel": "LuvBe",
+   "source": "api",
+   "title": "단발병 유발시키는 하츠투하츠 지우 SBS 가요대전 Hearts2Hearts JIWOO",
+   "held_at": "2027-01-02T12:00:31Z"
   }
  ],
- "count": 6079
+ "count": 6082
 }
