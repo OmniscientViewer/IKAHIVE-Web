@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ContentVideo } from "./archive-types";
+import { readJsonFile } from "./archive-cache";
 import { applyReviewedContent, readReviewedClassifications } from "./classification-overrides";
 
 const MEMBER_ORDER = ["가을", "안유진", "장원영", "레이", "리즈", "이서", "이솔", "지유", "수이", "하음", "키야"];
@@ -97,7 +98,7 @@ function extractMembers(title: string, group: string | null): string[] {
 export function loadArchiveContents(): ContentVideo[] {
   const filePath = path.join(process.cwd(), "contents.json");
   try {
-    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as ContentVideo[];
+    const parsed = readJsonFile<ContentVideo[]>(path.basename(filePath));
     if (!Array.isArray(parsed)) return [];
     const reviewed = readReviewedClassifications();
     return parsed.map((video) => {

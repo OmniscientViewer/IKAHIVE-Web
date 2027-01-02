@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { memo, readJsonFile } from "./archive-cache";
 import path from "node:path";
 import type { Video } from "./archive-types";
 import { isBlockedBerrizRow, isOperatorChannel } from "./berriz-source";
@@ -35,7 +36,7 @@ const PLATFORM_TOKENS = /berriz|베리즈|live|라이브|youtube|유튜브/gi;
 
 function readStoredVideos(): Video[] {
   const filePath = path.join(process.cwd(), "videos.json");
-  const stored = JSON.parse(readFileSync(filePath, "utf8")) as Video[];
+  const stored = readJsonFile<Video[]>("videos.json");
   return stored.filter(video => !isBlockedBerrizRow(video));
 }
 
@@ -238,16 +239,21 @@ async function fetchRssVideos(): Promise<Video[]> {
 }
 
 export function loadYoutubeLives(): Video[] {
-  const filePath = path.join(process.cwd(), "youtube_lives.json");
   try {
-    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as Video[];
+    const parsed = readJsonFile<Video[]>("youtube_lives.json");
     return Array.isArray(parsed) ? parsed.filter(video => !isBlockedBerrizRow(video)) : [];
   } catch {
     return [];
   }
 }
 
-export async function loadArchiveVideos(): Promise<Video[]> {
+// The archive list is network-backed (RSS probe). One page view reuses it for a
+// minute instead of probing again while the client feed keeps the rows fresh.
+export function loadArchiveVideos(): Promise<Video[]> {
+  return memo("archive-videos", 60_000, collectArchiveVideos);
+}
+
+async function collectArchiveVideos(): Promise<Video[]> {
   const stored = readStoredVideos();
   const known = new Set(stored.map((video) => video.video_id));
   const incoming: Video[] = [];

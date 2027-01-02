@@ -3,10 +3,12 @@
 // the web already verified, plus a version the app compares before downloading.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { BLOCKED_COMMUNITY_LIVE_IDS, isBlockedBubbleLiveRow } from "../app/berriz-source.ts";
 import { applyReviewedContent, readReviewedClassifications } from "../app/classification-overrides.ts";
+import { registerHooks } from "node:module";
+import { packArchiveContents } from "../app/archive-transport.ts";
 
 export const SOURCES = [
   ["youtube_lives", "youtube_lives.json"],
@@ -157,6 +159,10 @@ export function write(root, publicDir = path.join(root, "public"), options = {})
   writeFileSync(path.join(publicDir, "app-snapshot.json"), body);
   // A few dozen bytes the app asks for on every launch: the archive itself is
   // only fetched when this number moves.
+  // The Contents shelf is fetched by the browser instead of inlined in the
+  // document. It is written here, as a file named by its version, because a
+  // platform function response cannot carry 8 MB; a static file can.
+  writeContentsPayload(publicDir, snapshot.version);
   writeFileSync(path.join(publicDir, "app-version.json"), JSON.stringify({
     schema: 1,
     version: snapshot.version,
@@ -168,6 +174,31 @@ export function write(root, publicDir = path.join(root, "public"), options = {})
   }));
   return { snapshot, bytes: body.length };
 }
+
+export function contentsPayloadName(version) {
+  return `archive-contents.${version}.json`;
+}
+
+export function writeContentsPayload(publicDir, version, root = path.resolve(import.meta.dirname, "..")) {
+  const body = JSON.stringify(packArchiveContents(catalogContents(loadCatalog())));
+  const name = contentsPayloadName(version);
+  for (const file of readdirSync(publicDir)) {
+    if (/^archive-contents\..+\.json$/.test(file) && file !== name) rmSync(path.join(publicDir, file), { force: true });
+  }
+  writeFileSync(path.join(publicDir, name), body);
+  return { name, bytes: body.length };
+}
+
+const hook = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (/^\.\.?\//.test(specifier) && !/\.[a-z]+$/i.test(specifier) && context.parentURL?.includes("/app/")) {
+      return nextResolve(specifier + ".ts", context);
+    }
+    return nextResolve(specifier, context);
+  },
+});
+const { catalogContents, loadCatalog } = await import("../app/catalog.ts");
+hook.deregister();
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const root = path.resolve(import.meta.dirname, "..");

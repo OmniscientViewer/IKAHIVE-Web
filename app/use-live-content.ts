@@ -1,11 +1,17 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { applyFeed, CONTENT_CHECK_MS, validVersion, versionAddress, snapshotAddress, readFeedCache, writeFeedCache, type LiveContent, type FeedVersion } from './live-content';
 
 // Keep Gallery mounted: only its data props change, never its key/player/state.
 export function useLiveContent(initial: LiveContent, bundled?: FeedVersion) {
   const [data, setData] = useState(initial);
   const current = useRef(initial);
+  // The shelf arrives after first paint, so the merge target has to accept it
+  // without discarding a feed update that landed first.
+  const replaceContents = useCallback((contents: LiveContent['contents']) => {
+    current.current = { ...current.current, contents };
+    setData(current.current);
+  }, []);
   useEffect(() => {
     let stopped = false, busy = false, timer: ReturnType<typeof setTimeout> | undefined;
     let version = bundled?.version ?? '', publishedAt = bundled ? Date.parse(bundled.generated_at) : 0, failures = 0;
@@ -65,5 +71,5 @@ export function useLiveContent(initial: LiveContent, bundled?: FeedVersion) {
     }).catch(() => {}).finally(() => { if (!stopped) void check(); });
     return () => { stopped = true; clearTimeout(timer); controller?.abort(); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('online', check); };
   }, []);
-  return data;
+  return { data, replaceContents };
 }

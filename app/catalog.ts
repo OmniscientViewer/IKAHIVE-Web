@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import path from "node:path";
+import { readJsonFile } from "./archive-cache";
 import { isBlockedBerrizRow } from "./berriz-source";
 import { loadArchiveContents } from "./contents";
 import type { ContentVideo, NoticePost, Video } from "./archive-types";
@@ -46,8 +46,7 @@ export type CatalogItem = {
 };
 
 function readStoredVideos(): Video[] {
-  const filePath = path.join(process.cwd(), "videos.json");
-  return JSON.parse(readFileSync(filePath, "utf8")) as Video[];
+  return readJsonFile<Video[]>("videos.json");
 }
 
 function isShort(video: { shorts?: boolean }): boolean {
@@ -140,7 +139,7 @@ function mapLegacyCatalog(): CatalogItem[] {
 // based on a failed or incomplete network scan. IDs remain the deduplication key.
 function withPersonalContents(items: CatalogItem[]): CatalogItem[] {
   try {
-    const raw = JSON.parse(readFileSync(path.join(process.cwd(), "data", "personal-contents.json"), "utf8")) as (ContentVideo & { channel_id: string })[];
+    const raw = readJsonFile<(ContentVideo & { channel_id: string })[]>(path.join("data", "personal-contents.json"));
     if (!Array.isArray(raw)) return items;
     const byId = new Map(items.map(item => [item.id, item]));
     // Existing records already attributed to the exact official channel keep their
@@ -187,7 +186,7 @@ export function loadCatalog(): CatalogItem[] {
     dropQuarantined(withPersonalContents(items).map(item => applyReviewedCatalog(item, reviewed)), held),
   );
   try {
-    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CatalogItem[];
+    const parsed = readJsonFile<CatalogItem[]>(path.basename(filePath));
     if (Array.isArray(parsed) && parsed.length > 0) {
       return finalize(parsed.filter(item => item.type === "notice" || !isBlockedBerrizRow(item)));
     }

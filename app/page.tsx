@@ -3,7 +3,6 @@ import { cache } from "react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { validVersion } from "./live-content";
-import { packArchiveContents } from "./archive-transport";
 import { catalogContents, catalogLives, catalogNotices, loadCatalog } from "./catalog";
 import { type ContentVideo, type LivePlatform, type SectionTab, type Video } from "./archive-types";
 import { GalleryLoader } from "./gallery-loader";
@@ -14,6 +13,16 @@ import { SyncRefresh } from "./sync-refresh";
 import { loadArchiveVideos } from "./youtube-sync";
 
 const SITE_TITLE = "IKAHIVE - IVE · KiiiKiii Archiving";
+
+// The newest rows paint with the document; the rest of the 19k-row shelf is
+// fetched from /api/archive/contents once the page is interactive.
+const SEED_ROWS = 48;
+
+function seedContents(contents: ContentVideo[]): ContentVideo[] {
+  return [...contents]
+    .sort((a, b) => String(b.date ?? b.published_at ?? "").localeCompare(String(a.date ?? a.published_at ?? "")))
+    .slice(0, SEED_ROWS);
+}
 
 // Metadata and the page share a request-local snapshot. There is no
 // cross-request cache: new data still loads on the next request.
@@ -167,7 +176,12 @@ export default async function HomePage({
       <GalleryLoader
         bundledVersion={bundledVersion}
         videos={videos}
-        contentsTransport={packArchiveContents(contents)}
+        contentsSeed={seedContents(contents)}
+        contentsFeed={
+          bundledVersion
+            ? { url: `/archive-contents.${bundledVersion.version}.json`, version: bundledVersion.version }
+            : { url: "/api/archive/contents", version: "" }
+        }
         youtubeLives={youtubeLives}
         notices={notices}
         archiveCount={catalog.length}
