@@ -643751,5 +643751,60 @@
     "shorts": true,
     "url": "https://www.youtube.com/shorts/kDsI-xphQA8",
     "shorts_bucket": "Official / Challenge"
+  },
+  {
+    "date": "2027-01-02",
+    "title": "[가요대제전] KiiiKiii (키키) – What is Love? (원곡:트와이스) FullCam | 2026 GayoDaejejeon | MBC261231",
+    "member": "이솔, 지유, 수이, 하음, 키야",
+    "group": "KiiiKiii",
+    "category": "MBCkpop",
+    "video_id": "Mx3XJOZ9U6U",
+    "duration": 124,
+    "thumbnail_url": "https://i.ytimg.com/vi/Mx3XJOZ9U6U/hqdefault.jpg",
+    "description": "[가요대제전] KiiiKiii (키키) – What is Love? (원곡:트와이스) FullCam | 2026 GayoDaejejeon | MBC261231\n\n#KiiiKiii #WhatisLove #MBCKPOP\n\nMBCkpop Facebook: https://www.facebook.com/mbckpopshow\nMBCkpop X: https://twitter.com/MBC_entertain\nShow! Music Core: https://program.imbc.com/musiccore\n2025 Gayo Daejejeon: https://program.imbc.com/2025gayo\n\nⓒ MBC&iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지",
+    "description_hashtags": [
+      "#KiiiKiii",
+      "#WhatisLove",
+      "#MBCKPOP"
+    ],
+    "channel": "MBCkpop",
+    "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+    "source_kind": "external",
+    "bucket": "Stage",
+    "published_at": "2027-01-02T13:57:31Z",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Mx3XJOZ9U6U",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-02T14:03:31Z"
+  },
+  {
+    "date": "2027-01-02",
+    "published_at": "2027-01-02T14:00:11Z",
+    "title": "[IVE ON] MMA 2026 BEHIND",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "group": "IVE",
+    "category": "IVE",
+    "channel": "IVE",
+    "video_id": "KIMraXjeFp8",
+    "channel_id": "UC-Fnix71vRP64WXeo0ikd0Q",
+    "source_kind": "official",
+    "duration": 1525,
+    "thumbnail_url": "https://i.ytimg.com/vi/KIMraXjeFp8/hqdefault.jpg",
+    "description": "STARSHIP SQUARE (Domestic) : https://www.starship-square.com\nSTARSHIP SQUARE (Global) : https://bit.ly/4i5Dl1g\nIVE US EXCLUSIVE STORE : https://shop.ive-starship.com\n\nIVE X (Twitter)\n: https://twitter.com/IVEstarship\n: https://twitter.com/IVE_twt\n: https://twitter.com/IVEstarship_JP\nIVE Instagram : https://instagram.com/IVEstarship\nIVE Berriz: https://berriz.in/ko/IVE\nIVE TikTok: https://www.tiktok.com/@ive.official\nIVE Weibo: https://weibo.com/ivestarship\nIVE Discord: https://discord.com/invite/ivestarship\n\n#IVE #아이브 #アイヴ",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_hashtags": [
+      "#IVE",
+      "#아이브",
+      "#アイヴ"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-02T14:00:28Z",
+    "bucket": "Original Contents",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=KIMraXjeFp8"
   }
 ]
