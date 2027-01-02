@@ -3,18 +3,22 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run check && npm run snapshot:app && next build",
+    "build": "npm run check:code && npm run check:data && npm run snapshot:app && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit --incremental false",
-    "test": "node --test tests/data-integrity.test.mjs tests/duplicate-visibility.test.mjs tests/collab-classification.test.mjs tests/berriz-source.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/chart-display.test.mjs tests/duration-format.test.mjs tests/duration-coverage.test.mjs tests/playlist-keywords.test.mjs tests/description-display.test.mjs tests/all-groups.test.mjs tests/description-hashtags-contract.test.mjs tests/youtube-hub-route.test.mjs tests/shorts-originals.test.mjs tests/berriz-live-descriptions.test.mjs tests/release-notes.test.mjs tests/app-release.test.mjs tests/app-snapshot.test.mjs tests/beta-feed-automation.test.mjs tests/live-content.test.mjs tests/fan-contents.test.mjs tests/minute-sync-rss-outage.test.mjs tests/on-air.test.mjs tests/vercel-preview-filter.test.mjs tests/archive-status-backlog.test.mjs",
+    "test": "node --test tests/data-integrity.test.mjs tests/duplicate-visibility.test.mjs tests/collab-classification.test.mjs tests/berriz-source.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/archive-shared.test.mjs tests/archive-transport.test.mjs tests/search-optimization.test.mjs tests/platform-compat.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/chart-display.test.mjs tests/duration-format.test.mjs tests/duration-coverage.test.mjs tests/playlist-keywords.test.mjs tests/description-display.test.mjs tests/all-groups.test.mjs tests/description-hashtags-contract.test.mjs tests/youtube-hub-route.test.mjs tests/shorts-originals.test.mjs tests/berriz-live-descriptions.test.mjs tests/release-notes.test.mjs tests/app-release.test.mjs tests/app-snapshot.test.mjs tests/beta-feed-automation.test.mjs tests/live-content.test.mjs tests/fan-contents.test.mjs tests/minute-sync-rss-outage.test.mjs tests/on-air.test.mjs tests/vercel-preview-filter.test.mjs tests/archive-status-backlog.test.mjs tests/classification-gate.test.mjs",
     "test:scale": "node tests/scale-synthetic.mjs",
     "test:e2e": "node tests/e2e-regression.mjs",
     "test:phase1": "node tests/e2e-regression.mjs",
     "bench": "node tests/measure-baseline.mjs",
-    "check": "npm run typecheck && npm test",
+    "check": "npm run check:code && npm run check:data",
     "data:status": "node scripts/archive-status.mjs",
     "test:http": "node scripts/smoke-web.mjs",
-    "snapshot:app": "node scripts/build_app_snapshot.mjs"
+    "snapshot:app": "node scripts/build_app_snapshot.mjs",
+    "test:code": "node --test tests/player-state.test.mjs tests/mobile-pip.test.mjs tests/platform-compat.test.mjs tests/archive-transport.test.mjs tests/archive-shared.test.mjs tests/duration-format.test.mjs tests/description-display.test.mjs tests/description-hashtags-contract.test.mjs tests/chart-display.test.mjs tests/playlist-keywords.test.mjs tests/search-optimization.test.mjs tests/release-notes.test.mjs tests/app-release.test.mjs",
+    "test:data": "node --test tests/data-integrity.test.mjs tests/duplicate-visibility.test.mjs tests/collab-classification.test.mjs tests/berriz-source.test.mjs tests/search-pager.test.mjs tests/source-guards.test.mjs tests/operations.test.mjs tests/pc-premium.test.mjs tests/personal-playlists.test.mjs tests/mv-chart.test.mjs tests/duration-coverage.test.mjs tests/all-groups.test.mjs tests/youtube-hub-route.test.mjs tests/shorts-originals.test.mjs tests/berriz-live-descriptions.test.mjs tests/app-snapshot.test.mjs tests/beta-feed-automation.test.mjs tests/live-content.test.mjs tests/fan-contents.test.mjs tests/minute-sync-rss-outage.test.mjs tests/on-air.test.mjs tests/classification-gate.test.mjs",
+    "check:code": "npm run typecheck && npm run test:code",
+    "check:data": "npm run test:data"
   },
   "dependencies": {
     "@vidstack/react": "1.15.7",

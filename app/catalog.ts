@@ -10,6 +10,8 @@ import { loadYoutubePlaylists } from "./youtube-playlists";
 import { loadSummaries } from "./summaries";
 import { withoutTopicAudioDuplicates } from "./duplicate-visibility";
 import { applyReviewedCatalog, readReviewedClassifications } from "./classification-overrides";
+import { dropQuarantined } from "./classification-invariants";
+import { heldIds } from "./quarantine-gate";
 
 export type CatalogItem = {
   id: string;
@@ -180,8 +182,9 @@ function withPersonalContents(items: CatalogItem[]): CatalogItem[] {
 export function loadCatalog(): CatalogItem[] {
   const filePath = path.join(process.cwd(), "catalog.json");
   const reviewed = readReviewedClassifications();
+  const held = heldIds();
   const finalize = (items: CatalogItem[]) => withoutTopicAudioDuplicates(
-    withPersonalContents(items).map(item => applyReviewedCatalog(item, reviewed)),
+    dropQuarantined(withPersonalContents(items).map(item => applyReviewedCatalog(item, reviewed)), held),
   );
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CatalogItem[];
