@@ -1,378 +1,83 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-02T08:26:46Z",
- "checked": 1798878406510,
+ "generated_at": "2027-01-02T09:40:45Z",
+ "checked": 1798882845210,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "tiUV1HNDKrc": 1798878379.4340038,
-  "wQDHtYpaUxg": 1798878379.4340038,
-  "sLwD4WVwm7s": 1798878379.4340038,
-  "6WEA1BUHldA": 1798878379.4340038
+  "5CbXmdSTq2I": 1798882845.2104053
  },
  "items": [
   {
    "kind": "youtube#video",
-   "etag": "tyfSFPw0TCvm4eqI5Y7xVgnN6bk",
-   "id": "wQDHtYpaUxg",
+   "etag": "qnOISiscJ__ytjzv-c8dm1CR8vU",
+   "id": "5CbXmdSTq2I",
    "snippet": {
-    "publishedAt": "2027-01-02T05:01:37Z",
+    "publishedAt": "2027-01-02T09:12:16Z",
     "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "RECAP - World stocks under pressure, dollar gains after US strike on Cuba | GMA News",
-    "description": "Global stocks were down on Monday, as US attacks on Cuba fueled investor caution and sentiment around the AI trade was fragile.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "title": "24 Oras Weekend Livestream: January 2, 2027",
+    "description": "Panoorin ang mas pinalakas na 24 Oras Weekend ngayong Sabado, January 2, 2027.\n\nMapapanood din ang 24 Oras Weekend overseas sa GMA Pinoy TV. Para mag-subscribe, bisitahin ang gmapinoytv.com/subscribe.\n\n24 Oras Weekend is GMA Network’s flagship newscast, anchored by Ivan Mayrina and Mariz Umali. It airs on GMA-7, Saturdays and Sundays at 5:30 PM (PHL Time). For more videos from 24 Oras Weekend, visit http://www.gmanews.tv/24orasweekend.\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
     "thumbnails": {
      "default": {
-      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/default.jpg",
+      "url": "https://i.ytimg.com/vi/5CbXmdSTq2I/default.jpg?v=6b38c165",
       "width": 120,
       "height": 90
      },
      "medium": {
-      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/mqdefault.jpg",
+      "url": "https://i.ytimg.com/vi/5CbXmdSTq2I/mqdefault.jpg?v=6b38c165",
       "width": 320,
       "height": 180
      },
      "high": {
-      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/hqdefault.jpg",
+      "url": "https://i.ytimg.com/vi/5CbXmdSTq2I/hqdefault.jpg?v=6b38c165",
       "width": 480,
       "height": 360
      },
      "standard": {
-      "url": "https://i.ytimg.com/vi/wQDHtYpaUxg/sddefault.jpg",
-      "width": 640,
-      "height": 480
-     }
-    },
-    "channelTitle": "GMA News",
-    "tags": [
-     "News",
-     "GMA News",
-     "GMA News today",
-     "GMA live today",
-     "latest news today",
-     "genre: Newscast",
-     "genre: Breaking News",
-     "series: GMA News",
-     "vertical: news",
-     "format: highlight",
-     "GMA Livestream today",
-     "livestream today Philippines",
-     "Latest news today",
-     "Top News today",
-     "gendermale",
-     "philippines breaking news",
-     "USA",
-     "trump",
-     "donald trump",
-     "america",
-     "dollar exchange",
-     "donald",
-     "cuba",
-     "cuba strike",
-     "cuban attack",
-     "cuba bombing",
-     "cuba news",
-     "cuba news today",
-     "donald trump philippines",
-     "trump latest news",
-     "gma news",
-     "news",
-     "gma"
-    ],
-    "categoryId": "24",
-    "liveBroadcastContent": "upcoming",
-    "defaultLanguage": "en",
-    "localized": {
-     "title": "RECAP - World stocks under pressure, dollar gains after US strike on Cuba | GMA News",
-     "description": "Global stocks were down on Monday, as US attacks on Cuba fueled investor caution and sentiment around the AI trade was fragile.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-    },
-    "defaultAudioLanguage": "en"
-   },
-   "contentDetails": {
-    "dimension": "2d",
-    "definition": "hd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "processed",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "scheduledStartTime": "2027-01-02T08:30:00Z",
-    "activeLiveChatId": "Cg0KC3dRREh0WXBhVXhnKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILd1FESHRZcGFVeGc"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "XdgC4CdQDv3qYQTjuQmEbgT2E5A",
-   "id": "tiUV1HNDKrc",
-   "snippet": {
-    "publishedAt": "2026-12-19T13:21:53Z",
-    "channelId": "UCsVcseUYbYjldc-XgcsiEbg",
-    "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
-    "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/default.jpg?v=6b2684fa",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/mqdefault.jpg?v=6b2684fa",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/hqdefault.jpg?v=6b2684fa",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/sddefault.jpg?v=6b2684fa",
+      "url": "https://i.ytimg.com/vi/5CbXmdSTq2I/sddefault.jpg?v=6b38c165",
       "width": 640,
       "height": 480
      },
      "maxres": {
-      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/maxresdefault.jpg?v=6b2684fa",
+      "url": "https://i.ytimg.com/vi/5CbXmdSTq2I/maxresdefault.jpg?v=6b38c165",
       "width": 1280,
       "height": 720
-     },
-     "fhd": {
-      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/fhddefault.jpg?v=6b2684fa",
-      "width": 1920,
-      "height": 1080
-     }
-    },
-    "channelTitle": "Billboard",
-    "tags": [
-     "billboard",
-     "billboard channel",
-     "official",
-     "billboard magazine",
-     "music",
-     "official billboard channel",
-     "2026",
-     "justin bieber",
-     "justin bieber billboard interview",
-     "selena gomez",
-     "selena gomez billboard",
-     "ariana grande",
-     "ariana grande billboard interview",
-     "taylor swift",
-     "taylor swift billboard speech",
-     "taylor swift billboard interview",
-     "fifth harmony",
-     "fifth harmony billboard",
-     "mariah carey",
-     "mariah carey billboard interview"
-    ],
-    "categoryId": "24",
-    "liveBroadcastContent": "live",
-    "defaultLanguage": "en-US",
-    "localized": {
-     "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
-     "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn"
-    },
-    "defaultAudioLanguage": "en"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "actualStartTime": "2026-12-19T13:59:50Z",
-    "scheduledStartTime": "2026-12-19T14:00:00Z",
-    "activeLiveChatId": "Cg0KC3RpVVYxSE5ES3JjKicKGFVDc1Zjc2VVWWJZamxkYy1YZ2NzaUViZxILdGlVVjFITkRLcmM"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "gq3hD17XHkS_z6emZ8Q_Lnvv_M0",
-   "id": "sLwD4WVwm7s",
-   "snippet": {
-    "publishedAt": "2027-01-02T04:19:13Z",
-    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "RECAP - Basti Roque's parents turn emotional as Senate begins probe on son's death | GMA News",
-    "description": "The parents of the late University of the Philippines (UP) student Nico Sebastian \"Basti\" Roque on Tuesday made an emotional appeal for truth and justice as two Senate committees began the joint hearing on the death of their son due to alleged hazing.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/sLwD4WVwm7s/default.jpg",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/sLwD4WVwm7s/mqdefault.jpg",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/sLwD4WVwm7s/hqdefault.jpg",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/sLwD4WVwm7s/sddefault.jpg",
-      "width": 640,
-      "height": 480
      }
     },
     "channelTitle": "GMA News",
     "tags": [
-     "News",
+     "24 Oras Weekend live today",
+     "24 Oras Weekend today",
+     "Breaking News",
+     "GMA 24 Oras Weekend live",
+     "GMA Integrated News",
+     "GMA Network",
      "GMA News",
      "GMA News today",
-     "GMA live today",
-     "latest news today",
-     "genre: Newscast",
+     "News",
+     "Philippines News",
+     "format: live",
      "genre: Breaking News",
-     "series: GMA News",
-     "vertical: news",
-     "format: highlight",
-     "GMA Livestream today",
-     "livestream today Philippines",
-     "Livestream news today",
-     "Latest news today",
-     "Top News today",
-     "gendermale",
-     "philippines breaking news",
-     "basti roque",
-     "up diliman",
-     "university of the ph",
-     "university of the philippines",
-     "university of the philippines diliman",
-     "diliman",
-     "up",
-     "upd",
-     "basti roque funeral",
-     "basti roque update"
-    ],
-    "categoryId": "24",
-    "liveBroadcastContent": "upcoming",
-    "defaultLanguage": "en",
-    "localized": {
-     "title": "RECAP - Basti Roque's parents turn emotional as Senate begins probe on son's death | GMA News",
-     "description": "The parents of the late University of the Philippines (UP) student Nico Sebastian \"Basti\" Roque on Tuesday made an emotional appeal for truth and justice as two Senate committees began the joint hearing on the death of their son due to alleged hazing.\n\n#GMANews #SerbisyongTotoo #BreakingNews \n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app. Download now on Google Play and App Store. Also available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AgI_UbY4C1GhwFZ5CQL3N5c\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-    },
-    "defaultAudioLanguage": "und"
-   },
-   "contentDetails": {
-    "dimension": "2d",
-    "definition": "hd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "processed",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "scheduledStartTime": "2027-01-02T10:00:00Z",
-    "activeLiveChatId": "Cg0KC3NMd0Q0V1Z3bTdzKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILc0x3RDRXVndtN3M"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "-v38A__Yt6yIV9jAxQK8RVXT-rw",
-   "id": "6WEA1BUHldA",
-   "snippet": {
-    "publishedAt": "2027-01-02T06:46:50Z",
-    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
-    "title": "🔴Live ข่าวเช้าสุดสัปดาห์ | | 3 ม.ค.70",
-    "description": ".\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/default.jpg?v=6b389d5a",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/mqdefault.jpg?v=6b389d5a",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/hqdefault.jpg?v=6b389d5a",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/sddefault.jpg?v=6b389d5a",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/maxresdefault.jpg?v=6b389d5a",
-      "width": 1280,
-      "height": 720
-     },
-     "fhd": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/fhddefault.jpg?v=6b389d5a",
-      "width": 1920,
-      "height": 1080
-     }
-    },
-    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
-    "tags": [
-     "แป๊ะ สุภาพชาย",
-     "หยก รินรดา",
-     "ตลาดข่าว",
-     "ข่าวเช้าเวิร์คพอยท์",
-     "ข่าวเช้าสุดสัปดาห์",
-     "ข่าวเวิร์คพอยท์23",
-     "ข่าวเวิร์คพอยท์23ออนไลน์",
-     "ข่าวล่าสุดวันนี้",
-     "ข่าวออนไลน์",
-     "Workpoint News",
-     "WorkpointNews",
-     "Workpoint",
-     "ข่าววันนี้",
-     "ข่าวทั่วไป",
-     "ข่าวย้อนหลัง",
-     "ข่าวเด่น",
-     "เกาะกระแส",
-     "ดูข่าวย้อนหลัง",
-     "news",
-     "onlinenews",
-     "workpointentertainment",
-     "ข่าวดัง",
-     "ข่าวการเมือง",
-     "ข่าวสด"
+     "genre: Newscast",
+     "latest news today",
+     "person: Atom Araullo",
+     "person: Pia Arcangel",
+     "series: 24 Oras Weekend",
+     "topic: interview",
+     "topic: report",
+     "topic: talk",
+     "vertical: news"
     ],
     "categoryId": "25",
-    "liveBroadcastContent": "upcoming",
-    "defaultLanguage": "th",
+    "liveBroadcastContent": "live",
+    "defaultLanguage": "fil",
     "localized": {
-     "title": "🔴Live ข่าวเช้าสุดสัปดาห์ | | 3 ม.ค.70",
-     "description": ".\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+     "title": "24 Oras Weekend Livestream: January 2, 2027",
+     "description": "Panoorin ang mas pinalakas na 24 Oras Weekend ngayong Sabado, January 2, 2027.\n\nMapapanood din ang 24 Oras Weekend overseas sa GMA Pinoy TV. Para mag-subscribe, bisitahin ang gmapinoytv.com/subscribe.\n\n24 Oras Weekend is GMA Network’s flagship newscast, anchored by Ivan Mayrina and Mariz Umali. It airs on GMA-7, Saturdays and Sundays at 5:30 PM (PHL Time). For more videos from 24 Oras Weekend, visit http://www.gmanews.tv/24orasweekend.\n\n#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online. Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de\n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
     },
-    "defaultAudioLanguage": "th"
+    "defaultAudioLanguage": "en-US"
    },
    "contentDetails": {
     "duration": "P0D",
@@ -388,14 +93,16 @@
     "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
-    "publicStatsViewable": true,
+    "publicStatsViewable": false,
     "madeForKids": false
    },
    "liveStreamingDetails": {
-    "scheduledStartTime": "2027-01-02T22:30:00Z",
-    "activeLiveChatId": "Cg0KCzZXRUExQlVIbGRBKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILNldFQTFCVUhsZEE"
+    "actualStartTime": "2027-01-02T09:21:58Z",
+    "scheduledStartTime": "2027-01-02T09:30:56Z",
+    "concurrentViewers": "11038",
+    "activeLiveChatId": "Cg0KCzVDYlhtZFNUcTJJKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILNUNiWG1kU1RxMkk"
    }
   }
  ],
- "count": 4
+ "count": 1
 }

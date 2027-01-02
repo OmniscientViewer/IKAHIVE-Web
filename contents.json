@@ -643439,7 +643439,8 @@
     "shorts_bucket": "Stage",
     "duration_state": "verified",
     "duration_source": "youtube-data-api",
-    "duration_verified_at": "2027-01-02T09:23:23Z"
+    "duration_verified_at": "2027-01-02T09:23:23Z",
+    "duplicate_of": "ejkYKaRSzVQ"
   },
   {
     "date": "2027-01-02",

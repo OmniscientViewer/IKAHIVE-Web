@@ -2905,10 +2905,24 @@
     "2026-01-22"
    ],
    "canonical": "Is5aaVlva94"
+  },
+  {
+   "channel": "mbckpop",
+   "title": "[2026 MBC 가요대제전 X Cambag 캠백] #IVE #아이브 📸✨",
+   "duration": 40,
+   "ids": [
+    "ejkYKaRSzVQ",
+    "kRjDo-AMopA"
+   ],
+   "dates": [
+    "2027-01-02",
+    "2027-01-02"
+   ],
+   "canonical": "ejkYKaRSzVQ"
   }
  ],
- "strict_group_count": 181,
- "loose_group_count": 211,
+ "strict_group_count": 182,
+ "loose_group_count": 212,
  "loose_groups": [
   {
    "title": "IZ*ONE (아이즈원) Concept Trailer B cut #KIMMINJU",
@@ -3855,6 +3869,6 @@
    ]
   }
  ],
- "annotated": 0,
+ "annotated": 1,
  "deleted": 0
 }

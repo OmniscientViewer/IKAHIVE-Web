@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T08:39:04Z",
+ "updated_at": "2027-01-02T09:40:46Z",
  "items": [
   {
    "video_id": "-k5bjuczAak",
@@ -6376,7 +6376,7 @@
    "reason": "이름 단독 언급, 그룹 근거 없음",
    "source": "api",
    "first_seen": "2026-12-31T11:46:23Z",
-   "last_seen": "2027-01-02T08:26:19Z"
+   "last_seen": "2027-01-02T09:40:46Z"
   },
   {
    "video_id": "bGd339e822w",
@@ -10945,7 +10945,20 @@
    "source": "collect_external",
    "first_seen": "2027-01-02T08:31:21Z",
    "last_seen": "2027-01-02T08:31:21Z"
+  },
+  {
+   "video_id": "8DZGR-GESXE",
+   "title": "설렘폭발 기호&지유의 최종커플 모먼트",
+   "channel": "고려대학교 TV방송국 KTN",
+   "description": "#MT에서생긴일 #연프 #대학생연프 #고려대 #KTN #이기호 #박지유",
+   "members": [
+    "지유"
+   ],
+   "reason": "이름 단독 언급, 그룹 근거 없음",
+   "source": "api",
+   "first_seen": "2027-01-02T09:40:46Z",
+   "last_seen": "2027-01-02T09:40:46Z"
   }
  ],
- "count": 283
+ "count": 284
 }
