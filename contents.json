@@ -643526,5 +643526,41 @@
     "bucket": "Variety",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=AXgl8jifcls"
+  },
+  {
+    "date": "2027-01-02",
+    "published_at": "2027-01-02T10:00:22Z",
+    "title": "261231 아이브 안유진 'BANG BANG' 직캠",
+    "member": "안유진",
+    "group": "IVE",
+    "category": "RARP",
+    "channel": "RARP",
+    "video_id": "Ai7kjufydSI",
+    "channel_id": "UCPf45aZQnEHn1J9C-HPlMSA",
+    "source_kind": "fan",
+    "duration": 10,
+    "thumbnail_url": "https://i.ytimg.com/vi/Ai7kjufydSI/hqdefault.jpg",
+    "description": "#261231 #IVE #안유진 #유진 #YUJIN #직캠 #fancam #kpop #가요대제전 #MBCGayoDaejejeon",
+    "description_state": "verified",
+    "description_source": "youtube-data-api",
+    "description_hashtags": [
+      "#IVE",
+      "#안유진",
+      "#유진",
+      "#YUJIN",
+      "#직캠",
+      "#fancam",
+      "#kpop",
+      "#가요대제전",
+      "#MBCGayoDaejejeon"
+    ],
+    "playable": true,
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-02T11:00:08Z",
+    "fan_kind": "fancam",
+    "bucket": "Stage",
+    "shorts": false,
+    "url": "https://www.youtube.com/watch?v=Ai7kjufydSI"
   }
 ]

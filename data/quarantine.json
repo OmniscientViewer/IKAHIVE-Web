@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T10:38:23Z",
+ "updated_at": "2027-01-02T11:00:08Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -30565,7 +30565,7 @@
    "channel": "Salvia🌿",
    "source": "api",
    "title": "404 (New Era) (Rock Ver.) #KiiiKiii #키키 #KYA #키야 #가요대제전",
-   "held_at": "2026-12-31T19:35:33Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "2rt6O3MzeEo",
@@ -30574,7 +30574,7 @@
    "channel": "Street World Fighter",
    "source": "api",
    "title": "261231 KiiiKiii MBC Gayo Daejejeon 2026 MBC 가요대제전 MBC歌謡大祭典",
-   "held_at": "2026-12-31T19:35:33Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "GIMvzfvFeaQ",
@@ -30582,8 +30582,8 @@
    "channel_id": "UCodwwkKn5AKx5oPdtoZG2ew",
    "channel": "베키츠",
    "source": "api",
-   "title": "MBC 가요대제전 샤라웃 키키 404(NEW",
-   "held_at": "2026-12-31T19:35:33Z"
+   "title": "MBC 가요대제전 샤라웃 키키 404(NEW Era)",
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "2ZE-8Qg6pC8",
@@ -30592,7 +30592,7 @@
    "channel": "More Than Past",
    "source": "api",
    "title": "261231 KiiiKiii 'What Is Love?' MBC Gayo Daejejeon 2026 MBC 가요대제전 MBC歌謡大祭典",
-   "held_at": "2026-12-31T19:35:33Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "GnU0H3APxUw",
@@ -30601,7 +30601,7 @@
    "channel": "베키츠",
    "source": "api",
    "title": "MBC 가요대제전 샤라웃 키키가 커버하는 트와이스의 왓 이즈 러브",
-   "held_at": "2026-12-31T19:35:33Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "pCjGBkYLXHE",
@@ -32788,7 +32788,7 @@
    "channel": "Bliss",
    "source": "api",
    "title": "270101 새해 첫곡(🍋)",
-   "held_at": "2027-01-01T08:10:56Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "Mx-iV5EUNPw",
@@ -33310,7 +33310,7 @@
    "channel": "지아",
    "source": "api",
    "title": "260110 GDA / SUI 고양이🐱💗 #kiiikiii #SUI #kpop",
-   "held_at": "2026-12-31T20:41:20Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "_tevBOulyZk",
@@ -36334,7 +36334,7 @@
    "channel": "pupbit",
    "source": "api",
    "title": "이런 일이 실제로 일어날까",
-   "held_at": "2027-01-01T13:49:45Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "LIfYURwbpTc",
@@ -37062,8 +37062,8 @@
    "channel_id": "UCrm2OlN-gI10IkVZyiIZ1VA",
    "channel": "pupbit",
    "source": "api",
-   "title": "왓이즈럽💙",
-   "held_at": "2027-01-01T14:54:32Z"
+   "title": "왓이즈럽♡",
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "oTrITXDh4gM",
@@ -41122,7 +41122,7 @@
    "channel": "WGMM.",
    "source": "api",
    "title": "261231 가요대제전 “BANG BANG” - Intro 아이브 장원영 직캠 #IVE #JANGWONYOUNG #아이브 #장원영",
-   "held_at": "2027-01-01T10:08:44Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "va3JbEzS6PA",
@@ -41140,7 +41140,7 @@
    "channel": "LeeseoTeddybear",
    "source": "api",
    "title": "[4K] 261231 MBC 가요대제전 아이브 이서 'BANG BANG' 직캠 | IVE LEESEO FANCAM",
-   "held_at": "2027-01-01T10:08:44Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "p4CkOB-92JM",
@@ -41301,8 +41301,8 @@
    "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
    "channel": "myo",
    "source": "api",
-   "title": "[4K] 261231 '404 (New Era) (Rock Ver.)' KiiiKiii HAUM FOCUS FANCAM | 2026 MBC GAYO DAEJEJEON",
-   "held_at": "2027-01-01T12:09:06Z"
+   "title": "[4K] 261231 '404 (New Era) (Rock Ver.)' KiiiKiii HAUM FOCUS FANCAM | 2026 GAYO DAEJEJEON",
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "p4BFrvsVZQU",
@@ -41319,8 +41319,8 @@
    "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
    "channel": "myo",
    "source": "api",
-   "title": "[4K] 261231 'What is Love?' KiiiKiii HAUM FOCUS FANCAM | 2026 MBC GAYO DAEJEJEON",
-   "held_at": "2027-01-01T12:09:06Z"
+   "title": "[4K] 261231 'What is Love?' KiiiKiii HAUM FOCUS FANCAM | 2026 GAYO DAEJEJEON",
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "piHEw4BtHfk",
@@ -41608,7 +41608,7 @@
    "channel": "봐봐봐",
    "source": "api",
    "title": "현 아이돌 원탑은 아이브인가 에스파인가 #shorts",
-   "held_at": "2027-01-01T19:36:08Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "6_uEuomgmhI",
@@ -41707,7 +41707,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "[아이브] 조명 꺼지자 분위기 확 바뀐 가요대제전 아이브 카우걸 뱅뱅 #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2027-01-02T01:49:30Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "d5HwzhqNUZQ",
@@ -41761,7 +41761,7 @@
    "channel": "myo",
    "source": "api",
    "title": "✶⋆.˚ 🎸",
-   "held_at": "2027-01-01T19:36:09Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "PmS54TF9a4o",
@@ -41770,7 +41770,7 @@
    "channel": "myo",
    "source": "api",
    "title": "✶⋆.˚ 404 Rock ver.",
-   "held_at": "2027-01-01T19:36:09Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "gpKzGix20I8",
@@ -41779,7 +41779,7 @@
    "channel": "myo",
    "source": "api",
    "title": "✶⋆.˚ 하루 종일 웃고 있다는데 세상이 다 아름답다는데",
-   "held_at": "2027-01-01T19:36:09Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "qWg45uQpvgw",
@@ -41923,7 +41923,7 @@
    "channel": "myo",
    "source": "api",
    "title": "✶⋆.˚ 나 잡아봐라",
-   "held_at": "2027-01-01T19:36:10Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "EGbNIHul-Vg",
@@ -41950,7 +41950,7 @@
    "channel": "연예썰방",
    "source": "api",
    "title": "연말 무대에 공주 5명이 왜 나와?… 마지막에 뜬 손편지의 주인공",
-   "held_at": "2027-01-02T06:22:04Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "WfBzdR8gnbY",
@@ -42022,7 +42022,7 @@
    "channel": "Salvia🌿",
    "source": "api",
    "title": "[4K][FANCAM] 261231 KiiiKiii KYA 키키 키야 ‘404 (New Era) (Rock Ver.)’ 직캠 | 2026 MBC 가요대제전",
-   "held_at": "2027-01-01T19:36:10Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "fke2_yioOUQ",
@@ -42049,7 +42049,7 @@
    "channel": "지유로운 세상",
    "source": "api",
    "title": "[키키] 사랑스러움 가득한 키키의 What is Love?",
-   "held_at": "2027-01-01T14:44:13Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "jyr7q2qNdQw",
@@ -44290,7 +44290,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "IVE 안유진 X ADP 우찬 - Only One (IVE ANYUJIN X ALLDAY PROJECT WOOCHAN) 2026 MBC 가요대제전 #onlyone #shorts",
-   "held_at": "2027-01-02T01:49:30Z"
+   "held_at": "2027-01-02T10:59:56Z"
   },
   {
    "video_id": "HOsb9S37klI",
@@ -44317,7 +44317,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "261231 아이브 안유진 직캠 Only One (IVE AN YUJIN FANCAM) 2026 MBC 가요대제전 #onlyone #shorts",
-   "held_at": "2027-01-01T19:36:12Z"
+   "held_at": "2027-01-02T10:59:56Z"
   },
   {
    "video_id": "86fGEzCsDWg",
@@ -44326,7 +44326,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "261231 아이브 안유진 카우걸 직캠 BANG BANG (IVE AN YUJIN COWGIRL FANCAM) 2026 MBC 가요대제전 #shorts",
-   "held_at": "2027-01-02T01:49:30Z"
+   "held_at": "2027-01-02T10:59:56Z"
   },
   {
    "video_id": "mcHyVoeTuqk",
@@ -44344,7 +44344,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "261231 아이브 안유진 직캠 Only One (IVE AN YUJIN FANCAM) 2026 MBC 가요대제전 #onlyone #shorts",
-   "held_at": "2027-01-02T01:49:30Z"
+   "held_at": "2027-01-02T10:59:56Z"
   },
   {
    "video_id": "mvMfISP1akY",
@@ -44452,7 +44452,7 @@
    "channel": "komorebi",
    "source": "api",
    "title": "261231 IVE ANYUJIN 아이브 안유진 'Only One' 직캠 @2026 MBC 가요대제전",
-   "held_at": "2027-01-02T08:26:26Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "9siLdnpCZnM",
@@ -44461,7 +44461,7 @@
    "channel": "라뷰라뷰",
    "source": "api",
    "title": "무대랑 연습실 같이 보니 안유진 X 우찬 합 미쳤다 #안유진 #우찬 #OnlyOne #가요대제전",
-   "held_at": "2027-01-01T19:36:13Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "q17oK-Zbg90",
@@ -44704,7 +44704,7 @@
    "channel": "연예썰방",
    "source": "api",
    "title": "안유진 옆에 선 남자, 아무도 상상 못 했다… 무대 끝나고 주고받은 손편지",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "TEEaW4FFtew",
@@ -44794,7 +44794,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "상상도 못 한 조합이었던 가요대제전 안유진 X 우찬 Only One #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "MDP-lCorZSU",
@@ -44830,7 +44830,7 @@
    "channel": "IM",
    "source": "api",
    "title": "2026년? = 아이브",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "CkL9fUHXCeM",
@@ -50644,7 +50644,7 @@
    "channel": "쭌자카 버스킹 채널",
    "source": "api",
    "title": "유진냥 [ aespa (에스파) 'Kiss n tell' ] (20261226) #플러티 #FLIRTY [KPOP IN PUBLIC] @홍대 #쭌자카",
-   "held_at": "2027-01-02T09:59:26Z"
+   "held_at": "2027-01-02T11:00:08Z"
   },
   {
    "video_id": "T87_ifo27F8",
@@ -51697,7 +51697,7 @@
    "channel": "피클쥬스",
    "source": "api",
    "title": "2026 MBC 가요대제전 선배 곡 레전드 커버 무대 TOP 5",
-   "held_at": "2027-01-02T06:22:04Z"
+   "held_at": "2027-01-02T10:59:58Z"
   },
   {
    "video_id": "vyWTgDX1kXk",
@@ -51706,7 +51706,7 @@
    "channel": "최애 저장소 · Bias Archive",
    "source": "api",
    "title": "키키 What is Love? (TWICE 커버) 💗 MBC 가요대제전 오프닝 | KiiiKiii #Shorts",
-   "held_at": "2027-01-02T06:22:04Z"
+   "held_at": "2027-01-02T10:59:59Z"
   },
   {
    "video_id": "joddZcQ-5JU",
@@ -52120,7 +52120,7 @@
    "channel": "𝐀𝐥𝐫𝐢𝐠𝐡𝐭",
    "source": "api",
    "title": "[4K]261231 MBC가요대제전 IVE 안유진(ANYUJIN)-‘Only One' 4K팬캠 FANCAM",
-   "held_at": "2027-01-02T08:26:26Z"
+   "held_at": "2027-01-02T10:59:57Z"
   },
   {
    "video_id": "CeVw-R-wDsA",
@@ -55361,7 +55361,349 @@
    "source": "api",
    "title": "베레모 공주 이안 ❄️ | 261231",
    "held_at": "2027-01-02T09:59:26Z"
+  },
+  {
+   "video_id": "wmqI2tpHP2Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCQ2x2PQVIY-LdosCz-UtSqQ",
+   "channel": "Miss Mrs 2027",
+   "source": "api",
+   "title": "Cute Moment MBC Gayo Daejejeon 2026 MBC 가요대제전 MBC歌謡大祭典 #aespa #ive",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "QeiXKRjQdhc",
+   "reason": "미등록 채널",
+   "channel_id": "UCx9yfs2Mzs0ws3IztfhnyiA",
+   "channel": "beatpicky",
+   "source": "api",
+   "title": "IVE 안유진(ANYUJIN)-‘Only One' 261231 MBC가요대제전 팬캠",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "G4Akb_wgQh0",
+   "reason": "미등록 채널",
+   "channel_id": "UCpKbv-pEBq0F-DMevvcJqVQ",
+   "channel": "하트볼",
+   "source": "api",
+   "title": "안유진 Only One 🐰 #안유진 #IVE #쇼츠",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "nFQvGKEFlm0",
+   "reason": "미등록 채널",
+   "channel_id": "UCnUE38gBg8POTcfcilpukYQ",
+   "channel": "Tune MR remove",
+   "source": "api",
+   "title": "261231 mbc 가요대제전 IVE(아이브) BANG BANG(western ver.) MR 제거 MR REMOVED",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "j4hlZRLrDKs",
+   "reason": "미등록 채널",
+   "channel_id": "UChFDvvtsEtjB5uAuJyZ7w3A",
+   "channel": "04장원영",
+   "source": "api",
+   "title": "🐰🩷 2026 가요대제전 아이브 장원영 IVE JANGWONYOUNG #IVE #JANGWONYOUNG #アイヴ #ウォニョン #아이브 #장원영 #SHORTS",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "y3Ion9r3tqA",
+   "reason": "미등록 채널",
+   "channel_id": "UC7s6apg1fdGAeV6YSbNllVw",
+   "channel": "WGMM.",
+   "source": "api",
+   "title": "[4K] 261231 MBC가요대제전 아이브 장원영 IVE JANGWONYOUNG 직캠 FANCAM - 'Intro + BANG BANG'",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "8_Od5LoPfaY",
+   "reason": "미등록 채널",
+   "channel_id": "UCK5GzY2wInfS_2ocXIuOsFQ",
+   "channel": "ReelFY",
+   "source": "api",
+   "title": "안유진 × 우찬 Only One 한 무대 #안유진 #우찬 #IVE #ADP #MBC가요대제전",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "MjsX0wq3RjU",
+   "reason": "미등록 채널",
+   "channel_id": "UCbFOlPmtpFmycra6xJx4z3Q",
+   "channel": "연예 핫픽",
+   "source": "api",
+   "title": "MBC 가요대제전 최고 화제! 아이브 안유진 X 올데프 우찬 'Only One' 밀착 페어 무대 🔥 #Shorts",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "B9Po16q1HD8",
+   "reason": "미등록 채널",
+   "channel_id": "UCyOJb4vXJhzXooclK7U5Pig",
+   "channel": "자몽쥬스",
+   "source": "api",
+   "title": "보아와 태민이 추던 그 춤, 14년 뒤엔 안유진과 우찬 #안유진 #우찬 #안유진가요대제전 #OnlyOne #아이브안유진 #보아 #아이브 #유진 #조우찬 #올데프우찬 #올데프",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "aXiNRqAWYDw",
+   "reason": "미등록 채널",
+   "channel_id": "UCu_Vagy_3QQPnkf_i2khj2A",
+   "channel": "小魚兒",
+   "source": "api",
+   "title": "가요대제전  Gayo Daejejeon 歌謠大祭典【IVE 아이브】- Bang Bang#kpop #ive #가요대제전",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "Wc7k9zTUpew",
+   "reason": "미등록 채널",
+   "channel_id": "UCJv89rTGNzUiOIopjXXkP0Q",
+   "channel": "kpopliveclips",
+   "source": "api",
+   "title": "IVE 아이브 - BANG BANG 뱅뱅 | MBC Gayo Daejejeon 261231",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "8DnQmojNkYE",
+   "reason": "미등록 채널",
+   "channel_id": "UCqctsG-MNfkt_LgORr_690g",
+   "channel": "숏다발",
+   "source": "api",
+   "title": "안유진 × 우찬 ‘Only One’",
+   "held_at": "2027-01-02T10:59:56Z"
+  },
+  {
+   "video_id": "-3BwB8Ix1Fw",
+   "reason": "미등록 채널",
+   "channel_id": "UClivWnnGlKk0tOKDN9mXuSA",
+   "channel": "입덕랭킹필름",
+   "source": "api",
+   "title": "조회수 세 배인데 댓글 갈린 가요대제전 두 커플춤",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "o1ZbKQmFuhk",
+   "reason": "미등록 채널",
+   "channel_id": "UCJcVlS7DrBVpzUmMGfS-cUQ",
+   "channel": "komorebi",
+   "source": "api",
+   "title": "261231 IVE JANGWONYOUNG 아이브 장원영 'BANGBANG' 직캠 @2026 MBC 가요대제전",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "JZb4vBP4hLU",
+   "reason": "미등록 채널",
+   "channel_id": "UCYlPoaPEsAzRf7PzIlcHyuQ",
+   "channel": "라이브TV쇼",
+   "source": "api",
+   "title": "아이브 IVE - Intro+Bang Bang Western Ver. @ 2026 MBC 가요대제전 (261231) 방송",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "G_Dvg6Wp6ms",
+   "reason": "미등록 채널",
+   "channel_id": "UC1J7vKHA-SHizND9gDHknDg",
+   "channel": "미모불시착",
+   "source": "api",
+   "title": "둘이 이렇게 귀여운 조합이었나 싶은 닝닝과 리즈",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "6nu4cW3NhSE",
+   "reason": "미등록 채널",
+   "channel_id": "UCz28shEfPGECFBfvhWZ9fWg",
+   "channel": "MUSE_MIXS",
+   "source": "api",
+   "title": "아이브 BANG BANG, 안유진·장원영 얼굴 가득 클로즈업 가요대제전",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "qCNkIZG3_vo",
+   "reason": "미등록 채널",
+   "channel_id": "UCWVJlBMwYzRtir8xmREZIIA",
+   "channel": "K-Hype",
+   "source": "api",
+   "title": "안유진 X 우찬 'Only One' 60초 — 14년 만에 돌아온 보아 커플댄스 | K-Hype #shorts",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "N3wZRV4GmiA",
+   "reason": "미등록 채널",
+   "channel_id": "UC3Ry41KoA2SccPOC-agN_BA",
+   "channel": "SILKY.",
+   "source": "api",
+   "title": "270101 'BANG BANG' IVE 아이브 LEESEO 이서 직캠 2026 MBC 가요대제전",
+   "held_at": "2027-01-02T10:59:57Z"
+  },
+  {
+   "video_id": "Nt3r1cyU6Z0",
+   "reason": "미등록 채널",
+   "channel_id": "UCLrdjOfXVDb70dIaixLwk0Q",
+   "channel": "KPOP STATION",
+   "source": "api",
+   "title": "Performance of Girl groups RESCENE, Hearts2Hearts & KiiiKiii on [2026 MBC 가요대제전]  #shorts",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "WCze-eb2d3o",
+   "reason": "미등록 채널",
+   "channel_id": "UCE1ijsTVmCaYCuPrhpEAGDg",
+   "channel": "MUSIKTOWN ♪",
+   "source": "api",
+   "title": "키키 What is Love? 1시간 반복 / 1 HOUR LOOP [가사/Lyrics] / キキ 1時間耐久 | 2026 MBC 가요대제전 (원곡 TWICE)",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "y8KJS8PyQO0",
+   "reason": "미등록 채널",
+   "channel_id": "UCJcVlS7DrBVpzUmMGfS-cUQ",
+   "channel": "komorebi",
+   "source": "api",
+   "title": "261231 KiiiKiii SUI 키키 수이 '404(New Era) rock ver.' 직캠 @2026 MBC 가요대제전",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "IqVoOTzoH-g",
+   "reason": "미등록 채널",
+   "channel_id": "UCJl6cI8gJ0PZH96IjSMlUcQ",
+   "channel": "우락밤비찬",
+   "source": "api",
+   "title": "261231 MBC가요대제전 KiiiKiii - 404 (New Era) (Rock Ver.)",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "tAdi3xTulbQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCJl6cI8gJ0PZH96IjSMlUcQ",
+   "channel": "우락밤비찬",
+   "source": "api",
+   "title": "261231 지유 왤케 귀엽냐💗",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "c0Q_EJ4FpFk",
+   "reason": "미등록 채널",
+   "channel_id": "UCJl6cI8gJ0PZH96IjSMlUcQ",
+   "channel": "우락밤비찬",
+   "source": "api",
+   "title": "261231 MBC가요대제전 KiiiKiii - 404 (New Era) (Rock Ver.) 1",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "YH_q8OGDQXY",
+   "reason": "미등록 채널",
+   "channel_id": "UCJl6cI8gJ0PZH96IjSMlUcQ",
+   "channel": "우락밤비찬",
+   "source": "api",
+   "title": "261231 MBC가요대제전 KiiiKiii - 404 (New Era) (Rock Ver.) 2",
+   "held_at": "2027-01-02T10:59:58Z"
+  },
+  {
+   "video_id": "QbxTG5J9p-k",
+   "reason": "미등록 채널",
+   "channel_id": "UCzAuxFo-VXnESb3HnL736VA",
+   "channel": "플폴미 playslit.for_me",
+   "source": "api",
+   "title": "공주님들💕 #shorts",
+   "held_at": "2027-01-02T10:59:59Z"
+  },
+  {
+   "video_id": "ZBGVVQW6lJQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCHr2Rz96Cqme6Yn_B8xl7FQ",
+   "channel": "myo",
+   "source": "api",
+   "title": "✶⋆.˚ What is love?☺️💗",
+   "held_at": "2027-01-02T10:59:59Z"
+  },
+  {
+   "video_id": "mdru3yMlv9M",
+   "reason": "미등록 채널",
+   "channel_id": "UC3H_hrDOV0G5FnyLdTfbz6g",
+   "channel": "Salvia🌿",
+   "source": "api",
+   "title": "What is Love? #KiiiKiii #키키 #KYA #키야 #가요대제전",
+   "held_at": "2027-01-02T10:59:59Z"
+  },
+  {
+   "video_id": "WzaPAlbl-3s",
+   "reason": "미등록 채널",
+   "channel_id": "UCNS0KnHy4WdPASSol8Zmjww",
+   "channel": "음악☆세계 라이프☆",
+   "source": "api",
+   "title": "☆kiiikiii.☆ 가요대제전",
+   "held_at": "2027-01-02T10:59:59Z"
+  },
+  {
+   "video_id": "3Wp84U5dS2U",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+   "channel": "CegooK",
+   "source": "api",
+   "title": "#MOTTO #ITZY #있지  #yeji #yuna #chaeryeong #lia #ryujin  4K  #shorts",
+   "held_at": "2027-01-02T11:00:07Z"
+  },
+  {
+   "video_id": "5VVQhqlPRwU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+   "channel": "CegooK",
+   "source": "api",
+   "title": "#MOTTO #ITZY #있지  #yeji #yuna #chaeryeong #lia #ryujin 4K  #shorts",
+   "held_at": "2027-01-02T11:00:07Z"
+  },
+  {
+   "video_id": "7K0HyvsgSnQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+   "channel": "CegooK",
+   "source": "api",
+   "title": "#MOTTO #ITZY #있지  #yeji #yuna #chaeryeong #lia #ryujin 4K  #shorts",
+   "held_at": "2027-01-02T11:00:08Z"
+  },
+  {
+   "video_id": "MJ46lBrIbKQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC18Jkl7X_iAscUgVMKMwK2g",
+   "channel": "CegooK",
+   "source": "api",
+   "title": "#MOTTO #ITZY #있지  #yeji #yuna #chaeryeong #lia #ryujin 4K  #shorts",
+   "held_at": "2027-01-02T11:00:08Z"
+  },
+  {
+   "video_id": "QDvcmOQqdwg",
+   "reason": "fan-title-unproven",
+   "channel_id": "UClBlo5KXSzYCHpQPAPDV35Q",
+   "channel": "K-ENT PAPA",
+   "source": "api",
+   "title": "리센느 미나미, 연말 무대 몇 개 했길래… 댓글창이 헤르미온느냐고 물었다",
+   "held_at": "2027-01-02T11:00:08Z"
+  },
+  {
+   "video_id": "BZk0RKL-VfE",
+   "reason": "fan-live",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "source": "api",
+   "title": "Idol reaction to NMIXX at 2026 MBC Gayo Daejejeon; RESCENE, RIIZE, AND2BLE, NCT WISH, NEXZ, KickFlip",
+   "held_at": "2027-01-02T11:00:08Z"
+  },
+  {
+   "video_id": "Y76wAcAwlG4",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC5ykfhwt5qbjKmoxhv3KJ6A",
+   "channel": "jaden marko",
+   "source": "api",
+   "title": "#LESSERAFIM #LE_SSERAFIM #르세라핌 #ルセラフィム",
+   "held_at": "2027-01-02T11:00:08Z"
+  },
+  {
+   "video_id": "Z75I4Fcveds",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+   "channel": "MAO CLUB 🐶💙",
+   "source": "api",
+   "title": "น้องออมกลัวดราม่า เลยนอนทั้งวัน จนเป็นตำนาน 😭 #CORTIS #Shorts",
+   "held_at": "2027-01-02T11:00:08Z"
   }
  ],
- "count": 6041
+ "count": 6079
 }
