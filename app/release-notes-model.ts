@@ -4,7 +4,7 @@ export type ReleaseNoteItem = {
   text: string;
 };
 
-export type ReleasePlatform = "common" | "pc" | "mobile" | "android";
+export type ReleasePlatform = "common" | "pc" | "mobile";
 
 export type ReleaseNoteSection = {
   heading: string;
@@ -44,7 +44,7 @@ export type ReleaseNotesData = {
   disclaimer: string;
 };
 
-export const PLATFORMS: ReleasePlatform[] = ["common", "pc", "mobile", "android"];
+export const PLATFORMS: ReleasePlatform[] = ["common", "pc", "mobile"];
 
 export const ROADMAP_STATUSES: RoadmapStatus[] = ["done", "in_progress", "verifying", "planned", "needs_user"];
 

@@ -4349,15 +4349,6 @@ onAll={selectAllGroups}
                     <MegaphoneMark className="h-4 w-4" strokeWidth={1.75} />
                     <span className="fav-star-tip">{ui("개발자 노트")}</span>
                   </button>
-                  <Link
-                    href="/download"
-                    aria-label={ui("앱 다운로드")}
-                    title={ui("앱 다운로드")}
-                    className="icon-tool utility-icon download-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/10 border-t-white/20 bg-white/5 text-[#D5B58B] transition-all hover:border-[#AA8E69] hover:bg-white/15 active:scale-90"
-                  >
-                    <DownloadMark className="h-4 w-4" strokeWidth={1.75} />
-                    <span className="fav-star-tip">{ui("앱 다운로드")}</span>
-                  </Link>
                 </div>
               </div>
               </div>

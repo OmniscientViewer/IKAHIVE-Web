@@ -83,18 +83,11 @@ try {
     assert.match(body, /brand-icon\?size=64/);
     results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body) });
   }
-  // The owner reached this route on the live domain and got a 404, so the route
-  // is checked on every profile: 200, real markup, and never a QA or LAB file.
   const download = [];
-  for (const profile of ["pc", "mobile", "androidUA"]) {
-    const response = await request("/download", UA[profile]);
-    assert.equal(response.status, 200, "download (" + profile + "): invalid HTTP response");
-    assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-    const body = await response.text();
-    assert.match(body, /IKAHIVE 앱 다운로드/);
-    assert.match(body, /운영 앱/);
-    assert.doesNotMatch(body, /-qa\.apk|\.lab\.apk|versionCode/i, "download (" + profile + "): a QA or LAB build leaked onto the public page");
-    download.push({ profile, status: response.status, state: /준비 중/.test(body) ? "pending" : "approved" });
+  for (const route of ["/download","/downloads/IKAHIVE-Android-1.0.4.apk","/downloads/IKAHIVE-Android-1.0.3.apk","/downloads/IKAHIVE-Android-1.0.0.apk"]) {
+    const response = await request(route, UA.mobile);
+    assert.equal(response.status, 404, route);
+    download.push({route,status:response.status});
   }
   const shortsBrowser = process.env.IKAHIVE_SHORTS_BROWSER_CHECK === "1"
     ? await (await import("../tests/shorts-controls-browser.mjs")).verifyShortsControls(base)
