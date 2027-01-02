@@ -46,3 +46,12 @@ test("the feed and metrics branches stay publishable outside Vercel", () => {
   const publish = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).scripts.build;
   assert.match(publish, /snapshot:app/, "the app snapshot still ships with every real build");
 });
+
+test("the data branches ship the filter in their own trees", () => {
+  const feed = readFileSync(path.join(root, "scripts/publish_content_feed.sh"), "utf8");
+  const pulse = readFileSync(path.join(root, "minute-sync.sh"), "utf8");
+  assert.match(feed, /vercel\.json scripts\/vercel-ignore-build\.sh/, "the feed commit must carry vercel.json and its hook");
+  assert.match(feed, /"\$archive:\$path"/, "both files come from the source main commit");
+  assert.match(pulse, /100644 blob %s\\tvercel\.json/, "the metrics commit must carry its own vercel.json");
+  assert.match(pulse, /ignoreCommand/, "that config skips the build for a log-only branch");
+});
