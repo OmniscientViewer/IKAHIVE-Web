@@ -57,18 +57,18 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Archive additions, catalog rebuilds, and cursor/channel writes use a temporary file plus `os.replace`; publication retries are bounded at three attempts and keep the last good data when all lose.
 - `websub-renew.yml` resubscribes every channel daily (`--force`) because a lease can look healthy while the hub has silently stopped pushing.
 
-## 앱 데이터 동기화 계약 (`/app-snapshot.json`)
+## 실시간 콘텐츠 피드 계약 (`/app-snapshot.json`)
 
-Android 앱(정식·베타)은 APK를 다시 만들지 않고 콘텐츠를 갱신한다. 그 통로가 이 저장소가 배포하는 단일 파일이다.
+웹은 배포를 기다리지 않고 이 단일 파일로 콘텐츠를 갱신한다(`app/live-content.ts`, `scripts/publish_content_feed.sh`). Android 앱 배포는 2027-01-02에 종료됐고, 남은 소비자는 웹뿐이다. 파일 이름은 기존 계약이라 바꾸지 않는다.
 
 - `scripts/build_app_snapshot.mjs`가 `public/app-snapshot.json`을 만든다. `npm run build`가 `npm run check` 다음에 실행하므로, 데이터 커밋 → 배포마다 새 파일이 올라간다.
 - 파일 구조: `{ schema: 1, version, excluded, files: { youtube_lives, videos, contents, charts, awards, mv, shorts_originals } }`. `version`은 파일 내용과 제외 목록의 sha256 앞 40자다.
-- `files`는 웹이 이미 검증해 발행한 원본 그대로다. 단, 외부 Bubble LIVE 재업로드는 원본 데이터 정리가 끝나기 전에도 발행 시점에 제외한다. 확인된 ID `oDgSSqnkiFY`, `Y1Nbpj_eWV8`은 원본에서 정리된 이후에도 `excluded`에 유지한다. 앱은 이걸 받아 자기 `prepare()`로 한 번 더 거른다(베리즈 운영 채널 규칙, 그룹·멤버 확인).
-- `excluded`는 `data/identity-excluded.json`의 id 목록이다. 앱은 원본에서 사라진 행을 보관하는데, 감사에서 거부된 행까지 보관하지 않도록 이 목록을 함께 내려보낸다.
-- 생성기가 막는 것: 잘못된 video id, 중복 id, IVE·KiiiKiii가 아닌 그룹, 재생시간 0, 빈 차트·시상식·MV, 아카이브에 없는 쇼츠 링크. 걸리면 빌드가 실패하므로 앱에 검증 안 된 행이 내려가지 않는다. 발행일이 없는 행은 경고만 남기고 통과시킨다(웹도 날짜 없이 노출한다).
-- 생성기는 `public/app-version.json`(175바이트)도 함께 쓴다. 앱은 실행할 때 이 파일만 확인하고, 적힌 버전이 자기 캐시와 같으면 6MB 아카이브를 받지 않는다.
+- `files`는 웹이 이미 검증해 발행한 원본 그대로다. 단, 외부 Bubble LIVE 재업로드는 원본 데이터 정리가 끝나기 전에도 발행 시점에 제외한다. 확인된 ID `oDgSSqnkiFY`, `Y1Nbpj_eWV8`은 원본에서 정리된 이후에도 `excluded`에 유지한다. 브라우저는 이 목록을 받아 한 번 더 거른다(베리즈 운영 채널 규칙, 그룹·멤버 확인).
+- `excluded`는 `data/identity-excluded.json`의 id 목록이다. 웹은 원본에서 사라진 행을 캐시에 보관하는데, 감사에서 거부된 행까지 보관하지 않도록 이 목록을 함께 내려보낸다.
+- 생성기가 막는 것: 잘못된 video id, 중복 id, IVE·KiiiKiii가 아닌 그룹, 재생시간 0, 빈 차트·시상식·MV, 아카이브에 없는 쇼츠 링크. 걸리면 빌드가 실패하므로 검증 안 된 행이 내려가지 않는다. 발행일이 없는 행은 경고만 남기고 통과시킨다(웹도 날짜 없이 노출한다).
+- 생성기는 `public/app-version.json`(175바이트)도 함께 쓴다. 브라우저는 이 파일만 확인하고, 적힌 버전이 캐시와 같으면 6MB 아카이브를 받지 않는다.
 - 아카이브는 `/app-snapshot.json?v=<version>`으로 받는다. 버전이 붙은 주소라 이전 캐시가 대신 응답할 수 없고, 본문의 `version`이 방금 확인한 값과 다르면 배포가 어긋난 것으로 보고 버린다.
-- 두 요청 모두 사용자 지정 헤더가 없어 단순 요청이다. WebView는 `appassets` 출처에서 `www.ikahive.kr`로 요청하므로, `If-None-Match` 같은 헤더를 붙이면 정적 파일이 답할 수 없는 preflight가 발생한다.
+- 두 요청 모두 사용자 지정 헤더가 없어 단순 요청이다. `If-None-Match` 같은 헤더를 붙이면 정적 파일이 답할 수 없는 preflight가 발생한다.
 - 실패하면 마지막 정상 캐시를 유지하고, 필요하면 GitHub 원본 경로로 되돌아간다.
 - 이 파일을 손으로 고치지 않는다. 데이터는 원본 JSON에서만 바뀐다.
 

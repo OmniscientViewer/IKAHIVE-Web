@@ -71,7 +71,7 @@ try {
     assert.equal(png.readUInt32BE(20),size);
   }
   const results = [];
-  for (const [profile, userAgent] of Object.entries({ pc: UA.pc, mobile: UA.mobile, androidUA: UA.androidApp })) {
+  for (const [profile, userAgent] of Object.entries({ pc: UA.pc, mobile: UA.mobile })) {
     const response = await request("/", userAgent);
     assert.equal(response.status, 200, profile + ": invalid HTTP response");
     assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
@@ -83,16 +83,10 @@ try {
     assert.match(body, /brand-icon\?size=64/);
     results.push({ profile, status: response.status, htmlBytes: Buffer.byteLength(body) });
   }
-  const download = [];
-  for (const route of ["/download","/downloads/IKAHIVE-Android-1.0.4.apk","/downloads/IKAHIVE-Android-1.0.3.apk","/downloads/IKAHIVE-Android-1.0.0.apk"]) {
-    const response = await request(route, UA.mobile);
-    assert.equal(response.status, 404, route);
-    download.push({route,status:response.status});
-  }
   const shortsBrowser = process.env.IKAHIVE_SHORTS_BROWSER_CHECK === "1"
     ? await (await import("../tests/shorts-controls-browser.mjs")).verifyShortsControls(base)
     : null;
-  console.log(JSON.stringify({ ok: true, manifest: "verified", profiles: results, download, browserRendering: shortsBrowser ? "Shorts controls verified" : "not tested", shortsBrowser }, null, 2));
+  console.log(JSON.stringify({ ok: true, manifest: "verified", profiles: results, browserRendering: shortsBrowser ? "Shorts controls verified" : "not tested", shortsBrowser }, null, 2));
 } catch (error) {
   console.error("Web HTTP smoke failed:", error.message, "\n", serverLog);
   process.exitCode = 1;
