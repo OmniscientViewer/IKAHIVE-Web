@@ -21,3 +21,4 @@ data/external-backfill.json
 .archive-ops/
 .pending-patches/
 .publisher-summary.txt
+public/archive-contents.*.json
