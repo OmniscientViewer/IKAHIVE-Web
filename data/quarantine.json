@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T01:25:42Z",
+ "updated_at": "2027-01-02T02:02:39Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -263,7 +263,7 @@
    "channel": "The Sav Guard",
    "source": "api",
    "title": "KPOP MMA 2026 Performance MARATHON (ATEEZ, ILLIT, CORTIS, RESCENE, IVE, LNGSHOT, YENA & MORE)",
-   "held_at": "2027-01-01T01:52:53Z"
+   "held_at": "2027-01-02T01:50:03Z"
   },
   {
    "video_id": "0Ykj8kXLEB8",
@@ -2741,7 +2741,7 @@
    "channel": "POOH",
    "source": "api",
    "title": "[4K]261213 IVE(아이브) MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
-   "held_at": "2026-12-29T05:01:20Z"
+   "held_at": "2027-01-02T01:50:01Z"
   },
   {
    "video_id": "DmPNCjm4-rM",
@@ -4402,7 +4402,7 @@
    "channel": "sunset",
    "source": "api",
    "title": "261211 IVE GAEUL ' Renegade' PUBG UNITED 2026 Grand Finals Opening Ceremony FANCAM 아이브 가을 PUBG 직캠",
-   "held_at": "2027-01-01T21:42:46Z"
+   "held_at": "2027-01-02T01:49:53Z"
   },
   {
    "video_id": "OiHe70IjG9U",
@@ -5330,7 +5330,7 @@
    "channel": "unsaku",
    "source": "api",
    "title": "[4K] IVE \"Looks Can Kill\" 2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 20261213",
-   "held_at": "2026-12-29T05:01:20Z"
+   "held_at": "2027-01-02T01:50:01Z"
   },
   {
    "video_id": "UOogPmTXpIw",
@@ -5691,7 +5691,7 @@
    "channel": "STAY CAM",
    "source": "api",
    "title": "261213 아이브 레이 직캠 (IVE REI FanCam) 'Looks Can Kill' @ MusicBank IN JAPAN #뮤뱅 #アイヴ #レイ #KPOP",
-   "held_at": "2026-12-28T22:36:06Z"
+   "held_at": "2027-01-02T01:49:59Z"
   },
   {
    "video_id": "WTaOyxSQTas",
@@ -8399,7 +8399,7 @@
    "channel": "deesoray reacts",
    "source": "api",
    "title": "MMA 2026 Performance Reactions | Dragon Pony, IVE, NCT Wish, ILLIT, ATEEZ, Lngshot, Cortis",
-   "held_at": "2026-12-28T20:12:03Z"
+   "held_at": "2027-01-02T01:49:54Z"
   },
   {
    "video_id": "lHvAncozlgs",
@@ -9151,7 +9151,7 @@
    "channel": "unsaku",
    "source": "api",
    "title": "[4K] IVE \"REBEL HEART\" 2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN 20261213",
-   "held_at": "2026-12-29T05:01:20Z"
+   "held_at": "2027-01-02T01:50:01Z"
   },
   {
    "video_id": "qnD2jWjLpm4",
@@ -10644,7 +10644,7 @@
    "channel": "도레미미",
    "source": "api",
    "title": "장도연 따문에 머리 싸맨 유진 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을 #장도연",
-   "held_at": "2026-12-29T12:33:04Z"
+   "held_at": "2027-01-02T01:49:51Z"
   },
   {
    "video_id": "JF-U7BwP7Hs",
@@ -10653,7 +10653,7 @@
    "channel": "세상너",
    "source": "api",
    "title": "[아이브] 남자친구를 데려온 적 있어요? #아이브 #ive #kpop #kpopidol",
-   "held_at": "2026-12-29T12:33:04Z"
+   "held_at": "2027-01-02T01:49:51Z"
   },
   {
    "video_id": "nHmGQjyz8G0",
@@ -10662,7 +10662,7 @@
    "channel": "도레미미",
    "source": "api",
    "title": "아이브랑 친해지기 쉽지않은 이유 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을 #유재석 #뜬뜬",
-   "held_at": "2026-12-29T12:33:04Z"
+   "held_at": "2027-01-02T01:49:54Z"
   },
   {
    "video_id": "P9PRmu33ui8",
@@ -13591,7 +13591,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "[아이브] 아이브 애티튜드 안무 연습 중 갑자기 짝이 없어진 이서?! #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2026-12-29T15:12:49Z"
+   "held_at": "2027-01-02T01:49:54Z"
   },
   {
    "video_id": "kQVYtrQuUYQ",
@@ -14851,7 +14851,7 @@
    "channel": "SHODO",
    "source": "api",
    "title": "[261121] IVE - SNAKESKIN（2026MAMA.ver）",
-   "held_at": "2026-12-29T19:41:33Z"
+   "held_at": "2027-01-02T01:49:55Z"
   },
   {
    "video_id": "3BYoXzRVSPE",
@@ -14869,7 +14869,7 @@
    "channel": "SⅬ̲IP",
    "source": "api",
    "title": "SNAKESKIN(IVE)-LYRICS SONG(COLOR CODED LYRICS)",
-   "held_at": "2026-12-29T19:41:33Z"
+   "held_at": "2027-01-02T01:49:56Z"
   },
   {
    "video_id": "LD4Kgc-SzdQ",
@@ -17857,7 +17857,7 @@
    "channel": "TYLR Reacts",
    "source": "api",
    "title": "FIRST TIME Watching [#2026MAMA] IVE - SNAKESKIN + BLACKHOLE + BANG BANG | Mnet 261121 방송",
-   "held_at": "2026-12-31T22:59:28Z"
+   "held_at": "2027-01-02T01:49:58Z"
   },
   {
    "video_id": "0VFpibuPmlU",
@@ -19441,7 +19441,7 @@
    "channel": "kirei",
    "source": "api",
    "title": "261213 MUSIC BANK GLOBAL FESTIVAL in JAPAN IVE REI 아이브 레이 직캠 - 'Looks Can Kill'",
-   "held_at": "2026-12-30T18:07:58Z"
+   "held_at": "2027-01-02T01:49:57Z"
   },
   {
    "video_id": "W3Hlke4D07g",
@@ -19468,7 +19468,7 @@
    "channel": "𝐀𝐥𝐫𝐢𝐠𝐡𝐭",
    "source": "api",
    "title": "[4K]261213 IVE 안유진(ANYUJIN)-‘Looks Can Kill’ at MUSIC BANK GLOBAL FESTIVAL IN JAPAN 4K팬캠 FANCAM",
-   "held_at": "2026-12-30T18:07:58Z"
+   "held_at": "2027-01-02T01:49:59Z"
   },
   {
    "video_id": "LBExUSaHJMM",
@@ -21574,7 +21574,7 @@
    "channel": "oozoo KiiiKiii",
    "source": "api",
    "title": "KiiiKiii rehearsed for a stage that wasn't theirs 🎮💗",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "rjNLy9KHA4Q",
@@ -21583,7 +21583,7 @@
    "channel": "3N Korea",
    "source": "api",
    "title": "Busan duo Jihoon Jiyu rehearsal for TMA✨️ The Fact Music Awards 2026 #TREASURE #KiiiKiii #kpop",
-   "held_at": "2027-01-01T04:29:25Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "MxBVefZkSek",
@@ -21592,7 +21592,7 @@
    "channel": "Goody25.com",
    "source": "api",
    "title": "KiiiKiii LCK季后赛表演彩排 VS 现场 #kiiikiii #lck Credit:KiiiKiii/YT , LCK/YT",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "8xeOpZgwrqY",
@@ -21601,7 +21601,7 @@
    "channel": "과카볶음면",
    "source": "api",
    "title": "볼수록 놀라운 키키막내 키야 성장속도 #shorts #キキ #kiiikiii",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "b1Aoblo-N4U",
@@ -21610,7 +21610,7 @@
    "channel": "은하마루 GalaxyMaru",
    "source": "api",
    "title": "260615 키키 KiiiKiii💿404 (New Era) [8K 30P] 직캠 카메라 리허설 | 울산 음악중심 | GalaxyMaru",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "W3n3QWapuOE",
@@ -21619,7 +21619,7 @@
    "channel": "은하마루 GalaxyMaru",
    "source": "api",
    "title": "260615 키키 KiiiKiii💿404 (New Era) [4K 30P] 직캠 드라이 리허설 | 울산 음악중심 | GalaxyMaru",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "O7pCTbDrM5Q",
@@ -21637,7 +21637,7 @@
    "channel": "Bamp VIDEO 8K",
    "source": "api",
    "title": "250804 키키 KiiiKiii - 댄싱 얼론 DANCING ALONE | 가로 직캠 | 음악중심 본방송 울산서머페스티벌 [KPOP FanCam 4K]",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "_v7nateVIlo",
@@ -21646,7 +21646,7 @@
    "channel": "Ksh Cam",
    "source": "api",
    "title": "250804 키키(KiiiKiii) - DANCING ALONE  카메라 리허설 4K 직캠 [울산서머페스티벌]",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "CYIXQQJLXVI",
@@ -21655,7 +21655,7 @@
    "channel": "kkopops",
    "source": "api",
    "title": "kiiikiii LEESOL 리허설도 여신 미모✨ 자연스러운 아름다움! #LEESOL #리허설 #kiiikiii #키키이솔",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "7HZtDl2SJrk",
@@ -21664,7 +21664,7 @@
    "channel": "HAK ENTER",
    "source": "api",
    "title": "KiiiKiii - I DO ME / 250614 HAKENTER BUSKING Rehearsal ( 최종리허설 )",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "xWbmR1Vj5d8",
@@ -21691,7 +21691,7 @@
    "channel": "SAKA !!!",
    "source": "api",
    "title": "#kpop #ive #ive #vairalvideo #foryou #teaser #tesear",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "0JAeYcYQ510",
@@ -21700,7 +21700,7 @@
    "channel": "N0STALGIA",
    "source": "api",
    "title": "[TEASER CLIP 2] IVE (아이브) 'LOVE DIVE' Dance Cover by NOSTALGIA PH (4K)",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "C4JailG2vAc",
@@ -21709,7 +21709,7 @@
    "channel": "SAKA !!!",
    "source": "api",
    "title": "#ive #kpop #kpop #foryou #teaser #vairalvideo",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "dQtOwuFAxqM",
@@ -21718,7 +21718,7 @@
    "channel": "Jinx-blackout",
    "source": "api",
    "title": "What if I made the looks can kill teaser!? #fyp #ive #wonyoung #subscribe #kpop",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "zgZLCjviJPA",
@@ -21727,7 +21727,7 @@
    "channel": "용안스쿱",
    "source": "api",
    "title": "아이유, 6년 만의 티저에 경고문 띄우고 끌려간 엔딩 #아이유 #IU #shorts",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "LzUrr65Uvfs",
@@ -21736,7 +21736,7 @@
    "channel": "Iluvrorachan.౨ৎ",
    "source": "api",
    "title": "ITS SOO BAD BRUH I CAN'T  #kpop #IVE #TEASER #LOOKSCANKILL #PLSGOVIRAL",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "VOfq_zLyzr4",
@@ -21754,7 +21754,7 @@
    "channel": "N0STALGIA",
    "source": "api",
    "title": "[TEASER CLIP 1] IVE (아이브) 'LOVE DIVE' Dance Cover by NOSTALGIA PH (4K)",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "4-jeSbuEexk",
@@ -21763,7 +21763,7 @@
    "channel": "cafeRERE",
    "source": "api",
    "title": "아이유 B-movie 티저, 13년 전 흑백 영화 속 분홍신이랑 겹쳐 보이는 장면",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "Mzkfg0YGO08",
@@ -21772,7 +21772,7 @@
    "channel": "포에버아이유",
    "source": "api",
    "title": "보자마자 뇌정지 온 아이유 새티저 근황ㅋㅋㅋ",
-   "held_at": "2027-01-01T07:57:04Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "APAFPhxKFCY",
@@ -21781,7 +21781,7 @@
    "channel": "Chiruyeon<3",
    "source": "api",
    "title": "\"Looks Can Kill\" IVE MV Teaser",
-   "held_at": "2027-01-01T07:57:04Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "Cz5JE4N2Y-c",
@@ -21835,7 +21835,7 @@
    "channel": "장카설유지민사랑해",
    "source": "api",
    "title": "러브다이브 티저에만 쓰고 4년 묵힌 노래, 대상 받는 날 첫 곡으로 꺼낸 아이브",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "gZY6uMpFNLw",
@@ -21844,7 +21844,7 @@
    "channel": "PUBG MOBILE Philippines",
    "source": "api",
    "title": "THE SQUAD - Renegade (feat. IVE) Official MV Teaser | THE SQUAD | PUBG",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "51lJSUCspPc",
@@ -21853,16 +21853,16 @@
    "channel": "PUBG MOBILE Indonesia",
    "source": "api",
    "title": "THE SQUAD - Renegade (feat. IVE) Official MV Teaser | THE SQUAD | PUBG",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "QrsRuO5tGJ4",
    "reason": "미등록 채널",
    "channel_id": "UCiXwFxHqsjjHzGbN6b0c5UQ",
-   "channel": "아이브 매거진",
+   "channel": "IM",
    "source": "api",
    "title": "[아이브] 펍지 콜라보 아이브 신곡 티저",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "aZxgZfHjIuM",
@@ -21871,7 +21871,7 @@
    "channel": "PUBG MOBILE",
    "source": "api",
    "title": "THE SQUAD - Renegade (feat. IVE) Official MV Teaser | THE SQUAD | PUBG",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "4V-w7XxRfno",
@@ -21880,7 +21880,7 @@
    "channel": "배틀그라운드 – PUBG: BATTLEGROUNDS Korea",
    "source": "api",
    "title": "THE SQUAD - Renegade (feat. IVE) 공식 뮤직비디오 티저 | THE SQUAD | 배틀그라운드 | 배그",
-   "held_at": "2026-12-31T11:52:59Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "bZXCWoxrJ10",
@@ -23410,7 +23410,7 @@
    "channel": "mimii 𝜗𝜚 🐾",
    "source": "api",
    "title": "i may have made another mv teaser..🥹💔 #kiiikiii #popoffpopoff #whykiiikiii #kiiikiii_popoffpopoff",
-   "held_at": "2027-01-01T19:36:31Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "44vgLB-gZ2E",
@@ -23419,7 +23419,7 @@
    "channel": "‎𓈒 ˖ ࣪meii ‎𓈒 ˖ ࣪ 𝜗𝜚",
    "source": "api",
    "title": "#KiiiKiii :: [COMING SOON] #cover #teaser #kpop",
-   "held_at": "2027-01-01T19:36:31Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "V-TN57ctegg",
@@ -23437,7 +23437,7 @@
    "channel": "𝓨𝓾𝔂𝓾. ⋆𓏲𑁘",
    "source": "api",
    "title": "‘Pop off’ teaser but it was made by me #kiiikiii",
-   "held_at": "2026-12-31T14:22:57Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "WHrJ64CTZK0",
@@ -23446,7 +23446,7 @@
    "channel": "SSESTEAM DC OFFICIAL",
    "source": "api",
    "title": "[M/V TEASER] KiiiKiii (키키) \"I DO ME\" (가사) Cover by SSESTEAM",
-   "held_at": "2026-12-31T14:22:57Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "OvrFo-y4F2M",
@@ -23455,7 +23455,7 @@
    "channel": "ℬunni.z𝒾p⁸",
    "source": "api",
    "title": "What if I made the 404 (NEW ERA) MV teaser??? #kiiikiii #404newera #kpop #fyp",
-   "held_at": "2026-12-31T14:22:57Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "kdoMpVIysmo",
@@ -23464,7 +23464,7 @@
    "channel": "댄스팀 NE:ST 네스트",
    "source": "api",
    "title": "KiiiKiii(키키) `Candy Pink Magic Hole Flip Phone (나 어떡해)‘ Dance Cover Teaser 2026.11.26 6PM#댄스커버 #댄스팀",
-   "held_at": "2026-12-31T14:22:57Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "MXB3W1meRR4",
@@ -23473,7 +23473,7 @@
    "channel": "G STUDIO",
    "source": "api",
    "title": "404 (New Era) | DANCE FILM TEASER | Original by KiiiKiii",
-   "held_at": "2026-12-31T14:22:57Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "d2z_-cxeQJM",
@@ -23482,7 +23482,7 @@
    "channel": "꒰ა mei",
    "source": "api",
    "title": "KiiiKiii 키키 'I DO ME' MV⁠ TEASER",
-   "held_at": "2026-12-31T14:22:57Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "TAngKS5ABFY",
@@ -23581,7 +23581,7 @@
    "channel": "𝗺𝗮𝘆𝘂𝘂",
    "source": "api",
    "title": "#IVE - #kpop #shorts #vairalvideo #brasil #korea #viral #kpopplaylist #bts #blackpink #skz #vairal",
-   "held_at": "2026-12-31T14:22:58Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "9ZCsltLnSoA",
@@ -24589,7 +24589,7 @@
    "channel": "Snwyshobi",
    "source": "api",
    "title": "Título fantástico #kpop #foryou #youtubeshorts #nmixx #itzy #kiiikiii #fyp #shorts",
-   "held_at": "2026-12-31T16:36:03Z"
+   "held_at": "2027-01-02T01:49:32Z"
   },
   {
    "video_id": "nJfcaMOfw98",
@@ -24598,7 +24598,7 @@
    "channel": "Cupcake_da_Wonhee",
    "source": "api",
    "title": "FELIZ ANO NOVO!!! :D||#kpop#shorts#foryou#unchild#kiiikiii#hearts2hearts#twice#fypシ゚viral",
-   "held_at": "2026-12-31T16:36:03Z"
+   "held_at": "2027-01-02T01:49:32Z"
   },
   {
    "video_id": "5CnY3EGI8FQ",
@@ -24607,7 +24607,7 @@
    "channel": "Delightful quokka",
    "source": "api",
    "title": "#kpop #kpopedit #fyp #shorts #illit #enhypen #straykids #ateez #lesserafim #kiiikiii #meovv",
-   "held_at": "2026-12-31T16:36:03Z"
+   "held_at": "2027-01-02T01:49:32Z"
   },
   {
    "video_id": "C7zUowqNVi8",
@@ -24616,7 +24616,7 @@
    "channel": "°☁️berry_cherryy",
    "source": "api",
    "title": "Amei amei || #kpop #blackpink #illit #shorts #vaiprofycaramba #baemon #kiiikiii",
-   "held_at": "2026-12-31T16:36:03Z"
+   "held_at": "2027-01-02T01:49:32Z"
   },
   {
    "video_id": "AgBWzM7TH_U",
@@ -25930,7 +25930,7 @@
    "channel": "Kpopvirals",
    "source": "api",
    "title": "KiiiKiii (키키) – What Is Love? 💗 | TWICE Cover @ 2026 MBC Gayo Daejejeon Clip#Shorts #kiiikiii",
-   "held_at": "2026-12-31T17:34:22Z"
+   "held_at": "2027-01-02T01:49:32Z"
   },
   {
    "video_id": "6br2RugDY2w",
@@ -27001,7 +27001,7 @@
    "channel": "otter_1218",
    "source": "api",
    "title": "260615 울산 음악중심 리허설   404（New Era） #KiiiKiii #키키 #KYA #키야",
-   "held_at": "2027-01-01T07:56:31Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "O22H3DP8EVg",
@@ -28900,7 +28900,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "Stevie Wonder with the  Music Makes One Global Ambassador Award  @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "XjPOSnLbsDQ",
@@ -28909,7 +28909,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "LEE SEUNG GI Perfomances @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "Oqq0ib_dWe0",
@@ -28918,7 +28918,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "Dynamic Duo WIN Best Rap Performance  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "9bnaDjkJmq4",
@@ -28927,7 +28927,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "G-Dragon WIN Artist of the Year Award @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "eDctxMxWXRE",
@@ -28936,7 +28936,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "Apink Win Next Generation Global Star  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "7eqAPO0pzuA",
@@ -28945,7 +28945,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "SISTAR WIN Style in Music Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "ilb4_GTA4GY",
@@ -28954,7 +28954,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "Bar Bar Bar - CRAYON POP ft Ylvis @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "B0sDZ5Mtmz8",
@@ -28963,7 +28963,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "Ailee WIN Best Vocal Performance - Female  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "-x0miVzgUQ8",
@@ -28972,7 +28972,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "G-Dragon WIN Best Male Perfomance - Male solo  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-01T19:35:31Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "aUkcCFyOnwg",
@@ -28981,7 +28981,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela -  Atiba Jefferson",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "a2OUK_DdWI8",
@@ -28990,7 +28990,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lolla2020 - Perry Farrell and Tommy Lee Conversation",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "UXuBk5P6Ht8",
@@ -28999,7 +28999,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lolla2020 - Perry Farrell and Taylor Hawkins Conversation",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "y_8DQM2oci4",
@@ -29008,7 +29008,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lolla2020 - Riarosa",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "YLr9eLn2QwU",
@@ -29017,7 +29017,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lolla2020 - Michigander",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "xBB1NMz9Izk",
@@ -29026,7 +29026,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "LOLLA2020 - Lars Ulrich",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "3IaOjYJb0oU",
@@ -29035,7 +29035,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "LOLLA2020   Ana Cristina Cash & John Carter Cash",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "Xxa-EDwRBGw",
@@ -29044,7 +29044,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lolla2020 - Michelle Obama",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "U8kbMCS1yds",
@@ -29053,7 +29053,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "LOLLA2020 - Joshua Homme - Spinning in Daffodils",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "XKe106WAyYg",
@@ -29062,7 +29062,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "The Lollapalooza Experience",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "8JQyvOmyRLE",
@@ -29071,7 +29071,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Flume - Rushing Back - Live at Lollapalooza 2019, Sunday August 4, 2019",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "MFWAw3aqfWo",
@@ -29080,7 +29080,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Mondo Cozmo Live At The Art Institute of Chicago Performing \"Shine\"",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "CRhLzyzkRCE",
@@ -29089,7 +29089,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Ping Pong Secrets with Loud Luxury",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "EVZZHuGT6eQ",
@@ -29098,7 +29098,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza Street Magic with JIBRIZY Backstage Edition",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "EyXEXYmAprU",
@@ -29107,7 +29107,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Roller Skating with Jade Bird",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "MIpXoW6Rb9k",
@@ -29116,7 +29116,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Mondo Cozmo Live At The Art Institute of Chicago Performing \"Tonight Tonight\"",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "NhanilZOflc",
@@ -29125,7 +29125,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "San Holo's Blessed Fest",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "_5eQHs4Y0aU",
@@ -29134,7 +29134,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza Street Magic With JIBRIZY",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "_riA1c3V3mg",
@@ -29143,7 +29143,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Video Games with CRAY",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "gXmjU42H2eQ",
@@ -29152,7 +29152,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza Street Magic with JIBRIZY feat. Charlesthefirst",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "p0LzsM1z2Zc",
@@ -29161,7 +29161,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Slinging Merch with The Revivalists",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "syCyQ8RE0rA",
@@ -29170,7 +29170,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Shaq's Backstage Barbershop",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "zUfgm3yooi0",
@@ -29179,7 +29179,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Perry Farrell's Kind Heaven",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "hAar7QLT0SA",
@@ -29188,7 +29188,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Festival Essentials with Lennon Stella",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "lq34vv8m-e8",
@@ -29197,7 +29197,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Louis The Child Breakup? [Deep Fake]",
-   "held_at": "2027-01-01T19:35:32Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "IF1QFDLCFMg",
@@ -29206,7 +29206,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Festival Fashion with Noelle Scaggs",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "06lDolGdJF8",
@@ -29215,7 +29215,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Snails’s Tacos",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "qoEbROhjPEg",
@@ -29224,7 +29224,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza Throwback",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "IwPQ8lLINh4",
@@ -29233,7 +29233,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza International",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "UpsbQZOHyNM",
@@ -29242,7 +29242,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Top 5 Lolla Moments with Perry Farrell",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "hTeU9QlDPOE",
@@ -29251,7 +29251,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "The History of Lollapalooza",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "ZtnwkFEascM",
@@ -29260,7 +29260,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Twenty One Pilots go Lolla 'Round the World",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "Q_AF-M-mTQM",
@@ -29269,7 +29269,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Countdown to Twenty One Pilots at Lollapalooza 2019",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "Iakh1oaMqUM",
@@ -29278,7 +29278,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "twenty øne piløts - Lollapalooza 2019",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "edhXAOXjObk",
@@ -29287,7 +29287,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "2019 Lollapalooza Lineup",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "BeI__AOSWy4",
@@ -29296,7 +29296,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Summer Is Coming – Lollapalooza 2019",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:00Z"
   },
   {
    "video_id": "LPh34xy6kRw",
@@ -29305,7 +29305,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza x PAWS Chicago",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "kQ2OVEOb6Bw",
@@ -29314,7 +29314,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Summer is Coming - Lollapalooza 2019",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "JvrLxkxozLA",
@@ -29323,7 +29323,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Relive Lollapalooza",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "HIUI0bgU0j8",
@@ -29332,7 +29332,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "2018 Lollapalooza - Saturday",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "D5c9kQ_N_EI",
@@ -29341,7 +29341,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "2018 Lollapalooza - Friday",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "2Iya3q-zz38",
@@ -29350,7 +29350,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Durand Jones and the Indications at The Art Institute of Chicago",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "dnXcdw06sqQ",
@@ -29359,7 +29359,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "2018 Lollapalooza - Thursday",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "3Ni_4RSA1Ho",
@@ -29368,7 +29368,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza - VIP Experience",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "Z2teNVw5nrc",
@@ -29377,7 +29377,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza - Platinum Experience",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "9DLI3YgaX68",
@@ -29386,7 +29386,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from hyde(L’Arc-en-Ciel)⚡️",
-   "held_at": "2027-01-01T19:35:33Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "HLqKUaBNa_I",
@@ -29395,7 +29395,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "#サマソニ 史上初！ ヘッドライナーL’Arc-en-Cielの約2年ぶりの新曲「総天然色」を起用したコラボ映像を公開！",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "b9kDgKg6tTw",
@@ -29404,7 +29404,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "#サマソニ 史上初！ ヘッドライナーL’Arc-en-Cielの約2年ぶりの新曲「総天然色」を起用したコラボ映像を公開！",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "Fe0TfV4EJvY",
@@ -29413,7 +29413,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from FATHER OF PEACE⚡️",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "AuwHKlVvku4",
@@ -29422,7 +29422,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from 山口一郎(サカナクション)⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "XUqxj5jkba8",
@@ -29431,7 +29431,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from CARÍN LEÓN⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "ywf-tMO7PFo",
@@ -29440,7 +29440,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from THE WARNING⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "Vyo-dIwQTgk",
@@ -29449,7 +29449,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from NECTAR WOODE⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "VUKIUObvmoA",
@@ -29458,7 +29458,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from PENTATONIX⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "-oT55hwYgEY",
@@ -29467,7 +29467,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from 羊文学⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "-O-6ihbZrZY",
@@ -29476,7 +29476,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "【Message from ZEBRAHEAD⚡️】",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "0vtBdCkBc1c",
@@ -29485,7 +29485,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ第6弾アーティスト発表！ (Osaka)",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "2xH9IfAQN3U",
@@ -29494,7 +29494,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ第6弾アーティスト発表！ (Tokyo)",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "1NwXAh1oVUY",
@@ -29503,7 +29503,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ第4弾アーティスト発表！ (Osaka)",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "iPcev3CDMmk",
@@ -29512,7 +29512,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ第4弾アーティスト発表！ (Tokyo)",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "oiJ2r36xues",
@@ -29521,7 +29521,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 Lineup Announcement",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "5CjJnmFZcwo",
@@ -29530,7 +29530,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2025 After Movie 公開🎬",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "vhDIGmrWfm4",
@@ -29539,7 +29539,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ大阪 After Movie DAY2📽️",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "dzzr9ZukNwA",
@@ -29548,7 +29548,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2025 TOKYO -  DAY2 Recap Movie公開📹",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "Qv2tmLrzknc",
@@ -29557,7 +29557,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ大阪 After Movie DAY1📽️",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "lHmuCofiAzI",
@@ -29566,7 +29566,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2025 TOKYO -  DAY1 Recap Movie",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "EXNeDXUO8HM",
@@ -29575,7 +29575,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SONICMANIA Recap Movie 公開🎥",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "cZdPSFYaXzA",
@@ -29584,7 +29584,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマーソニック2025 東京会場プレビュー！会場レイアウト変更・おすすめスポット・熱中症対策を徹底解説！",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "054hDQcqMCk",
@@ -29593,7 +29593,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマーソニック2025 大阪会場プレビュー！会場レイアウト変更・おすすめスポット・熱中症対策を徹底解説！",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "JnxBenpNIec",
@@ -29602,7 +29602,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "◤ BABYMONSTER ◢",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "k0J0H_gBZD0",
@@ -29611,7 +29611,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "#サマソニ 開催迫る🔥",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "yTPa1NHZsQI",
@@ -29620,7 +29620,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SONICMANIA 2025",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "sLPbtwg5aJ4",
@@ -29629,7 +29629,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2025",
-   "held_at": "2027-01-01T19:35:34Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "JRPvVdIu3LA",
@@ -29638,7 +29638,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from CAMILA CABELLO ⚡️ Tokyo ver.",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "HsWz09vRoVI",
@@ -29647,7 +29647,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from CAMILA CABELLO ⚡️  Osaka ver.",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "u63WXyrOtrE",
@@ -29656,7 +29656,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "◤ TREASURE ◢",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "sjY1XfZ7FbM",
@@ -29665,7 +29665,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from  i-dle ✨",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "iydQ5jy3Dyc",
@@ -29674,7 +29674,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "◢◤30 DAYS TO GO◢◤",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "IxxIbRTun9g",
@@ -29683,7 +29683,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "◤aespa◢",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "FrBEF-a5gTs",
@@ -29692,7 +29692,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from THE ROSE ⚡️",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "OqXBErZ_OAI",
@@ -29701,7 +29701,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "◤ JVKE ◢",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "IZVjjBJ2v34",
@@ -29710,7 +29710,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "◤ HOT MILK ◢",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "Xxq1lHbQaoM",
@@ -29719,7 +29719,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "Message from YUNGBLUD⚡️",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "wg1q62eJs5U",
@@ -29728,7 +29728,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SONICMANIA Teaser",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "8SZowhsskJ0",
@@ -29737,7 +29737,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "50 DAYS TO GO⚡️",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "FdkegO3nWVU",
@@ -29746,7 +29746,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマーソニック、ステージ別に加えて、アーティストの追加発表！",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "KEp6v4ZuBfU",
@@ -29755,7 +29755,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマーソニック、ステージ別に加えて、アーティストの追加発表！",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "UhreEXg8WNY",
@@ -29764,7 +29764,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "抽選特典付🎁オフィシャル先行受付中！",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "k2zPE_f0XF4",
@@ -29773,7 +29773,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ 第５弾アーティスト発表！",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "xPc22T-PWBM",
@@ -29782,7 +29782,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "サマソニ 第４弾アーティスト発表！",
-   "held_at": "2027-01-01T19:35:35Z"
+   "held_at": "2027-01-02T01:49:02Z"
   },
   {
    "video_id": "u54yzI7izgM",
@@ -33400,7 +33400,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "BIG BANG Performances FULL @MAMA 2013 131122",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "tKwB0QzqwO4",
@@ -33409,7 +33409,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "EXO Performances FULL @MAMA 2013 131122",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "HEggT45E1J4",
@@ -33418,7 +33418,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "RAIN Back 20140106 @MAMA 2013 131122",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "TrMDF4LthFU",
@@ -33427,7 +33427,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "SNSD WIN Best Female Group  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "Vx0GLP-4hjo",
@@ -33436,7 +33436,7 @@
    "channel": "Mnet MAMA",
    "source": "api",
    "title": "INFINITE WIN Best Male Group  Awards @MAMA 2013 131122",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "Q1owK3naceg",
@@ -33445,7 +33445,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "Lollapalooza 2021",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "hx7gf_iUf2c",
@@ -33454,7 +33454,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - Perry Farrell",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "o4LaXRzjq8o",
@@ -33463,7 +33463,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - PineappleCITI",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "LVQA4QT-cYg",
@@ -33472,7 +33472,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - Marc Rebillet",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "CPqGkxxoXpY",
@@ -33481,7 +33481,7 @@
    "channel": "lollapalooza",
    "source": "api",
    "title": "What Shapes Us with Selema Masekela - Louis the Child",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:48:59Z"
   },
   {
    "video_id": "k3xS6y6zoZA",
@@ -33490,7 +33490,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 After Movie 公開🎬",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "B4SK5qllBp8",
@@ -33499,7 +33499,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 OSAKA - DAY3 Recap Movie公開📹️",
-   "held_at": "2027-01-02T00:58:03Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "vLjcGfbgrdE",
@@ -33508,7 +33508,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "SUMMER SONIC 2026 TOKYO - DAY3 Recap Movie公開📹️",
-   "held_at": "2027-01-02T00:58:04Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "AGp9_BfRJbI",
@@ -33517,7 +33517,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "🌈 #サマソニ DAY2 終了！",
-   "held_at": "2027-01-02T00:58:04Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "MqvWSF3Nt6o",
@@ -33526,7 +33526,7 @@
    "channel": "summer sonic",
    "source": "api",
    "title": "🫡 #サマソニ DAY1 終了！",
-   "held_at": "2027-01-02T00:58:04Z"
+   "held_at": "2027-01-02T01:49:01Z"
   },
   {
    "video_id": "i5hr1fQjmCs",
@@ -34039,7 +34039,7 @@
    "channel": "WGMM.",
    "source": "api",
    "title": "[4K] 261211 PUBG UNITED 2026 IVE JANGWONYOUNG 아이브 장원영 직캠 FANCAM - \"Renegade\"",
-   "held_at": "2027-01-01T07:38:43Z"
+   "held_at": "2027-01-02T01:49:58Z"
   },
   {
    "video_id": "IwJXWkSCBeg",
@@ -34066,7 +34066,7 @@
    "channel": "Crescendo com Lua",
    "source": "api",
    "title": "ela com vergonha #GISELLE & #LIZ | #shorts #aespa #ive #dive #my #kpop #viral #trending #foryou #fyp",
-   "held_at": "2027-01-01T01:43:58Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "K4rMuC7oLMY",
@@ -35503,10 +35503,10 @@
    "video_id": "hsHW8F3jsFI",
    "reason": "미등록 채널",
    "channel_id": "UCMKC0NtcXrICQiUxewOqV4w",
-   "channel": "aasobi-baba",
+   "channel": "아소비 바바TV",
    "source": "api",
    "title": "셀레나 데뷔 전 영상 티저",
-   "held_at": "2027-01-01T01:44:23Z"
+   "held_at": "2027-01-02T01:49:29Z"
   },
   {
    "video_id": "8FDXQnPV9H0",
@@ -38719,7 +38719,7 @@
    "channel": "94La",
    "source": "api",
    "title": "Looks can kill 2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN #IVE #shorts #wonyoung #leeseo #rei #gaeul #liz #yujin",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:33Z"
   },
   {
    "video_id": "6NL4r0T8dzs",
@@ -41644,7 +41644,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "봐도봐도 너무 신기한 리즈의 노 룩 탁자 행진 #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "0Hy3gs6-e_s",
@@ -41671,7 +41671,7 @@
    "channel": "센느팬",
    "source": "api",
    "title": "유재석이 대표가 돼도 레이한텐 안 통함 #shorts #아이브 #레이",
-   "held_at": "2027-01-01T19:36:09Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "pHRvbenIFfg",
@@ -41698,7 +41698,7 @@
    "channel": "Fancam Bot",
    "source": "api",
    "title": "카우걸 레이 #IVE #REI #레이 #아이브",
-   "held_at": "2027-01-01T14:44:11Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "Kn26WC-SbKU",
@@ -41707,7 +41707,7 @@
    "channel": "1201 아이브",
    "source": "api",
    "title": "[아이브] 조명 꺼지자 분위기 확 바뀐 가요대제전 아이브 카우걸 뱅뱅 #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "d5HwzhqNUZQ",
@@ -41716,7 +41716,7 @@
    "channel": "nereza neptune💌",
    "source": "api",
    "title": "disney princesses fr #kiiikiii #jiyu #leesol #sui #haum #kya #kpop #shorts #viral",
-   "held_at": "2027-01-01T19:36:09Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "xTnuHWMxBRA",
@@ -44200,7 +44200,7 @@
    "channel": "lora",
    "source": "api",
    "title": "#kpop #kiiikiii #shorts",
-   "held_at": "2027-01-01T19:36:10Z"
+   "held_at": "2027-01-02T01:49:31Z"
   },
   {
    "video_id": "52vXe91B0vg",
@@ -44290,7 +44290,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "IVE 안유진 X ADP 우찬 - Only One (IVE ANYUJIN X ALLDAY PROJECT WOOCHAN) 2026 MBC 가요대제전 #onlyone #shorts",
-   "held_at": "2027-01-01T19:36:12Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "HOsb9S37klI",
@@ -44326,7 +44326,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "261231 아이브 안유진 카우걸 직캠 BANG BANG (IVE AN YUJIN COWGIRL FANCAM) 2026 MBC 가요대제전 #shorts",
-   "held_at": "2027-01-01T21:42:44Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "mcHyVoeTuqk",
@@ -44344,7 +44344,7 @@
    "channel": "xpd studio",
    "source": "api",
    "title": "261231 아이브 안유진 직캠 Only One (IVE AN YUJIN FANCAM) 2026 MBC 가요대제전 #onlyone #shorts",
-   "held_at": "2027-01-01T19:36:12Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "mvMfISP1akY",
@@ -44605,7 +44605,7 @@
    "channel": "𝙄𝙫𝙚𝙛𝙞𝙡𝙚𝙨",
    "source": "api",
    "title": "IVE QUEENS 👑✨ #ive #gaeul #yujin #rei #wonyoung #liz #leeseo #kpop #bangbang #mbcgayodaejejeon #fypシ",
-   "held_at": "2027-01-01T21:42:44Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "ExfjvqPzAkg",
@@ -44677,7 +44677,7 @@
    "channel": "𝙄𝙫𝙚𝙛𝙞𝙡𝙚𝙨",
    "source": "api",
    "title": "Happy new year y'all 🥂✨ #ive #gaeul #yujin #rei #wonyoung #liz #leeseo #kpop #aesthetic #ytshorts",
-   "held_at": "2027-01-01T21:42:44Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "zRq2ZNz90oU",
@@ -44767,7 +44767,7 @@
    "channel": "𝐃𝖾𝗌𝗂 ᑯ𝗂𝗏𝖾. ݁𝜗𝜚. ݁₊",
    "source": "api",
    "title": "this hug 😭🫶🏻 #ive #yujin #wonyoung #rei #gaeul #leeseo #liz #kpop #shorts #viral #fyp #trending",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:33Z"
   },
   {
    "video_id": "MmoHJRlNWz0",
@@ -44776,7 +44776,7 @@
    "channel": "HowMuchK",
    "source": "api",
    "title": "IVE Looks Can Kill | Wonyoung, Gaeul & Yujin in Winter Denim",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:33Z"
   },
   {
    "video_id": "rI87PoDzQdo",
@@ -44812,7 +44812,7 @@
    "channel": "IVEにダイブ",
    "source": "api",
    "title": "センターのガウルがかっこよすぎて目が離せない【IVE】 #ive #ガウル",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "Yj5c3wSGHoU",
@@ -44821,7 +44821,7 @@
    "channel": "채리밍ღ",
    "source": "api",
    "title": "2027 원하면 뭐든 이뤄지리라~🍀⭐️#구독과좋아요#눌러주세용#댓글#조회수#아이브#ive#안유진#레이#리즈#장원영#가을#이서#2027#새해 #추천추천추천추천추천추천추천추천추천추천",
-   "held_at": "2027-01-01T21:42:45Z"
+   "held_at": "2027-01-02T01:49:30Z"
   },
   {
    "video_id": "NPeaQ5q8FPM",
@@ -44947,7 +44947,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "Golden Disc Awards 2027 Move to Hanoi With 22 Acts Over Two Nights #Shorts",
-   "held_at": "2027-01-02T01:25:42Z"
+   "held_at": "2027-01-02T02:02:39Z"
   },
   {
    "video_id": "gLuEDINbj2U",
@@ -45083,7 +45083,4768 @@
    "source": "api",
    "title": "출연료 깎인 권은비, 하하 경고에도 또 온다 #권은비 #하하",
    "held_at": "2027-01-02T01:25:42Z"
+  },
+  {
+   "video_id": "6jgDZtxo9T0",
+   "reason": "미등록 채널",
+   "channel_id": "UCt5Rr2tmrI-b00G5ztKF65w",
+   "channel": "Adeli☆",
+   "source": "api",
+   "title": "Random creepy Ive teaser or whatever ┐(￣ー￣)┌",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "LQaSGswNFwA",
+   "reason": "미등록 채널",
+   "channel_id": "UCbnBTXHgRt1R6xF692q8pdQ",
+   "channel": "포에버아이유",
+   "source": "api",
+   "title": "아이유 댄스곡으로 유력하다는 신곡 티저공개",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "3w25OSCGyZ0",
+   "reason": "미등록 채널",
+   "channel_id": "UCO9E8BR-E9fUdPvRJyZ3YkA",
+   "channel": "ﾞ𝒮ejti_ℒilaﾞ࿔🪽",
+   "source": "api",
+   "title": "Moj teaser do looks can kill - ive | #kpop | #ive | #teaser | #reiive |",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "_dps0NOCOUI",
+   "reason": "미등록 채널",
+   "channel_id": "UCs1g6hPbU1572E37E-hDdeg",
+   "channel": "94La",
+   "source": "api",
+   "title": "Looks can kill 2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN #IVE #shorts #wonyoung #leeseo #rei #gaeul #liz #yujin P2",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "DRvTEB-L_cE",
+   "reason": "미등록 채널",
+   "channel_id": "UC1LW4DosHB8CFkt0PTKDBpQ",
+   "channel": "1분스팟",
+   "source": "api",
+   "title": "장원영 대사 듣고 웃었는데 손 보고 또 터짐",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "QroLm7uMiUg",
+   "reason": "미등록 채널",
+   "channel_id": "UC7TFrbnqFpze3AjsUIat-2g",
+   "channel": "𝒑𝒐𝒍𝒂𝒓𝒐𝒊𝒅.𝒍𝒊𝒛",
+   "source": "api",
+   "title": "// I love my Ive",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "kNoup0IP6vs",
+   "reason": "미등록 채널",
+   "channel_id": "UCadEpe1CO-356SP4mTEDhpg",
+   "channel": "Hayoon",
+   "source": "api",
+   "title": "I was so fcking happy",
+   "held_at": "2027-01-02T01:49:29Z"
+  },
+  {
+   "video_id": "F-420VhPA5Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCtNJwEL1A7oaXlNa4VqYIGA",
+   "channel": "K-pop Unboxed",
+   "source": "api",
+   "title": "IVE BANDAI Japan Wafer Card Packs Kpop Unboxing #ive #ivestarship",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "ZrQuGD9qvTU",
+   "reason": "미등록 채널",
+   "channel_id": "UCFTHhPrbHjERRAY9-cNq2Kw",
+   "channel": "𝙑𝙚𝙡𝙡𝙭𝙮_×",
+   "source": "api",
+   "title": "IVE Gaeul | my bini 😻 #gaeul #ive #kpop #jj #edit #fyp",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "W__yX1NVCAI",
+   "reason": "미등록 채널",
+   "channel_id": "UCDYj8Ep5f7cWB66kVpfjm4Q",
+   "channel": "COPYCAT cover dance team",
+   "source": "api",
+   "title": "[K-POP IN PUBLIC | ONE TAKE] IVE (아이브) – Accendio | New Year ver. | DANCE COVER by COPYCAT",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "CHiugKypQhk",
+   "reason": "미등록 채널",
+   "channel_id": "UCj4tbyUnpmEW0slp4S1pDng",
+   "channel": "|- دِيــلو ˖ ࣪",
+   "source": "api",
+   "title": "وربي مره نادرين احتاجكمم - الوصفف مهمم!!! #p1harmony #fyp #explore #ive #hachtag",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "KJ5H3xEQ42Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCeVi8Ydn1kUBAsTfr6fwb9g",
+   "channel": "MASTERPIECE Team",
+   "source": "api",
+   "title": "Cora as #Gaeul in #LooksCanKill 💛",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "5ZeN5OxejMk",
+   "reason": "미등록 채널",
+   "channel_id": "UCewy08vfdOgJN4fgYlKlZ5g",
+   "channel": "All In Crew",
+   "source": "api",
+   "title": "GAEUL 💙 WONYOUNG ❤️ LIZ 🩵 #kpopdanceinpublic #ive #afterlike #gaeul #wonyoung #liz #kpopdancecover",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "nCurel6DljY",
+   "reason": "미등록 채널",
+   "channel_id": "UCEGx40K2KYVmcK9eNyaWxNA",
+   "channel": "POP Hub【 K-POP 直播翻譯 】",
+   "source": "api",
+   "title": "晚上Liz的福利截圖時間 #ive",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "CmAnLT9-p5s",
+   "reason": "미등록 채널",
+   "channel_id": "UCY7uRn8xhAVhV87HW1MM5ng",
+   "channel": "୨ৎ sami ୨ৎ",
+   "source": "api",
+   "title": "IVE! 🎀",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "dNlNPxQPtpo",
+   "reason": "미등록 채널",
+   "channel_id": "UCbTCzHBDvHbzIax1aSo5xlw",
+   "channel": "얼리의게임일상♡",
+   "source": "api",
+   "title": "@dlwlrma -Dear my crazy soulmate (@IVEstarship ) #가을 #유진 #원영 #리즈 #레이 #이서 #아이브 #ive #아이브가을 #ivegaeul",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "trBsyL--qhU",
+   "reason": "미등록 채널",
+   "channel_id": "UCir_bCQrsNPr_7qEZPwQEUA",
+   "channel": "밤이인데영",
+   "source": "api",
+   "title": "레이는 여왕이야👑템플릿 출처:서밥님/구독좋아요 마니마니 눌러주세엿/2명만 눌러주면 300명/ #관리자님추천뜨게해주세요 #아이브 #레이",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "ZKZApZ62LoU",
+   "reason": "미등록 채널",
+   "channel_id": "UCxz-nnbs387J3ySaVqZAmTA",
+   "channel": "1201 아이브",
+   "source": "api",
+   "title": "피곤해 보이던 장원영을 깨운 안무 쌤의 뜻밖의 한마디는? #아이브 #ive #안유진 #가을 #레이 #장원영 #리즈 #이서",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "xnMWlLvGZe0",
+   "reason": "미등록 채널",
+   "channel_id": "UCRlw5w4TkhlN2fvZd5c6XNQ",
+   "channel": "이거봤냥",
+   "source": "api",
+   "title": "아이브랑 친하다던 유재석의 인맥 검증ㅋㅋ",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "EJhGTDCVZuU",
+   "reason": "미등록 채널",
+   "channel_id": "UCiusMK8Hg2HmIauxVHpwgHw",
+   "channel": "itsyourgirlicy",
+   "source": "api",
+   "title": "Wer ist euer IVE Bias?😍#ive #rei #kpopfyp #kbeauty #drogerie",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "lzDpRuUW_G8",
+   "reason": "미등록 채널",
+   "channel_id": "UCiBth5EG1qxw7nxY1SLK5XA",
+   "channel": "버블💦",
+   "source": "api",
+   "title": "댓글 수정해서 저 이상한사람 만들어주세요!#아이브#레이#ive",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "zYeSzzTdYBQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCrUc2V9gYR5B6JNrcrUNUvg",
+   "channel": "핫픽 · 패션 & 셀럽 룩",
+   "source": "api",
+   "title": "레이 인천공항 체크 코트, 모자까지 같은 무늬 | 디망쉬 토티 코트 #Shorts",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "68TNNM4JA2g",
+   "reason": "미등록 채널",
+   "channel_id": "UCGV8gBKfNMXiaaQFTXeDyiw",
+   "channel": "kdramareality",
+   "source": "api",
+   "title": "Kazuha's mistake breaks Rei & the staff 😭😂 #kazuha #rei #ive #lesserafim #카즈하 #레이",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "oel8VwNsfiA",
+   "reason": "미등록 채널",
+   "channel_id": "UCxIn4kmlcbGPbvlojg9KT6g",
+   "channel": "머니맨",
+   "source": "api",
+   "title": "스트레스 받으면 대창 불닭 먹는 레이",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "N4Ut-X8KGos",
+   "reason": "미등록 채널",
+   "channel_id": "UCcyuKuCveHwBEY3yfKd3dXA",
+   "channel": "시선집",
+   "source": "api",
+   "title": "In Your Heart, 원픽은? | IVE 레이 2026.06.13 vs 2026.08.07",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "HK2jY39jC9Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCTy3s3WiN9BRZ0zGOD-tGlA",
+   "channel": "딥컷DEEPCUT",
+   "source": "api",
+   "title": "\"아이브 7번째 멤버 확정\" 외국인의 'Looks Can Kill' 💜 | IVE - Looks Can Kill Cover #shorts #kpop #cover #노래 #ive",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "REdm52Pdn4Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCXmjPZ-W6kltUef8COERgvA",
+   "channel": "발칙한연예",
+   "source": "api",
+   "title": "카즈하는 이해 못 한 아이브(IVE) 레이의 취향",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "a5qpE0FI9QI",
+   "reason": "미등록 채널",
+   "channel_id": "UC7uedVvHkOpHiaT-qhY-EOw",
+   "channel": "채이",
+   "source": "api",
+   "title": "2026 최애 결산#최애 #포장계 #포카포장 #레이 #최애결산 #아이브",
+   "held_at": "2027-01-02T01:49:30Z"
+  },
+  {
+   "video_id": "FJd7E8-1SI0",
+   "reason": "미등록 채널",
+   "channel_id": "UC55f91YtgGD_Pf7t3bBaWdA",
+   "channel": "유키",
+   "source": "api",
+   "title": "나 였으면 티져 이렇게 만듬 { 키키- pop off pop off } #kpop #티져 #kiiikiii #키키 #팝옵팝옵 #popoffpopoff #fypシ",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "ej2BXJYwLfk",
+   "reason": "미등록 채널",
+   "channel_id": "UCJ_SYogKKoT-yqaKXt3uuCA",
+   "channel": "Made by Coala",
+   "source": "api",
+   "title": "Lagi Makan di Warteg, Ketemu Wonyoung IVE?! #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "OydfCO-9Tqw",
+   "reason": "미등록 채널",
+   "channel_id": "UCVEITOE8TTU88pujeYKlLcg",
+   "channel": "Yoon !",
+   "source": "api",
+   "title": "se inscreve poxa 😰 #kpop #ive #newjeans #twice #blackpink #aespa #idle #shorts #viral #fyp #fyp",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "Rht4rti82-E",
+   "reason": "미등록 채널",
+   "channel_id": "UCP-XewsmbatpqKIwlLNmgcw",
+   "channel": "𝐈𝐂𝐎𝐍•멀티𝐒𝐓𝐀𝐍",
+   "source": "api",
+   "title": "NingLiz: Existing. Giselle : shipping 😭💀 #aespa#ningning #ive#liz #trending#shorts #dontflop#fyp",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "b34fAd2mkOw",
+   "reason": "미등록 채널",
+   "channel_id": "UCboY2YwBtaqg8KufIa_6RZQ",
+   "channel": "Swifties’ Wonderland",
+   "source": "api",
+   "title": "IVE has the most beautiful stage entrances 😌 | #ive #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "bjUnAxzYpvs",
+   "reason": "미등록 채널",
+   "channel_id": "UCcK7Hzp4RHOSxddlHuOl_mA",
+   "channel": "kkpopcaffe",
+   "source": "api",
+   "title": "Taehyung BTS Wonyoung IVE Pacaran? #shorts #trending #kpop #viral #blackpink #bts #exo #nct #aespa",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "ZJ7eEJrtLzk",
+   "reason": "미등록 채널",
+   "channel_id": "UCv98BCRi2A3Yad7vrDSCEJw",
+   "channel": "입덕각",
+   "source": "api",
+   "title": "소원 들어준다는 장원영, 셋 세면 화면 멈춰! 🍀 #장원영 #IVE #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "_3vHtXmD_6Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCTUE8TucJZJbY_bISTFOjvA",
+   "channel": "𑣲𝐬𝐞𝐨𝐡𝐞𝐞.ᐟ",
+   "source": "api",
+   "title": "THAT’S LETHAL✨ #ive #kpop #fyp #edit #viral #idol #youtube #shorts #blowup #fypシ゚viral",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "pbpXS8JuYXI",
+   "reason": "미등록 채널",
+   "channel_id": "UCV-fBr7w9ipTDOGS2IPG0sA",
+   "channel": "𝔾𝕣𝕒𝕔𝕚𝕖☃️",
+   "source": "api",
+   "title": "LETHALLLL #ive #IVE #kpop #trend #shorts #lookscankill",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "VUvYYWc9dOA",
+   "reason": "미등록 채널",
+   "channel_id": "UCB3WKDJlP6ouSAbjHV85TpQ",
+   "channel": "🏮𝐑𝐞𝐢_𝐥𝐮𝐯𝐯🥢",
+   "source": "api",
+   "title": "Je me présente #ktubeuse #ive #reiive #new #kpop #kpopfrance #foryou #prt #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "-kn2F6nfRVA",
+   "reason": "미등록 채널",
+   "channel_id": "UCJvIhUfeGD9BECKeJr8Jo9A",
+   "channel": "Wonyy_piee",
+   "source": "api",
+   "title": "#kpop #kpopedit #fypシ #stophating #viral #blowup #wonyoung #ive #starship #shorts #shortsfeed",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "pWFhIBBbEPo",
+   "reason": "미등록 채널",
+   "channel_id": "UCPgJGEuRvIoGnsNtguTpXYA",
+   "channel": "Step Step Revolution!",
+   "source": "api",
+   "title": "🎆 HAPPY NEW YEAR! IVE – \"After LIKE\" (HAPPY FEET) #Shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "os_4ugC3zRI",
+   "reason": "미등록 채널",
+   "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+   "channel": "Snowflakes",
+   "source": "api",
+   "title": "IVE members being cute… and then there's Liz #kpop #ive #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "TnBKyg5H7zY",
+   "reason": "미등록 채널",
+   "channel_id": "UCFYIBGJKEl3cihKZueL6q0g",
+   "channel": "livie",
+   "source": "api",
+   "title": "i feel so melancholy #kpop #trending #shorts #kiiikiii #haum #popular #edit #whimsy #medieval #1k",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "gwNOHbcvcAI",
+   "reason": "미등록 채널",
+   "channel_id": "UC1YxHDLWbMUzgZxpOfajZwQ",
+   "channel": "๋ ࣭ ⭑𝐊i͟ƙָׂ𝙖ˊˎ-",
+   "source": "api",
+   "title": "#𝐤𝐢𝐢𝐢𝐤𝐢𝐢𝐢:: imagine ze juz 2000/27 rok 😶 #kpop #shorts #fypシ゚viral #kiiikiii #kpopfypシ #dlacb",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "da93OdDvf2c",
+   "reason": "미등록 채널",
+   "channel_id": "UCD6Dpp-aUWoA9tY2m2Ir96w",
+   "channel": "sentxtzz",
+   "source": "api",
+   "title": "peak 2027 #kpop #viral #kiiikiii #oftheblue #illit #2027 #shorts #fyp",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "t2CX8ALX6RQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCCUHBfxdWubPXXygf15pvgA",
+   "channel": "Xannizen",
+   "source": "api",
+   "title": "IShowSpeed surprises KiiiKiii with gifts in Seoul 🎁 #shorts #kiiikiii #ishowspeed",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "6KsWf_FI5So",
+   "reason": "미등록 채널",
+   "channel_id": "UC5U8-aluJLpRT-DcsHR18ww",
+   "channel": "HARIN 하린 | AI K-pop Idol Trainee🤭",
+   "source": "api",
+   "title": "BTG - KiiiKiii | AI Trainee HARIN Practice Log #55👑 (Making) #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "kjbfpaowX6s",
+   "reason": "미등록 채널",
+   "channel_id": "UC1Grg26dmEgmUz0JGh-3gcg",
+   "channel": "𝗋𝗈𝗌𝖺 ♥︎",
+   "source": "api",
+   "title": "#kiiikiii#ive#yena#izone#kiof#nmixx#meovv#trending#shorts#viral#fyp#blowup#goviral#joyuri#yuri",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "ef-Y7pxb3rI",
+   "reason": "미등록 채널",
+   "channel_id": "UCUoygJgRFrGmXt8-jwk3WiQ",
+   "channel": "KShow",
+   "source": "api",
+   "title": "K-Pop Trend Of Each Montch #kpop #trend #shorts #kiiikiii #nmixx #lesserafim #twice #madein",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "jASy9LTRYQQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCm9GQxSj1SVtz2SE0awuiCg",
+   "channel": "K-Pop Chart Brief",
+   "source": "api",
+   "title": "KiiiKiii 1, BTS 0? K-pop Grammy Nominations 2027 | Record Check #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "g5aynJmKpZ4",
+   "reason": "미등록 채널",
+   "channel_id": "UCBbbY21Oky8wJC44WH_E-hg",
+   "channel": "Corlitt",
+   "source": "api",
+   "title": "#katseye #illit #cortis #idle #straykids #lngshot #ateez #kiiikiii #kpop #fyp #shorts #aespa #meowv",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "3L9dgCHh_nY",
+   "reason": "미등록 채널",
+   "channel_id": "UC5U8-aluJLpRT-DcsHR18ww",
+   "channel": "HARIN 하린 | AI K-pop Idol Trainee🤭",
+   "source": "api",
+   "title": "BTG - KiiiKiii | AI Trainee HARIN Practice Log #55👑 (Point Move) #shorts",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "sbCoz6qgP8w",
+   "reason": "미등록 채널",
+   "channel_id": "UCI4kPeRIyndx0jfWz0qC9jQ",
+   "channel": "~angle_heart~",
+   "source": "api",
+   "title": "#illit #katseye #eyekon #shorts #a2olite #kiiikiii",
+   "held_at": "2027-01-02T01:49:31Z"
+  },
+  {
+   "video_id": "1dJL7VMTi3M",
+   "reason": "미등록 채널",
+   "channel_id": "UCVEITOE8TTU88pujeYKlLcg",
+   "channel": "Yoon !",
+   "source": "api",
+   "title": "se flopar,resposto #kpop #ktuber #shorts #nmixx #h2h #ive #illit #twice #kiiikiii #viral #fyp #fy",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "G4KvAFUuiC8",
+   "reason": "미등록 채널",
+   "channel_id": "UCKx4jlqVFFJRs9At70SXj2g",
+   "channel": "°☁️berry_cherryy",
+   "source": "api",
+   "title": "GENTE MEU SONHO || #kpop #blackpink #illit #kiiikiii #viral #desflopacomu #amei #shorts",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "F4uvUH23g3k",
+   "reason": "미등록 채널",
+   "channel_id": "UCsdenkUaqjnkjE9sWEx7utg",
+   "channel": "NewMe (뉴미)",
+   "source": "api",
+   "title": "welcome lila! #shorts #kpop #vpop #newme #newjeans #njz #illit #enha #kiiikiii  #skz#fun",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "d85kHvQWKVc",
+   "reason": "미등록 채널",
+   "channel_id": "UCGccX6yGEivsmXO4x4T22XA",
+   "channel": "@    𝐡𝐚𝐞𝐰𝐨𝐨𝐧𝐲.",
+   "source": "api",
+   "title": "𝒈𝑟𝒐𝑢𝒑𝑒 𝒔𝑜𝒖𝑠 𝒄𝑜𝒕𝑒 ．．． 🙌🏻 | #kpop #viral #shorts #ateez #nmixx #kickflip #kiiikiii",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "AlF0Bnf97Oo",
+   "reason": "미등록 채널",
+   "channel_id": "UCDERkdoOopy_cvkC4suf-nA",
+   "channel": "The King",
+   "source": "api",
+   "title": "NO ACCIDENT! Harper's Bazaar Leaves \"COBRA TEAM/BACKGRID\" & 2PM Embargo LIVE On Meghan's Rome Story!",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "1eTvXXaG9ik",
+   "reason": "미등록 채널",
+   "channel_id": "UCUIm1uBdIgIooi3KMY7LyfQ",
+   "channel": "Royal News And Politics Updates",
+   "source": "api",
+   "title": "NO ACCIDENT! Harper's Bazaar Leaves \"COBRA TEAM/BACKGRID\" & 2PM Embargo LIVE On Meghan's Rome Story!",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "P76SMGHBLdk",
+   "reason": "미등록 채널",
+   "channel_id": "UCXxOSdDY4z4SGJAYOgA7l3g",
+   "channel": "chin dreamingcats",
+   "source": "api",
+   "title": "TWICE SANA湊崎紗夏正式登上《Harper's BAZAAR》2026 年 12 月號通常版封面#twice #sana #misamo#mina #nayeon #momo#jihyo",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "TcsMq-qTMUs",
+   "reason": "미등록 채널",
+   "channel_id": "UCTtjg1jcA6PA_RQmkA55PuQ",
+   "channel": "수집꾼",
+   "source": "api",
+   "title": "A2O LITE가 바자 촬영장에서 이어 춘 춤;;",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "uK4KZ0MG2JU",
+   "reason": "미등록 채널",
+   "channel_id": "UCWqhuAJZ68LnJ8XxGkpuDzg",
+   "channel": "HeyDai (原-海帶ㄚ海帶)",
+   "source": "api",
+   "title": "［A2O LITE ］首次時尚畫報直接空降《BAZAAR》12月刊別冊封面，這顏值與表現力根本是美到窒息！#a2olite #bazaar #ao #에이투오라이트",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "B2rUOWQHaNw",
+   "reason": "미등록 채널",
+   "channel_id": "UCGwGv5E-1gw0X2wTYogQurQ",
+   "channel": "KPOP COOKIE 🍪",
+   "source": "api",
+   "title": "A2O Lite OA Leaves Fans Speechless With Her Visuals for Harper's Bazaar #kpop #viral #a2olite",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "ThyA9CVtisk",
+   "reason": "미등록 채널",
+   "channel_id": "UCTtjg1jcA6PA_RQmkA55PuQ",
+   "channel": "수집꾼",
+   "source": "api",
+   "title": "바자 취재진이 본 A2O LITE 첫 화보 현장;;",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "Rj5ITrfrDzw",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+   "channel": "MAO CLUB 🐶💙",
+   "source": "api",
+   "title": "น้องรดาคนไทยขึ้นปก BAZAAR! A2O LITE 10 ปกจุกๆ 💚 ชอบปกไหนสุด? 🎀 #รดา #A2OLITE #shorts",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "5PWyVgZVvzI",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCQ7OXMxshxGvVzfLQMgHi1Q",
+   "channel": "MAO CLUB 🐶💙",
+   "source": "api",
+   "title": "น้องรดา A2O LITE พาความปังขึ้นปก Harper's BAZAAR Korea ฉบับพิเศษ 10 ปกจุกๆ! 👑✨ #shorts #A2OLITE #รดา",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "ws561ExpP8s",
+   "reason": "미등록 채널",
+   "channel_id": "UC6W5WVeXhz573Lg6uEADL0w",
+   "channel": "Jade Lotus",
+   "source": "api",
+   "title": "ROSY BAZAAR MUSE #ZhaoLusixHarpersBazaar",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "XZ6R9KTvVjE",
+   "reason": "미등록 채널",
+   "channel_id": "UCsKHWCrpVRHHko2Gm_554vw",
+   "channel": "Rosy𝙭PJ",
+   "source": "api",
+   "title": "Zhao lusi's official video for Harper's Bazaar china🔥 #zhaolusi #cdrama #shorts  #trending",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "HciGwkYeuqs",
+   "reason": "미등록 채널",
+   "channel_id": "UCo1iQdL1TeTptt8A5tSvQxQ",
+   "channel": "Yuzril Nadhir",
+   "source": "api",
+   "title": "Bai Lu at Harper’s Bazaar! Elegant, stunning, and absolutely captivating #bailu白鹿 #bailupdate #fyp",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "aA3BSiWZnfo",
+   "reason": "미등록 채널",
+   "channel_id": "UCD9Y-JIOrcI82pp_VZWbPCw",
+   "channel": "Lovely_ DRAMA updates",
+   "source": "api",
+   "title": "Zhao Lusi's 👩🏻 Bazaar Gala look 👗 might increase the insecurity 😰 among other actresses 🎭.",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "flegruG3Bpw",
+   "reason": "미등록 채널",
+   "channel_id": "UCFCgQvDGesz_qx8RByIpi7A",
+   "channel": "Gabriella",
+   "source": "api",
+   "title": "Sana X Polo Ralph Lauren for Harper’s bazaar JAPAN",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "-l3DkVitxhE",
+   "reason": "미등록 채널",
+   "channel_id": "UCI1-T_wExZS6OW7aSZ1KMkg",
+   "channel": "KPOPNEWS TH ข่าวเคป๊อป",
+   "source": "api",
+   "title": "Wonyoung กับแฟชั่นเซ็ตใหม่จาก Harper’s Bazaar Korea",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "uSISstsp750",
+   "reason": "미등록 채널",
+   "channel_id": "UCsr2y4Y5PAwWsJl5bYPawWg",
+   "channel": "motto",
+   "source": "api",
+   "title": "LEE CHAERYEONG for Harper’s BAZAAR Korea#CHAERYEONG #ITZY #채령 #ITZYCHAERYEONG #HarpersBAZAARKorea",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "c5kSHMNhwyk",
+   "reason": "미등록 채널",
+   "channel_id": "UCCNWsVxFdXfTDTjmw4HVN3A",
+   "channel": "Roronoa Eloise",
+   "source": "api",
+   "title": "#bailu & #josephzeng for HARPER BAZAAR GALA 2026",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "J2CMiuhrQZg",
+   "reason": "미등록 채널",
+   "channel_id": "UCkHFIsQJ-Qg8KMsqRix8SEQ",
+   "channel": "benjenstarkk with two k's",
+   "source": "api",
+   "title": "Kim Minji Harper's Bazaar photoshoot #newjeans #njz #mhdhh #kpop #minji #kimminji #newjeansminji",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "N4c4dEjYnso",
+   "reason": "미등록 채널",
+   "channel_id": "UCKJTcRDdCcL_wiJ_5xH6IJg",
+   "channel": "indigoz⁰ⁿ",
+   "source": "api",
+   "title": "NARIN Harper's BAZAAR Korea X FOPE #NARIN #meovv #fashion #pawmpawm  #theblacklabel #kpop",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "MiPnp3Sb_eA",
+   "reason": "미등록 채널",
+   "channel_id": "UCzsF1ghKHeif7AmTNlRYAzQ",
+   "channel": "Harper's BAZAAR",
+   "source": "api",
+   "title": "Veronika Slowikowska is Living Her SNL Dreams | The Now Issue | Harper's BAZAAR",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "D7JhDtzHyGc",
+   "reason": "미등록 채널",
+   "channel_id": "UCpwqx1vj-jhVv8-ToAu0qMw",
+   "channel": "HS CAKE",
+   "source": "api",
+   "title": "#JuJingYi dinner night at the Harper's Bazaar Jewelry Awards 25.12.22 💙🤍 #鞠婧祎 #Awards #harpersbazaar",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "OBPQDFpBvbk",
+   "reason": "미등록 채널",
+   "channel_id": "UCzsF1ghKHeif7AmTNlRYAzQ",
+   "channel": "Harper's BAZAAR",
+   "source": "api",
+   "title": "Allison Williams Breaks Down Marnie’s Style in 'Girls' | Building Character | Harper's BAZAAR",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "9C-NgTTBpGI",
+   "reason": "미등록 채널",
+   "channel_id": "UCjGNTd8dTzAk3-28YzI6GKQ",
+   "channel": "m𝒮𝓉𝒶𝓇 𝒹𝒾𝓋𝑒",
+   "source": "api",
+   "title": "#anyujin in Lacoste for Harper’s BAZAAR Korea #yujin She’s tooo pretty!!😍🌹#yujinive #ive",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "97iNd-mjZaI",
+   "reason": "미등록 채널",
+   "channel_id": "UCKBlY5O1ZdxFG-bQVUHo1vg",
+   "channel": "Harper's BAZAAR Japan",
+   "source": "api",
+   "title": "30 Questions in 60 Seconds with ILLIT｜ハーパーズ バザー（Harper's BAZAAR）公式",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "gzWhsLn64D4",
+   "reason": "미등록 채널",
+   "channel_id": "UCVTkKwKT_8G0R5s0DgsMk8Q",
+   "channel": "JerixReacts",
+   "source": "api",
+   "title": "Miscellaneous Dictionary of Useful Facts of IVE LIZ by Harper's BAZAAR Korea REACTION",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "86LeYLbetH4",
+   "reason": "미등록 채널",
+   "channel_id": "UCXwOeM8nTiFGqf1pT1R9J_Q",
+   "channel": "Ahyeonie🪽",
+   "source": "api",
+   "title": "Which one do you love?🪽 #jyt #whichone #edit #ive #wonyoung #yujin #gaeul #liz #leeseo #rei #foryou",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "SSRnZKMZ3XQ",
+   "reason": "미등록 채널",
+   "channel_id": "UC7JS-Ey99HX8GCyb_WgLIyg",
+   "channel": "vinlovesyujin [ ive ]",
+   "source": "api",
+   "title": "😛😛 #kpop#ive#anyujin#yujin#trending#views#wonyoung#wonyoungism#unflop#notflop#blowup#liz#eugene#fyp",
+   "held_at": "2027-01-02T01:49:32Z"
+  },
+  {
+   "video_id": "V456pX5q1Bc",
+   "reason": "미등록 채널",
+   "channel_id": "UCJwd0WB63pMfsgrk1Yk0y7A",
+   "channel": "Sae",
+   "source": "api",
+   "title": "Love Dive Cover! Og : @IVEstarship",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "z6ZYdooidWw",
+   "reason": "미등록 채널",
+   "channel_id": "UCK_oOXOQDLLY1DKZv-OgH_g",
+   "channel": "Pookie",
+   "source": "api",
+   "title": "Can we do this trend???  #ive #afterlike #leeseo #liz #rei #yujin #wonyoung #gaeul #kpopedit #kpop",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "96AlANKk3xc",
+   "reason": "미등록 채널",
+   "channel_id": "UCkYnhsfOlll3gyjkq-QN3pg",
+   "channel": "𝓡ᥱιᥣᥣ𐔤 ⋆",
+   "source": "api",
+   "title": "НЕУВАЖИЬЕЛЬНО ⁉️ / / #blackpink #kpop #twice #seventeen #nct #idle #shuhua #jennie #wonyoung #yujin",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "pJgcrN2vgpc",
+   "reason": "미등록 채널",
+   "channel_id": "UCItfcYzMNYchje2amk1VdEw",
+   "channel": "Everyday Kpop",
+   "source": "api",
+   "title": "oh IVE the group that you are #ive #bangbang #wonyoung #liz #yujin #rei #gaeul #leeseo",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "a3XOgslyH8I",
+   "reason": "미등록 채널",
+   "channel_id": "UCfhJIVIEG5yXCE6dz4r5rjg",
+   "channel": "kcvkedit.4",
+   "source": "api",
+   "title": "their so pretty #ive #이서 #leeseo#ive#아이브#イソive #rei #gaeul #아이브 #shorts #liz #kpop #wonyoung #yujin",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "YLWsc7JdV_E",
+   "reason": "미등록 채널",
+   "channel_id": "UCa6rmtMMxWax_AOVQ57PUig",
+   "channel": "아이브홀릭",
+   "source": "api",
+   "title": "유진이랑 원영이는 찰떡 호흡 TOP 5",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "KZbdc3tCm3M",
+   "reason": "미등록 채널",
+   "channel_id": "UC1x5u5FOH0dCmilYHpwnFpw",
+   "channel": "kpoppalerts",
+   "source": "api",
+   "title": "Dispatch 2027 Couple Rumors, BTS Suga Dating Buzz, ATEEZ Wooyoung & Bailey Collab, HYBE Acquisition",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "rPswObnzZUI",
+   "reason": "미등록 채널",
+   "channel_id": "UCd_VFR-8f8y-U_4D9fgcjWw",
+   "channel": "𝓜𝓲𝓷𝓲𝓷𝓲🌷",
+   "source": "api",
+   "title": "Trio Liz Yujin Wonyoung #kpop #idol #ive #liz #yujin #wonyoung",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "FPd9Mg-1Ogw",
+   "reason": "미등록 채널",
+   "channel_id": "UCJLUvLPk_fTwPcB_UAGblow",
+   "channel": "Sonnie",
+   "source": "api",
+   "title": "WONYOUNG HACE TRISTE CONFESION POR 1ERA DESDE SU DEBUT + YUJIN ATACADA CON UN LASER EN TV NACIONAL",
+   "held_at": "2027-01-02T01:49:33Z"
+  },
+  {
+   "video_id": "khEmJksIKQs",
+   "reason": "미등록 채널",
+   "channel_id": "UC67oSlVQVu0mm4l9jDbFtPg",
+   "channel": "Nari!",
+   "source": "api",
+   "title": "Trust, this is my first short in 11 days #Rei #Ive #Rants #Kpop #Comments",
+   "held_at": "2027-01-02T01:49:48Z"
+  },
+  {
+   "video_id": "XdFHm7cKBdg",
+   "reason": "미등록 채널",
+   "channel_id": "UCr1Cj_5GvLMkso7HDADYPfA",
+   "channel": "Nini ˖ ࣪⊹",
+   "source": "api",
+   "title": "se ve divina.....🥺💕 #wonyoung #ive #viral #viralshorts",
+   "held_at": "2027-01-02T01:49:48Z"
+  },
+  {
+   "video_id": "s5EPyJGNzPg",
+   "reason": "미등록 채널",
+   "channel_id": "UCEcN6-LSyGro1l1VxKelaLA",
+   "channel": "Tarmi Twi",
+   "source": "api",
+   "title": "EMPRESAS A LAS QUE NO DEBES DEBUTAR #illit #ive #twice #aespa #humor #kpop #kpopgrupo",
+   "held_at": "2027-01-02T01:49:48Z"
+  },
+  {
+   "video_id": "S9D21WOV7A8",
+   "reason": "미등록 채널",
+   "channel_id": "UCzNg-c4ejLP494dm1nfYt5g",
+   "channel": "𝘓𝘦𝘢𝘩 ୧.",
+   "source": "api",
+   "title": "#WONYOUNG :: ejemmsip ellos comenzaron 🙀 )) #wonyoungism #ive #mymelody",
+   "held_at": "2027-01-02T01:49:48Z"
+  },
+  {
+   "video_id": "czhpVlDULag",
+   "reason": "미등록 채널",
+   "channel_id": "UCtdJKPQ2gCsGitJ0jXKEfxg",
+   "channel": "한입고래",
+   "source": "api",
+   "title": "아이브가 배그하면 생기는 일 TOP6 #IVE #아이브 #배틀그라운드",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "t_y3Zj3M0tM",
+   "reason": "미등록 채널",
+   "channel_id": "UCHpOAI4kTAqYTrx8MeYwRvQ",
+   "channel": "yzzy",
+   "source": "api",
+   "title": "(og) i love these songs - used the ones with mvs / #kpop #korean #korea #ive #yena #lsfm",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "I_6ZiNtOVcA",
+   "reason": "미등록 채널",
+   "channel_id": "UCkiHp0RobC18TyJt9U8BJ9A",
+   "channel": "JXNNIE",
+   "source": "api",
+   "title": "#kpop #blinksj4r4 #hearts2hearts #aespa #ive #nayeon #twice #illit #babymonster #redvelvet #shorts",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "bNS7xsa-L30",
+   "reason": "미등록 채널",
+   "channel_id": "UCbWusNLwPa-Qfs_qx4abYTA",
+   "channel": "Milly w’ Louis 🐘",
+   "source": "api",
+   "title": "morango fdp #hyunseov #wonyoung #ive #humor #youtubeshorts",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "qcnYqPKRro0",
+   "reason": "미등록 채널",
+   "channel_id": "UCkPp7PMd1sOcsJCq8_3-1fw",
+   "channel": "뉴스엔·Newsen",
+   "source": "api",
+   "title": "아이브, 빠빠이~ 손키스~💋😘(출국)✈️IVE GMP Airport Departure 2026.12.19 Newsen",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "R7_4tsv6u3Y",
+   "reason": "미등록 채널",
+   "channel_id": "UC3tcLamAkMaGcMTt2dO-76A",
+   "channel": "𝙼𝐨𝚛𝐠𝚊𝐧",
+   "source": "api",
+   "title": "BUT IT CAME OUT THIS YEAR 😭 #kpop #viral #goviral #trending #ive #lookscankill",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "9hGI8gZBjxw",
+   "reason": "미등록 채널",
+   "channel_id": "UCEegqA7r5PMOdQSl3RHC6LA",
+   "channel": "アイヴ日和",
+   "source": "api",
+   "title": "【IVE】一度聞いただけで修正できるウォニョンのプロ意識",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "HIkD2CoKje4",
+   "reason": "미등록 채널",
+   "channel_id": "UCHnWvNncuwx2-ORwVfnLAOA",
+   "channel": "• 🦢 𝑀𝑒𝓁𝒾 𝒸𝑜𝓆𝓊𝑒𝓉𝓉𝑒 ִֶָ 𓂃⊹",
+   "source": "api",
+   "title": "mini haul! #foryou #chiikawa #kpop #parati #wonyoung #wonyoungism #ive #haul #coquette #girl",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "Djx84US-Yz4",
+   "reason": "미등록 채널",
+   "channel_id": "UCLLvdP3FkXdxpWXXKv9_kjA",
+   "channel": "𐙚Brianna_stay♡",
+   "source": "api",
+   "title": "#ive x #babymonster",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "eqcVUyEdrgo",
+   "reason": "미등록 채널",
+   "channel_id": "UCEcN6-LSyGro1l1VxKelaLA",
+   "channel": "Tarmi Twi",
+   "source": "api",
+   "title": "IDOLS QUE DEBUTARON MUY JOVENES #illit #ive #twice #straykids #humor #kpop #kpopgrupo",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "WlsbTvvEHJY",
+   "reason": "미등록 채널",
+   "channel_id": "UCa9KmxPeAoFRb5zvoU9pPtA",
+   "channel": "wendy .ᐟ",
+   "source": "api",
+   "title": "(read desc) || #gaeul #ive #relatable #foryoupage #viral #trending #vent #xzybca #fypシ",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "IKC1BLLqfEA",
+   "reason": "미등록 채널",
+   "channel_id": "UC4Zsdzbyb9PoajKrP7wSbgg",
+   "channel": "૮ 𝐒𝐎𝐅𝐅𝐈 🪷ᵎ",
+   "source": "api",
+   "title": "¿Wonyoung o Yujin? 😭💗 #kpop #ive #wonyoung #yujin #shorts",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "zBTC9hWoWHI",
+   "reason": "미등록 채널",
+   "channel_id": "UCz36Lrim1SpAbo4nkHEavRQ",
+   "channel": "꧁༺ 𝒀𝒖𝒋𝒊𝒏 𝑩𝒍𝒐𝒐𝒎 ༻꧂",
+   "source": "api",
+   "title": "si je parlais avec la moi petite #kpop #grandir #depression #ive #Yeonies",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "V6pZciY3i6g",
+   "reason": "미등록 채널",
+   "channel_id": "UCPT-QdD5gKBLFcJAO2wH7wg",
+   "channel": "Lily'sdistribution🧊",
+   "source": "api",
+   "title": "How would NMIXX sing off the record by IVE",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "_JsATSM0fGs",
+   "reason": "미등록 채널",
+   "channel_id": "UC2ttSzLXgUugMiHAcutE4sA",
+   "channel": "뚜놀이터",
+   "source": "api",
+   "title": "진지할수록 더 웃긴 안유진",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "Wkl3SO33uxg",
+   "reason": "미등록 채널",
+   "channel_id": "UC8AbZLhqQ1q7w2D3JTx5r1w",
+   "channel": "BenjiTheKPopStan",
+   "source": "api",
+   "title": "Top 10 IVE Songs  #kpop #ive #kpopedit",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "9wHUy_nwgX4",
+   "reason": "미등록 채널",
+   "channel_id": "UCLNYwWPsAzPLxhojeGDqJRg",
+   "channel": "Kolorist",
+   "source": "api",
+   "title": "IVE (아이브) 'ATTITUDE' Color Coded Lyrics [Han/Rom/Eng]",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "m0EUqXxwZHw",
+   "reason": "미등록 채널",
+   "channel_id": "UCA4ag-VTZBLUFHo83gHTMQA",
+   "channel": "KIBOOMA",
+   "source": "api",
+   "title": "IVE (아이브) - Renegade (THE SQUAD | PUBG) [BASS BOOSTED]",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "a0g3ppjzMXM",
+   "reason": "미등록 채널",
+   "channel_id": "UCR3RgJn6HSCrFPW304kD3jA",
+   "channel": "BayModeDance",
+   "source": "api",
+   "title": "[K-POP IN PUBLIC] IVE (아이브) - 'Looks Can Kill' Dance Cover | BayMode",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "kd1QDlA4AA8",
+   "reason": "미등록 채널",
+   "channel_id": "UCfx1D_T-R9WC-zvdDWCDjvg",
+   "channel": "ꪜⅈꪮꪀꪖ",
+   "source": "api",
+   "title": "شـلام بعـد مدت هـا . 💗 #viral#blackpink#fypシ#edit#ive",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "VuJlgzgcsw8",
+   "reason": "미등록 채널",
+   "channel_id": "UCHMzGGrdVvHnbzLcG07mxlg",
+   "channel": "~𝐡𝐡𝐨𝐧𝐜𝐞",
+   "source": "api",
+   "title": "Holiiiii💕✨️ #1million #kpop #ive",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "_4W_jfxAbJQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCE23dIPEL3xh3tjLyIhRUrg",
+   "channel": "ִ ࣪ ˖ ࣪ 𝑑𝑒𝑎𝑟 𝑚𝑜𝑘𝑖𝑖𝑡𝑎 ! ᰔ ִ ׄ",
+   "source": "api",
+   "title": "Ameii!! #a20lite #ive #yena_catchcatch #kpop #aijing",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "Q4dbv3BLusk",
+   "reason": "미등록 채널",
+   "channel_id": "UCWuuUYP9KIA6tZMhm07jwqA",
+   "channel": "Suki",
+   "source": "api",
+   "title": "IVE - Looks can kill",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "AohlgNkH_G4",
+   "reason": "미등록 채널",
+   "channel_id": "UCB2UESAyAay3dQe27u3f6LA",
+   "channel": "𝐉𝗂𝘄𝗼𝗼𝘄𝗼  ‧˚₊ ᡣ𐭩.ᐟ",
+   "source": "api",
+   "title": "#WONYOUNG : : disfrazó mejor dicho 😂😂 | #kpop #noflop #ive #sojang #fypシ #wonyoungqueen #viralshort",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "Ah5BCPl9xtQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCK7XimA-kV0YWTXDgxOvf-w",
+   "channel": "laurita💖",
+   "source": "api",
+   "title": "#ILLIT:: 𝓖ostei,vai | collab:@chocolatedanayeonn - ❤️ - || #kpop #babymomo #ive #illit #lesserafim",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "ymYkoaCP_rI",
+   "reason": "미등록 채널",
+   "channel_id": "UCPlyAh5ZEig5PImsdCxR_iQ",
+   "channel": "ට𝖑𝖎νια",
+   "source": "api",
+   "title": "#BABYMONSTEr#YOUTUBESHORTS#KPOP#FYP#ASA#RORA#YGWonyoung#kpop#shorts#youtubeshorts#ive#feck",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "WtE1OK-Rswo",
+   "reason": "미등록 채널",
+   "channel_id": "UCmm-9_BVALk0tyj_WCOYdXw",
+   "channel": "𝓵uvseii ˚₊‧",
+   "source": "api",
+   "title": "#IVE::idols que fueron criticados//#kpop #nohate #noflop #viral #viralshorts #algorithm #xd",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "9Eea7uTtsDQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "طلعت اخلاقها🫪 #kpop #ايقنت #اكسبلور #shortvideo #ive #bts #tailly #love",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "4aqD-sDuXEc",
+   "reason": "미등록 채널",
+   "channel_id": "UC-85uk8ZSMV59xVMYcAxrcg",
+   "channel": "biscoitinho da wonhee 🍪",
+   "source": "api",
+   "title": "demorei para editar viu#blackpinck#katseye#aespa#illit#ive#kpop#naoflopa",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "nbCQygr90aE",
+   "reason": "미등록 채널",
+   "channel_id": "UCB8fpLs3zXgit9tFeNlma8w",
+   "channel": "zapkinus ꫂ",
+   "source": "api",
+   "title": "ASSIRI SIRINLER #LEEDAEHWI #IVE #REI #DIVE #WANNAONE #WANNABLE",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "wWbm09unc-I",
+   "reason": "미등록 채널",
+   "channel_id": "UCuAuYm4lOn2tE99o4veIZrw",
+   "channel": "🎀 مــنــزل مــلــكــات الــجــيــل الــخــامــس 🎀",
+   "source": "api",
+   "title": "فرحوني #ive #ايقنت #twice #kpop #شركة اربوب #ترسيم",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "fpHQNs3tAUI",
+   "reason": "미등록 채널",
+   "channel_id": "UCoyaJ0wLjCmFK2n9K8Y_31w",
+   "channel": "K-beats💥",
+   "source": "api",
+   "title": "IVE Blackhole Studio Choom in 4K💕💫🌌 #ive#blackhole#edit#kpop#4k#gaeul#yujin#rei#wonyoung#liz#leeseo",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "AXb4XR4ysLM",
+   "reason": "미등록 채널",
+   "channel_id": "UC8vW7pN4VgfYzpGw0ZOZ17Q",
+   "channel": "+82kpop",
+   "source": "api",
+   "title": "Leeseo and Rei Were Confused by the Unexpected Choice #ive #kpop #kpopidol",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "CS-w7IYUx3s",
+   "reason": "미등록 채널",
+   "channel_id": "UCuAuYm4lOn2tE99o4veIZrw",
+   "channel": "🎀 مــنــزل مــلــكــات الــجــيــل الــخــامــس 🎀",
+   "source": "api",
+   "title": "ايش تنتظرونن يلا ترسموو #twice #ive #blackpink #ايقنت #شركة اربوب # ترسيم",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "zFmSw03qPSM",
+   "reason": "미등록 채널",
+   "channel_id": "UCbudzHLrirp1__brTE1CH-Q",
+   "channel": "ada ffnha da silva",
+   "source": "api",
+   "title": "#ILLIT: amei esse | #kpop #nmixx #ive  #babymoster#h2h #aovivo #playback",
+   "held_at": "2027-01-02T01:49:49Z"
+  },
+  {
+   "video_id": "TUSoQ-E1pSs",
+   "reason": "미등록 채널",
+   "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+   "channel": "Snowflakes",
+   "source": "api",
+   "title": "IVE has officially lost it over one word #kpop #ive #shorts",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "-t7CCZIl5VE",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "لقيت شي ابكي عليه🥺 #kpop #ايقنت #اكسبلور #shortvideo #ive #bts #tailly #love",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "fZBEH9mRoXY",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "من هذول ماعرفتهم🫪 #kpop #ايقنت #اكسبلور #shortvideo #ive #bts #tailly #love",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "o_76JZFM9No",
+   "reason": "미등록 채널",
+   "channel_id": "UCqwhLndDxlngLJzt3gDzzng",
+   "channel": "Zura_fanbase-coc_aoc",
+   "source": "api",
+   "title": "myy reinoo💓😚 #fypシ #justship # #kpop #enhypen #ive",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "0VirKZx3sBU",
+   "reason": "미등록 채널",
+   "channel_id": "UC3ENYQ7k-JEV9oPxh2hSwew",
+   "channel": "T1 Story",
+   "source": "api",
+   "title": "Nobody warned my ears for this 😭 #shorts #t1 #ive",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "1F15Uq1wPcA",
+   "reason": "미등록 채널",
+   "channel_id": "UC6vn_6z2kQ4GPi8VGQMVWaA",
+   "channel": "또끌",
+   "source": "api",
+   "title": "IVE 여섯 명이 같은 소절을 한 명씩 이어 추면",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "qc1HPuhdFB8",
+   "reason": "미등록 채널",
+   "channel_id": "UC_NpM0Ti8DPj8FUHZ5wna3A",
+   "channel": "𝙄𝙫𝙚𝙛𝙞𝙡𝙚𝙨",
+   "source": "api",
+   "title": "Who ends the most songs in IVE ?! (pt2) #ive #kpop #subscribe #unflopme #yt #unfrezzmyaccount #views",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "LxawvP6TTG4",
+   "reason": "미등록 채널",
+   "channel_id": "UCF2RZ0_ExH2jsh43D4LZwpA",
+   "channel": "marishKa",
+   "source": "api",
+   "title": "K-pop idol🥹🤣 #PUBGMOBILE#pubgmnextstarprogram#TH3SQD#IVE#PUBGMxIVE",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "N6QEObQfLYU",
+   "reason": "미등록 채널",
+   "channel_id": "UCykNEMqYcDV238nbqkXwkSA",
+   "channel": "Jeehan",
+   "source": "api",
+   "title": "MEOVV IS ABOUT TO BLOW UP, MARK MY WORDS  #kpop #meovv #ateez #bad",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "prw9Izknxb4",
+   "reason": "미등록 채널",
+   "channel_id": "UCQGjHb3ChYw_xkOX4U-TyMg",
+   "channel": "⋆. 𝓜𝓲𝓼𝓸  麦地那 ˚",
+   "source": "api",
+   "title": "тока нуми #кпоп #kpop #ive #wonyoung #rge #on #viral #shorts #elbuco #elgato #twice #gidle #ive #six",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "4Hrc4gfK8jk",
+   "reason": "미등록 채널",
+   "channel_id": "UCQw3y3qNcGW5P7ssx5anNXA",
+   "channel": "•shyylie",
+   "source": "api",
+   "title": "─ Messy edit ik !!..|| #trending #shorts #fyp #viralvideo #kpop #ive #babymonster #ahyeon",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "RJ0ZtRoaFpM",
+   "reason": "미등록 채널",
+   "channel_id": "UCpDPoo3ut4dpyxEV6qzGPYw",
+   "channel": "Blue Black White",
+   "source": "api",
+   "title": "TWICE — Rebel Heart (orig. IVE) | How Would They Sing?",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "wbHrxtgX_T4",
+   "reason": "미등록 채널",
+   "channel_id": "UC2NsZf39XC1outc4fuXnSxg",
+   "channel": "덕통사고k 전문채널",
+   "source": "api",
+   "title": "#ive#kpop#장원영#kpop",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "Lx-XvqJPqSs",
+   "reason": "미등록 채널",
+   "channel_id": "UCocqcv-kLavZZVW756zoZbw",
+   "channel": "Wonieeflyy୨ৎ",
+   "source": "api",
+   "title": "sherxss #illit #illit #deustemumapalavrapravoce #twice #kpop #katseye #newjeans #ive #edit #edit#fyy",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "anvqaQUWuSU",
+   "reason": "미등록 채널",
+   "channel_id": "UCxZyxp9SrGGuTmhM_TQ2z3g",
+   "channel": "Công chúa Luộc 🎗",
+   "source": "api",
+   "title": "[FAN K-POP EDIT] BABYMONSTER 'CHOOM (춤)' MV x IVE (아이브) 'BANG BANG' | Mashup Edit",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "201Fr7CdvUY",
+   "reason": "미등록 채널",
+   "channel_id": "UCOvm4uZERVhXYHxN3qwh_Ag",
+   "channel": "𝖬𝖾𝗋𝗒𝗇𝗂𝗑",
+   "source": "api",
+   "title": "part3 #keşfet #twice #ive #merynix #twicebestgg #photocard #kpop",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "0Z2PA8_NDQk",
+   "reason": "미등록 채널",
+   "channel_id": "UC7rY8YAQ4ryIPJpp8gJ0zRQ",
+   "channel": "Zenvera",
+   "source": "api",
+   "title": "Reasons Wonyoung get hate for part 1... #kpop#ive#shortsfeed#viralshort#kpopedits",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "oUM8B3QkC4w",
+   "reason": "미등록 채널",
+   "channel_id": "UCmTFvHSj1-mV9o3RI3y_f2A",
+   "channel": "スパイドル / 쓰파이돌",
+   "source": "api",
+   "title": "ピアノが弾ける日韓アイドルまとめ［A2O / ILLIT / IVE…］",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "xmgCAZOoTLY",
+   "reason": "미등록 채널",
+   "channel_id": "UChsXZTeCbT4iD-pBSnyS2OQ",
+   "channel": "二度見K-POP",
+   "source": "api",
+   "title": "IVEレイ、料理の審査員に味見ゼロのおにぎりを出してしまう… #IVE #レイ #白と黒のスプーン",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "XNj1c8w6CK0",
+   "reason": "미등록 채널",
+   "channel_id": "UC1LW4DosHB8CFkt0PTKDBpQ",
+   "channel": "1분스팟",
+   "source": "api",
+   "title": "아이브 막내 이서의 남다른 하체 자신감",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "yYlykLy6h-s",
+   "reason": "미등록 채널",
+   "channel_id": "UCs-QBT4qkj_YiQw1ZntDO3g",
+   "channel": "LE SSERAFIM",
+   "source": "api",
+   "title": "#RESCENE #MINAMI manifesting your peaceful 2027 🙏 #LE_SSERAFIM #KIMCHAEWON #BOOMPALA",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "n8YYR1qOays",
+   "reason": "미등록 채널",
+   "channel_id": "UCxbnpLmOLfZd8I5C2kuipSA",
+   "channel": "A PLUS",
+   "source": "api",
+   "title": "[ KPOP IN PUBLIC | ONE TAKE ] IVE(아이브) - 'Looks Can Kill' Dance Cover by A PLUS from TAIWAN",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "IaiSs0T1IeA",
+   "reason": "미등록 채널",
+   "channel_id": "UCnE3DLomLOoZm2thJ-Wt5bQ",
+   "channel": "ケーポップ・ポップ・ポップ",
+   "source": "api",
+   "title": "まさかの選択に困惑するイソとレイ #ive #kpop #kpopidol",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "C0JdBagNZLE",
+   "reason": "미등록 채널",
+   "channel_id": "UC60r_5mkZKv9QGC2CwgbQlw",
+   "channel": "꒰ა 𝓘𝓻𝓲𝓼 ໒꒱",
+   "source": "api",
+   "title": "my opinion|| #fypシ゚viral #kpop #viral #wonyoung #ive #shorts #kpopidol #jennie #blackpink ||",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "w-uoWkS3iZ0",
+   "reason": "미등록 채널",
+   "channel_id": "UCiXosvlgoCoH5VLgwo9ju8w",
+   "channel": "きむすけ",
+   "source": "api",
+   "title": "各年の幕開けを告げたK-POP神曲 #kpop #ive #newjeans #gfriend #kiiikiii #momoland #izone #idle #fromis_9 #itzy",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "618yu15qWX0",
+   "reason": "미등록 채널",
+   "channel_id": "UCrbbbhx6u2K3I03Pg74dy8Q",
+   "channel": "Taipei Walk",
+   "source": "api",
+   "title": "#Shorts KPOP IN PUBLIC #IVE #Looks_Can_Kill Dance Cover 01",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "bCgXunO9jfE",
+   "reason": "미등록 채널",
+   "channel_id": "UCqGoJUz_Z1h5SbVnlTApSig",
+   "channel": "H2H.S2U",
+   "source": "api",
+   "title": "Hearts2Hearts - Gee + Iconic Heart { HD }",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "FvI56LDOzLc",
+   "reason": "미등록 채널",
+   "channel_id": "UCb2NkaRv8vIZWr8NSe9EOXw",
+   "channel": "推しの魅力",
+   "source": "api",
+   "title": "高身長IVEの中で苦労するガウルとイソ#IVE #GAEUL #LEESEO #ガウル #イソ #KPOP#shorts",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "kbZGAE4FQ38",
+   "reason": "미등록 채널",
+   "channel_id": "UCmXuH9pqMGnCt7oDc-ugl-g",
+   "channel": "🎹 건반치는쩡이 🎹",
+   "source": "api",
+   "title": "'🎙시원하구마잉~👍😍' 아이브(IVE) - Rebel heart  커버 (아나밴드) | 청주 로드킹",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "OXV1iUM1y1U",
+   "reason": "미등록 채널",
+   "channel_id": "UCVcTl243XDNRvf9I7JiPqOQ",
+   "channel": "オシミル K-POP",
+   "source": "api",
+   "title": "IVEレイが「Renegade」で手をおでこから離せなかった理由",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "xd-bia_IE7k",
+   "reason": "미등록 채널",
+   "channel_id": "UCllyjk5giDHQUydlV6yeXOw",
+   "channel": "IVE POV",
+   "source": "api",
+   "title": "IVE Fancam | DVIE into IVE Day 2 | 2026.03.22",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "GHqA5QZmcIM",
+   "reason": "미등록 채널",
+   "channel_id": "UCS4fGGJL--VlbNrjaMq2p6g",
+   "channel": "화짱노트",
+   "source": "api",
+   "title": "아이브 앙코르 콘서트 VIP석 예매 성공! 포카 정리하며 콘서트 준비해요♡｜다이브로그",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "wCSkKwmgp4Q",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+   "channel": "DukCam",
+   "source": "api",
+   "title": "H2H 유하보고 동시에 '이쁘다' 라고 말한 정채연 최유정 I.O.I 하츠투하츠 NCT DREAM MMA Reaction cam 리액션캠",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "ssTicFG9GsI",
+   "reason": "미등록 채널",
+   "channel_id": "UC9qTTsSACsd7CFcxEBHJ-Uw",
+   "channel": "Fancam Bot",
+   "source": "api",
+   "title": "261213 아이브 안유진 'Looks Can Kill' 직캠",
+   "held_at": "2027-01-02T01:49:50Z"
+  },
+  {
+   "video_id": "YEum-MroQOU",
+   "reason": "미등록 채널",
+   "channel_id": "UC_wYiIoIfE7De-pMaIklM8Q",
+   "channel": "𐙚𝐆𝐥𝐢𝐭𝐭_𝐂𝐨𝐫𝐞𐙚",
+   "source": "api",
+   "title": "#Wonyoung #stophatingonwonyoung #IVE #kpop #edit",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "9V0Nq86H9gw",
+   "reason": "미등록 채널",
+   "channel_id": "UCkG76rM_lKceuWRaFqEx28g",
+   "channel": "こぐまTOKYO",
+   "source": "api",
+   "title": "IVE 아이브 'Looks Can Kill'  Moving ver. [K-POP COVER]",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "HVfxKqB2sW8",
+   "reason": "미등록 채널",
+   "channel_id": "UC1Lh29hKvbxsAdKwXbtal7Q",
+   "channel": "라이브 모먼트",
+   "source": "api",
+   "title": "2026 크리스마스 레전드 산타는 누구? 에스파 카리나 vs 아이브 장원영",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "kX0ZZLmCsBg",
+   "reason": "미등록 채널",
+   "channel_id": "UCce8wZLtX3zsASpSyiMvFZg",
+   "channel": "推しのワンカット",
+   "source": "api",
+   "title": "ユジンの表情管理がヤバすぎる…｜IVE「Looks Can Kill」",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "bKB4Mo-N9aw",
+   "reason": "미등록 채널",
+   "channel_id": "UC0YKYcyktgxick5kPYoPFYg",
+   "channel": "살구",
+   "source": "api",
+   "title": "IVE - Looks Can Kill 커버댄스 (cover dance)",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "ywIedoScFa8",
+   "reason": "미등록 채널",
+   "channel_id": "UC9qTTsSACsd7CFcxEBHJ-Uw",
+   "channel": "Fancam Bot",
+   "source": "api",
+   "title": "261213 아이브 이서 'Looks Can Kill' 직캠",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "4TLNz9SHe_g",
+   "reason": "미등록 채널",
+   "channel_id": "UCvazYb6-pl0j9nuil7yxsgw",
+   "channel": "本国ペンのざわつき",
+   "source": "api",
+   "title": "IVE「LOVE DIVE」神曲のサビを生歌で…CD原曲グラフと重ねて可視化したら鳥肌すぎた…【Killing Voice】",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "y9bkb8BVqvw",
+   "reason": "미등록 채널",
+   "channel_id": "UCEBGTx6aO7QtAPLI7FCoZRA",
+   "channel": "𐙚 𝑰𝑨𝑵",
+   "source": "api",
+   "title": "hardest vs easiest choreo in these groups #kpop #ive #lesserafim #illit #fypシ゚ #babymonster #cortis",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "Tvfyg5zGT2Q",
+   "reason": "미등록 채널",
+   "channel_id": "UC6NpLySS-TqMYvXrg6rmJBQ",
+   "channel": "한국이 좋은 로사",
+   "source": "api",
+   "title": "카리나 vs 장원영, 2026 직캠 레전드 진짜 1위는 누구? (2인 정면대결) #shorts",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "-TSemU90skA",
+   "reason": "미등록 채널",
+   "channel_id": "UCce8wZLtX3zsASpSyiMvFZg",
+   "channel": "推しのワンカット",
+   "source": "api",
+   "title": "YUJIN Changes Outfits Like Magic ✨ | IVE – Looks Can Kill",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "qkxbf-xmhW4",
+   "reason": "미등록 채널",
+   "channel_id": "UCV4LQeihqC-OoQX6UM6ydig",
+   "channel": "Daily with Daniel",
+   "source": "api",
+   "title": "MINAMI Joined IVE?! 😳 Looks Can Kill — IVE Dance Cover #Shorts",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "-03NHHMZGhc",
+   "reason": "미등록 채널",
+   "channel_id": "UC7GNQ6ML9BJ-sUte6pJrVwA",
+   "channel": "~носик Йеджи~",
+   "source": "api",
+   "title": "Ive (아이브) - 'Renegade' [1 Hour]",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "gM3sfsXMtxU",
+   "reason": "미등록 채널",
+   "channel_id": "UCRLZpdnapZkxkQSr6DOdDSA",
+   "channel": "Margaret Davis",
+   "source": "api",
+   "title": "IVE teddy bear guard😭🩷 hes IVE 7th member actually #ive #아이브 #fyp #fypシ #wonyiveeu",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "oUjokEtyEn4",
+   "reason": "미등록 채널",
+   "channel_id": "UC9G5ahL-R-G-TjfZfKNHkTw",
+   "channel": "兔染🐢",
+   "source": "api",
+   "title": "#wonyoung #ive #kpopedit #kpopidol",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "bL_1CfbrK04",
+   "reason": "미등록 채널",
+   "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+   "channel": "도레미미",
+   "source": "api",
+   "title": "피자를 만들랐더니 다른걸 만든 아이돌 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "B1jfI60R964",
+   "reason": "미등록 채널",
+   "channel_id": "UCLmT-i8hdnfeZUgeRf33y1A",
+   "channel": "noy&soy🍊",
+   "source": "api",
+   "title": "BESTie 'Love Options' TWS Cover 🗣💕",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "xtIdfTWJjEM",
+   "reason": "미등록 채널",
+   "channel_id": "UCf_fXg2GwFz2qhzegiL4skQ",
+   "channel": "SOJU Music",
+   "source": "api",
+   "title": "IVE #아이브 | 2027 시즌 그리팅 | 2026.12.17",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "eAwX0CMUYPQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCijSnsdvrdp527TIV61sxzA",
+   "channel": "jyten",
+   "source": "api",
+   "title": "IVE (아이브) ~ Girls Girls Girls - (Line Distribution + Color Coded Lyrics Karaoke)",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "wNYx1hKixwY",
+   "reason": "미등록 채널",
+   "channel_id": "UCJjyG7ZaGqbZMgVRiuG1Fdw",
+   "channel": "dark_star_2★",
+   "source": "api",
+   "title": "Her Beauty at 31yrs..#blackpink#Ive#etc#video#",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "bq5CnP1W1mc",
+   "reason": "미등록 채널",
+   "channel_id": "UCUhfuDCtvVaz4RggI-U3uXA",
+   "channel": "jzooye",
+   "source": "api",
+   "title": "아이브 (IVE) Fireworks (가사/lyrics)",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "lSkL6Q_tUM8",
+   "reason": "미등록 채널",
+   "channel_id": "UCBSx3J39rrKyqCAqxncDfpg",
+   "channel": "BagusAnindya",
+   "source": "api",
+   "title": "PUBG x IVE - BANG BANG ( MASHUP ver. ) with Lyric Romanized",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "kUdDiQPUZHA",
+   "reason": "미등록 채널",
+   "channel_id": "UC5g7VTttAlSE03ePgB-1EuA",
+   "channel": "pan•ৎ",
+   "source": "api",
+   "title": "#fypシ #kpop #twice #ive #blackpink #newjeans #illit #lesserafim #chaeyoung #rose #idle #danielle",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "49IYxaveAFw",
+   "reason": "미등록 채널",
+   "channel_id": "UCQHcsX0h_s6KNVlK652wWRg",
+   "channel": "Lazy Lukki",
+   "source": "api",
+   "title": "IVE Is Everywhere. Why Did Leeseo Look Invisible for a Second?",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "nTskoul90ZE",
+   "reason": "미등록 채널",
+   "channel_id": "UCocqcv-kLavZZVW756zoZbw",
+   "channel": "Wonieeflyy୨ৎ",
+   "source": "api",
+   "title": "gente,27 polemucas??!! #illit #kpop #twice #blackpink #caminhoparaumavidamelhor #newjeans #ive#nnflo",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "OmIY_K9ztvs",
+   "reason": "미등록 채널",
+   "channel_id": "UCGTcrOZUXHMpyrCsH4NvEGw",
+   "channel": "IDOLINE K-Music 2.0",
+   "source": "api",
+   "title": "IVE (아이브) - \"I AM\" | Cappella Version | Boy Group Cover",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "gIdplU82qWE",
+   "reason": "미등록 채널",
+   "channel_id": "UCpHqNQR0Z24etHcJOnNaiAg",
+   "channel": "2000l",
+   "source": "api",
+   "title": "IVE (아이브) - I AM | 가사 · Lyrics",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "8guH2fBb41o",
+   "reason": "미등록 채널",
+   "channel_id": "UCKYwmdA9oMTJn7K1xOttwmw",
+   "channel": "Idol cut",
+   "source": "api",
+   "title": "[IVE] Leeseo",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "GFJNRFOLnSU",
+   "reason": "미등록 채널",
+   "channel_id": "UC9G5ahL-R-G-TjfZfKNHkTw",
+   "channel": "兔染🐢",
+   "source": "api",
+   "title": "#ive #liz #kpopedit #kpopidol",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "KZ15VDVFmiw",
+   "reason": "미등록 채널",
+   "channel_id": "UCbCu_nqn0Jhl8tGSpSoNAwQ",
+   "channel": "em.ৎ",
+   "source": "api",
+   "title": "that’s lethal!!! 💗|no hate to ive tho #helpmemakethismakesense #kpop #viral #fypシ #ive",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "-kRsHrelfoA",
+   "reason": "미등록 채널",
+   "channel_id": "UCiQFdTHNwkMMBwBk9d0vwpw",
+   "channel": "04김지원",
+   "source": "api",
+   "title": "2027 SEASON'S GREETINGS 아이브 리즈 IVE LIZ #IVE #LIZ #アイヴ #リズ #리즈 #아이브 #SHORTS",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "oULf3nZel_0",
+   "reason": "미등록 채널",
+   "channel_id": "UC2C0D8H2d3FtkIFPFeB6aIQ",
+   "channel": "─ 메휘 𝒞𝒽𝑒𝓇𝒾𝓈𝒽.𝒦𝓅𝑜𝓅 ୨ৎ",
+   "source": "api",
+   "title": "A group full of visuals ✨ || #ive #illit #kpopfyp #visuals #loveoption #cool",
+   "held_at": "2027-01-02T01:49:51Z"
+  },
+  {
+   "video_id": "pgvgYBUrP90",
+   "reason": "미등록 채널",
+   "channel_id": "UCsxVWytp5NsMN-ee0JLAf2Q",
+   "channel": "ᴍᴇɪ ࣪  ֶָ֢ ⊹ ࣪  ໒꒱",
+   "source": "api",
+   "title": "looks can kill! #fypシ #kpop #ive #fandoms #foeyou #pourtoiiiiiiiiiiiiiiiii #abonnetoi",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "g3sezJcLqDE",
+   "reason": "미등록 채널",
+   "channel_id": "UCEcN6-LSyGro1l1VxKelaLA",
+   "channel": "Tarmi Twi",
+   "source": "api",
+   "title": "CUANTAS MARCAS PATROCINAN A ESTOS IDOLS #illit #twice #ive #aespa #humor #kpop #kpopgrupo",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "oJIhGW2jYAI",
+   "reason": "미등록 채널",
+   "channel_id": "UCRSh22-WLiG234XBAzd8LJA",
+   "channel": "•𝓛𝓾𝓿𝓲𝓲 •",
+   "source": "api",
+   "title": "This or That Kpop #kpop #nmixx #hearts2hearts #aespa #ive #fyp #fypシ゚viral #foryou #viral",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "IGTDGGSO0Zk",
+   "reason": "미등록 채널",
+   "channel_id": "UCWNhN9pD05PXNYSp4EPsXOQ",
+   "channel": "ISSUEPICK",
+   "source": "api",
+   "title": "Best 15 K-POP Songs of 2026 Highlights 🎧 HWASA, IVE, aespa, I.O.I, ILLIT #Shorts",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "kBel9VBo0D4",
+   "reason": "미등록 채널",
+   "channel_id": "UCuqtmJi827-ngu6wxXxfkzw",
+   "channel": "𝓁𝒶𝓎𝓁𝒶 𝜗ৎ",
+   "source": "api",
+   "title": "are you out? | #kpop #aespa #ive #meovv #enhypen #hearts2hearts #illit #lesserafim #katseye",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "0L8G0oFd7dM",
+   "reason": "미등록 채널",
+   "channel_id": "UC7eKW6-Lyuhv8R0lICjXI3Q",
+   "channel": "🏡 ᩨ 𝐑𑄝ꯩꪱ๋ ؛ 𖥻 𝟭𝐤 ଓ",
+   "source": "api",
+   "title": "#rei #kpop #youtube #keşfet #ive #naoirei #heyyoutube",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "un3sSYvu4bA",
+   "reason": "미등록 채널",
+   "channel_id": "UCLNYwWPsAzPLxhojeGDqJRg",
+   "channel": "Kolorist",
+   "source": "api",
+   "title": "IVE (아이브) 'CRUMBS' Color Coded Lyrics [Han/Rom/Eng]",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "XVjR0YSgMPg",
+   "reason": "미등록 채널",
+   "channel_id": "UCHEDvQCINJD_OrshJrHmR0A",
+   "channel": "ماما جيجيز",
+   "source": "api",
+   "title": "حسـَاب يدُور عـن آلــ #جِـيجيْز 💕 || #ive #babymonster #illit #unis #h2h #meovv #twice # #itzy #kpop",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "l23pJvBAhmo",
+   "reason": "미등록 채널",
+   "channel_id": "UCG2YQDTioxRsc5hE5jKbNLg",
+   "channel": "Lowkeyyymilo🫧🎀",
+   "source": "api",
+   "title": "#ive #rei #aesthetic #kpop #kpopedit #foryoupage #shortvideo #fyp #kpopfypシ #explorepage #iverei",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "rUaSwYhxpHM",
+   "reason": "미등록 채널",
+   "channel_id": "UCPrir_7QWhSB51mGx9lVCcA",
+   "channel": "Jacobe",
+   "source": "api",
+   "title": "Favorite generation❤️ #kpop #twice #redvelvet #bts #stayc #girlgroup #kpopedit #ive #joy #2ne1",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "VOZS9F7UDzY",
+   "reason": "미등록 채널",
+   "channel_id": "UCG2YQDTioxRsc5hE5jKbNLg",
+   "channel": "Lowkeyyymilo🫧🎀",
+   "source": "api",
+   "title": "#ive #rei #naoirei #reiive #dive #ivedive #iverei #shortvideo #shorts #foryou #fypシ #shortsfeed #cye",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "ScQTm1Xpsgw",
+   "reason": "미등록 채널",
+   "channel_id": "UCirYCB63E6JXveis9zCxsXw",
+   "channel": "Ponn",
+   "source": "api",
+   "title": "DRAKOR X KPOP #fyp #ive #aespa #drakor #karina #goyoung #hansohee #fypp #aespa #ive #wonyoung #kpop",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "JuHaGQYezEU",
+   "reason": "미등록 채널",
+   "channel_id": "UC8ZF2lIaN2ZeZFMJfT1VIIg",
+   "channel": "melissaeu__",
+   "source": "api",
+   "title": "ive minhas filhas reaja por favor #ive #kpop #blackpink #fypシ #twice #unboxing #newjeans #blink",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "plxwf80tlLM",
+   "reason": "미등록 채널",
+   "channel_id": "UCG2YQDTioxRsc5hE5jKbNLg",
+   "channel": "Lowkeyyymilo🫧🎀",
+   "source": "api",
+   "title": "#jangwonyoung #luckyvicky #wony #wonyoung #shortsfeed #viral #fypシ #kpopfyp #ive #kpop #shortvideo",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "Kk-_Pq7z19A",
+   "reason": "미등록 채널",
+   "channel_id": "UCG2YQDTioxRsc5hE5jKbNLg",
+   "channel": "Lowkeyyymilo🫧🎀",
+   "source": "api",
+   "title": "#jangwonyoung #ivewonyoung #wony #wonyoung #ive #fyp #viralshorts #explore #foryou #shortsfeed #kpop",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "h3PiNtixuQo",
+   "reason": "미등록 채널",
+   "channel_id": "UCGCplDPN3Gan7ZYmHb_SkWg",
+   "channel": "𝙸𝚌𝚘𝚗𝚒𝚌𝙶𝚕𝚕𝚒𝚝୧",
+   "source": "api",
+   "title": "This took like 90 mins to make😭 #kpop #ive #illit #fyp #jyp #straykids #tuide #random #Kpop edit",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "Mz5tts4J4Gs",
+   "reason": "미등록 채널",
+   "channel_id": "UC2RNq1_ijQhXl1MSmwy6cxA",
+   "channel": "𝖲𝗈𝗁 𝗐. 𝖨𝗏𝖾 ♡",
+   "source": "api",
+   "title": "iconica | #viral #kpop #foryou #ive #wonyoung #shorts #shortvideo #fyp",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "ge3mp6QdDbU",
+   "reason": "미등록 채널",
+   "channel_id": "UCzU_y7jSoVjGopHiqBIkdZQ",
+   "channel": "𝓦𝓡𝓘𝓣𝓣𝓔𝓝 𝓑𝓨 𝓡𝓞𝓡𝓐 ^⁠_⁠^",
+   "source": "api",
+   "title": "{#wonyoung} tysm for 243 ilyall #dainmonstize #kpop #wonyoungism  #ive",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "yvN2GsAnl70",
+   "reason": "미등록 채널",
+   "channel_id": "UC_NpM0Ti8DPj8FUHZ5wna3A",
+   "channel": "𝙄𝙫𝙚𝙛𝙞𝙡𝙚𝙨",
+   "source": "api",
+   "title": "Who ends the most songs in IVE ?! #ive #kpop #subscribe #unfrezzmyaccount #unflopme #views #fypageシ",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "oNJbkXlc_ZY",
+   "reason": "미등록 채널",
+   "channel_id": "UCc53uoKfHsqJDFuXY52aqcQ",
+   "channel": "𝐑𝐎𝐘𝐀",
+   "source": "api",
+   "title": "أعععععععععع فديتتتتتتتتتت 💌🥹. #fypシ #kpop #آيف #ive #rei #wonyoung",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "Aoqno9w35tI",
+   "reason": "미등록 채널",
+   "channel_id": "UCmTFvHSj1-mV9o3RI3y_f2A",
+   "channel": "スパイドル / 쓰파이돌",
+   "source": "api",
+   "title": "元大手練習生の韓国アイドルまとめ［ILLIT / LESSERAFIM / IVE…］",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "acOyeZEsHGA",
+   "reason": "미등록 채널",
+   "channel_id": "UCWXAEaETp4G5Auoq1jzLOKQ",
+   "channel": "cheriis.moka🍒",
+   "source": "api",
+   "title": "nie polecam!! 🤗 #kpop #wbijesie #IVE #twice #babymonster #lifeisbutadream",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "tWb4Ej3p6mY",
+   "reason": "미등록 채널",
+   "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+   "channel": "Snowflakes",
+   "source": "api",
+   "title": "Did Wonyoung just become Yujin? #kpop #ive #shorts",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "Vq9x8boBvEo",
+   "reason": "미등록 채널",
+   "channel_id": "UCD0j9UM5vTGXmozAkdP9w_w",
+   "channel": "𝗺𝗮𝘆𝘂𝘂",
+   "source": "api",
+   "title": "#IVE - collab: @b.Brendaartes - #kpop #shorts #vairalvideo #brasil #korea #viral #kpopplaylist",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "FLJIUgHDmy4",
+   "reason": "미등록 채널",
+   "channel_id": "UCm5ivARmFfysg0BGyjNdSrg",
+   "channel": "wonhee_starglitt",
+   "source": "api",
+   "title": "ameii!!! #kpop #ive #wonyoung",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "9QxmkJVDcCA",
+   "reason": "미등록 채널",
+   "channel_id": "UCrbbbhx6u2K3I03Pg74dy8Q",
+   "channel": "Taipei Walk",
+   "source": "api",
+   "title": "【 KPOP IN PUBLIC】IVE 아이브-Looks Can Kill Take 1 (Dance Cover From Taiwan) 4K 60FPS",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "POwpQLb7k38",
+   "reason": "미등록 채널",
+   "channel_id": "UC24fmAs63IqYO-d7REt7BfQ",
+   "channel": "Bah with. enha!",
+   "source": "api",
+   "title": "O do idle é totalmente bizarro | #viral #kpop #idle #iilit #ive #blackpink #aespa #straykids #njz",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "MrQMGQD1y-c",
+   "reason": "미등록 채널",
+   "channel_id": "UChKofwqBM94ZWlFGWo8qN3w",
+   "channel": "김현수 음악",
+   "source": "api",
+   "title": "일지매 #kpop #lifeisbutadream #ive #드라마 #노래 #가수#일지매",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "JUvltL0MDAg",
+   "reason": "미등록 채널",
+   "channel_id": "UChKofwqBM94ZWlFGWo8qN3w",
+   "channel": "김현수 음악",
+   "source": "api",
+   "title": "너의보폭으로 #kpop #lifeisbutadream #ive #노래 #음악 #트로트",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "L4ZJSY-9_O4",
+   "reason": "미등록 채널",
+   "channel_id": "UCKLzgs2eDsl7bSK2DyLDvwg",
+   "channel": "⋆IconiCorè‎ৎ",
+   "source": "api",
+   "title": "NIGHTMARE CAPTION #Wonyoung#ive#dive#kpop#trend#edit",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "Jf86QWv3veE",
+   "reason": "미등록 채널",
+   "channel_id": "UC7C5-DJK6JJgLGpK_4GRyrw",
+   "channel": "xRora_xtheticৎ‬",
+   "source": "api",
+   "title": "(MY IDEA)  First ever ive edittt!! #liz #ive #edit #aesthetic",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "_OOFs68nWZk",
+   "reason": "미등록 채널",
+   "channel_id": "UCCdFt07_KBMYuWhuVwgTTsQ",
+   "channel": "MAKE IT RAIN",
+   "source": "api",
+   "title": "[KPOP IN PUBLIC] IVE – 'Kitsch' | 아이브 | dance cover by MAKE IT RAIN [ONE TAKE]",
+   "held_at": "2027-01-02T01:49:52Z"
+  },
+  {
+   "video_id": "0Bv0znQK3xU",
+   "reason": "미등록 채널",
+   "channel_id": "UCHJtAv4q37p-yKS602FhMRA",
+   "channel": "Marianne 2",
+   "source": "api",
+   "title": "Misma línea,diferente canción #itzy#babymonster#blackpink#ive#twice#idle#kpop",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "9YrDV-UMMtw",
+   "reason": "미등록 채널",
+   "channel_id": "UCLNYwWPsAzPLxhojeGDqJRg",
+   "channel": "Kolorist",
+   "source": "api",
+   "title": "IVE (아이브) 'SNAKESKIN' Color Coded Lyrics [Han/Rom/Eng]",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "ipzYFrf6vVo",
+   "reason": "미등록 채널",
+   "channel_id": "UCg-ZFxmDtZlYPwZtTRNgQbQ",
+   "channel": "JangChart",
+   "source": "api",
+   "title": "Tinggi ada gak enaknya #wonyoung #ive #pop",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "kliVmgrJMZ4",
+   "reason": "미등록 채널",
+   "channel_id": "UC7C5-DJK6JJgLGpK_4GRyrw",
+   "channel": "xRora_xtheticৎ‬",
+   "source": "api",
+   "title": "*Amazing caption* #txt #moa #illit #ive #Aespa #enhypen *NOT MY IDEA!!!, FROM YT*",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "6p6NpwkcAvw",
+   "reason": "미등록 채널",
+   "channel_id": "UCmoD_p0IfrU4T52NMk10-JA",
+   "channel": "도파민 케이팝",
+   "source": "api",
+   "title": "아이브 멤버들 피지컬이 이 정도 였어? #이서 #안유진",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "mSVnjZg1yG4",
+   "reason": "미등록 채널",
+   "channel_id": "UC1xIOIPAqDdwWtByII6P5BA",
+   "channel": "YEP",
+   "source": "api",
+   "title": "[Looks Can Kill] 261213 IVE Rei Focus Fancam",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "rJNWFQilktM",
+   "reason": "미등록 채널",
+   "channel_id": "UCN3c7vhQTcF4jujgsUCGu1w",
+   "channel": "@Mokaberry~",
+   "source": "api",
+   "title": "fake #kpop #ive#wonyoung @goddesswonyy#hate",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "IcjZ6hquWUo",
+   "reason": "미등록 채널",
+   "channel_id": "UCSuvXBuL0kiS4A5JABAW5hQ",
+   "channel": "ريــــبـو🧃",
+   "source": "api",
+   "title": "رجعتتتتت #kpop #twice #ive",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "ZNQLQjbAuiQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCMUOdsMK4TX3iP6U1LNK7oA",
+   "channel": "-HENY⋆˚꩜｡",
+   "source": "api",
+   "title": "🪽~♪^#enhypen#skz#ive#stay#hyunjin#asa#rei",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "xDvPrY4Te4Y",
+   "reason": "미등록 채널",
+   "channel_id": "UCy247JteILHR7P2WWqDwKkg",
+   "channel": "yuki.",
+   "source": "api",
+   "title": "ik im straight but.. #yves #nail #yujin #goddessyujin #anyujin #ive #yujinedit #yujinholic #unflopme",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "JrF3g846uFg",
+   "reason": "미등록 채널",
+   "channel_id": "UChFDvvtsEtjB5uAuJyZ7w3A",
+   "channel": "04장원영",
+   "source": "api",
+   "title": "🐰🩷 뮤직뱅크 MC 아이브 장원영 IVE JANGWONYOUNG #IVE #JANGWONYOUNG #アイヴ #ウォニョン #아이브 #장원영 #SHORTS",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "p0AdNrnXwfg",
+   "reason": "미등록 채널",
+   "channel_id": "UC9GtSLeksfK4yuJ_g1lgQbg",
+   "channel": "aespa",
+   "source": "api",
+   "title": "aespa 에스파 'Jingle Bell Rock' @2026 aespa FAN MEETING \"MY 보고싶다 ae가\"",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "wEDP6oQYREs",
+   "reason": "미등록 채널",
+   "channel_id": "UCrbbbhx6u2K3I03Pg74dy8Q",
+   "channel": "Taipei Walk",
+   "source": "api",
+   "title": "【 KPOP IN PUBLIC】IVE 아이브-Looks Can Kill Take 2 (Dance Cover From Taiwan) 4K 60FPS",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "pbCMFo_cB4g",
+   "reason": "미등록 채널",
+   "channel_id": "UCjAF1O6l6g3sYKZ_483jX9Q",
+   "channel": "KIIIMSYNC",
+   "source": "api",
+   "title": "IVE 아이브 ‘After LIKE’ (교차편집 Stage Mix)",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "iwmADzmsyIc",
+   "reason": "미등록 채널",
+   "channel_id": "UC0qiMFqVFnkqPUWpQX21rnw",
+   "channel": "推しの10秒",
+   "source": "api",
+   "title": "【IVE】エンディング中に羽を見つけてしまったリズ",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "vwRo2RN2OmI",
+   "reason": "미등록 채널",
+   "channel_id": "UCPlyAh5ZEig5PImsdCxR_iQ",
+   "channel": "ට𝖑𝖎νια",
+   "source": "api",
+   "title": "Wonyoung#kpop#shorts#youtubeshorts#ive#feck#BABYMONSTEr#YOUTUBESHORTS#KPOP#FYP#ASA#RORA#YG",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "niOY6ty7HHQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCR-FEoIZiUYULgIbrP6jmnQ",
+   "channel": "KAZUKI / DIVE",
+   "source": "api",
+   "title": "Lunch with IVE!!🍚 #ive #ivestarship #kpop #dive #lifestyle #vlogs #vlog #shorts #아이브",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "WxH2VPxih7w",
+   "reason": "미등록 채널",
+   "channel_id": "UCSfAAWN2_moy-UUOOwYhTFw",
+   "channel": "XrLumin",
+   "source": "api",
+   "title": "That one smirk was all it took!!🤣 #twice #shorts",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "QtkGxZnPrNY",
+   "reason": "미등록 채널",
+   "channel_id": "UCBuJnhyWK0cam_o-nRslhcQ",
+   "channel": "This is Yaya",
+   "source": "api",
+   "title": "Wonyoung IVE Mendadak Disebut Mirip An Yujin! #wonyoung #ive #anyujin",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "cgGhMxHZcxY",
+   "reason": "미등록 채널",
+   "channel_id": "UCYVSEcCybChTSITlrNJzXSg",
+   "channel": "下饭音乐官方频道",
+   "source": "api",
+   "title": "IVE演唱会伴奏突然停了，其他人：不是你真唱啊！ #kpop #娱乐评论大赏#ive",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "Qj4fJ-E7_N0",
+   "reason": "미등록 채널",
+   "channel_id": "UC4acu6ztRfizhIhuGJeqlCg",
+   "channel": "୨୧˚Godessjinuu୨୧",
+   "source": "api",
+   "title": "#wonyoung #IVE",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "cRejIYdeOZU",
+   "reason": "미등록 채널",
+   "channel_id": "UCcNWi4--nIrSso0Z4fLjjxg",
+   "channel": "಄ᶻ𝘇𐰁xiivy಄",
+   "source": "api",
+   "title": "How similar? Comment!! #ive #illit #aespa #tuide #hearts2hearts #BEstie #kpop #cute #viral #shorts",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "waxVkEpXlog",
+   "reason": "미등록 채널",
+   "channel_id": "UC4rzi-XRp-OboDNEIf3G3Og",
+   "channel": "Sarah ୨୧",
+   "source": "api",
+   "title": "🍥{#kpop} || Tysm for 1k subs!! ||  #katseye #illit #leserafim #tuide #ive #aespa #newjeans #unflop",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "bObUbKtmg0I",
+   "reason": "미등록 채널",
+   "channel_id": "UCHni7hkRT9iqwIQ_j49NE6g",
+   "channel": "TNS x HIGH-END DANCE STUDIO",
+   "source": "api",
+   "title": "IVE (아이브) 'Looks Can Kill' 안무 | Dance Cover 커버댄스 [TNS]",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "ZxIRYp25p8A",
+   "reason": "미등록 채널",
+   "channel_id": "UCYmfjh6FLyNv-P5LoFtbzfQ",
+   "channel": "KODE NEXT",
+   "source": "api",
+   "title": "소윤의 15초 댄스 | IVE – LOVE DIVE #Shorts",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "Ljd-ppVME1w",
+   "reason": "미등록 채널",
+   "channel_id": "UCi3q_5ZCXzdIPc2ZCjZPAtA",
+   "channel": "アイドル観測所",
+   "source": "api",
+   "title": "衣装トラブルで我慢の限界を迎えたイソ",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "y3YwLTDUhrg",
+   "reason": "미등록 채널",
+   "channel_id": "UCR8qSV6Bi8iXQsFrTlrUi_w",
+   "channel": "어쩐지 아이돌",
+   "source": "api",
+   "title": "언니들은 난간 잡는데 20살 이서는 점프 #아이브 #이서",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "GuZKDaRtZpM",
+   "reason": "미등록 채널",
+   "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+   "channel": "도레미미",
+   "source": "api",
+   "title": "노래하랬더니 예능찍는 아이돌 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을 #킬링보이스",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "QsflQxiuWtQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCGg0nphXXeFgzE5_X-uKF2A",
+   "channel": "きょうは コレ",
+   "source": "api",
+   "title": "レイの赤衣装、全部優勝してる #ive #rei #kpopidol",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "kjK005jx4Jo",
+   "reason": "미등록 채널",
+   "channel_id": "UCf9YpenmQGEkvFozYTK4OxQ",
+   "channel": "Domain Korea",
+   "source": "api",
+   "title": "Pakai Baju Favorit Liz, Wonyoung IVE Bikin Fans Heboh #kpop #shorts",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "-hJ7fD13VkI",
+   "reason": "미등록 채널",
+   "channel_id": "UC4ELyOj0LCXh8STTaCw7gZg",
+   "channel": "하리뽀",
+   "source": "api",
+   "title": "이서!❤️ #ive",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "k5ksIjQ3_AM",
+   "reason": "미등록 채널",
+   "channel_id": "UCtKtCiaWRz-d3EZn2xd1mdA",
+   "channel": "RESCENE",
+   "source": "api",
+   "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
+   "held_at": "2027-01-02T01:49:53Z"
+  },
+  {
+   "video_id": "x6zEbWQt66M",
+   "reason": "미등록 채널",
+   "channel_id": "UCCrWL6nwmn8EsGuuWiKtZRA",
+   "channel": "推しタップ",
+   "source": "api",
+   "title": "03 ILLIT × IVE どの瞬間が好き？",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "_1M3zXE_0ZU",
+   "reason": "미등록 채널",
+   "channel_id": "UCRXO8vKMfyGvj1Z1YXzJSXw",
+   "channel": "rorotv",
+   "source": "api",
+   "title": "그냥 바비 인형!!! 아이브 장원영!! #아이브 #장원영 #ive #kpop #kpopidol #kpop",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "OMryX1c_sRg",
+   "reason": "미등록 채널",
+   "channel_id": "UCvzZsLVK4-9viqwIvMtflsQ",
+   "channel": "Neha Verma",
+   "source": "api",
+   "title": "#kpop #beautiful #fancam #kpopgroups #ive #song #viralvideo #shortsviral #shots",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "48irLHus4CM",
+   "reason": "미등록 채널",
+   "channel_id": "UCG2YQDTioxRsc5hE5jKbNLg",
+   "channel": "Lowkeyyymilo🫧🎀",
+   "source": "api",
+   "title": "#ive #rei #wonyoung #jangwonyoung #iveedit #shortvideo #foryou #kpop #gaeul #leeseo #shortsfeed #liz",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "aHOLw_Ex2CE",
+   "reason": "미등록 채널",
+   "channel_id": "UCzZNkOR_m8MyFUbd5g8YABA",
+   "channel": "07이현서",
+   "source": "api",
+   "title": "2027 SEASON'S GREETINGS 아이브 이서 IVE LEESEO #IVE #LEESEO #アイヴ #イソ #아이브 #이서 #SHORTS",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "8H-Ha1XdiX0",
+   "reason": "미등록 채널",
+   "channel_id": "UCVTGdLX9Ha9DmYbUdBooH7A",
+   "channel": "mei .ᢉ𐭩",
+   "source": "api",
+   "title": "#PEAK || lowk old trend but oh well || #trend #kpop #illit #lesserafim #ive #newjeans #fyp #ldvdl",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "xp_GrHm3ZxQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCCWZ8-AXLJ5M82u_QlPRckQ",
+   "channel": "★Ruby_jane★",
+   "source": "api",
+   "title": "liz edit💫 #Di_mon-28 #ive #iveliz #edit #kpop",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "3ZrRoRnIsL0",
+   "reason": "미등록 채널",
+   "channel_id": "UC2uMwLrzCMrx99Hdbac5RMA",
+   "channel": "One Little Why",
+   "source": "api",
+   "title": "Can You Guess the IVE Song From Their Trophy Count?",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "CeXwfAJtPZI",
+   "reason": "미등록 채널",
+   "channel_id": "UCqsgLYmucJ-pV8ZxBOL5HlA",
+   "channel": "Yum 😋",
+   "source": "api",
+   "title": "Looks can kill - IVE (trend) (check desc) #trend #kpop #ive #orange #iroha",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "yuwsKShPMms",
+   "reason": "미등록 채널",
+   "channel_id": "UC_0FbDdCMWhEAuxQqUbizBQ",
+   "channel": "sunghoon jang wonyoung \nwonyon",
+   "source": "api",
+   "title": "this wonyoung lucky Vicky movement... ☘️ #ive #jangwonyoung #haters #fyp #shorts #1k ❤️",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "8FFEIftluf4",
+   "reason": "미등록 채널",
+   "channel_id": "UC2YsCgc-Scjc0QyeOdHRpsg",
+   "channel": "ぬくもり便り",
+   "source": "api",
+   "title": "イントロで沼るIVE｜BANG BANG・HEYA・Renegadeほか 名曲MV集【65分】",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "TOO-ESIp5bg",
+   "reason": "미등록 채널",
+   "channel_id": "UCVNWh7kppM_-tci9Hb76Qhw",
+   "channel": "なるホドK-POP",
+   "source": "api",
+   "title": "K-POPアイドルの知られざるウィッグ事情",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "WwXF2vgr1Mw",
+   "reason": "미등록 채널",
+   "channel_id": "UCnx3_UTxG2DWfO7gbDvGNbw",
+   "channel": "Holy moly - 홀리 몰리",
+   "source": "api",
+   "title": "IVE - Girls Girls Girls mmsub HD #ive",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "eFC4HfsC4hY",
+   "reason": "미등록 채널",
+   "channel_id": "UCiNYid6dhvd63qOhHuA5qfQ",
+   "channel": "다이브 MAX",
+   "source": "api",
+   "title": "IVE - Looks Can Kill (Max Remix) MV [FAN MADE]",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "QodJdUBT-nw",
+   "reason": "미등록 채널",
+   "channel_id": "UCvazYb6-pl0j9nuil7yxsgw",
+   "channel": "本国ペンのざわつき",
+   "source": "api",
+   "title": "IVE「ELEVEN」デビュー曲の生歌をCD原曲グラフと重ねて可視化したら鳥肌すぎた…【킬링보이스 Killing Voice】",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "d1b5vxOkqA8",
+   "reason": "미등록 채널",
+   "channel_id": "UCXtJBSnDcb1ZlUbdqjJjI7w",
+   "channel": "K-Pop Stage Cuts",
+   "source": "api",
+   "title": "IVE Gaeul: 3 Moments at I AM PEPSI FESTA",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "0HEimRDTMEs",
+   "reason": "미등록 채널",
+   "channel_id": "UCRSh22-WLiG234XBAzd8LJA",
+   "channel": "•𝓛𝓾𝓿𝓲𝓲 •",
+   "source": "api",
+   "title": "Things Idols do after disbandment #fyp #fypviral #kpop #unchild #ive  #a20lite #hearts2hearts #h2h",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "FBuZEfZADvI",
+   "reason": "미등록 채널",
+   "channel_id": "UCUZSbjQ023XGNWHGtI6eEHQ",
+   "channel": "𓏲Yuruu𝄢",
+   "source": "api",
+   "title": "IVE::Grupos de Kpop que perdieron miembros #kpop #infokpop #ive #fyp #superjunior #newjeans #sistar",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "CuHi2xdFa0w",
+   "reason": "미등록 채널",
+   "channel_id": "UCrnMNYEc5Qs7bKOYST24E4Q",
+   "channel": "Sumin",
+   "source": "api",
+   "title": "IVE 'FIREWORKS' Color Coded Lyrics (아이브 FIREWORKS) made by mysumin_n",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "3-KQ0hmLaxg",
+   "reason": "미등록 채널",
+   "channel_id": "UCMqe8KUWzokh6lVXStvs52w",
+   "channel": "30s K-BUZZ",
+   "source": "api",
+   "title": "IVE Liz just became the ultimate Year-End Party Queen! #ive #liz #shorts",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "szOJkv5MNCc",
+   "reason": "미등록 채널",
+   "channel_id": "UCEegqA7r5PMOdQSl3RHC6LA",
+   "channel": "アイヴ日和",
+   "source": "api",
+   "title": "ユジンも絶賛したレイのヘアスタイルが可愛すぎる【IVE】",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "gDZvC7Bssi8",
+   "reason": "미등록 채널",
+   "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+   "channel": "도레미미",
+   "source": "api",
+   "title": "이것이 리더의 역할.안유진의 우기기 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "D4kbpYXZ4Us",
+   "reason": "미등록 채널",
+   "channel_id": "UCs71qObjG6fzNX2pFSO9Fyg",
+   "channel": "Bthka",
+   "source": "api",
+   "title": "IVE Fact Most DIVEs Don't Know",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "JSTEsVWkFzU",
+   "reason": "미등록 채널",
+   "channel_id": "UCsGsG8iAClH7sNmMuqvWNbw",
+   "channel": "★all for one,one for all★",
+   "source": "api",
+   "title": "legendary💗 #viralol #blackpink #twice #lesserafim #ive #babymonster #itzy #idle #viralshorts #kpop",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "BB0oJlXA9Y0",
+   "reason": "미등록 채널",
+   "channel_id": "UCrPHDFV3gn8qcHOzBMMe2Yg",
+   "channel": "Mih ୨ৎ 🍒",
+   "source": "api",
+   "title": "#IVE :: Ameiii #foryou #vaiprafycaramba #fyp",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "QyDn0KVnEb0",
+   "reason": "미등록 채널",
+   "channel_id": "UCWfzvNEI_DeGX-dJIEzKbzQ",
+   "channel": "moka 𝜗ৎ",
+   "source": "api",
+   "title": "whether these idols have a sibling or not #kpop #lesserafim #ive #illit #newjeans #kpop #fyp",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "iuOwq6xzh9M",
+   "reason": "미등록 채널",
+   "channel_id": "UCMSj-ok-5kTjjLIrRwi9LaA",
+   "channel": "StarYoon",
+   "source": "api",
+   "title": "AMEI MANOOOO #katseye #kpop #blackpink #rose #illit #twice #lsrfm #skz #cortis #ive #h2h #aespa",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "p6CxXvsb96c",
+   "reason": "미등록 채널",
+   "channel_id": "UCfttBqf4w1TS0KuSkpXdvFw",
+   "channel": "B3VTLinE (비트선)",
+   "source": "api",
+   "title": "#ive #showwhatiam #afterlike",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "QZVSVlvVO3M",
+   "reason": "미등록 채널",
+   "channel_id": "UC_47hD0fgrY2apWkTUUIe6Q",
+   "channel": "ayumi",
+   "source": "api",
+   "title": "🤎 #kpop #twice #newjeans #dedicar #ive #flop #triples",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "dMFmuHMRa50",
+   "reason": "미등록 채널",
+   "channel_id": "UCawf-xfUFLfWXPQ2CnFQzDQ",
+   "channel": "𝗺𝗶𝘀𝗮𝗸𝗶  ♡  𝗿𝗲𝗶 ⋆",
+   "source": "api",
+   "title": "esse video me faz chorar 😭 ||#kpop #viral #wonyoung #ive #naoirei #fyp #foryou #shorts",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "ObLAaR9IMqo",
+   "reason": "미등록 채널",
+   "channel_id": "UC8D2hTuw_r_jfv4xLSEYBzQ",
+   "channel": "BOT",
+   "source": "api",
+   "title": "아이브 이서 직캠 IVE LEESEO FANCAM #IVE #LEESEO #FANCAM",
+   "held_at": "2027-01-02T01:49:54Z"
+  },
+  {
+   "video_id": "yAh_Qxtgqu0",
+   "reason": "미등록 채널",
+   "channel_id": "UC36-rUc9adKKCHRzebpWi-w",
+   "channel": "꒰ა .𝘯𝘶𝘯𝘶 ꒱",
+   "source": "api",
+   "title": "#IVE o outro vdo tava horroso #kpop #sla #illit #fy #newjeans #moka #edit #blink #aespo #straykids",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "kABYUGYMZQ8",
+   "reason": "미등록 채널",
+   "channel_id": "UCISSCxU2NmVGfOMRlPTARMg",
+   "channel": "𝗸𝗸𝘂𝗿𝗮𝗹𝘂𝘃♥︎",
+   "source": "api",
+   "title": "meow #meow #ive #gaeul #kpop #illit",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "gOq26b6HiDw",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "نهاية ترنداتهم😭 #kpop #ايقنت #kpop #ايقنت #shortvideo #اكسبلور #tailly #ive",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "BDHdwTNQyCI",
+   "reason": "미등록 채널",
+   "channel_id": "UCdNPVnm8WtdUa_-Mo1aYqKA",
+   "channel": "Senah Kpop",
+   "source": "api",
+   "title": "Las idols tienen CLASES de selfies 🤳",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "Yc4XGuGqvTc",
+   "reason": "미등록 채널",
+   "channel_id": "UCmh-NTbhUrP-5shVevyUzgg",
+   "channel": "аллочка bichi",
+   "source": "api",
+   "title": "Состояние кожи Лиз из IVE🩷#косметолог #ive #liz #dive #kpop",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "ZebrIdaxYMM",
+   "reason": "미등록 채널",
+   "channel_id": "UCQwYUXuA7ptfys4kh5nivkQ",
+   "channel": "Letzz.Moka♡",
+   "source": "api",
+   "title": "Vídeo novo! | #kpop #illit #babymonster #ive #lesserafim",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "4sjmltYv0Uw",
+   "reason": "미등록 채널",
+   "channel_id": "UCG2YQDTioxRsc5hE5jKbNLg",
+   "channel": "Lowkeyyymilo🫧🎀",
+   "source": "api",
+   "title": "#rei #ive #naoirei #reiive #viralshorts #viralvideo #fypシ #shortvideo #lovedive #foryou #shorts#kpop",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "zmfnZc0FNr0",
+   "reason": "미등록 채널",
+   "channel_id": "UC3Ry41KoA2SccPOC-agN_BA",
+   "channel": "SILKY.",
+   "source": "api",
+   "title": "261213 'Looks Can Kill' IVE 아이브 LEESEO 이서 직캠 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "eg9qnBqkIrY",
+   "reason": "미등록 채널",
+   "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+   "channel": "Snowflakes",
+   "source": "api",
+   "title": "Liz's Bang Bang move hits different offstage #kpop #shorts #ive",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "4_YII6cSG0E",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "تحسه ناقد عليها😭 #kpop #ايقنت #shortvideo #اكسبلور #tailly #ive #bts #love",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "f3c-ujV7JHU",
+   "reason": "미등록 채널",
+   "channel_id": "UCgF7EljUEln16YgO0VYLn_A",
+   "channel": "🍥Jamniczek.Wonhee🍥",
+   "source": "api",
+   "title": "Kpop newsy #christmas #illit #kpop #bm #nwm #ive #bp #tuide #newjeans lovkiii🍥 #aespa",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "nGa8EspgAOo",
+   "reason": "미등록 채널",
+   "channel_id": "UCMKxzlzD4975GPd2OZ9nUDQ",
+   "channel": "멜로핀",
+   "source": "api",
+   "title": "아이브 안무 그대로 따라했더니 하루 만에 87만 🎧 IVE 'Looks Can Kill'",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "IlZaZEtX02I",
+   "reason": "미등록 채널",
+   "channel_id": "UCdzxqWKbbf6skZEDYfXdt1w",
+   "channel": "imnotyeosang",
+   "source": "api",
+   "title": "ranking ive title tracks [as of november 2026]",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "Tnb4hIBEBsQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCs92p2-voZPJAHZQur6vIiQ",
+   "channel": "SerpentIris - Pop Songwriting",
+   "source": "api",
+   "title": "How IVE uses spicy notes #kpop #アイヴ #IVE #아이브 #ive_lookscankill #kpopproducer",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "6jSBgX6csS8",
+   "reason": "미등록 채널",
+   "channel_id": "UCDgJ6naINbO-8MAJ2NfaNtw",
+   "channel": "Kpop.Fun.55",
+   "source": "api",
+   "title": "#kpop#ateez#parts#neon#viral#ive",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "XqUksWRsLwM",
+   "reason": "미등록 채널",
+   "channel_id": "UCZqCD46WVsvucsLI_l8tIIQ",
+   "channel": "Little Wonders",
+   "source": "api",
+   "title": "Looks can kill #ive #kpop #shorts #fyp #viral #handwriting",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "5nz3Ipp0NuY",
+   "reason": "미등록 채널",
+   "channel_id": "UCtkdAwKUAEjCjJq3u94d3TA",
+   "channel": "k-popステーション",
+   "source": "api",
+   "title": "推しのIVEユジンに会えたBABYMONSTERのアヒョン #ユジン #アヒョン #推し",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "b0CuAzol4Vc",
+   "reason": "미등록 채널",
+   "channel_id": "UCzZNkOR_m8MyFUbd5g8YABA",
+   "channel": "07이현서",
+   "source": "api",
+   "title": "261211 이스탄불 Istanbul PUBG 아이브 이서 IVE LEESEO #IVE #LEESEO #アイヴ #イソ #아이브 #이서 #SHORTS",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "6IWunvLf6cs",
+   "reason": "미등록 채널",
+   "channel_id": "UC_KQhxKxLrzXePQ_sv8H43w",
+   "channel": "PAW PAW Team",
+   "source": "api",
+   "title": "[ONE TAKE] IVE ELEVEN KBS 가요대축제 ver. | cover by PawPaw",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "knmhjJofO0I",
+   "reason": "미등록 채널",
+   "channel_id": "UCsekgt4ohZ4nZQQM4lr4CaA",
+   "channel": "Ankeia",
+   "source": "api",
+   "title": "#dance #LooksCanKill #ive",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "VEjWy9SEMcE",
+   "reason": "미등록 채널",
+   "channel_id": "UChPyB8G0zxEIVHyYkyNfeHQ",
+   "channel": "Noah Han",
+   "source": "api",
+   "title": "IVE PUBG Mobile Stage Performance Concert on Istanbul Turkey full Concert Renegade",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "YPIsK1pxU3s",
+   "reason": "미등록 채널",
+   "channel_id": "UCF98ICy4OISMepELSqKI1_w",
+   "channel": "김보리보리",
+   "source": "api",
+   "title": "IVE 아이브 - Looks Can Kill 커버댄스 kpop cover dance",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "PCBeskUYDuw",
+   "reason": "미등록 채널",
+   "channel_id": "UC4acu6ztRfizhIhuGJeqlCg",
+   "channel": "୨୧˚Godessjinuu୨୧",
+   "source": "api",
+   "title": "#IVE #OT6",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "wRRYOoO9w9Q",
+   "reason": "미등록 채널",
+   "channel_id": "UC9qTTsSACsd7CFcxEBHJ-Uw",
+   "channel": "Fancam Bot",
+   "source": "api",
+   "title": "261213 아이브 장원영 'Looks Can Kill' 직캠",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "PYlpvB0OwAQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCsTacSJLSgxthmSwnW_Inwg",
+   "channel": "케이팝으로 보는 세상",
+   "source": "api",
+   "title": "단체로 단발병 온 아이브!?ㅋㅋ #kpop #아이돌 #shorts",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "tMPGH6BQByw",
+   "reason": "미등록 채널",
+   "channel_id": "UC0WJZcOo0RyrBv4NcnwcJYg",
+   "channel": "kimrenny",
+   "source": "api",
+   "title": "IVE - ATTITUDE  #kpop #ive #attitude  #beatsaber",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "6yM_SKOQbB0",
+   "reason": "미등록 채널",
+   "channel_id": "UCfNDH2_Qgu2n_Ms-m1R0rHQ",
+   "channel": "음파 UMPAH",
+   "source": "api",
+   "title": "현직 프로듀서가 만든 아이브 데모 | IVE 'CUPID' MV",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "UHGhveX6eXA",
+   "reason": "미등록 채널",
+   "channel_id": "UCPlyAh5ZEig5PImsdCxR_iQ",
+   "channel": "ට𝖑𝖎νια",
+   "source": "api",
+   "title": "Wonyoung#kpop#shorts#youtubeshorts#ive#feck#BABYMONSTEr#YOUTUBESHORTS#KPOP#FYP#ASA#RORA#YG",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "jDo_sHSbN7M",
+   "reason": "미등록 채널",
+   "channel_id": "UCPFOUkkCyWC9gBJ3fbJ9NuA",
+   "channel": "museeverse𝜗ৎ",
+   "source": "api",
+   "title": "#LooksCanKill era! #kpop#IVE#viral#fypシ゚#Shorts",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "ZuWhom4BTMk",
+   "reason": "미등록 채널",
+   "channel_id": "UCV3lN32Z96I3tE4CaSf_BqA",
+   "channel": "아쮸",
+   "source": "api",
+   "title": "동갑인 이서와 원희가 눈 마주쳤을 때ㅋ #kpop #shorts",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "6Kl7awO9ECM",
+   "reason": "미등록 채널",
+   "channel_id": "UCgUz1gGkooFdM6whwHd-XVA",
+   "channel": "마군입니다",
+   "source": "api",
+   "title": "아이브가 부르는 매운 맛 I AM?",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "_MO0uIcpYEQ",
+   "reason": "미등록 채널",
+   "channel_id": "UC8kxl4G3q8BNswFeaBVZeKw",
+   "channel": "MCMI Dance Studio",
+   "source": "api",
+   "title": "[키즈방송댄스] IVE (아이브) 'Looks Can Kill' KIDS KPOP Dance Cover |  분당댄스학원",
+   "held_at": "2027-01-02T01:49:55Z"
+  },
+  {
+   "video_id": "T7pb1o-gv24",
+   "reason": "미등록 채널",
+   "channel_id": "UCVNt9Pd0yFV7Kyu4ytLDQVg",
+   "channel": "PUBG MOBILE Africa Official",
+   "source": "api",
+   "title": "THE SQUAD ft. IVE In-game Showcase",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "UMWY-WU52D8",
+   "reason": "미등록 채널",
+   "channel_id": "UCYKS081V0w4YLg5GESjaDAQ",
+   "channel": "PickPickOn US",
+   "source": "api",
+   "title": "IVE Seoul Encore: Korean Fan Club Presale Dec. 16 at 8 PM KST",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "Ceh3hdcx4jw",
+   "reason": "미등록 채널",
+   "channel_id": "UCEMuWRlZv-3utmQ4xB6il0w",
+   "channel": "K-POP RIOT",
+   "source": "api",
+   "title": "When the Award Mic Is Way Too Low 😂 IVE Yujin Chose a Full Squat #shorts #ive #yujin",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "HTvvzzGunzY",
+   "reason": "미등록 채널",
+   "channel_id": "UCECJgmRHzEPSpVIEGacSYzQ",
+   "channel": "Lizsak",
+   "source": "api",
+   "title": "Leeseo evolution trhu Ive’s eras #kpop #ive #leeseo #wonyoung #lookscankill #viral",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "ZIMXgP__g50",
+   "reason": "미등록 채널",
+   "channel_id": "UCZdm10BqGf9ofe6RF3_wn8w",
+   "channel": "risa hyun",
+   "source": "api",
+   "title": "Wonyoung tiba-tiba berubah jadi Yujin #ive #wonyoung #yujin #kpop #shorts",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "dHSQ0yFArOc",
+   "reason": "미등록 채널",
+   "channel_id": "UC0zSrMNB5uo1wmnj77gNs1g",
+   "channel": "Forever phebe",
+   "source": "api",
+   "title": "mainly looks can kill ~ #kpop #aespa #ive #lesserafim #redvelvet #shorts #edit #viral #blowup #fyp",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "WhfFGzYclk8",
+   "reason": "미등록 채널",
+   "channel_id": "UCA-iwW83u-MxVq7Z5IlDEmQ",
+   "channel": "Kpopology",
+   "source": "api",
+   "title": "This trend belongs to her 🔥 #kpop #ive #liz #glowup #shorts #fyp #trending #viral",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "F1K2U41XbHw",
+   "reason": "미등록 채널",
+   "channel_id": "UCA0oUS6qRqEQOWYXet757zQ",
+   "channel": "K-MIXZONE",
+   "source": "api",
+   "title": "아이브 Looks Can Kill 노래 배우기 | 한글·발음·영어 | IVE K-pop 4K",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "cwdiS-bR3no",
+   "reason": "미등록 채널",
+   "channel_id": "UC9tSTrTvd4jGccz2IZJs1VA",
+   "channel": "꒰ 𝐌𝗮𝗶𝘁𝗿𝗶𝗶 ꒱",
+   "source": "api",
+   "title": "👌#subscribe #100kviews #goviral #ive @YouTubeViewers yt pls give my views back pls kindly🛐🛐🛐🛐🛐🛐🥀",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "UDO7aqFbgCI",
+   "reason": "미등록 채널",
+   "channel_id": "UCb0nYrCL3HlUDd67qsdXZ_Q",
+   "channel": "도치tv",
+   "source": "api",
+   "title": "인기몰이중인 조승은치어리더 ive - looks can kill 2 공연 #shorts #조승은 #치어리더 #대구가스공사",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "aNLLy6DJADc",
+   "reason": "미등록 채널",
+   "channel_id": "UCpzo8o82g7CvMBy2yiEjNpQ",
+   "channel": "IDOL WORLDCUP",
+   "source": "api",
+   "title": "IVE 'LOVE DIVE' | SPOTIFY LIVE",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "TwrBKiPydQs",
+   "reason": "미등록 채널",
+   "channel_id": "UCEiHCyyuUAqGnU75Zn1qDTA",
+   "channel": "Idol Decoded",
+   "source": "api",
+   "title": "Yujin and Wonyoung Kill the Feud Rumors #wongyoung #yunjin #ive",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "1Sfjw3HuFf0",
+   "reason": "미등록 채널",
+   "channel_id": "UCPDZnFbLVlhVFCY7JvxmdqQ",
+   "channel": "KPOP Mae-il",
+   "source": "api",
+   "title": "Wonyoung Somehow Turns Into Yujin in Viral IVE Clip #kpop",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "k5Cd3WY_k00",
+   "reason": "미등록 채널",
+   "channel_id": "UCaIyfOCzEAFeD-sW8sNQIJg",
+   "channel": "leeseo ♡",
+   "source": "api",
+   "title": "💖 #LEESEO #이서 #IVE #아이브",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "icInyYwHdVI",
+   "reason": "미등록 채널",
+   "channel_id": "UCUxAHtHVrpuIvPuBvscWtBw",
+   "channel": "𝐙𝐘𝐗",
+   "source": "api",
+   "title": "THE WAY RM ENDED HER I- -#fyp #viral #kpop #lookscankill #ive",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "t6cugGxaUFs",
+   "reason": "미등록 채널",
+   "channel_id": "UC2YsCgc-Scjc0QyeOdHRpsg",
+   "channel": "ぬくもり便り",
+   "source": "api",
+   "title": "IVEの名曲MVを一気見｜LOVE DIVE・I AM・After LIKEほか【65分】",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "BsyH_Mlp2XU",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCx9YjUK09M6nnlv716yBUeA",
+   "channel": "DukCam",
+   "source": "api",
+   "title": "미미미누 보고 빵터진 NCT DREAM I.O.I 정채연 최유정 MMA Reaction cam 리액션캠",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "8V4elZtgjGM",
+   "reason": "미등록 채널",
+   "channel_id": "UCf_RB6_tykMTmnuN9LhU0_g",
+   "channel": "쇼츠하는삐약이",
+   "source": "api",
+   "title": "그날, 안유진이 뒤를 돌아보지 않았다면.. #안유진 #아이브 #IVE #아이즈원",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "tIVgYU1V2Eo",
+   "reason": "미등록 채널",
+   "channel_id": "UCm9OtYS_u6DpLhBnYS1XqsQ",
+   "channel": "Yunah.bias🩷",
+   "source": "api",
+   "title": "Members debut ages vs now!💞 #illit #katseye #ive #babymonster #kpop",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "jsP2uHy6jKc",
+   "reason": "미등록 채널",
+   "channel_id": "UCr2BBJl9nvOOvFFXeSqRkKg",
+   "channel": "Kess and Han Reacts",
+   "source": "api",
+   "title": "COUPLE REACTS TO IVE, LNGSHOT, & tripleS | Kpop Catch Up",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "g0WLAW6Bs_Y",
+   "reason": "미등록 채널",
+   "channel_id": "UCrnMNYEc5Qs7bKOYST24E4Q",
+   "channel": "Sumin",
+   "source": "api",
+   "title": "IVE 'HUSH' Color Coded Lyrics (아이브 HUSH) made by mysumin_n",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "-6VrptUm2Q0",
+   "reason": "미등록 채널",
+   "channel_id": "UCvugDV3MI2e2kk_LAvRt6bQ",
+   "channel": "Misyu TV",
+   "source": "api",
+   "title": "Kebiasaan Unik Wonyoung IVE: Mandi Hampir 1 Jam",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "1NVcee4EGqY",
+   "reason": "미등록 채널",
+   "channel_id": "UCEcN6-LSyGro1l1VxKelaLA",
+   "channel": "Tarmi Twi",
+   "source": "api",
+   "title": "IDOLS FEMENINAS QUE SALDRIÁN CON FANS #illit #twice #ive #lesserafim #humor #kpop #kpopgrupo",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "YYopi1U33UA",
+   "reason": "미등록 채널",
+   "channel_id": "UCCVLfzovrwl3b42P7sflO_w",
+   "channel": "-- 𝘆𝗼𝗼𝗹 예올--",
+   "source": "api",
+   "title": "#IVE ::- amo ive :| #kpop #twice #aesthetic #comeback",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "bfoVAaImlCI",
+   "reason": "미등록 채널",
+   "channel_id": "UC_PQqqpBDwwQx9XKaDRRdAw",
+   "channel": "Kpop Quiz",
+   "source": "api",
+   "title": "VIDEO DE IVE VIRAL POR ASUSTAR A FANS ¿ES WONYOUNG O YUJIN? SE COMEINZAN A VER IGUAL LAS IDOLS",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "9x5Hiil6VxM",
+   "reason": "미등록 채널",
+   "channel_id": "UCWhQPAx4aHEBUd3t5PdxEFw",
+   "channel": "forEVER_staygene",
+   "source": "api",
+   "title": "But I'm dressed like a nightmareeeee! Lethal! #ruka #babymonster #lookscankill #ive #kpop",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "TvFoiWpMNtM",
+   "reason": "미등록 채널",
+   "channel_id": "UCExgGeBiemZNp5HHrDai9Hw",
+   "channel": "AI돌 연구소",
+   "source": "api",
+   "title": "아이브 [BANG BANG] 후렴 라이브 점수는?",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "Q6bUxuJJef8",
+   "reason": "미등록 채널",
+   "channel_id": "UC-cIcyCsZow8kbsqhJoX_xQ",
+   "channel": "꒰ posie ꒱",
+   "source": "api",
+   "title": "Liz would SO be in nmixx #kpop #ive #fyp #viral #kpopgroup #shorts",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "LXFfRLjq5JE",
+   "reason": "미등록 채널",
+   "channel_id": "UCCQw6kdsCHzhB1OQu7h_Y8g",
+   "channel": "K-ICONIC",
+   "source": "api",
+   "title": "Liz in BLACKHOLE | IVE Stage Close-Up",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "Qdae7232Yus",
+   "reason": "미등록 채널",
+   "channel_id": "UCdwAgHzLlIxy4DmZedOVcZw",
+   "channel": "시다미라이",
+   "source": "api",
+   "title": "261213  #워페어 (WARFARE) [Looks Can Kill] (#IVE)  #홍대버스킹",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "FmP780I-Cm4",
+   "reason": "미등록 채널",
+   "channel_id": "UCFwYDsgWgiCkqc5yoxNFG5Q",
+   "channel": "aria",
+   "source": "api",
+   "title": "#ive :: could’ve sworn… #ive #yujin #liz #wonyoung #leeseo #rei #gaeul #ot6 #fyp #shorts #kpop",
+   "held_at": "2027-01-02T01:49:56Z"
+  },
+  {
+   "video_id": "WlMzp7kFlg0",
+   "reason": "미등록 채널",
+   "channel_id": "UCVaCuqOVZbniSplTPXmMOtw",
+   "channel": "CRU$H",
+   "source": "api",
+   "title": "[KPOP IN PUBLIC LONDON] - IVE(아이브) - 'LOOKS CAN KILL' - [ONETAKE] [4K]",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "ivJrzohVS0g",
+   "reason": "미등록 채널",
+   "channel_id": "UC16rjTdNIr--hq1-ZuxlTng",
+   "channel": "IheartMinju.ৎ",
+   "source": "api",
+   "title": "IVE edit I tried my best😅 #kpopedit #kpop #viral #myeditz",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "KPhNLTaYnG4",
+   "reason": "미등록 채널",
+   "channel_id": "UCu3_2QUOiybe7_YLKNQnahQ",
+   "channel": "Lulu Kpop",
+   "source": "api",
+   "title": "La reacción de Wonyoung ante tanto confeti #nmixx #jiwoo #ive #wonyoung #haewon #kpop #kpopidol",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "5r3aQ5ABPAw",
+   "reason": "미등록 채널",
+   "channel_id": "UCce3WXFTye9-0TuXzuPYkYQ",
+   "channel": "andwii",
+   "source": "api",
+   "title": "-IVE:: amoamo",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "J2SmOxjd_ik",
+   "reason": "미등록 채널",
+   "channel_id": "UCDKBxGEq3VeRYdKothulMWQ",
+   "channel": "Innie_Multifandom",
+   "source": "api",
+   "title": "#kpop |um dos únicos, não o único| #naofloppa #kpopgroup #fyyyyyyyyyyyyyyyy #ive",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "_dBrh2o3aVg",
+   "reason": "미등록 채널",
+   "channel_id": "UCJMKuFgbRG-EJgd1uxBXg5Q",
+   "channel": "Luluh Bok!",
+   "source": "api",
+   "title": "#JEONGIN: PIOR Q EU GOSTEI, KKK #foryou #kpop #ive #stray kids #Han #hyunjin #stay #shorts #trending",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "c3PrJwQYBaw",
+   "reason": "미등록 채널",
+   "channel_id": "UCMd2WWqu55O94sfi1AVnTYg",
+   "channel": "୨ღᑲіᥱᥣ.ᥕ.ȷᥙᥒgᥕ᥆ᥒ 𓆉",
+   "source": "api",
+   "title": "#ive|| ameiii!",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "jm5MrH_Cqmw",
+   "reason": "미등록 채널",
+   "channel_id": "UCPhsc_nwmOa84uBIjwcFtNA",
+   "channel": "★ຣ𑀱ɑ𐑾★",
+   "source": "api",
+   "title": "#IVE || new video!! ★ || #kpop #shorts #viral #skz #enhypen",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "oJs8ARuuxo0",
+   "reason": "미등록 채널",
+   "channel_id": "UCYA1IciMAAObzXn27cWNX_Q",
+   "channel": "𝒌𝒂𝒌𝒂𝒅𝒊𝒓🌴",
+   "source": "api",
+   "title": "lucu interaksi Carmen sama Rei sbn 😍 #carmen #rei #hearts2hearts #ive #idolstable #카르멘 #하츠투하츠",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "FCoWaztvq9Q",
+   "reason": "미등록 채널",
+   "channel_id": "UC6WdOrcdBbdevUUY-QIiq5g",
+   "channel": "Reichandesu ౨ৎ",
+   "source": "api",
+   "title": "Poor thing 💔😞 #wonyoung #ive #fan #kpop #kpopfyp #dontflop #boost #jangwonyoung",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "lP_hcb2XVJE",
+   "reason": "미등록 채널",
+   "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+   "channel": "Snowflakes",
+   "source": "api",
+   "title": "IVE trying to survive their own choreography #kpop #ive #shorts",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "c2YLXubxDLk",
+   "reason": "미등록 채널",
+   "channel_id": "UCr-H-p0S4KAz4rTEgiwsHIg",
+   "channel": "The wony",
+   "source": "api",
+   "title": "İĞRENÇ #keşfet #keşfetteyiz #kpop #ive #wonyoung",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "vY36EMpv3l4",
+   "reason": "미등록 채널",
+   "channel_id": "UCqoN_Co1je7qdllp2Sa4WtA",
+   "channel": "The Life of Korea",
+   "source": "api",
+   "title": "IVE: Why Did Fans Miss the Concert?",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "HA6V9XFUxGs",
+   "reason": "미등록 채널",
+   "channel_id": "UCkP71Kjl3kR-oFPyxqbERPA",
+   "channel": "Roldy Reacts",
+   "source": "api",
+   "title": "IVE 4-PACK | LOVE DIVE, After LIKE, I AM, Off The Record REACTION",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "0var982I9SU",
+   "reason": "미등록 채널",
+   "channel_id": "UC9qTTsSACsd7CFcxEBHJ-Uw",
+   "channel": "Fancam Bot",
+   "source": "api",
+   "title": "261213 아이브 이서 'Looks Can Kill' 직캠",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "UfP5BcXdZCI",
+   "reason": "미등록 채널",
+   "channel_id": "UCOOT2Mjva08TOGgAR1dU1jQ",
+   "channel": "Kpedia",
+   "source": "api",
+   "title": "Kalau kenapa napa kan agensi yang repot adek🗿,#ive #leeseo #kpop #trending #shorts",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "8t97VnQfTug",
+   "reason": "미등록 채널",
+   "channel_id": "UCSkx-uv__UiFLA5Es7546Jw",
+   "channel": "☀️𝓬ㅤ  𐙚         ୨୨     𝚕͟͞𝚒͟͞𝚊     ִ   ׄㅤ⢻",
+   "source": "api",
+   "title": "♥︎   :    checkk    outt     #kpop #100k #ive",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "hSq3Eh-RrRA",
+   "reason": "미등록 채널",
+   "channel_id": "UCj_2om-Gq_icTVkBe3pwJ5A",
+   "channel": "娱乐哼叽叽",
+   "source": "api",
+   "title": "还真就是这一秒#ive #wonyoung #yujin #kpop #fyp #shortsvideo",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "kNhU64L4CGA",
+   "reason": "미등록 채널",
+   "channel_id": "UCWLYXXJlfbX-CfEpLu16C1g",
+   "channel": "Sonemixer",
+   "source": "api",
+   "title": "Girls' Generation (OT9) - I AM (OG by. IVE) | AI Cover",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "HYfTiXt7T0k",
+   "reason": "미등록 채널",
+   "channel_id": "UCTjfikubzeJAYpBRZDS-RtA",
+   "channel": "Curious About You",
+   "source": "api",
+   "title": "1 Million on TikTok Already?! Rei Is IVE's Viral Trend Queen! ✨",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "xTVHM--qYa4",
+   "reason": "미등록 채널",
+   "channel_id": "UCdY3f6JZgc42aBqZvo5zGSA",
+   "channel": "쥐각ㄴㄴ",
+   "source": "api",
+   "title": "카메라 가까이 오면 안유진 되는 매직 #ive #아이브",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "K1XI2p56YCM",
+   "reason": "미등록 채널",
+   "channel_id": "UCB3esX7Go9d-2xY70pJVMzA",
+   "channel": "KPOP IN PLACE",
+   "source": "api",
+   "title": "Late Night K-Pop Girl Group Mix ft. IVE, STAYC, RESCENE | NIGHTFLOW",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "xSJRo9rlhj4",
+   "reason": "미등록 채널",
+   "channel_id": "UC2DsNGuZRgo6Bh-3XcsFYdA",
+   "channel": "돌모아",
+   "source": "api",
+   "title": "이서가 참지 못한 이유",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "yRPlKR1siKo",
+   "reason": "미등록 채널",
+   "channel_id": "UCvwmF24IxoxOhmYOYHvDHXg",
+   "channel": "케이팝 쇼크",
+   "source": "api",
+   "title": "아이브 일본 강타 \"국립 경기장 뒤집어 버렸다\"",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "DlQtjm_anak",
+   "reason": "미등록 채널",
+   "channel_id": "UCPFOUkkCyWC9gBJ3fbJ9NuA",
+   "channel": "museeverse𝜗ৎ",
+   "source": "api",
+   "title": "Can you guess it? #kpop#IVE#Renegade#minigame#viral#fypシ゚#Shorts",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "K5p_Umu9r68",
+   "reason": "미등록 채널",
+   "channel_id": "UCaIyfOCzEAFeD-sW8sNQIJg",
+   "channel": "leeseo ♡",
+   "source": "api",
+   "title": "🤍 #LEESEO #이서 #IVE #아이브",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "A7oaD5DHrU8",
+   "reason": "미등록 채널",
+   "channel_id": "UCCUBw2ODFJkCH3UkH2gOATw",
+   "channel": "수율",
+   "source": "api",
+   "title": "다 이뤄질거야 : 미리 골라보는 2027년 새해 첫곡🍀 [가사/해석/lyrics/ENG]",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "fy4dxancbIg",
+   "reason": "미등록 채널",
+   "channel_id": "UCObdnc8VvRStMAxcOOtdIPQ",
+   "channel": "推しのカルテ【K-POPアイドル】",
+   "source": "api",
+   "title": "姉の卒業式でスカウト?IVE 6人の事務所入り秘話 #KPOP #推しのカルテ #アイドル #IVE #アイヴ",
+   "held_at": "2027-01-02T01:49:57Z"
+  },
+  {
+   "video_id": "Au1t4KLk1E8",
+   "reason": "미등록 채널",
+   "channel_id": "UCLi78Ai9C7zcPZIYs8Yzlug",
+   "channel": "James Martinez",
+   "source": "api",
+   "title": "#WONYOUNG #JANGWONYOUNG #IVE #장원영 #KPOP",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "HpTvIBluw1U",
+   "reason": "미등록 채널",
+   "channel_id": "UCAJHdXCGRvLsJ4HYmZRVv6w",
+   "channel": "베스티붐붐",
+   "source": "api",
+   "title": "IVE Wonyoung 'Looks Can Kill' 아이브 원영",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "cTzY-gHuo0Y",
+   "reason": "미등록 채널",
+   "channel_id": "UCI1-T_wExZS6OW7aSZ1KMkg",
+   "channel": "KPOPNEWS TH ข่าวเคป๊อป",
+   "source": "api",
+   "title": "Jang Won Young IVE ยืน 1 ตำแหน่ง  MC งานมหกรรมดนตรีปลายปี KBS 5 ปีซ้อน",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "P-ej0c0xBIs",
+   "reason": "미등록 채널",
+   "channel_id": "UCUA4UZgglo5XyYb4JqWgMZQ",
+   "channel": "BlinkBloom",
+   "source": "api",
+   "title": "I don't hate wonyoung but.. #wonyoung #liz #ive #trend #viral",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "uua3BqJizk8",
+   "reason": "미등록 채널",
+   "channel_id": "UCj_eADPL-uAvIhC_M_AlREQ",
+   "channel": "여돌핀",
+   "source": "api",
+   "title": "카리나가 살빼지않는 이유  #아이브 #원영 #카리나 #에스파 #윈터 #안유진 #닝닝 #지젤",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "PfdA_kKCrqc",
+   "reason": "미등록 채널",
+   "channel_id": "UC8d-6demkVnx9AuUUdP-_5A",
+   "channel": "追星巨有料",
+   "source": "api",
+   "title": "ive为了观赏性减少跳舞力度，也就只有她们敢这样做了#ive#张元英",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "3TDkEEz7_tA",
+   "reason": "미등록 채널",
+   "channel_id": "UCRAbJDWeFpkBubElEgVBazQ",
+   "channel": "MOJORI",
+   "source": "api",
+   "title": "IVE – REBEL HEART | Can You Spot All Six Before the Line Forms? #IVE #아이브 #Shorts",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "bNIfwyoxyJY",
+   "reason": "미등록 채널",
+   "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
+   "channel": "포텐케이팝",
+   "source": "api",
+   "title": "무대만 서면 행복이 얼굴에 다 보이는 안유진 #ive",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "mkG29x65Fj0",
+   "reason": "미등록 채널",
+   "channel_id": "UCHJkQNYLIVE_nmCMv5GSYLA",
+   "channel": "STRAWCHEARRY",
+   "source": "api",
+   "title": "[AI COVER] IVE Sing 'You're Under Arrest' | by ILLIT (Color Coded Lyrics)",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "yAu1uJCrxXo",
+   "reason": "미등록 채널",
+   "channel_id": "UCJ-ryHJVJ4Lq18PAzgWhsTw",
+   "channel": "jelish",
+   "source": "api",
+   "title": "IVE (아이브) – 'Looks Can Kill' (Color Coded Lyrics)",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "gCqDLetV46Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCmwi9HffwTHDY-lpcYhGb5g",
+   "channel": "초아야쇼츠하자",
+   "source": "api",
+   "title": "장원영보다 스타쉽이 더 럭키비키였던 이유 #장원영 #아이브 #IVE #shorts",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "9XZ07N-82Xw",
+   "reason": "미등록 채널",
+   "channel_id": "UCqSurB6o_iOMSxKyTuYlfuw",
+   "channel": "K-キリ",
+   "source": "api",
+   "title": "お尻で大盛り上がりのIVEユジン＆イソｗｗ",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "vW8_nkZVl0I",
+   "reason": "미등록 채널",
+   "channel_id": "UCojsB4r7QbZjFqUC-QSiQvg",
+   "channel": "TJ댄스스튜디오 (TJ멀티핏)",
+   "source": "api",
+   "title": "IVE - LOOKS CAN KILL | KPOP DANCE  ClASS | TJ DANCE STUDIO KOREA",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "x2kciS96_4g",
+   "reason": "미등록 채널",
+   "channel_id": "UCzZNkOR_m8MyFUbd5g8YABA",
+   "channel": "07이현서",
+   "source": "api",
+   "title": "🐯❤️ Renegade DANCE PRACTICE 아이브 이서 IVE LEESEO #IVE #LEESEO #アイヴ #イソ #아이브 #이서 #SHORTS",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "ZQl3s0qK9Jo",
+   "reason": "미등록 채널",
+   "channel_id": "UCrnMNYEc5Qs7bKOYST24E4Q",
+   "channel": "Sumin",
+   "source": "api",
+   "title": "IVE 'BLACKHOLE' Color Coded Lyrics (아이브 BLACKHOLE) made by mysumin_n",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "4MX076F8f2s",
+   "reason": "미등록 채널",
+   "channel_id": "UCMwVueBfTYBcdcLvuXC3LtA",
+   "channel": "captivatedancecrew",
+   "source": "api",
+   "title": "[KPOP IN PUBLIC] IVE 아이브 'BANG BANG' | Dance Cover by Captivate from Australia",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "S8tQ1wq9rqY",
+   "reason": "미등록 채널",
+   "channel_id": "UC8pBGS6ccfyhTfHRnN6TTKg",
+   "channel": "𐙚˚࿔ nabii⁴ 𝜗𝜚˚",
+   "source": "api",
+   "title": "yall really be doing anything to spread hate on her #wonyoung #ive #shorts",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "BIXd1G0lQpA",
+   "reason": "미등록 채널",
+   "channel_id": "UCCpnjcHPIWbi_PSkUx6FmbQ",
+   "channel": "Kereal",
+   "source": "api",
+   "title": "Watch IVE’s An Yujin go from Baddie to REBEL HEART 🥹 #IVE #ANYUJIN",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "JcON-Tf_ef0",
+   "reason": "미등록 채널",
+   "channel_id": "UChxNud_N3yX523kPKnGXhVg",
+   "channel": "올",
+   "source": "api",
+   "title": "26 1213 IVE Looks Can Kill MUSICBANK GLOBAL FESTIVAL in JAPAN",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "VMY6VkISXyA",
+   "reason": "미등록 채널",
+   "channel_id": "UCjBIzSrq2ZJbYrx6aNCtYoQ",
+   "channel": "м. ίѕιѕ☆",
+   "source": "api",
+   "title": "dsclo a demora ! | #kpop #amo #viral #naofloppa #fy #ive #illit #skz #cortis #lngshot",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "cSpYCTixkgM",
+   "reason": "미등록 채널",
+   "channel_id": "UCLXtYghqfE2W0GcdP-mJn4w",
+   "channel": "aeri kpop!",
+   "source": "api",
+   "title": "Estas son las clases que deben tomar los idols 🤓☝🏻 #ive #seventeen #itzy #straykids",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "DEdt6oxqJlI",
+   "reason": "미등록 채널",
+   "channel_id": "UCECJgmRHzEPSpVIEGacSYzQ",
+   "channel": "Lizsak",
+   "source": "api",
+   "title": "Liz evolution trhu ive’s eras #kpop #ive #liz #lizive #lookscankill @IVEstarship",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "4wdGsvTB3sA",
+   "reason": "미등록 채널",
+   "channel_id": "UCZCvgz3S1Yu204PNFaMIv2A",
+   "channel": "Idol Pop Drops",
+   "source": "api",
+   "title": "Yujin e Liz no concerto do IVE: o momento mais fofo e engraçado do palco ✨#ive #kpop",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "QV8QRi8qWDU",
+   "reason": "미등록 채널",
+   "channel_id": "UCUySiIXwM__1ky2tFyZmK6Q",
+   "channel": "Manami Hanako",
+   "source": "api",
+   "title": "{VOSTFR} IVE (아이브) - 'Girls Girls Girls' (Color Coded Lyrics Français/Rom/Han/가사)",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "kzbF9Z2fVHo",
+   "reason": "미등록 채널",
+   "channel_id": "UCUySiIXwM__1ky2tFyZmK6Q",
+   "channel": "Manami Hanako",
+   "source": "api",
+   "title": "{VOSTFR} IVE (아이브) - 'SNAKESKIN' (Color Coded Lyrics Français/Rom/Han/가사)",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "3RupIEXh2YE",
+   "reason": "미등록 채널",
+   "channel_id": "UCf9YpenmQGEkvFozYTK4OxQ",
+   "channel": "Domain Korea",
+   "source": "api",
+   "title": "Selain Cantik Alami, Rahasia Wonyoung IVE Adalah Ini #kpop #shorts",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "Ts0db-eltYU",
+   "reason": "미등록 채널",
+   "channel_id": "UCxByKXW11e01xmoFdkn-8yw",
+   "channel": "𝓒herry ᯓ 🥂",
+   "source": "api",
+   "title": "#IROHA & #IVE | AMEI MTO KKKKKKKK #fyyuyyy #kpop #deustemumapalavrapravoce #caminhoparaumavidamelhor",
+   "held_at": "2027-01-02T01:49:58Z"
+  },
+  {
+   "video_id": "JBiiEE0HSrQ",
+   "reason": "미등록 채널",
+   "channel_id": "UC8SKYzF--vjqBEwBVRtVwlw",
+   "channel": "𝓟𝓸𝓹𝔀𝓸𝓷𝔂",
+   "source": "api",
+   "title": "#noflop (( la amo Dios #kpop #ive",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "CEkwjR8W4vU",
+   "reason": "미등록 채널",
+   "channel_id": "UCa_ZvignH3RYnAviojiIh2g",
+   "channel": "kpop.mp4",
+   "source": "api",
+   "title": "아이브 장원영 'Looks Can Kill' 직캠 | MMA 261115",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "lu58VdpXhwY",
+   "reason": "미등록 채널",
+   "channel_id": "UC89Bs9BzOFMaVQkaFJXKU9A",
+   "channel": "c0smix",
+   "source": "api",
+   "title": "abt yuki! @IVEstarship #unflopme #kpopfyp #fyp #viral #ive #stanus #aboutme",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "4djQWZoeTmo",
+   "reason": "미등록 채널",
+   "channel_id": "UCPrir_7QWhSB51mGx9lVCcA",
+   "channel": "Jacobe",
+   "source": "api",
+   "title": "kpop groups that became more popular after changing their concept #kiiikiii #itzy #nmixx #kpop #girl",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "Ilsh_2fyYFE",
+   "reason": "미등록 채널",
+   "channel_id": "UCMxnZXbqChJMQ23QGBIRu-Q",
+   "channel": "amo a Wony!💗🪽",
+   "source": "api",
+   "title": "#wonyoungism #yosoydelos7mil #ㅇyㅇ #illit #twice #cutecore #kpop ##ive #wonyoungqueen",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "zgpxrEMdPnc",
+   "reason": "미등록 채널",
+   "channel_id": "UCVRJGSWRE6FAsbSBF_BFDrA",
+   "channel": "Maria 💕",
+   "source": "api",
+   "title": "MOTHER YUNJIN #kpop #ive #lesserafim #girlset #illit #ktuber #foryou #viral #popular #dontflop #fyp",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "ep_d7d78r3s",
+   "reason": "미등록 채널",
+   "channel_id": "UCPb5iZG2J61hYZeHruZ4ZPw",
+   "channel": "Karla Scott",
+   "source": "api",
+   "title": "Tertulia con Ive Cortés | Ep -112",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "OhrJQmNqSX8",
+   "reason": "미등록 채널",
+   "channel_id": "UCM745NXMtgzs7xmgQ09QIoQ",
+   "channel": "AERViANCE Music",
+   "source": "api",
+   "title": "THE SQUAD (Feat. IVE) - Renegade I PUBG OST",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "CooFnqcvYCk",
+   "reason": "미등록 채널",
+   "channel_id": "UCiQFdTHNwkMMBwBk9d0vwpw",
+   "channel": "04김지원",
+   "source": "api",
+   "title": "🐱💙 Renegade DANCE PRACTICE 아이브 리즈 IVE LIZ #IVE #LIZ #アイヴ #リズ #리즈 #아이브 #SHORTS",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "FjuZRfuKvzM",
+   "reason": "fan-live",
+   "channel_id": "UCgVi7-jhY-zEd4b2H7W5j9w",
+   "channel": "KPOP NEWS 01",
+   "source": "api",
+   "title": "Idols reaction to Cortis, &TEAM, IVE, ITZY, xikers & Stray Kids at 2026 Music Bank Global Festival",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "WOA3syM-bws",
+   "reason": "미등록 채널",
+   "channel_id": "UCVpvSuwDbjzdROwC5xnuGRA",
+   "channel": "K pop Galaxy",
+   "source": "api",
+   "title": "IVE Leeseo, Wonyoung & Yujin are SO LETHAL in these vinyl outfits! 😍🔥 #IVE #LooksCanKill #Shorts",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "XDDmb60t5EQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCKm3QCOAk2iZFjRxlhkZ8jg",
+   "channel": "Aquly",
+   "source": "api",
+   "title": "261213 이서 - Looks Can Kill | 아이브(IVE) 4K Fancam 직캠 | MUSIC BANK GLOBAL FESTIVAL in JAPAN",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "rQtlv3dt224",
+   "reason": "미등록 채널",
+   "channel_id": "UCYDOFeKTXEpLowT4rrES8cw",
+   "channel": "콕집슈",
+   "source": "api",
+   "title": "아이브 안유진, 무대에선 대상인데 손만 신인이라고?ㅋㅋ",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "Lcxl0z1OxLQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCu4nyRBUI7Bg0LuCa4teSWw",
+   "channel": "bilive 빌리브",
+   "source": "api",
+   "title": "Why IVE Wonyoung showers for 1 hour #bodycare #kbeauty",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "FIEdJyT9z8c",
+   "reason": "미등록 채널",
+   "channel_id": "UCf58QlgjyKVml-E9xSdQAlQ",
+   "channel": "kpopjuseyo",
+   "source": "api",
+   "title": "Soobin taking off his in-ears to hear better makes so much sense 😭 Lily's live vocals are no joke",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "Vs1wLjTp43M",
+   "reason": "미등록 채널",
+   "channel_id": "UCCxWM0yHRKbzUTkfGCmPPNA",
+   "channel": "Peuu_npaint",
+   "source": "api",
+   "title": "IVE (아이브) 'Accendio' (Color Coded Lyrics)",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "WlHSoTDrIYY",
+   "reason": "미등록 채널",
+   "channel_id": "UCAHCEulWhecSFvdAvUqMiCg",
+   "channel": "dearphari",
+   "source": "api",
+   "title": "IVE (아이브) 'Looks Can Kill' Color Coded Lyrics + Romanized Korean",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "2HT3bZIkF5I",
+   "reason": "미등록 채널",
+   "channel_id": "UCWWQ-t0WGQ97Wc32oiCuwGA",
+   "channel": "ROSIE LIGHT!:)",
+   "source": "api",
+   "title": "I forget to add @cyanalex1 🙄#wonyoung #haters #ive #wonyoungeatingstwarberry #kpop",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "Zh5_MXFWA28",
+   "reason": "미등록 채널",
+   "channel_id": "UCAevZ0sAT5qoo_dpl4Lu-bQ",
+   "channel": "ChaeCam",
+   "source": "api",
+   "title": "261213 아이브 장원영 직캠 'Looks Can Kill' (IVE WONYOUNG FanCam) @MUSIC BANK GLOBAL FESTIVAL",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "4j_wt5eXfqg",
+   "reason": "미등록 채널",
+   "channel_id": "UCocqcv-kLavZZVW756zoZbw",
+   "channel": "Wonieeflyy୨ৎ",
+   "source": "api",
+   "title": "jaja.. #illit #kpop #kpop #twice #blackpink #katseye #newjeans #ive #nnflopa #edit #fypシ #memes #fy",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "ADqR8pxzQlc",
+   "reason": "미등록 채널",
+   "channel_id": "UC3YQSlWqzweMXSt4DrNneVg",
+   "channel": "Alexhlb",
+   "source": "api",
+   "title": "261213 아이브 가을 직캠 'Looks Can Kill' (IVE GAEUL FanCam) @MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "5prnmfq_sUA",
+   "reason": "미등록 채널",
+   "channel_id": "UCJfaN6piIjecN27Qpvm9pjQ",
+   "channel": "eliciaaaa_erviennn",
+   "source": "api",
+   "title": "donee yapp nextt siapaa max 1 WAJIB SUBS #trending #ive #fypシ #kpop #wongyoung",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "C5oR5LVgr6Q",
+   "reason": "미등록 채널",
+   "channel_id": "UC4J4C5Jvi3XWek4b9ViFG5Q",
+   "channel": "Wonyoung Society",
+   "source": "api",
+   "title": "261214 IVE JANG WONYOUNG ‘STUCK IN YOUR HEAD’ at MUSIC BANK GLOBAL FESTIVAL 2026 in JAPAN 🇯🇵 ♡",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "T4ZfBdd7wKA",
+   "reason": "미등록 채널",
+   "channel_id": "UC_xvoM3ZSlPCd0m3aIn7iEA",
+   "channel": "@ℙ𝕚𝕟𝕜𝕋𝕒𝕟_𝕍𝕖𝕣𝕤𝕖",
+   "source": "api",
+   "title": "May I know who made this masterpiece...💅🏻 #babymonster #ive #drip #lookscankill #kpop",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "ovqXERENoRc",
+   "reason": "미등록 채널",
+   "channel_id": "UCUxAHtHVrpuIvPuBvscWtBw",
+   "channel": "𝐙𝐘𝐗",
+   "source": "api",
+   "title": "this doll! #ive #wonyoung #wonyoungive #musicbankfestival #wonyiveeu",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "v1gKlV-AowY",
+   "reason": "미등록 채널",
+   "channel_id": "UCAevZ0sAT5qoo_dpl4Lu-bQ",
+   "channel": "ChaeCam",
+   "source": "api",
+   "title": "261213 아이브 리즈 직캠 'Looks Can Kill' (IVE LIZ FanCam) @MUSIC BANK GLOBAL FESTIVAL",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "v1mqaXCywwA",
+   "reason": "미등록 채널",
+   "channel_id": "UC2bglG-SJXPUtZduhbjiHFw",
+   "channel": "샤인템",
+   "source": "api",
+   "title": "리즈·안유진도 챙긴다고? 아이돌들의 특별한 시차 적응 루틴!",
+   "held_at": "2027-01-02T01:49:59Z"
+  },
+  {
+   "video_id": "5ACPHaNcQQg",
+   "reason": "미등록 채널",
+   "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
+   "channel": "포텐케이팝",
+   "source": "api",
+   "title": "음원에 넣어달라는 리즈의 녹음실 G5 고음 #ive",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "M_d6WtR9otg",
+   "reason": "미등록 채널",
+   "channel_id": "UCAevZ0sAT5qoo_dpl4Lu-bQ",
+   "channel": "ChaeCam",
+   "source": "api",
+   "title": "261213 아이브 안유진 직캠 'REBEL HEART' (IVE YUJIN FanCam) @MUSIC BANK GLOBAL FESTIVAL",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "MWy5CBx0u2I",
+   "reason": "미등록 채널",
+   "channel_id": "UCH1IxSyFnIfH4CJh7kJ0DNg",
+   "channel": "Visual K-POP-비주얼 케이팝",
+   "source": "api",
+   "title": "IVE (아이브) - \"Renegade\" | AI Dance Challenge ⚡ #ive #아이브  #renegade #pubg #배틀그라운드",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "q0fOzfInTvc",
+   "reason": "미등록 채널",
+   "channel_id": "UCAevZ0sAT5qoo_dpl4Lu-bQ",
+   "channel": "ChaeCam",
+   "source": "api",
+   "title": "261213 아이브 이서 직캠 'Looks Can Kill' (IVE LEESEO FanCam) @MUSIC BANK GLOBAL FESTIVAL",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "I1Incj8vzrI",
+   "reason": "미등록 채널",
+   "channel_id": "UC9t-0KDPiD0gij8dyz-TrXA",
+   "channel": "໒꒱ ‧seoulberry˚\n𐙚",
+   "source": "api",
+   "title": "you.dont.know.me #katseye #kpop #illit #ive #unchild",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "UkVsFhPXycY",
+   "reason": "미등록 채널",
+   "channel_id": "UCwFRtgHMvo4r7sHH2wQqS0w",
+   "channel": "픽소란",
+   "source": "api",
+   "title": "배우든 아이돌이든 만나기만 하면 웃겨버리는 유재석ㅋㅋ #핑계고 #아이브 #안유진 #카리나 #윈터",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "KnWW_JSuH-I",
+   "reason": "미등록 채널",
+   "channel_id": "UCemwbidSiJDdV7UoJ1d5MOQ",
+   "channel": "K-POP沼の住人",
+   "source": "api",
+   "title": "IVEのダンステンションで別物",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "ZqagEwXkM9U",
+   "reason": "미등록 채널",
+   "channel_id": "UCt0XBsOfZvseNV0xvBLr-sQ",
+   "channel": "livluvliv_",
+   "source": "api",
+   "title": "[AI COVER] Hearts2Hearts - 'Looks Can Kill' by IVE | Line Distribution",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "n5VPPEymDik",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "الام مقرره ما تطلع معه🤣 #kpop #ايقنت #shortvideo #اكسبلور #tailly #ive #bts #love #blackpink",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "z7MSpKF-EYY",
+   "reason": "미등록 채널",
+   "channel_id": "UC1G-XhB4lxHGZTIt5Fikf7A",
+   "channel": "이망인 reBirth : 이성인",
+   "source": "api",
+   "title": "IVE 아이브 입국길 261214 #아이브 #ive #안유진 #장원영 #가을 #레이 #리즈 #이서",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "ci8hfsrUmMM",
+   "reason": "미등록 채널",
+   "channel_id": "UCRIxatOmGy3Dzy8u4V44cdg",
+   "channel": "syncve",
+   "source": "api",
+   "title": "IVE - BLACKHOLE (Line Distribution with Color Coded Lyrics) REQUESTED",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "b6fvkdI_mYA",
+   "reason": "미등록 채널",
+   "channel_id": "UCkPp7PMd1sOcsJCq8_3-1fw",
+   "channel": "뉴스엔·Newsen",
+   "source": "api",
+   "title": "아이브, 김포국제공항 입국✈️IVE GMp Airport Arrival 2026.12.14 Newsen",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "xfmCT-vWPGk",
+   "reason": "fan-title-unproven",
+   "channel_id": "UC9rrq-HDlr2gXXsa5ZTM6Ww",
+   "channel": "tetora",
+   "source": "api",
+   "title": "[8K] 261213 RESCENE 리센느 'With' + 'Pretty Girl' Full Cam | MUSIC BANK GLOBAL FESTIVAL",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "WU5HrkfNlk0",
+   "reason": "미등록 채널",
+   "channel_id": "UCcJxqUvHMGn2RBMJ-ULGQLg",
+   "channel": "yeppeunmirae",
+   "source": "api",
+   "title": "ive, aespa, and lesserafim getting humbled by KIDS",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "PCEar82P2i4",
+   "reason": "미등록 채널",
+   "channel_id": "UCkHjnImkuZAtOIPSmVTbexg",
+   "channel": "stellardistribution",
+   "source": "api",
+   "title": "IVE - NEXT PAGE || LINE DISTRIBUTION || stellar_lds",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "TrJ6Hf8_U6U",
+   "reason": "미등록 채널",
+   "channel_id": "UC2NsZf39XC1outc4fuXnSxg",
+   "channel": "덕통사고k 전문채널",
+   "source": "api",
+   "title": "아이브 키키 kpop 걸즈뉴스#kpop #girlgroup #IVE #KiiiKiii #JISOO #NewJeans #남규리 #fyp",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "DQz4CNSk6xo",
+   "reason": "미등록 채널",
+   "channel_id": "UCpAiVn6lHzYQwaEbwGUNqAA",
+   "channel": "포텐케이팝",
+   "source": "api",
+   "title": "원영이 뮤직 큐 외치자 코르티스 춤 풀로 춘 김재원 #ive",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "3pmIhe5DicM",
+   "reason": "미등록 채널",
+   "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+   "channel": "도레미미",
+   "source": "api",
+   "title": "안무 실수에 대처하는 유진의 센스 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "YRGqzAwkDDM",
+   "reason": "미등록 채널",
+   "channel_id": "UCDTLrIVohdaVeuMR_c0gE7g",
+   "channel": "swvent_official",
+   "source": "api",
+   "title": "LOVE DIVE - IVE [SUPERMOON DEBUT]",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "N1WEbYHqVOU",
+   "reason": "미등록 채널",
+   "channel_id": "UCBFcDfAwKm-HNNdfj4Ytd3w",
+   "channel": "Nocturne Kpop",
+   "source": "api",
+   "title": "[K-POP IN PUBLIC | ONE TAKE] FIFTH HARMONY - ‘That's My Girl’ IVE (아이브) COVER〈Nocturne〉",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "ayVkvO-ZcDg",
+   "reason": "미등록 채널",
+   "channel_id": "UCB3bMgUvtNtbdIUYXgUGCuQ",
+   "channel": "아이브 복습반",
+   "source": "api",
+   "title": "아이브(IVE) ‘ATTITUDE’ | 4K Stage Mix (교차편집)",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "pYNtBjNqTpU",
+   "reason": "미등록 채널",
+   "channel_id": "UCQYK3rKs4CvRrfEtIHqJq3g",
+   "channel": "또케이팝",
+   "source": "api",
+   "title": "아이브 직캠 조회수 1등은?",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "oRKxSBe66HQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCfXyN-0HvAYeW11d9f11ibQ",
+   "channel": "Yum Kpop",
+   "source": "api",
+   "title": "IVE Took 'BANG BANG' to Karaoke… With Spoons for Mics?! 🎤🥄",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "52y7E76ehcg",
+   "reason": "미등록 채널",
+   "channel_id": "UCpumDV55_fUe14Obzez6PYg",
+   "channel": "coldnadongie",
+   "source": "api",
+   "title": "4K60 261213 IVE 아이브 XOXZ Fancam 직캠 @ 2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "GjcqHHKrxlo",
+   "reason": "미등록 채널",
+   "channel_id": "UCpumDV55_fUe14Obzez6PYg",
+   "channel": "coldnadongie",
+   "source": "api",
+   "title": "4K60 261213 IVE 아이브 BANG BANG Fancam 직캠 @ 2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "c-yjkuN1fp4",
+   "reason": "미등록 채널",
+   "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+   "channel": "도레미미",
+   "source": "api",
+   "title": "음원보다 좋다는 아이브 녹음실 라이브 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "7gWYnjt2LBc",
+   "reason": "미등록 채널",
+   "channel_id": "UCjlXdgBK4BuzAZydAW2Jfqg",
+   "channel": "blueberry pie",
+   "source": "api",
+   "title": "after like - IVE #kpop #kpopdance #dance #dancecover #ive #targetaudience",
+   "held_at": "2027-01-02T01:50:00Z"
+  },
+  {
+   "video_id": "pe3DMzTndw8",
+   "reason": "미등록 채널",
+   "channel_id": "UCjVtuyjtulnFF6t_1CYXX1w",
+   "channel": "Kpop Vibe Radio",
+   "source": "api",
+   "title": "Cuando k-pop idols son llamados vergonzosos #kpop #shorts #ive #katseye",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "XD_cL0ndDJ8",
+   "reason": "미등록 채널",
+   "channel_id": "UCf8BeWJdH49il8tHde6swmA",
+   "channel": "TigressX",
+   "source": "api",
+   "title": "LOOKS CAN K*LL - IVE DANCE BEAT SABER VR Kpop Songs Mixed Reality Meta Quest 3",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "gFFdw_g-gM4",
+   "reason": "미등록 채널",
+   "channel_id": "UC89Bs9BzOFMaVQkaFJXKU9A",
+   "channel": "c0smix",
+   "source": "api",
+   "title": "yuwon! @IVEstarship  #kpopfyp #fyp #vpop #ive #viral #stanus #cosmix",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "_rJ-2PbVc-c",
+   "reason": "미등록 채널",
+   "channel_id": "UCMiJhpPm9wktxcacDgH2CvA",
+   "channel": "Yoonchip&Moka_biased ꪮৎ.",
+   "source": "api",
+   "title": "Lethal trend (no hate) #trending #katseye #yoonchae #ive #lookscankill",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "N_8rsLET_-Q",
+   "reason": "미등록 채널",
+   "channel_id": "UCFu4BImCpAZXDrNnnkb5Bjg",
+   "channel": "The Daily IVE",
+   "source": "api",
+   "title": "Daily IVE: Wonyoung's Two Jobs in One Tokyo Night #IVE #DIVE",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "F7YBbWJ5itk",
+   "reason": "미등록 채널",
+   "channel_id": "UCnMfuBS9Ec3ZLnLlHluTmzw",
+   "channel": "아이돌모음zip",
+   "source": "api",
+   "title": "너무 커버린 아이브 장원영",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "aAuEgw6OrXM",
+   "reason": "미등록 채널",
+   "channel_id": "UC6_k6I_WDQTRatg7emsItYQ",
+   "channel": "deb smikle",
+   "source": "api",
+   "title": "i sent a quiz to all the boys ive loved…",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "6tJkeNJPusU",
+   "reason": "미등록 채널",
+   "channel_id": "UCa4BGN_3s2xW3rci_v6Nphw",
+   "channel": "💜BTS ARMY💜",
+   "source": "api",
+   "title": "راحت الكاريزما بثواني🤭 #kpop #ايقنت #shortvideo #اكسبلور #tailly #ive #bts #love",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "vtXvHD4nEMs",
+   "reason": "미등록 채널",
+   "channel_id": "UCljtoaAkGSBaPRzKdQ2lhvg",
+   "channel": "gillit_enha ִֶָ🪽་",
+   "source": "api",
+   "title": "*peak caption* ll #wongyoung #ive #lookscankill #rating #viral ll @IVEstarship",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "sfXRLhMw5-g",
+   "reason": "미등록 채널",
+   "channel_id": "UCPXPdY6WIqrTArgtWAzXv2Q",
+   "channel": "𓂃 ࣪˖ ִֶָ𐀔",
+   "source": "api",
+   "title": "IVE-Looks Can Kill (Colour Coded Lyrics)",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "9pNn243rgkw",
+   "reason": "미등록 채널",
+   "channel_id": "UCyYZZuV7aO-4p9MdSRj5Swg",
+   "channel": "Albert Nazz",
+   "source": "api",
+   "title": "ive without makeup 😍 #ive #gaeul #wonyoung #yujin #leeseo #아이브 #nomakeup #bangbang #lookscankill",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "Q-wClbhdxmU",
+   "reason": "미등록 채널",
+   "channel_id": "UC79gQE8_kd3kq3vz1oV_5yg",
+   "channel": "BLUE LABEL",
+   "source": "api",
+   "title": "IVE 아이브 Fancam 직캠 | MUSIC BANK GLOBAL FESTIVAL IN TOKYO 2026",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "O1eAj8OaAM8",
+   "reason": "미등록 채널",
+   "channel_id": "UCQ3pjb1GLyN_vZveP0EHSJg",
+   "channel": "minjicolate",
+   "source": "api",
+   "title": "IVE (아이브) REI Fancam \"Looks Can Kill\"",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "AbQlSMtvGek",
+   "reason": "미등록 채널",
+   "channel_id": "UCrnMNYEc5Qs7bKOYST24E4Q",
+   "channel": "Sumin",
+   "source": "api",
+   "title": "IVE 'HOT COFFEE' Color Coded Lyrics (아이브 HOT COFFEE) made by mysumin_n",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "Crcpwu-w488",
+   "reason": "미등록 채널",
+   "channel_id": "UCIHCBn659_uiViK6fxMHLMA",
+   "channel": "세상너",
+   "source": "api",
+   "title": "[아이브] 저는 가방을 안 가져갔어요 #아이브 #ive #kpop #kpopidol",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "PfLGzy6ZOY0",
+   "reason": "미등록 채널",
+   "channel_id": "UCUxAHtHVrpuIvPuBvscWtBw",
+   "channel": "𝐙𝐘𝐗",
+   "source": "api",
+   "title": "#WONYOUNG #JANGWONYOUNG #IVE #장원영 #KPOP",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "rDJnEqqs9dE",
+   "reason": "미등록 채널",
+   "channel_id": "UCzwdEt86jNrapx0xQns5GYQ",
+   "channel": "Pink Dose Daily",
+   "source": "api",
+   "title": "261213 Cortis Ive Straykids Lesserafim & more ending interact at Music Bank Global in Japan",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "kkQEqK4jHvg",
+   "reason": "미등록 채널",
+   "channel_id": "UC_I0ekFV0UAX6fEA5QYg9Kw",
+   "channel": "POOH",
+   "source": "api",
+   "title": "261213 IVE(아이브) - REBEL HEART @MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "OumBIvtDmz8",
+   "reason": "미등록 채널",
+   "channel_id": "UCzYl9FwndytWnUpd5j0wz1w",
+   "channel": "𝕶𝖎𝖒𝖑𝖎𝖘𝖆",
+   "source": "api",
+   "title": "wonyoung got plastic surgery? 😶 #ive #kpop #wonyoung #shorts #blackpink #katseye #illit",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "X7HJROhR13c",
+   "reason": "미등록 채널",
+   "channel_id": "UCPfpnNs_ygTg8q-vHTL4X2w",
+   "channel": "HIRO'S TV JAPAN",
+   "source": "api",
+   "title": "[TWICE] Who did better? \"Broken Piano\" Dance TWICE NaMiSaMo vs IVE / 誰が上手だった？",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "3MTmIEKNBls",
+   "reason": "미등록 채널",
+   "channel_id": "UCN2btxvPZ2kmXgHeZctmoLw",
+   "channel": "AN YUJIN VIDEOS",
+   "source": "api",
+   "title": "Yujin performing BangBang at Music Bank Global Festival Japan #IVE #YUJIN #ANYUJIN #안유진 #아이브 #SHORTS",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "vxxn8knyBEk",
+   "reason": "미등록 채널",
+   "channel_id": "UC_uZyLGaKKvhZtaGkJ64bVQ",
+   "channel": "まーくん IVE🐥ニュジ🐰チャンネル",
+   "source": "api",
+   "title": "スタッフからも愛されてるのわかるIVE♡REI",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "0n-nh99T6JE",
+   "reason": "미등록 채널",
+   "channel_id": "UCqSao2TlxVhS8B-9yyN-3Cg",
+   "channel": "상황극맛집",
+   "source": "api",
+   "title": "더빙 게임 아이브 개초딩 버전 IVE 'I AM' 달콤레나×김뿡×너불×타비×김진우×채현찌  #달콤레나",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "K_9STT2KAio",
+   "reason": "미등록 채널",
+   "channel_id": "UCcdPZdl2AtNu5J74c-IOn-Q",
+   "channel": "Mins",
+   "source": "api",
+   "title": "IVE 아이브 - 해야 HEYA (NU METAL MIDI Cover)",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "0be9vuNQq10",
+   "reason": "미등록 채널",
+   "channel_id": "UCf032sryGsPfJlUFm1DnPNw",
+   "channel": "peachie mochi",
+   "source": "api",
+   "title": "IDOLS Grocery Shopping at Erewhon, Target, Walmart, Kmart... (IVE, Hearts2Hearts, Hanni...) I Review",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "irezytT2Xjo",
+   "reason": "미등록 채널",
+   "channel_id": "UCpPojBMbXL_Hm1XfvcTDsSQ",
+   "channel": "delilxx",
+   "source": "api",
+   "title": "I was bored.. || #kpop #ive #ivewonyoung #iverei #ivegaeul #iveleeseo #iveyujin #iveliz #iveedit",
+   "held_at": "2027-01-02T01:50:01Z"
+  },
+  {
+   "video_id": "y7O2QDMySu8",
+   "reason": "미등록 채널",
+   "channel_id": "UCyP3oW7kOUA6z16M7iPH1Cw",
+   "channel": "BND STUDIO 비앤디스튜디오",
+   "source": "api",
+   "title": "IVE 아이브 - ‘Looks Can Kill’ BND 오디션반 단체",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "OzWXQKhUVy4",
+   "reason": "미등록 채널",
+   "channel_id": "UCdehV36HbtG-wnbj0bXaA1Q",
+   "channel": "NAYTRL",
+   "source": "api",
+   "title": "[KPOP IN PUBLIC] IVE(아이브)- ‘Looks Can Kill’ Dance Cover by NAYTRL from Taiwan @IVEstarship",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "4cHLqSaJpdI",
+   "reason": "미등록 채널",
+   "channel_id": "UCJ9V30jVM-rtFJ6XE6SZOdg",
+   "channel": "아이브월드",
+   "source": "api",
+   "title": "[아이브] 아이돌이 배그 시참을 하면 생기는 일",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "xThJFTrr7LQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCrhy4BrVLwqDmTBsihYY9ZA",
+   "channel": "최애피셜",
+   "source": "api",
+   "title": "안으면 지는 게임에서 버티던 철벽 언니ㅋㅋ #아이브 #IVE #이서 #123IVE",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "bxc0Y-k4prc",
+   "reason": "미등록 채널",
+   "channel_id": "UCW6xPAJe1QKmxKVhv463y1A",
+   "channel": "engene and ever",
+   "source": "api",
+   "title": "IVE 'Attitude' Lyrics (Color Coded Lyrics)",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "8VIF9ycjBx0",
+   "reason": "미등록 채널",
+   "channel_id": "UCPZcnMzcVi_wSieyCyhFm5w",
+   "channel": "verve motion",
+   "source": "api",
+   "title": "This IVE track just keeps getting better the more you listen to it! 🥹 #kitsch #ive #kpop #dance",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "Hrl6H7wIBKI",
+   "reason": "미등록 채널",
+   "channel_id": "UC4l1qXwpeH5Rr5kpBl-aCJA",
+   "channel": "𐙚星月追星記ᥫᩣ",
+   "source": "api",
+   "title": "wonyoung依舊那麼的美💗#wonyoung #ive",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "Xo_zOBDI5N4",
+   "reason": "미등록 채널",
+   "channel_id": "UC-tPRZOAKkaUL0X2fEyrp9A",
+   "channel": "kpopmap",
+   "source": "api",
+   "title": "IVE Named to Billboard Best K-Pop Albums 2026",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "UFgiwfrb4hk",
+   "reason": "미등록 채널",
+   "channel_id": "UCVNWh7kppM_-tci9Hb76Qhw",
+   "channel": "なるホドK-POP",
+   "source": "api",
+   "title": "IVEリズの意外なゲームスキル",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "SCSXHYXegRs",
+   "reason": "미등록 채널",
+   "channel_id": "UCP4DdFFDU4eWofat8YflPSw",
+   "channel": "スカッと横丁",
+   "source": "api",
+   "title": "[아이브] 배그 매일 하는 리즈 결국 배그 모델 됨 ㅋㅋ #아이브 #ive #리즈",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "w46lDLMG29A",
+   "reason": "미등록 채널",
+   "channel_id": "UCGEo6CfkLD37i0frj_Sa4cQ",
+   "channel": "Seoul Wave Daily",
+   "source": "api",
+   "title": "IVE REVIVE+ Named on Billboard's Best K-Pop Albums of 2026 | Seoul Wave Daily #Shorts",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "1RYLRFzRKFQ",
+   "reason": "미등록 채널",
+   "channel_id": "UCrnMNYEc5Qs7bKOYST24E4Q",
+   "channel": "Sumin",
+   "source": "api",
+   "title": "IVE 'STUCK IN YOUR HEAD' Color Coded Lyrics (아이브 STUCK IN YOUR HEAD) made by mysumin_n",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "0vEwgdfzuzg",
+   "reason": "미등록 채널",
+   "channel_id": "UCPCcfrlZBvtas5rQLlHEx0Q",
+   "channel": "아이소",
+   "source": "api",
+   "title": "터키 팬들이 화가나버린 이유 (아이브)",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "eQ0XS_wFe7o",
+   "reason": "미등록 채널",
+   "channel_id": "UCiQFdTHNwkMMBwBk9d0vwpw",
+   "channel": "04김지원",
+   "source": "api",
+   "title": "𝐕𝐀𝐋𝐄𝐍𝐓𝐈𝐍𝐎 아이브 리즈 IVE LIZ #IVE #LIZ #アイヴ #リズ #리즈 #아이브",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "znHXWkOH8sM",
+   "reason": "미등록 채널",
+   "channel_id": "UCo4jExNYjLI4kgksTk48Mxw",
+   "channel": "DuminOut Reacts",
+   "source": "api",
+   "title": "Who Told IVE To Go This Hard?! IVE - PUBG UNITED 2026 Full Performance | REACTION",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "anTsd9KEpZI",
+   "reason": "미등록 채널",
+   "channel_id": "UCNz7iJZpDq0gF9eATH5WIQA",
+   "channel": "♡laleczka",
+   "source": "api",
+   "title": "Anything to call her a mean girl😭 #kpop #ive #dive #fyp #foryou #new #trending #edit #wonyoung #my",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "Qg9-WjduysQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCIOhii4nM9QNS3PGTYk8u0Q",
+   "channel": "케이돌프리즘 K-idol Prism",
+   "source": "api",
+   "title": "성 붙여 부르자 눈빛 돌변한 유진 #ive",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "HyKBbBDPtrQ",
+   "reason": "미등록 채널",
+   "channel_id": "UC7FgXSb-D0byDjXKiMOlatQ",
+   "channel": "도레미미",
+   "source": "api",
+   "title": "원영이의 오해로 더 재밌어진 방송사고 #IVE #아이브 #장원영 #안유진 #리즈 #레이 #이서 #가을 #방송사고",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "c4hZr4aLhOc",
+   "reason": "미등록 채널",
+   "channel_id": "UCyWI2Kiig_kakvrNnn94vRA",
+   "channel": "Nhyi",
+   "source": "api",
+   "title": "Ranking Rei from IVE’s “Looks Can Kill” outfits",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "HiDFTvobdq8",
+   "reason": "미등록 채널",
+   "channel_id": "UCJt5EnRYtjIsQzVv6g_-vEA",
+   "channel": "𝒵en 𝐑ina",
+   "source": "api",
+   "title": "Looks Can Kill - IVE (Colour Coded Lyrics) || created by @ZenRinaLyrics",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "7shbpV-O7VE",
+   "reason": "미등록 채널",
+   "channel_id": "UCr0_RqNFt-ZpGUSJuemWVZg",
+   "channel": "Akainote",
+   "source": "api",
+   "title": "IVE - Kitsch | Dance Cover #akainote",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "i9QQV-tNdOE",
+   "reason": "미등록 채널",
+   "channel_id": "UCv5Leyj94dBioFpbxHArGSQ",
+   "channel": "#Sławek #Shaman #333 Angel + This is me Melodii",
+   "source": "api",
+   "title": "IVE PL 아이브 ‘XOXZ’ MV",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "PQoip_jwOrg",
+   "reason": "미등록 채널",
+   "channel_id": "UCECJgmRHzEPSpVIEGacSYzQ",
+   "channel": "Lizsak",
+   "source": "api",
+   "title": "Ive top 10 most viewed fancams (without facecam) #kpop #ive #lookscankill #wonyoung  #yujin",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "VvqJFGRKzi0",
+   "reason": "미등록 채널",
+   "channel_id": "UCFu4BImCpAZXDrNnnkb5Bjg",
+   "channel": "The Daily IVE",
+   "source": "api",
+   "title": "Daily IVE: Liz's Paris Night Had One More Stop #IVE #DIVE",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "tGXYvLDrXFI",
+   "reason": "미등록 채널",
+   "channel_id": "UCjRd0fwmahsae954iarsa3A",
+   "channel": "Wony",
+   "source": "api",
+   "title": "The iconic line 😭✨ #ive #wonyoung #rei #yujin #leeseo #gaeul #liz #eleven",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "RqlAyVbLoyI",
+   "reason": "미등록 채널",
+   "channel_id": "UCnJpOmejGG_ShXnzPfabdxw",
+   "channel": "Josh Bae",
+   "source": "api",
+   "title": "Why IVE Keeps Using This Rhythm",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "P6FhgFebjOY",
+   "reason": "미등록 채널",
+   "channel_id": "UCGRDbKmBRnGyW3Q2GeHGNmQ",
+   "channel": "my gllit",
+   "source": "api",
+   "title": "IVE レイのデビューから現在🤩",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "lhBRG3KXpv0",
+   "reason": "미등록 채널",
+   "channel_id": "UCzT2blr3Wyci5OMWzBkDrgg",
+   "channel": "𝘷𝖾𝘳𝘰𝘯𝗂𝖼𝖺 `",
+   "source": "api",
+   "title": "gitmeyin 😭  |  #ive #türkiye",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "8-TYBZUKaTM",
+   "reason": "미등록 채널",
+   "channel_id": "UCYxf14leEY0_7cZ1d8BtJ8A",
+   "channel": "埃利斯",
+   "source": "api",
+   "title": "ive konser vlog//#kpop #keşfet #ytbeniöneçıkar #ive #gacha #fyp #viral #edit #lyrics",
+   "held_at": "2027-01-02T01:50:02Z"
+  },
+  {
+   "video_id": "H62RUFebfNw",
+   "reason": "미등록 채널",
+   "channel_id": "UClMwyb2Wzj1ZfSaRtU0nBcw",
+   "channel": "SeouledOnK",
+   "source": "api",
+   "title": "IVE premiered a new song at a video game world final: \"Renegade\" live in Istanbul #IVE #PUBG #kpop",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "wUFvpVZCO4M",
+   "reason": "미등록 채널",
+   "channel_id": "UCGuZehllDGKVik2kNlWWmqQ",
+   "channel": "Melis",
+   "source": "api",
+   "title": "Ive konseri haul #marioomia #blackpink #unboxing #kpop #txt #newjeans #ive #wonyoung #dive #viral",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "u7I6QMHcY6E",
+   "reason": "미등록 채널",
+   "channel_id": "UCnTHX9tWbySpfT-RqNJEzHQ",
+   "channel": "`El1fyo",
+   "source": "api",
+   "title": "Seneye twice gelsin 🙌🏻 #ive #wonyoung #türkiye #pubg #keşfet",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "v2GXv8L_MRg",
+   "reason": "미등록 채널",
+   "channel_id": "UCD4fm_z85VTsCG3LatgJlCg",
+   "channel": "Snowflakes",
+   "source": "api",
+   "title": "Leeseo's iconic acting will never be forgotten by IVE #kpop #ive #shorts",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "Zi5y6PrErwM",
+   "reason": "미등록 채널",
+   "channel_id": "UCyBZJU22CQdBxY1jR3Ef-JQ",
+   "channel": "KinichsLyrics",
+   "source": "api",
+   "title": "IVE (아이브) 'Looks Can Kill' Lyrics (아이브 \"Looks Can Kill\" 가사) (Color Coded Lyrics)",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "6t7xGflkeTo",
+   "reason": "미등록 채널",
+   "channel_id": "UC1H2-u9VK7DcDum1B_UfRAA",
+   "channel": "Crackhead",
+   "source": "api",
+   "title": "Which AI give the Best Hair? (Wonyoung ver.) #ive #wonyoung #kpop #kpopedit",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "XeAY6y28hFM",
+   "reason": "미등록 채널",
+   "channel_id": "UC2AjjgRADTLIohnbY6P7fvA",
+   "channel": "Doğa Su Gönüllüleroğlu",
+   "source": "api",
+   "title": "IVE - LOVE DIVE LIVE AT ISTANBUL 11.12.2026",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "bp4ZN0232ho",
+   "reason": "미등록 채널",
+   "channel_id": "UC_s93UNrNrIMgxptBRbfQFA",
+   "channel": "Lyrics Vibes",
+   "source": "api",
+   "title": "Looks Can Kill - IVE  (Lyrics)",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "DIrod4f4JjA",
+   "reason": "미등록 채널",
+   "channel_id": "UCt0NnuX8uH35KqYSa39iCrw",
+   "channel": "raicore",
+   "source": "api",
+   "title": "IVE Members And Their Cutest Habits Part 2 #ive #kpop #trending #shorts",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "8zqQ6lO5qXc",
+   "reason": "미등록 채널",
+   "channel_id": "UC0EVNs-oPRWAzsEgf4LzjZw",
+   "channel": "I’m_Just_Luna",
+   "source": "api",
+   "title": "We’re so LETHAL✨ #trend #ive #kpop #gaeul #yujin #rei #wonyoung #liz #leeseo #shorts #viral #fyppppp",
+   "held_at": "2027-01-02T01:50:03Z"
+  },
+  {
+   "video_id": "nFFFpFqh19A",
+   "reason": "미등록 채널",
+   "channel_id": "UCEkAlvMJBP4jNpFXK_xww3A",
+   "channel": "Track Seven",
+   "source": "api",
+   "title": "An IVE song for first love | Cherish",
+   "held_at": "2027-01-02T01:50:03Z"
   }
  ],
- "count": 4899
+ "count": 5428
 }

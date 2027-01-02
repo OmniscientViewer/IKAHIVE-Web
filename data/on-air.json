@@ -1,190 +1,87 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-02T00:58:03Z",
- "checked": 1798851483451,
+ "generated_at": "2027-01-02T01:49:48Z",
+ "checked": 1798854588886,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "LrdZPB7cwUA": 1798851483.451281,
-  "uhdJF396M8w": 1798851483.451281
+  "tiUV1HNDKrc": 1798854564.6146684
  },
  "items": [
   {
    "kind": "youtube#video",
-   "etag": "Big_ZtJ-CnzEsSDj3LvMmvp0x9E",
-   "id": "LrdZPB7cwUA",
+   "etag": "XdgC4CdQDv3qYQTjuQmEbgT2E5A",
+   "id": "tiUV1HNDKrc",
    "snippet": {
-    "publishedAt": "2026-12-24T01:51:20Z",
-    "channelId": "UCqYw-CTd1dU2yGI71sEyqNw",
-    "title": "Dobol B TV Livestream: January 2, 2027",
-    "description": "#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe",
+    "publishedAt": "2026-12-19T13:21:53Z",
+    "channelId": "UCsVcseUYbYjldc-XgcsiEbg",
+    "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
+    "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn",
     "thumbnails": {
      "default": {
-      "url": "https://i.ytimg.com/vi/LrdZPB7cwUA/default.jpg?v=6b2c7a98",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/default.jpg?v=6b2684fa",
       "width": 120,
       "height": 90
      },
      "medium": {
-      "url": "https://i.ytimg.com/vi/LrdZPB7cwUA/mqdefault.jpg?v=6b2c7a98",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/mqdefault.jpg?v=6b2684fa",
       "width": 320,
       "height": 180
      },
      "high": {
-      "url": "https://i.ytimg.com/vi/LrdZPB7cwUA/hqdefault.jpg?v=6b2c7a98",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/hqdefault.jpg?v=6b2684fa",
       "width": 480,
       "height": 360
      },
      "standard": {
-      "url": "https://i.ytimg.com/vi/LrdZPB7cwUA/sddefault.jpg?v=6b2c7a98",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/sddefault.jpg?v=6b2684fa",
       "width": 640,
       "height": 480
      },
      "maxres": {
-      "url": "https://i.ytimg.com/vi/LrdZPB7cwUA/maxresdefault.jpg?v=6b2c7a98",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    "channelTitle": "GMA News",
-    "tags": [
-     "LIVE",
-     "News",
-     "Breaking News",
-     "GMA News",
-     "series: Dobol B Livestream",
-     "Dobol B TV live today",
-     "Dobol B TV livestream December 18 2026",
-     "DZBB News TV live today December 182026",
-     "DZBB live today December 18 2026",
-     "GMA News live today",
-     "Sara duterte Impeachment",
-     "gendermale",
-     "dzbb tv live today December 18",
-     "DZBB today",
-     "dobol b tv live",
-     "dzbb live today",
-     "dobol b tv live streaming",
-     "dzbb live",
-     "sara",
-     "PBBM",
-     "sara duterte impeachment",
-     "sara duterte",
-     "duterte",
-     "mugz zubiri",
-     "mark villar vote",
-     "pia cayetano"
-    ],
-    "categoryId": "25",
-    "liveBroadcastContent": "live",
-    "defaultLanguage": "en",
-    "localized": {
-     "title": "Dobol B TV Livestream: January 2, 2027",
-     "description": "#GMANews #SerbisyongTotoo #BreakingNews\n\nWatch the latest news stories from GMA Network's trusted news programs on the GMA Play app.\nDownload now on Google Play and App Store.\nAlso available on GMANetwork.com/GMAPlay and Android TVs!\n\nGMA Network promotes healthy debate and conversation online.  Any abusive language that does not facilitate productive discourse will be blocked from this post.\n\nFor more updates, visit this link: https://www.youtube.com/playlist?list=PLCpdvYcv59AjcPwb7dvUt3oCLasY96Dta\n\nFor live updates and highlights, click here: https://www.youtube.com/playlist?list=PLCpdvYcv59AiKdYH_GDSU7sBgfc7Cd1de \n\nBreaking news and stories from the Philippines and abroad:\nGMA News Portal: http://www.gmanews.tv\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: https://www.tiktok.com/@gmanews\nTwitter: http://www.twitter.com/gmanews\nInstagram: http://www.instagram.com/gmanews\n\nGMA Network Kapuso programs on GMA Pinoy TV: https://gmapinoytv.com/subscribe"
-    },
-    "defaultAudioLanguage": "en-US"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": false,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T21:24:20Z",
-    "scheduledStartTime": "2027-01-01T21:30:00Z",
-    "concurrentViewers": "7168",
-    "activeLiveChatId": "Cg0KC0xyZFpQQjdjd1VBKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILTHJkWlBCN2N3VUE"
-   }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "F9srFSmmwsNL5xIj8Ntx8hzK5Hk",
-   "id": "uhdJF396M8w",
-   "snippet": {
-    "publishedAt": "2027-01-01T03:25:27Z",
-    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
-    "title": "🔴Live ข่าวเช้าสุดสัปดาห์ | ประชาชนทยอยกลับเข้ากรุงฯ สายเอเชีย-มิตรภาพ รถหนาเเน่น | 2 ม.ค.70",
-    "description": "ประชาชนทยอยกลับเข้ากรุงฯ สายเอเชีย-มิตรภาพ รถหนาเเน่น\n.\nและติดตามประเด็นอื่นๆ  \n.  \n- จวกยับ! เอกชนแอบปล่อยโคมลอยเคานต์ดาวน์\n- “นายกเทศมนตรี” ด่าวงดนตรีเล่นไม่สนุกขู่จะยิง!\n- ปีใหม่สยอง! พลุระเบิดหนุ่มหัวกระจุย\n- งวดนี้รวย? ฮือฮาจอมปลวกร้อยหัว จุดธูปเสี่ยงโชค\n.\n#ข่าวเวิร์คพอยท์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/uhdJF396M8w/default.jpg?v=6b371ca9",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/uhdJF396M8w/mqdefault.jpg?v=6b371ca9",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/uhdJF396M8w/hqdefault.jpg?v=6b371ca9",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/uhdJF396M8w/sddefault.jpg?v=6b371ca9",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/uhdJF396M8w/maxresdefault.jpg?v=6b371ca9",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/maxresdefault.jpg?v=6b2684fa",
       "width": 1280,
       "height": 720
      },
      "fhd": {
-      "url": "https://i.ytimg.com/vi/uhdJF396M8w/fhddefault.jpg?v=6b371ca9",
+      "url": "https://i.ytimg.com/vi/tiUV1HNDKrc/fhddefault.jpg?v=6b2684fa",
       "width": 1920,
       "height": 1080
      }
     },
-    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
+    "channelTitle": "Billboard",
     "tags": [
-     "แป๊ะ สุภาพชาย",
-     "หยก รินรดา",
-     "ตลาดข่าว",
-     "ข่าวเช้าเวิร์คพอยท์",
-     "ข่าวเช้าสุดสัปดาห์",
-     "ข่าวเวิร์คพอยท์23",
-     "ข่าวเวิร์คพอยท์23ออนไลน์",
-     "ข่าวล่าสุดวันนี้",
-     "ข่าวออนไลน์",
-     "Workpoint News",
-     "WorkpointNews",
-     "Workpoint",
-     "ข่าววันนี้",
-     "ข่าวทั่วไป",
-     "ข่าวย้อนหลัง",
-     "ข่าวเด่น",
-     "เกาะกระแส",
-     "ดูข่าวย้อนหลัง",
-     "news",
-     "onlinenews",
-     "workpointentertainment",
-     "ข่าวดัง",
-     "ข่าวการเมือง",
-     "ข่าวสด"
+     "billboard",
+     "billboard channel",
+     "official",
+     "billboard magazine",
+     "music",
+     "official billboard channel",
+     "2026",
+     "justin bieber",
+     "justin bieber billboard interview",
+     "selena gomez",
+     "selena gomez billboard",
+     "ariana grande",
+     "ariana grande billboard interview",
+     "taylor swift",
+     "taylor swift billboard speech",
+     "taylor swift billboard interview",
+     "fifth harmony",
+     "fifth harmony billboard",
+     "mariah carey",
+     "mariah carey billboard interview"
     ],
-    "categoryId": "25",
+    "categoryId": "24",
     "liveBroadcastContent": "live",
-    "defaultLanguage": "th",
+    "defaultLanguage": "en-US",
     "localized": {
-     "title": "🔴Live ข่าวเช้าสุดสัปดาห์ | ประชาชนทยอยกลับเข้ากรุงฯ สายเอเชีย-มิตรภาพ รถหนาเเน่น | 2 ม.ค.70",
-     "description": "ประชาชนทยอยกลับเข้ากรุงฯ สายเอเชีย-มิตรภาพ รถหนาเเน่น\n.\nและติดตามประเด็นอื่นๆ  \n.  \n- จวกยับ! เอกชนแอบปล่อยโคมลอยเคานต์ดาวน์\n- “นายกเทศมนตรี” ด่าวงดนตรีเล่นไม่สนุกขู่จะยิง!\n- ปีใหม่สยอง! พลุระเบิดหนุ่มหัวกระจุย\n- งวดนี้รวย? ฮือฮาจอมปลวกร้อยหัว จุดธูปเสี่ยงโชค\n.\n#ข่าวเวิร์คพอยท์23\n.\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
+     "title": "Watch the Best of Billboard Throughout the Years 24/7 Live | Billboard",
+     "description": "Watch the best of Billboard throughout the years—streaming 24/7 LIVE. Drop in anytime for a nonstop mix of iconic Billboard moments, including unforgettable interviews, must-see highlights, and fan-favorite clips spanning multiple eras of music and culture.\n\nWhether you’re here for a quick watch or an all-day binge, this livestream is your always-on destination for classic Billboard content—then and now.\n\n►► Subscribe for more music news: http://blbrd.cm/Proracf\n►► See our latest videos: http://blbrd.cm/xOgw6VQ\n\nAbout: Billboard is the world's most influential music media brand, with an unmatched authority among artists, fans and the industry. Billboard powers the ultimate global music destination and magazine, featuring unrivaled reporting on music news, issues and trends, the industry’s definitive charts, encompassing the most complete and well respected database of charts across all music genres, and elite conferences and events which regularly convene the industry and consumers around important conversations. \n\nConnect with Billboard Online:\nVisit the website: http://blbrd.cm/s5w4vTm\nLikes us on Facebook: http://blbrd.cm/ks26yg5\nFollow us on Twitter: http://blbrd.cm/uRNqRoN \nFollow us on Instagram: http://blbrd.cm/6QaTrhn"
     },
-    "defaultAudioLanguage": "th"
+    "defaultAudioLanguage": "en"
    },
    "contentDetails": {
     "duration": "P0D",
@@ -204,12 +101,11 @@
     "madeForKids": false
    },
    "liveStreamingDetails": {
-    "actualStartTime": "2027-01-01T22:26:38Z",
-    "scheduledStartTime": "2027-01-01T22:30:00Z",
-    "concurrentViewers": "25886",
-    "activeLiveChatId": "Cg0KC3VoZEpGMzk2TTh3KicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILdWhkSkYzOTZNOHc"
+    "actualStartTime": "2026-12-19T13:59:50Z",
+    "scheduledStartTime": "2026-12-19T14:00:00Z",
+    "activeLiveChatId": "Cg0KC3RpVVYxSE5ES3JjKicKGFVDc1Zjc2VVWWJZamxkYy1YZ2NzaUViZxILdGlVVjFITkRLcmM"
    }
   }
  ],
- "count": 2
+ "count": 1
 }
