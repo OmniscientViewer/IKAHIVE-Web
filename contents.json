@@ -643414,5 +643414,57 @@
     "bucket": "Stage",
     "shorts": false,
     "url": "https://www.youtube.com/watch?v=mTt602YwzzQ"
+  },
+  {
+    "date": "2027-01-02",
+    "title": "[2026 MBC 가요대제전 X Cambag 캠백] #KiiiKiii #키키 📸✨",
+    "member": "이솔, 지유, 수이, 하음, 키야",
+    "group": "KiiiKiii",
+    "category": "MBCkpop",
+    "video_id": "kRjDo-AMopA",
+    "duration": 40,
+    "thumbnail_url": "https://i.ytimg.com/vi/kRjDo-AMopA/hqdefault.jpg",
+    "description": "",
+    "description_hashtags": [
+      "#KiiiKiii",
+      "#키키"
+    ],
+    "channel": "MBCkpop",
+    "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+    "source_kind": "external",
+    "bucket": "Stage",
+    "published_at": "2027-01-02T09:04:09Z",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/kRjDo-AMopA",
+    "shorts_bucket": "Stage",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-02T09:23:23Z"
+  },
+  {
+    "date": "2027-01-02",
+    "title": "[2026 MBC 가요대제전 X Cambag 캠백] #IVE #아이브 📸✨",
+    "member": "가을, 안유진, 장원영, 레이, 리즈, 이서",
+    "group": "IVE",
+    "category": "MBCkpop",
+    "video_id": "ejkYKaRSzVQ",
+    "duration": 40,
+    "thumbnail_url": "https://i.ytimg.com/vi/ejkYKaRSzVQ/hqdefault.jpg",
+    "description": "",
+    "description_hashtags": [
+      "#IVE",
+      "#아이브"
+    ],
+    "channel": "MBCkpop",
+    "channel_id": "UCe52oeb7Xv_KaJsEzcKXJJg",
+    "source_kind": "external",
+    "bucket": "Stage",
+    "published_at": "2027-01-02T09:02:53Z",
+    "shorts": true,
+    "url": "https://www.youtube.com/shorts/ejkYKaRSzVQ",
+    "shorts_bucket": "Stage",
+    "duration_state": "verified",
+    "duration_source": "youtube-data-api",
+    "duration_verified_at": "2027-01-02T09:23:23Z"
   }
 ]
