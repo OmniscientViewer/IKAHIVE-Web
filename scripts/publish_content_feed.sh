@@ -41,6 +41,13 @@ for attempt in 1 2 3; do
     blob=$(git hash-object -w "$work/out/$path")
     git update-index --add --cacheinfo "100644,$blob,$path"
   done
+  # Vercel reads vercel.json from the commit it builds, and this branch carries
+  # its own tree, so the deploy filter only takes effect once it ships here.
+  for path in vercel.json scripts/vercel-ignore-build.sh; do
+    if blob=$(git rev-parse --verify --quiet "$archive:$path"); then
+      git update-index --add --cacheinfo "100644,$blob,$path"
+    fi
+  done
   tree=$(git write-tree)
   unset GIT_INDEX_FILE
   head=$(git commit-tree "$tree" -p "$previous" -m "Publish verified content from ${archive:0:10}")

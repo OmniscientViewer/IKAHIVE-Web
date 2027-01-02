@@ -15,7 +15,10 @@ metrics() {
   fi
   timeout 55 python live_metrics.py
   blob=$(git hash-object -w pulse.json)
-  tree=$(printf '100644 blob %s\tpulse.json\n' "$blob" | git mktree)
+  # This branch holds only the sample log, so its tree has to carry the deploy
+  # filter itself; Vercel builds whatever vercel.json the commit contains.
+  ignore=$(printf '{"ignoreCommand": "exit 0"}\n' | git hash-object -w --stdin)
+  tree=$(printf '100644 blob %s\tpulse.json\n100644 blob %s\tvercel.json\n' "$blob" "$ignore" | git mktree)
   head=$(git commit-tree "$tree" "${parents[@]}" -m "Record verified chart and view samples")
   git push origin "$head:refs/heads/live-metrics"
 }
