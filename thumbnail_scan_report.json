@@ -7,10 +7,10 @@
    "total": 19520,
    "empty": 0,
    "invalid": 0,
-   "expired": 33,
+   "expired": 3,
    "dummy": 0,
-   "ok": 19487,
-   "repaired": 33,
+   "ok": 19517,
+   "repaired": 3,
    "notice_fallback": 0
   },
   {
@@ -19,10 +19,10 @@
    "total": 19255,
    "empty": 0,
    "invalid": 0,
-   "expired": 10,
+   "expired": 3,
    "dummy": 0,
-   "ok": 19245,
-   "repaired": 10,
+   "ok": 19252,
+   "repaired": 3,
    "notice_fallback": 0
   },
   {
@@ -31,10 +31,10 @@
    "total": 165,
    "empty": 0,
    "invalid": 0,
-   "expired": 23,
+   "expired": 0,
    "dummy": 0,
-   "ok": 142,
-   "repaired": 23,
+   "ok": 165,
+   "repaired": 0,
    "notice_fallback": 0
   },
   {
@@ -78,10 +78,10 @@
   "total": 39065,
   "empty": 0,
   "invalid": 0,
-  "expired": 66,
+  "expired": 6,
   "dummy": 0,
-  "ok": 38999,
-  "repaired": 66,
+  "ok": 39059,
+  "repaired": 6,
   "notice_fallback": 0
  }
 }
