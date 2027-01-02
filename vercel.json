@@ -71,5 +71,5 @@
     }
   ],
   "buildCommand": "npm run build",
-  "ignoreCommand": "bash scripts/ignore-content-build.sh"
+  "ignoreCommand": "bash scripts/vercel-ignore-build.sh"
 }
