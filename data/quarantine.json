@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T23:50:23Z",
+ "updated_at": "2027-01-02T00:20:34Z",
  "note": "업로더를 확인할 수 없거나 등록되지 않은 채널의 영상입니다. 검토 후 channel_registry.py에 채널을 추가하면 복구할 수 있습니다.",
  "items": [
   {
@@ -44947,7 +44947,7 @@
    "channel": "K-POP Issue Pick",
    "source": "api",
    "title": "Golden Disc Awards 2027 Move to Hanoi With 22 Acts Over Two Nights #Shorts",
-   "held_at": "2027-01-01T23:18:18Z"
+   "held_at": "2027-01-02T00:20:34Z"
   },
   {
    "video_id": "gLuEDINbj2U",
@@ -45065,7 +45065,16 @@
    "source": "api",
    "title": "아이브 안유진 MAMA, 리허설에서도 이 고음 #아이돌라이브 #아이브",
    "held_at": "2027-01-01T23:50:22Z"
+  },
+  {
+   "video_id": "LPbyWE1_yhQ",
+   "reason": "fan-title-unproven",
+   "channel_id": "UCRK0B74TSnFtOFN69M4e4Ow",
+   "channel": "idol_cam",
+   "source": "api",
+   "title": "QWER 쵸단 비키니",
+   "held_at": "2027-01-02T00:20:34Z"
   }
  ],
- "count": 4897
+ "count": 4898
 }
