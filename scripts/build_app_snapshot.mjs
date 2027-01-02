@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { BLOCKED_COMMUNITY_LIVE_IDS, isBlockedBubbleLiveRow } from "../app/berriz-source.ts";
+import { applyReviewedContent, readReviewedClassifications } from "../app/classification-overrides.ts";
 
 export const SOURCES = [
   ["youtube_lives", "youtube_lives.json"],
@@ -100,6 +101,8 @@ function sourceCommit(root, options) {
 export function build(root, options = {}) {
   const files = {};
   for (const [key, name] of SOURCES) files[key] = readJson(root, name);
+  const reviewed = readReviewedClassifications(root);
+  files.contents = files.contents.map(row => applyReviewedContent(row, reviewed));
   const excluded = excludedIds(root);
   // Held and rejected IDs are both explicit removals, never silent omission.
   for (const name of ["data/quarantine.json", "data/identity-review.json"]) {

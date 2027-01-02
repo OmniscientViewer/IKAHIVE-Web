@@ -101,3 +101,10 @@ test("confirmed Bubble LIVE ids remain excluded in every app snapshot", () => {
     for (const key of ["contents", "videos", "youtube_lives"]) assert.ok(!snapshot.files[key].some(row => row.video_id === id), key);
   }
 });
+
+
+test("snapshot honors a reviewed group/member correction without dropping the fan edit", () => {
+  const row = snapshot.files.contents.find(row => row.video_id === "JslqRRNOMY8");
+  assert.ok(row);
+  assert.deepEqual([row.group, row.member, row.source_kind, row.fan_kind, row.duration], ["KiiiKiii", "", "fan", "edit", 27]);
+});

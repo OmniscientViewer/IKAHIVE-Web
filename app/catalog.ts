@@ -9,6 +9,7 @@ import { loadYoutubeLives } from "./youtube-sync";
 import { loadYoutubePlaylists } from "./youtube-playlists";
 import { loadSummaries } from "./summaries";
 import { withoutTopicAudioDuplicates } from "./duplicate-visibility";
+import { applyReviewedCatalog, readReviewedClassifications } from "./classification-overrides";
 
 export type CatalogItem = {
   id: string;
@@ -178,17 +179,19 @@ function withPersonalContents(items: CatalogItem[]): CatalogItem[] {
 
 export function loadCatalog(): CatalogItem[] {
   const filePath = path.join(process.cwd(), "catalog.json");
+  const reviewed = readReviewedClassifications();
+  const finalize = (items: CatalogItem[]) => withoutTopicAudioDuplicates(
+    withPersonalContents(items).map(item => applyReviewedCatalog(item, reviewed)),
+  );
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CatalogItem[];
     if (Array.isArray(parsed) && parsed.length > 0) {
-      return withoutTopicAudioDuplicates(
-        withPersonalContents(parsed.filter(item => item.type === "notice" || !isBlockedBerrizRow(item))),
-      );
+      return finalize(parsed.filter(item => item.type === "notice" || !isBlockedBerrizRow(item)));
     }
   } catch {
     /* fall back to the preserved archive files */
   }
-  return withoutTopicAudioDuplicates(withPersonalContents(mapLegacyCatalog()));
+  return finalize(mapLegacyCatalog());
 }
 
 function playlistTagsFor(index: ReturnType<typeof loadYoutubePlaylists>, videoId: string, shorts: boolean) {

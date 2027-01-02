@@ -10,6 +10,8 @@ const hook = registerHooks({
   },
 });
 const { loadCatalog } = await import("../app/catalog.ts");
+const { loadArchiveContents } = await import("../app/contents.ts");
+const { applyReviewedCatalog, applyReviewedContent, readReviewedClassifications } = await import("../app/classification-overrides.ts");
 hook.deregister();
 
 const catalog = new Map(loadCatalog().map((row) => [row.id, row]));
@@ -88,4 +90,26 @@ test("reviewed classifications survive collector regeneration", () => {
     assert.equal(row.group, expected.group, id);
     assert.deepEqual(row.members, expected.members, id);
   }
+});
+
+
+test("a tagged KiiiKiii fan edit does not acquire IVE or a member from a generic tag block", () => {
+  const id = "JslqRRNOMY8";
+  const row = catalog.get(id);
+  assert.ok(row);
+  assert.deepEqual([row.group, row.members, row.source_kind, row.fan_kind, row.duration], ["KiiiKiii", [], "fan", "edit", 27]);
+  const source = loadArchiveContents().find(video => video.video_id === id);
+  assert.ok(source);
+  assert.deepEqual([source.group, source.member, source.source_kind, source.fan_kind, source.duration], ["KiiiKiii", "", "fan", "edit", 27]);
+});
+
+test("reviewed classification changes only classification fields without mutating source data", () => {
+  const reviewed = readReviewedClassifications();
+  const source = { video_id: "JslqRRNOMY8", group: "KiiiKiii, IVE", member: "장원영", duration: 27, title: "source title", source_kind: "fan" };
+  const result = applyReviewedContent(source, reviewed);
+  assert.deepEqual(result, { ...source, group: "KiiiKiii", member: "" });
+  assert.equal(source.group, "KiiiKiii, IVE");
+  const catalogRow = { ...source, id: source.video_id, members: ["장원영"] };
+  assert.deepEqual(applyReviewedCatalog(catalogRow, reviewed), { ...catalogRow, group: "KiiiKiii", member: "", members: [] });
+  assert.deepEqual(catalogRow.members, ["장원영"]);
 });

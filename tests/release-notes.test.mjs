@@ -26,9 +26,8 @@ const CATEGORIES = new Set([
   "콘텐츠 및 데이터",
   "자동 수집 및 동기화",
   "안정성 개선",
-  "Android 앱",
 ]);
-const PLATFORMS = new Set(["common", "pc", "mobile", "android"]);
+const PLATFORMS = new Set(["common", "pc", "mobile"]);
 
 test("every release is dated in KST order with no internals", () => {
   const periods = notes.releases.map((release) => release.period);
@@ -82,7 +81,7 @@ test("PC sees common and PC sections only", () => {
 
 test("every shell that lost the entries claims the removal as common work", () => {
   const release = notes.releases.find((entry) => entry.period === "2026.12.25");
-  for (const platform of ["pc", "mobile", "android"]) {
+  for (const platform of ["pc", "mobile"]) {
     const labels = sectionsForPlatform(release.sections, platform).flatMap((section) => section.items.map((item) => item.label));
     assert.ok(labels.includes("YouTube 보기"), `${platform} lost the same button`);
     assert.ok(labels.includes("좋아요·공유"), `${platform} lost the same entries`);
@@ -97,7 +96,7 @@ test("the Shorts original behaves differently on web and in the app", () => {
     sectionsForPlatform(release.sections, platform).flatMap((section) => section.items).find((entry) => entry.label === "쇼츠 원본");
   assert.equal(item("pc"), undefined, "the PC console opens the original inline, not through a note");
   assert.match(item("mobile").text, /YouTube에서 열립니다/);
-  assert.match(item("android").text, /앱 안에서/);
+  assert.ok(!release.sections.some(section => section.platform === "android"));
 });
 
 test("playback recovery is a scope-corrected common feature", () => {
@@ -108,17 +107,9 @@ test("playback recovery is a scope-corrected common feature", () => {
   assert.equal(pcOnly.includes("재생 오류"), false, "recovery is not a PC-only claim");
 });
 
-test("the latest approved Android release has the corresponding published notes", () => {
-  const manifest = JSON.parse(readFileSync(path.join(root, "data/app-release.json"), "utf8"));
-  assert.equal(manifest.status, "approved");
-  // Web releases ship ahead of the APK, so the manifest entry is found, not assumed newest.
-  const appRelease = notes.releases.find(
-    (release) => release.version === manifest.version && release.period === manifest.released_at.replaceAll("-", ".")
-  );
-  assert.ok(appRelease, "the approved APK release keeps its notes");
-  assert.equal(appRelease.pending, false);
-  assert.ok(notes.releases.some((entry) => entry.period === "2026.12.26" && entry.version === "1.0.0" && entry.pending === false), "preserve the original public release");
-  for (const release of notes.releases.filter((entry) => entry.period !== "2026.12.25")) assert.notEqual(release.pending, true);
+test("no application release notes or public download links remain", () => {
+  assert.doesNotMatch(JSON.stringify(raw), /Android|APK|앱 설치|앱 다운로드|정식 앱|\/download\b/i);
+  for (const release of notes.releases) assert.ok(release.sections.every(section => section.platform !== "android"));
 });
 
 test("no feature sentence is published twice", () => {
@@ -144,16 +135,8 @@ test("mobile web never claims a PC-only change and keeps its own", () => {
   for (const label of pcOnly) assert.equal(headings.includes(label), false);
 });
 
-test("Android shares the common history and its own sections", () => {
-  const seen = new Set();
-  for (const release of notes.releases) {
-    for (const section of sectionsForPlatform(release.sections, "android")) {
-      seen.add(section.platform ?? "common");
-      assert.notEqual(section.platform, "pc");
-      assert.notEqual(section.platform, "mobile");
-    }
-  }
-  assert.deepEqual([...seen].sort(), ["android", "common"]);
+test("the release history is limited to web platforms", () => {
+  for (const release of notes.releases) assert.ok(release.sections.every(section => PLATFORMS.has(section.platform ?? "common")));
 });
 
 test("merged and dropped work is not advertised", () => {
@@ -176,31 +159,11 @@ test("the roadmap names a known status and a reason for every task", () => {
   assert.match(loader, /ROADMAP_STATUSES\.includes/, "unknown statuses are dropped before rendering");
 });
 
-const downloadLabel = /aria-label=(?:\{ui\()?"앱 다운로드"\)?\}/;
 
-test("the notes icon sits immediately left of the app-download button on every layout", () => {
-  const gallery = readFileSync(path.join(root, "app", "gallery.tsx"), "utf8");
-  const notesAt = gallery.search(/aria-label=\{ui\("개발자 노트"\)\}/);
-  const downloadOffset = gallery.slice(notesAt).search(downloadLabel);
-  const downloadAt = downloadOffset > 0 ? notesAt + downloadOffset : -1;
-  assert.ok(notesAt > 0 && downloadAt > notesAt, "the desktop toolbar keeps the notes icon before the download link");
-  const desktopButton = gallery.slice(notesAt, gallery.indexOf("</button>", notesAt));
-  assert.match(desktopButton, /className=\{`[^`]*h-9 w-9/, "the desktop notes icon shares the 36px touch target");
-  assert.match(desktopButton, /icon-tool utility-icon/, "the desktop notes icon reuses the shared tool class");
-  assert.match(desktopButton, /<MegaphoneMark/, "the desktop notes icon draws the megaphone glyph");
-  const afterNotes = gallery.indexOf("</button>", notesAt) + "</button>".length;
-  assert.match(gallery.slice(afterNotes, downloadAt), /^\s*<Link\s+href="\/download"\s*$/, "only the download link follows the notes icon");
-
-  const mobile = readFileSync(path.join(root, "app", "MobileView.tsx"), "utf8");
-  const mobileNotesAt = mobile.indexOf('<UtilityTabButton active={false} label={ui("개발자 노트")} icon="notice" onClick={onOpenReleaseNotes} />');
-  const mobileDownloadAt = mobileNotesAt + mobile.slice(mobileNotesAt).search(downloadLabel);
-  assert.ok(mobileNotesAt > 0 && mobileDownloadAt > mobileNotesAt, "the mobile utility row keeps the notes icon before the download link");
-  const between = mobile.slice(mobile.indexOf("/>", mobileNotesAt) + 2, mobileDownloadAt);
-  assert.match(between, /^\s*<Link\s+href="\/download"\s*$/, "only the download link follows the mobile notes icon");
-  const downloadClass = /className="([^"]*)"/.exec(mobile.slice(mobileDownloadAt, mobile.indexOf("</Link>", mobileDownloadAt)))[1];
-  assert.match(downloadClass, /h-8 w-8/, "the mobile download link keeps its 32px box");
-  const utility = mobile.slice(mobile.indexOf("function UtilityTabButton"), mobile.indexOf("function UtilityTabButton") + 1200);
-  assert.match(utility, /h-8 w-8/, "the mobile utility buttons share the same 32px box");
+test("desktop and mobile developer notes remain without app links", () => {
+  const desktop = readFileSync(path.join(root, "app/gallery.tsx"), "utf8");
+  const mobile = readFileSync(path.join(root, "app/MobileView.tsx"), "utf8");
+  for(const ui of [desktop,mobile]) { assert.match(ui, /개발자 노트/); assert.doesNotMatch(ui, /href="\/download"|앱 다운로드/); }
 });
 
 test("the five top menus stay untouched", () => {

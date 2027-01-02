@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "IKAHIVE",
     description: "IVE · KiiiKiii Archiving",
     start_url: "/",
-    display: "standalone",
+    display: "browser",
     background_color: "#11131F",
     theme_color: "#11131F",
     icons: [192, 512].map(size => ({

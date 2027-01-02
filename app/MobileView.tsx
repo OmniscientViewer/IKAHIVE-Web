@@ -14,7 +14,6 @@ import { watchLandscape, watchElementSize } from "./platform";
 import Link from "next/link";
 import {
   BookmarkMark,
-  DownloadMark,
   MegaphoneMark,
   NewThumbBadge,
   playerHashtags,
@@ -780,14 +779,6 @@ export function MobileView({
               <UtilityTabButton active={watchLaterOnly} label={ui("나중에 볼 동영상")} icon="bookmark" filled={watchLaterOnly} onClick={() => handleTab("watchLater")} />
               <UtilityTabButton active={recentOnly} label={ui("최근 시청 기록")} icon="clock" onClick={() => handleTab("recent")} />
               <UtilityTabButton active={false} label={ui("개발자 노트")} icon="notice" onClick={onOpenReleaseNotes} />
-              <Link
-                href="/download"
-                aria-label={ui("앱 다운로드")}
-                title={ui("앱 다운로드")}
-                className="mobile-bottom-utility mobile-download-utility relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#D5B58B]"
-              >
-                <DownloadMark className="h-[18px] w-[18px]" strokeWidth={1.7} />
-              </Link>
             </div>
             <button
               type="button"
