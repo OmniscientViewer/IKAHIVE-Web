@@ -12,10 +12,6 @@ function mediaQuery(win: BrowserWindow | undefined, query: string): MediaQueryLi
   }
 }
 
-export function detectAndroidApp(win = browserWindow()): boolean {
-  return /IKAHIVE-Android/i.test(win?.navigator.userAgent || "");
-}
-
 export function detectPhoneView(win = browserWindow()): boolean {
   if (!win) return false;
   const ua = win.navigator.userAgent || "";
@@ -23,7 +19,7 @@ export function detectPhoneView(win = browserWindow()): boolean {
   const iPadOs = win.navigator.platform === "MacIntel" && win.navigator.maxTouchPoints > 1;
   const coarsePointer = mediaQuery(win, "(pointer: coarse)")?.matches ?? false;
   const hoverNone = mediaQuery(win, "(hover: none)")?.matches ?? false;
-  return detectAndroidApp(win) || mobileUa || iPadOs || (coarsePointer && hoverNone);
+  return mobileUa || iPadOs || (coarsePointer && hoverNone);
 }
 
 function subscribeMedia(media: MediaQueryList | undefined, sync: () => void): (() => void) | undefined {
@@ -48,11 +44,11 @@ function subscribeMedia(media: MediaQueryList | undefined, sync: () => void): ((
 }
 
 export function watchPlatform(
-  onChange: (mobile: boolean, android: boolean) => void,
+  onChange: (mobile: boolean) => void,
   win = browserWindow(),
 ): () => void {
   if (!win) return () => {};
-  const sync = () => onChange(detectPhoneView(win), detectAndroidApp(win));
+  const sync = () => onChange(detectPhoneView(win));
   sync();
   const cleanup = [
     subscribeMedia(mediaQuery(win, "(pointer: coarse)"), sync),

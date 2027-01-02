@@ -6,7 +6,6 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const PROFILES = {
   pc: { width: 1440, height: 900, mobile: false, userAgent: UA.pc },
   mobile: { width: 390, height: 844, mobile: true, userAgent: UA.mobile },
-  android: { width: 390, height: 844, mobile: true, userAgent: UA.androidApp },
 };
 const BUCKETS = ["All", "Stage", "Original Contents", "Variety", "MV", "Cover"];
 
@@ -136,11 +135,7 @@ async function runProfile(profile) {
       const link = document.querySelector('[data-shorts-original-link], [data-shorts-full-link]');
       return link ? (link.getAttribute('href') || '') : '';
     })()`);
-    if (profile === "android") {
-      assert.equal(original, "", "android: shorts original link must stay inside the app");
-    } else {
-      assert.match(original, /(youtube\.com\/(watch\?v=|shorts\/)|\/\?v=)/, `${profile}: shorts original link missing`);
-    }
+    assert.match(original, /(youtube\.com\/(watch\?v=|shorts\/)|\/\?v=)/, `${profile}: shorts original link missing`);
     assert.ok(
       await page.evaluate("Boolean(document.querySelector('.shorts-side-details, .shorts-below-details'))"),
       `${profile}: shorts detail panel did not open`,
@@ -194,7 +189,7 @@ async function runProfile(profile) {
       }))()`);
       assert.deepEqual(
         watchControls,
-        { seekBack: true, seekForward: true, fullscreen: profile === "android", watchLater: true },
+        { seekBack: true, seekForward: true, fullscreen: false, watchLater: true },
         `${profile}: watch player controls missing`,
       );
       await clickLabel(page, "10초 앞으로");

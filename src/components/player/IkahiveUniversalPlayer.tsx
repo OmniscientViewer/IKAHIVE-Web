@@ -33,13 +33,6 @@ function postYoutubeCommand(frame: HTMLIFrameElement | null, func: string, args:
 // refused. 100 (removed or private) has nothing left to open.
 const RECOVERABLE_PLAYBACK_ERRORS = new Set([2, 5, 101, 150]);
 
-function formatClock(seconds: number) {
-  const total = Math.max(0, Math.floor(seconds || 0));
-  const mins = Math.floor(total / 60);
-  const secs = total % 60;
-  return `${mins}:${String(secs).padStart(2, "0")}`;
-}
-
 function parseYoutubeMessage(data: unknown): YoutubeMessage | null {
   if (!data) return null;
   if (typeof data === "string") {
@@ -60,7 +53,6 @@ export const IkahiveUniversalPlayer = forwardRef<
     title: string;
     group?: string | null;
     shorts?: boolean;
-    legacyAndroidShortsControls?: boolean;
     nativePipAllowed?: boolean;
     mobileInlineSeek?: boolean;
     startAt?: number;
@@ -71,14 +63,11 @@ export const IkahiveUniversalPlayer = forwardRef<
     onRestart?: () => void;
   }
 >(function IkahiveUniversalPlayer(
-  { videoId, title, shorts = false, legacyAndroidShortsControls = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
+  { videoId, title, shorts = false, nativePipAllowed = true, mobileInlineSeek = false, startAt = 0, onTimeUpdate, onPlay, onPause, onEnded, onRestart },
   ref,
 ) {
   const ui = useText();
   // Web Shorts must have exactly one owner of playback chrome: YouTube itself.
-  // Keep the existing Android WebView presentation isolated until native QA.
-  const useLegacyShortsOverlay = shorts && legacyAndroidShortsControls;
-  const webShortsNativeControls = shorts && !legacyAndroidShortsControls;
   const frameRef = useRef<HTMLIFrameElement>(null);
   const timeRef = useRef(0);
   const durationRef = useRef(0);
@@ -102,9 +91,6 @@ export const IkahiveUniversalPlayer = forwardRef<
   videoIdRef.current = videoId;
   const [jump, setJump] = useState<{ videoId: string; start: number; nonce: number } | null>(null);
   const [playbackError, setPlaybackError] = useState<number | null>(null);
-  const [shortsPaused, setShortsPaused] = useState(true);
-  const [shortsTime, setShortsTime] = useState(0);
-  const [shortsDuration, setShortsDuration] = useState(0);
   if (startVideoRef.current !== videoId) {
     startVideoRef.current = videoId;
     startRef.current = Math.max(0, Math.floor(startAt || 0));
@@ -122,7 +108,7 @@ export const IkahiveUniversalPlayer = forwardRef<
     enablejsapi: "1",
     iv_load_policy: "3",
     cc_load_policy: "0",
-    ...(shorts ? { controls: useLegacyShortsOverlay ? "0" : "1", ...(webShortsNativeControls ? { color: "white" } : {}) } : {}),
+    ...(shorts ? { controls: "1", color: "white" } : {}),
   });
   if (origin) params.set("origin", origin);
   if (start > 0) params.set("start", String(start));
@@ -137,7 +123,7 @@ export const IkahiveUniversalPlayer = forwardRef<
       timeRef.current = next;
       // Web Shorts and mobile watch mode seek in the current iframe.
       // Recreating the player during a seek reintroduces its startup UI.
-      if (mobileInlineSeek || webShortsNativeControls) {
+      if (mobileInlineSeek || shorts) {
         postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
         if (pausedRef.current) postYoutubeCommand(frameRef.current, "pauseVideo");
         return;
@@ -156,9 +142,6 @@ export const IkahiveUniversalPlayer = forwardRef<
     durationRef.current = 0;
     pausedRef.current = true;
     lastStateRef.current = -1;
-    setShortsPaused(true);
-    setShortsTime(startRef.current);
-    setShortsDuration(0);
   }, [videoId]);
 
   useEffect(() => {
@@ -178,7 +161,7 @@ export const IkahiveUniversalPlayer = forwardRef<
       postYoutubeCommand(frame, "addEventListener", ["onApiChange"]);
       // The web Shorts iframe has autoplay=1 and its own accessible play control.
       // Do not issue a second play request on registration and load.
-      if (!webShortsNativeControls) postYoutubeCommand(frame, "playVideo");
+      if (!shorts) postYoutubeCommand(frame, "playVideo");
     };
     frame.addEventListener("load", listen);
     listen();
@@ -207,11 +190,9 @@ export const IkahiveUniversalPlayer = forwardRef<
       if (payload.event === "infoDelivery" && payload.info && typeof payload.info === "object") {
         if (typeof payload.info.currentTime === "number") {
           timeRef.current = payload.info.currentTime;
-          if (useLegacyShortsOverlay) setShortsTime(payload.info.currentTime);
         }
         if (typeof payload.info.duration === "number") {
           durationRef.current = payload.info.duration;
-          if (useLegacyShortsOverlay) setShortsDuration(payload.info.duration);
         }
         if (typeof payload.info.playerState === "number") state = payload.info.playerState;
         onTimeUpdateRef.current?.(timeRef.current, durationRef.current);
@@ -223,16 +204,13 @@ export const IkahiveUniversalPlayer = forwardRef<
         if (state === 1) {
           setPlaybackError(null);
           pausedRef.current = false;
-          if (useLegacyShortsOverlay) setShortsPaused(false);
           onPlayRef.current?.();
           if (previous === 0) onRestartRef.current?.();
         } else if (state === 2) {
           pausedRef.current = true;
-          if (useLegacyShortsOverlay) setShortsPaused(true);
           onPauseRef.current?.();
         } else if (state === 0) {
           pausedRef.current = true;
-          if (useLegacyShortsOverlay) setShortsPaused(true);
           onEndedRef.current?.();
         }
       }
@@ -245,10 +223,7 @@ export const IkahiveUniversalPlayer = forwardRef<
       window.removeEventListener("message", onMessage);
     };
   // Retrying may create a new iframe with the same URL; follow its key as well.
-  }, [videoId, src, frameKey, useLegacyShortsOverlay, webShortsNativeControls]);
-
-  const shortsProgress = shortsDuration > 0 ? Math.min(100, (shortsTime / shortsDuration) * 100) : 0;
-  const shortsOverlayVisible = shortsPaused;
+  }, [videoId, src, frameKey, shorts]);
 
   return (
     <div
@@ -268,7 +243,7 @@ export const IkahiveUniversalPlayer = forwardRef<
         <iframe
           key={frameKey}
           ref={frameRef}
-          className={useLegacyShortsOverlay ? "shorts-embed-frame" : "block h-full w-full"}
+          className="block h-full w-full"
           src={src}
           title={title}
           allow={`accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; ${nativePipAllowed ? "picture-in-picture" : "picture-in-picture 'none'"}; web-share; fullscreen`}
@@ -284,65 +259,6 @@ export const IkahiveUniversalPlayer = forwardRef<
                 <a className="rounded-full border border-white/30 px-4 py-2" href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`} target="_blank" rel="noopener noreferrer">{ui("YouTube에서 보기")}</a>
               ) : null}
             </div>
-          </div>
-        ) : null}
-        {useLegacyShortsOverlay ? (
-          <div
-            className={`shorts-status-overlay absolute inset-0 z-10 transition-opacity duration-200 ${
-              shortsOverlayVisible
-                ? "pointer-events-auto opacity-100"
-                : "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100"
-            }`}
-            onClick={() => {
-              if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
-              else postYoutubeCommand(frameRef.current, "pauseVideo");
-            }}
-          >
-            <button
-              type="button"
-              aria-label={shortsPaused ? ui("재생") : ui("일시정지")}
-              title={shortsPaused ? ui("재생") : ui("일시정지")}
-              onClick={(event) => {
-                event.stopPropagation();
-                if (shortsPaused) postYoutubeCommand(frameRef.current, "playVideo");
-                else postYoutubeCommand(frameRef.current, "pauseVideo");
-              }}
-              className={`absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-lg text-white ${
-                shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
-              }`}
-            >
-              {shortsPaused ? "▶" : "❚❚"}
-            </button>
-            <div
-              className={`absolute right-3 bottom-2 left-3 ${
-                shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
-              }`}
-            >
-              <span className="text-[11px] font-medium text-white/85">
-                {formatClock(shortsTime)} / {formatClock(shortsDuration)}
-              </span>
-            </div>
-            <button
-              type="button"
-              aria-label={ui("재생 위치")}
-              className={`absolute inset-x-0 bottom-0 h-3 ${
-                shortsOverlayVisible ? "pointer-events-auto" : "pointer-events-none group-hover:pointer-events-auto"
-              }`}
-              onClick={(event) => {
-                event.stopPropagation();
-                if (shortsDuration <= 0) return;
-                const rect = event.currentTarget.getBoundingClientRect();
-                const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-                const next = ratio * shortsDuration;
-                timeRef.current = next;
-                setShortsTime(next);
-                postYoutubeCommand(frameRef.current, "seekTo", [next, true]);
-              }}
-            >
-              <span className="absolute inset-x-0 bottom-0 h-1 bg-white/25">
-                <span className="block h-full bg-white" style={{ width: `${shortsProgress}%` }} />
-              </span>
-            </button>
           </div>
         ) : null}
       </div>

@@ -42,7 +42,7 @@ import {
 } from "./search";
 import {
 } from "./comments";
-import { detectAndroidApp, detectPhoneView, watchPlatform } from "./platform";
+import { detectPhoneView, watchPlatform } from "./platform";
 import { readStoredJson, writeStoredJson, isStoredRecord, storedStrings, storedTimestamps, storedProgress } from "./browser-storage";
 import { attachMediaSession } from "./media-session";
 import { adjacentVideo, playbackNeighbors } from "./player-state";
@@ -72,7 +72,7 @@ import { memberNames, signatureColor, formatDate, formatDuration } from "./archi
 
 export { CONTENT_BUCKETS, FAN_KINDS, SHORTS_BUCKETS, SHORTS_BUCKET_FROM_LABEL, YOUTUBE_LIVE_BUCKETS, BERRIZ_LIVE_BUCKETS };
 export { memberNames, signatureColor, formatDate, formatDuration };
-export { detectAndroidApp, detectPhoneView };
+export { detectPhoneView };
 export {
   ERA_PLAYLISTS,
   IVE_MEMBERS,
@@ -2058,9 +2058,8 @@ export function Gallery({
   const listSnapshotRef = useRef<ListHistoryState>({});
   const [viewingNotice, setViewingNotice] = useState<NoticePost | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [isAndroidApp, setIsAndroidApp] = useState(false);
   const [viewReady, setViewReady] = useState(false);
-  const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;
+  const pcPremium = viewReady && !isMobileViewport;
   const month = pcPremium && year !== "all" ? pcMonth : "all";
   const pcScope = useMemo(() => ({ group: contentGroup, members: contentMembers, year, month, query }), [contentGroup, contentMembers, year, month, query]);
   useEffect(() => { setPcMonth("all"); }, [year, section]);
@@ -2092,9 +2091,8 @@ export function Gallery({
   const sectionRef = useRef(section);
   sectionRef.current = section;
 
-  useLayoutEffect(() => watchPlatform((mobile, android) => {
+  useLayoutEffect(() => watchPlatform((mobile) => {
     setIsMobileViewport(mobile);
-    setIsAndroidApp(android);
     setViewReady(true);
   }), []);
 
@@ -3785,12 +3783,11 @@ export function Gallery({
       title={playing.title}
       group={playing.group}
       shorts={isShortsPlayback(playing)}
-      legacyAndroidShortsControls={isAndroidApp}
       // Samsung's browser popup can compete with the in-page mini window.
       // Scope the standard PiP restriction to Samsung mobile regular videos;
       // fullscreen, YouTube controls, PC and Shorts remain unchanged.
-      nativePipAllowed={!isMobileViewport || (isAndroidApp && isShortsPlayback(playing))}
-      mobileInlineSeek={isMobileViewport && !isAndroidApp && !isShortsPlayback(playing)}
+      nativePipAllowed={!isMobileViewport}
+      mobileInlineSeek={isMobileViewport && !isShortsPlayback(playing)}
       startAt={modalPlayerStart}
       onPlay={() => {
         setPlayerActive(true);
@@ -3915,7 +3912,6 @@ onAll={selectAllGroups}
         onReset={resetToList}
         onLogoHome={resetHomeFromLogo}
         onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
-        playerChromeVisible={playerChromeVisible}
         playerHoverShield={playerHoverShield}
         awardsArchive={awardsArchive}
         mvViews={mvViews}
@@ -3923,7 +3919,6 @@ onAll={selectAllGroups}
         hubVideos={officialContents}
         shortsOriginals={shortsOriginals}
         onOpenOriginal={openOriginalVideo}
-        androidApp={isAndroidApp}
       />
       <ReleaseNotesModal
         open={releaseNotesOpen}
