@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Review-locked group/member classifications. Applied after every publisher regeneration so collector patches cannot regress them. 2027-01-01: removed second-group tags from 33 single-group uploads whose descriptions only mentioned the other group.",
+  "note": "Review-locked group/member classifications. Applied after every publisher regeneration so collector patches cannot regress them. 2027-01-01: removed second-group tags from 33 single-group uploads whose descriptions only mentioned the other group. 2027-01-02: JslqRRNOMY8 has a KiiiKiii title and dedicated KiiiKiii description/credits; celebrity tags in a generic hashtag block did not establish an IVE appearance or a specific member.",
   "source_commit": "b167030",
   "rows": {
     "-BYafRMnGXY": {
@@ -363,6 +363,11 @@
       "members": []
     },
     "JFyj4XUeBbo": {
+      "group": "KiiiKiii",
+      "member": "",
+      "members": []
+    },
+    "JslqRRNOMY8": {
       "group": "KiiiKiii",
       "member": "",
       "members": []

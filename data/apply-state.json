@@ -679,8 +679,12 @@
   "53281695663": {
    "workflow": "Sync MV views",
    "at": "2027-01-02T10:01:42Z"
+  },
+  "53281568787": {
+   "workflow": "Auto sync",
+   "at": "2027-01-02T10:06:35Z"
   }
  },
- "last_publish_at": "2027-01-02T10:01:42Z",
- "updated_at": "2027-01-02T10:01:42Z"
+ "last_publish_at": "2027-01-02T10:06:35Z",
+ "updated_at": "2027-01-02T10:06:35Z"
 }
