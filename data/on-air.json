@@ -1,14 +1,13 @@
 {
  "note": "Live state of the group channels, written by the collector sweep.",
- "generated_at": "2027-01-02T07:24:39Z",
- "checked": 1798874679688,
+ "generated_at": "2027-01-02T07:55:49Z",
+ "checked": 1798876549042,
  "channels": [
   "UC-Fnix71vRP64WXeo0ikd0Q",
   "UCaHwGJXFb28TekZMf7iFg5Q"
  ],
  "confirmed": {
-  "wQDHtYpaUxg": 1798872936.3159084,
-  "6WEA1BUHldA": 1798872936.3159084
+  "wQDHtYpaUxg": 1798876549.0426278
  },
  "items": [
   {
@@ -107,106 +106,7 @@
     "scheduledStartTime": "2027-01-02T08:30:00Z",
     "activeLiveChatId": "Cg0KC3dRREh0WXBhVXhnKicKGFVDcVl3LUNUZDFkVTJ5R0k3MXNFeXFOdxILd1FESHRZcGFVeGc"
    }
-  },
-  {
-   "kind": "youtube#video",
-   "etag": "-v38A__Yt6yIV9jAxQK8RVXT-rw",
-   "id": "6WEA1BUHldA",
-   "snippet": {
-    "publishedAt": "2027-01-02T06:46:50Z",
-    "channelId": "UC3WyfUir0HD8sFI4AVAl6SQ",
-    "title": "🔴Live ข่าวเช้าสุดสัปดาห์ | | 3 ม.ค.70",
-    "description": ".\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000",
-    "thumbnails": {
-     "default": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/default.jpg?v=6b389d5a",
-      "width": 120,
-      "height": 90
-     },
-     "medium": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/mqdefault.jpg?v=6b389d5a",
-      "width": 320,
-      "height": 180
-     },
-     "high": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/hqdefault.jpg?v=6b389d5a",
-      "width": 480,
-      "height": 360
-     },
-     "standard": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/sddefault.jpg?v=6b389d5a",
-      "width": 640,
-      "height": 480
-     },
-     "maxres": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/maxresdefault.jpg?v=6b389d5a",
-      "width": 1280,
-      "height": 720
-     },
-     "fhd": {
-      "url": "https://i.ytimg.com/vi/6WEA1BUHldA/fhddefault.jpg?v=6b389d5a",
-      "width": 1920,
-      "height": 1080
-     }
-    },
-    "channelTitle": "ข่าวเวิร์คพอยท์ 23",
-    "tags": [
-     "แป๊ะ สุภาพชาย",
-     "หยก รินรดา",
-     "ตลาดข่าว",
-     "ข่าวเช้าเวิร์คพอยท์",
-     "ข่าวเช้าสุดสัปดาห์",
-     "ข่าวเวิร์คพอยท์23",
-     "ข่าวเวิร์คพอยท์23ออนไลน์",
-     "ข่าวล่าสุดวันนี้",
-     "ข่าวออนไลน์",
-     "Workpoint News",
-     "WorkpointNews",
-     "Workpoint",
-     "ข่าววันนี้",
-     "ข่าวทั่วไป",
-     "ข่าวย้อนหลัง",
-     "ข่าวเด่น",
-     "เกาะกระแส",
-     "ดูข่าวย้อนหลัง",
-     "news",
-     "onlinenews",
-     "workpointentertainment",
-     "ข่าวดัง",
-     "ข่าวการเมือง",
-     "ข่าวสด"
-    ],
-    "categoryId": "25",
-    "liveBroadcastContent": "upcoming",
-    "defaultLanguage": "th",
-    "localized": {
-     "title": "🔴Live ข่าวเช้าสุดสัปดาห์ | | 3 ม.ค.70",
-     "description": ".\nติดตามข่าวเวิร์คพอยท์ช่อง23 เพิ่มเติมได้ที่ :\n● ทีวีช่อง เวิร์คพอยท์ (กดหมายเลข 23)\n● เว็บไซต์ : https://workpointnews.com\n● Facebook : https://www.facebook.com/NewsWorkpoint\n● YouTube : https://www.youtube.com/workpointnews23 \n● Tiktok : https://www.tiktok.com/@workpointnews23\n● Twitter : https://twitter.com/wpnews23\n#ข่าวเวิร์คพอยท์23 \n#ข่าวเวิร์คพอยท์ออนไลน์23\n\n--------------------------------------------------------------------------------------\nผลิตโดย บริษัท ไทย บรอดคาสติ้ง จำกัด\nCreated by THAI BROADCASTING COMPANY LIMITED\nติดต่อโทร 02-833-2000"
-    },
-    "defaultAudioLanguage": "th"
-   },
-   "contentDetails": {
-    "duration": "P0D",
-    "dimension": "2d",
-    "definition": "sd",
-    "caption": "false",
-    "licensedContent": true,
-    "contentRating": {},
-    "projection": "rectangular"
-   },
-   "status": {
-    "uploadStatus": "uploaded",
-    "privacyStatus": "public",
-    "license": "youtube",
-    "embeddable": true,
-    "publicStatsViewable": true,
-    "madeForKids": false
-   },
-   "liveStreamingDetails": {
-    "scheduledStartTime": "2027-01-02T22:30:00Z",
-    "activeLiveChatId": "Cg0KCzZXRUExQlVIbGRBKicKGFVDM1d5ZlVpcjBIRDhzRkk0QVZBbDZTURILNldFQTFCVUhsZEE"
-   }
   }
  ],
- "count": 2
+ "count": 1
 }
