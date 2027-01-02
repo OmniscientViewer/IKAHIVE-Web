@@ -7,8 +7,6 @@ const PHASE1 = process.env.IKAHIVE_PHASE1 !== "0";
 async function openHome(page, profile) {
   if (profile === "pc") {
     await emulate(page, { width: 1440, height: 900, mobile: false, userAgent: UA.pc });
-  } else if (profile === "android") {
-    await emulate(page, { width: 390, height: 844, mobile: true, userAgent: UA.androidApp });
   } else {
     await emulate(page, { width: 390, height: 844, mobile: true, userAgent: UA.mobile });
   }
@@ -39,7 +37,6 @@ async function snapshot(page) {
       nodes: document.getElementsByTagName('*').length,
       playlist: Boolean([...document.querySelectorAll('p')].some((el) => el.textContent === '연속 재생')),
       iframe: document.querySelector('iframe[src*="youtube"]')?.getAttribute('src') || '',
-      android: document.querySelector('.mobile-shell')?.getAttribute('data-android-app') || '',
       mobile: Boolean(document.querySelector('.mobile-shell')),
       pager: Boolean(document.querySelector('nav[aria-label="페이지"]')),
       body: document.body?.innerText?.slice(0, 200) || '',
@@ -163,10 +160,6 @@ async function runProfile(profile) {
         assert.equal(playing.playlist, false, `${profile} watch view still rendered continuous playlist`);
         assert.ok(playing.nodes < 1500, `${profile} watch DOM ${playing.nodes} exceeded ceiling`);
       }
-      if (profile === "android") {
-        assert.equal(playing.android, "1");
-        assert.equal(playing.playlist, false);
-      }
     }
 
     return { profile, ok: true, results };
@@ -175,7 +168,7 @@ async function runProfile(profile) {
   }
 }
 
-const profiles = ["pc", "mobile", "android"];
+const profiles = ["pc", "mobile"];
 const report = [];
 for (const profile of profiles) {
   const started = Date.now();

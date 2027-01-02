@@ -125,7 +125,6 @@ test("mobile Chart & Awards is English and web announcement is in the header",()
  assert.doesNotMatch(row,/href="\/download"/);
  assert.equal(row.match(/<UtilityTabButton/g)?.length,3);
  assert.equal(row.match(/<Link/g)?.length || 0,0);
- assert.match(mobile,/onToggle=\{!androidApp \|\| shortsOpen \|\| cinema/);
  // The list total lives in the list header, never inside the icon bar.
  assert.doesNotMatch(desktop,/className="console-count/);
  assert.match(desktop,/meta=\{ui\("총 \{n\}개", formatCount\(listTotal\)\)\}/);

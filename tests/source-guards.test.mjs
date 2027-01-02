@@ -32,9 +32,9 @@ test("embed URLs keep loop disabled", () => {
   assert.match(lock, /재생 종료 이벤트에서 다음 영상으로 넘기는 동작은 두지 않는다/);
 });
 
-test("Android detection still keys off the frozen UA token", () => {
-  assert.match(platform, /IKAHIVE-Android/);
-  assert.match(gallery, /detectAndroidApp/);
+test("the Android app UA and its presentation branches are gone", () => {
+  assert.equal(/IKAHIVE-Android|detectAndroidApp/.test(platform), false);
+  assert.equal(/detectAndroidApp|androidApp|data-android-app|legacyAndroidShortsControls|shorts-status-overlay/.test(gallery + mobile + player + platform + css), false);
 });
 
 test("mobile watch view never generates a continuous playlist", () => {
@@ -49,19 +49,14 @@ test("mobile regular comment area is independent of timed player chrome visibili
   assert.match(gallery, /active\.isContentEditable/);
 });
 
-test("web shorts use one native playback UI and only Android retains the legacy overlay", () => {
+test("web shorts use one native playback UI", () => {
   assert.doesNotMatch(gallery + mobile + player, /shortsControlsHidden|shortsControlsToggle|canToggleShortsControls/);
-  assert.match(gallery, /legacyAndroidShortsControls=\{isAndroidApp\}/);
-  assert.match(player, /const useLegacyShortsOverlay = shorts && legacyAndroidShortsControls/);
-  assert.match(player, /const webShortsNativeControls = shorts && !legacyAndroidShortsControls/);
-  assert.match(player, /controls: useLegacyShortsOverlay \? "0" : "1"/);
-  assert.match(player, /className=\{useLegacyShortsOverlay \? "shorts-embed-frame" : "block h-full w-full"\}/);
-  assert.match(player, /\{useLegacyShortsOverlay \? \(\s*<div\s*className=\{\`shorts-status-overlay/);
-  assert.match(player, /const shortsOverlayVisible = shortsPaused/);
-  assert.match(player, /if \(!webShortsNativeControls\) postYoutubeCommand\(frame, "playVideo"\)/);
-  assert.match(player, /if \(mobileInlineSeek \|\| webShortsNativeControls\)/);
+  assert.match(player, /controls: "1", color: "white"/);
+  assert.match(player, /className="block h-full w-full"/);
+  assert.match(player, /if \(!shorts\) postYoutubeCommand\(frame, "playVideo"\)/);
+  assert.match(player, /if \(mobileInlineSeek \|\| shorts\)/);
   assert.match(player, /key=\{frameKey\}/);
-  assert.match(player, /\[videoId, src, frameKey, useLegacyShortsOverlay, webShortsNativeControls\]/);
+  assert.match(player, /\[videoId, src, frameKey, shorts\]/);
   assert.match(player, /allowFullScreen/);
   assert.match(player, /playbackError !== null \?/);
 });
@@ -69,7 +64,7 @@ test("web shorts use one native playback UI and only Android retains the legacy 
 test("playback recovery retries everywhere and leaves for YouTube only when the video still exists", () => {
   assert.match(player, /const RECOVERABLE_PLAYBACK_ERRORS = new Set\(\[2, 5, 101, 150\]\)/);
   const start = player.indexOf("{playbackError !== null ?");
-  const overlay = player.slice(start, player.indexOf("{useLegacyShortsOverlay ? (", start));
+  const overlay = player.slice(start);
   assert.match(overlay, /다시 시도/, "retry is always offered after a failure");
   assert.match(overlay, /\{RECOVERABLE_PLAYBACK_ERRORS\.has\(playbackError\) \? \(\s*<a[\s\S]*?YouTube에서 보기/, "the original link is gated by the error code");
   assert.match(overlay, /playbackError === 100 \? "영상을 찾을 수 없습니다\."/, "a removed video is reported as missing");
@@ -85,7 +80,7 @@ test("the mobile shell drives the same player component as the PC console", () =
 test("shorts original YouTube link sits with description keywords on PC and mobile web", () => {
   assert.match(gallery, /function ShortsYoutubeLink\(/);
   assert.match(gallery, /\{tagButtons\}\s*<ShortsYoutubeLink videoId=\{video.video_id\}/);
-  assert.match(mobile, /showShortsYoutubeLink=\{!androidApp\}/);
+  assert.match(mobile, /\{shortsOpen && shortsDetailsOpen \? \(/);
   assert.match(mobile, /\{tagButtons\}\{playlistButtons\}\s*\{showShortsYoutubeLink \? <ShortsYoutubeLink videoId=\{video.video_id\}/);
   assert.match(gallery, /shorts-action-rail[^"]*"[^>]*>\s*<button\s+type="button"\s+aria-label=\{ui\("상세\ 설명"\)\}/);
   // No self-made YouTube view button anywhere: the rail starts with the detail toggle.
@@ -102,8 +97,8 @@ test("shorts always use the portrait layout regardless of title or saved PC wide
 });
 
 test("mobile web keeps one fullscreen owner (YouTube) and one shorts control rail", () => {
-  // The self-made fullscreen toggle is only kept for the Android WebView.
-  assert.match(mobile, /\{!shortsOpen && androidApp \? \(\s*<button\s+type="button"\s+aria-label=\{ui\("전체화면"\)\}/);
+  // The self-made fullscreen toggle is gone; YouTube owns fullscreen on the mobile web.
+  assert.doesNotMatch(mobile, /aria-label=\{ui\("전체화면"\)\}/);
   // Shorts lost the up/down video switches; the regular rail keeps its pair.
   const prevButtons = mobile.match(/aria-label=\{ui\("이전\ 영상"\)\}/g) ?? [];
   const nextButtons = mobile.match(/aria-label=\{ui\("다음\ 영상"\)\}/g) ?? [];
@@ -120,9 +115,9 @@ test("mobile ±10s seek is icon-only, 48px, and clamped to the video", () => {
   assert.match(css, /\.mobile-seek-btn \{[^}]*width: 48px;[^}]*height: 48px;[^}]*background: transparent;/);
 });
 
-test("shorts keep a 9:16 portrait frame, and only the Android side panel shrinks it", () => {
-  assert.match(mobile, /aspect-\[9\/16\][^`]*\$\{androidApp && shortsDetailsOpen \? "w-\[min\(190px/);
-  assert.match(mobile, /w-\[min\(265px,calc\(100vw-4rem\)\)\] md:w-\[315px\]/);
+test("shorts keep the 9:16 portrait frame below the description", () => {
+  assert.match(mobile, /aspect-\[9\/16\] w-\[min\(265px,calc\(100vw-4rem\)\)\] md:w-\[315px\]/);
+  assert.match(mobile, /className="shorts-below-details/);
 });
 
 test("the WebSub callback verifies its signature before it dispatches anything", () => {
@@ -159,7 +154,7 @@ test("self-made like, share and YouTube view entry points stay removed on web", 
 });
 
 test("desktop header wordmark is crisp without changing mobile or player branding", () => {
-  assert.match(gallery, /const pcPremium = viewReady && !isMobileViewport && !isAndroidApp;/);
+  assert.match(gallery, /const pcPremium = viewReady && !isMobileViewport;/);
   const rule = css.match(/\.pc-premium \.site-logo-stage \.site-logo-wordmark,\s*\.pc-premium \.site-logo-stage:hover \.site-logo-wordmark \{([^}]+)\}/);
   assert.ok(rule, "desktop-only header wordmark rule missing");
   for (const declaration of ["background: none;", "background-clip: border-box;", "color: #ffffff;", "font-size: clamp(1.65rem, 4vw, 2.3rem);", "-webkit-text-stroke: 0.5px #d1d5db;", "filter: none;", "animation: none;"]) {

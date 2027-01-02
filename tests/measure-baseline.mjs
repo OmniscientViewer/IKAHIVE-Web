@@ -20,7 +20,6 @@ async function measure(profile) {
   });
   try {
     if (profile === "pc") await emulate(page, { width: 1440, height: 900, mobile: false, userAgent: UA.pc });
-    else if (profile === "android") await emulate(page, { width: 390, height: 844, mobile: true, userAgent: UA.androidApp });
     else await emulate(page, { width: 390, height: 844, mobile: true, userAgent: UA.mobile });
 
     const navStart = Date.now();
@@ -41,7 +40,6 @@ async function measure(profile) {
       nodes: document.getElementsByTagName('*').length,
       playlist: Boolean([...document.querySelectorAll('p')].some((el) => el.textContent === '연속 재생')),
       heap: performance.memory ? performance.memory.usedJSHeapSize : null,
-      android: document.querySelector('.mobile-shell')?.getAttribute('data-android-app') || '',
     }))()`);
 
     const metrics = await page.send("Performance.getMetrics");
@@ -79,7 +77,7 @@ const report = {
   base: BASE,
   profiles: [],
 };
-for (const profile of ["pc", "mobile", "android"]) {
+for (const profile of ["pc", "mobile"]) {
   report.profiles.push(await measure(profile));
 }
 const file = path.join(outDir, `baseline-${Date.now()}.json`);

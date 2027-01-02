@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { detectAndroidApp, detectPhoneView, watchPlatform, watchLandscape, watchElementSize } from "../app/platform.ts";
+import { detectPhoneView, watchPlatform, watchLandscape, watchElementSize } from "../app/platform.ts";
 import { readStoredText, writeStoredText, readStoredJson, writeStoredJson, storedStrings, storedTimestamps, storedProgress, newLocalId } from "../app/browser-storage.ts";
 import { attachMediaSession } from "../app/media-session.ts";
 import { lockBodyScroll } from "../app/scroll-lock.ts";
@@ -32,12 +32,10 @@ function browser(userAgent = "", extra = {}) {
     innerWidth: 400, innerHeight: 800, ...events(), ...extra };
 }
 
-test("platform detection preserves PC, mobile web, iPad and frozen Android UA without matchMedia", () => {
+test("platform detection preserves PC, mobile web and iPad without matchMedia", () => {
   assert.equal(detectPhoneView(browser("Chrome")), false);
   assert.equal(detectPhoneView(browser("Mozilla Android Mobile")), true);
-  assert.equal(detectAndroidApp(browser("Chrome IKAHIVE-Android/1.2")), true);
-  assert.equal(detectPhoneView(browser("Chrome IKAHIVE-Android/1.2")), true);
-  assert.equal(detectAndroidApp(browser("Mozilla Android Mobile")), false);
+  assert.equal(detectPhoneView(browser("Mozilla/5.0 (Linux; Android 14; SM-S911B) Chrome/121 Mobile Safari/537.36")), true);
   assert.equal(detectPhoneView(browser("", { navigator: { platform: "MacIntel", maxTouchPoints: 5 } })), true);
   assert.equal(detectPhoneView(browser("Chrome", { matchMedia() { throw Error("unsupported"); } })), false);
 });
@@ -47,10 +45,10 @@ test("platform observer syncs modern media changes and releases all subscription
   const win = browser("Chrome", { matchMedia: q => q.includes("coarse") ? coarse : hover });
   const states = [];
   const stop = watchPlatform((...state) => states.push(state), win);
-  assert.deepEqual(states, [[false, false]]);
+  assert.deepEqual(states, [[false]]);
   coarse.matches = true;
   coarse.emit("change");
-  assert.deepEqual(states.at(-1), [true, false]);
+  assert.deepEqual(states.at(-1), [true]);
   assert.equal(win.count("orientationchange"), 1);
   stop();
   assert.equal(coarse.count("change"), 0);
@@ -63,20 +61,20 @@ test("legacy media listeners remain usable", () => {
   const win = browser("Chrome", { matchMedia: q => q.includes("coarse") ? coarse : hover });
   const states = [];
   const stop = watchPlatform((...state) => states.push(state), win);
-  assert.deepEqual(states.at(-1), [true, false]);
+  assert.deepEqual(states.at(-1), [true]);
   hover.matches = false;
   hover.emit();
-  assert.deepEqual(states.at(-1), [false, false]);
+  assert.deepEqual(states.at(-1), [false]);
   stop();
   assert.equal(coarse.count(), 0);
   assert.equal(hover.count(), 0);
 });
 
 test("missing media subscriptions use resize events and clean up", () => {
-  const win = browser("IKAHIVE-Android/1.2");
+  const win = browser("Mozilla Android Mobile");
   const states = [];
   const stop = watchPlatform((...state) => states.push(state), win);
-  assert.deepEqual(states.at(-1), [true, true]);
+  assert.deepEqual(states.at(-1), [true]);
   win.emit("resize");
   assert.equal(states.length, 2);
   stop();

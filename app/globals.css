@@ -1978,15 +1978,6 @@ select {
   height: 100%;
 }
 
-.ikahive-universal-player.is-shorts .shorts-embed-frame {
-  position: absolute;
-  top: -56px;
-  right: 0;
-  left: 0;
-  width: 100%;
-  height: calc(100% + 152px);
-}
-
 .live-replay-crop {
   position: relative;
   height: 100%;
@@ -3988,50 +3979,8 @@ select {
   }
 }
 
-/* Mobile mini-player only: keep the same interactive YouTube iframe and give
-   it the exact canvas calculated by the mini-player geometry. */
-.mobile-shell [data-ikahive-mini] .ikahive-universal-player:not(.is-shorts),
-.mobile-shell [data-ikahive-mini] .ikahive-universal-player:not(.is-shorts) > div,
-.mobile-shell [data-ikahive-mini] .ikahive-universal-player:not(.is-shorts) iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  aspect-ratio: auto;
-}
-
-.mobile-shell[data-android-app="1"] .member-pill[data-lit="true"]:not([aria-pressed="true"]),
-.mobile-shell[data-android-app="1"] .group-tile[data-lit="true"]:not([aria-pressed="true"]) {
-  background: transparent;
-  box-shadow: none;
-}
-
-.mobile-shell[data-android-app="1"] .member-pill[aria-pressed="true"] {
-  color: #fff;
-  border-color: var(--member-color);
-  background: color-mix(in srgb, var(--member-color) 42%, #191c2b);
-  box-shadow: none;
-}
-
-.mobile-shell[data-android-app="1"] .member-pill[aria-pressed="true"]::after {
-  content: "✓";
-  margin-left: 2px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.mobile-shell[data-android-app="1"] .cinema-action-rail {
-  margin-left: 0.35rem;
-}
-
 
 .ikh-player-btn{min-width:44px;min-height:44px;padding:0 11px;border-radius:14px;background:#ffffff14;color:white;font-size:13px;font-weight:600;white-space:nowrap}
-.mobile-shell [data-ikahive-mini]{top:auto!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;left:auto;right:8px;width:min(86vw,360px);border-radius:18px;background:#171b2b;box-shadow:0 10px 38px #0009;overflow:hidden;border:1px solid #ffffff30}
-.mobile-shell [data-ikahive-mini=left]{left:8px;right:auto}
-.mobile-shell [data-ikahive-mini] .mobile-watch-copy{width:100%;padding:4px}
-.mobile-shell [data-ikahive-mini] .cinema-action-rail,.mobile-shell [data-ikahive-mini] div.mobile-watch-frame.pt-2{display:none}
-.mobile-shell [data-ikahive-mini] div.mobile-watch-frame{width:min(86vw - 2px,358px);min-height:200px}
 dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;color:white;background:transparent;border:0;margin:0;padding:0}
 .ikh-dialog::backdrop{background:#06091d66;backdrop-filter:blur(5px)}
 .ikh-dialog .ikh-sheet{margin:auto;max-width:560px;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;background:linear-gradient(#22263b,#15192c)}
@@ -4041,9 +3990,6 @@ dialog.ikh-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-height:no
 .ikh-filter-footer{display:grid;grid-template-columns:2fr 3fr;gap:10px;position:sticky;bottom:0;background:#15192c;padding:8px 0}
 .ikh-filter-footer button{margin:0}
 .ikh-filter-footer button:last-child{background:#c9baff;color:#191631;font-weight:700;border-radius:12px}
-
-.mobile-shell [data-ikahive-mini^="top"]{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important}
-.mobile-shell [data-ikahive-mini="top-left"]{left:8px;right:auto}
 
 /* Explicit desktop opt-in only; base player and mobile layout remain unchanged. */
 .cinema-watch-layout.pc-premium-wide {

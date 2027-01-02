@@ -22,10 +22,9 @@ async function inspect(page, profile, stage) {
   })()`);
   assert.ok(state, profile + " " + stage + ": Shorts player missing");
   assert.equal(state.frames, 1, profile + " " + stage + ": duplicate iframe");
-  const legacy = profile === "androidUA";
-  assert.equal(state.controls, legacy ? "0" : "1", profile + " " + stage + ": incorrect control owner");
-  assert.equal(state.overlays, legacy ? 1 : 0, profile + " " + stage + ": duplicate playback UI");
-  if (!legacy) assert.equal(state.cropped, false, profile + " " + stage + ": cropped iframe");
+  assert.equal(state.controls, "1", profile + " " + stage + ": incorrect control owner");
+  assert.equal(state.overlays, 0, profile + " " + stage + ": duplicate playback UI");
+  assert.equal(state.cropped, false, profile + " " + stage + ": cropped iframe");
   return state;
 }
 
@@ -46,7 +45,7 @@ async function sendState(page, payload) {
 
 export async function verifyShortsControls(base) {
   const results = [];
-  for (const [profile, userAgent] of Object.entries({pc: UA.pc, mobile: UA.mobile, androidUA: UA.androidApp})) {
+  for (const [profile, userAgent] of Object.entries({pc: UA.pc, mobile: UA.mobile})) {
     const browser = await launchBrowser();
     try {
       const { page } = browser;
@@ -64,9 +63,9 @@ export async function verifyShortsControls(base) {
       await page.evaluate(settle);
       await page.evaluate(`window.__ikahiveTestFrame = document.querySelector(${JSON.stringify(iframe)}); true`);
       const initial = await inspect(page, profile, "initial");
-      if (profile === "mobile" || profile === "androidUA") {
+      if (profile === "mobile") {
         await page.evaluate(`document.querySelector('button[aria-label="상세 설명"]').click()`);
-        const selector = profile === "mobile" ? ".shorts-below-details" : ".shorts-side-details";
+        const selector = ".shorts-below-details";
         await page.waitFor(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
         await page.evaluate(settle);
         const layout = await page.evaluate(`(() => {
@@ -74,15 +73,15 @@ export async function verifyShortsControls(base) {
           const details = document.querySelector(${JSON.stringify(selector)});
           return { below: details.getBoundingClientRect().top >= frame.getBoundingClientRect().bottom - 1,
             sameFrame: frame === window.__ikahiveTestFrame,
-            wrongPanel: Boolean(document.querySelector(${JSON.stringify(profile === "mobile" ? ".shorts-side-details" : ".shorts-below-details")})) };
+            wrongPanel: Boolean(document.querySelector(${JSON.stringify(".shorts-side-details")})) };
         })()`);
         assert.equal(layout.sameFrame, true);
         assert.equal(layout.wrongPanel, false);
-        if (profile === "mobile") assert.equal(layout.below, true, "Mobile web description must sit below Shorts");
+        assert.equal(layout.below, true, "Mobile web description must sit below Shorts");
         await page.evaluate(`document.querySelector('button[aria-label="상세 설명"]').click()`);
         await page.waitFor(`!document.querySelector(${JSON.stringify(selector)})`);
       }
-      if (profile !== "androidUA") {
+      {
         for (const state of [-1, 1, 3, 2, 1, 0]) {
           await sendState(page, {event: "onStateChange", info: state});
           assert.equal((await inspect(page, profile, "state " + state)).sameFrame, true, profile + ": unexpected iframe recreation");
