@@ -114,7 +114,7 @@ export async function verifyShortsControls(base) {
           await inspect(page, profile, "next");
         }
       }
-      results.push({profile, controls: initial.controls, overlays: initial.overlays, frames: initial.frames, states: profile === "pc" ? "startup / playing / buffering / paused / ended / retry / next" : profile === "mobile" ? "startup / playing / buffering / paused / ended / retry / no-nav" : "legacy initial state"});
+      results.push({profile, controls: initial.controls, overlays: initial.overlays, frames: initial.frames, states: profile === "pc" ? "startup / playing / buffering / paused / ended / retry / next" : "startup / playing / buffering / paused / ended / retry / no-nav"});
     } finally {
       await browser.close();
     }
